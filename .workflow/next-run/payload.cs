@@ -34,9 +34,9 @@ p.Json.EditObject("docs/planning/backlog.json", doc =>
         node["status"] = "in_progress";
     }
     var priorFiles = chunk["files"]!.AsArray().Select(x => (string)x!).ToArray();
-    foreach (var path in new[] { "docs/planning/decisions/m12-source-api-evidence-inventory-protocol-rs436.md", "docs/engineering/m12-source-api-inventory-protocol-rs436.json" })
-        if (!priorFiles.Contains(path, StringComparer.Ordinal))
-            chunk["files"]!.AsArray().Add(JsonValue.Create(path));
+    var additions = new[] { "docs/planning/decisions/m12-source-api-evidence-inventory-protocol-rs436.md", "docs/engineering/m12-source-api-inventory-protocol-rs436.json" }
+        .Where(path => !priorFiles.Contains(path, StringComparer.Ordinal));
+    chunk["files"] = p.Json.StringArray(priorFiles.Concat(additions).ToArray());
     chunk["refinement"] = "RS435 durable activation reconciled. RS436 specifies pinned source, project, metadata and evidence observation with an exact roster, independent negative controls and resource limits. Observation must qualify or reuse the missing metadata reader and gather real evidence before modernization.";
     chunk["readiness"] = "RS435 delivered five native Question activation transitions; RS436 reconciles those statuses as in_progress and targets native Question closure and Observation readiness. Canonical closure and Observation readiness await durable RS436 evidence.";
     doc["plan_version"] = "0.1.199";

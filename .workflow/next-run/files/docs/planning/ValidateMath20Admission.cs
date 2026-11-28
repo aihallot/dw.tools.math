@@ -70,8 +70,8 @@ if (args is ["--m12-question-complete"])
     Need(active.Length == ids.Count && active.All(x => S(x,"status") == "ready" && x["evidence"]!.AsArray().Count == 0), "RS435 canonical readiness frontier.");
     foreach (var node in active) node["status"] = "in_progress";
     var inventory = active.Single(x => S(x,"id") == "M12-W01-C01");
-    inventory["files"]!.AsArray().Add(JsonValue.Create(decisionPath));
-    inventory["files"]!.AsArray().Add(JsonValue.Create(protocolPath));
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(decisionPath));
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(protocolPath));
     inventory["refinement"] = "RS435 durable activation reconciled. RS436 specifies pinned source, project, metadata and evidence observation with an exact roster, independent negative controls and resource limits. Observation must qualify or reuse the missing metadata reader and gather real evidence before modernization.";
     inventory["readiness"] = "RS435 delivered five native Question activation transitions; RS436 reconciles those statuses as in_progress and targets native Question closure and Observation readiness. Canonical closure and Observation readiness await durable RS436 evidence.";
     expectedCanonical["plan_version"] = "0.1.199";
