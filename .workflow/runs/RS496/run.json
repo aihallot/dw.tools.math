@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "RS496",
+  "title": "Independently verify retained quantile RED baseline",
+  "state": "prepared",
+  "commitMessage": "test: verify retained quantile RED baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS495 retained quantile baseline and independently recompute all nine workload summaries.",
+    "value": "Preserve exact receipt projection, input and binary identities, 189 raw observations and three startup observations; falsify altered report and sample controls without replay or rebuild.",
+    "debtChanges": [
+      "Reconcile the new evidence references in the next controlled scope update.",
+      "Other kernel RED evidence and candidate selection remain open; no performance or publication claim."
+    ],
+    "nextAction": "Use the verified baseline to refine the bounded candidate and remaining kernel RED evidence before any lifecycle closure.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-quantile-evidence-rs495.json",
+    "docs/planning/decisions/m12-quantile-baseline-verification-rs496.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs496-quantile-baseline-admission",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateMath20Admission.cs",
+        "--",
+        "--m12-quantile-red-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs496-retained-quantile-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-quantile-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
