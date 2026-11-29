@@ -57,6 +57,81 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-add-budget-observation"])
+{
+    const string pin457="c5841bc8e10b1f90ec99ff7bef48c172cffd2220";
+    var report457=Read(".aura/workflow/reports/RS456/attempt-002.json");
+    var proof457=Read(".workflow/runs/RS456/preparation-proof.json");
+    var failures457=report457["priorInvocationFailures"]!;
+    Need(S(report457,"runId")=="RS456" && S(report457,"outcome")=="succeeded" &&
+        (int?)report457["attempt"]==2 && S(report457["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report457["correctionMode"]==true && (int?)report457["correctionSourceAttempt"]==1 &&
+        (int?)failures457["count"]==1 && (int?)failures457["preparationFailureCount"]==0 &&
+        (int?)failures457["allocatedAttemptFailureCount"]==1 && (bool?)failures457["firstPassSucceeded"]==false &&
+        report457["boundaryViolations"]!.AsArray().Count==0 && (bool?)proof457["payloadCompiled"]==true &&
+        (int?)proof457["rehearsedValidationCount"]==10,"Corrected RS456 lineage.");
+    var transitions457=Objects(report457["progress"]!,"transitions").ToArray();
+    Need(transitions457.Length==1 && S(transitions457[0],"id")=="M12-W01-C03-T1-G" &&
+        S(transitions457[0],"beforeState")=="ready" && S(transitions457[0],"afterState")=="in-progress","RS456 exact activation.");
+    var focused457=Objects(report457,"validations").Single(x=>S(x,"Id")=="math-rs456-multiply-budget-focused");
+    Need((int?)focused457["ExitCode"]==0 && (bool?)focused457["TimedOut"]==false &&
+        (bool?)focused457["Cancelled"]==false,"RS456 focused success.");
+    var markers457=S(focused457,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS456-",StringComparison.Ordinal)).ToArray();
+    var ledger457=Read("docs/engineering/m12-multiply-budget-evidence-rs456.json");
+    Need(S(ledger457,"sourceResultCommit")==pin457 && S(ledger457,"reportPath")==".aura/workflow/reports/RS456/attempt-002.json" &&
+        S(ledger457,"validationId")=="math-rs456-multiply-budget-focused" && markers457.Length==4 &&
+        markers457.SequenceEqual(Objects(ledger457,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),
+        "Exact multiplication evidence projection.");
+    Need(markers457[2]=="MATH-RS456-HISTORICAL|retainedInputs=294|changedCurrentInputs=2|unchangedCurrentInputs=292|historicalArtifacts=8|historicalReplay=false|lexicalCallerPaths=0|PASS" &&
+        markers457[3].Contains("|passed=12|generatedCases=7776|newTests=3|historicalTests=9|",StringComparison.Ordinal) &&
+        markers457[3].EndsWith("|lockedRestore=true|audit=true|publication=false|PASS",StringComparison.Ordinal) &&
+        (int?)ledger457["passed"]==12 && (int?)ledger457["generatedCases"]==7776 &&
+        (int?)ledger457["historicalInputs"]==294 && (bool?)ledger457["publication"]==false,"RS456 bounded result.");
+    static JsonArray Strings457(params string[] values)=>new JsonArray(values.Select(x=>(JsonNode?)JsonValue.Create(x)).ToArray());
+    var doc=AtBaseline(pin457,"docs/planning/backlog.json");
+    var c457=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
+    var task457=c457["tasks"]!.AsArray().Single()!;
+    var red457=task457["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-R")!;
+    var green457=task457["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-G")!;
+    bool target457=(string?)doc["plan_version"]=="0.1.220";
+    if(!target457 && (string?)doc["plan_version"]!="0.1.219") throw new InvalidOperationException("RS457 canonical version.");
+    if((string?)c457["status"]!="in_progress" || (string?)task457["status"]!="in_progress" ||
+        (string?)red457["status"]!="done" || !red457["evidence"]!.AsArray().Select(x=>(string)x!).SequenceEqual(new[]{".aura/workflow/reports/RS455/attempt-001.json"},StringComparer.Ordinal) ||
+        (string?)green457["status"]!=(target457?"in_progress":"ready") || green457["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS457 lifecycle reconciliation.");
+    green457["status"]="in_progress";
+    var prior457=c457["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var additions457=new[]{"docs/planning/decisions/m12-add-budget-observation-rs457.md","docs/engineering/m12-multiply-budget-evidence-rs456.json","docs/engineering/ProbeM12AddBudgetBoundary.cs"};
+    var commands457=c457["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(target457)
+    {
+        if(additions457.Any(x=>prior457.Count(y=>y==x)!=1) || commands457.Count(x=>x=="dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check")!=1 ||
+            (string?)c457["refinement"]!="RS456 attempt 002 qualified the multiplication repair with twelve tests, 7776 independent comparisons and exactly two current pinned input changes; the original allocated validation failure is preserved. RS457 reconciles GREEN activation and independently observes the separate Add raw denominator boundary on the exact retained corrected Quantities binary. Do not repair Add before its actual observation." || (string?)c457["readiness"]!="GREEN in progress; corrected multiplication evidence delivered and reconciled. RS457 targets read-only Add denominator-boundary observation, including preserved conservative sum refusal. Remaining exact/approximate, replay/API, aliases and documentation obligations are pending; no publication.")
+            throw new InvalidOperationException("RS457 canonical target.");
+    }
+    else
+    {
+        if(additions457.Any(x=>prior457.Contains(x,StringComparer.Ordinal)) || commands457.Contains("dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check",StringComparer.Ordinal))
+            throw new InvalidOperationException("RS457 unexpected preexisting material.");
+        c457["files"]=Strings457(prior457.Concat(additions457).ToArray());
+        c457["commands"]=Strings457(commands457.Append("dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check").ToArray());
+        c457["refinement"]="RS456 attempt 002 qualified the multiplication repair with twelve tests, 7776 independent comparisons and exactly two current pinned input changes; the original allocated validation failure is preserved. RS457 reconciles GREEN activation and independently observes the separate Add raw denominator boundary on the exact retained corrected Quantities binary. Do not repair Add before its actual observation.";
+        c457["readiness"]="GREEN in progress; corrected multiplication evidence delivered and reconciled. RS457 targets read-only Add denominator-boundary observation, including preserved conservative sum refusal. Remaining exact/approximate, replay/API, aliases and documentation obligations are pending; no publication.";
+        doc["plan_version"]="0.1.220";
+    }
+    Exact(doc,Read("docs/planning/backlog.json"),"RS457 exact canonical reconciliation.");
+    var native457=AtBaseline(pin457,".aura/workflow/plan/project.json");
+    var nodes457=Objects(native457,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes457.Length==949 && S(nodes457.Single(x=>S(x,"id")=="M12-W01-C03-T1-R"),"state")=="done" &&
+        S(nodes457.Single(x=>S(x,"id")=="M12-W01-C03-T1-G"),"state")=="in-progress" &&
+        S(nodes457.Single(x=>S(x,"id")=="M12-W01-C03-T1-V"),"state")=="not-ready","RS457 native scope.");
+    Exact(native457,Read(".aura/workflow/plan/project.json"),"No native transition in observation.");
+    Need(S(Canonical(doc).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 gate.");
+    foreach(var path457 in new[]{"docs/planning/decisions/m12-add-budget-observation-rs457.md","docs/engineering/m12-multiply-budget-evidence-rs456.json","docs/engineering/ProbeM12AddBudgetBoundary.cs"}) Need(File.Exists(path457),"Missing observation material.");
+    Console.WriteLine("MATH-RS457-CANONICAL-RECONCILIATION|GREEN=in-progress|multiply=qualified|addObservation=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-multiply-budget-green"])
 {
     const string pin456="a7504f8bdc24d83e276a76560620ef8667e60dd3";
