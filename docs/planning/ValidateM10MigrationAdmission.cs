@@ -13,7 +13,7 @@ Need((string?)report["outcome"] == "succeeded" && (string?)report["runId"] == "R
     report["boundaryViolations"]!.AsArray().Count == 0 &&
     (bool?)proof["payloadCompiled"] == true && (int?)proof["rehearsedValidationCount"] == 8 &&
     (string?)proof["sourceCommit"] == "1da26eb38c68afaabce9b2e38b18bdbb1756e624", "Durable RS366 evidence differs.");
-Need((string?)backlog["plan_version"] == "0.1.211" && (string?)backlog["status"] == "in_progress", "Aggregate target differs.");
+Need((string?)backlog["plan_version"] == "0.1.212" && (string?)backlog["status"] == "in_progress", "Aggregate target differs.");
 static bool HistoricalId(string id) => new[] { "M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11" }.Contains(id.Split('-')[0], StringComparer.Ordinal);
 // Historical qualification is scoped to M0–M11; the independent admission validator checks the complete new plan.
 var canonical = new List<JsonNode>();
@@ -103,15 +103,25 @@ Need(canonical.Count(x => ((string)x["id"]!).StartsWith("M11", StringComparison.
     "M11 completion differs.");
 var inventory = Read("docs/engineering/m10-post-m11-project-inventory-rs399.json");
 var expectedProjects = inventory["projects"]!.AsArray().Select(x => (string)x!).ToArray();
-var observedProjects = new[] { "src", "tests", "tools", "samples", "docs" }
+var observedAllProjects = new[] { "src", "tests", "tools", "samples", "docs" }
     .SelectMany(root => Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories))
     .Select(path => path.Replace('\\', '/'))
     .Where(path => !path.Split('/').Any(part => part is "bin" or "obj" or "build" or ".git"))
     .OrderBy(path => path, StringComparer.Ordinal).ToArray();
+// Preserve the RS399 historical inventory. Admit only the explicit M12 engineering
+// addition; every other missing or additional project still fails this live check.
+const string m12BenchmarkProject = "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj";
+Need(expectedProjects.Length == 123 &&
+    !expectedProjects.Contains(m12BenchmarkProject, StringComparer.Ordinal) &&
+    observedAllProjects.SequenceEqual(expectedProjects.Append(m12BenchmarkProject)
+        .OrderBy(path => path, StringComparer.Ordinal), StringComparer.Ordinal),
+    "Live project inventory differs from historical RS399 plus the admitted M12 benchmark.");
+var observedProjects = observedAllProjects.Where(path => path != m12BenchmarkProject).ToArray();
 Need((string?)inventory["sourceCommit"] == "1b68b26493f248815a7964f8b7d5481bfd2fb7a6" &&
     (string?)inventory["status"] == "inventory-only-classification-pending" &&
     expectedProjects.Length == 123 && observedProjects.SequenceEqual(expectedProjects, StringComparer.Ordinal),
     "Post-M11 project inventory differs.");
+Console.WriteLine("MATH-M12-PROJECT-ROSTER|historical=123|admittedEngineeringAdditions=1|current=124|PASS");
 foreach (var path in observedProjects)
 {
     var xml = XDocument.Load(path);

@@ -57,6 +57,67 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-green-measurement"])
+{
+    const string resultPin449="b5cbbfa7c117bdb58a973b0bc3669f2632d789dc";
+    const string receipt449=".aura/workflow/reports/RS448/attempt-001.json";
+    var expectedBacklog449=AtBaseline(resultPin449,"docs/planning/backlog.json");
+    Need(S(expectedBacklog449,"plan_version")=="0.1.211","RS448 canonical pin.");
+    var lab449=Canonical(expectedBacklog449).Single(x=>S(x,"id")=="M12-W01-C02");
+    var red449=Canonical(expectedBacklog449).Single(x=>S(x,"id")=="M12-W01-C02-T1-R");
+    var green449=Canonical(expectedBacklog449).Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    Need(S(red449,"status")=="in_progress" && S(green449,"status")=="planned" &&
+        red449["evidence"]!.AsArray().Count==0 && green449["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    red449["status"]="done";
+    red449["evidence"]=new JsonArray(JsonValue.Create(receipt449));
+    green449["status"]="ready";
+    foreach(var path449 in new[]{"docs/planning/decisions/m12-benchmark-measurement-green-rs449.md","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs","tools/dw.tools.math.benchmarks/packages.lock.json","docs/engineering/ProbeM12BenchmarkMeasurements.cs"})
+    {
+        Need(File.Exists(path449),"Benchmark input missing.");
+        lab449["files"]!.AsArray().Add(JsonValue.Create(path449));
+    }
+    lab449["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check"));
+    lab449["refinement"]="RS448 RED closure is reconciled. RS449 activates GREEN and delivers an isolated locked nonpackable benchmark project plus focused measurement validation for exact rational multiplication, finite Type7 median and streaming moments. Coverage execution and independent verification remain separate.";
+    lab449["readiness"]="RED done, GREEN ready reconciled from RS448; native GREEN activation and actual benchmark measurements require the RS449 durable receipt. No performance improvement or coverage qualification claimed.";
+    expectedBacklog449["plan_version"]="0.1.212";
+    Exact(expectedBacklog449,Read("docs/planning/backlog.json"),"RS449 canonical delta.");
+    var expectedNative449=AtBaseline(resultPin449,".aura/workflow/plan/project.json");
+    var nodes449=Objects(expectedNative449,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes449.Length==949 && S(nodes449.Single(x=>S(x,"id")=="M12-W01-C02-T1-R"),"state")=="done","Native RED closure.");
+    var nativeGreen449=nodes449.Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    Need(S(nativeGreen449,"state")=="ready","GREEN readiness baseline.");
+    nativeGreen449["state"]="in-progress";
+    Exact(expectedNative449,Read(".aura/workflow/plan/project.json"),"Only GREEN activation admitted.");
+    var delivered449=Read(receipt449);
+    var proof449=Read(".workflow/runs/RS448/preparation-proof.json");
+    var moves449=delivered449["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered449,"runId")=="RS448" && S(delivered449,"outcome")=="succeeded" &&
+        (int?)delivered449["attempt"]==1 && S(delivered449["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)delivered449["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered449["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        delivered449["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof449["payloadCompiled"]==true && (int?)proof449["rehearsedValidationCount"]==10 &&
+        moves449.Count==2,"RS448 durable result.");
+    var redMove449=moves449.Single(x=>S(x!,"id")=="M12-W01-C02-T1-R")!;
+    var greenMove449=moves449.Single(x=>S(x!,"id")=="M12-W01-C02-T1-G")!;
+    Need(S(redMove449,"beforeState")=="in-progress" && S(redMove449,"afterState")=="done" &&
+        (bool?)redMove449["completed"]==true && S(greenMove449,"beforeState")=="not-ready" &&
+        S(greenMove449,"afterState")=="ready" && (bool?)greenMove449["completed"]==false,"RS448 transition lineage.");
+    var toolProject449=System.Xml.Linq.XDocument.Load("tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj");
+    Need(toolProject449.Descendants("IsPackable").Single().Value=="false" &&
+        toolProject449.Descendants("RestorePackagesWithLockFile").Single().Value=="true" &&
+        toolProject449.Descendants("NuGetAudit").Single().Value=="true" &&
+        !toolProject449.Descendants("PackageReference").Any() &&
+        toolProject449.Descendants("ProjectReference").Select(x=>(string)x.Attribute("Include")!).ToHashSet(StringComparer.Ordinal)
+            .SetEquals(new[]{"../../src/projects/dw.quantities/dw.quantities.csproj","../../src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj"}),"Tool project boundary.");
+    var toolLock449=Read("tools/dw.tools.math.benchmarks/packages.lock.json")["dependencies"]!["net11.0"]!.AsObject();
+    Need(toolLock449.Count==2 && toolLock449.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal)
+        .SetEquals(new[]{"dw.quantities","dw.tools.math.statistics"}) &&
+        toolLock449.All(x=>S(x.Value!,"type")=="Project"),"Tool project-only lock.");
+    Need(!File.ReadAllText("dw.tools.math.slnx").Contains("dw.tools.math.benchmarks",StringComparison.Ordinal),"Maintained solution must not include benchmark tool.");
+    Console.WriteLine("MATH-RS449-GREEN-ACTIVE|nativeRed=done|nativeGreen=in-progress|tool=nonpackable|projectReferences=2|measurements=pending-focused|coverageQualified=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-red-closure"])
 {
     const string resultPin448="ebb33a5aa6538cc86fb6066ca843d2a30fa0b632";

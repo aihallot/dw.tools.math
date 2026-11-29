@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.211",
+  "plan_version": "0.1.212",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11234,10 +11234,16 @@
         "docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs",
         "docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs",
         "docs/planning/decisions/m12-benchmark-red-closure-rs448.md",
-        "docs/engineering/m12-benchmark-red-evidence-rs447.json"
+        "docs/engineering/m12-benchmark-red-evidence-rs447.json",
+        "docs/planning/decisions/m12-benchmark-measurement-green-rs449.md",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/packages.lock.json",
+        "docs/engineering/ProbeM12BenchmarkMeasurements.cs"
       ],
       "commands": [
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11253,14 +11259,16 @@
               "id": "M12-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS448/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -11273,8 +11281,8 @@
           ]
         }
       ],
-      "readiness": "RS447 corrected durable oracle and collector intake evidence reconciled. RS448 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits the durable receipt. No benchmark or coverage qualification claimed.",
-      "refinement": "RS447 attempt 002 qualifies three independent numerical oracles, five negative controls and exact retained signed collector package identity via NuGet contentHash and locked audited restore. RS448 reconciles RED activation and targets RED closure and GREEN readiness. Actual measurements and line/branch coverage remain pending."
+      "readiness": "RED done, GREEN ready reconciled from RS448; native GREEN activation and actual benchmark measurements require the RS449 durable receipt. No performance improvement or coverage qualification claimed.",
+      "refinement": "RS448 RED closure is reconciled. RS449 activates GREEN and delivers an isolated locked nonpackable benchmark project plus focused measurement validation for exact rational multiplication, finite Type7 median and streaming moments. Coverage execution and independent verification remain separate."
     },
     {
       "id": "M12-W01-C03",
