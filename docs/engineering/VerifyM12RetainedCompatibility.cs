@@ -1,6 +1,9 @@
 #:property PublishAot=false
 using System.Diagnostics;
 using System.Security.Cryptography;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Buffers.Binary;
 using System.Numerics;
 using System.Text;
 using System.Text.Json;
@@ -41,6 +44,7 @@ static void Hash(string path,string expected)
 }
 if(args is ["--check-exact-replay"]){VerifyExactReplay();return;}
 if(args is ["--check-numerical-budgets"]){VerifyNumericalBudgets();return;}
+if(args is ["--check-alias-discovery"]){VerifyAliasDiscovery();return;}
 Need(args is ["--check"],"Expected --check.");
 var cases=new[]
 {
@@ -338,4 +342,143 @@ static void VerifyNumericalBudgets()
         Int(linearSummary,"typedRefusals")==8 && Int(linearSummary,"exceptionRefusals")==3 &&
         Int(linearSummary,"thresholdControls")==2,"Linear recorded controls.");
     Console.WriteLine("MATH-RS473-NUMERICAL-BUDGETS|streamingErrors=27|linearErrors=51|scalarErrors=20|recordedConversionRefusals=9|recordedMatrixControls=4|recordedStreamingRefusals=8|recordedLinearRefusals=11|recordedThresholdControls=2|boundaryControls=2|productReplay=false|publication=false|PASS");
+}
+
+static void VerifyAliasDiscovery()
+{
+    const string ns="Dw.Tools.Math.Scientific.";
+    const string assemblyName="dw.tools.math.scientific";
+    const BindingFlags flags=BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly;
+    var historical=Pinned("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    var finalLedger=Pinned("docs/engineering/m12-scientific-aggregate-alias-evidence-rs467.json");
+    var financialLedger=Pinned("docs/engineering/m12-financial-alias-evidence-rs466.json");
+    var oldRow=historical["assemblies"]!.AsArray().Select(x=>x!).Single(x=>S(x,"assemblyName")==assemblyName);
+    var oldDll=Path.GetFullPath(Path.Combine(S(historical,"workspace"),S(oldRow,"targetPath")));
+    var newDll=Path.GetFullPath(Path.Combine(S(finalLedger,"workspace"),"build/artifacts/bin",assemblyName,"Release/net11.0",assemblyName+".dll"));
+    Hash(oldDll,S(oldRow,"sha256"));
+    Hash(newDll,S(finalLedger,"dllSha256"));
+    var entries=new[]{
+        (Alias:"BoundedFinancialMath64",Member:"Discount",Legacy:"M6W02C04Contract",Run:"RS466"),
+        (Alias:"BoundedFinancialMath64",Member:"SolveIrr",Legacy:"M6W02C04Contract",Run:"RS466"),
+        (Alias:"BoundedDatedFinancialMath64",Member:"DiscountDated",Legacy:"M6W02C04Boundary64",Run:"RS466"),
+        (Alias:"BoundedDatedFinancialMath64",Member:"SolveDatedIrr",Legacy:"M6W02C04Boundary64",Run:"RS466"),
+        (Alias:"BoundedScientificAggregate64",Member:"Evaluate",Legacy:"M6W02C03Contract",Run:"RS467"),
+        (Alias:"BoundedScientificBoundaryAggregate64",Member:"Evaluate",Legacy:"M6W02C03BoundaryAggregate64",Run:"RS467")};
+    var oldContext=new AssemblyLoadContext("rs474-historical",isCollectible:true);
+    var newContext=new AssemblyLoadContext("rs474-final",isCollectible:true);
+    var oldAssembly=oldContext.LoadFromAssemblyPath(oldDll);
+    var newAssembly=newContext.LoadFromAssemblyPath(newDll);
+    Need(oldAssembly.FullName==newAssembly.FullName && AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
+        AssemblyLoadContext.GetLoadContext(newAssembly)==newContext,"Assembly identity.");
+    var oldNames=oldAssembly.GetExportedTypes().Select(x=>x.FullName!).ToHashSet(StringComparer.Ordinal);
+    var newNames=newAssembly.GetExportedTypes().Select(x=>x.FullName!).ToHashSet(StringComparer.Ordinal);
+    var aliasNames=entries.Select(x=>ns+x.Alias).ToHashSet(StringComparer.Ordinal);
+    Need(oldNames.Count==59 && newNames.Count==63 && oldNames.IsSubsetOf(newNames) &&
+        newNames.Except(oldNames,StringComparer.Ordinal).ToHashSet(StringComparer.Ordinal).SetEquals(aliasNames),"Historical/additive type roster.");
+    static MethodInfo Method(Assembly assembly,string type,string member)=>
+        assembly.GetType(type,throwOnError:true)!.GetMethods(flags).Single(x=>x.Name==member);
+    static string[] Signature(MethodInfo method)
+    {
+        var result=new List<string>{method.Name,method.ReturnType.AssemblyQualifiedName!,method.Attributes.ToString()};
+        foreach(var parameter in method.GetParameters())
+            result.Add(string.Join("|",parameter.Position.ToString(CultureInfo.InvariantCulture),parameter.Name,
+                parameter.ParameterType.AssemblyQualifiedName,parameter.Attributes.ToString(),
+                parameter.HasDefaultValue?Convert.ToString(parameter.RawDefaultValue,CultureInfo.InvariantCulture)??"<null>":"<none>"));
+        return result.ToArray();
+    }
+    foreach(var entry in entries)
+    {
+        var baseline=Method(oldAssembly,ns+entry.Legacy,entry.Member);
+        var retained=Method(newAssembly,ns+entry.Legacy,entry.Member);
+        var alias=Method(newAssembly,ns+entry.Alias,entry.Member);
+        Need(Signature(baseline).SequenceEqual(Signature(retained),StringComparer.Ordinal) &&
+            Signature(retained).SequenceEqual(Signature(alias),StringComparer.Ordinal),"Selected signature: "+entry.Alias+"."+entry.Member);
+        var bytes=alias.GetMethodBody()?.GetILAsByteArray()??throw new InvalidDataException("Missing forwarding body.");
+        int index=0;
+        for(int arg=0;arg<alias.GetParameters().Length;arg++)
+        {
+            if(arg<4){Need(index<bytes.Length && bytes[index++]==0x02+arg,"Forwarded argument order.");}
+            else{Need(index+1<bytes.Length && bytes[index++]==0x0e && bytes[index++]==arg,"Forwarded short argument order.");}
+        }
+        Need(index+6==bytes.Length && bytes[index++]==0x28,"Direct call and return shape.");
+        int token=BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(index,4));index+=4;
+        var target=alias.Module.ResolveMethod(token)??throw new InvalidDataException("Missing call target.");
+        Need(target.Module==retained.Module && target.MetadataToken==retained.MetadataToken && bytes[index]==0x2a,
+            "Direct legacy target: "+entry.Member);
+    }
+    oldContext.Unload();newContext.Unload();
+    Hash(oldDll,S(oldRow,"sha256"));Hash(newDll,S(finalLedger,"dllSha256"));
+    Need(I(financialLedger,"passed")==160 && I(finalLedger,"passed")==142,"Recorded focused test totals.");
+    foreach(var (run,ledger,validation,passed) in new[]{
+        ("RS466",financialLedger,"math-rs466-financial-aliases-focused",160),
+        ("RS467",finalLedger,"math-rs467-scientific-aggregate-aliases-focused",142)})
+    {
+        var report=Pinned(".aura/workflow/reports/"+run+"/attempt-001.json");
+        Need(S(report,"runId")==run && S(report,"outcome")=="succeeded" && I(report,"attempt")==1 &&
+            report["priorInvocationFailures"]!["firstPassSucceeded"]!.GetValue<bool>() &&
+            report["boundaryViolations"]!.AsArray().Count==0,"Retained focused receipt: "+run);
+        var result=report["validations"]!.AsArray().Select(x=>x!).Single(x=>S(x,"Id")==validation);
+        var recorded=ledger["markers"]!.AsArray().Select(x=>x!.GetValue<string>()).ToArray();
+        var actual=S(result,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith("MATH-"+run+"-",StringComparison.Ordinal)).ToArray();
+        Need(I(result,"ExitCode")==0 && actual.SequenceEqual(recorded,StringComparer.Ordinal) &&
+            actual.Any(x=>x.Contains("|passed="+passed.ToString(CultureInfo.InvariantCulture)+"|",StringComparison.Ordinal) &&
+                x.EndsWith("|PASS",StringComparison.Ordinal)),"Retained focused result: "+run);
+    }
+    foreach(var (run,checks) in new[]{
+        ("RS468",new[]{"math-rs468-manifest-check","math-rs468-bundled-manifest","math-rs468-strict-binding","math-rs468-bundle-consistency","math-rs468-navigation"}),
+        ("RS469",new[]{"math-rs469-m12-current-operational-documentation"})})
+    {
+        var report=Pinned(".aura/workflow/reports/"+run+"/attempt-001.json");
+        var evidence=report["preparationValidationEvidence"]!;
+        Need(S(report,"runId")==run && S(report,"outcome")=="succeeded" && I(report,"attempt")==1 &&
+            report["priorInvocationFailures"]!["firstPassSucceeded"]!.GetValue<bool>() &&
+            report["boundaryViolations"]!.AsArray().Count==0 && S(evidence,"mode")=="reused" &&
+            checks.All(id=>evidence["validations"]!.AsArray().Count(x=>S(x!,"id")==id)==1),"Retained structural evidence: "+run);
+    }
+
+    var classification=Pinned("docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json");
+    var rows=classification["entries"]!.AsArray().Select(x=>x!).ToArray();
+    Need(rows.Length==6 && I(classification,"addedAgentCallable")==0 && I(classification,"addedBrokerReady")==0 &&
+        !classification["completeApiAccounting"]!.GetValue<bool>() && !classification["publication"]!.GetValue<bool>(),"Disposition scope.");
+    foreach(var entry in entries)
+    {
+        var row=rows.Single(x=>S(x,"type")==ns+entry.Alias && S(x,"member")==entry.Member);
+        Need(S(row,"legacyType")==ns+entry.Legacy && S(row,"legacyMember")==entry.Member &&
+            S(row,"sourceRun")==entry.Run && S(row,"exposure")=="Documented" &&
+            !row["agentCallable"]!.GetValue<bool>() && !row["brokerReady"]!.GetValue<bool>(),"Alias disposition.");
+    }
+    var canonical=Pinned("docs/discovery/qualification/m8-discovery-manifest.json");
+    var bundle=Pinned(".agents/skills/dw-tools-math/references/manifest.json");
+    Need(JsonNode.DeepEquals(canonical,bundle),"Canonical/bundled manifest identity.");
+    string[] ids=["math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"];
+    var capabilities=canonical["capabilities"]!.AsArray().Select(x=>x!).ToArray();
+    Need(capabilities.Length==4 && capabilities.Select(x=>S(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+        classification["admittedCapabilityIds"]!.AsArray().Select(x=>x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+        canonical["brokerCandidateIds"]!.AsArray().Count==0,"Selected Discovery roster.");
+    foreach(var capability in capabilities)
+    {
+        var binding=capability["binding"]!;
+        Need(S(capability,"exposure")=="AgentCallable" && capability["legacyIds"]!.AsArray().Count==0 &&
+            !S(binding,"type").StartsWith(ns,StringComparison.Ordinal) && S(binding,"fingerprint").Length==64 &&
+            S(binding,"fingerprint").All(Uri.IsHexDigit),"Existing admitted binding.");
+    }
+    var sdk=Pinned("global.json")["sdk"]!;
+    Need(S(sdk,"version")=="11.0.100" && S(sdk,"rollForward")=="disable" && !sdk["allowPrerelease"]!.GetValue<bool>(),"SDK policy.");
+    var props=XDocument.Load("Directory.Build.props");
+    foreach(var (name,value) in new[]{("TargetFramework","net11.0"),("LangVersion","15.0"),("Nullable","enable"),
+        ("TreatWarningsAsErrors","true"),("EnableNETAnalyzers","true"),("Deterministic","true")})
+        Need(props.Descendants(name).Single().Value==value,"Current project policy: "+name);
+    var readme=File.ReadAllText("README.md");
+    var guide=File.ReadAllText("docs/distribution/current-local-consumption.md");
+    var checklist=File.ReadAllText("docs/engineering/dotnet-authoring-checklist.md");
+    foreach(var content in new[]{readme,guide})
+        Need(new[]{"11.0.100","net11.0","C# 15","dwf run next","dotnet --version",
+            "dotnet restore dw.tools.math.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all","10.0.402"}
+            .All(marker=>content.Contains(marker,StringComparison.Ordinal)),"Current/historical operational distinction.");
+    Need(guide.Contains("historical evidence only, not an instruction for current candidate promotion or qualification",StringComparison.Ordinal) &&
+        checklist.Contains("locked audited package restore remains mandatory",StringComparison.Ordinal) &&
+        checklist.Contains("historical M0-W01-C01 checkpoint",StringComparison.Ordinal) &&
+        checklist.Contains("C# 15",StringComparison.Ordinal),"Historical and authoring documentation.");
+    Console.WriteLine("MATH-RS474-ALIAS-DISCOVERY|legacyTypes=59|addedTypes=4|signatures=6|directForwarders=6|documented=6|agentCallable=4|brokerReady=0|operationalDocs=3|recordedTests=302|completeApi=false|productReplay=false|publication=false|PASS");
 }

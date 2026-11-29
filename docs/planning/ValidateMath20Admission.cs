@@ -57,6 +57,34 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-alias-discovery-verification"])
+{
+    const string pin474="12eda72cb868c8c8f31f12a5ca5278cbf5be10c5";
+    const string receipt474=".aura/workflow/reports/RS473/attempt-001.json";
+    var report474=Read(receipt474);
+    Exact(AtBaseline(pin474,receipt474),report474,"RS473 immutable report.");
+    Need(S(report474,"runId")=="RS473" && S(report474,"outcome")=="succeeded" &&
+        (int?)report474["attempt"]==1 && S(report474["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report474["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report474["boundaryViolations"]!.AsArray().Count==0,"RS473 lineage.");
+    var result474=Objects(report474,"validations").Single(x=>S(x,"Id")=="math-rs473-numerical-budgets");
+    Need((int?)result474["ExitCode"]==0 && S(result474,"StandardOutput").Contains("MATH-RS473-NUMERICAL-BUDGETS|streamingErrors=27|linearErrors=51|scalarErrors=20|recordedConversionRefusals=9|recordedMatrixControls=4|recordedStreamingRefusals=8|recordedLinearRefusals=11|recordedThresholdControls=2|boundaryControls=2|productReplay=false|publication=false|PASS",StringComparison.Ordinal),"Numerical budget receipt.");
+    var expected474=AtBaseline(pin474,"docs/planning/backlog.json");
+    Need(S(expected474,"plan_version")=="0.1.236","Canonical baseline.");
+    var chunk474=Canonical(expected474).Single(x=>S(x,"id")=="M12-W01-C03");
+    chunk474["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-alias-discovery-verification-rs474.md"));
+    chunk474["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-alias-discovery"));
+    chunk474["readiness"]="GREEN done; Verification in progress. RS471-RS473 verified retained artifacts, exact/replay and numerical budgets. RS474 targets retained alias signatures and direct forwarding, admitted Discovery and operational documentation. C03 closure remains pending. No publication.";
+    chunk474["refinement"]="RS474 independently inspects the pinned historical and final Scientific binaries for six legacy/alias signatures and six direct forwarding bodies; verifies the six Documented dispositions, four unchanged AgentCallable bindings and three current operational documents.";
+    expected474["plan_version"]="0.1.237";
+    Exact(expected474,Read("docs/planning/backlog.json"),"Canonical evidence delta.");
+    Exact(AtBaseline(pin474,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    foreach(var path474 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json","global.json"})
+        Exact(AtBaseline(pin474,path474),Read(path474),"Unchanged authority "+path474);
+    Need(File.Exists("docs/planning/decisions/m12-alias-discovery-verification-rs474.md") && File.Exists("docs/engineering/VerifyM12RetainedCompatibility.cs"),"Verification material.");
+    Console.WriteLine("MATH-RS474-ALIAS-DISCOVERY-ACTIVATION|nativeVerification=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-numerical-budget-verification"])
 {
     const string pin473="5a63be793045b4f85b1236a6764bf7733a852adc";
