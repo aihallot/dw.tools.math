@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.249",
+  "plan_version": "0.1.250",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11527,7 +11527,9 @@
         "docs/engineering/m12-comparison-evidence-rs484.json",
         "docs/planning/decisions/m12-binary64-decode-experiment-rs486.md",
         "docs/engineering/ProbeM12Binary64Decode.cs",
-        "docs/engineering/fixtures/M12Binary64DecodeCorpus.cs"
+        "docs/engineering/fixtures/M12Binary64DecodeCorpus.cs",
+        "docs/planning/decisions/m12-binary64-decode-eligibility-rs487.md",
+        "docs/engineering/m12-binary64-decode-evidence-rs486.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11538,7 +11540,8 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-span-parsing",
         "dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment",
-        "dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment"
       ],
       "evidence": [],
       "tasks": [
@@ -11576,8 +11579,8 @@
           ]
         }
       ],
-      "readiness": "RS485 independently verified the rejected comparison candidate. RS486 measures an isolated exact binary64 decoder candidate; production source remains unchanged and GREEN remains in progress.",
-      "refinement": "Compare isolated builds with eight pinned workloads and four added decoder workloads, 24564 finite cases and six nonfinite refusals per build, and three alternating process pairs. Require material improvement on long dyadic decoding and no unacceptable ordinary decoder regression. Forward rounding and error contracts require separate qualification before integration."
+      "readiness": "RS486 completed an eligible isolated exact binary64 decoder experiment. RS487 independently verifies retained measurements, identities and eligibility; production source remains unchanged and GREEN remains in progress.",
+      "refinement": "Retain the decoder candidate without integration. Next qualify the forward exact-to-binary64 scalar and atomic matrix contracts against the exact candidate Quantities binary, preserving RS462 rounding, error, refusal and budget evidence. No global performance claim."
     },
     {
       "id": "M12-W02-C02",
