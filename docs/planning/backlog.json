@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.225",
+  "plan_version": "0.1.226",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11366,7 +11366,9 @@
         "docs/planning/decisions/m12-streaming-moments-budget-rs461.md",
         "docs/engineering/m12-ir-replay-evidence-rs460.json",
         "docs/planning/decisions/m12-binary64-conversion-budget-rs462.md",
-        "docs/engineering/m12-streaming-budget-evidence-rs461.json"
+        "docs/engineering/m12-streaming-budget-evidence-rs461.json",
+        "docs/planning/decisions/m12-linear-algebra-budget-rs463.md",
+        "docs/engineering/m12-binary64-conversion-evidence-rs462.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11376,7 +11378,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-ir-replay",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget"
       ],
       "evidence": [],
       "tasks": [
@@ -11414,8 +11417,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS461 streaming moments error budgets reconciled. RS462 targets scalar rational-to-binary64 rounding, exact error reports, typed refusal and atomic explicit matrix conversion. Other approximate families, aliases, Discovery and operational documentation remain pending; no publication.",
-      "refinement": "RS461 first-pass qualified nine dyadic sequences, 27 exact error comparisons, nine checkpoint comparisons and eight refusal controls. RS462 reuses pinned Numerics and IR with repaired Quantities and compares expected IEEE bits, neighboring dyadic errors and matrix loss reports."
+      "readiness": "GREEN in progress; RS462 rational binary64 rounding and loss budgets reconciled. RS463 targets scaled bounded solve, LU, QR and 2x2 spectrum error and refusal contracts. Shared budget vocabulary, aliases, Discovery and operational documentation remain pending; no publication.",
+      "refinement": "RS462 first-pass qualified 20 finite scalar cases, nine typed refusals and four explicit matrix-policy controls. RS463 reuses pinned Numerics and IR with repaired Quantities and independent dyadic reconstruction and residual oracles on a bounded well-conditioned corpus."
     },
     {
       "id": "M12-W02-C01",
