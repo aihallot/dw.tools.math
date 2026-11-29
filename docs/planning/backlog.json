@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.238",
+  "plan_version": "0.1.239",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11311,7 +11311,7 @@
       "title": "Compatibility, budgets and documentation consolidation",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W01-C02"
       ],
@@ -11393,7 +11393,8 @@
         "docs/planning/decisions/m12-exact-replay-verification-rs472.md",
         "docs/planning/decisions/m12-numerical-budget-verification-rs473.md",
         "docs/planning/decisions/m12-alias-discovery-verification-rs474.md",
-        "docs/planning/decisions/m12-compatibility-verification-closure-rs475.md"
+        "docs/planning/decisions/m12-compatibility-verification-closure-rs475.md",
+        "docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11413,15 +11414,19 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-numerical-budgets",
         "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-alias-discovery"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS475/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W01-C03-T1",
           "title": "Compatibility, budgets and documentation consolidation",
           "behavior": "Define shared but operation-specific numerical budgets, refusal and precision vocabulary; update stale operational net10 instructions; qualify stable business-facing names with legacy aliases and consolidate qualification reuse.",
           "test_case": "Historical API and exact golden fingerprints unchanged; explicit approximate error budgets, negative limit/overflow cases, public API diff and scoped documentation/qualification consistency; no global loosened bounds.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS475/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W01-C03-T1-R",
@@ -11445,14 +11450,16 @@
               "id": "M12-W01-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS475/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS471-RS474 independently verified bounded C03 acceptance. RS475 targets native Verification, task and C03 completion. Canonical closure awaits the durable RS475 receipt. Work package closure, M13 API accounting and M11 distribution remain separate.",
-      "refinement": "RS471 verified 16 retained file identities and 329 recorded passing outcomes. RS472 independently recomputed eight rational cases and ten IR digests; RS473 checked 98 numerical errors; RS474 verified six direct forwarding bodies, four admitted Discovery capabilities and three operational documents. No full API, ABI, production replay or publication claim."
+      "readiness": "RS475 durably completed native C03; canonical C03 lifecycle is reconciled. RS476 targets native M12-W01 closure only; canonical work package closure awaits its durable receipt. M12-W02 modernization remains planned.",
+      "refinement": "All three M12-W01 phases have durable closure receipts: RS446 inventory, RS453 benchmark and coverage laboratory, and RS475 bounded compatibility verification. No optimization, full API accounting or package publication is claimed."
     },
     {
       "id": "M12-W02-C01",
