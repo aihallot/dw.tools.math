@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.220",
+  "plan_version": "0.1.221",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11354,12 +11354,16 @@
         "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs",
         "docs/planning/decisions/m12-add-budget-observation-rs457.md",
         "docs/engineering/m12-multiply-budget-evidence-rs456.json",
-        "docs/engineering/ProbeM12AddBudgetBoundary.cs"
+        "docs/engineering/ProbeM12AddBudgetBoundary.cs",
+        "docs/planning/decisions/m12-add-budget-green-rs458.md",
+        "docs/engineering/m12-add-budget-evidence-rs457.json",
+        "docs/engineering/ProbeM12AddBudgetGreen.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12MultiplyBudgetGreen.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11397,8 +11401,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; corrected multiplication evidence delivered and reconciled. RS457 targets read-only Add denominator-boundary observation, including preserved conservative sum refusal. Remaining exact/approximate, replay/API, aliases and documentation obligations are pending; no publication.",
-      "refinement": "RS456 attempt 002 qualified the multiplication repair with twelve tests, 7776 independent comparisons and exactly two current pinned input changes; the original allocated validation failure is preserved. RS457 reconciles GREEN activation and independently observes the separate Add raw denominator boundary on the exact retained corrected Quantities binary. Do not repair Add before its actual observation."
+      "readiness": "GREEN in progress; Add denominator observation reconciled. RS458 targets focused repair qualification with 7776 new addition comparisons and all twelve previous focused tests. Remaining replay/API, approximate budgets, alias and documentation obligations await qualification; no publication.",
+      "refinement": "RS457 first-pass observation confirmed both Add raw denominator defects on the qualified RS456 binary. RS458 targets the minimum repair using the existing RequireWithin check before normalization, preserving the conservative sum policy, prior Multiply repair and typed Int64 controls. Historical and current input identities remain distinct."
     },
     {
       "id": "M12-W02-C01",

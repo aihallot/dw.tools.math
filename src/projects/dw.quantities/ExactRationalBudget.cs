@@ -26,6 +26,7 @@ public static class ExactRationalBudget
         var numerator = first + second;
         RequireWithin(numerator, maxBits);
         var denominator = left.Denominator * right.Denominator;
+        RequireWithin(denominator, maxBits);
         return new ExactRational(numerator, denominator);
     }
 
