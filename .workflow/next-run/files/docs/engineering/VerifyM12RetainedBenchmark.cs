@@ -5,7 +5,8 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-if (args is not ["--check"]) throw new ArgumentException("Expected --check.");
+if (args is ["--check-rational-hot-paths"]){CheckRationalHotPaths();return;}
+if (args is not ["--check"]) throw new ArgumentException("Expected --check or --check-rational-hot-paths.");
 var measurement = Read("docs/engineering/m12-benchmark-measurement-evidence-rs449.json");
 var coverage = Read("docs/engineering/m12-benchmark-coverage-evidence-rs450.json");
 var pin = Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
@@ -234,20 +235,21 @@ static void CheckReceipt(JsonNode ledger,string run,string prefix,int attempt,in
         S(r["executor"]!,"toolVersion")==S(ledger,"executor") && Arr(r,"boundaryViolations").Length==0 &&
         I(r["priorInvocationFailures"]!,"preparationFailureCount")==prep &&
         I(r["priorInvocationFailures"]!,"allocatedAttemptFailureCount")==allocated &&
-        !B(r["priorInvocationFailures"]!,"firstPassSucceeded"),"Durable failure lineage "+run);
+        B(r["priorInvocationFailures"]!,"firstPassSucceeded")== (prep==0 && allocated==0),"Durable failure lineage "+run);
     var v=Arr(r,"validations").Single(x=>S(x,"Id")==S(ledger,"validationId"));
     Need(I(v,"ExitCode")==0 && !B(v,"TimedOut") && !B(v,"Cancelled"),"Validation outcome "+run);
     var markers=S(v,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith(prefix,StringComparison.Ordinal));
     Need(markers.SequenceEqual(Arr(ledger,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"Durable marker projection "+run);
 }
-static void CheckMeasurements(JsonNode m,JsonNode ledger)
+static void CheckMeasurements(JsonNode m,JsonNode ledger,(string Workload,int Operations)[]? workloadPlan=null,string prefix="MATH-RS449")
 {
+    var workloads=workloadPlan??[("exact-rational-product",200),("finite-type7-median",32),("streaming-moments",32)];
     var launches=Arr(m,"launches");
     var startup=Arr(m,"startupTicks").Select(x=>x.GetValue<long>()).ToArray();
     Need(launches.Length==3 && launches.Select(x=>I(x,"launch")).Order().SequenceEqual(Enumerable.Range(0,3)) &&
         startup.Length==3 && startup.All(x=>x>0) && L(m,"startupFrequency")>0 && L(m,"measurementElapsedMilliseconds")<=180000,
         "Launch/startup roster.");
-    var marker="MATH-RS449-STARTUP|ticks="+string.Join(",",startup)+"|frequency="+L(m,"startupFrequency")+"|scope=host-inclusive|PASS";
+    var marker=prefix+"-STARTUP|ticks="+string.Join(",",startup)+"|frequency="+L(m,"startupFrequency")+"|scope=host-inclusive|PASS";
     Need(Arr(ledger,"markers").Any(x=>x.GetValue<string>()==marker),"Startup durable projection.");
     foreach(var launch in launches)
     {
@@ -256,8 +258,8 @@ static void CheckMeasurements(JsonNode m,JsonNode ledger)
             L(memory,"workingSetBytes")>0 && L(memory,"peakWorkingSetBytes")>=L(memory,"workingSetBytes"),"Host/memory observation.");
     }
     var samples=Arr(m,"samples");
-    Need(samples.Length==63 && Arr(m,"summaries").Length==3 && JsonNode.DeepEquals(m["summaries"],ledger["summaries"]),"Sample/summary projection.");
-    foreach(var (workload,ops) in new[]{("exact-rational-product",200),("finite-type7-median",32),("streaming-moments",32)})
+    Need(samples.Length==workloads.Length*21 && Arr(m,"summaries").Length==workloads.Length && JsonNode.DeepEquals(m["summaries"],ledger["summaries"]),"Sample/summary projection.");
+    foreach(var (workload,ops) in workloads)
     {
         var rows=samples.Where(x=>S(x,"Workload")==workload).ToArray();
         Need(rows.Length==21,"Workload sample roster.");
@@ -298,8 +300,62 @@ static bool B(JsonNode n,string key) => n[key]!.GetValue<bool>();
 static string Digest(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
 static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}
 static void Need(bool condition,string label){if(!condition)throw new InvalidDataException("M12 retained verification: "+label);}
-static void Reject(Action action,string label)
+static void Reject(Action action,string label,string prefix="MATH-RS452")
 {
-    try{action();}catch(InvalidDataException){Console.WriteLine("MATH-RS452-NEGATIVE|"+label+"|PASS");return;}
+    try{action();}catch(InvalidDataException){Console.WriteLine(prefix+"-NEGATIVE|"+label+"|PASS");return;}
     throw new InvalidDataException("Negative control accepted: "+label);
+}
+
+static void CheckRationalHotPaths()
+{
+    var ledger=Read("docs/engineering/m12-rational-hot-path-evidence-rs478.json");
+    Need(S(ledger,"sourceResultCommit")=="d40470daa9df75a15d857ea0864e95d2971aab06" && S(ledger,"reportPath")==".aura/workflow/reports/RS478/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs478-rational-hot-path-measurements" &&
+        B(ledger,"firstPass") && S(ledger,"workspace")=="build/artifacts/m12-rational-red-3bc848aee565" &&
+        S(ledger,"reportSha256")=="2d9ba912d9720a3049a2cee1782802f7be7161e31ed7661a9da7dceaa7675fdc","Pinned RS478 receipt projection.");
+    CheckReceipt(ledger,"RS478","MATH-RS478-",1,0,0);
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"measurement-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained report identity.");
+    var report=Read(reportPath);
+    const string protocolPath="docs/engineering/m12-rational-hot-paths-protocol-rs478.json";
+    var protocol=Read(protocolPath);
+    Need(S(report,"sourceCommit")==S(protocol,"sourceCommit") && S(report,"sdk")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"auditEnabled") &&
+        !B(report,"coverageQualified") && !B(report,"performanceImprovementClaimed") && !B(report,"publication"),"Current baseline scope.");
+    Need(Hash(protocolPath)==S(report,"protocolSha256") &&
+        Hash("docs/engineering/ProbeM12BenchmarkMeasurements.cs")==S(report,"driverSha256"),"Protocol and driver identity.");
+    var pin=Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    var snapshotPath=Under(S(pin,"workspace"),"source-snapshot.json");
+    Need(Hash(snapshotPath)==S(pin,"sourceSnapshotSha256"),"Pinned original snapshot.");
+    var originalInputs=Read(snapshotPath)["inputs"]!.AsObject();
+    Need(originalInputs.Count==294,"Original input count.");
+    var expected=originalInputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
+        x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
+        x is "global.json" or "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" ||
+        x.StartsWith("docs/distribution/m5-package-",StringComparison.Ordinal)).Concat(new[]{
+            "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs",
+            "tools/dw.tools.math.benchmarks/packages.lock.json"}).ToHashSet(StringComparer.Ordinal);
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(expected.SetEquals(inputs.Select(x=>x.Key)),"Retained measured input roster.");
+    foreach(var (path,digest) in inputs)
+        Need(Hash(Under(".",path))==digest!.GetValue<string>() && Hash(Under(root,path))==digest.GetValue<string>(),"Retained measured input "+path);
+    var binaries=report["binaryHashes"]!.AsObject();
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"}),"Binary roster.");
+    foreach(var (name,digest) in binaries)
+    {
+        Need(Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+            Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),"Measured binary "+name);
+    }
+    var plan=Arr(protocol,"workloads").Select(x=>(S(x,"id"),I(x,"operationsPerBatch"))).ToArray();
+    Need(plan.Length==8 && plan.Select(x=>x.Item1).Distinct(StringComparer.Ordinal).Count()==8,"Rational protocol workload roster.");
+    CheckMeasurements(report,ledger,plan,"MATH-RS478");
+    var tampered=report.DeepClone().AsObject();
+    tampered["samples"]!.AsArray()[0]!["ElapsedTicks"]=long.MaxValue/4;
+    Reject(()=>CheckMeasurements(tampered,ledger,plan,"MATH-RS478"),"rational-altered-sample","MATH-RS479");
+    bytes[0]^=1;
+    Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),"rational-altered-digest","MATH-RS479");
+    Console.WriteLine("MATH-RS479-RETAINED-RED|workloads=8|samples=168|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
+        "|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS");
 }
