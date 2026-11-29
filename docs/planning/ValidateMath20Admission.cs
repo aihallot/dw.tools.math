@@ -57,6 +57,37 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-financial-naming-baseline"])
+{
+    const string pin465="0df9e6630d71a44314916a53398da06d6b5727da";
+    var report465=Read(".aura/workflow/reports/RS464/attempt-001.json");
+    var proof465=Read(".workflow/runs/RS464/preparation-proof.json");
+    Need(S(report465,"runId")=="RS464" && S(report465,"outcome")=="succeeded" &&
+        (int?)report465["attempt"]==1 && S(report465["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report465["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report465["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report465["boundaryViolations"]!.AsArray().Count==0 &&
+        report465["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof465["payloadCompiled"]==true && (int?)proof465["rehearsedValidationCount"]==10,"RS464 lineage.");
+    Exact(AtBaseline(pin465,".aura/workflow/reports/RS464/attempt-001.json"),report465,"RS464 immutable report.");
+    var expected465=AtBaseline(pin465,"docs/planning/backlog.json");
+    Need(S(expected465,"plan_version")=="0.1.227","RS465 baseline version.");
+    var chunk465=Objects(expected465,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    const string path465="docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md";
+    Need(!Objects(chunk465,"files").Any(x=>x.GetValue<string>()==path465) && File.Exists(path465),"RS465 material.");
+    chunk465["files"]!.AsArray().Add(JsonValue.Create(path465));
+    const string command465="dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline";
+    Need(!Objects(chunk465,"commands").Any(x=>x.GetValue<string>()==command465),"RS465 command baseline.");
+    chunk465["commands"]!.AsArray().Add(JsonValue.Create(command465));
+    chunk465["readiness"]="GREEN in progress; scoped numerical budget vocabulary reconciled. RS465 targets the selected legacy financial API and prospective stable-name baseline; alias implementation, admitted Discovery consistency and operational documentation remain pending; no publication.";
+    chunk465["refinement"]="RS464 first-pass consolidated the scoped budget and refusal vocabulary without production changes. RS465 observes two legacy financial entry types, four method signatures and twelve selected success, refusal and cancellation controls against the pinned Scientific assembly; candidate stable names are not yet implemented.";
+    expected465["plan_version"]="0.1.228";
+    Exact(expected465,Read("docs/planning/backlog.json"),"RS465 canonical reconciliation.");
+    Exact(AtBaseline(pin465,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Exact(AtBaseline(pin465,".agents/skills/dw-tools-math/references/manifest.json"),Read(".agents/skills/dw-tools-math/references/manifest.json"),"No Discovery change.");
+    Console.WriteLine("MATH-RS465-NAMING-RECONCILIATION|GREEN=in-progress|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-numerical-budget-vocabulary"])
 {
     const string pin464="f15a495f7a75f99be4192d76743397bbc3ecd7e9";

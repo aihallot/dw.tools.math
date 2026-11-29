@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.227",
+  "plan_version": "0.1.228",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11370,7 +11370,8 @@
         "docs/planning/decisions/m12-linear-algebra-budget-rs463.md",
         "docs/engineering/m12-binary64-conversion-evidence-rs462.json",
         "docs/planning/decisions/m12-numerical-budget-vocabulary-rs464.md",
-        "docs/engineering/m12-linear-algebra-budget-evidence-rs463.json"
+        "docs/engineering/m12-linear-algebra-budget-evidence-rs463.json",
+        "docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11381,7 +11382,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-ir-replay",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline"
       ],
       "evidence": [],
       "tasks": [
@@ -11419,8 +11421,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS463 bounded linear algebra qualification reconciled and scoped numerical budget, precision and refusal vocabulary consolidated. Alias compatibility, admitted Discovery and operational documentation remain pending; no publication.",
-      "refinement": "RS463 first-pass qualified six solves, six LU reconstructions, six QR reconstructions and orthogonality checks, three spectra, eight typed refusals, three invalid-request exceptions and two explicit threshold controls. RS464 records the exact observed markers and distinguishes runtime policies from finite-corpus error bounds."
+      "readiness": "GREEN in progress; scoped numerical budget vocabulary reconciled. RS465 targets the selected legacy financial API and prospective stable-name baseline; alias implementation, admitted Discovery consistency and operational documentation remain pending; no publication.",
+      "refinement": "RS464 first-pass consolidated the scoped budget and refusal vocabulary without production changes. RS465 observes two legacy financial entry types, four method signatures and twelve selected success, refusal and cancellation controls against the pinned Scientific assembly; candidate stable names are not yet implemented."
     },
     {
       "id": "M12-W02-C01",

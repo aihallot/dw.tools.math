@@ -11,7 +11,8 @@ var irMode = args is ["--check-ir-replay"];
 var streamingMode = args is ["--check-streaming-budget"];
 var conversionMode = args is ["--check-binary64-conversion"];
 var linearMode = args is ["--check-linear-algebra-budget"];
-if (!irMode && !streamingMode && !conversionMode && !linearMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
+var namingMode = args is ["--check-financial-naming-baseline"];
+if (!irMode && !streamingMode && !conversionMode && !linearMode && !namingMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 var repo = Path.GetFullPath(".");
@@ -63,7 +64,8 @@ var irPath=(irMode||conversionMode||linearMode)?PinnedDependency("dw.tools.math.
 var compositionPath=irMode?PinnedDependency("dw.tools.math.composition"):null;
 var statisticsPath=streamingMode?PinnedDependency("dw.tools.math.statistics"):null;
 var numericsPath=(conversionMode||linearMode)?PinnedDependency("dw.tools.math.numerics"):null;
-Need(artifacts.Count==((irMode||conversionMode||linearMode)?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
+var scientificPath=namingMode?PinnedDependency("dw.tools.math.scientific"):null;
+Need(artifacts.Count==((irMode||conversionMode||linearMode)?10:(streamingMode||namingMode)?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
 void CheckInputs()
 {
     foreach(var (path,oldHash) in inputs)
@@ -89,6 +91,17 @@ Need(oldAssembly.FullName==newAssembly.FullName && oldAssembly.GetName().Name=="
     AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
     AssemblyLoadContext.GetLoadContext(newAssembly)==newContext &&
     Hash(oldAssembly.Location)==Text(oldRow,"sha256") && Hash(newAssembly.Location)==Text(current,"dllSha256"),"Loaded identities.");
+if(namingMode)
+{
+    var scientific=newContext.LoadFromAssemblyPath(scientificPath!);
+    Need(AssemblyLoadContext.GetLoadContext(scientific)==newContext && Hash(scientific.Location)==artifacts[scientificPath!],"Pinned Scientific identity.");
+    FinancialNamingBaseline(scientific);
+    CheckInputs();
+    oldContext.Unload();
+    newContext.Unload();
+    Console.WriteLine("MATH-RS465-FINANCIAL-NAMING|legacyTypes=2|methods=4|constants=10|candidateNamesAbsent=2|successes=4|refusals=4|cancellations=4|discoveryIds=4|inputs=294|deltas=2|artifacts=9|rebuild=false|publication=false|PASS");
+    return;
+}
 if(linearMode)
 {
     var ir=newContext.LoadFromAssemblyPath(irPath!);
@@ -769,3 +782,100 @@ static void LinearAlgebraBudget(Assembly numerics)
 static string Text(JsonElement node,string key)=>node.GetProperty(key).GetString() ?? throw new InvalidDataException("Missing "+key);
 static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}
 static void Need(bool condition,string message){if(!condition)throw new InvalidDataException("M12 Quantities compatibility: "+message);}
+
+static void FinancialNamingBaseline(Assembly assembly)
+{
+    const string ns="Dw.Tools.Math.Scientific.";
+    Type T(string name)=>assembly.GetType(ns+name,throwOnError:true)!;
+    var legacy=T("M6W02C04Contract");
+    var dated=T("M6W02C04Boundary64");
+    var outcome=T("FinancialMathOutcome64");
+    var datedOutcome=T("FinancialDatedOutcome64");
+    var dayCount=T("FinancialDayCountConvention64");
+    Need(legacy.IsPublic && legacy.IsAbstract && legacy.IsSealed &&
+        dated.IsPublic && dated.IsAbstract && dated.IsSealed,"Legacy static type identity.");
+    Need(assembly.GetType(ns+"BoundedFinancialMath64",false) is null &&
+        assembly.GetType(ns+"BoundedDatedFinancialMath64",false) is null,"Candidate names already exist.");
+    const string legacyRule="dw-math-m6-w02-c04-effective-period-rate-1";
+    const string datedRule="dw-math-m6-w02-c04-actual-day-finance-boundaries-1";
+    void Constant(Type type,string name,object value)
+    {
+        var field=type.GetField(name,BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly);
+        Need(field is {IsLiteral:true} && Equals(field.GetRawConstantValue(),value),"Legacy constant "+name);
+    }
+    Constant(legacy,"RuleId",legacyRule);
+    Constant(legacy,"MaxPeriods",32);
+    Constant(legacy,"MaxCashflows",16);
+    Constant(legacy,"MinimumAdmittedRate",-0.9d);
+    Constant(legacy,"MaximumAdmittedRate",4d);
+    Constant(legacy,"MaxAbsCashflow",1e6d);
+    Constant(legacy,"MaxAbsPresentValue",1e40d);
+    Constant(dated,"RuleId",datedRule);
+    Constant(dated,"MaxCalendarSpanDays",36500);
+    Constant(dated,"MaxBisectionIterations",96);
+    MethodInfo Method(Type type,string name,Type result,Type[] parameters,string[] names)
+    {
+        var method=type.GetMethod(name,parameters) ?? throw new InvalidDataException("Missing "+name);
+        var actual=method.GetParameters();
+        Need(method.IsPublic && method.IsStatic && method.DeclaringType==type && method.ReturnType==result &&
+            actual.Select(x=>x.Name).SequenceEqual(names,StringComparer.Ordinal) &&
+            actual[^1].IsOptional && actual[^1].ParameterType==typeof(CancellationToken) &&
+            actual.Take(actual.Length-1).All(x=>!x.IsOptional),"Legacy signature "+name);
+        return method;
+    }
+    var discount=Method(legacy,"Discount",outcome,[typeof(double),typeof(double),typeof(int),typeof(CancellationToken)],
+        ["amount","effectiveRate","periods","cancellationToken"]);
+    var solve=Method(legacy,"SolveIrr",outcome,[typeof(double[]),typeof(double),typeof(double),typeof(CancellationToken)],
+        ["cashflows","minRate","maxRate","cancellationToken"]);
+    var discountDated=Method(dated,"DiscountDated",datedOutcome,[typeof(double),typeof(double),typeof(DateOnly),typeof(DateOnly),dayCount,typeof(CancellationToken)],
+        ["amount","effectiveAnnualRate","valuationDate","paymentDate","dayCount","cancellationToken"]);
+    var solveDated=Method(dated,"SolveDatedIrr",datedOutcome,[typeof(double[]),typeof(DateOnly[]),typeof(double),typeof(double),dayCount,typeof(CancellationToken)],
+        ["cashflows","dates","minRate","maxRate","dayCount","cancellationToken"]);
+    Need(legacy.GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly).Length==2 &&
+        dated.GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly).Length==2,"Legacy method roster.");
+    object? P(object o,string property)=>o.GetType().GetProperty(property)!.GetValue(o);
+    var origin=new DateOnly(2025,1,1);
+    var end=origin.AddDays(365);
+    var act365=Enum.Parse(dayCount,"Actual365Fixed");
+    var none=Enum.Parse(dayCount,"Unspecified");
+    var ok=CancellationToken.None;
+    var cancelled=new CancellationToken(true);
+    double[] flows=[-100d,150d];
+    DateOnly[] dates=[origin,end];
+    void Check(MethodInfo method,object?[] arguments,string status,double? value,bool isDated,string tag)
+    {
+        var result=method.Invoke(null,arguments)!;
+        var actual=P(result,"Value");
+        Need(P(result,"Status")?.ToString()==status &&
+            P(result,"Succeeded") is bool succeeded && succeeded==(status=="Success") &&
+            P(result,"ErrorBoundGuaranteed") is false &&
+            P(result,"RuleId")?.ToString()==(isDated?datedRule:legacyRule),"Legacy outcome "+tag);
+        if(value is double expected)
+            Need(actual is double number && BitConverter.DoubleToInt64Bits(number)==BitConverter.DoubleToInt64Bits(expected),"Legacy numeric bits "+tag);
+        else Need(actual is null,"Legacy partial value "+tag);
+        if(isDated)
+        {
+            Need(value.HasValue ? P(result,"ElapsedDays") is int days && days==365 : P(result,"ElapsedDays") is null,"Dated elapsed days "+tag);
+            Need(Equals(P(result,"DayCount"),value.HasValue?arguments[^2]:none),"Dated policy "+tag);
+        }
+        Console.WriteLine("MATH-RS465-LEGACY|case="+tag+"|status="+status+"|PASS");
+    }
+    Check(discount,[120d,0.5d,1,ok],"Success",80d,false,"discount");
+    Check(solve,[flows,0d,1d,ok],"Success",0.5d,false,"irr");
+    Check(discountDated,[120d,0.5d,origin,end,act365,ok],"Success",80d,true,"dated-discount");
+    Check(solveDated,[flows,dates,0d,1d,act365,ok],"Success",0.5d,true,"dated-irr");
+    Check(discount,[120d,0.5d,-1,ok],"InvalidPeriod",null,false,"discount-refusal");
+    Check(solve,[null,0d,1d,ok],"InvalidCashflows",null,false,"irr-refusal");
+    Check(discountDated,[120d,0.5d,origin,end,none,ok],"DayCountRequired",null,true,"dated-discount-refusal");
+    Check(solveDated,[flows,null,0d,1d,act365,ok],"MissingDates",null,true,"dated-irr-refusal");
+    Check(discount,[120d,0.5d,1,cancelled],"Cancelled",null,false,"discount-cancelled");
+    Check(solve,[flows,0d,1d,cancelled],"Cancelled",null,false,"irr-cancelled");
+    Check(discountDated,[120d,0.5d,origin,end,act365,cancelled],"Cancelled",null,true,"dated-discount-cancelled");
+    Check(solveDated,[flows,dates,0d,1d,act365,cancelled],"Cancelled",null,true,"dated-irr-cancelled");
+    using var manifest=JsonDocument.Parse(File.ReadAllText(".agents/skills/dw-tools-math/references/manifest.json"));
+    var caps=manifest.RootElement.GetProperty("capabilities").EnumerateArray().ToArray();
+    Need(caps.Length==4 && caps.Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(
+        new[]{"math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"}) &&
+        caps.All(x=>!Text(x.GetProperty("binding"),"type").StartsWith(ns,StringComparison.Ordinal)) &&
+        manifest.RootElement.GetProperty("brokerCandidateIds").GetArrayLength()==0,"Selected Discovery boundary.");
+}
