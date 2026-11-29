@@ -57,6 +57,109 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-observation-active"])
+{
+    const string resultPin = "ac1066c52d83b86e80c58e0278e800e03eee4021";
+    const string sourcePin = "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+    const string receipt = ".aura/workflow/reports/RS436/attempt-001.json";
+    const string decisionPath = "docs/planning/decisions/m12-source-inventory-and-nuget-reuse-rs437.md";
+    const string rosterPath = "docs/engineering/m12-tracked-source-inventory-rs437.json";
+    var expectedBacklog = AtBaseline(resultPin, "docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.199", "RS436 canonical pin.");
+    var canonicalNodes = Canonical(expectedBacklog).ToArray();
+    var questionNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A");
+    var observationNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(questionNode,"status") == "in_progress" && questionNode["evidence"]!.AsArray().Count == 0 &&
+        S(observationNode,"status") == "planned" && observationNode["evidence"]!.AsArray().Count == 0, "RS436 canonical baseline.");
+    questionNode["status"] = "done";
+    questionNode["evidence"] = new JsonArray(JsonValue.Create(receipt));
+    observationNode["status"] = "ready";
+    var inventory = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01");
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(decisionPath));
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(rosterPath));
+    inventory["refinement"] = "RS436 Question completion is reconciled. RS437 activates Observation and pins the tracked source/project roster, corroborating declared package and test-reference graphs. The shared NuGet metadata reader is a reuse candidate, not yet admitted as a complete API inventory; evaluated inputs, binary identities and independent metadata controls remain pending.";
+    inventory["readiness"] = "RS436 delivered native Question closure and Observation readiness. RS437 projects that durable completion and readiness and activates native Observation; canonical activation awaits its report. Decision remains unstarted.";
+    expectedBacklog["plan_version"] = "0.1.200";
+    Exact(expectedBacklog, Read("docs/planning/backlog.json"), "RS437 canonical delta.");
+    var expectedPlan = AtBaseline(resultPin, ".aura/workflow/plan/project.json");
+    var nativeNodes = Objects(expectedPlan,"milestones").SelectMany(Walk).ToArray();
+    Need(nativeNodes.Length == 949 && S(nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A"),"state") == "done", "Native Question closure.");
+    var activeObservation = nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(activeObservation,"state") == "ready", "Native Observation baseline.");
+    activeObservation["state"] = "in-progress";
+    Exact(expectedPlan, Read(".aura/workflow/plan/project.json"), "Only Observation activation is admitted.");
+    var delivered = Read(receipt);
+    var deliveredProof = Read(".workflow/runs/RS436/preparation-proof.json");
+    var moves = delivered["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered,"runId") == "RS436" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.81" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        (bool?)deliveredProof["payloadCompiled"] == true && (int?)deliveredProof["rehearsedValidationCount"] == 10 &&
+        moves.Count == 2 && S(moves[0]!,"id") == "M12-W01-C01-T1-A" && S(moves[0]!,"beforeState") == "in-progress" &&
+        S(moves[0]!,"afterState") == "done" && (bool?)moves[0]!["completed"] == true &&
+        S(moves[1]!,"id") == "M12-W01-C01-T1-B" && S(moves[1]!,"beforeState") == "not-ready" &&
+        S(moves[1]!,"afterState") == "ready" && (bool?)moves[1]!["completed"] == false, "RS436 durable evidence.");
+    static string GitOutput(params string[] arguments)
+    {
+        using var git = new Process { StartInfo = new ProcessStartInfo
+        {
+            FileName = "git", UseShellExecute = false, RedirectStandardOutput = true,
+            RedirectStandardError = true, StandardOutputEncoding = System.Text.Encoding.UTF8,
+            WorkingDirectory = Directory.GetCurrentDirectory()
+        }};
+        foreach (var argument in arguments) git.StartInfo.ArgumentList.Add(argument);
+        Need(git.Start(), "Git source observation unavailable.");
+        var output = git.StandardOutput.ReadToEndAsync();
+        var errors = git.StandardError.ReadToEndAsync();
+        if (!git.WaitForExit(30000)) { git.Kill(entireProcessTree: true); throw new TimeoutException("Git source observation timed out."); }
+        Need(git.ExitCode == 0, "Git source observation failed: " + errors.GetAwaiter().GetResult());
+        return output.GetAwaiter().GetResult();
+    }
+    static bool Selected(string path)
+    {
+        if (path.StartsWith(".workflow/",StringComparison.Ordinal) || path.StartsWith(".aura/",StringComparison.Ordinal)) return false;
+        if (path.EndsWith(".csproj",StringComparison.Ordinal)) return true;
+        var maintained = path.StartsWith("src/projects/",StringComparison.Ordinal) || path.StartsWith("tests/projects/",StringComparison.Ordinal);
+        return (maintained && (path.EndsWith(".cs",StringComparison.Ordinal) || path.EndsWith("/packages.lock.json",StringComparison.Ordinal))) ||
+            path is "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" or "dw.tools.math.slnx" or "global.json";
+    }
+    var sourceRoster = Read(rosterPath);
+    Need(S(sourceRoster,"sourceCommit") == sourcePin && S(sourceRoster,"corroboratingRemoteCommit") == resultPin &&
+        S(sourceRoster,"status") == "pinned-tree-snapshot", "Source snapshot identity.");
+    var actualBlobs = new Dictionary<string,string>(StringComparer.Ordinal);
+    foreach (var row in GitOutput("ls-tree","-rz","--full-tree",sourcePin).Split('\0',StringSplitOptions.RemoveEmptyEntries))
+    {
+        var separator = row.IndexOf('\t');
+        Need(separator > 0, "Malformed tree row.");
+        var path = row[(separator+1)..];
+        if (!Selected(path)) continue;
+        var header = row[..separator].Split(' ');
+        Need(header.Length == 3 && header[1] == "blob" && actualBlobs.TryAdd(path,header[2]), "Duplicate or unsupported selected Git entry.");
+    }
+    var recordedBlobs = Objects(sourceRoster,"entries").ToDictionary(x => S(x,"path"), x => S(x,"blob"),StringComparer.Ordinal);
+    Need(actualBlobs.Count == 391 && recordedBlobs.Count == 391 && actualBlobs.All(x => recordedBlobs.TryGetValue(x.Key,out var hash) && hash == x.Value), "Exact pinned source roster differs.");
+    Need(!GitOutput("diff","--name-only","-z",sourcePin,"--").Split('\0',StringSplitOptions.RemoveEmptyEntries).Any(Selected),
+        "Tracked source drift from Question pin.");
+    Need(!GitOutput("ls-files","--others","--exclude-standard","-z").Split('\0',StringSplitOptions.RemoveEmptyEntries).Any(Selected),
+        "Unexpected untracked selected source.");
+    var sourcePaths = actualBlobs.Keys.ToArray();
+    Need(sourcePaths.Count(x => x.EndsWith(".csproj",StringComparison.Ordinal)) == 123 &&
+        sourcePaths.Count(x => x.StartsWith("src/projects/",StringComparison.Ordinal) && x.EndsWith(".cs",StringComparison.Ordinal)) == 88 &&
+        sourcePaths.Count(x => x.StartsWith("tests/projects/",StringComparison.Ordinal) && x.EndsWith(".cs",StringComparison.Ordinal)) == 151 &&
+        sourcePaths.Count(x => x.StartsWith("tests/consumers/",StringComparison.Ordinal) && x.EndsWith(".csproj",StringComparison.Ordinal)) == 49 &&
+        sourcePaths.Count(x => x.EndsWith("/packages.lock.json",StringComparison.Ordinal)) == 24, "Source roster cardinalities.");
+    var maintainedProjects = System.Xml.Linq.XDocument.Load("dw.tools.math.slnx").Descendants("Project").Select(x => (string)x.Attribute("Path")!).ToArray();
+    Need(maintainedProjects.Length == 24 && maintainedProjects.Distinct(StringComparer.Ordinal).Count() == 24 &&
+        maintainedProjects.All(x => actualBlobs.ContainsKey(x) && actualBlobs.ContainsKey(Path.GetDirectoryName(x)!.Replace('\\','/') + "/packages.lock.json")), "Maintained source/lock roster.");
+    var provider = sourceRoster["providerCandidate"]!;
+    Need(S(provider,"repository") == "aihallot/dw.tools" && S(provider,"sourceRevision") == "96fbad542ec63e275a9712e44ff1bfcb4bab53f2" &&
+        S(provider,"ownerRecordedVersion") == "20260.20261026.1010" &&
+        (bool?)provider["physicalAvailabilityVerified"] == false && (bool?)provider["binaryParityVerified"] == false &&
+        (bool?)provider["net11ConsumerQualified"] == false && File.Exists(decisionPath), "Reuse disposition must not claim provider admission.");
+    Console.WriteLine("MATH-RS437-M12-SOURCE|trackedBlobs=391|projects=123|maintained=24|sourceCs=88|testCs=151|consumerProjects=49|locks=24|nativeObservation=in-progress|apiObserved=false|PASS");
+    return;
+}
 if (args is ["--m12-question-complete"])
 {
     const string pin = "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";

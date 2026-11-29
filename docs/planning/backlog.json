@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.199",
+  "plan_version": "0.1.200",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11100,7 +11100,9 @@
         "docs/discovery/qualification/GenerateM8MathSkill.cs",
         "docs/planning/decisions/m12-source-api-evidence-inventory-question-rs435.md",
         "docs/planning/decisions/m12-source-api-evidence-inventory-protocol-rs436.md",
-        "docs/engineering/m12-source-api-inventory-protocol-rs436.json"
+        "docs/engineering/m12-source-api-inventory-protocol-rs436.json",
+        "docs/planning/decisions/m12-source-inventory-and-nuget-reuse-rs437.md",
+        "docs/engineering/m12-tracked-source-inventory-rs437.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11123,14 +11125,16 @@
               "id": "M12-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS436/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -11143,8 +11147,8 @@
           ]
         }
       ],
-      "readiness": "RS435 delivered five native Question activation transitions; RS436 reconciles those statuses as in_progress and targets native Question closure and Observation readiness. Canonical closure and Observation readiness await durable RS436 evidence.",
-      "refinement": "RS435 durable activation reconciled. RS436 specifies pinned source, project, metadata and evidence observation with an exact roster, independent negative controls and resource limits. Observation must qualify or reuse the missing metadata reader and gather real evidence before modernization."
+      "readiness": "RS436 delivered native Question closure and Observation readiness. RS437 projects that durable completion and readiness and activates native Observation; canonical activation awaits its report. Decision remains unstarted.",
+      "refinement": "RS436 Question completion is reconciled. RS437 activates Observation and pins the tracked source/project roster, corroborating declared package and test-reference graphs. The shared NuGet metadata reader is a reuse candidate, not yet admitted as a complete API inventory; evaluated inputs, binary identities and independent metadata controls remain pending."
     },
     {
       "id": "M12-W01-C02",
