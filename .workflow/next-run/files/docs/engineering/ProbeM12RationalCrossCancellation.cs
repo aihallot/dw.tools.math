@@ -80,10 +80,10 @@ foreach(var (name,workspace) in new[]{("baseline",baseline),("candidate",candida
 {
     foreach(var (path,digest) in inputs)
     {
-        var target=Under(workspace,path);
-        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-        File.Copy(Under(retained,path),target,overwrite:false);
-        Need(Hash(target)==digest,"Isolated copy "+path);
+        var destination=Under(workspace,path);
+        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        File.Copy(Under(retained,path),destination,overwrite:false);
+        Need(Hash(destination)==digest,"Isolated copy "+path);
     }
     File.WriteAllText(Under(workspace,"Directory.Build.targets"),"<Project />\n");
     if(name=="candidate")File.WriteAllText(Under(workspace,product),candidateSource);
