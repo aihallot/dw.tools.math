@@ -58,6 +58,63 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-quantile-selection-experiment"])
+{
+    const string pin502="9ef84031c5aa2696888c27563ea0d8d490179b2a";
+    const string receipt502=".aura/workflow/reports/RS501/attempt-001.json";
+    var report502=Read(receipt502);
+    Exact(AtBaseline(pin502,receipt502),report502,"Immutable RS501 receipt.");
+    Need(S(report502,"runId")=="RS501" && S(report502,"outcome")=="succeeded" &&
+        (int?)report502["attempt"]==1 && S(report502["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report502["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report502["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report502["boundaryViolations"]!.AsArray().Count==0,"RS501 lineage.");
+    var transitions502=Objects(report502["progress"]!,"transitions").ToArray();
+    Need(transitions502.Length==2 &&
+        transitions502.Any(x=>S(x,"id")=="M12-W02-C02-T1-R" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions502.Any(x=>S(x,"id")=="M12-W02-C02-T1-G" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered RED closure.");
+    Need(Objects(report502["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs501-m12-kernels-red-closure") &&
+        (bool?)Read(".workflow/runs/RS501/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS501/preparation-proof.json")["rehearsedValidationCount"]==10,"RED closure proof.");
+    var expected502=AtBaseline(pin502,"docs/planning/backlog.json");
+    Need(S(expected502,"plan_version")=="0.1.260","Canonical baseline.");
+    var chunk502=Canonical(expected502).Single(x=>S(x,"id")=="M12-W02-C02");
+    var red502=Canonical(expected502).Single(x=>S(x,"id")=="M12-W02-C02-T1-R");
+    var green502=Canonical(expected502).Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    Need(S(red502,"status")=="in_progress" && S(green502,"status")=="planned" &&
+        red502["evidence"]!.AsArray().Count==0 && green502["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    red502["status"]="done";
+    red502["evidence"]!.AsArray().Add(JsonValue.Create(receipt502));
+    green502["status"]="in_progress";
+    foreach(var path502 in new[]{"docs/planning/decisions/m12-quantile-selection-experiment-rs502.md","docs/engineering/ProbeM12KernelExperiment.cs","docs/engineering/fixtures/M12QuantileSelectionCorpus.cs"})
+    {
+        Need(File.Exists(path502) && !Objects(chunk502,"files").Any(x=>x.GetValue<string>()==path502),"New experiment material "+path502);
+        chunk502["files"]!.AsArray().Add(JsonValue.Create(path502));
+    }
+    const string command502="dotnet run --file docs/engineering/ProbeM12KernelExperiment.cs -- --check-quantile-selection";
+    Need(!Objects(chunk502,"commands").Any(x=>x.GetValue<string>()==command502),"New experiment command.");
+    chunk502["commands"]!.AsArray().Add(JsonValue.Create(command502));
+    chunk502["readiness"]="RED done; GREEN in progress. RS502 targets the isolated finite quantile selection experiment using the existing full-sort control and verified kernel input graph. No production delta is admitted.";
+    chunk502["refinement"]="Preserve existing finite validation, exact overloads, interpolation and signed-zero semantics. Compare bounded three-way selection with small-sample/mixed-zero and exhausted-work sort fallbacks against the existing sort on nine workloads; require 1540 independent oracle cases per build, 378 paired samples and predeclared eligibility. Independently verify before integration or rejection.";
+    expected502["plan_version"]="0.1.261";
+    Exact(expected502,Read("docs/planning/backlog.json"),"Canonical GREEN activation only.");
+    var native502=AtBaseline(pin502,".aura/workflow/plan/project.json");
+    var nodes502=Objects(native502,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes502.Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"state")=="done","Native RED baseline.");
+    var nativeGreen502=nodes502.Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    Need(S(nativeGreen502,"state")=="ready","Native GREEN baseline.");
+    nativeGreen502["state"]="in-progress";
+    Exact(native502,Read(".aura/workflow/plan/project.json"),"Only GREEN activation admitted.");
+    foreach(var path502 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "src/projects/dw.tools.math.numerics/NumericalMatrices.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/packages.lock.json",
+        "docs/engineering/ProbeM12BenchmarkMeasurements.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-quantile-protocol-rs495.json","docs/engineering/m12-numerical-kernels-evidence-rs499.json"})
+        Need(AtBaselineText(pin502,path502).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path502).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path502);
+    Console.WriteLine("MATH-RS502-QUANTILE-GREEN-ACTIVATION|nativeRed=done|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-kernels-red-closure"])
 {
     const string pin501="588544a335975d7a223e65fe165eca479f036469";
