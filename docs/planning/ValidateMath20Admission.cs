@@ -57,6 +57,57 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-financial-aliases"])
+{
+    const string pin466="cc289ed2de99f916542b34a4683124230ff536c2";
+    const string reportPath466=".aura/workflow/reports/RS465/attempt-001.json";
+    var report466=Read(reportPath466);
+    var proof466=Read(".workflow/runs/RS465/preparation-proof.json");
+    Need(S(report466,"runId")=="RS465" && S(report466,"outcome")=="succeeded" &&
+        (int?)report466["attempt"]==1 && S(report466["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report466["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report466["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report466["boundaryViolations"]!.AsArray().Count==0 &&
+        report466["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof466["payloadCompiled"]==true && (int?)proof466["rehearsedValidationCount"]==10,"RS465 lineage.");
+    Exact(AtBaseline(pin466,reportPath466),report466,"RS465 immutable report.");
+    var focused466=Objects(report466,"validations").Single(x=>S(x,"Id")=="math-rs465-financial-naming-focused");
+    Need((int?)focused466["ExitCode"]==0 && (bool?)focused466["TimedOut"]==false &&
+        (bool?)focused466["Cancelled"]==false,"RS465 focused success.");
+    var markers466=S(focused466,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS465-",StringComparison.Ordinal)).ToArray();
+    var ledger466=Read("docs/engineering/m12-financial-naming-evidence-rs465.json");
+    Need(S(ledger466,"sourceResultCommit")==pin466 && S(ledger466,"reportPath")==reportPath466 &&
+        S(ledger466,"validationId")=="math-rs465-financial-naming-focused" &&
+        S(ledger466,"executor")=="0.1.82" && (int?)ledger466["attempt"]==1 && (bool?)ledger466["firstPass"]==true &&
+        markers466.Length==13 && markers466.SequenceEqual(Objects(ledger466,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        markers466.All(x=>x.EndsWith("|PASS",StringComparison.Ordinal)) &&
+        markers466[^1]=="MATH-RS465-FINANCIAL-NAMING|legacyTypes=2|methods=4|constants=10|candidateNamesAbsent=2|successes=4|refusals=4|cancellations=4|discoveryIds=4|inputs=294|deltas=2|artifacts=9|rebuild=false|publication=false|PASS" &&
+        (int?)ledger466["legacyTypes"]==2 && (int?)ledger466["methods"]==4 && (int?)ledger466["constants"]==10 &&
+        (int?)ledger466["candidateNamesAbsent"]==2 && (int?)ledger466["successes"]==4 &&
+        (int?)ledger466["refusals"]==4 && (int?)ledger466["cancellations"]==4 &&
+        (int?)ledger466["discoveryIds"]==4 && (int?)ledger466["inputs"]==294 && (int?)ledger466["deltas"]==2 &&
+        (int?)ledger466["artifacts"]==9 && (bool?)ledger466["rebuild"]==false && (bool?)ledger466["publication"]==false,"RS465 exact ledger.");
+    var expected466=AtBaseline(pin466,"docs/planning/backlog.json");
+    Need(S(expected466,"plan_version")=="0.1.228","RS466 baseline version.");
+    var chunk466=Objects(expected466,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path466 in new[]{"src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs","tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs","docs/engineering/ProbeM12FinancialAliases.cs","docs/planning/decisions/m12-financial-aliases-rs466.md","docs/engineering/m12-financial-naming-evidence-rs465.json"})
+    {
+        Need(!Objects(chunk466,"files").Any(x=>x.GetValue<string>()==path466) && File.Exists(path466),"RS466 material.");
+        chunk466["files"]!.AsArray().Add(JsonValue.Create(path466));
+    }
+    const string command466="dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check";
+    Need(!Objects(chunk466,"commands").Any(x=>x.GetValue<string>()==command466),"RS466 command baseline.");
+    chunk466["commands"]!.AsArray().Add(JsonValue.Create(command466));
+    chunk466["readiness"]="GREEN in progress; RS465 historical financial API naming baseline reconciled. RS466 targets additive developer-facing financial aliases and scoped legacy compatibility; further alias review, admitted Discovery consistency and operational documentation remain pending; no publication.";
+    chunk466["refinement"]="RS465 first-pass qualified two historical entry types, four methods, ten constants and twelve outcome controls. RS466 adds two forwarding entry types and four methods, with isolated audited build, retained Scientific public member comparison and 160 focused tests.";
+    expected466["plan_version"]="0.1.229";
+    Exact(expected466,Read("docs/planning/backlog.json"),"RS466 canonical reconciliation.");
+    Exact(AtBaseline(pin466,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Exact(AtBaseline(pin466,".agents/skills/dw-tools-math/references/manifest.json"),Read(".agents/skills/dw-tools-math/references/manifest.json"),"No Discovery change.");
+    Console.WriteLine("MATH-RS466-ALIAS-RECONCILIATION|priorMarkers=13|GREEN=in-progress|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-financial-naming-baseline"])
 {
     const string pin465="0df9e6630d71a44314916a53398da06d6b5727da";

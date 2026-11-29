@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.228",
+  "plan_version": "0.1.229",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11371,7 +11371,12 @@
         "docs/engineering/m12-binary64-conversion-evidence-rs462.json",
         "docs/planning/decisions/m12-numerical-budget-vocabulary-rs464.md",
         "docs/engineering/m12-linear-algebra-budget-evidence-rs463.json",
-        "docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md"
+        "docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md",
+        "src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs",
+        "tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs",
+        "docs/engineering/ProbeM12FinancialAliases.cs",
+        "docs/planning/decisions/m12-financial-aliases-rs466.md",
+        "docs/engineering/m12-financial-naming-evidence-rs465.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11383,7 +11388,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline",
+        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11421,8 +11427,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; scoped numerical budget vocabulary reconciled. RS465 targets the selected legacy financial API and prospective stable-name baseline; alias implementation, admitted Discovery consistency and operational documentation remain pending; no publication.",
-      "refinement": "RS464 first-pass consolidated the scoped budget and refusal vocabulary without production changes. RS465 observes two legacy financial entry types, four method signatures and twelve selected success, refusal and cancellation controls against the pinned Scientific assembly; candidate stable names are not yet implemented."
+      "readiness": "GREEN in progress; RS465 historical financial API naming baseline reconciled. RS466 targets additive developer-facing financial aliases and scoped legacy compatibility; further alias review, admitted Discovery consistency and operational documentation remain pending; no publication.",
+      "refinement": "RS465 first-pass qualified two historical entry types, four methods, ten constants and twelve outcome controls. RS466 adds two forwarding entry types and four methods, with isolated audited build, retained Scientific public member comparison and 160 focused tests."
     },
     {
       "id": "M12-W02-C01",
