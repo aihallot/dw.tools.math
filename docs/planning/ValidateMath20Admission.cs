@@ -57,6 +57,52 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-rational-hot-path-red-baseline"])
+{
+    const string pin478="d3c0f9c6ceb5677a8664dbb54159941edb5e869b";
+    const string receipt478=".aura/workflow/reports/RS477/attempt-001.json";
+    var report478=Read(receipt478);
+    Exact(AtBaseline(pin478,receipt478),report478,"Immutable RS477 receipt.");
+    Need(S(report478,"runId")=="RS477" && S(report478,"outcome")=="succeeded" &&
+        (int?)report478["attempt"]==1 && S(report478["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report478["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report478["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report478["boundaryViolations"]!.AsArray().Count==0 &&
+        S(report478["preparationValidationEvidence"]!,"mode")=="reused" &&
+        Objects(report478["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs477-m12-modernization-red-readiness")==1,
+        "RS477 readiness lineage.");
+    var expected478=AtBaseline(pin478,"docs/planning/backlog.json");
+    Need(S(expected478,"plan_version")=="0.1.240","Canonical baseline.");
+    var canonical478=Canonical(expected478).ToArray();
+    foreach(var id478 in new[]{"M12-W02","M12-W02-C01","M12-W02-C01-T1","M12-W02-C01-T1-R"})
+    {
+        var node478=canonical478.Single(x=>S(x,"id")==id478);
+        Need(S(node478,"status")=="planned" && node478["evidence"]!.AsArray().Count==0,"Canonical activation baseline "+id478);
+        node478["status"]="in_progress";
+    }
+    var chunk478=canonical478.Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path478 in new[]{"docs/planning/decisions/m12-rational-hot-path-red-baseline-rs478.md","docs/engineering/m12-rational-hot-paths-protocol-rs478.json","docs/engineering/ProbeM12BenchmarkMeasurements.cs","tools/dw.tools.math.benchmarks/Program.cs"})
+    {
+        Need(File.Exists(path478),"Baseline material "+path478);
+        chunk478["files"]!.AsArray().Add(JsonValue.Create(path478));
+    }
+    chunk478["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths"));
+    chunk478["readiness"]="M12-W02 and C01 RED activated. RS478 targets a measured current net11 baseline with eight workloads, independent exact and refusal oracles, three process launches and retained raw observations. No production optimization is admitted yet.";
+    chunk478["refinement"]="Reuse the M12 benchmark laboratory and RS343 integrated span parsing. Observe small and long rational multiplication, comparison, decimal/fraction/mixed parsing and raw budget refusals; select changes only after durable measured evidence.";
+    expected478["plan_version"]="0.1.241";
+    Exact(expected478,Read("docs/planning/backlog.json"),"Canonical RED activation only.");
+    var native478=AtBaseline(pin478,".aura/workflow/plan/project.json");
+    var nodes478=Objects(native478,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id478 in new[]{"M12-W02","M12-W02-C01","M12-W02-C01-T1","M12-W02-C01-T1-R"})
+    {
+        var node478=nodes478.Single(x=>S(x,"id")==id478);
+        Need(S(node478,"state")=="ready","Native activation baseline "+id478);
+        node478["state"]="in-progress";
+    }
+    Exact(native478,Read(".aura/workflow/plan/project.json"),"Only native first RED activation.");
+    Console.WriteLine("MATH-RS478-RATIONAL-RED-ACTIVATION|nativeRed=in-progress|optimization=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-modernization-red-readiness"])
 {
     const string pin477="346f9f1ad1cb25e6d3a6d2fcaa5c84eec0282271";

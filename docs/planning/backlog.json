@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.240",
+  "plan_version": "0.1.241",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -933,7 +933,7 @@
       "id": "M12-W02",
       "release": "M12",
       "title": "Evidence-driven modernization",
-      "status": "planned",
+      "status": "in_progress",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -11471,7 +11471,7 @@
       "title": "Exact rational and parsing hot paths",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M12-W01-C03"
       ],
@@ -11502,9 +11502,15 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m12-modernization-red-readiness-rs477.md"
+        "docs/planning/decisions/m12-modernization-red-readiness-rs477.md",
+        "docs/planning/decisions/m12-rational-hot-path-red-baseline-rs478.md",
+        "docs/engineering/m12-rational-hot-paths-protocol-rs478.json",
+        "docs/engineering/ProbeM12BenchmarkMeasurements.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -11512,14 +11518,14 @@
           "title": "Exact rational and parsing hot paths",
           "behavior": "Measure BigInteger reduction-before-multiplication, comparison, long parsing, conversions and Span/TryParsePartial options; reuse RS343 and preserve exact binary64 error accounting.",
           "test_case": "Independent rational and round-trip oracles, pathological length and allocation benchmarks, exact legacy error/replay equality; admit only justified changes.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W02-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11539,8 +11545,8 @@
           ]
         }
       ],
-      "readiness": "M12-W01 has durable closure. RS477 targets native W02 and C01 RED readiness; canonical W02 lifecycle remains planned until reconciled. Begin with a bounded read-only exact rational and parsing baseline; no production delta is yet admitted.",
-      "refinement": "Reuse the integrated RS343 span parsing delta rather than reintroducing it. Inspect ExactRational arithmetic, comparison and invariant parsing, and ExactRationalBudget raw-intermediate rules; measure current net11 allocation and timing on fixed small and long operands with independent exact and refusal oracles before selecting a change."
+      "readiness": "M12-W02 and C01 RED activated. RS478 targets a measured current net11 baseline with eight workloads, independent exact and refusal oracles, three process launches and retained raw observations. No production optimization is admitted yet.",
+      "refinement": "Reuse the M12 benchmark laboratory and RS343 integrated span parsing. Observe small and long rational multiplication, comparison, decimal/fraction/mixed parsing and raw budget refusals; select changes only after durable measured evidence."
     },
     {
       "id": "M12-W02-C02",
