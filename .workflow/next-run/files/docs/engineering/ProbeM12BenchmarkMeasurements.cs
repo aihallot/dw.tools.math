@@ -3,10 +3,11 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
 
-if (args is not ["--check"]) throw new ArgumentException("Expected --check.");
+var hotPaths=args is ["--check-rational-hot-paths"];
+if (!hotPaths && args is not ["--check"]) throw new ArgumentException("Expected --check or --check-rational-hot-paths.");
 const string tool = "tools/dw.tools.math.benchmarks";
 const string projectRelative = "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj";
-const string protocolRelative = "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json";
+var protocolRelative=hotPaths?"docs/engineering/m12-rational-hot-paths-protocol-rs478.json":"docs/engineering/m12-benchmark-laboratory-protocol-rs445.json";
 var repo = Path.GetFullPath(".");
 using var pinDocument = JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-pinned-assembly-evidence-rs440.json"));
 var pin = pinDocument.RootElement;
@@ -21,10 +22,24 @@ var inputs = snapshot.RootElement.GetProperty("inputs").EnumerateObject()
     .ToDictionary(x => x.Name, x => x.Value.GetString()!, StringComparer.Ordinal);
 Need(inputs.Count == 294 && inputs.Keys.All(x => !Path.IsPathRooted(x) &&
     !x.Split('/').Any(p => p is "" or "." or "..")),"Pinned input roster.");
+var expectedCurrent=new Dictionary<string,string>(inputs,StringComparer.Ordinal);
+if(hotPaths)
+{
+    using var deltaDocument=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-add-budget-evidence-rs458.json"));
+    var deltas=deltaDocument.RootElement.GetProperty("sourceDeltas").EnumerateArray().ToArray();
+    Need(deltas.Length==2 && deltas.Select(x=>Text(x,"path")).ToHashSet(StringComparer.Ordinal).SetEquals(
+        ["src/projects/dw.quantities/ExactRationalBudget.cs","tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"]),"Admitted current delta roster.");
+    foreach(var delta in deltas)
+    {
+        var path=Text(delta,"path");
+        Need(inputs[path]==Text(delta,"oldSha256"),"Historical delta baseline.");
+        expectedCurrent[path]=Text(delta,"currentSha256");
+    }
+}
 void CheckOriginalInputs()
 {
-    Need(inputs.All(x => Hash(Path.Combine(repo,x.Key)) == x.Value &&
-        Hash(Path.Combine(retained,x.Key)) == x.Value),"Original source/lock drift.");
+    Need(inputs.All(x => Hash(Path.Combine(repo,x.Key)) == expectedCurrent[x.Key] &&
+        Hash(Path.Combine(retained,x.Key)) == x.Value),"Original/current source/lock drift.");
 }
 CheckOriginalInputs();
 using var protocol = JsonDocument.Parse(File.ReadAllText(protocolRelative));
@@ -36,9 +51,20 @@ Need(recipe.GetProperty("processLaunches").GetInt32() == 3 &&
     recipe.GetProperty("maxSingleProcessSeconds").GetInt32() == 90,"Measurement protocol differs.");
 var workloadCounts = protocol.RootElement.GetProperty("workloads").EnumerateArray().ToDictionary(
     x => Text(x,"id"), x => x.GetProperty("operationsPerBatch").GetInt32(), StringComparer.Ordinal);
-Need(workloadCounts.Count == 3 && workloadCounts["exact-rational-product"] == 200 &&
+if(hotPaths)
+{
+    Need(Text(protocol.RootElement,"sourceCommit")=="d3c0f9c6ceb5677a8664dbb54159941edb5e869b" && workloadCounts.Count==8 &&
+        new Dictionary<string,int>(StringComparer.Ordinal){["rational-product-small"]=2000,["rational-product-cross-cancel"]=128,["rational-product-long"]=128,["rational-compare-long"]=256,["rational-parse-small"]=1024,["rational-parse-decimal-long"]=64,["rational-parse-fraction-long"]=64,["rational-parse-mixed-long"]=64}
+            .All(x=>workloadCounts.TryGetValue(x.Key,out var count) && count==x.Value),"Rational workload roster.");
+}
+else Need(workloadCounts.Count == 3 && workloadCounts["exact-rational-product"] == 200 &&
     workloadCounts["finite-type7-median"] == 32 && workloadCounts["streaming-moments"] == 32,"Workload roster.");
-var root = Path.Combine(repo,"build","artifacts","m12-benchmark-green-"+Guid.NewGuid().ToString("N")[..12]);
+var sampleCount=workloadCounts.Count*7;
+var selfMarker=hotPaths?"MATH-RATIONAL-HOT-SELFTEST|workloads=8|additionalExactCases=6|negativeControls=11|PASS":
+    "MATH-BENCH-SELFTEST|oracles=3|negativeControls=5|PASS";
+var measureMarker=hotPaths?"MATH-RATIONAL-HOT-MEASURE|workloads=8|warmupBatches=3|measuredBatches=7|samples=56|PASS":
+    "MATH-BENCH-MEASURE|workloads=3|warmupBatches=3|measuredBatches=7|samples=21|PASS";
+var root = Path.Combine(repo,"build","artifacts",(hotPaths?"m12-rational-red-":"m12-benchmark-green-")+Guid.NewGuid().ToString("N")[..12]);
 Directory.CreateDirectory(root);
 var selected = inputs.Keys.Where(x => x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
     x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
@@ -92,14 +118,14 @@ int RemainingTimeout()
     Need(remaining > 0,"Aggregate measurement time budget exceeded.");
     return (int)global::System.Math.Min(90000,remaining);
 }
-var self = Run(root,root,RemainingTimeout(),toolDll,"--self-test").Output;
-Need(self.Contains("MATH-BENCH-SELFTEST|oracles=3|negativeControls=5|PASS",StringComparison.Ordinal),"Self-test evidence.");
+var self = Run(root,root,RemainingTimeout(),toolDll,hotPaths?"--self-test-rational-hot-paths":"--self-test").Output;
+Need(self.Contains(selfMarker,StringComparison.Ordinal),"Self-test evidence.");
 var launches = new List<object>();
 var samples = new List<Sample>();
 var startups = new List<long>();
 for (var launch = 0; launch < 3; launch++)
 {
-    var measured = Run(root,root,RemainingTimeout(),toolDll,"--measure");
+    var measured = Run(root,root,RemainingTimeout(),toolDll,hotPaths?"--measure-rational-hot-paths":"--measure");
     var host = SingleJson(measured.Output,"MATH-BENCH-HOST|");
     var memory = SingleJson(measured.Output,"MATH-BENCH-MEMORY|");
     Need(host.GetProperty("stopwatchFrequency").GetInt64() > 0 &&
@@ -107,10 +133,10 @@ for (var launch = 0; launch < 3; launch++)
         !string.IsNullOrWhiteSpace(Text(host,"cpu")) &&
         memory.GetProperty("workingSetBytes").GetInt64() > 0 &&
         memory.GetProperty("peakWorkingSetBytes").GetInt64() >= memory.GetProperty("workingSetBytes").GetInt64(),"Host or memory evidence.");
-    Need(measured.Output.Contains("MATH-BENCH-SELFTEST|oracles=3|negativeControls=5|PASS",StringComparison.Ordinal) &&
-        measured.Output.Contains("MATH-BENCH-MEASURE|workloads=3|warmupBatches=3|measuredBatches=7|samples=21|PASS",StringComparison.Ordinal),"Measurement marker.");
+    Need(measured.Output.Contains(selfMarker,StringComparison.Ordinal) &&
+        measured.Output.Contains(measureMarker,StringComparison.Ordinal),"Measurement marker.");
     var rows = ReadRows(measured.Output,"MATH-BENCH-SAMPLE|").ToArray();
-    Need(rows.Length == 21,"Sample count.");
+    Need(rows.Length == sampleCount,"Sample count.");
     foreach (var workload in workloadCounts.Keys)
     {
         var group = rows.Where(x => Text(x,"workload") == workload).ToArray();
@@ -131,7 +157,7 @@ for (var launch = 0; launch < 3; launch++)
     Need(startup.Output.Trim() == "MATH-BENCH-STARTUP|PASS" && startup.ElapsedTicks > 0,"Startup witness.");
     startups.Add(startup.ElapsedTicks);
 }
-Need(measurementClock.ElapsedMilliseconds <= 180000 && samples.Count == 63 && startups.Count == 3,"Measurement total budget/roster.");
+Need(measurementClock.ElapsedMilliseconds <= 180000 && samples.Count == sampleCount*3 && startups.Count == 3,"Measurement total budget/roster.");
 CheckOriginalInputs();
 Need(copied.All(x => Hash(Path.Combine(repo,x.Key)) == x.Value && Hash(Path.Combine(root,x.Key)) == x.Value),
     "Source, project or lock drift.");
@@ -149,7 +175,7 @@ var summaries = workloadCounts.Keys.Select(workload =>
 }).ToArray();
 var report = new
 {
-    schemaVersion=1, sourceCommit=Text(pin,"sourceCommit"), sdk, tfm="net11.0", configuration="Release",
+    schemaVersion=1, sourceCommit=hotPaths?Text(protocol.RootElement,"sourceCommit"):Text(pin,"sourceCommit"), sdk, tfm="net11.0", configuration="Release",
     protocolSha256=Hash(protocolRelative), driverSha256=Hash("docs/engineering/ProbeM12BenchmarkMeasurements.cs"),
     inputHashes=copied, binaryHashes=binaries, launches, samples, summaries,
     startupTicks=startups, startupFrequency=Stopwatch.Frequency,
@@ -161,11 +187,12 @@ var bytes = JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions
 Need(bytes.Length <= 1_048_576,"Report size budget.");
 var reportPath = Path.Combine(root,"measurement-report.json");
 File.WriteAllBytes(reportPath,bytes);
-foreach (var summary in summaries) Console.WriteLine("MATH-RS449-WORKLOAD|" + JsonSerializer.Serialize(summary));
-Console.WriteLine("MATH-RS449-STARTUP|ticks="+string.Join(",",startups)+"|frequency="+Stopwatch.Frequency+"|scope=host-inclusive|PASS");
-Console.WriteLine("MATH-RS449-MEASUREMENTS|workspace="+Path.GetRelativePath(repo,root).Replace('\\','/')+
+var prefix=hotPaths?"MATH-RS478":"MATH-RS449";
+foreach (var summary in summaries) Console.WriteLine(prefix+"-WORKLOAD|" + JsonSerializer.Serialize(summary));
+Console.WriteLine(prefix+"-STARTUP|ticks="+string.Join(",",startups)+"|frequency="+Stopwatch.Frequency+"|scope=host-inclusive|PASS");
+Console.WriteLine(prefix+"-MEASUREMENTS|workspace="+Path.GetRelativePath(repo,root).Replace('\\','/')+
     "|reportSha256="+Hash(reportPath)+"|reportBytes="+bytes.Length+"|sdk="+sdk+
-    "|workloads=3|launches=3|samples=63|startupSamples=3|audit=true|coverageQualified=false|publication=false|PASS");
+    "|workloads="+workloadCounts.Count+"|launches=3|samples="+samples.Count+"|startupSamples=3|audit=true|coverageQualified=false|publication=false|PASS");
 
 static IEnumerable<JsonElement> ReadRows(string output,string prefix) =>
     output.Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x => x.TrimEnd('\r'))
