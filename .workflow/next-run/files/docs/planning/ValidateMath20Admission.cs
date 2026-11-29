@@ -57,6 +57,75 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-add-budget-green"])
+{
+    const string pin458="4291af47616dde17cfcf83507faad4c81297289f";
+    var report458=Read(".aura/workflow/reports/RS457/attempt-001.json");
+    var proof458=Read(".workflow/runs/RS457/preparation-proof.json");
+    Need(S(report458,"runId")=="RS457" && S(report458,"outcome")=="succeeded" &&
+        (int?)report458["attempt"]==1 && S(report458["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report458["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report458["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report458["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof458["payloadCompiled"]==true && (int?)proof458["rehearsedValidationCount"]==10 &&
+        report458["progress"]!["transitions"]!.AsArray().Count==0,"RS457 observation lineage.");
+    var focused458=Objects(report458,"validations").Single(x=>S(x,"Id")=="math-rs457-add-budget-focused");
+    Need((int?)focused458["ExitCode"]==0 && (bool?)focused458["TimedOut"]==false &&
+        (bool?)focused458["Cancelled"]==false,"RS457 focused success.");
+    var markers458=S(focused458,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS457-",StringComparison.Ordinal)).ToArray();
+    var ledger458=Read("docs/engineering/m12-add-budget-evidence-rs457.json");
+    Need(S(ledger458,"sourceResultCommit")==pin458 && S(ledger458,"reportPath")==".aura/workflow/reports/RS457/attempt-001.json" &&
+        S(ledger458,"validationId")=="math-rs457-add-budget-focused" &&
+        markers458.Length==3 && markers458.SequenceEqual(Objects(ledger458,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),
+        "Exact addition evidence projection.");
+    Need(markers458[0]=="MATH-RS457-ADD-GAP|left=1/7|right=1/5|budget=5|rawDenominator=35|result=12/35|expected=refusal|observed=accepted|PASS" &&
+        markers458[1]=="MATH-RS457-ADD-GAP|left=1/7|right=1/7|budget=5|rawDenominator=49|result=2/7|expected=refusal|observed=accepted|PASS" &&
+        markers458[2]=="MATH-RS457-ADD-OBSERVATION|gaps=2|addPositive=3|addRefusals=4|multiplyControls=2|historicalInputs=294|currentChanges=2|artifactHashes=12|dllSha256=dfc2cb6708cec8299d7fa36f409eebef17b91c101e34bd322418fe59465738e8|rebuild=false|sourceMutation=false|publication=false|PASS",
+        "Exact observed denominator gaps.");
+    Need((int?)ledger458["gaps"]==2 && (bool?)ledger458["repairQualified"]==false &&
+        (bool?)ledger458["sourceMutation"]==false && (bool?)ledger458["publication"]==false,"Observation boundary.");
+    static JsonArray Strings458(params string[] values)=>new JsonArray(values.Select(x=>(JsonNode?)JsonValue.Create(x)).ToArray());
+    var doc=AtBaseline(pin458,"docs/planning/backlog.json");
+    var c458=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
+    var task458=c458["tasks"]!.AsArray().Single()!;
+    var green458=task458["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-G")!;
+    bool target458=(string?)doc["plan_version"]=="0.1.221";
+    if(!target458 && (string?)doc["plan_version"]!="0.1.220") throw new InvalidOperationException("RS458 canonical version.");
+    if((string?)c458["status"]!="in_progress" || (string?)task458["status"]!="in_progress" ||
+        (string?)green458["status"]!="in_progress" || green458["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS458 lifecycle baseline.");
+    var prior458=c458["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var additions458=new[]{"docs/planning/decisions/m12-add-budget-green-rs458.md","docs/engineering/m12-add-budget-evidence-rs457.json","docs/engineering/ProbeM12AddBudgetGreen.cs"};
+    var commands458=c458["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(target458)
+    {
+        if(additions458.Any(x=>prior458.Count(y=>y==x)!=1) || commands458.Count(x=>x=="dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check")!=1 ||
+            (string?)c458["refinement"]!="RS457 first-pass observation confirmed both Add raw denominator defects on the qualified RS456 binary. RS458 targets the minimum repair using the existing RequireWithin check before normalization, preserving the conservative sum policy, prior Multiply repair and typed Int64 controls. Historical and current input identities remain distinct." || (string?)c458["readiness"]!="GREEN in progress; Add denominator observation reconciled. RS458 targets focused repair qualification with 7776 new addition comparisons and all twelve previous focused tests. Remaining replay/API, approximate budgets, alias and documentation obligations await qualification; no publication.")
+            throw new InvalidOperationException("RS458 canonical target.");
+    }
+    else
+    {
+        if(additions458.Any(x=>prior458.Contains(x,StringComparer.Ordinal)) || commands458.Contains("dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check",StringComparer.Ordinal))
+            throw new InvalidOperationException("RS458 unexpected preexisting material.");
+        c458["files"]=Strings458(prior458.Concat(additions458).ToArray());
+        c458["commands"]=Strings458(commands458.Append("dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check").ToArray());
+        c458["refinement"]="RS457 first-pass observation confirmed both Add raw denominator defects on the qualified RS456 binary. RS458 targets the minimum repair using the existing RequireWithin check before normalization, preserving the conservative sum policy, prior Multiply repair and typed Int64 controls. Historical and current input identities remain distinct.";
+        c458["readiness"]="GREEN in progress; Add denominator observation reconciled. RS458 targets focused repair qualification with 7776 new addition comparisons and all twelve previous focused tests. Remaining replay/API, approximate budgets, alias and documentation obligations await qualification; no publication.";
+        doc["plan_version"]="0.1.221";
+    }
+    Exact(doc,Read("docs/planning/backlog.json"),"RS458 canonical reconciliation.");
+    var native458=AtBaseline(pin458,".aura/workflow/plan/project.json");
+    var nodes458=Objects(native458,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes458.Length==949 && S(nodes458.Single(x=>S(x,"id")=="M12-W01-C03-T1-G"),"state")=="in-progress" &&
+        S(nodes458.Single(x=>S(x,"id")=="M12-W01-C03-T1-R"),"state")=="done" &&
+        S(nodes458.Single(x=>S(x,"id")=="M12-W01-C03-T1-V"),"state")=="not-ready","Native GREEN boundary.");
+    Exact(native458,Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Need(S(Canonical(doc).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 gate.");
+    foreach(var path458 in new[]{"docs/planning/decisions/m12-add-budget-green-rs458.md","docs/engineering/m12-add-budget-evidence-rs457.json","docs/engineering/ProbeM12AddBudgetGreen.cs","src/projects/dw.quantities/ExactRationalBudget.cs","tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"}) Need(File.Exists(path458),"Missing GREEN material.");
+    Console.WriteLine("MATH-RS458-GREEN-RECONCILIATION|GREEN=in-progress|addGaps=2|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-add-budget-observation"])
 {
     const string pin457="c5841bc8e10b1f90ec99ff7bef48c172cffd2220";
