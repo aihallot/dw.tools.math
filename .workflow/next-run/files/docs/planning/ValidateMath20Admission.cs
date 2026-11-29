@@ -57,6 +57,41 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-binary64-decode-eligibility"])
+{
+    const string pin487="e5955f882094763542189765d32269a0b5fe0021";
+    const string receipt487=".aura/workflow/reports/RS486/attempt-001.json";
+    var report487=Read(receipt487);
+    Exact(AtBaseline(pin487,receipt487),report487,"Immutable RS486 receipt.");
+    Need(S(report487,"runId")=="RS486" && S(report487,"outcome")=="succeeded" &&
+        (int?)report487["attempt"]==1 && S(report487["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report487["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report487["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report487["boundaryViolations"]!.AsArray().Count==0,"RS486 lineage.");
+    var result487=Objects(report487,"validations").Single(x=>S(x,"Id")=="math-rs486-binary64-decode-paired");
+    Need((int?)result487["ExitCode"]==0 && S(result487,"StandardOutput").Contains(
+        "MATH-RS486-DECODE|workspace=build/artifacts/m12-binary64-decode-c3ea7bff5563|reportSha256=22cedfef52c1329489f459592141955cfac760ef7de3a9aa07981e9b2e38b643|reportBytes=140831|pairs=3|samples=504|oracleFinitePerBuild=24564|oracleRefusedPerBuild=6|material=true|targetSafe=true|smallSafe=true|subnormalSafe=true|integerSafe=true|eligible=true|productionChanged=false|audit=true|publication=false|PASS",StringComparison.Ordinal),"Retained decoder eligibility.");
+    var expected487=AtBaseline(pin487,"docs/planning/backlog.json");
+    Need(S(expected487,"plan_version")=="0.1.249","Canonical baseline.");
+    var chunk487=Canonical(expected487).Single(x=>S(x,"id")=="M12-W02-C01");
+    const string existing487="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    Need(File.Exists(existing487) && Objects(chunk487,"files").Count(x=>x.GetValue<string>()==existing487)==1,"Existing verifier reference.");
+    foreach(var path487 in new[]{"docs/planning/decisions/m12-binary64-decode-eligibility-rs487.md","docs/engineering/m12-binary64-decode-evidence-rs486.json"})
+    {
+        Need(File.Exists(path487) && !Objects(chunk487,"files").Any(x=>x.GetValue<string>()==path487),"New disposition material "+path487);
+        chunk487["files"]!.AsArray().Add(JsonValue.Create(path487));
+    }
+    const string command487="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment";
+    Need(!Objects(chunk487,"commands").Any(x=>x.GetValue<string>()==command487),"New verification command.");
+    chunk487["commands"]!.AsArray().Add(JsonValue.Create(command487));
+    chunk487["readiness"]="RS486 completed an eligible isolated exact binary64 decoder experiment. RS487 independently verifies retained measurements, identities and eligibility; production source remains unchanged and GREEN remains in progress.";
+    chunk487["refinement"]="Retain the decoder candidate without integration. Next qualify the forward exact-to-binary64 scalar and atomic matrix contracts against the exact candidate Quantities binary, preserving RS462 rounding, error, refusal and budget evidence. No global performance claim.";
+    expected487["plan_version"]="0.1.250";
+    Exact(expected487,Read("docs/planning/backlog.json"),"Canonical decoder eligibility evidence only.");
+    Exact(AtBaseline(pin487,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS487-DECODE-DISPOSITION|nativeGreen=in-progress|eligible=true|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-binary64-decode-experiment"])
 {
     const string pin486="4de3381c91c393be74d2b7bea0f2d8ccf0ef2ac1";
