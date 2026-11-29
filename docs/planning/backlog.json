@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.208",
+  "plan_version": "0.1.209",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11126,7 +11126,8 @@
         "docs/engineering/m12-inventory-frontier-rs443.json",
         "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md",
         "docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md",
-        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json"
+        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json",
+        "docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11172,14 +11173,14 @@
               "id": "M12-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "Observation done and Decision ready are reconciled from RS444. RS445 activates native Decision only; canonical activation awaits its durable report. C02 remains planned until C01 closes and the executable RED contract is refined.",
-      "refinement": "RS444 closes native Observation under the owner-approved bounded M12 acceptance. RS445 reconciles that evidence, activates Decision and records a reuse-first benchmark and quality protocol for the existing M12-W01-C02 laboratory. Full API accounting remains deferred to M13-W01-C02."
+      "readiness": "RS445 Decision activation reconciled; RS446 targets closure of Decision, T1 and C01 under the owner-approved bounded baseline, then native C02 RED readiness. Canonical closure and successor readiness await durable RS446 evidence.",
+      "refinement": "RS437-RS445 provide the bounded engineering inventory and successor decision. Complete externally visible API accounting remains an explicit M13-W01-C02 acceptance condition. Preserve the original incomplete evidence and all historical qualifications."
     },
     {
       "id": "M12-W01-C02",
@@ -11221,7 +11222,8 @@
       ],
       "files": [
         "docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md",
-        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json"
+        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json",
+        "docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md"
       ],
       "commands": [],
       "evidence": [],
@@ -11258,8 +11260,8 @@
           ]
         }
       ],
-      "readiness": "Planned only; the RS445 protocol is a candidate executable specification, not a qualified harness. Refine actual commands, project/lock and mutation paths, existing test collector compatibility, RED oracle and resource budgets before readiness. Preserve C01 dependency.",
-      "refinement": "Start with an isolated net11/C# 15 engineering harness for exact rational multiplication, finite Type7 quantiles and streaming moments, reusing existing independent numerical fixtures. Qualify actual timing, allocation, startup and coverage evidence and a deliberate oracle failure before expanding; no production dependency or optimization."
+      "readiness": "C02 remains canonically planned until RS446 delivery is reconciled. Native RED readiness targets the exact bounded engineering recipe in the RS446 closure record; the next controlled run must author and execute that RED probe, without claiming benchmark or coverage success.",
+      "refinement": "First RED slice: establish the missing harness boundary and qualify independent numerical positive/refusal and deliberately wrong-result oracles against the three existing API families using an isolated, locked net11 engineering consumer. Inspect actual coverage collector support separately; GREEN delivers measurement instrumentation and coverage qualification, then independent Verification. No production changes."
     },
     {
       "id": "M12-W01-C03",
