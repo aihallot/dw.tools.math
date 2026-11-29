@@ -36,7 +36,13 @@ public static class ExactRationalBudget
         RequireWithin(right, maxBits);
         RequireProduct(left.Numerator, right.Numerator, maxBits);
         RequireProduct(left.Denominator, right.Denominator, maxBits);
-        return new ExactRational(left.Numerator * right.Numerator, left.Denominator * right.Denominator);
+        // The preflight excludes definitely oversized products. Check the exact
+        // magnitude at the ambiguous one-bit boundary before normalization.
+        var numerator = left.Numerator * right.Numerator;
+        RequireWithin(numerator, maxBits);
+        var denominator = left.Denominator * right.Denominator;
+        RequireWithin(denominator, maxBits);
+        return new ExactRational(numerator, denominator);
     }
 
     /// <summary>

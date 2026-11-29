@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.218",
+  "plan_version": "0.1.219",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11347,10 +11347,15 @@
         "docs/engineering/ProbeM12CompatibilityRed.cs",
         "docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs",
         "docs/planning/decisions/m12-compatibility-red-closure-rs455.md",
-        "docs/engineering/m12-compatibility-red-evidence-rs454.json"
+        "docs/engineering/m12-compatibility-red-evidence-rs454.json",
+        "docs/planning/decisions/m12-multiply-budget-green-rs456.md",
+        "docs/engineering/ProbeM12MultiplyBudgetGreen.cs",
+        "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"
       ],
       "commands": [
-        "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12MultiplyBudgetGreen.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11366,14 +11371,16 @@
               "id": "M12-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS455/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -11386,8 +11393,8 @@
           ]
         }
       ],
-      "readiness": "RS454 durable RED evidence reconciled. RS455 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits its durable receipt. Product repair, broader compatibility, API and documentation consolidation remain pending.",
-      "refinement": "RS454 first-pass binary oracle confirmed two exact multiplication budget defects: magnitude 49 is accepted at maxBits=5 where the limit is 31, for both numerator and denominator. Existing in-budget exact arithmetic, typed Int64 and finite streaming refusal controls passed. RS455 reconciles RED activation and targets RED closure and GREEN readiness. GREEN must repair the minimum bounded multiplication path and qualify compatibility without widening budgets."
+      "readiness": "RED done, GREEN ready reconciled from RS455. RS456 targets native GREEN activation and focused multiplication repair qualification; remaining checked operations, approximate/replay/API and documentation obligations are pending. No budget widening or package publication.",
+      "refinement": "RS455 durable RED closure reconciled. RS456 activates GREEN and targets a minimal exact Multiply repair: check both actual raw products after the existing preflight and before normalization. Extend the existing budget suite with independent magnitude/reduction comparisons and preserve typed Int64 controls; explicitly distinguish the two current source changes from immutable historical inputs."
     },
     {
       "id": "M12-W02-C01",
