@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.203",
+  "plan_version": "0.1.204",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11114,7 +11114,11 @@
         "docs/engineering/InspectM12EvaluatedProjects.cs",
         "docs/planning/decisions/m12-pinned-assembly-observation-rs440.md",
         "docs/engineering/m12-evaluated-project-evidence-rs439.json",
-        "docs/engineering/ProbeM12PinnedAssemblies.cs"
+        "docs/engineering/ProbeM12PinnedAssemblies.cs",
+        "docs/planning/decisions/m12-retained-metadata-observation-rs441.md",
+        "docs/engineering/m12-pinned-assembly-evidence-rs440.json",
+        "docs/engineering/ProbeM12RetainedMetadata.cs",
+        "docs/engineering/fixtures/M12RetainedMetadataConsumer.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11124,7 +11128,8 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check",
         "dotnet run --file docs/engineering/InspectM12EvaluatedProjects.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12RetainedMetadata.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11162,8 +11167,8 @@
           ]
         }
       ],
-      "readiness": "Question done; Observation in progress. RS439 evaluated project evidence is reconciled; RS440 build and assembly identities require durable focused evidence. No native transition, package publication or Decision activation.",
-      "refinement": "RS439 evaluates all 24 maintained projects and confirms 239 Compile inputs, 16 production edges, 23 test edges, 33 direct package references and 24 locks. RS440 reconciles that evidence and targets one locked isolated Release build of pinned inputs with exact metadata-only assembly identity witnesses. No complete API inventory or modernization."
+      "readiness": "Question done; Observation in progress. RS440 build and assembly identities reconciled; RS441 retained-artifact and bounded reader results require durable focused evidence. No complete API inventory, native transition, package publication or Decision activation.",
+      "refinement": "RS440 delivered one locked isolated net11 Release build of all 24 maintained projects and exact identities for 13 production assemblies. RS441 reconciles those witnesses and targets independent retained-byte verification and bounded observation with the exact RS438 shared metadata reader. Explicit gaps and refusals remain incomplete evidence."
     },
     {
       "id": "M12-W01-C02",

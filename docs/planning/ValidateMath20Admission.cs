@@ -57,6 +57,50 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-retained-metadata"])
+{
+    const string pin = "5231f20c8157615fe306b53910706e810dba6a18";
+    const string receipt = ".aura/workflow/reports/RS440/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.203","RS440 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x=>S(x,"id")=="M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-retained-metadata-observation-rs441.md", "docs/engineering/m12-pinned-assembly-evidence-rs440.json", "docs/engineering/ProbeM12RetainedMetadata.cs", "docs/engineering/fixtures/M12RetainedMetadataConsumer.cs" })
+    {
+        Need(File.Exists(path),"Missing RS441 input " + path);
+        inventory["files"]!.AsArray().Add(JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12RetainedMetadata.cs -- --check"));
+    inventory["refinement"] = "RS440 delivered one locked isolated net11 Release build of all 24 maintained projects and exact identities for 13 production assemblies. RS441 reconciles those witnesses and targets independent retained-byte verification and bounded observation with the exact RS438 shared metadata reader. Explicit gaps and refusals remain incomplete evidence.";
+    inventory["readiness"] = "Question done; Observation in progress. RS440 build and assembly identities reconciled; RS441 retained-artifact and bounded reader results require durable focused evidence. No complete API inventory, native transition, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.204";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS441 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS441 native plan unchanged.");
+    var delivered = Read(receipt);
+    var proof = Read(".workflow/runs/RS440/preparation-proof.json");
+    Need(S(delivered,"runId")=="RS440" && S(delivered,"outcome")=="succeeded" &&
+        (int?)delivered["attempt"]==1 && S(delivered["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)delivered["priorInvocationFailures"]!["count"]==0 && delivered["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,"RS440 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs440-pinned-assembly-observation")!;
+    Need((int?)focused["ExitCode"]==0 && (bool?)focused["TimedOut"]==false && (bool?)focused["Cancelled"]==false,"RS440 focused outcome.");
+    var lines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r')).ToArray();
+    const string prefix = "MATH-RS440-ASSEMBLY|";
+    var rows = lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>JsonNode.Parse(x[prefix.Length..])).ToArray();
+    var evidence = Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    Need(S(evidence,"sourceResultCommit")==pin && S(evidence,"reportPath")==receipt &&
+        S(evidence,"snapshot")==lines.Single(x=>x.StartsWith("MATH-RS440-SOURCE-SNAPSHOT|",StringComparison.Ordinal)) &&
+        S(evidence,"summary")==lines.Single(x=>x.StartsWith("MATH-RS440-ASSEMBLY-OBSERVATION|",StringComparison.Ordinal)) &&
+        S(evidence,"workspace")=="build/artifacts/m12-rs440-f592afe88f61" &&
+        S(evidence,"sourceSnapshotSha256")=="6b12fb91c37494d9185ed2074e85ad0b6cf5ab19343de4870b277284d202f40e" &&
+        S(evidence,"identityReportSha256")=="d1e2328544af37a821d153134126e1283c4abb8805c2dc4e270b20e00002a4ba" &&
+        rows.Length==13 && evidence["assemblies"]!.AsArray().Count==13 &&
+        (bool?)evidence["apiComplete"]==false && (bool?)evidence["publication"]==false,"RS440 projected evidence.");
+    for (var i=0;i<rows.Length;i++) Exact(rows[i],evidence["assemblies"]![i],"Assembly witness differs.");
+    Console.WriteLine("MATH-RS441-M12-ASSEMBLY-RECONCILIATION|assemblies=13|nativeUnchanged=true|metadataObservation=pending-focused|PASS");
+    return;
+}
 if (args is ["--m12-pinned-assemblies"])
 {
     const string pin = "e43293e1668be44c2a1c89dbb73cce6f68e5fc65";
