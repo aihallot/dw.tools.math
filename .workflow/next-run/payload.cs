@@ -2,48 +2,64 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p = PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS445", 1, "docs: activate M12 decision and specify benchmark laboratory direction", "0.1.82", 0, 0, 0, true);
+p.Workflow.RequirePriorSuccess("RS446", 1, "chore: close bounded M12 inventory and ready benchmark RED", "0.1.82", 0, 0, 0, true);
 p.ProjectPlan.RequireNodeState("M10", "done");
 p.ProjectPlan.RequireNodeState("M11", "done");
 p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-A", "done");
 p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-B", "done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.208"), JsonValue.Create("0.1.209"));
+p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-C", "done");
+p.ProjectPlan.RequireNodeState("M12-W01-C01-T1", "done");
+p.ProjectPlan.RequireNodeState("M12-W01-C01", "done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.209"), JsonValue.Create("0.1.210"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json", "/guidanceVersion", JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9RequestDeliveryReconciliation.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateAssessaM9Admission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-benchmark-oracle-red-rs447.md"));
 p.Json.EditObject("docs/planning/backlog.json", doc =>
 {
-    JsonNode Find446(JsonNode parent446,string key446,string id446) => parent446[key446]!.AsArray().Single(x=>(string?)x?["id"]==id446)!;
-    var inventory446=Find446(doc,"chunks","M12-W01-C01");
-    var lab446=Find446(doc,"chunks","M12-W01-C02");
-    var task446=Find446(inventory446,"tasks","M12-W01-C01-T1");
-    var decision446=Find446(task446,"subtasks","M12-W01-C01-T1-C");
-    var observation446=Find446(task446,"subtasks","M12-W01-C01-T1-B");
-    bool target446=(string?)doc["plan_version"]=="0.1.209";
-    if((string?)decision446["status"]!=(target446?"in_progress":"ready") ||
-        decision446["evidence"]!.AsArray().Count!=0 || (string?)observation446["status"]!="done" ||
-        (string?)lab446["status"]!="planned")
-        throw new InvalidOperationException("RS446 canonical reconciliation baseline.");
-    decision446["status"]="in_progress";
-    foreach(var chunk446 in new[]{inventory446,lab446})
+    JsonNode Find447(JsonNode parent447,string key447,string id447) => parent447[key447]!.AsArray().Single(x=>(string?)x?["id"]==id447)!;
+    var inventory447=Find447(doc,"chunks","M12-W01-C01");
+    var closedTask447=Find447(inventory447,"tasks","M12-W01-C01-T1");
+    var closedDecision447=Find447(closedTask447,"subtasks","M12-W01-C01-T1-C");
+    var lab447=Find447(doc,"chunks","M12-W01-C02");
+    var labTask447=Find447(lab447,"tasks","M12-W01-C02-T1");
+    var red447=Find447(labTask447,"subtasks","M12-W01-C02-T1-R");
+    const string receipt447=".aura/workflow/reports/RS446/attempt-001.json";
+    bool target447=(string?)doc["plan_version"]=="0.1.210";
+    foreach(var entry447 in new[]{inventory447,closedTask447,closedDecision447})
     {
-        var prior446=chunk446["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-        const string closure446="docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md";
-        if(!prior446.Contains(closure446,StringComparer.Ordinal))
-            chunk446["files"]=p.Json.StringArray(prior446.Append(closure446).ToArray());
+        var evidence447=entry447["evidence"]!.AsArray().Select(x=>(string)x!).ToArray();
+        if((string?)entry447["status"]!=(target447?"done":"in_progress") ||
+            !evidence447.SequenceEqual(target447?new[]{receipt447}:Array.Empty<string>(),StringComparer.Ordinal))
+            throw new InvalidOperationException("RS447 closure reconciliation baseline.");
+        entry447["status"]="done";
+        entry447["evidence"]=p.Json.StringArray(receipt447);
     }
-    inventory446["refinement"]="RS437-RS445 provide the bounded engineering inventory and successor decision. Complete externally visible API accounting remains an explicit M13-W01-C02 acceptance condition. Preserve the original incomplete evidence and all historical qualifications.";
-    inventory446["readiness"]="RS445 Decision activation reconciled; RS446 targets closure of Decision, T1 and C01 under the owner-approved bounded baseline, then native C02 RED readiness. Canonical closure and successor readiness await durable RS446 evidence.";
-    lab446["refinement"]="First RED slice: establish the missing harness boundary and qualify independent numerical positive/refusal and deliberately wrong-result oracles against the three existing API families using an isolated, locked net11 engineering consumer. Inspect actual coverage collector support separately; GREEN delivers measurement instrumentation and coverage qualification, then independent Verification. No production changes.";
-    lab446["readiness"]="C02 remains canonically planned until RS446 delivery is reconciled. Native RED readiness targets the exact bounded engineering recipe in the RS446 closure record; the next controlled run must author and execute that RED probe, without claiming benchmark or coverage success.";
-    doc["plan_version"]="0.1.209";
+    foreach(var entry447 in new[]{lab447,labTask447,red447})
+    {
+        if((string?)entry447["status"]!=(target447?"ready":"planned") || entry447["evidence"]!.AsArray().Count!=0)
+            throw new InvalidOperationException("RS447 readiness reconciliation baseline.");
+        entry447["status"]="ready";
+    }
+    inventory447["readiness"]="RS446 durable closure reconciled: Question, bounded Observation, Decision, task and C01 are done. Full externally visible API accounting remains deferred to M13-W01-C02.";
+    var prior447=lab447["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var additions447=new[]{"docs/planning/decisions/m12-benchmark-oracle-red-rs447.md","docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs","docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs"}.Where(x=>!prior447.Contains(x,StringComparer.Ordinal));
+    lab447["files"]=p.Json.StringArray(prior447.Concat(additions447).ToArray());
+    var commands447=lab447["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    const string command447="dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check";
+    if(!commands447.Contains(command447,StringComparer.Ordinal))
+        lab447["commands"]=p.Json.StringArray(commands447.Append(command447).ToArray());
+    lab447["refinement"]="Reuse exact retained RS440 Quantities and Statistics assemblies with independently rehashed pinned inputs and an isolated locked net11 engineering consumer. Qualify positive exact/approximate oracles, wrong-result rejection and bounded refusals; observe existing collector and runner availability without claiming coverage. GREEN measurement instrumentation and branch evidence remain pending.";
+    lab447["readiness"]="RS446 C02/T1/RED readiness reconciled. RS447 activates native RED and targets independent numerical oracle, refusal and collector intake evidence; no measurement or coverage success claimed before the focused result.";
+    doc["plan_version"]="0.1.210";
 });
 using (var process = new Process { StartInfo = new ProcessStartInfo
 {
@@ -60,10 +76,7 @@ using (var process = new Process { StartInfo = new ProcessStartInfo
     Console.WriteLine(output);
     if (process.ExitCode != 0) throw new InvalidOperationException("Renderer failed: " + output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C01-T1-C");
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C01-T1");
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C01");
-p.ProjectPlan.TransitionNode("M12-W01-C02", "not-ready", "ready");
-p.ProjectPlan.TransitionNode("M12-W01-C02-T1", "not-ready", "ready");
-p.ProjectPlan.TransitionNode("M12-W01-C02-T1-R", "not-ready", "ready");
+p.ProjectPlan.TransitionNode("M12-W01-C02", "ready", "in-progress");
+p.ProjectPlan.TransitionNode("M12-W01-C02-T1", "ready", "in-progress");
+p.ProjectPlan.TransitionNode("M12-W01-C02-T1-R", "ready", "in-progress");
 return p.Complete();
