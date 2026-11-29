@@ -12,7 +12,8 @@ static void Need(bool condition, string message)
     if (!condition) throw new InvalidDataException("MATH-2.0-ADMISSION: " + message);
 }
 static JsonObject Read(string path) => JsonNode.Parse(File.ReadAllText(path))!.AsObject();
-static JsonObject AtBaseline(string commit, string path)
+static JsonObject AtBaseline(string commit, string path) => JsonNode.Parse(AtBaselineText(commit,path))!.AsObject();
+static string AtBaselineText(string commit, string path)
 {
     using var process = new Process { StartInfo = new ProcessStartInfo
     {
@@ -27,7 +28,7 @@ static JsonObject AtBaseline(string commit, string path)
     var stderr = process.StandardError.ReadToEndAsync();
     if (!process.WaitForExit(30000)) { process.Kill(entireProcessTree: true); throw new TimeoutException("Historical Git object read timed out."); }
     Need(process.ExitCode == 0, "Historical Git object unavailable: " + stderr.GetAwaiter().GetResult());
-    return JsonNode.Parse(stdout.GetAwaiter().GetResult())!.AsObject();
+    return stdout.GetAwaiter().GetResult();
 }
 static string S(JsonNode node, string key) => (string?)node[key] ?? throw new InvalidDataException("Missing " + key);
 static IEnumerable<JsonNode> Objects(JsonNode node, string key) => node[key]!.AsArray().Select(x => x!);
@@ -56,6 +57,60 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
         if(n[key] is JsonArray children)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
+}
+if (args is ["--m12-binary64-decode-integration"])
+{
+    const string pin489="94cd1b58af3a6ef57446af03684b3a4e3ff52249";
+    const string receipt489=".aura/workflow/reports/RS488/attempt-001.json";
+    var report489=Read(receipt489);
+    Exact(AtBaseline(pin489,receipt489),report489,"Immutable RS488 receipt.");
+    Need(S(report489,"runId")=="RS488" && S(report489,"outcome")=="succeeded" &&
+        (int?)report489["attempt"]==1 && S(report489["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report489["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report489["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report489["boundaryViolations"]!.AsArray().Count==0,"RS488 lineage.");
+    var result489=Objects(report489,"validations").Single(x=>S(x,"Id")=="math-rs488-binary64-forward-qualified");
+    Need((int?)result489["ExitCode"]==0 && S(result489,"StandardOutput").Contains(
+        "MATH-RS488-FORWARD-QUALIFICATION|contexts=2|finiteCasesPerBuild=20|typedRefusalsPerBuild=9|matrixCasesPerBuild=4|exactMarkerParity=true|inputs=294|deltas=2|artifacts=17|rebuild=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal),"Forward qualification.");
+    foreach(var evidence489 in new[]{"MATH-RS488-FORWARD|variant=baseline|quantitiesSha256=e61d178fff5996f4d58dbcce1b9933be34729a72c9e164b56ea645814961070d|irSha256=88861dbe16aef8ab4a8a0681d01a2efbb3f6aaace9a2c692ee59c9c6d6c9e362|numericsSha256=5ee722313bc095a3cc24efc0bf18ec134bb7b6d84b106c13d0b85a116b8ebf63|oracleSha256=f40bb537178a4981106f32ee259a1f7a3bb83272b1c916aff901a307d03c9b06|markers=30|finiteCases=20|typedRefusals=9|matrixCases=4|PASS","MATH-RS488-FORWARD|variant=candidate|quantitiesSha256=feaa15f7b39bd5935b08b7ce4c4dd383c16fe7cc4a6ea83a597141b67af17d30|irSha256=88861dbe16aef8ab4a8a0681d01a2efbb3f6aaace9a2c692ee59c9c6d6c9e362|numericsSha256=5ee722313bc095a3cc24efc0bf18ec134bb7b6d84b106c13d0b85a116b8ebf63|oracleSha256=f40bb537178a4981106f32ee259a1f7a3bb83272b1c916aff901a307d03c9b06|markers=30|finiteCases=20|typedRefusals=9|matrixCases=4|PASS"})
+        Need(S(result489,"StandardOutput").Contains(evidence489,StringComparison.Ordinal),"Exact forward identity.");
+    const string decoder489="src/projects/dw.quantities/ExactBinaryNumber.cs";
+    string Normalize489(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    var driver489=Normalize489(AtBaselineText(pin489,"docs/engineering/ProbeM12Binary64Decode.cs"));
+    Need(Normalize489(File.ReadAllText("docs/engineering/ProbeM12Binary64Decode.cs"))==driver489,"Immutable experiment driver.");
+    string Method489(string name)
+    {
+        var parts=driver489.Split("const string "+name+"=\"\"\"\n",StringSplitOptions.None);
+        Need(parts.Length==2,"Pinned method declaration.");
+        var end=parts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+        Need(end>=0,"Pinned method terminator.");
+        return parts[1][..end];
+    }
+    var original489=Normalize489(AtBaselineText(pin489,decoder489));
+    var oldMethod489=Method489("originalMethod");
+    var newMethod489=Method489("candidateMethod");
+    Need(original489.Split(oldMethod489,StringSplitOptions.None).Length==2 &&
+        Normalize489(File.ReadAllText(decoder489))==original489.Replace(oldMethod489,newMethod489,StringComparison.Ordinal),
+        "Only the qualified decoder method delta is admitted.");
+    var expected489=AtBaseline(pin489,"docs/planning/backlog.json");
+    Need(S(expected489,"plan_version")=="0.1.251","Canonical baseline.");
+    var chunk489=Canonical(expected489).Single(x=>S(x,"id")=="M12-W02-C01");
+    Need(File.Exists("docs/engineering/ProbeM12QuantitiesCompatibility.cs") && Objects(chunk489,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1,"Existing oracle reference.");
+    foreach(var path489 in new[]{"docs/planning/decisions/m12-binary64-decode-integration-rs489.md","src/projects/dw.quantities/ExactBinaryNumber.cs","tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs"})
+    {
+        Need(File.Exists(path489) && !Objects(chunk489,"files").Any(x=>x.GetValue<string>()==path489),"New integration material "+path489);
+        chunk489["files"]!.AsArray().Add(JsonValue.Create(path489));
+    }
+    const string command489="dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-integrated-binary64-decoder";
+    Need(!Objects(chunk489,"commands").Any(x=>x.GetValue<string>()==command489),"New integration command.");
+    chunk489["commands"]!.AsArray().Add(JsonValue.Create(command489));
+    chunk489["readiness"]="RS488 qualified the exact retained decoder candidate against the historical forward-conversion oracle. RS489 integrates only that decoder method, adds focused persistent tests and qualifies the fresh isolated build; GREEN remains in progress.";
+    chunk489["refinement"]="Preserve the exact RS486 candidate method and all previous numerical contracts. Reconcile the 294 historical inputs and two earlier admitted deltas with only the decoder source delta and one new test file; require 16 focused tests and all 30 forward-oracle markers on the fresh assembly context. Historical probes retain their pinned checkout scope. No global performance or publication claim.";
+    expected489["plan_version"]="0.1.252";
+    Exact(expected489,Read("docs/planning/backlog.json"),"Canonical decoder integration scope only.");
+    Exact(AtBaseline(pin489,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS489-DECODER-INTEGRATION-ADMISSION|nativeGreen=in-progress|decoderDelta=1|newTestFiles=1|publication=false|PASS");
+    return;
 }
 if (args is ["--m12-binary64-decode-forward-qualification"])
 {
