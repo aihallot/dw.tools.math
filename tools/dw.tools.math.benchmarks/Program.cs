@@ -7,6 +7,11 @@ using System.Text.Json;
 using dw.quantities;
 using Dw.Tools.Math.Statistics;
 
+if (args is ["--self-test-moments"] or ["--measure-moments"])
+{
+    RunMomentsBaseline(args[0]=="--measure-moments");
+    return;
+}
 if (args is ["--self-test-quantiles"] or ["--measure-quantiles"])
 {
     RunQuantileBaseline(args[0]=="--measure-quantiles");
@@ -411,4 +416,167 @@ static void RunQuantileBaseline(bool measure)
     CheckInputs();
     ReportMemory();
     Console.WriteLine("MATH-QUANTILE-MEASURE|workloads=9|warmupBatches=3|measuredBatches=7|samples=63|PASS");
+}
+
+static void RunMomentsBaseline(bool measure)
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    var small=Enumerable.Range(0,32).Select(i=>(i*13)%19-9).ToArray();
+    var pattern=Enumerable.Range(0,4096).Select(i=>2*(i%4)-3).ToArray();
+    var large=Enumerable.Range(0,65536).Select(i=>(i*37)%19-9).ToArray();
+    var shifted=Enumerable.Range(0,4096).Select(i=>(i*37)%19-9).ToArray();
+    var reversed=shifted.Reverse().ToArray();
+    var checkpoint=Enumerable.Range(0,257).Select(i=>(i*37)%19-9).ToArray();
+    const double origin=1099511627776d;
+    const double scale=1d/1024d;
+    static double[] Values(int[] offsets,double origin,double scale)=>
+        offsets.Select(x=>origin+x*scale).ToArray();
+    var smallValues=Values(small,0d,1d);
+    var patternValues=Values(pattern,0d,1d);
+    var largeValues=Values(large,0d,1d);
+    var shiftedValues=Values(shifted,origin,scale);
+    var reverseValues=Values(reversed,origin,scale);
+    var checkpointValues=Values(checkpoint,origin,scale);
+    var inputs=new[]{smallValues,patternValues,largeValues,shiftedValues,reverseValues,checkpointValues};
+    var witnesses=inputs.Select(x=>x.Select(BitConverter.DoubleToInt64Bits).ToArray()).ToArray();
+    void CheckInputs()=>Need(inputs.Select((x,i)=>x.Select(BitConverter.DoubleToInt64Bits)
+        .SequenceEqual(witnesses[i])).All(x=>x),"moments-input-mutated");
+    static StreamingMomentsResult64 Reference(int[] offsets,double origin,double scale)
+    {
+        long n=offsets.Length;
+        long sum=offsets.Sum(x=>(long)x);
+        long squares=offsets.Sum(x=>(long)x*x);
+        long numerator=checked(n*squares-sum*sum);
+        return new(offsets.Length,origin+(double)sum/n*scale,
+            (double)numerator/(n*n)*scale*scale,
+            (double)numerator/(n*(n-1))*scale*scale);
+    }
+    static bool Close(double? value,double? expected,double absolute,double relative)
+    {
+        if(!value.HasValue||!expected.HasValue)return value.HasValue==expected.HasValue;
+        return double.IsFinite(value.Value) &&
+            global::System.Math.Abs(value.Value-expected.Value)<=absolute+
+            relative*global::System.Math.Abs(expected.Value);
+    }
+    static void Verify(StreamingMomentsResult64 actual,StreamingMomentsResult64 expected,double meanTolerance,string label)
+    {
+        Need(actual.Count==expected.Count && actual.Precision==DescriptivePrecisionKind.FiniteBinary64 &&
+            Close(actual.Mean,expected.Mean,meanTolerance,0d) &&
+            Close(actual.PopulationVariance,expected.PopulationVariance,1e-15d,1e-11d) &&
+            Close(actual.SampleVariance,expected.SampleVariance,1e-15d,1e-11d),label);
+    }
+    static bool SameBits(double? a,double? b)=>
+        a.HasValue==b.HasValue && (!a.HasValue || BitConverter.DoubleToInt64Bits(a.Value)==BitConverter.DoubleToInt64Bits(b!.Value));
+    static void SameState(StreamingMomentsSnapshot64 a,StreamingMomentsSnapshot64 b)
+    {
+        Need(a.Algorithm==b.Algorithm && a.MaxObservations==b.MaxObservations && a.Count==b.Count &&
+            SameBits(a.Origin,b.Origin) && SameBits(a.MeanOffset,b.MeanOffset) && SameBits(a.M2,b.M2),"moments-checkpoint-state");
+    }
+    static void SameResult(StreamingMomentsResult64 a,StreamingMomentsResult64 b)
+    {
+        Need(a.Count==b.Count && SameBits(a.Mean,b.Mean) && SameBits(a.PopulationVariance,b.PopulationVariance) &&
+            SameBits(a.SampleVariance,b.SampleVariance),"moments-checkpoint-result");
+    }
+    static StreamingMomentsResult64 Observe(double[] data)
+    {
+        var s=new StreamingMoments64(data.Length);
+        foreach(var value in data)s.Add(value);
+        return s.GetResult();
+    }
+    int[] boundaries=[0,1,17,128,256,257];
+    StreamingMomentsResult64 Checkpointed()
+    {
+        var s=new StreamingMoments64(checkpointValues.Length);
+        int nextBoundary=0;
+        for(int i=0;i<=checkpointValues.Length;i++)
+        {
+            if(nextBoundary<boundaries.Length && i==boundaries[nextBoundary])
+            {
+                s=StreamingMoments64.FromSnapshot(s.Snapshot());
+                nextBoundary++;
+            }
+            if(i<checkpointValues.Length)s.Add(checkpointValues[i]);
+        }
+        return s.GetResult();
+    }
+    var expectedSmall=Reference(small,0d,1d);
+    var expectedPattern=Reference(pattern,0d,1d);
+    var expectedLarge=Reference(large,0d,1d);
+    var expectedShifted=Reference(shifted,origin,scale);
+    var expectedReverse=Reference(reversed,origin,scale);
+    var expectedCheckpoint=Reference(checkpoint,origin,scale);
+    void SmallCheck(StreamingMomentsResult64 x)=>Verify(x,expectedSmall,1e-10d,"moments-small");
+    void PatternCheck(StreamingMomentsResult64 x)=>Verify(x,expectedPattern,1e-10d,"moments-pattern");
+    void LongCheck(StreamingMomentsResult64 x)=>Verify(x,expectedLarge,1e-10d,"moments-long");
+    void ShiftedCheck(StreamingMomentsResult64 x)=>Verify(x,expectedShifted,0.00025d,"moments-shifted");
+    void ReverseCheck(StreamingMomentsResult64 x)=>Verify(x,expectedReverse,0.00025d,"moments-reverse");
+    void CheckpointCheck(StreamingMomentsResult64 x)=>Verify(x,expectedCheckpoint,0.00025d,"moments-checkpoint");
+    SmallCheck(Observe(smallValues));PatternCheck(Observe(patternValues));LongCheck(Observe(largeValues));
+    ShiftedCheck(Observe(shiftedValues));ReverseCheck(Observe(reverseValues));CheckpointCheck(Checkpointed());
+    var continuous=new StreamingMoments64(checkpointValues.Length);
+    var resumed=new StreamingMoments64(checkpointValues.Length);
+    for(int i=0;i<=checkpointValues.Length;i++)
+    {
+        if(boundaries.Contains(i))
+        {
+            var saved=resumed.Snapshot();
+            resumed=StreamingMoments64.FromSnapshot(saved);
+            SameState(saved,resumed.Snapshot());
+        }
+        SameState(continuous.Snapshot(),resumed.Snapshot());
+        if(i==checkpointValues.Length)break;
+        continuous.Add(checkpointValues[i]);resumed.Add(checkpointValues[i]);
+    }
+    SameResult(continuous.GetResult(),resumed.GetResult());
+    SameResult(continuous.GetResult(),Checkpointed());
+    var singleton=new StreamingMoments64(2);
+    Need(singleton.GetResult()==new StreamingMomentsResult64(0,null,null,null),"moments-empty");
+    singleton.Add(BitConverter.Int64BitsToDouble(long.MinValue));
+    SameResult(singleton.GetResult(),StreamingMoments64.FromSnapshot(singleton.Snapshot()).GetResult());
+    Need(BitConverter.DoubleToInt64Bits(singleton.GetResult().Mean!.Value)==long.MinValue &&
+        singleton.GetResult().SampleVariance is null,"moments-negative-zero");
+    var constant=Observe([3d,3d,3d,3d]);
+    Need(constant==new StreamingMomentsResult64(4,3d,0d,0d),"moments-constant");
+    static void Reject<T>(Action action,string? parameter=null) where T:Exception
+    {
+        try{action();}
+        catch(Exception error)
+        {
+            Need(error.GetType()==typeof(T) && (error is not ArgumentException a || a.ParamName==parameter),"moments-refusal-type");
+            return;
+        }
+        throw new InvalidDataException("moments-expected-refusal-"+typeof(T).Name);
+    }
+    Reject<ArgumentOutOfRangeException>(()=>new StreamingMoments64(0),"maxObservations");
+    Reject<ArgumentOutOfRangeException>(()=>new StreamingMoments64(1_000_001),"maxObservations");
+    var full=new StreamingMoments64(1);full.Add(1d);
+    var fullState=full.Snapshot();
+    Reject<ArgumentOutOfRangeException>(()=>full.Add(double.NaN),"value");SameState(fullState,full.Snapshot());
+    Reject<ArgumentOutOfRangeException>(()=>full.Add(double.PositiveInfinity),"value");SameState(fullState,full.Snapshot());
+    Reject<InvalidOperationException>(()=>full.Add(2d));SameState(fullState,full.Snapshot());
+    var extreme=new StreamingMoments64(3);extreme.Add(double.MaxValue);
+    var extremeState=extreme.Snapshot();
+    Reject<ArithmeticException>(()=>extreme.Add(-double.MaxValue));SameState(extremeState,extreme.Snapshot());
+    var squareOverflow=new StreamingMoments64(3);squareOverflow.Add(0d);
+    var before=squareOverflow.Snapshot();
+    Reject<ArithmeticException>(()=>squareOverflow.Add(1e155));SameState(before,squareOverflow.Snapshot());
+    squareOverflow.Add(2d);squareOverflow.Add(4d);
+    Verify(squareOverflow.GetResult(),new(3,2d,8d/3d,4d),1e-12d,"moments-continuation");
+    Reject<ArgumentNullException>(()=>StreamingMoments64.FromSnapshot(null!),"snapshot");
+    Reject<ArgumentException>(()=>StreamingMoments64.FromSnapshot(fullState with { Algorithm="unknown/v2" }),"snapshot");
+    WrongResult(()=>SmallCheck(expectedSmall with { Mean=expectedSmall.Mean!.Value+1d }),"moments-small");
+    WrongResult(()=>SameState(fullState,fullState with { Origin=2d }),"moments-checkpoint-state");
+    CheckInputs();
+    Console.WriteLine("MATH-MOMENTS-SELFTEST|workloads=6|checkpointBoundaries=6|refusalControls=9|negativeControls=2|PASS");
+    if(!measure)return;
+    ReportHost();
+    Measure("moments-small",128,()=>Observe(smallValues),SmallCheck);
+    Measure("moments-pattern",16,()=>Observe(patternValues),PatternCheck);
+    Measure("moments-long",2,()=>Observe(largeValues),LongCheck);
+    Measure("moments-shifted",16,()=>Observe(shiftedValues),ShiftedCheck);
+    Measure("moments-shifted-reverse",16,()=>Observe(reverseValues),ReverseCheck);
+    Measure("moments-checkpoint",32,Checkpointed,CheckpointCheck);
+    CheckInputs();
+    ReportMemory();
+    Console.WriteLine("MATH-MOMENTS-MEASURE|workloads=6|warmupBatches=3|measuredBatches=7|samples=42|PASS");
 }

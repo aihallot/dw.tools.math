@@ -5,10 +5,11 @@ using System.Text.Json;
 
 var hotPaths=args is ["--check-rational-hot-paths"];
 var quantiles=args is ["--check-quantiles"];
-if (!hotPaths && !quantiles && args is not ["--check"]) throw new ArgumentException("Expected --check, --check-rational-hot-paths or --check-quantiles.");
+var moments=args is ["--check-streaming-moments"];
+if (!hotPaths && !quantiles && !moments && args is not ["--check"]) throw new ArgumentException("Expected --check, --check-rational-hot-paths, --check-quantiles or --check-streaming-moments.");
 const string tool = "tools/dw.tools.math.benchmarks";
 const string projectRelative = "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj";
-var protocolRelative=quantiles?"docs/engineering/m12-quantile-protocol-rs495.json":hotPaths?"docs/engineering/m12-rational-hot-paths-protocol-rs478.json":"docs/engineering/m12-benchmark-laboratory-protocol-rs445.json";
+var protocolRelative=moments?"docs/engineering/m12-streaming-moments-protocol-rs497.json":quantiles?"docs/engineering/m12-quantile-protocol-rs495.json":hotPaths?"docs/engineering/m12-rational-hot-paths-protocol-rs478.json":"docs/engineering/m12-benchmark-laboratory-protocol-rs445.json";
 var repo = Path.GetFullPath(".");
 using var pinDocument = JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-pinned-assembly-evidence-rs440.json"));
 var pin = pinDocument.RootElement;
@@ -24,7 +25,7 @@ var inputs = snapshot.RootElement.GetProperty("inputs").EnumerateObject()
 Need(inputs.Count == 294 && inputs.Keys.All(x => !Path.IsPathRooted(x) &&
     !x.Split('/').Any(p => p is "" or "." or "..")),"Pinned input roster.");
 var expectedCurrent=new Dictionary<string,string>(inputs,StringComparer.Ordinal);
-if(hotPaths||quantiles)
+if(hotPaths||quantiles||moments)
 {
     using var deltaDocument=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-add-budget-evidence-rs458.json"));
     var deltas=deltaDocument.RootElement.GetProperty("sourceDeltas").EnumerateArray().ToArray();
@@ -37,7 +38,7 @@ if(hotPaths||quantiles)
         expectedCurrent[path]=Text(delta,"currentSha256");
     }
 }
-if(quantiles)
+if(quantiles||moments)
 {
     const string decoder="src/projects/dw.quantities/ExactBinaryNumber.cs";
     const string tests="tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs";
@@ -79,14 +80,20 @@ else if(quantiles)
         new Dictionary<string,int>(StringComparer.Ordinal){["quantile-finite-small-type7"]=128,["quantile-finite-small-rank"]=128,["quantile-finite-sorted"]=16,["quantile-finite-reverse"]=16,["quantile-finite-shuffled"]=2,["quantile-finite-repeated"]=2,["quantile-finite-multiple"]=4,["quantile-exact-small"]=16,["quantile-exact-long"]=2}
             .All(x=>workloadCounts.TryGetValue(x.Key,out var count) && count==x.Value),"Quantile workload roster.");
 }
+else if(moments)
+{
+    Need(Text(protocol.RootElement,"sourceCommit")=="ab3cac1326c747cb846b14c3bc7bb6f2f0621623" && workloadCounts.Count==6 &&
+        new Dictionary<string,int>(StringComparer.Ordinal){["moments-small"]=128,["moments-pattern"]=16,["moments-long"]=2,["moments-shifted"]=16,["moments-shifted-reverse"]=16,["moments-checkpoint"]=32}
+            .All(x=>workloadCounts.TryGetValue(x.Key,out var count) && count==x.Value),"Moments workload roster.");
+}
 else Need(workloadCounts.Count == 3 && workloadCounts["exact-rational-product"] == 200 &&
     workloadCounts["finite-type7-median"] == 32 && workloadCounts["streaming-moments"] == 32,"Workload roster.");
 var sampleCount=workloadCounts.Count*7;
-var selfMarker=quantiles?"MATH-QUANTILE-SELFTEST|workloads=9|signedZeroFixtures=4|refusalControls=11|enumerationControls=3|negativeControls=2|PASS":hotPaths?"MATH-RATIONAL-HOT-SELFTEST|workloads=8|additionalExactCases=6|negativeControls=11|PASS":
+var selfMarker=moments?"MATH-MOMENTS-SELFTEST|workloads=6|checkpointBoundaries=6|refusalControls=9|negativeControls=2|PASS":quantiles?"MATH-QUANTILE-SELFTEST|workloads=9|signedZeroFixtures=4|refusalControls=11|enumerationControls=3|negativeControls=2|PASS":hotPaths?"MATH-RATIONAL-HOT-SELFTEST|workloads=8|additionalExactCases=6|negativeControls=11|PASS":
     "MATH-BENCH-SELFTEST|oracles=3|negativeControls=5|PASS";
-var measureMarker=quantiles?"MATH-QUANTILE-MEASURE|workloads=9|warmupBatches=3|measuredBatches=7|samples=63|PASS":hotPaths?"MATH-RATIONAL-HOT-MEASURE|workloads=8|warmupBatches=3|measuredBatches=7|samples=56|PASS":
+var measureMarker=moments?"MATH-MOMENTS-MEASURE|workloads=6|warmupBatches=3|measuredBatches=7|samples=42|PASS":quantiles?"MATH-QUANTILE-MEASURE|workloads=9|warmupBatches=3|measuredBatches=7|samples=63|PASS":hotPaths?"MATH-RATIONAL-HOT-MEASURE|workloads=8|warmupBatches=3|measuredBatches=7|samples=56|PASS":
     "MATH-BENCH-MEASURE|workloads=3|warmupBatches=3|measuredBatches=7|samples=21|PASS";
-var root = Path.Combine(repo,"build","artifacts",(quantiles?"m12-quantile-red-":hotPaths?"m12-rational-red-":"m12-benchmark-green-")+Guid.NewGuid().ToString("N")[..12]);
+var root = Path.Combine(repo,"build","artifacts",(moments?"m12-moments-red-":quantiles?"m12-quantile-red-":hotPaths?"m12-rational-red-":"m12-benchmark-green-")+Guid.NewGuid().ToString("N")[..12]);
 Directory.CreateDirectory(root);
 var selected = inputs.Keys.Where(x => x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
     x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
@@ -140,14 +147,14 @@ int RemainingTimeout()
     Need(remaining > 0,"Aggregate measurement time budget exceeded.");
     return (int)global::System.Math.Min(90000,remaining);
 }
-var self = Run(root,root,RemainingTimeout(),toolDll,quantiles?"--self-test-quantiles":hotPaths?"--self-test-rational-hot-paths":"--self-test").Output;
+var self = Run(root,root,RemainingTimeout(),toolDll,moments?"--self-test-moments":quantiles?"--self-test-quantiles":hotPaths?"--self-test-rational-hot-paths":"--self-test").Output;
 Need(self.Contains(selfMarker,StringComparison.Ordinal),"Self-test evidence.");
 var launches = new List<object>();
 var samples = new List<Sample>();
 var startups = new List<long>();
 for (var launch = 0; launch < 3; launch++)
 {
-    var measured = Run(root,root,RemainingTimeout(),toolDll,quantiles?"--measure-quantiles":hotPaths?"--measure-rational-hot-paths":"--measure");
+    var measured = Run(root,root,RemainingTimeout(),toolDll,moments?"--measure-moments":quantiles?"--measure-quantiles":hotPaths?"--measure-rational-hot-paths":"--measure");
     var host = SingleJson(measured.Output,"MATH-BENCH-HOST|");
     var memory = SingleJson(measured.Output,"MATH-BENCH-MEMORY|");
     Need(host.GetProperty("stopwatchFrequency").GetInt64() > 0 &&
@@ -197,7 +204,7 @@ var summaries = workloadCounts.Keys.Select(workload =>
 }).ToArray();
 var report = new
 {
-    schemaVersion=1, sourceCommit=(hotPaths||quantiles)?Text(protocol.RootElement,"sourceCommit"):Text(pin,"sourceCommit"), sdk, tfm="net11.0", configuration="Release",
+    schemaVersion=1, sourceCommit=(hotPaths||quantiles||moments)?Text(protocol.RootElement,"sourceCommit"):Text(pin,"sourceCommit"), sdk, tfm="net11.0", configuration="Release",
     protocolSha256=Hash(protocolRelative), driverSha256=Hash("docs/engineering/ProbeM12BenchmarkMeasurements.cs"),
     inputHashes=copied, binaryHashes=binaries, launches, samples, summaries,
     startupTicks=startups, startupFrequency=Stopwatch.Frequency,
@@ -209,7 +216,7 @@ var bytes = JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions
 Need(bytes.Length <= 1_048_576,"Report size budget.");
 var reportPath = Path.Combine(root,"measurement-report.json");
 File.WriteAllBytes(reportPath,bytes);
-var prefix=quantiles?"MATH-RS495":hotPaths?"MATH-RS478":"MATH-RS449";
+var prefix=moments?"MATH-RS497":quantiles?"MATH-RS495":hotPaths?"MATH-RS478":"MATH-RS449";
 foreach (var summary in summaries) Console.WriteLine(prefix+"-WORKLOAD|" + JsonSerializer.Serialize(summary));
 Console.WriteLine(prefix+"-STARTUP|ticks="+string.Join(",",startups)+"|frequency="+Stopwatch.Frequency+"|scope=host-inclusive|PASS");
 Console.WriteLine(prefix+"-MEASUREMENTS|workspace="+Path.GetRelativePath(repo,root).Replace('\\','/')+

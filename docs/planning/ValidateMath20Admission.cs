@@ -58,6 +58,53 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-streaming-moments-red-baseline"])
+{
+    const string pin497="ab3cac1326c747cb846b14c3bc7bb6f2f0621623";
+    const string receipt497=".aura/workflow/reports/RS496/attempt-001.json";
+    var report497=Read(receipt497);
+    Exact(AtBaseline(pin497,receipt497),report497,"Immutable RS496 receipt.");
+    Need(S(report497,"runId")=="RS496" && S(report497,"outcome")=="succeeded" &&
+        (int?)report497["attempt"]==1 && S(report497["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report497["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report497["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report497["boundaryViolations"]!.AsArray().Count==0,"RS496 lineage.");
+    var result497=Objects(report497,"validations").Single(x=>S(x,"Id")=="math-rs496-retained-quantile-baseline");
+    Need((int?)result497["ExitCode"]==0 && S(result497,"StandardOutput").Split('\n').Count(x=>x.TrimEnd('\r')==
+        "MATH-RS496-RETAINED-QUANTILES|workloads=9|samples=189|startupSamples=3|negativeControls=2|inputIdentities=31|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS")==1,"Independent quantile evidence.");
+    var expected497=AtBaseline(pin497,"docs/planning/backlog.json");
+    Need(S(expected497,"plan_version")=="0.1.257","Canonical baseline.");
+    var chunk497=Canonical(expected497).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(chunk497,"status")=="in_progress" &&
+        S(Canonical(expected497).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="in_progress","RED stays active.");
+    foreach(var path497 in new[]{"docs/engineering/m12-quantile-evidence-rs495.json","docs/planning/decisions/m12-quantile-baseline-verification-rs496.md","docs/engineering/VerifyM12RetainedBenchmark.cs","docs/planning/decisions/m12-streaming-moments-red-baseline-rs497.md","docs/engineering/m12-streaming-moments-protocol-rs497.json"})
+    {
+        Need(File.Exists(path497) && !Objects(chunk497,"files").Any(x=>x.GetValue<string>()==path497),"Baseline material "+path497);
+        chunk497["files"]!.AsArray().Add(JsonValue.Create(path497));
+    }
+    foreach(var command497 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-quantile-baseline","dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-streaming-moments"})
+    {
+        Need(!Objects(chunk497,"commands").Any(x=>x.GetValue<string>()==command497),"New command.");
+        chunk497["commands"]!.AsArray().Add(JsonValue.Create(command497));
+    }
+    chunk497["readiness"]="C02 RED in progress. RS496 independently verified the quantile baseline. RS497 measures the existing streaming moments implementation against independent exact integer sufficient statistics and same-order checkpoint controls. Candidate selection remains separate.";
+    chunk497["refinement"]="Reconcile RS496 retained quantile evidence. Measure six moments workloads with the same isolated three-launch protocol, fixed order, signed-zero and atomic refusal controls, exact sufficient-statistics reference and declared finite error limits. Preserve the versioned shifted Welford checkpoint; merging, vectorization and other kernels are not yet admitted.";
+    expected497["plan_version"]="0.1.258";
+    Exact(expected497,Read("docs/planning/backlog.json"),"Canonical moments baseline only.");
+    Exact(AtBaseline(pin497,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    foreach(var path497 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11StreamingMomentsTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11StreamingMomentsVerificationTests.cs",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-quantile-evidence-rs495.json"})
+        Need(AtBaselineText(pin497,path497).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path497).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged input "+path497);
+    var recipe497=Read("docs/engineering/m12-streaming-moments-protocol-rs497.json");
+    Need(S(recipe497,"sourceCommit")==pin497 && S(recipe497,"sdk")=="11.0.100" &&
+        Objects(recipe497,"workloads").Count()==6 && (int?)recipe497["measurement"]!["processLaunches"]==3,"Bounded protocol.");
+    Console.WriteLine("MATH-RS497-MOMENTS-RED-ADMISSION|nativeRed=in-progress|workloads=6|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-quantile-red-baseline"])
 {
     const string pin495="5667623c128d64217ebf459eed3f7fedeb944dc8";
