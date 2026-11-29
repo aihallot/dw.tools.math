@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.256",
+  "plan_version": "0.1.257",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11612,7 +11612,7 @@
       "title": "Numerical and statistical kernels",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M12-W02-C01"
       ],
@@ -11643,9 +11643,15 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m12-statistical-kernels-red-readiness-rs494.md"
+        "docs/planning/decisions/m12-statistical-kernels-red-readiness-rs494.md",
+        "docs/planning/decisions/m12-quantile-red-baseline-rs495.md",
+        "docs/engineering/m12-quantile-protocol-rs495.json",
+        "tools/dw.tools.math.benchmarks/Program.cs",
+        "docs/engineering/ProbeM12BenchmarkMeasurements.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -11653,14 +11659,14 @@
           "title": "Numerical and statistical kernels",
           "behavior": "Measure selection vs sorting for isolated/multiple quantiles, contiguous storage, Span, Generic Math, SIMD/TensorPrimitives, moments merging; choose scalar reference paths and preserve conventions.",
           "test_case": "Test exact/approximate parity, signed zero, NaN/refusal, cancellation and floating order policies across representative sizes; compare throughput and allocation to baseline.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11680,8 +11686,8 @@
           ]
         }
       ],
-      "readiness": "RS494 reconciles C01 closure and targets native C02 RED readiness. Begin with a current-source finite and exact quantile baseline; canonical C02 lifecycle remains planned until readiness is delivered. No candidate is admitted.",
-      "refinement": "Reuse QuantileStatistics64 and existing M11 quantile tests. Measure single and repeated Type7/NearestRank queries across small and large samples with independent sorting oracles, exact rational checks, signed-zero bit identity, typed refusals and input preservation. Separately refine moments and other numerical kernels before selection; no new API or production delta."
+      "readiness": "C02 RED in progress. RS495 measures the current-source finite and exact quantile baseline with independent oracles, boundary controls and retained raw samples. Candidate selection and remaining kernels stay separate.",
+      "refinement": "Use the existing benchmark laboratory with nine fixed quantile workloads, three process launches, three warmups and seven measured batches per launch. Preserve Type7/NearestRank definitions, signed zeros, exact arithmetic, refusal and enumeration contracts; authenticate current input deltas, isolated binaries and the retained report. No production change or speed claim."
     },
     {
       "id": "M12-W02-C03",
