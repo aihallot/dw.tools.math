@@ -57,6 +57,55 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-compatibility-verification-closure"])
+{
+    const string pin475="c0022972639119c5df6c1a760fef3397098fe240";
+    foreach(var (run475,id475,marker475) in new[]{
+        ("RS471","math-rs471-retained-compatibility-artifacts","MATH-RS471-ARTIFACTS|workspaces=4|identities=16|recordedPassed=329|rebuild=false|publication=false|PASS"),
+        ("RS472","math-rs472-exact-replay-fingerprints","MATH-RS472-EXACT-REPLAY|rationalCases=8|irDigests=10|recordedReplayKeys=3|independentReplayValues=3|labelControls=1|surfaceEntriesRecorded=225|keyReconstruction=false|productReplay=false|publication=false|PASS"),
+        ("RS473","math-rs473-numerical-budgets","MATH-RS473-NUMERICAL-BUDGETS|streamingErrors=27|linearErrors=51|scalarErrors=20|recordedConversionRefusals=9|recordedMatrixControls=4|recordedStreamingRefusals=8|recordedLinearRefusals=11|recordedThresholdControls=2|boundaryControls=2|productReplay=false|publication=false|PASS"),
+        ("RS474","math-rs474-alias-discovery","MATH-RS474-ALIAS-DISCOVERY|legacyTypes=59|addedTypes=4|signatures=6|directForwarders=6|documented=6|agentCallable=4|brokerReady=0|operationalDocs=3|recordedTests=302|completeApi=false|productReplay=false|publication=false|PASS")
+    })
+    {
+        var path475=".aura/workflow/reports/"+run475+"/attempt-001.json";
+        var report475=Read(path475);
+        Exact(AtBaseline(pin475,path475),report475,"Immutable receipt "+run475);
+        Need(S(report475,"runId")==run475 && S(report475,"outcome")=="succeeded" &&
+            (int?)report475["attempt"]==1 && S(report475["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report475["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report475["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report475["boundaryViolations"]!.AsArray().Count==0,"Verification lineage "+run475);
+        var result475=Objects(report475,"validations").Single(x=>S(x,"Id")==id475);
+        Need((int?)result475["ExitCode"]==0 && (bool?)result475["TimedOut"]==false &&
+            (bool?)result475["Cancelled"]==false &&
+            S(result475,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+                .Count(x=>x.TrimEnd('\r')==marker475)==1,"Verification marker "+run475);
+    }
+    var expected475=AtBaseline(pin475,"docs/planning/backlog.json");
+    Need(S(expected475,"plan_version")=="0.1.237","Canonical baseline.");
+    var chunk475=Canonical(expected475).Single(x=>S(x,"id")=="M12-W01-C03");
+    Need(S(chunk475,"status")=="in_progress" &&
+        S(Canonical(expected475).Single(x=>S(x,"id")=="M12-W01-C03-T1-V"),"status")=="in_progress","Canonical lifecycle.");
+    chunk475["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-compatibility-verification-closure-rs475.md"));
+    chunk475["readiness"]="RS471-RS474 independently verified bounded C03 acceptance. RS475 targets native Verification, task and C03 completion. Canonical closure awaits the durable RS475 receipt. Work package closure, M13 API accounting and M11 distribution remain separate.";
+    chunk475["refinement"]="RS471 verified 16 retained file identities and 329 recorded passing outcomes. RS472 independently recomputed eight rational cases and ten IR digests; RS473 checked 98 numerical errors; RS474 verified six direct forwarding bodies, four admitted Discovery capabilities and three operational documents. No full API, ABI, production replay or publication claim.";
+    expected475["plan_version"]="0.1.238";
+    Exact(expected475,Read("docs/planning/backlog.json"),"Canonical closure evidence delta.");
+    var native475=AtBaseline(pin475,".aura/workflow/plan/project.json");
+    var nodes475=Objects(native475,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id475 in new[]{"M12-W01-C03-T1-V","M12-W01-C03-T1","M12-W01-C03"})
+    {
+        var node475=nodes475.Single(x=>S(x,"id")==id475);
+        Need(S(node475,"state")=="in-progress","Native closure baseline "+id475);
+        node475["state"]="done";
+    }
+    Exact(native475,Read(".aura/workflow/plan/project.json"),"Only bounded C03 closure.");
+    foreach(var path475 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json","global.json"})
+        Exact(AtBaseline(pin475,path475),Read(path475),"Unchanged authority "+path475);
+    Need(File.Exists("docs/planning/decisions/m12-compatibility-verification-closure-rs475.md"),"Closure document.");
+    Console.WriteLine("MATH-RS475-COMPATIBILITY-CLOSURE|verificationReceipts=4|nativeVerification=done|nativeTask=done|nativePhase=done|canonicalReconciliation=pending|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-alias-discovery-verification"])
 {
     const string pin474="12eda72cb868c8c8f31f12a5ca5278cbf5be10c5";
