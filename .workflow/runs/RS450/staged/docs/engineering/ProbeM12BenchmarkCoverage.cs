@@ -147,9 +147,9 @@ foreach(var group in groups)
                     new XElement("CodeCoverage",new XElement("ModulePaths",new XElement("Include",new XElement("ModulePath",pattern)))))))));
     new XDocument(settingsXml).Save(settings);
     var filter=string.Join("|",group.Classes.Select(x=>"FullyQualifiedName~"+x+"."));
-    _=Run(root,root,120000,"test",project,"-c","Release","--no-build","--no-restore","--filter",filter,
+    var testOutput=Run(root,root,120000,"test",project,"-c","Release","--no-build","--no-restore","--filter",filter,
         "--results-directory",resultDir,"--logger","trx;LogFileName=focused.trx","--settings",settings,
-        "--collect","Code Coverage;Format=Cobertura");
+        "--collect","Code Coverage;Format=Cobertura").Output;
     var trxPath=Path.Combine(resultDir,"focused.trx");
     var trx=ReadXml(trxPath,8_388_608);
     var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
@@ -161,9 +161,8 @@ foreach(var group in groups)
         (int?)counters.Attribute("passed")==group.Count && (int?)counters.Attribute("failed")==0 &&
         results.Length==group.Count && classes.SetEquals(group.Classes) &&
         results.All(x=>(string?)x.Attribute("outcome")=="Passed"),"Focused TRX scope differs.");
-    var reports=Directory.EnumerateFiles(resultDir,"*.cobertura.xml",SearchOption.AllDirectories).ToArray();
-    Need(reports.Length==1,"Missing or ambiguous Cobertura report: "+group.Name);
-    var coverage=ReadXml(reports[0],33_554_432).Root ?? throw new InvalidDataException("Coverage root missing.");
+    var attachment=ResolveCoverageAttachment(testOutput,trx,resultDir,group.Name);
+    var coverage=ReadXml(attachment.Path,33_554_432).Root ?? throw new InvalidDataException("Coverage root missing.");
     Need(coverage.Name.LocalName=="coverage","Unexpected coverage format.");
     var linesValid=(long?)coverage.Attribute("lines-valid") ?? -1;
     var linesCovered=(long?)coverage.Attribute("lines-covered") ?? -1;
@@ -188,10 +187,10 @@ foreach(var group in groups)
         matchedSources.Add(matches[0]);
     }
     Need(preserved.All(x=>Hash(x.Key)==x.Value),"Coverage execution changed pinned output bytes.");
-    foreach(var path in new[]{trxPath,settings,reports[0]}) preserved[path]=Hash(path);
+    foreach(var path in attachment.Copies.Append(trxPath).Append(settings)) preserved[path]=Hash(path);
     string Relative(string path)=>Path.GetRelativePath(repo,path).Replace('\\','/');
     var witness=new CoverageWitness(group.Name,projectRelative,group.Classes,group.Count,dllHash,pdbHash,
-        Relative(trxPath),Hash(trxPath),Relative(settings),Hash(settings),Relative(reports[0]),Hash(reports[0]),
+        Relative(trxPath),Hash(trxPath),Relative(settings),Hash(settings),Relative(attachment.Path),Hash(attachment.Path),
         linesCovered,linesValid,branchesCovered,branchesValid,matchedSources.Order(StringComparer.Ordinal).ToArray());
     observations.Add(witness);
     Console.WriteLine("MATH-RS450-COVERAGE|"+JsonSerializer.Serialize(witness));
@@ -209,6 +208,96 @@ File.WriteAllText(reportPath,JsonSerializer.Serialize(resultReport,new JsonSeria
 Console.WriteLine("MATH-RS450-COVERAGE-OBSERVATION|workspace="+Path.GetRelativePath(repo,root).Replace('\\','/')+
     "|reportSha256="+Hash(reportPath)+"|reportBytes="+new FileInfo(reportPath).Length+
     "|assemblies=2|passed=35|lineBranchDenominators=observed|measurementReplayed=false|audit=true|publication=false|PASS");
+
+// VSTest reports the actual collector attachment; the TRX logger may also
+// materialize a copy. Require one logical report, not necessarily one physical file.
+static (string Path,string[] Copies) ResolveCoverageAttachment(string output,XDocument trx,string resultDir,string assembly)
+{
+    const string extension=".cobertura.xml";
+    var comparer=OperatingSystem.IsWindows()?StringComparer.OrdinalIgnoreCase:StringComparer.Ordinal;
+    var comparison=OperatingSystem.IsWindows()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+    var resultRoot=Path.GetFullPath(resultDir);
+    Need((File.GetAttributes(resultRoot)&FileAttributes.ReparsePoint)==0,"Coverage result root is a reparse point.");
+    bool InRoot(string path)
+    {
+        var relative=Path.GetRelativePath(resultRoot,path).Replace('\\','/');
+        return !Path.IsPathRooted(relative) && relative!="." &&
+            !relative.Split('/').Any(x=>x is "" or "." or "..");
+    }
+    var files=Directory.EnumerateFiles(resultRoot,"*",new EnumerationOptions
+    {
+        RecurseSubdirectories=true,MaxRecursionDepth=8,IgnoreInaccessible=false,
+        AttributesToSkip=FileAttributes.ReparsePoint
+    }).Where(x=>x.EndsWith(extension,StringComparison.OrdinalIgnoreCase))
+        .Select(Path.GetFullPath).Distinct(comparer).Take(65).ToArray();
+    Need(files.Length is >0 and <=64 && files.All(InRoot),
+        "Cobertura physical copy roster missing, out of scope or over budget: "+assembly+"; count="+files.Length);
+    var announced=output.Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.Trim()).Where(x=>x.EndsWith(extension,StringComparison.OrdinalIgnoreCase) &&
+            Path.IsPathFullyQualified(x)).Select(Path.GetFullPath).Distinct(comparer).ToArray();
+    Need(announced.Length==1 && announced.All(InRoot),
+        "Missing, ambiguous or out-of-scope VSTest Cobertura attachment: "+assembly+"; announced="+announced.Length);
+    var original=announced[0];
+    var expectedName=Path.GetFileName(original);
+    var links=trx.Descendants().Where(x=>x.Name.LocalName=="A" &&
+        x.Ancestors().Any(a=>a.Name.LocalName=="UriAttachment"))
+        .Select(x=>(string?)x.Attribute("href")).OfType<string>()
+        .Where(x=>x.EndsWith(extension,StringComparison.OrdinalIgnoreCase))
+        .Distinct(comparer).ToArray();
+    // TRX links are normally relative to the logger's attachment directory.
+    // Accept a relative link only when its whole suffix matches a physical
+    // file in this group's fresh result directory. Do not follow network URIs.
+    string[] ResolveLink(string link)
+    {
+        var value=Uri.UnescapeDataString(link);
+        if(value.StartsWith("file:",StringComparison.OrdinalIgnoreCase))
+        {
+            Need(Uri.TryCreate(value,UriKind.Absolute,out var uri) && uri.IsFile,
+                "Invalid TRX coverage file URI.");
+            value=new Uri(value).LocalPath;
+        }
+        if(Path.IsPathFullyQualified(value))
+        {
+            var absolute=Path.GetFullPath(value);
+            Need(InRoot(absolute),"TRX coverage link escapes result directory.");
+            return files.Where(x=>comparer.Equals(x,absolute)).ToArray();
+        }
+        var relative=value.Replace('\\','/');
+        Need(!Path.IsPathRooted(relative) && !relative.Contains(':') &&
+            !relative.Split('/').Any(x=>x is "" or "." or ".."),"Unsafe TRX coverage link.");
+        return files.Where(x=>
+        {
+            var candidate=Path.GetRelativePath(resultRoot,x).Replace('\\','/');
+            return comparer.Equals(candidate,relative) || candidate.EndsWith("/"+relative,comparison);
+        }).ToArray();
+    }
+    var linked=new HashSet<string>(comparer);
+    foreach(var link in links)
+    {
+        var matches=ResolveLink(link);
+        Need(matches.Length>0,"TRX coverage attachment is missing: "+assembly+"; href="+link);
+        foreach(var match in matches) linked.Add(match);
+    }
+    var exact=files.Where(x=>comparer.Equals(x,original)).ToArray();
+    // Prefer the actual announced attachment. If the logger moved it, only
+    // a resolvable TRX link with the same attachment filename can stand in.
+    var candidates=exact.Length==1?exact:linked.Where(x=>comparer.Equals(Path.GetFileName(x),expectedName)).ToArray();
+    Need(candidates.Length>0 && candidates.All(InRoot),
+        "Announced Cobertura attachment has no physical or TRX-bound copy: "+assembly);
+    var selected=candidates.Order(comparer).First();
+    foreach(var file in files)
+        Need(new FileInfo(file).Length is >0 and <=33_554_432,"Coverage attachment size budget: "+assembly);
+    var digest=Hash(selected);
+    Need(files.All(x=>Hash(x)==digest),
+        "Ambiguous Cobertura content: "+assembly+"; physicalCopies="+files.Length+
+        "; distinctSha256="+files.Select(Hash).Distinct(StringComparer.Ordinal).Count());
+    Need(linked.All(x=>Hash(x)==digest),"TRX attachment content differs.");
+    Console.WriteLine("MATH-RS450-COVERAGE-ATTACHMENT|assembly="+assembly+
+        "|physicalCopies="+files.Length+"|trxLinks="+links.Length+
+        "|selected="+(exact.Length==1?"vstest-announcement":"trx-bound-copy")+
+        "|sha256="+digest+"|logicalReports=1|PASS");
+    return (selected,files);
+}
 
 static XDocument ReadXml(string path,long maxBytes)
 {
