@@ -24,17 +24,16 @@ p.Json.EditObject("docs/planning/backlog.json", doc =>
     var task = lab["tasks"]!.AsArray().Single()!;
     var green = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-G")!;
     var verify = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-V")!;
-    if ((string?)doc["plan_version"] == "0.1.213" || (string?)doc["plan_version"] == "0.1.214")
+    if ((string?)doc["plan_version"] == "0.1.214")
     {
         if ((string?)doc["plan_version"] != "0.1.214" || (string?)green["status"] != "in_progress" || (string?)verify["status"] != "planned" ||
             green["evidence"]!.AsArray().Count != 0 || verify["evidence"]!.AsArray().Count != 0)
             throw new InvalidOperationException("RS452 canonical baseline differs.");
         green["status"] = "done";
-        green["evidence"]!.AsArray().Add(JsonValue.Create(".aura/workflow/reports/RS451/attempt-001.json"));
+        green["evidence"] = p.Json.StringArray(new[] { ".aura/workflow/reports/RS451/attempt-001.json" });
         verify["status"] = "in_progress";
-        lab["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-benchmark-verification-rs452.md"));
-        lab["files"]!.AsArray().Add(JsonValue.Create("docs/engineering/VerifyM12RetainedBenchmark.cs"));
-        lab["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"));
+        lab["files"] = p.Json.StringArray(lab["files"]!.AsArray().Select(x => (string)x!).Concat(new[] { "docs/planning/decisions/m12-benchmark-verification-rs452.md", "docs/engineering/VerifyM12RetainedBenchmark.cs" }).ToArray());
+        lab["commands"] = p.Json.StringArray(lab["commands"]!.AsArray().Select(x => (string)x!).Append("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check").ToArray());
         lab["refinement"] = "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication.";
         lab["readiness"] = "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.";
         doc["plan_version"] = "0.1.215";

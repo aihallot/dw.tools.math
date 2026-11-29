@@ -77,7 +77,7 @@ if (args is ["--m12-benchmark-verification"])
     var task = lab["tasks"]!.AsArray().Single()!;
     var green = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-G")!;
     var verify = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-V")!;
-    if ((string?)doc["plan_version"] == "0.1.213" || (string?)doc["plan_version"] == "0.1.214")
+    if ((string?)doc["plan_version"] == "0.1.214")
     {
         if ((string?)doc["plan_version"] != "0.1.214" || (string?)green["status"] != "in_progress" || (string?)verify["status"] != "planned" ||
             green["evidence"]!.AsArray().Count != 0 || verify["evidence"]!.AsArray().Count != 0)
@@ -88,14 +88,14 @@ if (args is ["--m12-benchmark-verification"])
         lab["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-benchmark-verification-rs452.md"));
         lab["files"]!.AsArray().Add(JsonValue.Create("docs/engineering/VerifyM12RetainedBenchmark.cs"));
         lab["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"));
-        lab["refinement"] = "RS451 closed native452 GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication.";
+        lab["refinement"] = "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication.";
         lab["readiness"] = "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.";
         doc["plan_version"] = "0.1.215";
     }
     else if ((string?)doc["plan_version"] != "0.1.215" || (string?)green["status"] != "done" ||
         green["evidence"]!.AsArray().Count != 1 || (string?)green["evidence"]![0] != ".aura/workflow/reports/RS451/attempt-001.json" ||
         (string?)verify["status"] != "in_progress" || verify["evidence"]!.AsArray().Count != 0 ||
-        (string?)lab["refinement"] != "RS451 closed native452 GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication." || (string?)lab["readiness"] != "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim." ||
+        (string?)lab["refinement"] != "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication." || (string?)lab["readiness"] != "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim." ||
         lab["files"]!.AsArray().Count(x => (string?)x == "docs/planning/decisions/m12-benchmark-verification-rs452.md") != 1 ||
         lab["files"]!.AsArray().Count(x => (string?)x == "docs/engineering/VerifyM12RetainedBenchmark.cs") != 1 ||
         lab["commands"]!.AsArray().Count(x => (string?)x == "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check") != 1)
