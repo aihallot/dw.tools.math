@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.210",
+  "plan_version": "0.1.211",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11196,7 +11196,7 @@
       "title": "Quality and benchmark laboratory",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M12-W01-C01"
       ],
@@ -11232,7 +11232,9 @@
         "docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md",
         "docs/planning/decisions/m12-benchmark-oracle-red-rs447.md",
         "docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs",
-        "docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs"
+        "docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs",
+        "docs/planning/decisions/m12-benchmark-red-closure-rs448.md",
+        "docs/engineering/m12-benchmark-red-evidence-rs447.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check"
@@ -11244,14 +11246,14 @@
           "title": "Quality and benchmark laboratory",
           "behavior": "Create an isolated C# benchmark/quality harness after assessing existing tools: timing, allocations, memory, startup, coverage and reproducibility; select critical exact and approximate property, differential and mutation tests.",
           "test_case": "Run controlled baseline on identified SDK/RID/CPU with bounded datasets and repeatability; report uncertainty and actual coverage/branch evidence; demonstrate a deliberately failing oracle and no change to runtime packages.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11271,8 +11273,8 @@
           ]
         }
       ],
-      "readiness": "RS446 C02/T1/RED readiness reconciled. RS447 activates native RED and targets independent numerical oracle, refusal and collector intake evidence; no measurement or coverage success claimed before the focused result.",
-      "refinement": "Reuse exact retained RS440 Quantities and Statistics assemblies with independently rehashed pinned inputs and an isolated locked net11 engineering consumer. Qualify positive exact/approximate oracles, wrong-result rejection and bounded refusals; observe existing collector and runner availability without claiming coverage. GREEN measurement instrumentation and branch evidence remain pending."
+      "readiness": "RS447 corrected durable oracle and collector intake evidence reconciled. RS448 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits the durable receipt. No benchmark or coverage qualification claimed.",
+      "refinement": "RS447 attempt 002 qualifies three independent numerical oracles, five negative controls and exact retained signed collector package identity via NuGet contentHash and locked audited restore. RS448 reconciles RED activation and targets RED closure and GREEN readiness. Actual measurements and line/branch coverage remain pending."
     },
     {
       "id": "M12-W01-C03",
