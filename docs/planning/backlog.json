@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.239",
+  "plan_version": "0.1.240",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -917,7 +917,7 @@
       "id": "M12-W01",
       "release": "M12",
       "title": "Engineering baseline and compatibility",
-      "status": "in_progress",
+      "status": "done",
       "paths": [
         "docs/engineering",
         "docs/planning",
@@ -925,7 +925,9 @@
         "tests/projects"
       ],
       "path_policy": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
-      "evidence": []
+      "evidence": [
+        ".aura/workflow/reports/RS476/attempt-001.json"
+      ]
     },
     {
       "id": "M12-W02",
@@ -11499,7 +11501,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-modernization-red-readiness-rs477.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -11535,7 +11539,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "M12-W01 has durable closure. RS477 targets native W02 and C01 RED readiness; canonical W02 lifecycle remains planned until reconciled. Begin with a bounded read-only exact rational and parsing baseline; no production delta is yet admitted.",
+      "refinement": "Reuse the integrated RS343 span parsing delta rather than reintroducing it. Inspect ExactRational arithmetic, comparison and invariant parsing, and ExactRationalBudget raw-intermediate rules; measure current net11 allocation and timing on fixed small and long operands with independent exact and refusal oracles before selecting a change."
     },
     {
       "id": "M12-W02-C02",

@@ -57,6 +57,52 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-modernization-red-readiness"])
+{
+    const string pin477="346f9f1ad1cb25e6d3a6d2fcaa5c84eec0282271";
+    const string receipt477=".aura/workflow/reports/RS476/attempt-001.json";
+    var report477=Read(receipt477);
+    Exact(AtBaseline(pin477,receipt477),report477,"Immutable RS476 receipt.");
+    Need(S(report477,"runId")=="RS476" && S(report477,"outcome")=="succeeded" &&
+        (int?)report477["attempt"]==1 && S(report477["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report477["priorInvocationFailures"]!["count"]==1 &&
+        (int?)report477["priorInvocationFailures"]!["preparationFailureCount"]==1 &&
+        (int?)report477["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)report477["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        report477["boundaryViolations"]!.AsArray().Count==0 &&
+        S(report477["preparationValidationEvidence"]!,"mode")=="reused" &&
+        Objects(report477["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs476-m12-engineering-baseline-work-package-closure")==1,
+        "RS476 corrected closure lineage.");
+    var transition477=Objects(report477["progress"]!,"transitions").Single(x=>S(x,"id")=="M12-W01");
+    Need(S(transition477,"afterState")=="done" && (bool?)transition477["completed"]==true,"Engineering baseline closure.");
+    var expected477=AtBaseline(pin477,"docs/planning/backlog.json");
+    Need(S(expected477,"plan_version")=="0.1.239","Canonical baseline.");
+    var canonical477=Canonical(expected477).ToArray();
+    var work477=canonical477.Single(x=>S(x,"id")=="M12-W01");
+    Need(S(work477,"status")=="in_progress" && work477["evidence"]!.AsArray().Count==0,"Canonical work baseline.");
+    work477["status"]="done";
+    work477["evidence"]!.AsArray().Add(JsonValue.Create(receipt477));
+    var chunk477=canonical477.Single(x=>S(x,"id")=="M12-W02-C01");
+    Need(S(chunk477,"status")=="planned" && chunk477["files"]!.AsArray().Count==0,"Modernization canonical baseline.");
+    chunk477["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-modernization-red-readiness-rs477.md"));
+    chunk477["readiness"]="M12-W01 has durable closure. RS477 targets native W02 and C01 RED readiness; canonical W02 lifecycle remains planned until reconciled. Begin with a bounded read-only exact rational and parsing baseline; no production delta is yet admitted.";
+    chunk477["refinement"]="Reuse the integrated RS343 span parsing delta rather than reintroducing it. Inspect ExactRational arithmetic, comparison and invariant parsing, and ExactRationalBudget raw-intermediate rules; measure current net11 allocation and timing on fixed small and long operands with independent exact and refusal oracles before selecting a change.";
+    expected477["plan_version"]="0.1.240";
+    Exact(expected477,Read("docs/planning/backlog.json"),"Canonical reconciliation and readiness only.");
+    var native477=AtBaseline(pin477,".aura/workflow/plan/project.json");
+    var nodes477=Objects(native477,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes477.Single(x=>S(x,"id")=="M12-W01"),"state")=="done","Native W01 closed.");
+    foreach(var id477 in new[]{"M12-W02","M12-W02-C01","M12-W02-C01-T1","M12-W02-C01-T1-R"})
+    {
+        var node477=nodes477.Single(x=>S(x,"id")==id477);
+        Need(S(node477,"state")=="not-ready","Native readiness baseline "+id477);
+        node477["state"]="ready";
+    }
+    Exact(native477,Read(".aura/workflow/plan/project.json"),"Only native first RED readiness.");
+    Need(File.Exists("docs/planning/decisions/m12-modernization-red-readiness-rs477.md"),"Readiness document.");
+    Console.WriteLine("MATH-RS477-MODERNIZATION-RED-READINESS|canonicalW01=done|nativeW02=ready|nativeC01Red=ready|optimization=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-engineering-baseline-work-package-closure"])
 {
     const string pin476="b7cfadf8839f6d4893bab9e35640bd8e0b93e98f";
