@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-numerical-baseline"]){CheckNumericalBaseline();return;}
 if (args is ["--check-moments-baseline"]){CheckMomentsBaseline();return;}
 if (args is ["--check-quantile-baseline"]){CheckQuantileBaseline();return;}
 if (args is ["--check-decode-receipt"]){CheckDecodeReceipt();Console.WriteLine("MATH-RS487-DECODE-RECEIPT|PASS");return;}
@@ -314,7 +315,7 @@ static void Reject(Action action,string label,string prefix="MATH-RS452")
     throw new InvalidDataException("Negative control accepted: "+label);
 }
 
-static void CheckQuantileBaseline() => CheckStatisticalBaseline(
+static void CheckQuantileBaseline() => CheckKernelBaseline(
     "docs/engineering/m12-quantile-evidence-rs495.json",
     "457bf7d45e8d260b7edfc977e6bfadb6f4ef708b",
     "5667623c128d64217ebf459eed3f7fedeb944dc8",
@@ -327,7 +328,7 @@ static void CheckQuantileBaseline() => CheckStatisticalBaseline(
      ("quantile-finite-multiple",4),("quantile-exact-small",16),("quantile-exact-long",2)],
     "quantile","RETAINED-QUANTILES");
 
-static void CheckMomentsBaseline() => CheckStatisticalBaseline(
+static void CheckMomentsBaseline() => CheckKernelBaseline(
     "docs/engineering/m12-streaming-moments-evidence-rs497.json","2e1dcd7dcc23d5fbf159934beab764fd091c5e6b","ab3cac1326c747cb846b14c3bc7bb6f2f0621623",
     "RS497","RS498","math-rs497-streaming-moments-measurements","docs/engineering/m12-streaming-moments-protocol-rs497.json",
     "build/artifacts/m12-moments-red-dc291e402113","72c989db49ba3b6c47d8c495ff1158dd794e8fbbdb5e27346812a62b631c5ce8",35162,
@@ -335,10 +336,18 @@ static void CheckMomentsBaseline() => CheckStatisticalBaseline(
      ("moments-shifted",16),("moments-shifted-reverse",16),("moments-checkpoint",32)],
     "moments","RETAINED-MOMENTS");
 
-static void CheckStatisticalBaseline(string ledgerPath,string resultCommit,string sourceCommit,
+static void CheckNumericalBaseline() => CheckKernelBaseline(
+    "docs/engineering/m12-numerical-kernels-evidence-rs499.json","7ed1fa2bbbde44603d03c65bdbc5f8c1906f8cc3","f75812220598c9ec98377414c0e6926ef59bcc44",
+    "RS499","RS500","math-rs499-numerical-kernels-measurements","docs/engineering/m12-numerical-kernels-protocol-rs499.json",
+    "build/artifacts/m12-numerical-red-1deae41b2dfb","ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf",37939,
+    [("numerical-dot-small",256),("numerical-dot-long",32),("numerical-matrix-add",16),
+     ("numerical-matrix-vector",16),("numerical-matrix-product-small",32),("numerical-matrix-product-budget",2)],
+    "numerical","RETAINED-NUMERICAL",numericalGraph:true);
+
+static void CheckKernelBaseline(string ledgerPath,string resultCommit,string sourceCommit,
     string measuredRun,string verificationRun,string validationId,string protocolPath,
     string workspace,string reportDigest,int reportBytes,(string Workload,int Operations)[] expectedPlan,
-    string controlLabel,string resultLabel)
+    string controlLabel,string resultLabel,bool numericalGraph=false)
 {
     var ledger=Read(ledgerPath);
     var prefix="MATH-"+measuredRun;
@@ -373,12 +382,14 @@ static void CheckStatisticalBaseline(string ledgerPath,string resultCommit,strin
     Need(originalInputs.Count==294,"Original input count.");
     var expected=originalInputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
         x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
+        (numericalGraph && (x.StartsWith("src/projects/dw.tools.math.ir/",StringComparison.Ordinal) ||
+            x.StartsWith("src/projects/dw.tools.math.numerics/",StringComparison.Ordinal))) ||
         x is "global.json" or "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" ||
         x.StartsWith("docs/distribution/m5-package-",StringComparison.Ordinal)).Concat(new[]{
             "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs",
             "tools/dw.tools.math.benchmarks/packages.lock.json"}).ToHashSet(StringComparer.Ordinal);
     var inputs=report["inputHashes"]!.AsObject();
-    Need(expected.SetEquals(inputs.Select(x=>x.Key)) && inputs.Count==31,"Retained measured input roster.");
+    Need(expected.SetEquals(inputs.Select(x=>x.Key)) && inputs.Count==(numericalGraph?44:31),"Retained measured input roster.");
     var budget=Read("docs/engineering/m12-add-budget-evidence-rs458.json");
     var changes=Arr(budget,"sourceDeltas").ToDictionary(x=>S(x,"path"),x=>x,StringComparer.Ordinal);
     Need(changes.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"src/projects/dw.quantities/ExactRationalBudget.cs",
@@ -397,7 +408,19 @@ static void CheckStatisticalBaseline(string ledgerPath,string resultCommit,strin
         else Need(hash==baseline,"Unadmitted measured input delta "+path);
     }
     var binaries=report["binaryHashes"]!.AsObject();
-    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"}),"Binary roster.");
+    string[] expectedBinaries=numericalGraph?
+        ["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"]:
+        ["dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"];
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedBinaries),"Binary roster.");
+    if(numericalGraph)
+    {
+        var locked=Read(Under(root,"tools/dw.tools.math.benchmarks/packages.lock.json"))["dependencies"]!.AsObject();
+        Need(locked.Count==1 && locked.ContainsKey("net11.0"),"Tool lock target.");
+        var dependencies=locked["net11.0"]!.AsObject();
+        Need(dependencies.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal)
+            .SetEquals(expectedBinaries.Where(x=>x!="dw.tools.math.benchmarks")) &&
+            dependencies.All(x=>S(x.Value!,"type")=="Project"),"Measured project-only lock graph.");
+    }
     foreach(var (name,digest) in binaries)
     {
         Need(Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
@@ -412,7 +435,7 @@ static void CheckStatisticalBaseline(string ledgerPath,string resultCommit,strin
     bytes[0]^=1;
     Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),controlLabel+"-altered-digest",verificationPrefix);
     Console.WriteLine(verificationPrefix+"-"+resultLabel+"|workloads="+expectedPlan.Length+"|samples="+sampleCount+"|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
-        "|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS");
+        "|binaryIdentities="+binaries.Count+"|replay=false|optimization=false|publication=false|PASS");
 }
 
 static void CheckRationalHotPaths()
