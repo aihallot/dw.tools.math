@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-quantile-baseline"]){CheckQuantileBaseline();return;}
 if (args is ["--check-decode-receipt"]){CheckDecodeReceipt();Console.WriteLine("MATH-RS487-DECODE-RECEIPT|PASS");return;}
 if (args is ["--check-decode-experiment"]){CheckDecodeExperiment();return;}
 if (args is ["--check-comparison-receipt"]){CheckComparisonReceipt();Console.WriteLine("MATH-RS485-COMPARISON-RECEIPT|PASS");return;}
@@ -310,6 +311,81 @@ static void Reject(Action action,string label,string prefix="MATH-RS452")
 {
     try{action();}catch(InvalidDataException){Console.WriteLine(prefix+"-NEGATIVE|"+label+"|PASS");return;}
     throw new InvalidDataException("Negative control accepted: "+label);
+}
+
+static void CheckQuantileBaseline()
+{
+    var ledger=Read("docs/engineering/m12-quantile-evidence-rs495.json");
+    Need(S(ledger,"sourceResultCommit")=="457bf7d45e8d260b7edfc977e6bfadb6f4ef708b" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS495/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"validationId")=="math-rs495-quantile-measurements" &&
+        S(ledger,"workspace")=="build/artifacts/m12-quantile-red-e82b095dda39" &&
+        S(ledger,"reportSha256")=="9c52a4549f634e08347bc5cab61f2d0997360bd3ec021a41d695a33a63fb78ac" && I(ledger,"reportBytes")==50977 &&
+        I(ledger,"workloads")==9 && I(ledger,"launches")==3 && I(ledger,"samples")==189 &&
+        I(ledger,"startupSamples")==3 && !B(ledger,"coverageQualified") &&
+        !B(ledger,"performanceImprovementClaimed") && !B(ledger,"publication"),"Pinned RS495 receipt projection.");
+    CheckReceipt(ledger,"RS495","MATH-RS495-",1,0,0);
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"measurement-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained report identity.");
+    var report=Read(reportPath);
+    const string protocolPath="docs/engineering/m12-quantile-protocol-rs495.json";
+    var protocol=Read(protocolPath);
+    Need(S(protocol,"sourceCommit")=="5667623c128d64217ebf459eed3f7fedeb944dc8" &&
+        S(report,"sourceCommit")==S(protocol,"sourceCommit") && S(report,"sdk")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"auditEnabled") &&
+        !B(report,"coverageQualified") && !B(report,"performanceImprovementClaimed") && !B(report,"publication"),"Current baseline scope.");
+    Need(Hash(protocolPath)==S(report,"protocolSha256") &&
+        Hash("docs/engineering/ProbeM12BenchmarkMeasurements.cs")==S(report,"driverSha256"),"Protocol and driver identity.");
+    var pin=Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    var snapshotPath=Under(S(pin,"workspace"),"source-snapshot.json");
+    Need(Hash(snapshotPath)==S(pin,"sourceSnapshotSha256"),"Pinned original snapshot.");
+    var originalInputs=Read(snapshotPath)["inputs"]!.AsObject();
+    Need(originalInputs.Count==294,"Original input count.");
+    var expected=originalInputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
+        x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
+        x is "global.json" or "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" ||
+        x.StartsWith("docs/distribution/m5-package-",StringComparison.Ordinal)).Concat(new[]{
+            "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs",
+            "tools/dw.tools.math.benchmarks/packages.lock.json"}).ToHashSet(StringComparer.Ordinal);
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(expected.SetEquals(inputs.Select(x=>x.Key)) && inputs.Count==31,"Retained measured input roster.");
+    var budget=Read("docs/engineering/m12-add-budget-evidence-rs458.json");
+    var changes=Arr(budget,"sourceDeltas").ToDictionary(x=>S(x,"path"),x=>x,StringComparer.Ordinal);
+    Need(changes.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"src/projects/dw.quantities/ExactRationalBudget.cs",
+        "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"}),"Prior budget delta roster.");
+    foreach(var (path,digest) in inputs)
+    {
+        var hash=digest!.GetValue<string>();
+        Need(Hash(Under(".",path))==hash && Hash(Under(root,path))==hash,"Retained measured input "+path);
+        if(!originalInputs.TryGetPropertyValue(path,out var original))continue;
+        var baseline=original!.GetValue<string>();
+        Need(Hash(Under(S(pin,"workspace"),path))==baseline,"Historical input "+path);
+        if(path=="src/projects/dw.quantities/ExactBinaryNumber.cs")
+            Need(hash=="3833347cd7d2f246a122e1c764ebeb758ec00ce8a0743c4a6a5da343fb0281fe" && hash!=baseline,"Integrated decoder delta.");
+        else if(changes.TryGetValue(path,out var delta))
+            Need(S(delta,"oldSha256")==baseline && S(delta,"currentSha256")==hash,"Admitted budget delta.");
+        else Need(hash==baseline,"Unadmitted measured input delta "+path);
+    }
+    var binaries=report["binaryHashes"]!.AsObject();
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"}),"Binary roster.");
+    foreach(var (name,digest) in binaries)
+    {
+        Need(Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+            Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),"Measured binary "+name);
+    }
+    var plan=Arr(protocol,"workloads").Select(x=>(S(x,"id"),I(x,"operationsPerBatch"))).ToArray();
+    Need(plan.SequenceEqual(new[]{("quantile-finite-small-type7",128),("quantile-finite-small-rank",128),("quantile-finite-sorted",16),("quantile-finite-reverse",16),("quantile-finite-shuffled",2),("quantile-finite-repeated",2),("quantile-finite-multiple",4),("quantile-exact-small",16),("quantile-exact-long",2)}),"Quantile protocol workload roster.");
+    CheckMeasurements(report,ledger,plan,"MATH-RS495");
+    var tampered=report.DeepClone().AsObject();
+    tampered["samples"]!.AsArray()[0]!["ElapsedTicks"]=long.MaxValue/4;
+    Reject(()=>CheckMeasurements(tampered,ledger,plan,"MATH-RS495"),"quantile-altered-sample","MATH-RS496");
+    bytes[0]^=1;
+    Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),"quantile-altered-digest","MATH-RS496");
+    Console.WriteLine("MATH-RS496-RETAINED-QUANTILES|workloads=9|samples=189|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
+        "|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS");
 }
 
 static void CheckRationalHotPaths()
