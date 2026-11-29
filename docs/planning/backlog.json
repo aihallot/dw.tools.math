@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.214",
+  "plan_version": "0.1.215",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11244,12 +11244,15 @@
         "docs/engineering/m12-benchmark-measurement-evidence-rs449.json",
         "docs/engineering/ProbeM12BenchmarkCoverage.cs",
         "docs/planning/decisions/m12-benchmark-green-closure-rs451.md",
-        "docs/engineering/m12-benchmark-coverage-evidence-rs450.json"
+        "docs/engineering/m12-benchmark-coverage-evidence-rs450.json",
+        "docs/planning/decisions/m12-benchmark-verification-rs452.md",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkCoverage.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkCoverage.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11274,21 +11277,23 @@
               "id": "M12-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS451/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "GREEN evidence delivered by RS449 and corrected RS450. RS451 targets native GREEN completion and Verification readiness; canonical lifecycle reconciliation awaits its durable receipt. No full-solution coverage, performance improvement or complete API claim.",
-      "refinement": "RS449 qualified the bounded 63-sample timing/allocation and startup/memory baseline; RS450 attempt 002 qualified the 35 targeted tests, two actual line/branch coverage reports and exact measurement rehash. RS451 consolidates their durable evidence and targets native GREEN closure and Verification readiness. Independent retained-artifact, compatibility and boundary checks remain pending."
+      "readiness": "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.",
+      "refinement": "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication."
     },
     {
       "id": "M12-W01-C03",

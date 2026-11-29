@@ -57,6 +57,62 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-verification"])
+{
+    const string result = "b148dac72aba76b21a198282612e9d81b835ec35";
+    const string receipt = ".aura/workflow/reports/RS451/attempt-001.json";
+    var delivered = Read(receipt);
+    var proof = Read(".workflow/runs/RS451/preparation-proof.json");
+    Need(S(delivered,"outcome")=="succeeded" && (int?)delivered["attempt"]==1 &&
+        S(delivered["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        delivered["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,
+        "RS451 durable GREEN closure.");
+    var transitions=Objects(delivered["progress"]!,"transitions").ToArray();
+    Need(transitions.Length==2 && transitions.Any(x=>S(x,"id")=="M12-W01-C02-T1-G" && S(x,"afterState")=="done") &&
+        transitions.Any(x=>S(x,"id")=="M12-W01-C02-T1-V" && S(x,"afterState")=="ready"),"RS451 exact scope.");
+    var doc=AtBaseline(result,"docs/planning/backlog.json");
+    var lab = doc["chunks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02")!;
+    var task = lab["tasks"]!.AsArray().Single()!;
+    var green = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-G")!;
+    var verify = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-V")!;
+    if ((string?)doc["plan_version"] == "0.1.214")
+    {
+        if ((string?)doc["plan_version"] != "0.1.214" || (string?)green["status"] != "in_progress" || (string?)verify["status"] != "planned" ||
+            green["evidence"]!.AsArray().Count != 0 || verify["evidence"]!.AsArray().Count != 0)
+            throw new InvalidOperationException("RS452 canonical baseline differs.");
+        green["status"] = "done";
+        green["evidence"]!.AsArray().Add(JsonValue.Create(".aura/workflow/reports/RS451/attempt-001.json"));
+        verify["status"] = "in_progress";
+        lab["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-benchmark-verification-rs452.md"));
+        lab["files"]!.AsArray().Add(JsonValue.Create("docs/engineering/VerifyM12RetainedBenchmark.cs"));
+        lab["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"));
+        lab["refinement"] = "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication.";
+        lab["readiness"] = "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.";
+        doc["plan_version"] = "0.1.215";
+    }
+    else if ((string?)doc["plan_version"] != "0.1.215" || (string?)green["status"] != "done" ||
+        green["evidence"]!.AsArray().Count != 1 || (string?)green["evidence"]![0] != ".aura/workflow/reports/RS451/attempt-001.json" ||
+        (string?)verify["status"] != "in_progress" || verify["evidence"]!.AsArray().Count != 0 ||
+        (string?)lab["refinement"] != "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication." || (string?)lab["readiness"] != "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim." ||
+        lab["files"]!.AsArray().Count(x => (string?)x == "docs/planning/decisions/m12-benchmark-verification-rs452.md") != 1 ||
+        lab["files"]!.AsArray().Count(x => (string?)x == "docs/engineering/VerifyM12RetainedBenchmark.cs") != 1 ||
+        lab["commands"]!.AsArray().Count(x => (string?)x == "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check") != 1)
+        throw new InvalidOperationException("RS452 canonical target differs.");
+    Exact(doc,Read("docs/planning/backlog.json"),"RS452 canonical delta only.");
+    var native452=AtBaseline(result,".aura/workflow/plan/project.json");
+    var nodes=Objects(native452,"milestones").SelectMany(Walk).ToArray();
+    var verifyNode=nodes.Single(x=>S(x,"id")=="M12-W01-C02-T1-V");
+    Need(nodes.Length==949 && S(verifyNode,"state")=="ready" &&
+        S(nodes.Single(x=>S(x,"id")=="M12-W01-C02-T1-G"),"state")=="done","Native baseline.");
+    verifyNode["state"]="in-progress";
+    Exact(native452,Read(".aura/workflow/plan/project.json"),"RS452 Verification activation only.");
+    Need(S(Canonical(doc).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 gate.");
+    foreach(var path in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/planning/decisions/m12-benchmark-verification-rs452.md"}) Need(File.Exists(path),"Missing verification material.");
+    Console.WriteLine("MATH-RS452-VERIFICATION-ACTIVATION|green=done|verification=in-progress|artifactQualification=pending|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-green-closure"])
 {
     const string resultPin451="f6dd19cef9ecf9ad3480470e11dde78aa32b84c9";
