@@ -57,6 +57,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-declaration-evidence"])
+{
+    const string pin = "4f9e6381b132671a46ce91dd608700ba0714f8f6";
+    const string receipt = ".aura/workflow/reports/RS441/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version")=="0.1.204","RS441 canonical pin.");
+    var inventory=Canonical(expectedBacklog).Single(x=>S(x,"id")=="M12-W01-C01");
+    foreach(var path in new[]{ "docs/planning/decisions/m12-declaration-evidence-and-gap-controls-rs442.md", "docs/engineering/m12-bounded-declaration-evidence-rs441.json", "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs" })
+    {
+        Need(File.Exists(path),"Missing RS442 input "+path);
+        inventory["files"]!.AsArray().Add(JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --check"));
+    inventory["refinement"]="RS441 independently rehashes all 13 retained production assemblies and observes 367 reported types, 2531 public methods and 1526 public fields/properties, with no reader refusals. RS442 reconciles the durable observations, checks exact retained declaration reports and exercises missing, duplicate and digest-drift controls. Raw metadata-table counts characterize unresolved shapes without a second API parser.";
+    inventory["readiness"]="Question done; Observation in progress. RS441 bounded reader evidence reconciled; RS442 integrity and gap controls require durable focused evidence. Complete externally visible API accounting remains open; no native transition, publication or Decision activation.";
+    expectedBacklog["plan_version"]="0.1.205";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS442 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS442 native plan unchanged.");
+    var delivered=Read(receipt);
+    var proof=Read(".workflow/runs/RS441/preparation-proof.json");
+    Need(S(delivered,"runId")=="RS441" && S(delivered,"outcome")=="succeeded" &&
+        (int?)delivered["attempt"]==1 && S(delivered["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)delivered["priorInvocationFailures"]!["count"]==0 && delivered["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,"RS441 durable qualification.");
+    var focused=delivered["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs441-retained-metadata-observation")!;
+    Need((int?)focused["ExitCode"]==0 && (bool?)focused["TimedOut"]==false && (bool?)focused["Cancelled"]==false,"RS441 focused outcome.");
+    var lines=S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r')).ToArray();
+    const string prefix="MATH-RS441-DECLARATIONS|";
+    var rows=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>JsonNode.Parse(x[prefix.Length..])).ToArray();
+    var markers=lines.Where(x=>x.StartsWith("MATH-RS441-",StringComparison.Ordinal) && !x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+    var evidence=Read("docs/engineering/m12-bounded-declaration-evidence-rs441.json");
+    Need(S(evidence,"sourceResultCommit")==pin && S(evidence,"reportPath")==receipt &&
+        S(evidence,"workspace")=="build/artifacts/m12-rs441-metadata-f30272a7d625" &&
+        rows.Length==13 && evidence["assemblies"]!.AsArray().Count==13 &&
+        markers.SequenceEqual(evidence["markers"]!.AsArray().Select(x=>(string)x!),StringComparer.Ordinal) &&
+        markers.Length==3 && markers.Any(x=>x.Contains("assemblies=13|success=13|refused=0|reportBytes=1274295|completeInventory=false|publication=false|PASS",StringComparison.Ordinal)) &&
+        (bool?)evidence["completeInventory"]==false && (bool?)evidence["publication"]==false,"RS441 projected evidence.");
+    for(var i=0;i<rows.Length;i++) Exact(rows[i],evidence["assemblies"]![i],"Declaration witness differs.");
+    foreach(var key in new[]{"reportedTypes","publicMethods","publicMembers","reportBytes"})
+        Need(rows.Sum(x=>(long)x![key]!)==(long)evidence["totals"]![key]!,"Projection aggregate differs.");
+    Console.WriteLine("MATH-RS442-M12-DECLARATION-RECONCILIATION|assemblies=13|nativeUnchanged=true|gapControls=pending-focused|PASS");
+    return;
+}
 if (args is ["--m12-retained-metadata"])
 {
     const string pin = "5231f20c8157615fe306b53910706e810dba6a18";
