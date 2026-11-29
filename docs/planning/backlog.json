@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.248",
+  "plan_version": "0.1.249",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11524,7 +11524,10 @@
         "docs/engineering/ProbeM12RationalComparison.cs",
         "docs/engineering/fixtures/M12RationalComparisonCorpus.cs",
         "docs/planning/decisions/m12-comparison-rejection-rs485.md",
-        "docs/engineering/m12-comparison-evidence-rs484.json"
+        "docs/engineering/m12-comparison-evidence-rs484.json",
+        "docs/planning/decisions/m12-binary64-decode-experiment-rs486.md",
+        "docs/engineering/ProbeM12Binary64Decode.cs",
+        "docs/engineering/fixtures/M12Binary64DecodeCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11534,7 +11537,8 @@
         "dotnet run --file docs/engineering/ProbeM12RationalSpanParsing.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-span-parsing",
         "dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment",
+        "dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11572,8 +11576,8 @@
           ]
         }
       ],
-      "readiness": "RS484 completed a correct but ineligible isolated rational comparison experiment. RS485 independently verifies the retained measurements and rejection; production source remains unchanged and GREEN remains in progress.",
-      "refinement": "Reject the comparison candidate under the unchanged ordinary comparison safety gates. Next assess conversion hot paths against exact loss and rounding contracts. Any reconsidered comparison candidate requires a distinct bounded protocol."
+      "readiness": "RS485 independently verified the rejected comparison candidate. RS486 measures an isolated exact binary64 decoder candidate; production source remains unchanged and GREEN remains in progress.",
+      "refinement": "Compare isolated builds with eight pinned workloads and four added decoder workloads, 24564 finite cases and six nonfinite refusals per build, and three alternating process pairs. Require material improvement on long dyadic decoding and no unacceptable ordinary decoder regression. Forward rounding and error contracts require separate qualification before integration."
     },
     {
       "id": "M12-W02-C02",

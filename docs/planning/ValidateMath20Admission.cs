@@ -57,6 +57,39 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-binary64-decode-experiment"])
+{
+    const string pin486="4de3381c91c393be74d2b7bea0f2d8ccf0ef2ac1";
+    const string receipt486=".aura/workflow/reports/RS485/attempt-001.json";
+    var report486=Read(receipt486);
+    Exact(AtBaseline(pin486,receipt486),report486,"Immutable RS485 receipt.");
+    Need(S(report486,"runId")=="RS485" && S(report486,"outcome")=="succeeded" &&
+        (int?)report486["attempt"]==1 && S(report486["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report486["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report486["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report486["boundaryViolations"]!.AsArray().Count==0,"RS485 lineage.");
+    var result486=Objects(report486,"validations").Single(x=>S(x,"Id")=="math-rs485-retained-comparison");
+    Need((int?)result486["ExitCode"]==0 && S(result486,"StandardOutput").Contains(
+        "MATH-RS485-RETAINED-COMPARE|workloads=10|pairs=3|samples=420|inputIdentities=31|binaryIdentities=6|oracleCasesPerBuild=1089|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal),"Retained comparison rejection.");
+    var expected486=AtBaseline(pin486,"docs/planning/backlog.json");
+    Need(S(expected486,"plan_version")=="0.1.248","Canonical baseline.");
+    var chunk486=Canonical(expected486).Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path486 in new[]{"docs/planning/decisions/m12-binary64-decode-experiment-rs486.md","docs/engineering/ProbeM12Binary64Decode.cs","docs/engineering/fixtures/M12Binary64DecodeCorpus.cs"})
+    {
+        Need(File.Exists(path486) && !Objects(chunk486,"files").Any(x=>x.GetValue<string>()==path486),"New decoder experiment material "+path486);
+        chunk486["files"]!.AsArray().Add(JsonValue.Create(path486));
+    }
+    const string command486="dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check";
+    Need(!Objects(chunk486,"commands").Any(x=>x.GetValue<string>()==command486),"New experiment command.");
+    chunk486["commands"]!.AsArray().Add(JsonValue.Create(command486));
+    chunk486["readiness"]="RS485 independently verified the rejected comparison candidate. RS486 measures an isolated exact binary64 decoder candidate; production source remains unchanged and GREEN remains in progress.";
+    chunk486["refinement"]="Compare isolated builds with eight pinned workloads and four added decoder workloads, 24564 finite cases and six nonfinite refusals per build, and three alternating process pairs. Require material improvement on long dyadic decoding and no unacceptable ordinary decoder regression. Forward rounding and error contracts require separate qualification before integration.";
+    expected486["plan_version"]="0.1.249";
+    Exact(expected486,Read("docs/planning/backlog.json"),"Canonical experiment evidence only.");
+    Exact(AtBaseline(pin486,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS486-DECODE-ACTIVATION|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-comparison-rejection"])
 {
     const string pin485="c892a1b2369a41864afbb63ad76a10b0f632b190";
