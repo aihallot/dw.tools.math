@@ -57,6 +57,47 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-ir-replay-compatibility"])
+{
+    const string pin460="1eab511c801353ca1ba07e2c7a0d79c6f2831886";
+    var report460=Read(".aura/workflow/reports/RS459/attempt-001.json");
+    var proof460=Read(".workflow/runs/RS459/preparation-proof.json");
+    Need(S(report460,"runId")=="RS459" && S(report460,"outcome")=="succeeded" &&
+        (int?)report460["attempt"]==1 && S(report460["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report460["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report460["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report460["boundaryViolations"]!.AsArray().Count==0 &&
+        report460["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof460["payloadCompiled"]==true && (int?)proof460["rehearsedValidationCount"]==10,"RS459 lineage.");
+    var focused460=Objects(report460,"validations").Single(x=>S(x,"Id")=="math-rs459-quantities-compatibility-focused");
+    Need((int?)focused460["ExitCode"]==0 && (bool?)focused460["TimedOut"]==false &&
+        (bool?)focused460["Cancelled"]==false,"RS459 focused success.");
+    var markers460=S(focused460,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS459-",StringComparison.Ordinal)).ToArray();
+    var ledger460=Read("docs/engineering/m12-quantities-compatibility-evidence-rs459.json");
+    Need(S(ledger460,"sourceResultCommit")==pin460 && S(ledger460,"reportPath")==".aura/workflow/reports/RS459/attempt-001.json" &&
+        S(ledger460,"validationId")=="math-rs459-quantities-compatibility-focused" &&
+        markers460.Length==2 && markers460.SequenceEqual(Objects(ledger460,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        (int?)ledger460["types"]==19 && (int?)ledger460["entries"]==225 && (int?)ledger460["differences"]==0 &&
+        (int?)ledger460["exactCases"]==8 && (bool?)ledger460["completeApi"]==false && (bool?)ledger460["publication"]==false,"RS459 exact ledger.");
+    var expected460=AtBaseline(pin460,"docs/planning/backlog.json");
+    Need(S(expected460,"plan_version")=="0.1.222","RS460 baseline version.");
+    var chunk460=Objects(expected460,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path460 in new[]{"docs/planning/decisions/m12-ir-replay-compatibility-rs460.md","docs/engineering/m12-quantities-compatibility-evidence-rs459.json"})
+    {
+        Need(!Objects(chunk460,"files").Any(x=>x.GetValue<string>()==path460) && File.Exists(path460),"RS460 material.");
+        chunk460["files"]!.AsArray().Add(JsonValue.Create(path460));
+    }
+    Need(Objects(chunk460,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1 && File.Exists("docs/engineering/ProbeM12QuantitiesCompatibility.cs"),"Reuse compatibility verifier.");
+    chunk460["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-ir-replay"));
+    chunk460["readiness"]="GREEN in progress; RS459 bounded Quantities signature and exact replay evidence reconciled. RS460 targets selected canonical IR and exact quantity replay golden fingerprints with historical and repaired Quantities dependencies. Approximate budgets, aliases, Discovery and operational documentation remain pending; no publication.";
+    chunk460["refinement"]="RS459 first-pass compared 19 types and 225 signatures with zero differences and eight independent exact controls. RS460 reuses the retained RS440 IR and Composition assemblies against the original and RS458 Quantities DLLs, verifying bounded canonical bytes and replay fingerprints without rebuild.";
+    expected460["plan_version"]="0.1.223";
+    Exact(expected460,Read("docs/planning/backlog.json"),"RS460 canonical reconciliation.");
+    Exact(AtBaseline(pin460,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS460-IR-REPLAY-RECONCILIATION|GREEN=in-progress|priorSignatures=225|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-quantities-compatibility"])
 {
     const string pin459="8eca0341521bdffc34f694eb7b8c5b22b4960f10";

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.222",
+  "plan_version": "0.1.223",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11360,14 +11360,17 @@
         "docs/engineering/ProbeM12AddBudgetGreen.cs",
         "docs/planning/decisions/m12-quantities-compatibility-rs459.md",
         "docs/engineering/m12-add-budget-evidence-rs458.json",
-        "docs/engineering/ProbeM12QuantitiesCompatibility.cs"
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-ir-replay-compatibility-rs460.md",
+        "docs/engineering/m12-quantities-compatibility-evidence-rs459.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12MultiplyBudgetGreen.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-ir-replay"
       ],
       "evidence": [],
       "tasks": [
@@ -11405,8 +11408,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; exact Add and Multiply budget repair evidence reconciled. RS459 targets a bounded public/protected signature comparison and independent exact rational replay on retained binaries. IR replay, approximate budgets, aliases, Discovery and operational documentation remain pending; no publication.",
-      "refinement": "RS458 first-pass qualified the exact Add repair with 15 passing tests and 7776 comparisons for each operation. RS459 compares the pinned RS440 and RS458 Quantities binary surfaces and bounded exact rational controls without rebuilding or claiming complete API accounting."
+      "readiness": "GREEN in progress; RS459 bounded Quantities signature and exact replay evidence reconciled. RS460 targets selected canonical IR and exact quantity replay golden fingerprints with historical and repaired Quantities dependencies. Approximate budgets, aliases, Discovery and operational documentation remain pending; no publication.",
+      "refinement": "RS459 first-pass compared 19 types and 225 signatures with zero differences and eight independent exact controls. RS460 reuses the retained RS440 IR and Composition assemblies against the original and RS458 Quantities DLLs, verifying bounded canonical bytes and replay fingerprints without rebuild."
     },
     {
       "id": "M12-W02-C01",
