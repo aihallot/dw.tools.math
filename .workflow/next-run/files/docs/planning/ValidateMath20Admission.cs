@@ -57,6 +57,47 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-streaming-budget"])
+{
+    const string pin461="e0e061327652b5ac457bdcbf9a8f0a414b23fbc0";
+    var report461=Read(".aura/workflow/reports/RS460/attempt-001.json");
+    var proof461=Read(".workflow/runs/RS460/preparation-proof.json");
+    Need(S(report461,"runId")=="RS460" && S(report461,"outcome")=="succeeded" &&
+        (int?)report461["attempt"]==1 && S(report461["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report461["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report461["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report461["boundaryViolations"]!.AsArray().Count==0 &&
+        report461["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof461["payloadCompiled"]==true && (int?)proof461["rehearsedValidationCount"]==10,"RS460 lineage.");
+    var focused461=Objects(report461,"validations").Single(x=>S(x,"Id")=="math-rs460-ir-replay-compatibility-focused");
+    Need((int?)focused461["ExitCode"]==0 && (bool?)focused461["TimedOut"]==false &&
+        (bool?)focused461["Cancelled"]==false,"RS460 focused success.");
+    var markers461=S(focused461,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS460-",StringComparison.Ordinal)).ToArray();
+    var ledger461=Read("docs/engineering/m12-ir-replay-evidence-rs460.json");
+    Need(S(ledger461,"sourceResultCommit")==pin461 && S(ledger461,"reportPath")==".aura/workflow/reports/RS460/attempt-001.json" &&
+        S(ledger461,"validationId")=="math-rs460-ir-replay-compatibility-focused" &&
+        markers461.Length==7 && markers461.SequenceEqual(Objects(ledger461,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        (int?)ledger461["irFixtures"]==5 && (int?)ledger461["irDigests"]==10 && (int?)ledger461["replayKeys"]==3 &&
+        (int?)ledger461["differences"]==0 && (bool?)ledger461["rebuild"]==false && (bool?)ledger461["publication"]==false,"RS460 exact ledger.");
+    var expected461=AtBaseline(pin461,"docs/planning/backlog.json");
+    Need(S(expected461,"plan_version")=="0.1.223","RS461 baseline version.");
+    var chunk461=Objects(expected461,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path461 in new[]{"docs/planning/decisions/m12-streaming-moments-budget-rs461.md","docs/engineering/m12-ir-replay-evidence-rs460.json"})
+    {
+        Need(!Objects(chunk461,"files").Any(x=>x.GetValue<string>()==path461) && File.Exists(path461),"RS461 material.");
+        chunk461["files"]!.AsArray().Add(JsonValue.Create(path461));
+    }
+    Need(Objects(chunk461,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1 && File.Exists("docs/engineering/ProbeM12QuantitiesCompatibility.cs"),"Reuse compatibility verifier.");
+    chunk461["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget"));
+    chunk461["readiness"]="GREEN in progress; RS460 selected IR and replay fingerprints reconciled. RS461 targets bounded operation-specific streaming mean and variance error budgets and atomic refusals. Other approximate families, aliases, Discovery and operational documentation remain pending; no publication.";
+    chunk461["refinement"]="RS460 first-pass qualified five canonical IR fixtures, ten IR digests, three refusal controls and three replay keys in two contexts. RS461 reuses the pinned Statistics DLL with the repaired Quantities dependency and checks exact rational sufficient statistics across a finite dyadic corpus.";
+    expected461["plan_version"]="0.1.224";
+    Exact(expected461,Read("docs/planning/backlog.json"),"RS461 canonical reconciliation.");
+    Exact(AtBaseline(pin461,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS461-STREAMING-RECONCILIATION|GREEN=in-progress|priorIrFixtures=5|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-ir-replay-compatibility"])
 {
     const string pin460="1eab511c801353ca1ba07e2c7a0d79c6f2831886";

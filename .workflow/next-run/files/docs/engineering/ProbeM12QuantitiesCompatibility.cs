@@ -8,7 +8,8 @@ using System.Text;
 using System.Text.Json;
 
 var irMode = args is ["--check-ir-replay"];
-if (!irMode && args is not ["--check"]) throw new ArgumentException("Expected --check or --check-ir-replay.");
+var streamingMode = args is ["--check-streaming-budget"];
+if (!irMode && !streamingMode && args is not ["--check"]) throw new ArgumentException("Expected --check, --check-ir-replay or --check-streaming-budget.");
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 var repo = Path.GetFullPath(".");
@@ -58,7 +59,8 @@ string PinnedDependency(string name)
 }
 var irPath=irMode?PinnedDependency("dw.tools.math.ir"):null;
 var compositionPath=irMode?PinnedDependency("dw.tools.math.composition"):null;
-Need(artifacts.Count==(irMode?10:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
+var statisticsPath=streamingMode?PinnedDependency("dw.tools.math.statistics"):null;
+Need(artifacts.Count==(irMode?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
 void CheckInputs()
 {
     foreach(var (path,oldHash) in inputs)
@@ -84,6 +86,18 @@ Need(oldAssembly.FullName==newAssembly.FullName && oldAssembly.GetName().Name=="
     AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
     AssemblyLoadContext.GetLoadContext(newAssembly)==newContext &&
     Hash(oldAssembly.Location)==Text(oldRow,"sha256") && Hash(newAssembly.Location)==Text(current,"dllSha256"),"Loaded identities.");
+if(streamingMode)
+{
+    var statistics=newContext.LoadFromAssemblyPath(statisticsPath!);
+    Need(AssemblyLoadContext.GetLoadContext(statistics)==newContext &&
+        Hash(statistics.Location)==artifacts[statisticsPath!],"Pinned Statistics identity.");
+    StreamingBudget(statistics);
+    CheckInputs();
+    oldContext.Unload();
+    newContext.Unload();
+    Console.WriteLine("MATH-RS461-STREAMING-BUDGET|sequences=9|observations=2313|errorChecks=27|checkpointComparisons=9|addRefusals=6|constructorRefusals=2|inputs=294|deltas=2|artifacts=9|rebuild=false|publication=false|PASS");
+    return;
+}
 if(irMode)
 {
     string[] Observe(AssemblyLoadContext context,Assembly quantities)
@@ -269,6 +283,134 @@ static string[] IrReplay(Assembly ir,Assembly composition,Assembly quantities)
         (int)Property(cache,"Count")==3,"Replay cache and key separation.");
     results.Add("MATH-RS460-REPLAY-GOLDEN|base="+first+"|catalog="+catalog+"|amount="+amount+"|values=150,150,180|cacheHit=true|PASS");
     return results.ToArray();
+}
+static void StreamingBudget(Assembly assembly)
+{
+    var streamType=assembly.GetType("Dw.Tools.Math.Statistics.StreamingMoments64",throwOnError:true)!;
+    var constructor=streamType.GetConstructor(new[]{typeof(int)}) ?? throw new InvalidDataException("Streaming constructor missing.");
+    var add=streamType.GetMethod("Add",new[]{typeof(double)}) ?? throw new InvalidDataException("Add missing.");
+    var snapshot=streamType.GetMethod("Snapshot",Type.EmptyTypes) ?? throw new InvalidDataException("Snapshot missing.");
+    var getResult=streamType.GetMethod("GetResult",Type.EmptyTypes) ?? throw new InvalidDataException("GetResult missing.");
+    var restore=streamType.GetMethod("FromSnapshot",new[]{snapshot.ReturnType}) ?? throw new InvalidDataException("Restore missing.");
+    Need((int)streamType.GetField("MaximumObservations")!.GetRawConstantValue()! == 1_000_000,"Observation limit.");
+    object New(int capacity)=>constructor.Invoke(new object[]{capacity});
+    void Add(object instance,double value)=>add.Invoke(instance,new object[]{value});
+    object Snapshot(object instance)=>snapshot.Invoke(instance,null)!;
+    object Result(object instance)=>getResult.Invoke(instance,null)!;
+    static object? Value(object instance,string name)=>(instance.GetType().GetProperty(name) ??
+        throw new InvalidDataException("Missing "+name)).GetValue(instance);
+    static long Bits(object instance,string name)=>BitConverter.DoubleToInt64Bits((double)Value(instance,name)!);
+    void SameState(object left,object right)
+    {
+        Need(Equals(Value(left,"Algorithm"),Value(right,"Algorithm")) &&
+            Equals(Value(left,"MaxObservations"),Value(right,"MaxObservations")) &&
+            Equals(Value(left,"Count"),Value(right,"Count")) &&
+            Bits(left,"Origin")==Bits(right,"Origin") && Bits(left,"MeanOffset")==Bits(right,"MeanOffset") &&
+            Bits(left,"M2")==Bits(right,"M2"),"Streaming state bits differ.");
+    }
+    void Refuse<T>(Action action) where T:Exception
+    {
+        try { action(); }
+        catch(TargetInvocationException error) when(error.InnerException?.GetType()==typeof(T)) { return; }
+        throw new InvalidDataException("Expected "+typeof(T).Name);
+    }
+    void Atomic<T>(object instance,double value) where T:Exception
+    {
+        var before=Snapshot(instance);
+        Refuse<T>(()=>Add(instance,value));
+        SameState(before,Snapshot(instance));
+    }
+    var empty=Result(New(1));
+    Need((int)Value(empty,"Count")! == 0 && Value(empty,"Mean") is null &&
+        Value(empty,"PopulationVariance") is null && Value(empty,"SampleVariance") is null,"Empty result.");
+    Refuse<ArgumentOutOfRangeException>(()=>_ = New(0));
+    Refuse<ArgumentOutOfRangeException>(()=>_ = New(1_000_001));
+    var nonfinite=New(2);
+    Add(nonfinite,1d);
+    Atomic<ArgumentOutOfRangeException>(nonfinite,double.NaN);
+    Atomic<ArgumentOutOfRangeException>(nonfinite,double.PositiveInfinity);
+    Atomic<ArgumentOutOfRangeException>(nonfinite,double.NegativeInfinity);
+    var centeredOverflow=New(2);
+    Add(centeredOverflow,-double.MaxValue);
+    Atomic<ArithmeticException>(centeredOverflow,double.MaxValue);
+    var momentOverflow=New(2);
+    Add(momentOverflow,0d);
+    Atomic<ArithmeticException>(momentOverflow,1e155);
+    Add(momentOverflow,2d);
+    var after=Result(momentOverflow);
+    Need((int)Value(after,"Count")! == 2 && (double)Value(after,"Mean")! == 1d &&
+        (double)Value(after,"PopulationVariance")! == 1d &&
+        (double)Value(after,"SampleVariance")! == 2d,"Continuation after refusal.");
+    Atomic<InvalidOperationException>(momentOverflow,3d);
+
+    // Independent exact representation of the returned finite IEEE-754 value.
+    static (BigInteger N,BigInteger D) Dyadic(double value)
+    {
+        Need(double.IsFinite(value),"Nonfinite result.");
+        ulong bits=BitConverter.DoubleToUInt64Bits(value);
+        int exp=(int)((bits>>52)&0x7ffUL);
+        BigInteger significand=bits&0xfffffffffffffUL;
+        if(exp!=0) significand+=BigInteger.One<<52;
+        if((bits>>63)!=0) significand=-significand;
+        int power=exp==0?-1074:exp-1023-52;
+        return power>=0?(significand<<power,BigInteger.One):(significand,BigInteger.One<<-power);
+    }
+    static (BigInteger N,BigInteger D) PowerOfTwo(int power)=>
+        power>=0?(BigInteger.One<<power,BigInteger.One):(BigInteger.One,BigInteger.One<<-power);
+    static string Error(double actual,BigInteger expectedN,BigInteger expectedD,int boundPower)
+    {
+        var dyadic=Dyadic(actual);
+        var numerator=BigInteger.Abs(dyadic.N*expectedD-expectedN*dyadic.D);
+        var denominator=dyadic.D*expectedD;
+        var bound=PowerOfTwo(boundPower);
+        Need(numerator*bound.D<=bound.N*denominator,"Operation-specific absolute error budget exceeded.");
+        var gcd=BigInteger.GreatestCommonDivisor(numerator,denominator);
+        return (numerator/gcd).ToString(CultureInfo.InvariantCulture)+"/"+(denominator/gcd).ToString(CultureInfo.InvariantCulture);
+    }
+    const int n=257;
+    foreach(long origin in new long[]{0,1L<<40,-(1L<<40)})
+    foreach(int power in new[]{-10,0,10})
+    {
+        var scale=PowerOfTwo(power);
+        var continuous=New(n);
+        var resumed=New(n);
+        long sum=0,squares=0;
+        for(int i=0;i<n;i++)
+        {
+            if(i==128)
+            {
+                var before=Snapshot(resumed);
+                resumed=restore.Invoke(null,new[]{before})!;
+                SameState(before,Snapshot(resumed));
+            }
+            int k=i*37%19-9;
+            sum+=k;
+            squares+=k*k;
+            double observation=origin+Math.ScaleB((double)k,power);
+            Add(continuous,observation);
+            Add(resumed,observation);
+        }
+        SameState(Snapshot(continuous),Snapshot(resumed));
+        var result=Result(continuous);
+        var replay=Result(resumed);
+        Need((int)Value(result,"Count")! == n && (int)Value(replay,"Count")! == n &&
+            Value(result,"Precision")?.ToString()=="FiniteBinary64","Count or precision kind.");
+        foreach(string name in new[]{"Mean","PopulationVariance","SampleVariance"})
+            Need(Bits(result,name)==Bits(replay,name),"Checkpoint public bits differ: "+name);
+        BigInteger meanD=n*scale.D;
+        BigInteger meanN=origin*meanD+sum*scale.N;
+        BigInteger varianceN=(n*squares-sum*sum)*scale.N*scale.N;
+        BigInteger popD=n*n*scale.D*scale.D;
+        BigInteger sampleD=n*(n-1)*scale.D*scale.D;
+        int meanPower=origin==0?power-40:Math.Max(-12,power-40);
+        int variancePower=2*power-38;
+        var meanError=Error((double)Value(result,"Mean")!,meanN,meanD,meanPower);
+        var popError=Error((double)Value(result,"PopulationVariance")!,varianceN,popD,variancePower);
+        var sampleError=Error((double)Value(result,"SampleVariance")!,varianceN,sampleD,variancePower);
+        Console.WriteLine("MATH-RS461-STREAMING-ERROR|origin="+origin+"|scalePower="+power+
+            "|meanError="+meanError+"|meanBoundPower="+meanPower+"|populationError="+popError+
+            "|sampleError="+sampleError+"|varianceBoundPower="+variancePower+"|PASS");
+    }
 }
 static string Text(JsonElement node,string key)=>node.GetProperty(key).GetString() ?? throw new InvalidDataException("Missing "+key);
 static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}
