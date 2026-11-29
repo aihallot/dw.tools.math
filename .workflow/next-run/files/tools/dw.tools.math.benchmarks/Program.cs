@@ -6,7 +6,13 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using dw.quantities;
 using Dw.Tools.Math.Statistics;
+using Dw.Tools.Math.Numerics;
 
+if (args is ["--self-test-numerical"] or ["--measure-numerical"])
+{
+    RunNumericalBaseline(args[0]=="--measure-numerical");
+    return;
+}
 if (args is ["--self-test-moments"] or ["--measure-moments"])
 {
     RunMomentsBaseline(args[0]=="--measure-moments");
@@ -579,4 +585,128 @@ static void RunMomentsBaseline(bool measure)
     CheckInputs();
     ReportMemory();
     Console.WriteLine("MATH-MOMENTS-MEASURE|workloads=6|warmupBatches=3|measuredBatches=7|samples=42|PASS");
+}
+
+static void RunNumericalBaseline(bool measure)
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    static int[] Pattern(int count,int seed)=>Enumerable.Range(0,count)
+        .Select(i=>(i*seed)%19-9).ToArray();
+    static FiniteVector64 Vector(int[] values)=>FiniteVector64.Create(values.Select(x=>(double)x));
+    static FiniteMatrix64 Matrix(int rows,int columns,int[] values)=>
+        FiniteMatrix64.Create(rows,columns,values.Select(x=>(double)x));
+    var smallLeft=Pattern(8,7);var smallRight=Pattern(8,11);
+    var longLeft=Pattern(4096,7);var longRight=Pattern(4096,13);
+    var addLeft=Pattern(4096,5);var addRight=Pattern(4096,17);
+    var mvRight=Pattern(64,7);
+    var mmSmallLeft=Pattern(64,7);var mmSmallRight=Pattern(64,13);
+    var mmBudgetLeft=Pattern(2048,11);var mmBudgetRight=Pattern(2048,17);
+    var vs=Vector(smallLeft);var vsRight=Vector(smallRight);
+    var vl=Vector(longLeft);var vlRight=Vector(longRight);
+    var ma=Matrix(64,64,addLeft);var mb=Matrix(64,64,addRight);
+    var vm=Vector(mvRight);
+    var ms=Matrix(8,8,mmSmallLeft);var msRight=Matrix(8,8,mmSmallRight);
+    var ml=Matrix(32,64,mmBudgetLeft);var mlRight=Matrix(64,32,mmBudgetRight);
+    static void Bits(double actual,double expected,string label)=>
+        Need(BitConverter.DoubleToInt64Bits(actual)==BitConverter.DoubleToInt64Bits(expected),label);
+    static long DotReference(int[] left,int[] right)=>
+        left.Zip(right,(a,b)=>(long)a*b).Sum();
+    // Integer sufficient sums are exact at all admitted fixture magnitudes.
+    static long[] ProductReference(int rows,int inner,int cols,int[] left,int[] right)=>
+        Enumerable.Range(0,rows*cols).Select(cell=>
+            Enumerable.Range(0,inner).Sum(k=>(long)left[(cell/cols)*inner+k]*right[k*cols+cell%cols])).ToArray();
+    static void CheckVector(FiniteVector64 actual,long[] expected,string label)
+    {
+        Need(actual.Length==expected.Length && actual.Precision==NumericalPrecisionKind.FiniteBinary64,label);
+        for(int i=0;i<expected.Length;i++)Bits(actual.At(i),expected[i],label);
+    }
+    static void CheckMatrix(FiniteMatrix64 actual,int rows,int cols,long[] expected,string label)
+    {
+        Need(actual.Rows==rows && actual.Columns==cols && actual.Precision==NumericalPrecisionKind.FiniteBinary64,label);
+        for(int i=0;i<expected.Length;i++)Bits(actual.At(i/cols,i%cols),expected[i],label);
+    }
+    void CheckInputs()
+    {
+        CheckVector(vs,smallLeft.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckVector(vsRight,smallRight.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckVector(vl,longLeft.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckVector(vlRight,longRight.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckVector(vm,mvRight.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(ma,64,64,addLeft.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(mb,64,64,addRight.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(ms,8,8,mmSmallLeft.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(msRight,8,8,mmSmallRight.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(ml,32,64,mmBudgetLeft.Select(x=>(long)x).ToArray(),"numeric-input");
+        CheckMatrix(mlRight,64,32,mmBudgetRight.Select(x=>(long)x).ToArray(),"numeric-input");
+    }
+    double SmallDot()=>vs.Dot(vsRight);
+    double LongDot()=>vl.Dot(vlRight);
+    FiniteMatrix64 Add()=>ma.Add(mb);
+    FiniteVector64 MatVec()=>ma.Multiply(vm);
+    FiniteMatrix64 SmallProduct()=>ms.Multiply(msRight);
+    FiniteMatrix64 BudgetProduct()=>ml.Multiply(mlRight);
+    var expectedSmall=DotReference(smallLeft,smallRight);
+    var expectedLong=DotReference(longLeft,longRight);
+    var expectedAdd=addLeft.Zip(addRight,(a,b)=>(long)a+b).ToArray();
+    var expectedMatVec=ProductReference(64,64,1,addLeft,mvRight);
+    var expectedSmallProduct=ProductReference(8,8,8,mmSmallLeft,mmSmallRight);
+    var expectedBudgetProduct=ProductReference(32,64,32,mmBudgetLeft,mmBudgetRight);
+    void SmallCheck(double x)=>Bits(x,expectedSmall,"numeric-small-dot");
+    void LongCheck(double x)=>Bits(x,expectedLong,"numeric-long-dot");
+    void AddCheck(FiniteMatrix64 x)=>CheckMatrix(x,64,64,expectedAdd,"numeric-add");
+    void MatVecCheck(FiniteVector64 x)=>CheckVector(x,expectedMatVec,"numeric-matvec");
+    void SmallProductCheck(FiniteMatrix64 x)=>CheckMatrix(x,8,8,expectedSmallProduct,"numeric-small-product");
+    void BudgetProductCheck(FiniteMatrix64 x)=>CheckMatrix(x,32,32,expectedBudgetProduct,"numeric-budget-product");
+    SmallCheck(SmallDot());LongCheck(LongDot());AddCheck(Add());MatVecCheck(MatVec());
+    SmallProductCheck(SmallProduct());BudgetProductCheck(BudgetProduct());
+    var hand=FiniteMatrix64.Create(2,2,[1d,2d,3d,4d]);
+    CheckMatrix(hand.Multiply(FiniteMatrix64.Create(2,2,[2d,0d,1d,2d])),2,2,[4L,4L,10L,8L],"numeric-hand-product");
+    CheckVector(hand.Multiply(FiniteVector64.Create([5d,6d])),[17L,39L],"numeric-hand-matvec");
+    var ones=FiniteVector64.Create([1d,1d,1d]);
+    double[] cancellationA=[1e16,1d,-1e16],cancellationB=[1e16,-1e16,1d];
+    Bits(FiniteVector64.Create(cancellationA).Dot(ones),0d,"numeric-order-dot-a");
+    Bits(FiniteVector64.Create(cancellationB).Dot(ones),1d,"numeric-order-dot-b");
+    Bits(FiniteMatrix64.Create(1,3,cancellationA).Multiply(ones).At(0),0d,"numeric-order-matvec");
+    Bits(FiniteMatrix64.Create(1,3,cancellationB).Multiply(FiniteMatrix64.Create(3,1,[1d,1d,1d])).At(0,0),1d,"numeric-order-matmul");
+    var negativeZero=BitConverter.Int64BitsToDouble(long.MinValue);
+    var zero=FiniteMatrix64.Create(1,1,[negativeZero]);
+    Bits(zero.Add(zero).At(0,0),negativeZero,"numeric-signed-zero-add");
+    Bits(FiniteVector64.Create([negativeZero]).Dot(FiniteVector64.Create([1d])),0d,"numeric-signed-zero-dot");
+    Bits(zero.Multiply(FiniteMatrix64.Create(1,1,[1d])).At(0,0),0d,"numeric-signed-zero-product");
+    static void Reject<T>(Action action,string? parameter=null) where T:Exception
+    {
+        try{action();}
+        catch(Exception error)
+        {
+            Need(error.GetType()==typeof(T) && (error is not ArgumentException a || a.ParamName==parameter),"numeric-refusal-type");
+            return;
+        }
+        throw new InvalidDataException("numeric-expected-refusal-"+typeof(T).Name);
+    }
+    Reject<ArgumentException>(()=>vs.Dot(vl),"other");
+    Reject<ArgumentException>(()=>ma.Add(ms),"other");
+    Reject<ArgumentException>(()=>ma.Multiply(vs),"vector");
+    Reject<ArgumentOutOfRangeException>(()=>FiniteMatrix64.Create(65,64,Array.Empty<double>()),"rows");
+    Reject<ArgumentOutOfRangeException>(()=>ma.Multiply(mb),"other");
+    Reject<ArithmeticException>(()=>FiniteVector64.Create([double.NaN]));
+    Reject<ArithmeticException>(()=>FiniteMatrix64.Create(1,1,[double.PositiveInfinity]));
+    Reject<ArithmeticException>(()=>FiniteVector64.Create([double.MaxValue]).Dot(FiniteVector64.Create([2d])));
+    Reject<ArithmeticException>(()=>FiniteVector64.Create([double.MaxValue,double.MaxValue,-double.MaxValue]).Dot(ones));
+    var huge=FiniteMatrix64.Create(1,1,[double.MaxValue]);
+    Reject<ArithmeticException>(()=>huge.Add(huge));
+    WrongResult(()=>SmallCheck(expectedSmall+1d),"numeric-small-dot");
+    WrongResult(()=>SmallProductCheck(FiniteMatrix64.Create(8,8,Enumerable.Repeat(0d,64))),"numeric-small-product");
+    CheckInputs();
+    Console.WriteLine("MATH-NUMERICAL-SELFTEST|workloads=6|orderControls=4|signedZeroControls=3|refusalControls=10|negativeControls=2|PASS");
+    if(!measure)return;
+    ReportHost();
+    Measure("numerical-dot-small",256,SmallDot,SmallCheck);
+    Measure("numerical-dot-long",32,LongDot,LongCheck);
+    Measure("numerical-matrix-add",16,Add,AddCheck);
+    Measure("numerical-matrix-vector",16,MatVec,MatVecCheck);
+    Measure("numerical-matrix-product-small",32,SmallProduct,SmallProductCheck);
+    Measure("numerical-matrix-product-budget",2,BudgetProduct,BudgetProductCheck);
+    CheckInputs();
+    ReportMemory();
+    Console.WriteLine("MATH-NUMERICAL-MEASURE|workloads=6|warmupBatches=3|measuredBatches=7|samples=42|PASS");
 }

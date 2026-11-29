@@ -58,6 +58,55 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-numerical-kernels-red-baseline"])
+{
+    const string pin499="f75812220598c9ec98377414c0e6926ef59bcc44";
+    const string receipt499=".aura/workflow/reports/RS498/attempt-001.json";
+    var report499=Read(receipt499);
+    Exact(AtBaseline(pin499,receipt499),report499,"Immutable RS498 receipt.");
+    Need(S(report499,"runId")=="RS498" && S(report499,"outcome")=="succeeded" &&
+        (int?)report499["attempt"]==1 && S(report499["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report499["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report499["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report499["boundaryViolations"]!.AsArray().Count==0,"RS498 lineage.");
+    var result499=Objects(report499,"validations").Single(x=>S(x,"Id")=="math-rs498-retained-moments-baseline");
+    Need((int?)result499["ExitCode"]==0 && S(result499,"StandardOutput").Split('\n').Count(x=>x.TrimEnd('\r')==
+        "MATH-RS498-RETAINED-MOMENTS|workloads=6|samples=126|startupSamples=3|negativeControls=2|inputIdentities=31|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS")==1,"Independent moments evidence.");
+    var expected499=AtBaseline(pin499,"docs/planning/backlog.json");
+    Need(S(expected499,"plan_version")=="0.1.258","Canonical baseline.");
+    var chunk499=Canonical(expected499).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(chunk499,"status")=="in_progress" &&
+        S(Canonical(expected499).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="in_progress","RED stays active.");
+    foreach(var path499 in new[]{"docs/engineering/m12-streaming-moments-evidence-rs497.json","docs/planning/decisions/m12-streaming-moments-baseline-verification-rs498.md","docs/planning/decisions/m12-numerical-kernels-red-baseline-rs499.md","docs/engineering/m12-numerical-kernels-protocol-rs499.json","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/packages.lock.json"})
+    {
+        Need(File.Exists(path499) && !Objects(chunk499,"files").Any(x=>x.GetValue<string>()==path499),"Baseline material "+path499);
+        chunk499["files"]!.AsArray().Add(JsonValue.Create(path499));
+    }
+    foreach(var command499 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-baseline","dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels"})
+    {
+        Need(!Objects(chunk499,"commands").Any(x=>x.GetValue<string>()==command499),"New command.");
+        chunk499["commands"]!.AsArray().Add(JsonValue.Create(command499));
+    }
+    chunk499["readiness"]="C02 RED in progress. RS498 independently verified the streaming moments baseline. RS499 measures current finite vector and matrix kernels with independent exact integer oracles and floating-order controls. Candidate selection remains separate.";
+    chunk499["refinement"]="Reconcile RS498 retained moments evidence. Extend only the benchmark tool graph with existing Numerics and IR projects; measure six scalar-kernel workloads under the existing three-launch protocol. Preserve row-major immutable storage, scalar order, signed-zero bits, finite intermediates and cell/work budgets. SIMD, contiguous access and other candidates require independent bounded evidence before admission.";
+    expected499["plan_version"]="0.1.259";
+    Exact(expected499,Read("docs/planning/backlog.json"),"Canonical numerical baseline only.");
+    Exact(AtBaseline(pin499,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    foreach(var path499 in new[]{"src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "src/projects/dw.tools.math.numerics/BoundedLinearAlgebra64.cs",
+        "src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj",
+        "src/projects/dw.tools.math.numerics/packages.lock.json",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.ir/packages.lock.json",
+        "tests/projects/dw.tools.math.numerics.tests/M3W01C02Tests.cs",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-streaming-moments-evidence-rs497.json"})
+        Need(AtBaselineText(pin499,path499).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path499).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged input "+path499);
+    var recipe499=Read("docs/engineering/m12-numerical-kernels-protocol-rs499.json");
+    Need(S(recipe499,"sourceCommit")==pin499 && S(recipe499,"sdk")=="11.0.100" &&
+        Objects(recipe499,"workloads").Count()==6 && (int?)recipe499["measurement"]!["processLaunches"]==3,"Bounded protocol.");
+    Console.WriteLine("MATH-RS499-NUMERICAL-RED-ADMISSION|nativeRed=in-progress|workloads=6|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-streaming-moments-red-baseline"])
 {
     const string pin497="ab3cac1326c747cb846b14c3bc7bb6f2f0621623";
