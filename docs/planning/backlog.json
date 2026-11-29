@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.200",
+  "plan_version": "0.1.201",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11102,14 +11102,19 @@
         "docs/planning/decisions/m12-source-api-evidence-inventory-protocol-rs436.md",
         "docs/engineering/m12-source-api-inventory-protocol-rs436.json",
         "docs/planning/decisions/m12-source-inventory-and-nuget-reuse-rs437.md",
-        "docs/engineering/m12-tracked-source-inventory-rs437.json"
+        "docs/engineering/m12-tracked-source-inventory-rs437.json",
+        "docs/planning/decisions/m12-nuget-metadata-provider-intake-rs438.md",
+        "docs/engineering/ProbeM12NuGetMetadataProvider.cs",
+        "docs/engineering/fixtures/M12MetadataProviderFixture.cs",
+        "docs/engineering/fixtures/M12MetadataProviderConsumer.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
         "dotnet run --file docs/engineering/InspectM8Net11PackageGraph.cs -- --check",
         "dotnet run --file docs/engineering/InspectM8W02TestCoverage.cs -- --check",
         "dotnet run --file docs/engineering/InspectM8Net11NumericApiSignals.cs -- --check",
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11134,7 +11139,7 @@
               "id": "M12-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11147,8 +11152,8 @@
           ]
         }
       ],
-      "readiness": "RS436 delivered native Question closure and Observation readiness. RS437 projects that durable completion and readiness and activates native Observation; canonical activation awaits its report. Decision remains unstarted.",
-      "refinement": "RS436 Question completion is reconciled. RS437 activates Observation and pins the tracked source/project roster, corroborating declared package and test-reference graphs. The shared NuGet metadata reader is a reuse candidate, not yet admitted as a complete API inventory; evaluated inputs, binary identities and independent metadata controls remain pending."
+      "readiness": "RS437 delivered native Observation activation; RS438 reconciles it into canonical in_progress. Question stays done, Observation stays in progress, Decision stays unstarted; provider results require durable RS438 evidence.",
+      "refinement": "RS437 Observation activation and tracked-source qualification are reconciled. RS438 targets exact archive and net11 isolated NuGet metadata-provider qualification on bounded independent fixtures, recording represented and unrepresented shapes without claiming a complete Math API inventory."
     },
     {
       "id": "M12-W01-C02",

@@ -57,6 +57,43 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-provider-intake"])
+{
+    const string pin = "20750fdee7d61d2432c55b841e91396d43a0a772";
+    const string receipt = ".aura/workflow/reports/RS437/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.200", "RS437 canonical pin.");
+    var canonicalNodes = Canonical(expectedBacklog).ToArray();
+    var questionNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A");
+    var observationNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(questionNode,"status") == "done" && S(observationNode,"status") == "ready" &&
+        observationNode["evidence"]!.AsArray().Count == 0, "RS437 canonical frontier.");
+    observationNode["status"] = "in_progress";
+    var inventory = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-nuget-metadata-provider-intake-rs438.md", "docs/engineering/ProbeM12NuGetMetadataProvider.cs", "docs/engineering/fixtures/M12MetadataProviderFixture.cs", "docs/engineering/fixtures/M12MetadataProviderConsumer.cs" })
+    {
+        Need(File.Exists(path), "Missing provider intake input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check"));
+    inventory["refinement"] = "RS437 Observation activation and tracked-source qualification are reconciled. RS438 targets exact archive and net11 isolated NuGet metadata-provider qualification on bounded independent fixtures, recording represented and unrepresented shapes without claiming a complete Math API inventory.";
+    inventory["readiness"] = "RS437 delivered native Observation activation; RS438 reconciles it into canonical in_progress. Question stays done, Observation stays in progress, Decision stays unstarted; provider results require durable RS438 evidence.";
+    expectedBacklog["plan_version"] = "0.1.201";
+    Exact(expectedBacklog, Read("docs/planning/backlog.json"), "RS438 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"), Read(".aura/workflow/plan/project.json"), "RS438 must preserve native plan.");
+    var delivered = Read(receipt);
+    var deliveredProof = Read(".workflow/runs/RS437/preparation-proof.json");
+    var moves = delivered["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered,"runId") == "RS437" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        (bool?)deliveredProof["payloadCompiled"] == true && (int?)deliveredProof["rehearsedValidationCount"] == 12 &&
+        moves.Count == 1 && S(moves[0]!,"id") == "M12-W01-C01-T1-B" && S(moves[0]!,"beforeState") == "ready" &&
+        S(moves[0]!,"afterState") == "in-progress" && (bool?)moves[0]!["completed"] == false, "RS437 durable evidence.");
+    Console.WriteLine("MATH-RS438-M12-PROVIDER-INTAKE|canonicalObservation=in_progress|nativeUnchanged=true|providerQualification=pending-focused|PASS");
+    return;
+}
 if (args is ["--m12-observation-active"])
 {
     const string resultPin = "ac1066c52d83b86e80c58e0278e800e03eee4021";
