@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.259",
+  "plan_version": "0.1.260",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11658,14 +11658,18 @@
         "docs/planning/decisions/m12-numerical-kernels-red-baseline-rs499.md",
         "docs/engineering/m12-numerical-kernels-protocol-rs499.json",
         "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
-        "tools/dw.tools.math.benchmarks/packages.lock.json"
+        "tools/dw.tools.math.benchmarks/packages.lock.json",
+        "docs/engineering/m12-numerical-kernels-evidence-rs499.json",
+        "docs/planning/decisions/m12-numerical-kernels-baseline-verification-rs500.md",
+        "docs/planning/decisions/m12-kernels-red-closure-rs501.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-quantile-baseline",
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-streaming-moments",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-baseline",
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-numerical-baseline"
       ],
       "evidence": [],
       "tasks": [
@@ -11701,8 +11705,8 @@
           ]
         }
       ],
-      "readiness": "C02 RED in progress. RS498 independently verified the streaming moments baseline. RS499 measures current finite vector and matrix kernels with independent exact integer oracles and floating-order controls. Candidate selection remains separate.",
-      "refinement": "Reconcile RS498 retained moments evidence. Extend only the benchmark tool graph with existing Numerics and IR projects; measure six scalar-kernel workloads under the existing three-launch protocol. Preserve row-major immutable storage, scalar order, signed-zero bits, finite intermediates and cell/work budgets. SIMD, contiguous access and other candidates require independent bounded evidence before admission."
+      "readiness": "RS496, RS498 and RS500 independently verified the quantile, moments and finite numerical kernel baselines. RS501 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows the durable receipt. Candidate experiments remain isolated.",
+      "refinement": "Evaluate finite quantile selection first with bounded fallback to the current sort, including mixed signed zeros and fixed interpolation semantics. Separately compare repeated-query sorting, ordered contiguous numerical access, independent elementwise SIMD and moments merging; retain explicit decisions for all remaining hypotheses. Admit only exact contract parity and predeclared paired material-gain and non-regression criteria."
     },
     {
       "id": "M12-W02-C03",

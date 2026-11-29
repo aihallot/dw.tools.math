@@ -58,6 +58,70 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-kernels-red-closure"])
+{
+    const string pin501="588544a335975d7a223e65fe165eca479f036469";
+    foreach(var (run501,id501,marker501) in new[]{
+        ("RS496","math-rs496-retained-quantile-baseline","MATH-RS496-RETAINED-QUANTILES|workloads=9|samples=189|startupSamples=3|negativeControls=2|inputIdentities=31|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS"),
+        ("RS498","math-rs498-retained-moments-baseline","MATH-RS498-RETAINED-MOMENTS|workloads=6|samples=126|startupSamples=3|negativeControls=2|inputIdentities=31|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS"),
+        ("RS500","math-rs500-retained-numerical-baseline","MATH-RS500-RETAINED-NUMERICAL|workloads=6|samples=126|startupSamples=3|negativeControls=2|inputIdentities=44|binaryIdentities=5|replay=false|optimization=false|publication=false|PASS")
+    })
+    {
+        var path501=".aura/workflow/reports/"+run501+"/attempt-001.json";
+        var report501=Read(path501);
+        Exact(AtBaseline(pin501,path501),report501,"Immutable receipt "+run501);
+        Need(S(report501,"runId")==run501 && S(report501,"outcome")=="succeeded" &&
+            (int?)report501["attempt"]==1 && S(report501["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report501["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report501["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report501["boundaryViolations"]!.AsArray().Count==0 &&
+            Objects(report501["progress"]!,"transitions").Count()==0,"Verification lineage "+run501);
+        var result501=Objects(report501,"validations").Single(x=>S(x,"Id")==id501);
+        Need((int?)result501["ExitCode"]==0 && (bool?)result501["TimedOut"]==false &&
+            (bool?)result501["Cancelled"]==false &&
+            S(result501,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+                .Count(x=>x.TrimEnd('\r')==marker501)==1,"Verification marker "+run501);
+        var proof501=Read(".workflow/runs/"+run501+"/preparation-proof.json");
+        Need((bool?)proof501["payloadCompiled"]==true && (int?)proof501["rehearsedValidationCount"]==2,"Verification preparation "+run501);
+    }
+    var expected501=AtBaseline(pin501,"docs/planning/backlog.json");
+    Need(S(expected501,"plan_version")=="0.1.259","Canonical RED baseline.");
+    var chunk501=Canonical(expected501).Single(x=>S(x,"id")=="M12-W02-C02");
+    var red501=Canonical(expected501).Single(x=>S(x,"id")=="M12-W02-C02-T1-R");
+    var green501=Canonical(expected501).Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    Need(S(chunk501,"status")=="in_progress" && S(red501,"status")=="in_progress" &&
+        S(green501,"status")=="planned" && red501["evidence"]!.AsArray().Count==0 &&
+        green501["evidence"]!.AsArray().Count==0,"Canonical RED lifecycle.");
+    foreach(var path501 in new[]{"docs/engineering/m12-numerical-kernels-evidence-rs499.json","docs/planning/decisions/m12-numerical-kernels-baseline-verification-rs500.md","docs/planning/decisions/m12-kernels-red-closure-rs501.md"})
+    {
+        Need(File.Exists(path501) && !Objects(chunk501,"files").Any(x=>x.GetValue<string>()==path501),"New closure material "+path501);
+        chunk501["files"]!.AsArray().Add(JsonValue.Create(path501));
+    }
+    const string command501="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-numerical-baseline";
+    Need(!Objects(chunk501,"commands").Any(x=>x.GetValue<string>()==command501),"New verification command.");
+    chunk501["commands"]!.AsArray().Add(JsonValue.Create(command501));
+    chunk501["readiness"]="RS496, RS498 and RS500 independently verified the quantile, moments and finite numerical kernel baselines. RS501 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows the durable receipt. Candidate experiments remain isolated.";
+    chunk501["refinement"]="Evaluate finite quantile selection first with bounded fallback to the current sort, including mixed signed zeros and fixed interpolation semantics. Separately compare repeated-query sorting, ordered contiguous numerical access, independent elementwise SIMD and moments merging; retain explicit decisions for all remaining hypotheses. Admit only exact contract parity and predeclared paired material-gain and non-regression criteria.";
+    expected501["plan_version"]="0.1.260";
+    Exact(expected501,Read("docs/planning/backlog.json"),"Canonical RED closure material only.");
+    var native501=AtBaseline(pin501,".aura/workflow/plan/project.json");
+    var nodes501=Objects(native501,"milestones").SelectMany(Walk).ToArray();
+    var nativeRed501=nodes501.Single(x=>S(x,"id")=="M12-W02-C02-T1-R");
+    var nativeGreen501=nodes501.Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    Need(S(nativeRed501,"state")=="in-progress" && S(nativeGreen501,"state")=="not-ready","Native RED baseline.");
+    nativeRed501["state"]="done";
+    nativeGreen501["state"]="ready";
+    Exact(native501,Read(".aura/workflow/plan/project.json"),"Only RED closure and GREEN readiness admitted.");
+    foreach(var path501 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs","src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "tools/dw.tools.math.benchmarks/packages.lock.json","docs/engineering/ProbeM12BenchmarkMeasurements.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-quantile-evidence-rs495.json","docs/engineering/m12-streaming-moments-evidence-rs497.json","docs/engineering/m12-numerical-kernels-evidence-rs499.json","docs/planning/decisions/m12-numerical-kernels-baseline-verification-rs500.md"})
+        Need(AtBaselineText(pin501,path501).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path501).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path501);
+    Console.WriteLine("MATH-RS501-KERNELS-RED-CLOSURE|verifiedBaselines=3|workloads=21|samples=441|startupSamples=9|negativeControls=6|nativeRed=done|nativeGreen=ready|optimization=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-numerical-kernels-red-baseline"])
 {
     const string pin499="f75812220598c9ec98377414c0e6926ef59bcc44";
