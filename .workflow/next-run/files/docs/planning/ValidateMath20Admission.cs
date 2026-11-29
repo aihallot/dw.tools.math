@@ -57,6 +57,68 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-owner-bounded-deferral"])
+{
+    const string resultPin444 = "2cbd12d09ec2c3c0f8c540b884662f2ac560b83d";
+    const string receipt444 = ".aura/workflow/reports/RS443/attempt-001.json";
+    const string decision444 = "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md";
+    var expectedBacklog444 = AtBaseline(resultPin444,"docs/planning/backlog.json");
+    Need(S(expectedBacklog444,"plan_version")=="0.1.206","RS443 canonical pin.");
+    var inventory444 = Canonical(expectedBacklog444).Single(x=>S(x,"id")=="M12-W01-C01");
+    var fullInventory444 = Canonical(expectedBacklog444).Single(x=>S(x,"id")=="M13-W01-C02");
+    Need(S(inventory444,"acceptance")=="Reconcile public API and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence." &&
+        S(fullInventory444,"acceptance")=="Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals." &&
+        S(fullInventory444,"status")=="planned" && File.Exists(decision444),"Owner scope baseline.");
+    inventory444["files"]!.AsArray().Add(JsonValue.Create(decision444));
+    fullInventory444["files"]!.AsArray().Add(JsonValue.Create(decision444));
+    inventory444["deliverables"]="Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims. M12 accepts the measured bounded API baseline; M13-W01-C02 owns the deferred complete externally visible API inventory.";
+    inventory444["acceptance"]="Reconcile the bounded observed public API subset and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence. Full externally visible API accounting and unresolved metadata categories are deferred by the owner to M13-W01-C02; no completeness claim in M12.";
+    inventory444["refinement"]="Owner approves the bounded M12 engineering baseline supported by RS437-RS443 and explicitly defers complete externally visible API accounting to existing M13-W01-C02. Preserve the exact measured subset and unresolved generic metadata gaps; no API completeness or Discovery admission.";
+    inventory444["readiness"]="Question done; RS444 targets native Observation closure against the owner-approved bounded baseline and Decision readiness. Canonical lifecycle reconciliation awaits the durable RS444 receipt; M13-W01-C02 retains the full accounting gate.";
+    fullInventory444["deliverables"]="Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading. Carry the owner-approved deferred M12 API accounting and remaining MATH-XR-008 requirements into this existing gate, before downstream Discovery admission.";
+    fullInventory444["acceptance"]="Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence.";
+    fullInventory444["readiness"]="Planned only. Owner-approved deferred M12 API accounting is required here before downstream Discovery work. Refine the shared reader contract, exact then-current inputs, independent fixtures, bounded commands and acceptance before readiness; MATH-XR-008 remains open.";
+    foreach(var scopedChunk444 in new[]{inventory444,fullInventory444})
+    {
+        var scopedTask444 = Objects(scopedChunk444,"tasks").Single();
+        scopedTask444["behavior"]=S(scopedChunk444,"deliverables");
+        scopedTask444["test_case"]=S(scopedChunk444,"acceptance");
+        var scopedRequirement444=Objects(expectedBacklog444,"requirements").Single(x=>S(x,"owner")==S(scopedChunk444,"id"));
+        scopedRequirement444["acceptance"]=S(scopedChunk444,"acceptance");
+    }
+    expectedBacklog444["plan_version"]="0.1.207";
+    Exact(expectedBacklog444,Read("docs/planning/backlog.json"),"RS444 authorized canonical delta.");
+    var expectedNative444=AtBaseline(resultPin444,".aura/workflow/plan/project.json");
+    var nativeNodes444=Objects(expectedNative444,"milestones").SelectMany(Walk).ToArray();
+    var observation444=nativeNodes444.Single(x=>S(x,"id")=="M12-W01-C01-T1-B");
+    var decisionNode444=nativeNodes444.Single(x=>S(x,"id")=="M12-W01-C01-T1-C");
+    Need(nativeNodes444.Length==949 && S(observation444,"state")=="in-progress" &&
+        S(decisionNode444,"state")=="not-ready","Native closure baseline.");
+    observation444["state"]="done";
+    decisionNode444["state"]="ready";
+    Exact(expectedNative444,Read(".aura/workflow/plan/project.json"),"Only Observation closure and Decision readiness admitted.");
+    var delivered444=Read(receipt444);
+    var proof444=Read(".workflow/runs/RS443/preparation-proof.json");
+    Need(S(delivered444,"runId")=="RS443" && S(delivered444,"outcome")=="succeeded" &&
+        (int?)delivered444["attempt"]==1 && S(delivered444["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)delivered444["priorInvocationFailures"]!["count"]==1 &&
+        (int?)delivered444["priorInvocationFailures"]!["preparationFailureCount"]==1 &&
+        (int?)delivered444["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)delivered444["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        delivered444["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered444["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof444["payloadCompiled"]==true && (int?)proof444["rehearsedValidationCount"]==10 &&
+        proof444["preparationValidationIds"]!.AsArray().Any(x=>(string?)x=="math-rs443-m12-inventory-frontier"),"RS443 corrected durable qualification.");
+    var evidence444=Read("docs/engineering/m12-inventory-frontier-rs443.json");
+    Need(evidence444["assemblies"]!.AsArray().Count==13 && evidence444["dispositions"]!.AsArray().Count==13 &&
+        (bool?)evidence444["completeInventory"]==false && (bool?)evidence444["publication"]==false &&
+        S(evidence444,"ownerRequestDisposition")=="draft-not-transmitted","Bounded inventory only.");
+    var document444=File.ReadAllText(decision444);
+    Need(document444.Contains("je valide",StringComparison.Ordinal) && document444.Contains("M13-W01-C02",StringComparison.Ordinal) &&
+        document444.Contains("Transmission is not evidenced",StringComparison.Ordinal),"Owner decision record.");
+    Console.WriteLine("MATH-RS444-OWNER-DEFERRAL|boundedBaseline=accepted|fullInventory=false|destination=M13-W01-C02|nativeObservation=done|nativeDecision=ready|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-inventory-frontier"])
 {
     const string pin="fb2fb8696d2866b84386e6003bfa4e4f816246c5";
