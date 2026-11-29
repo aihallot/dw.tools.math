@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.253",
+  "plan_version": "0.1.254",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11537,7 +11537,8 @@
         "tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs",
         "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
         "docs/planning/decisions/m12-binary64-decode-verification-rs490.md",
-        "docs/planning/decisions/m12-rational-hot-path-green-closure-rs491.md"
+        "docs/planning/decisions/m12-rational-hot-path-green-closure-rs491.md",
+        "docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11552,7 +11553,8 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-decode-forward",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-integrated-binary64-decoder",
-        "dotnet run --file docs/engineering/VerifyM12IntegratedBinary64Decoder.cs"
+        "dotnet run --file docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-integrated-decoder-compatibility"
       ],
       "evidence": [],
       "tasks": [
@@ -11577,21 +11579,23 @@
               "id": "M12-W02-C01-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS491/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C01-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "RS490 independently verified the retained RS489 decoder integration. RS491 targets native GREEN completion and Verification readiness, with canonical lifecycle reconciliation pending its durable receipt. Final bounded acceptance and API/Discovery disposition remain separate.",
-      "refinement": "Retain the cross-cancellation, span-parsing and rational comparison rejections; admit only the qualified exact binary64 decoder. Preserve all 295 integrated inputs, seven binary identities, 16 focused tests and 30 historical forward markers. No benchmark replay, global performance claim, publication or complete API claim."
+      "readiness": "GREEN done; Verification in progress. RS492 targets retained integrated Quantities surface, exact rational replay, forward conversion and unchanged admitted Discovery evidence. Final C01 closure remains separate.",
+      "refinement": "RS491 closed native GREEN and readied Verification. RS492 reconciles its durable receipt and compares the retained RS440 and RS489 Quantities assemblies against the historical RS459 surface and exact replay digests; replay the RS462 forward oracle on the retained RS489 integrated graph. No rebuild, benchmark replay, publication or complete API claim."
     },
     {
       "id": "M12-W02-C02",

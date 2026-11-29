@@ -58,6 +58,67 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-rational-hot-path-verification"])
+{
+    const string pin492="8948026ee1856f442dcb1c34a981eaa8f155cf95";
+    const string receipt492=".aura/workflow/reports/RS491/attempt-001.json";
+    var report492=Read(receipt492);
+    Exact(AtBaseline(pin492,receipt492),report492,"Immutable RS491 receipt.");
+    Need(S(report492,"runId")=="RS491" && S(report492,"outcome")=="succeeded" &&
+        (int?)report492["attempt"]==1 && S(report492["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report492["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report492["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report492["boundaryViolations"]!.AsArray().Count==0,"RS491 lineage.");
+    var transitions492=Objects(report492["progress"]!,"transitions").ToArray();
+    Need(transitions492.Length==2 &&
+        transitions492.Any(x=>S(x,"id")=="M12-W02-C01-T1-G" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions492.Any(x=>S(x,"id")=="M12-W02-C01-T1-V" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Exact delivered GREEN transition.");
+    Need(Objects(report492["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs491-m12-rational-hot-path-green-closure" && S(x,"classification")=="structural") &&
+        (bool?)Read(".workflow/runs/RS491/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS491/preparation-proof.json")["rehearsedValidationCount"]==10,"Closure proof.");
+    var expected492=AtBaseline(pin492,"docs/planning/backlog.json");
+    Need(S(expected492,"plan_version")=="0.1.253","Canonical baseline.");
+    var chunk492=Canonical(expected492).Single(x=>S(x,"id")=="M12-W02-C01");
+    var green492=Canonical(expected492).Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    var verify492=Canonical(expected492).Single(x=>S(x,"id")=="M12-W02-C01-T1-V");
+    Need(S(green492,"status")=="in_progress" && S(verify492,"status")=="planned" &&
+        green492["evidence"]!.AsArray().Count==0 && verify492["evidence"]!.AsArray().Count==0,"Canonical reconciliation boundary.");
+    green492["status"]="done";
+    green492["evidence"]!.AsArray().Add(JsonValue.Create(receipt492));
+    verify492["status"]="in_progress";
+    Need(File.Exists("docs/planning/decisions/m12-rational-hot-path-verification-rs492.md") && !Objects(chunk492,"files").Any(x=>x.GetValue<string>()=="docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"),"New verification evidence.");
+    chunk492["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"));
+    Need(Objects(chunk492,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1,"Reuse existing oracle.");
+    chunk492["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-integrated-decoder-compatibility"));
+    chunk492["readiness"]="GREEN done; Verification in progress. RS492 targets retained integrated Quantities surface, exact rational replay, forward conversion and unchanged admitted Discovery evidence. Final C01 closure remains separate.";
+    chunk492["refinement"]="RS491 closed native GREEN and readied Verification. RS492 reconciles its durable receipt and compares the retained RS440 and RS489 Quantities assemblies against the historical RS459 surface and exact replay digests; replay the RS462 forward oracle on the retained RS489 integrated graph. No rebuild, benchmark replay, publication or complete API claim.";
+    expected492["plan_version"]="0.1.254";
+    Exact(expected492,Read("docs/planning/backlog.json"),"Canonical verification activation delta only.");
+    var native492=AtBaseline(pin492,".aura/workflow/plan/project.json");
+    var nodes492=Objects(native492,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes492.Single(x=>S(x,"id")=="M12-W02-C01-T1-G"),"state")=="done","Native GREEN baseline.");
+    var nativeVerify492=nodes492.Single(x=>S(x,"id")=="M12-W02-C01-T1-V");
+    Need(S(nativeVerify492,"state")=="ready","Native verification baseline.");
+    nativeVerify492["state"]="in-progress";
+    Exact(native492,Read(".aura/workflow/plan/project.json"),"Only Verification activation admitted.");
+    foreach(var path492 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",
+        ".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json"})
+    {
+        Exact(AtBaseline("d40470daa9df75a15d857ea0864e95d2971aab06",path492),Read(path492),"Unchanged C01 Discovery authority "+path492);
+        Exact(AtBaseline(pin492,path492),Read(path492),"Unchanged current authority "+path492);
+    }
+    var manifest492=Read("docs/discovery/qualification/m8-discovery-manifest.json");
+    Need(Objects(manifest492,"capabilities").Select(x=>S(x,"capabilityId")).ToHashSet(StringComparer.Ordinal)
+        .SetEquals(new[]{"math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"}) &&
+        Objects(manifest492,"capabilities").Count()==4,"Existing admitted capability roster.");
+    foreach(var path492 in new[]{"src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs",
+        "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs"})
+        Need(AtBaselineText(pin492,path492).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path492).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path492);
+    Console.WriteLine("MATH-RS492-VERIFICATION-ACTIVATION|nativeGreen=done|nativeVerification=in-progress|discoveryCapabilities=4|addedAgentCallable=0|addedBrokerReady=0|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-rational-hot-path-green-closure"])
 {
     const string pin491="3097ab6f0efa082d6199134128215b2ce9eb4a31";

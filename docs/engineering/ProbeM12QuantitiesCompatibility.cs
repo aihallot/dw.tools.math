@@ -10,6 +10,11 @@ using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
 
+if(args is ["--check-retained-integrated-decoder-compatibility"])
+{
+    CheckRetainedIntegratedDecoderCompatibility();
+    return;
+}
 if(args is ["--check-integrated-binary64-decoder"])
 {
     CheckIntegratedBinary64Decoder();
@@ -271,6 +276,69 @@ CheckInputs();
 oldContext.Unload();
 newContext.Unload();
 Console.WriteLine("MATH-RS459-EXACT-REPLAY|cases="+oldReplay.Length+"|sha256="+replayHash+"|oracle=true|inputs=294|deltas=2|artifacts=8|rebuild=false|publication=false|PASS");
+
+static void CheckRetainedIntegratedDecoderCompatibility()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture=CultureInfo.InvariantCulture;
+    var repo=Path.GetFullPath(".");
+    var oldRoot=Path.Combine(repo,"build","artifacts","m12-rs440-f592afe88f61");
+    var newRoot=Path.Combine(repo,"build","artifacts","m12-decoder-integration-903b20459323");
+    string Built(string root,string name)=>Path.Combine(root,"build","artifacts","bin",name,"Release","net11.0",name+".dll");
+    var artifacts=new Dictionary<string,string>(StringComparer.Ordinal);
+    string Pin(string path,string digest)
+    {
+        Need(Hash(path)==digest,"Retained assembly identity "+path);
+        artifacts.Add(path,digest);
+        return path;
+    }
+    var oldDll=Pin(Built(oldRoot,"dw.quantities"),"7dcbe41c68ac6829b47bcfdd665b1953043c90a3e2cddc40cc32f582276e4c48");
+    var newDll=Pin(Built(newRoot,"dw.quantities"),"ebbf391ed1de551d95be0cb1bc79aa8b01712cce7a8d10dd52019f4353183094");
+    var irDll=Pin(Built(newRoot,"dw.tools.math.ir"),"51e138c0bd39a483a5ac7cf061a564042d637a47f465b53dc296cdd314fb96b4");
+    var numericsDll=Pin(Built(newRoot,"dw.tools.math.numerics"),"f8c65b8b9a267d8f67b28094f965189e34b8496517e46e88762712ddd65de0af");
+    string Digest(string[] rows)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",rows))));
+    var oldContext=new AssemblyLoadContext("rs492-baseline",isCollectible:true);
+    var newContext=new AssemblyLoadContext("rs492-integrated",isCollectible:true);
+    try
+    {
+        var oldAssembly=oldContext.LoadFromAssemblyPath(oldDll);
+        var newAssembly=newContext.LoadFromAssemblyPath(newDll);
+        var ir=newContext.LoadFromAssemblyPath(irDll);
+        var numerics=newContext.LoadFromAssemblyPath(numericsDll);
+        Need(oldAssembly.FullName==newAssembly.FullName && oldAssembly.GetName().Name=="dw.quantities" &&
+            AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
+            AssemblyLoadContext.GetLoadContext(newAssembly)==newContext &&
+            AssemblyLoadContext.GetLoadContext(ir)==newContext &&
+            AssemblyLoadContext.GetLoadContext(numerics)==newContext &&
+            new[]{oldAssembly,newAssembly,ir,numerics}.All(x=>artifacts.TryGetValue(x.Location,out var hash) && Hash(x.Location)==hash),
+            "Loaded retained identities.");
+        var oldSurface=Surface(oldAssembly);
+        var newSurface=Surface(newAssembly);
+        var surfaceHash=Digest(oldSurface);
+        Need(oldAssembly.GetExportedTypes().Length==19 && newAssembly.GetExportedTypes().Length==19 &&
+            oldSurface.Length==225 && oldSurface.SequenceEqual(newSurface,StringComparer.Ordinal) &&
+            surfaceHash=="45f237b95101a51db076224d8c75daecada0774165e74a2e8cfac9efc120a778","Historical scoped surface parity.");
+        var oldReplay=Replay(oldAssembly);
+        var newReplay=Replay(newAssembly);
+        var replayHash=Digest(oldReplay);
+        Need(oldReplay.Length==8 && oldReplay.SequenceEqual(newReplay,StringComparer.Ordinal) &&
+            replayHash=="76d152517e272a9c0b48a1caa61d40fcf4c5fb14c4fd2bf95f6c6d09b8a55b47","Historical exact replay parity.");
+        var expected=CheckForwardOracleReceipt();
+        using var capture=new StringWriter(CultureInfo.InvariantCulture);
+        var saved=Console.Out;
+        try{Console.SetOut(capture);Binary64Budget(numerics,ir,newAssembly);}
+        finally{Console.SetOut(saved);}
+        var observed=ForwardMarkerLines(capture.ToString());
+        var oracleHash=Digest(observed);
+        Need(observed.SequenceEqual(expected,StringComparer.Ordinal) && observed.Length==30 &&
+            oracleHash=="f40bb537178a4981106f32ee259a1f7a3bb83272b1c916aff901a307d03c9b06","Retained integrated forward oracle.");
+        Need(artifacts.All(x=>Hash(x.Key)==x.Value),"Retained assembly drift.");
+        Console.WriteLine("MATH-RS492-RETAINED-DECODER-COMPATIBILITY|contexts=2|types=19|surfaceEntries=225|surfaceSha256="+surfaceHash+
+            "|exactReplayCases=8|replaySha256="+replayHash+"|forwardMarkers=30|oracleSha256="+oracleHash+
+            "|differences=0|completeApi=false|rebuild=false|publication=false|PASS");
+    }
+    finally{oldContext.Unload();newContext.Unload();}
+}
 
 static void CheckIntegratedBinary64Decoder()
 {
