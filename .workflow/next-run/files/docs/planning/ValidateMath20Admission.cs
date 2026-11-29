@@ -57,6 +57,41 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-comparison-rejection"])
+{
+    const string pin485="c892a1b2369a41864afbb63ad76a10b0f632b190";
+    const string receipt485=".aura/workflow/reports/RS484/attempt-001.json";
+    var report485=Read(receipt485);
+    Exact(AtBaseline(pin485,receipt485),report485,"Immutable RS484 receipt.");
+    Need(S(report485,"runId")=="RS484" && S(report485,"outcome")=="succeeded" &&
+        (int?)report485["attempt"]==1 && S(report485["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report485["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report485["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report485["boundaryViolations"]!.AsArray().Count==0,"RS484 lineage.");
+    var result485=Objects(report485,"validations").Single(x=>S(x,"Id")=="math-rs484-comparison-paired");
+    Need((int?)result485["ExitCode"]==0 && S(result485,"StandardOutput").Contains(
+        "MATH-RS484-COMPARE|workspace=build/artifacts/m12-rational-compare-b63a73c113f6|reportSha256=49642668e03566efe2796992b4e350e7c4fab98d22d0d9eec0d1aebd78b8dfcc|reportBytes=118515|pairs=3|samples=420|oracleCasesPerBuild=1089|material=true|targetSafe=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|audit=true|publication=false|PASS",StringComparison.Ordinal),"Retained comparison rejection.");
+    var expected485=AtBaseline(pin485,"docs/planning/backlog.json");
+    Need(S(expected485,"plan_version")=="0.1.247","Canonical baseline.");
+    var chunk485=Canonical(expected485).Single(x=>S(x,"id")=="M12-W02-C01");
+    const string existing485="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    Need(File.Exists(existing485) && Objects(chunk485,"files").Count(x=>x.GetValue<string>()==existing485)==1,"Existing verifier reference.");
+    foreach(var path485 in new[]{"docs/planning/decisions/m12-comparison-rejection-rs485.md","docs/engineering/m12-comparison-evidence-rs484.json"})
+    {
+        Need(File.Exists(path485) && !Objects(chunk485,"files").Any(x=>x.GetValue<string>()==path485),"New disposition material "+path485);
+        chunk485["files"]!.AsArray().Add(JsonValue.Create(path485));
+    }
+    const string command485="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment";
+    Need(!Objects(chunk485,"commands").Any(x=>x.GetValue<string>()==command485),"New verification command.");
+    chunk485["commands"]!.AsArray().Add(JsonValue.Create(command485));
+    chunk485["readiness"]="RS484 completed a correct but ineligible isolated rational comparison experiment. RS485 independently verifies the retained measurements and rejection; production source remains unchanged and GREEN remains in progress.";
+    chunk485["refinement"]="Reject the comparison candidate under the unchanged ordinary comparison safety gates. Next assess conversion hot paths against exact loss and rounding contracts. Any reconsidered comparison candidate requires a distinct bounded protocol.";
+    expected485["plan_version"]="0.1.248";
+    Exact(expected485,Read("docs/planning/backlog.json"),"Canonical rejection evidence only.");
+    Exact(AtBaseline(pin485,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS485-COMPARE-DISPOSITION|nativeGreen=in-progress|eligible=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-comparison-experiment"])
 {
     const string pin484="2449fb4edda1fdb032ca99690c93700065160359";
