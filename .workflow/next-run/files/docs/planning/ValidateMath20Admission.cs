@@ -57,6 +57,84 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-compatibility-green-closure"])
+{
+    const string pin470="19cfd5e191ab167bab1e9fe42915621e9f49ee09";
+    JsonObject Receipt470(int number,int attempt)
+    {
+        string run="RS"+number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string path=".aura/workflow/reports/"+run+"/attempt-"+attempt.ToString("D3",System.Globalization.CultureInfo.InvariantCulture)+".json";
+        var report=Read(path);
+        Exact(AtBaseline(pin470,path),report,"Immutable receipt "+run);
+        var proof=Read(".workflow/runs/"+run+"/preparation-proof.json");
+        Need(S(report,"runId")==run && S(report,"outcome")=="succeeded" &&
+            (int?)report["attempt"]==attempt && S(report["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report["priorInvocationFailures"]!["count"]==(attempt==2?1:0) &&
+            (bool?)report["priorInvocationFailures"]!["firstPassSucceeded"]==(attempt==1) &&
+            report["boundaryViolations"]!.AsArray().Count==0 &&
+            (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==(number==468?15:10),
+            "Receipt lineage "+run);
+        return report;
+    }
+    void CheckFocused470(int number,int attempt,string id,string prefix,string[] required)
+    {
+        var report=Receipt470(number,attempt);
+        var result=Objects(report,"validations").Single(x=>S(x,"Id")==id);
+        Need((int?)result["ExitCode"]==0 && (bool?)result["TimedOut"]==false &&
+            (bool?)result["Cancelled"]==false,"Focused success "+id);
+        var marker=S(result,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+            .Select(x=>x.TrimEnd('\r')).Single(x=>x.StartsWith(prefix,StringComparison.Ordinal));
+        Need(marker.EndsWith("|PASS",StringComparison.Ordinal) &&
+            required.All(x=>marker.Contains(x,StringComparison.Ordinal)),"Bounded evidence "+prefix);
+    }
+    CheckFocused470(456,2,"math-rs456-multiply-budget-focused","MATH-RS456-MULTIPLY-GREEN|",["|passed=12|","|generatedCases=7776|","|lockedRestore=true|audit=true|publication=false|PASS"]);
+    CheckFocused470(457,1,"math-rs457-add-budget-focused","MATH-RS457-ADD-OBSERVATION|",["|gaps=2|","|addPositive=3|","|addRefusals=4|","|publication=false|PASS"]);
+    CheckFocused470(458,1,"math-rs458-add-budget-focused","MATH-RS458-ADD-GREEN|",["|passed=15|","|addCases=7776|multiplyCases=7776|","|lockedRestore=true|audit=true|publication=false|PASS"]);
+    CheckFocused470(459,1,"math-rs459-quantities-compatibility-focused","MATH-RS459-QUANTITIES-SURFACE|",["|types=19|entries=225|","|differences=0|completeApi=false|PASS"]);
+    CheckFocused470(459,1,"math-rs459-quantities-compatibility-focused","MATH-RS459-EXACT-REPLAY|",["|cases=8|","|oracle=true|","|publication=false|PASS"]);
+    CheckFocused470(460,1,"math-rs460-ir-replay-compatibility-focused","MATH-RS460-IR-REPLAY|",["|contexts=2|irFixtures=5|irRefusals=3|replayKeys=3|cacheHit=true|","|differences=0|","|publication=false|PASS"]);
+    CheckFocused470(461,1,"math-rs461-streaming-budget-focused","MATH-RS461-STREAMING-BUDGET|",["|sequences=9|","|errorChecks=27|checkpointComparisons=9|addRefusals=6|constructorRefusals=2|","|publication=false|PASS"]);
+    CheckFocused470(462,1,"math-rs462-binary64-conversion-budget-focused","MATH-RS462-BINARY64-BUDGET|",["|finiteCases=20|typedRefusals=9|matrixCases=4|","|publication=false|PASS"]);
+    CheckFocused470(463,1,"math-rs463-linear-algebra-budget-focused","MATH-RS463-LINEAR-BUDGET|",["|solveCases=6|luCases=6|qrCases=6|spectrumCases=3|typedRefusals=8|exceptionRefusals=3|thresholdControls=2|","|publication=false|PASS"]);
+    CheckFocused470(465,1,"math-rs465-financial-naming-focused","MATH-RS465-FINANCIAL-NAMING|",["|legacyTypes=2|methods=4|constants=10|candidateNamesAbsent=2|successes=4|refusals=4|cancellations=4|","|publication=false|PASS"]);
+    CheckFocused470(466,1,"math-rs466-financial-aliases-focused","MATH-RS466-FINANCIAL-ALIASES|",["|oldPublicTypes=59|addedTypes=2|addedMethods=4|legacyTests=156|aliasTests=4|passed=160|","|lockedRestore=true|audit=true|publication=false|PASS"]);
+    CheckFocused470(467,1,"math-rs467-scientific-aggregate-aliases-focused","MATH-RS467-SCIENTIFIC-AGGREGATE-ALIASES|",["|oldPublicTypes=61|addedTypes=2|addedMethods=2|legacyAggregateTests=134|retainedFinancialAliasTests=4|aggregateAliasTests=4|passed=142|","|lockedRestore=true|audit=true|publication=false|PASS"]);
+    foreach(var (number,id) in new[]{(464,"math-rs464-m12-numerical-budget-vocabulary"),
+        (468,"math-rs468-m12-alias-discovery-boundary"),(469,"math-rs469-m12-current-operational-documentation")})
+    {
+        var report=Receipt470(number,1);
+        var preparation=report["preparationValidationEvidence"]!;
+        Need(S(preparation,"mode")=="reused" && report["validations"]!.AsArray().Count==0 &&
+            Objects(preparation,"validations").Any(x=>S(x,"id")==id && S(x,"classification")=="structural"),
+            "Structural evidence "+id);
+    }
+    var oldBacklog470=AtBaseline(pin470,"docs/planning/backlog.json");
+    Need(S(oldBacklog470,"plan_version")=="0.1.232","RS469 canonical pin.");
+    var chunk470=Canonical(oldBacklog470).Single(x=>S(x,"id")=="M12-W01-C03");
+    var green470=Canonical(oldBacklog470).Single(x=>S(x,"id")=="M12-W01-C03-T1-G");
+    var verify470=Canonical(oldBacklog470).Single(x=>S(x,"id")=="M12-W01-C03-T1-V");
+    Need(S(green470,"status")=="in_progress" && S(verify470,"status")=="planned" &&
+        green470["evidence"]!.AsArray().Count==0 && verify470["evidence"]!.AsArray().Count==0,"Canonical GREEN boundary.");
+    const string document470="docs/planning/decisions/m12-compatibility-green-closure-rs470.md";
+    Need(File.Exists(document470) && !Objects(chunk470,"files").Any(x=>x.GetValue<string>()==document470),"Closure material.");
+    chunk470["files"]!.AsArray().Add(JsonValue.Create(document470));
+    chunk470["readiness"]="GREEN evidence delivered by RS456 through RS469. RS470 targets native GREEN completion and Verification readiness; canonical lifecycle reconciliation awaits its durable receipt. Independent retained-artifact and bounded acceptance verification remain pending; no publication.";
+    chunk470["refinement"]="RS456 corrected Multiply and RS458 qualified Add with 7776 independent comparisons each. RS459-RS469 qualified bounded compatibility, numerical budgets, six forwarding methods, unchanged admitted Discovery and three current operational documents. RS470 consolidates their durable evidence without replay or wider certification.";
+    oldBacklog470["plan_version"]="0.1.233";
+    Exact(oldBacklog470,Read("docs/planning/backlog.json"),"Canonical evidence delta only.");
+    var native470=AtBaseline(pin470,".aura/workflow/plan/project.json");
+    var nodes470=Objects(native470,"milestones").SelectMany(Walk).ToArray();
+    var nativeGreen470=nodes470.Single(x=>S(x,"id")=="M12-W01-C03-T1-G");
+    var nativeVerify470=nodes470.Single(x=>S(x,"id")=="M12-W01-C03-T1-V");
+    Need(S(nativeGreen470,"state")=="in-progress" && S(nativeVerify470,"state")=="not-ready","Native closure baseline.");
+    nativeGreen470["state"]="done";
+    nativeVerify470["state"]="ready";
+    Exact(native470,Read(".aura/workflow/plan/project.json"),"Only GREEN closure and Verification readiness admitted.");
+    foreach(var path470 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","global.json"})
+        Exact(AtBaseline(pin470,path470),Read(path470),"Unchanged authority "+path470);
+    Console.WriteLine("MATH-RS470-COMPATIBILITY-GREEN-CLOSURE|focusedMarkers=12|structuralReceipts=3|nativeGreen=done|nativeVerification=ready|independentVerification=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-current-operational-documentation"])
 {
     const string pin469="1e384a784012fd06a19602c9e2317a9a3d728324";
