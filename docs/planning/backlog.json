@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.241",
+  "plan_version": "0.1.242",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11506,10 +11506,14 @@
         "docs/planning/decisions/m12-rational-hot-path-red-baseline-rs478.md",
         "docs/engineering/m12-rational-hot-paths-protocol-rs478.json",
         "docs/engineering/ProbeM12BenchmarkMeasurements.cs",
-        "tools/dw.tools.math.benchmarks/Program.cs"
+        "tools/dw.tools.math.benchmarks/Program.cs",
+        "docs/planning/decisions/m12-rational-hot-path-red-closure-rs479.md",
+        "docs/engineering/m12-rational-hot-path-evidence-rs478.json",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs"
       ],
       "commands": [
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths"
       ],
       "evidence": [],
       "tasks": [
@@ -11545,8 +11549,8 @@
           ]
         }
       ],
-      "readiness": "M12-W02 and C01 RED activated. RS478 targets a measured current net11 baseline with eight workloads, independent exact and refusal oracles, three process launches and retained raw observations. No production optimization is admitted yet.",
-      "refinement": "Reuse the M12 benchmark laboratory and RS343 integrated span parsing. Observe small and long rational multiplication, comparison, decimal/fraction/mixed parsing and raw budget refusals; select changes only after durable measured evidence."
+      "readiness": "RS478 measured the current net11 rational hot paths; RS479 independently verifies the retained reference and targets native RED closure and GREEN readiness. Canonical lifecycle reconciliation awaits delivery. Candidate experiments remain isolated.",
+      "refinement": "Evaluate cross-cancellation before multiplication only in unbudgeted ExactRational operator *, preserving small-operand behavior and raw-intermediate budgeted operations. Compare isolated baseline/candidate on the same host and workload protocol; admit only a material allocation or latency gain without unacceptable ordinary-case regression. Parsing and other candidate dispositions remain pending."
     },
     {
       "id": "M12-W02-C02",

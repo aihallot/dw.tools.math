@@ -57,6 +57,50 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-rational-hot-path-red-closure"])
+{
+    const string pin479="d40470daa9df75a15d857ea0864e95d2971aab06";
+    const string receipt479=".aura/workflow/reports/RS478/attempt-001.json";
+    var report479=Read(receipt479);
+    Exact(AtBaseline(pin479,receipt479),report479,"Immutable RS478 receipt.");
+    Need(S(report479,"runId")=="RS478" && S(report479,"outcome")=="succeeded" &&
+        (int?)report479["attempt"]==1 && S(report479["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report479["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report479["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report479["boundaryViolations"]!.AsArray().Count==0,"RS478 lineage.");
+    var result479=Objects(report479,"validations").Single(x=>S(x,"Id")=="math-rs478-rational-hot-path-measurements");
+    Need((int?)result479["ExitCode"]==0 && (bool?)result479["TimedOut"]==false &&
+        (bool?)result479["Cancelled"]==false,"RS478 focused result.");
+    var ledger479=Read("docs/engineering/m12-rational-hot-path-evidence-rs478.json");
+    Need(S(ledger479,"sourceResultCommit")==pin479 && S(ledger479,"reportSha256")=="2d9ba912d9720a3049a2cee1782802f7be7161e31ed7661a9da7dceaa7675fdc" &&
+        (int?)ledger479["samples"]==168 &&
+        S(result479,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith("MATH-RS478-",StringComparison.Ordinal))
+            .SequenceEqual(Objects(ledger479,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"RS478 durable projection.");
+    var expected479=AtBaseline(pin479,"docs/planning/backlog.json");
+    Need(S(expected479,"plan_version")=="0.1.241","Canonical baseline.");
+    var chunk479=Canonical(expected479).Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path479 in new[]{"docs/planning/decisions/m12-rational-hot-path-red-closure-rs479.md","docs/engineering/m12-rational-hot-path-evidence-rs478.json","docs/engineering/VerifyM12RetainedBenchmark.cs"})
+    {
+        Need(File.Exists(path479),"RED closure material "+path479);
+        chunk479["files"]!.AsArray().Add(JsonValue.Create(path479));
+    }
+    chunk479["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths"));
+    chunk479["readiness"]="RS478 measured the current net11 rational hot paths; RS479 independently verifies the retained reference and targets native RED closure and GREEN readiness. Canonical lifecycle reconciliation awaits delivery. Candidate experiments remain isolated.";
+    chunk479["refinement"]="Evaluate cross-cancellation before multiplication only in unbudgeted ExactRational operator *, preserving small-operand behavior and raw-intermediate budgeted operations. Compare isolated baseline/candidate on the same host and workload protocol; admit only a material allocation or latency gain without unacceptable ordinary-case regression. Parsing and other candidate dispositions remain pending.";
+    expected479["plan_version"]="0.1.242";
+    Exact(expected479,Read("docs/planning/backlog.json"),"Canonical evidence only.");
+    var native479=AtBaseline(pin479,".aura/workflow/plan/project.json");
+    var nodes479=Objects(native479,"milestones").SelectMany(Walk).ToArray();
+    var red479=nodes479.Single(x=>S(x,"id")=="M12-W02-C01-T1-R");
+    var green479=nodes479.Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    Need(S(red479,"state")=="in-progress" && S(green479,"state")=="not-ready","RED closure baseline.");
+    red479["state"]="done";
+    green479["state"]="ready";
+    Exact(native479,Read(".aura/workflow/plan/project.json"),"Only RED closure and GREEN readiness.");
+    Console.WriteLine("MATH-RS479-RATIONAL-RED-CLOSURE|nativeRed=done|nativeGreen=ready|optimization=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-rational-hot-path-red-baseline"])
 {
     const string pin478="d3c0f9c6ceb5677a8664dbb54159941edb5e869b";
