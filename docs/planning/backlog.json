@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.234",
+  "plan_version": "0.1.235",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11389,7 +11389,8 @@
         "docs/planning/decisions/m12-current-operational-documentation-rs469.md",
         "docs/planning/decisions/m12-compatibility-green-closure-rs470.md",
         "docs/planning/decisions/m12-compatibility-verification-artifacts-rs471.md",
-        "docs/engineering/VerifyM12RetainedCompatibility.cs"
+        "docs/engineering/VerifyM12RetainedCompatibility.cs",
+        "docs/planning/decisions/m12-exact-replay-verification-rs472.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11404,7 +11405,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline",
         "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate",
-        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check"
+        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-exact-replay"
       ],
       "evidence": [],
       "tasks": [
@@ -11444,8 +11446,8 @@
           ]
         }
       ],
-      "readiness": "GREEN done; Verification in progress. RS471 targets read-only independent verification of four retained build/test workspaces; exact/replay, scoped alias and Discovery acceptance remain to be reconciled. No publication.",
-      "refinement": "RS470 closed native GREEN and readied Verification. RS471 reconciles the durable GREEN receipt, activates Verification and checks four retained corrected-rational and alias build/test artifact identities and TRX outcomes without rebuilding."
+      "readiness": "GREEN done; Verification in progress. RS471 verified retained artifacts. RS472 targets independent rational and IR reference fingerprints and bounded replay evidence. Numerical budgets, aliases and Discovery verification remain pending. No publication.",
+      "refinement": "RS471 verified 16 retained artifact identities and 329 recorded passing outcomes. RS472 recomputes the eight-case rational fingerprint and ten IR digests and reconciles three recorded replay keys and independently derived speed values."
     },
     {
       "id": "M12-W02-C01",
