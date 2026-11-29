@@ -57,6 +57,41 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-span-parsing-experiment"])
+{
+    const string pin482="5fe5eed25820a11c82869324c2bc9c1f6a83d1b4";
+    const string receipt482=".aura/workflow/reports/RS481/attempt-001.json";
+    var report482=Read(receipt482);
+    Exact(AtBaseline(pin482,receipt482),report482,"Immutable RS481 receipt.");
+    Need(S(report482,"runId")=="RS481" && S(report482,"outcome")=="succeeded" &&
+        (int?)report482["attempt"]==1 && S(report482["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report482["priorInvocationFailures"]!["count"]==2 &&
+        (int?)report482["priorInvocationFailures"]!["preparationFailureCount"]==2 &&
+        (int?)report482["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)report482["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        report482["boundaryViolations"]!.AsArray().Count==0,"RS481 lineage.");
+    var result482=Objects(report482,"validations").Single(x=>S(x,"Id")=="math-rs481-retained-cross-cancellation");
+    Need((int?)result482["ExitCode"]==0 && S(result482,"StandardOutput").Contains(
+        "MATH-RS481-RETAINED-CROSS-CANCEL|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal),"Retained cross-cancellation rejection.");
+    var expected482=AtBaseline(pin482,"docs/planning/backlog.json");
+    Need(S(expected482,"plan_version")=="0.1.244","Canonical baseline.");
+    var chunk482=Canonical(expected482).Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path482 in new[]{"docs/planning/decisions/m12-span-parsing-experiment-rs482.md","docs/engineering/ProbeM12RationalSpanParsing.cs","docs/engineering/fixtures/M12RationalSpanParsingCorpus.cs"})
+    {
+        Need(File.Exists(path482) && !Objects(chunk482,"files").Any(x=>x.GetValue<string>()==path482),"New experiment material "+path482);
+        chunk482["files"]!.AsArray().Add(JsonValue.Create(path482));
+    }
+    const string command482="dotnet run --file docs/engineering/ProbeM12RationalSpanParsing.cs -- --check";
+    Need(!Objects(chunk482,"commands").Any(x=>x.GetValue<string>()==command482),"New experiment command.");
+    chunk482["commands"]!.AsArray().Add(JsonValue.Create(command482));
+    chunk482["readiness"]="RS481 independently verified the rejected multiplication experiment. RS482 qualifies an isolated invariant fraction and mixed-number span parsing candidate; production source remains unchanged and GREEN remains in progress.";
+    chunk482["refinement"]="Compare isolated baseline and candidate builds using the pinned RS478 workloads, 1578 exact legacy parser differential cases per build and three alternating process pairs. Require at least 25% median allocation reduction for both parsing targets and no material latency or allocation regression in either target or the two decimal workloads.";
+    expected482["plan_version"]="0.1.245";
+    Exact(expected482,Read("docs/planning/backlog.json"),"Canonical experiment evidence only.");
+    Exact(AtBaseline(pin482,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS482-SPAN-PARSE-ACTIVATION|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-cross-cancellation-rejection"])
 {
     const string pin481="2b8a9e99ea091b33455107f7b755582caf341ebe";

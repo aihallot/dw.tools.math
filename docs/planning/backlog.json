@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.244",
+  "plan_version": "0.1.245",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11514,13 +11514,17 @@
         "docs/engineering/ProbeM12RationalCrossCancellation.cs",
         "docs/engineering/fixtures/M12RationalCrossCancellationCorpus.cs",
         "docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md",
-        "docs/engineering/m12-cross-cancellation-evidence-rs480.json"
+        "docs/engineering/m12-cross-cancellation-evidence-rs480.json",
+        "docs/planning/decisions/m12-span-parsing-experiment-rs482.md",
+        "docs/engineering/ProbeM12RationalSpanParsing.cs",
+        "docs/engineering/fixtures/M12RationalSpanParsingCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths",
         "dotnet run --file docs/engineering/ProbeM12RationalCrossCancellation.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation",
+        "dotnet run --file docs/engineering/ProbeM12RationalSpanParsing.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11558,8 +11562,8 @@
           ]
         }
       ],
-      "readiness": "RS480 completed a correct but ineligible isolated multiplication experiment. RS481 independently verifies the paired measurements and records rejection without production change. GREEN remains in progress.",
-      "refinement": "Reject cross-cancellation under the predeclared ordinary-product latency gates; do not relax thresholds. Next evaluate allocation reduction in invariant fraction and mixed parsing using spans, preserving whitespace, sign and refusal behavior. The already integrated RS343 decimal span optimization is unchanged."
+      "readiness": "RS481 independently verified the rejected multiplication experiment. RS482 qualifies an isolated invariant fraction and mixed-number span parsing candidate; production source remains unchanged and GREEN remains in progress.",
+      "refinement": "Compare isolated baseline and candidate builds using the pinned RS478 workloads, 1578 exact legacy parser differential cases per build and three alternating process pairs. Require at least 25% median allocation reduction for both parsing targets and no material latency or allocation regression in either target or the two decimal workloads."
     },
     {
       "id": "M12-W02-C02",
