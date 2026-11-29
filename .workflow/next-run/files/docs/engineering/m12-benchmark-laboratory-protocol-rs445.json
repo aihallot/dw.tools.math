@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "benchmark-laboratory-decision-protocol",
+  "status": "specified-not-executed",
+  "sourceCommit": "74fc068e65f7e025e83c2296648a098fbaa7916e",
+  "priorResult": ".aura/workflow/reports/RS444/attempt-001.json",
+  "ownerDeferral": "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md",
+  "destination": "M12-W01-C02",
+  "sdk": "11.0.100",
+  "targetFramework": "net11.0",
+  "languageVersion": "15.0",
+  "configuration": "Release",
+  "sourceAnchors": [
+    {
+      "path": "src/projects/dw.quantities/ExactRational.cs",
+      "contains": "public static ExactRational operator *"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+      "contains": "int maxObservations"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+      "contains": "public StreamingMomentsResult64 GetResult()"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.statistics.tests/M11LargerSampleQuantilesVerificationTests.cs",
+      "contains": "RepeatedNonuniformSampleAgreesWithHandDerivedQuartiles"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.statistics.tests/M11StreamingMomentsVerificationTests.cs",
+      "contains": "VariedDyadicOffsetsAgreeWithIndependentIntegerMomentOracle"
+    },
+    {
+      "path": "docs/planning/testing-and-quality.md",
+      "contains": "Performance uses resource limits and reproducible measurements, not fragile absolute CI-time thresholds."
+    }
+  ],
+  "candidateHarness": {
+    "path": "tools/dw.tools.math.benchmarks/",
+    "status": "not-implemented",
+    "reuse": "BCL Stopwatch and GC allocation counters with isolated nonpackable project referencing only the maintained quantities and statistics projects; do not add to production solution or runtime packages. Consider a dedicated benchmark provider only after measuring limitations and qualifying its version, rights, lock, audit and necessity.",
+    "commands": "Refine exact csproj, lock, restore, Release build, --self-test and --measure commands in RED; no command availability claimed yet."
+  },
+  "workloads": [
+    {
+      "id": "exact-rational-product",
+      "api": "dw.quantities.ExactRational operator *",
+      "dataset": "Preconstruct a=(2^256+1)/3 and b=3/(2^256+1) using BigInteger; evaluate a*b independently per operation.",
+      "oracle": "Numerator=1 and Denominator=1; no conversion or approximation.",
+      "operationsPerBatch": 200
+    },
+    {
+      "id": "finite-type7-median",
+      "api": "Dw.Tools.Math.Statistics.QuantileStatistics64.Evaluate",
+      "dataset": "5000 observations: 1250 repeats of [21,-8,9,2] interleaved; p=0.5; Type7; maxObservations=5000.",
+      "oracle": "Median=5.5 exactly; preserve input order and verify refusal on exhausted bound separately.",
+      "operationsPerBatch": 32
+    },
+    {
+      "id": "streaming-moments",
+      "api": "Dw.Tools.Math.Statistics.StreamingMoments64.Add/GetResult",
+      "dataset": "4096 observations: 1024 repeats of [-3,-1,1,3] in order; fresh instance with maxObservations=4096 each operation.",
+      "oracle": "Count=4096, mean=0, population variance=5, sample variance=20480/4095. Independent closed-form rational expectation; absolute error <=1e-10 for finite binary64 values; record actual errors, do not alter product tolerances.",
+      "operationsPerBatch": 32
+    }
+  ],
+  "measurement": {
+    "warmupBatches": 3,
+    "measuredBatches": 7,
+    "processLaunches": 3,
+    "maxMeasurementSeconds": 180,
+    "maxSingleProcessSeconds": 90,
+    "maxReportBytes": 1048576,
+    "clock": "Stopwatch.GetTimestamp/Frequency; report raw elapsed ticks, operations and ns/op; no absolute timing gate.",
+    "allocations": "GC.GetAllocatedBytesForCurrentThread before/after synchronous measured batch; report bytes/op; distinguish allocation from retained memory and process working set.",
+    "memory": "Record process working set and peak working set as process-level observations, not per-operation allocation or stable peak of one algorithm.",
+    "startup": "Measure separate fresh launches of already-built Release consumer, excluding build/restore; report process wall time including host overhead, not pure JIT time.",
+    "uncertainty": "Keep all repeated samples, median, min/max and dispersion; disclose runtime/tiering, GC, OS/RID, CPU identity/core count, architecture, clock resolution, SDK and source/lock hashes. Do not discard unexplained outliers.",
+    "correctness": "Outside timed loop, qualify independent expected values and a deliberate in-memory wrong result that the same oracle refuses; consume result to avoid dead-code elimination; avoid measuring setup/IO except explicitly labeled startup."
+  },
+  "coverage": {
+    "providerCandidate": "Microsoft.CodeCoverage",
+    "version": "18.10.1",
+    "status": "locked-transitive-not-qualified-collector",
+    "testProjects": [
+      "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+      "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj"
+    ],
+    "lockPaths": [
+      "tests/projects/dw.quantities.tests/packages.lock.json",
+      "tests/projects/dw.tools.math.statistics.tests/packages.lock.json"
+    ],
+    "recipe": "Inspect installed VSTest/collector support from existing locked dependencies. Attempt focused Release tests with an explicit Code Coverage collector and machine-readable report in ignored build artifacts only after verifying exact runner arguments. Verify actual line and branch numerators/denominators, covered assembly identity, and nonzero applicable branch denominator. If unsupported, record refusal and qualify an alternative separately; do not equate project references or test count with coverage.",
+    "mutation": "Deliberate independent oracle failure on a bounded in-memory altered result; no production source mutation or mutation-score claim. Evaluate further mutation/property/differential coverage as distinct evidence."
+  },
+  "nonClaims": [
+    "no benchmark or coverage result observed",
+    "no complete public API accounting",
+    "no performance improvement",
+    "no production code or package change",
+    "no package publication",
+    "no new Discovery admission"
+  ],
+  "fullInventoryDeferredTo": "M13-W01-C02",
+  "ownerRequest": "MATH-XR-008"
+}

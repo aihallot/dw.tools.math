@@ -57,6 +57,86 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-direction"])
+{
+    const string resultPin445="74fc068e65f7e025e83c2296648a098fbaa7916e";
+    const string receipt445=".aura/workflow/reports/RS444/attempt-001.json";
+    const string decisionPath445="docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md";
+    const string protocolPath445="docs/engineering/m12-benchmark-laboratory-protocol-rs445.json";
+    var expectedBacklog445=AtBaseline(resultPin445,"docs/planning/backlog.json");
+    Need(S(expectedBacklog445,"plan_version")=="0.1.207","RS444 canonical pin.");
+    var inv445=Canonical(expectedBacklog445).Single(x=>S(x,"id")=="M12-W01-C01");
+    var obs445=Canonical(expectedBacklog445).Single(x=>S(x,"id")=="M12-W01-C01-T1-B");
+    var dec445=Canonical(expectedBacklog445).Single(x=>S(x,"id")=="M12-W01-C01-T1-C");
+    var lab445=Canonical(expectedBacklog445).Single(x=>S(x,"id")=="M12-W01-C02");
+    Need(S(obs445,"status")=="in_progress" && S(dec445,"status")=="planned" &&
+        obs445["evidence"]!.AsArray().Count==0 && dec445["evidence"]!.AsArray().Count==0 &&
+        S(lab445,"status")=="planned","Canonical lifecycle baseline.");
+    obs445["status"]="done";
+    obs445["evidence"]=new JsonArray(JsonValue.Create(receipt445));
+    dec445["status"]="ready";
+    foreach(var chunk445 in new[]{inv445,lab445})
+        foreach(var path445 in new[]{decisionPath445,protocolPath445})
+        {
+            Need(File.Exists(path445),"Missing decision input "+path445);
+            chunk445["files"]!.AsArray().Add(JsonValue.Create(path445));
+        }
+    inv445["refinement"]="RS444 closes native Observation under the owner-approved bounded M12 acceptance. RS445 reconciles that evidence, activates Decision and records a reuse-first benchmark and quality protocol for the existing M12-W01-C02 laboratory. Full API accounting remains deferred to M13-W01-C02.";
+    inv445["readiness"]="Observation done and Decision ready are reconciled from RS444. RS445 activates native Decision only; canonical activation awaits its durable report. C02 remains planned until C01 closes and the executable RED contract is refined.";
+    lab445["refinement"]="Start with an isolated net11/C# 15 engineering harness for exact rational multiplication, finite Type7 quantiles and streaming moments, reusing existing independent numerical fixtures. Qualify actual timing, allocation, startup and coverage evidence and a deliberate oracle failure before expanding; no production dependency or optimization.";
+    lab445["readiness"]="Planned only; the RS445 protocol is a candidate executable specification, not a qualified harness. Refine actual commands, project/lock and mutation paths, existing test collector compatibility, RED oracle and resource budgets before readiness. Preserve C01 dependency.";
+    expectedBacklog445["plan_version"]="0.1.208";
+    Exact(expectedBacklog445,Read("docs/planning/backlog.json"),"RS445 canonical delta.");
+    var expectedNative445=AtBaseline(resultPin445,".aura/workflow/plan/project.json");
+    var nodes445=Objects(expectedNative445,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes445.Length==949 && S(nodes445.Single(x=>S(x,"id")=="M12-W01-C01-T1-B"),"state")=="done","Native Observation closure.");
+    var nativeDecision445=nodes445.Single(x=>S(x,"id")=="M12-W01-C01-T1-C");
+    Need(S(nativeDecision445,"state")=="ready","Native Decision baseline.");
+    nativeDecision445["state"]="in-progress";
+    Exact(expectedNative445,Read(".aura/workflow/plan/project.json"),"Only native Decision activation admitted.");
+    var delivered445=Read(receipt445);
+    var proof445=Read(".workflow/runs/RS444/preparation-proof.json");
+    var transitions445=delivered445["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered445,"runId")=="RS444" && S(delivered445,"outcome")=="succeeded" &&
+        (int?)delivered445["attempt"]==1 && S(delivered445["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)delivered445["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered445["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        delivered445["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof445["payloadCompiled"]==true && (int?)proof445["rehearsedValidationCount"]==10 &&
+        transitions445.Count==2,"RS444 durable qualification.");
+    var observedMove445=transitions445.Single(x=>S(x!,"id")=="M12-W01-C01-T1-B")!;
+    var decisionMove445=transitions445.Single(x=>S(x!,"id")=="M12-W01-C01-T1-C")!;
+    Need(S(observedMove445,"beforeState")=="in-progress" && S(observedMove445,"afterState")=="done" &&
+        (bool?)observedMove445["completed"]==true && S(decisionMove445,"beforeState")=="not-ready" &&
+        S(decisionMove445,"afterState")=="ready" && (bool?)decisionMove445["completed"]==false,"RS444 exact native moves.");
+    var protocol445=Read(protocolPath445);
+    Need(S(protocol445,"status")=="specified-not-executed" && S(protocol445,"sourceCommit")==resultPin445 &&
+        S(protocol445,"priorResult")==receipt445 && S(protocol445,"destination")=="M12-W01-C02" &&
+        S(protocol445,"fullInventoryDeferredTo")=="M13-W01-C02" && S(protocol445,"ownerRequest")=="MATH-XR-008" &&
+        S(protocol445,"sdk")=="11.0.100" && S(protocol445,"targetFramework")=="net11.0" &&
+        S(protocol445,"languageVersion")=="15.0","Protocol pin and status.");
+    var cases445=Objects(protocol445,"workloads").ToArray();
+    Need(cases445.Length==3 && cases445.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(
+        new[]{"exact-rational-product","finite-type7-median","streaming-moments"}) &&
+        cases445.All(x=>(int)x["operationsPerBatch"]!>0 && !string.IsNullOrWhiteSpace(S(x,"oracle"))),"Bounded workload specification.");
+    var measure445=protocol445["measurement"]!;
+    Need((int?)measure445["warmupBatches"]==3 && (int?)measure445["measuredBatches"]==7 &&
+        (int?)measure445["processLaunches"]==3 && (int?)measure445["maxMeasurementSeconds"]==180 &&
+        S(protocol445["candidateHarness"]!,"status")=="not-implemented","Measurement bounds.");
+    foreach(var anchor445 in Objects(protocol445,"sourceAnchors"))
+        Need(File.ReadAllText(S(anchor445,"path")).Contains(S(anchor445,"contains"),StringComparison.Ordinal),"Source anchor absent.");
+    var coverage445=protocol445["coverage"]!;
+    Need(S(coverage445,"providerCandidate")=="Microsoft.CodeCoverage" && S(coverage445,"version")=="18.10.1" &&
+        S(coverage445,"status")=="locked-transitive-not-qualified-collector" &&
+        coverage445["lockPaths"]!.AsArray().Count==2,"Coverage candidate only.");
+    foreach(var lockPath445 in coverage445["lockPaths"]!.AsArray())
+    {
+        var lock445=Read((string)lockPath445!)["dependencies"]!["net11.0"]!["Microsoft.CodeCoverage"]!;
+        Need(S(lock445,"type")=="Transitive" && S(lock445,"resolved")=="18.10.1","Locked coverage candidate drift.");
+    }
+    Console.WriteLine("MATH-RS445-BENCHMARK-DIRECTION|nativeDecision=in-progress|observation=done|workloads=3|coverageCandidate=locked-not-qualified|benchmarksExecuted=false|completeInventory=false|PASS");
+    return;
+}
 if (args is ["--m12-owner-bounded-deferral"])
 {
     const string resultPin444 = "2cbd12d09ec2c3c0f8c540b884662f2ac560b83d";
