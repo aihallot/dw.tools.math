@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.216",
+  "plan_version": "0.1.217",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11196,7 +11196,7 @@
       "title": "Quality and benchmark laboratory",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W01-C01"
       ],
@@ -11256,15 +11256,19 @@
         "dotnet run --file docs/engineering/ProbeM12BenchmarkCoverage.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS453/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W01-C02-T1",
           "title": "Quality and benchmark laboratory",
           "behavior": "Create an isolated C# benchmark/quality harness after assessing existing tools: timing, allocations, memory, startup, coverage and reproducibility; select critical exact and approximate property, differential and mutation tests.",
           "test_case": "Run controlled baseline on identified SDK/RID/CPU with bounded datasets and repeatability; report uncertainty and actual coverage/branch evidence; demonstrate a deliberately failing oracle and no change to runtime packages.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS453/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W01-C02-T1-R",
@@ -11288,13 +11292,15 @@
               "id": "M12-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS453/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "Verification evidence delivered by RS452; RS453 targets native Verification, task and C02 completion. Canonical closure awaits its durable receipt. No independent branch reconstruction, full-solution coverage, optimization or complete API claim.",
+      "readiness": "RS453 durable closure reconciled: RED, GREEN, bounded Verification, task and C02 done. Root coverage evidence is retained with incomplete independent line/branch detail; no optimization or full-solution claim.",
       "refinement": "RS452 independently qualified retained benchmark and coverage identities, 63 samples, three startups, 35 selected tests and ten negative controls. Coverage root counts are verified for both assemblies; Quantities line detail reconciles, Statistics has a one-line denominator discrepancy with overlap or method-only limitations, and branch detail is not independently reconstructable. RS453 targets bounded C02 closure without widening the accepted scope."
     },
     {
@@ -11305,7 +11311,7 @@
       "title": "Compatibility, budgets and documentation consolidation",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M12-W01-C02"
       ],
@@ -11336,9 +11342,14 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m12-benchmark-verification-closure-rs453.md"
+        "docs/planning/decisions/m12-benchmark-verification-closure-rs453.md",
+        "docs/planning/decisions/m12-compatibility-budget-red-rs454.md",
+        "docs/engineering/ProbeM12CompatibilityRed.cs",
+        "docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -11346,14 +11357,14 @@
           "title": "Compatibility, budgets and documentation consolidation",
           "behavior": "Define shared but operation-specific numerical budgets, refusal and precision vocabulary; update stale operational net10 instructions; qualify stable business-facing names with legacy aliases and consolidate qualification reuse.",
           "test_case": "Historical API and exact golden fingerprints unchanged; explicit approximate error budgets, negative limit/overflow cases, public API diff and scoped documentation/qualification consistency; no global loosened bounds.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -11373,8 +11384,8 @@
           ]
         }
       ],
-      "readiness": "C03 remains canonically planned until durable RS453 closure is reconciled. Native readiness targets only C03 RED; author a focused compatibility and budget inventory/oracle in the next run.",
-      "refinement": "Reuse existing exact and approximate numerical contracts, golden fingerprints, negative budget/overflow cases and historical API/Discovery witnesses. Establish the bounded compatibility baseline before changing any production hot path."
+      "readiness": "RS453 C03/T1/RED readiness reconciled; RS454 activates native RED and targets the suspected multiplication boundary observation. No repair, new API, budget widening or compatibility certification before actual evidence.",
+      "refinement": "Reuse the pinned RS440 Quantities and Statistics binaries and the existing isolated locked net11 consumer recipe. Test the ambiguous multiplication product bit boundary against an independent integer oracle, with exact in-budget controls, existing typed Int64 refusal precedence and finite streaming moment/atomic overflow controls. Preserve historical replay and Discovery obligations."
     },
     {
       "id": "M12-W02-C01",

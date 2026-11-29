@@ -57,6 +57,86 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-compatibility-red"])
+{
+    const string pin454="b3de36960b4ede932bf32f273dbe482b9e0a0bdf";
+    var report454=Read(".aura/workflow/reports/RS453/attempt-001.json");
+    var proof454=Read(".workflow/runs/RS453/preparation-proof.json");
+    Need(S(report454,"runId")=="RS453" && S(report454,"outcome")=="succeeded" &&
+        (int?)report454["attempt"]==1 && S(report454["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report454["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)report454["priorInvocationFailures"]!["count"]==0 &&
+        report454["boundaryViolations"]!.AsArray().Count==0 && (bool?)proof454["payloadCompiled"]==true &&
+        (int?)proof454["rehearsedValidationCount"]==10,"RS453 durable closure.");
+    string[] done454=["M12-W01-C02","M12-W01-C02-T1","M12-W01-C02-T1-V"];
+    string[] ready454=["M12-W01-C03","M12-W01-C03-T1","M12-W01-C03-T1-R"];
+    var transitions454=Objects(report454["progress"]!,"transitions").ToArray();
+    Need(transitions454.Length==6 && done454.All(id=>transitions454.Any(x=>S(x,"id")==id && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done")) &&
+        ready454.All(id=>transitions454.Any(x=>S(x,"id")==id && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready")),"RS453 transitions.");
+    static JsonArray Strings454(params string[] values) => new JsonArray(values.Select(x=>(JsonNode?)JsonValue.Create(x)).ToArray());
+    var doc=AtBaseline(pin454,"docs/planning/backlog.json");
+    JsonNode Find454(JsonNode parent454,string key454,string id454) => parent454[key454]!.AsArray().Single(x=>(string?)x?["id"]==id454)!;
+    var lab454=Find454(doc,"chunks","M12-W01-C02");
+    var oldTask454=Find454(lab454,"tasks","M12-W01-C02-T1");
+    var oldVerify454=Find454(oldTask454,"subtasks","M12-W01-C02-T1-V");
+    var next454=Find454(doc,"chunks","M12-W01-C03");
+    var task454=Find454(next454,"tasks","M12-W01-C03-T1");
+    var red454=Find454(task454,"subtasks","M12-W01-C03-T1-R");
+    const string receipt454=".aura/workflow/reports/RS453/attempt-001.json";
+    bool target454=(string?)doc["plan_version"]=="0.1.217";
+    if(!target454 && (string?)doc["plan_version"]!="0.1.216") throw new InvalidOperationException("RS454 canonical version.");
+    foreach(var entry454 in new[]{lab454,oldTask454,oldVerify454})
+    {
+        var evidence454=entry454["evidence"]!.AsArray().Select(x=>(string)x!).ToArray();
+        if((string?)entry454["status"]!=(target454?"done":"in_progress") ||
+            !evidence454.SequenceEqual(target454?new[]{receipt454}:Array.Empty<string>(),StringComparer.Ordinal))
+            throw new InvalidOperationException("RS454 closure reconciliation.");
+        entry454["status"]="done";
+        entry454["evidence"]=Strings454(receipt454);
+    }
+    foreach(var entry454 in new[]{next454,task454,red454})
+    {
+        if((string?)entry454["status"]!=(target454?"ready":"planned") || entry454["evidence"]!.AsArray().Count!=0)
+            throw new InvalidOperationException("RS454 readiness reconciliation.");
+        entry454["status"]="ready";
+    }
+    var priorFiles454=next454["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var additions454=new[]{"docs/planning/decisions/m12-compatibility-budget-red-rs454.md","docs/engineering/ProbeM12CompatibilityRed.cs","docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs"};
+    var commands454=next454["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(target454)
+    {
+        if(additions454.Any(x=>priorFiles454.Count(y=>y==x)!=1) || commands454.Count(x=>x=="dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check")!=1 ||
+            (string?)lab454["readiness"]!="RS453 durable closure reconciled: RED, GREEN, bounded Verification, task and C02 done. Root coverage evidence is retained with incomplete independent line/branch detail; no optimization or full-solution claim." || (string?)next454["refinement"]!="Reuse the pinned RS440 Quantities and Statistics binaries and the existing isolated locked net11 consumer recipe. Test the ambiguous multiplication product bit boundary against an independent integer oracle, with exact in-budget controls, existing typed Int64 refusal precedence and finite streaming moment/atomic overflow controls. Preserve historical replay and Discovery obligations." ||
+            (string?)next454["readiness"]!="RS453 C03/T1/RED readiness reconciled; RS454 activates native RED and targets the suspected multiplication boundary observation. No repair, new API, budget widening or compatibility certification before actual evidence.")
+            throw new InvalidOperationException("RS454 canonical target.");
+    }
+    else
+    {
+        if(additions454.Any(x=>priorFiles454.Contains(x,StringComparer.Ordinal)) || commands454.Contains("dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",StringComparer.Ordinal))
+            throw new InvalidOperationException("RS454 unexpected preexisting RED material.");
+        next454["files"]=Strings454(priorFiles454.Concat(additions454).ToArray());
+        next454["commands"]=Strings454(commands454.Append("dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check").ToArray());
+        lab454["readiness"]="RS453 durable closure reconciled: RED, GREEN, bounded Verification, task and C02 done. Root coverage evidence is retained with incomplete independent line/branch detail; no optimization or full-solution claim.";
+        next454["refinement"]="Reuse the pinned RS440 Quantities and Statistics binaries and the existing isolated locked net11 consumer recipe. Test the ambiguous multiplication product bit boundary against an independent integer oracle, with exact in-budget controls, existing typed Int64 refusal precedence and finite streaming moment/atomic overflow controls. Preserve historical replay and Discovery obligations.";
+        next454["readiness"]="RS453 C03/T1/RED readiness reconciled; RS454 activates native RED and targets the suspected multiplication boundary observation. No repair, new API, budget widening or compatibility certification before actual evidence.";
+        doc["plan_version"]="0.1.217";
+    }
+    Exact(doc,Read("docs/planning/backlog.json"),"RS454 canonical reconciliation.");
+    var native454=AtBaseline(pin454,".aura/workflow/plan/project.json");
+    var nodes454=Objects(native454,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes454.Length==949 && done454.All(id=>S(nodes454.Single(x=>S(x,"id")==id),"state")=="done"),"C02 remains done.");
+    foreach(var id454 in ready454)
+    {
+        var node454=nodes454.Single(x=>S(x,"id")==id454);
+        Need(S(node454,"state")=="ready","C03 native readiness.");
+        node454["state"]="in-progress";
+    }
+    Exact(native454,Read(".aura/workflow/plan/project.json"),"RS454 exact native activation.");
+    Need(S(Canonical(doc).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"Full API accounting remains deferred.");
+    foreach(var path454 in new[]{"docs/planning/decisions/m12-compatibility-budget-red-rs454.md","docs/engineering/ProbeM12CompatibilityRed.cs","docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs"}) Need(File.Exists(path454),"Missing compatibility RED material.");
+    Console.WriteLine("MATH-RS454-COMPATIBILITY-ACTIVATION|C02=done|C03RED=in-progress|oracleObservation=pending|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-verification-closure"])
 {
     const string pin453="505f92ebea0fb5bccde880a88e7d00717da4cc03";
