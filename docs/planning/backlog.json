@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.207",
+  "plan_version": "0.1.208",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11124,7 +11124,9 @@
         "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
         "docs/planning/decisions/m12-inventory-frontier-rs443.md",
         "docs/engineering/m12-inventory-frontier-rs443.json",
-        "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md"
+        "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md",
+        "docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md",
+        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11161,21 +11163,23 @@
               "id": "M12-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS444/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "Question done; RS444 targets native Observation closure against the owner-approved bounded baseline and Decision readiness. Canonical lifecycle reconciliation awaits the durable RS444 receipt; M13-W01-C02 retains the full accounting gate.",
-      "refinement": "Owner approves the bounded M12 engineering baseline supported by RS437-RS443 and explicitly defers complete externally visible API accounting to existing M13-W01-C02. Preserve the exact measured subset and unresolved generic metadata gaps; no API completeness or Discovery admission."
+      "readiness": "Observation done and Decision ready are reconciled from RS444. RS445 activates native Decision only; canonical activation awaits its durable report. C02 remains planned until C01 closes and the executable RED contract is refined.",
+      "refinement": "RS444 closes native Observation under the owner-approved bounded M12 acceptance. RS445 reconciles that evidence, activates Decision and records a reuse-first benchmark and quality protocol for the existing M12-W01-C02 laboratory. Full API accounting remains deferred to M13-W01-C02."
     },
     {
       "id": "M12-W01-C02",
@@ -11215,7 +11219,10 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md",
+        "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -11251,7 +11258,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "Planned only; the RS445 protocol is a candidate executable specification, not a qualified harness. Refine actual commands, project/lock and mutation paths, existing test collector compatibility, RED oracle and resource budgets before readiness. Preserve C01 dependency.",
+      "refinement": "Start with an isolated net11/C# 15 engineering harness for exact rational multiplication, finite Type7 quantiles and streaming moments, reusing existing independent numerical fixtures. Qualify actual timing, allocation, startup and coverage evidence and a deliberate oracle failure before expanding; no production dependency or optimization."
     },
     {
       "id": "M12-W01-C03",
