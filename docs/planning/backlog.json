@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.247",
+  "plan_version": "0.1.248",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11522,7 +11522,9 @@
         "docs/engineering/m12-span-parsing-evidence-rs482.json",
         "docs/planning/decisions/m12-comparison-experiment-rs484.md",
         "docs/engineering/ProbeM12RationalComparison.cs",
-        "docs/engineering/fixtures/M12RationalComparisonCorpus.cs"
+        "docs/engineering/fixtures/M12RationalComparisonCorpus.cs",
+        "docs/planning/decisions/m12-comparison-rejection-rs485.md",
+        "docs/engineering/m12-comparison-evidence-rs484.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11531,7 +11533,8 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation",
         "dotnet run --file docs/engineering/ProbeM12RationalSpanParsing.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-span-parsing",
-        "dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment"
       ],
       "evidence": [],
       "tasks": [
@@ -11569,8 +11572,8 @@
           ]
         }
       ],
-      "readiness": "RS483 independently verified the rejected span parsing candidate. RS484 measures an isolated exact rational comparison candidate; production source remains unchanged and GREEN remains in progress.",
-      "refinement": "Compare isolated builds with the original eight pinned workloads and two added ordinary comparison workloads, 1089 exact ordered pairs per build, and three alternating process pairs. Require a material gain on the long near-unit target and no allocation or latency regression beyond the declared ordinary comparison gates."
+      "readiness": "RS484 completed a correct but ineligible isolated rational comparison experiment. RS485 independently verifies the retained measurements and rejection; production source remains unchanged and GREEN remains in progress.",
+      "refinement": "Reject the comparison candidate under the unchanged ordinary comparison safety gates. Next assess conversion hot paths against exact loss and rounding contracts. Any reconsidered comparison candidate requires a distinct bounded protocol."
     },
     {
       "id": "M12-W02-C02",
