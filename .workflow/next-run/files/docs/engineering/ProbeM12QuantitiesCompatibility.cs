@@ -7,9 +7,16 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
+if(args is ["--check-binary64-decode-forward-receipt"])
+{
+    var expected=CheckForwardOracleReceipt();
+    Console.WriteLine("MATH-RS488-FORWARD-RECEIPT|markers="+expected.Length+"|PASS");
+    return;
+}
 var irMode = args is ["--check-ir-replay"];
 var streamingMode = args is ["--check-streaming-budget"];
-var conversionMode = args is ["--check-binary64-conversion"];
+var decodeCandidateMode = args is ["--check-binary64-decode-forward"];
+var conversionMode = args is ["--check-binary64-conversion"] || decodeCandidateMode;
 var linearMode = args is ["--check-linear-algebra-budget"];
 var namingMode = args is ["--check-financial-naming-baseline"];
 if (!irMode && !streamingMode && !conversionMode && !linearMode && !namingMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
@@ -83,6 +90,79 @@ void CheckInputs()
     Need(artifacts.All(x=>Hash(x.Key)==x.Value),"Artifact drift.");
 }
 CheckInputs();
+if(decodeCandidateMode)
+{
+    // Reuse the original qualified forward oracle without changing its historical mode.
+    using var candidateLedgerDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-binary64-decode-evidence-rs486.json"));
+    var candidateLedger=candidateLedgerDoc.RootElement;
+    Need(Text(candidateLedger,"sourceResultCommit")=="e5955f882094763542189765d32269a0b5fe0021" &&
+        Text(candidateLedger,"workspace")=="build/artifacts/m12-binary64-decode-c3ea7bff5563" &&
+        Text(candidateLedger,"reportSha256")=="22cedfef52c1329489f459592141955cfac760ef7de3a9aa07981e9b2e38b643" &&
+        candidateLedger.GetProperty("eligible").GetBoolean() && candidateLedger.GetProperty("samples").GetInt32()==504 &&
+        !candidateLedger.GetProperty("productionChanged").GetBoolean() && !candidateLedger.GetProperty("publication").GetBoolean(),
+        "Exact eligible decoder ledger.");
+    var candidateRoot=Path.Combine(repo,Text(candidateLedger,"workspace"));
+    var experimentPath=Path.Combine(candidateRoot,"comparison-report.json");
+    Pin(experimentPath,Text(candidateLedger,"reportSha256"));
+    Need(new FileInfo(experimentPath).Length==candidateLedger.GetProperty("reportBytes").GetInt64(),"Experiment report size.");
+    using var experimentDoc=JsonDocument.Parse(File.ReadAllText(experimentPath));
+    var experiment=experimentDoc.RootElement;
+    Need(experiment.GetProperty("eligible").GetBoolean() && experiment.GetProperty("auditEnabled").GetBoolean() &&
+        experiment.GetProperty("lockedRestore").GetBoolean() && !experiment.GetProperty("productionChanged").GetBoolean() &&
+        !experiment.GetProperty("publication").GetBoolean() && Text(experiment,"tfm")=="net11.0" &&
+        Text(experiment,"configuration")=="Release" && Text(experiment,"experimentBaselineCommit")=="4de3381c91c393be74d2b7bea0f2d8ccf0ef2ac1",
+        "Retained candidate scope.");
+    const string decoder="src/projects/dw.quantities/ExactBinaryNumber.cs";
+    var decoderInput=experiment.GetProperty("inputHashes").GetProperty(decoder).GetString()!;
+    Need(decoderInput==Text(experiment,"baselineSourceSha256") && decoderInput!=Text(experiment,"candidateSourceSha256") &&
+        Hash(Path.Combine(repo,decoder))==decoderInput,"Production decoder unchanged.");
+    Pin(Path.Combine(candidateRoot,"baseline",decoder),decoderInput);
+    Pin(Path.Combine(candidateRoot,"candidate",decoder),Text(experiment,"candidateSourceSha256"));
+
+    var expected=CheckForwardOracleReceipt();
+
+    var binaryHashes=experiment.GetProperty("binaryHashes");
+    var baseHash=Text(binaryHashes.GetProperty("baseline"),"dw.quantities");
+    var candidateHash=Text(binaryHashes.GetProperty("candidate"),"dw.quantities");
+    Need(baseHash!=candidateHash,"Distinct experiment binaries.");
+    foreach(var variant in new[]{"baseline","candidate"})
+    {
+        var hash=variant=="baseline"?baseHash:candidateHash;
+        var dll=Path.Combine(candidateRoot,variant,"build","artifacts","bin","dw.quantities","Release","net11.0","dw.quantities.dll");
+        var consumer=Path.Combine(candidateRoot,variant,"build","artifacts","bin","dw.tools.math.benchmarks","Release","net11.0","dw.quantities.dll");
+        Pin(dll,hash);
+        Pin(consumer,hash);
+        var context=new AssemblyLoadContext("rs488-"+variant,isCollectible:true);
+        try
+        {
+            var quantities=context.LoadFromAssemblyPath(dll);
+            var ir=context.LoadFromAssemblyPath(irPath!);
+            var numerics=context.LoadFromAssemblyPath(numericsPath!);
+            Need(AssemblyLoadContext.GetLoadContext(quantities)==context && AssemblyLoadContext.GetLoadContext(ir)==context &&
+                AssemblyLoadContext.GetLoadContext(numerics)==context && quantities.GetName().Name=="dw.quantities" &&
+                quantities.FullName==AssemblyName.GetAssemblyName(newDll).FullName && Hash(quantities.Location)==hash &&
+                Hash(ir.Location)==artifacts[irPath!] && Hash(numerics.Location)==artifacts[numericsPath!],
+                "Exact isolated forward assembly bindings "+variant);
+            using var capture=new StringWriter(CultureInfo.InvariantCulture);
+            var saved=Console.Out;
+            try
+            {
+                Console.SetOut(capture);
+                Binary64Budget(numerics,ir,quantities);
+            }
+            finally { Console.SetOut(saved); }
+            var observed=ForwardMarkerLines(capture.ToString());
+            Need(observed.SequenceEqual(expected,StringComparer.Ordinal),"Exact forward oracle replay "+variant);
+            var digest=Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",observed))));
+            Console.WriteLine("MATH-RS488-FORWARD|variant="+variant+"|quantitiesSha256="+hash+"|irSha256="+artifacts[irPath!]+
+                "|numericsSha256="+artifacts[numericsPath!]+"|oracleSha256="+digest+"|markers="+observed.Length+"|finiteCases=20|typedRefusals=9|matrixCases=4|PASS");
+        }
+        finally { context.Unload(); }
+    }
+    CheckInputs();
+    Console.WriteLine("MATH-RS488-FORWARD-QUALIFICATION|contexts=2|finiteCasesPerBuild=20|typedRefusalsPerBuild=9|matrixCasesPerBuild=4|exactMarkerParity=true|inputs=294|deltas=2|artifacts="+artifacts.Count+"|rebuild=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 var oldContext = new AssemblyLoadContext("rs440",isCollectible:true);
 var newContext = new AssemblyLoadContext("rs458",isCollectible:true);
 var oldAssembly = oldContext.LoadFromAssemblyPath(oldDll);
@@ -183,6 +263,39 @@ CheckInputs();
 oldContext.Unload();
 newContext.Unload();
 Console.WriteLine("MATH-RS459-EXACT-REPLAY|cases="+oldReplay.Length+"|sha256="+replayHash+"|oracle=true|inputs=294|deltas=2|artifacts=8|rebuild=false|publication=false|PASS");
+
+static string[] ForwardMarkerLines(string output)=>output.Split('\n').Select(x=>x.TrimEnd('\r'))
+    .Where(x=>x.StartsWith("MATH-RS462-",StringComparison.Ordinal)).ToArray();
+
+static string[] CheckForwardOracleReceipt()
+{
+    using var forwardLedgerDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-binary64-conversion-evidence-rs462.json"));
+    var forwardLedger=forwardLedgerDoc.RootElement;
+    Need(Text(forwardLedger,"sourceResultCommit")=="59a75a12cd74a18a6ff78d2e0d9e28cff1688f3e" &&
+        Text(forwardLedger,"reportPath")==".aura/workflow/reports/RS462/attempt-001.json" &&
+        Text(forwardLedger,"validationId")=="math-rs462-binary64-conversion-budget-focused" &&
+        forwardLedger.GetProperty("finiteCases").GetInt32()==20 &&
+        forwardLedger.GetProperty("typedRefusals").GetInt32()==9 && forwardLedger.GetProperty("matrixCases").GetInt32()==4,
+        "Historical forward oracle identity.");
+    using var forwardReportDoc=JsonDocument.Parse(File.ReadAllText(Text(forwardLedger,"reportPath")));
+    var forwardReport=forwardReportDoc.RootElement;
+    Need(Text(forwardReport,"runId")=="RS462" && Text(forwardReport,"outcome")=="succeeded" &&
+        forwardReport.GetProperty("attempt").GetInt32()==1 &&
+        forwardReport.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),
+        "Historical forward receipt.");
+    var priorValidation=forwardReport.GetProperty("validations").EnumerateArray()
+        .Single(x=>Text(x,"Id")==Text(forwardLedger,"validationId"));
+    var expectedAll=forwardLedger.GetProperty("markers").EnumerateArray().Select(x=>x.GetString()!).ToArray();
+    Need(priorValidation.GetProperty("ExitCode").GetInt32()==0 &&
+        ForwardMarkerLines(Text(priorValidation,"StandardOutput")).SequenceEqual(expectedAll,StringComparer.Ordinal) &&
+        expectedAll.Length==31 && expectedAll[^1].StartsWith("MATH-RS462-BINARY64-BUDGET|",StringComparison.Ordinal),
+        "Immutable historical oracle projection.");
+    var expected=expectedAll[..^1];
+    Need(expected.Count(x=>x.StartsWith("MATH-RS462-SCALAR|",StringComparison.Ordinal))==20 &&
+        expected.Count(x=>x.StartsWith("MATH-RS462-REFUSAL|",StringComparison.Ordinal))==9 &&
+        expected.Count(x=>x.StartsWith("MATH-RS462-MATRIX|",StringComparison.Ordinal))==1,"Forward marker roster.");
+    return expected;
+}
 
 static bool Visible(MethodBase method)=>method.IsPublic || method.IsFamily || method.IsFamilyOrAssembly;
 static bool VisibleField(FieldInfo field)=>field.IsPublic || field.IsFamily || field.IsFamilyOrAssembly;

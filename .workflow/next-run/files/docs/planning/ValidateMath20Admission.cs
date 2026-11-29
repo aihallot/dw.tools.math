@@ -57,6 +57,39 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-binary64-decode-forward-qualification"])
+{
+    const string pin488="f8035b49a9fa0c7ea59149ec10842923d66f6694";
+    const string receipt488=".aura/workflow/reports/RS487/attempt-001.json";
+    var report488=Read(receipt488);
+    Exact(AtBaseline(pin488,receipt488),report488,"Immutable RS487 receipt.");
+    Need(S(report488,"runId")=="RS487" && S(report488,"outcome")=="succeeded" &&
+        (int?)report488["attempt"]==1 && S(report488["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report488["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report488["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report488["boundaryViolations"]!.AsArray().Count==0,"RS487 lineage.");
+    var result488=Objects(report488,"validations").Single(x=>S(x,"Id")=="math-rs487-retained-binary64-decode");
+    Need((int?)result488["ExitCode"]==0 && S(result488,"StandardOutput").Contains(
+        "MATH-RS487-RETAINED-DECODE|workloads=12|pairs=3|samples=504|inputIdentities=31|binaryIdentities=6|oracleFinitePerBuild=24564|oracleRefusedPerBuild=6|negativeControls=2|material=true|targetSafe=true|smallSafe=true|subnormalSafe=true|integerSafe=true|eligible=true|productionChanged=false|publication=false|PASS",StringComparison.Ordinal),"Verified decoder eligibility.");
+    var expected488=AtBaseline(pin488,"docs/planning/backlog.json");
+    Need(S(expected488,"plan_version")=="0.1.250","Canonical baseline.");
+    var chunk488=Canonical(expected488).Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path488 in new[]{"docs/planning/decisions/m12-binary64-decode-forward-qualification-rs488.md","docs/engineering/ProbeM12QuantitiesCompatibility.cs"})
+    {
+        Need(File.Exists(path488) && !Objects(chunk488,"files").Any(x=>x.GetValue<string>()==path488),"New forward qualification material "+path488);
+        chunk488["files"]!.AsArray().Add(JsonValue.Create(path488));
+    }
+    const string command488="dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-decode-forward";
+    Need(!Objects(chunk488,"commands").Any(x=>x.GetValue<string>()==command488),"New qualification command.");
+    chunk488["commands"]!.AsArray().Add(JsonValue.Create(command488));
+    chunk488["readiness"]="RS487 independently verified retained decoder eligibility. RS488 qualifies forward scalar and atomic matrix conversion against the exact retained experimental assemblies; production source remains unchanged and GREEN remains in progress.";
+    chunk488["refinement"]="Replay the qualified RS462 forward oracle against the exact RS486 baseline and candidate Quantities DLLs with pinned IR and Numerics dependencies. Require all 30 historical markers to match per build, preserving 20 finite scalar cases, nine typed refusals and four matrix controls. No rebuild, production integration or global performance claim.";
+    expected488["plan_version"]="0.1.251";
+    Exact(expected488,Read("docs/planning/backlog.json"),"Canonical decoder forward qualification scope only.");
+    Exact(AtBaseline(pin488,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS488-FORWARD-ACTIVATION|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-binary64-decode-eligibility"])
 {
     const string pin487="e5955f882094763542189765d32269a0b5fe0021";
