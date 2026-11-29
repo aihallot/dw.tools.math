@@ -57,6 +57,73 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-current-operational-documentation"])
+{
+    const string pin469="1e384a784012fd06a19602c9e2317a9a3d728324";
+    const string reportPath469=".aura/workflow/reports/RS468/attempt-001.json";
+    var report469=Read(reportPath469);
+    var proof469=Read(".workflow/runs/RS468/preparation-proof.json");
+    Need(S(report469,"runId")=="RS468" && S(report469,"outcome")=="succeeded" &&
+        (int?)report469["attempt"]==1 && S(report469["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report469["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report469["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report469["boundaryViolations"]!.AsArray().Count==0 &&
+        report469["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof469["payloadCompiled"]==true && (int?)proof469["rehearsedValidationCount"]==15,"RS468 lineage.");
+    Exact(AtBaseline(pin469,reportPath469),report469,"RS468 immutable report.");
+    var rehearsed469=Objects(report469["preparationValidationEvidence"]!,"validations").ToArray();
+    Need(S(report469["preparationValidationEvidence"]!,"mode")=="reused" &&
+        rehearsed469.Length==15 && rehearsed469.All(x=>S(x,"classification")=="structural") &&
+        report469["validations"]!.AsArray().Count==0,"RS468 structural preparation evidence.");
+    string[] discoveryChecks469=["math-rs468-m12-alias-discovery-boundary","math-rs468-manifest-check","math-rs468-bundled-manifest","math-rs468-strict-binding","math-rs468-bundle-consistency","math-rs468-navigation"];
+    Need(discoveryChecks469.All(id=>rehearsed469.Count(x=>S(x,"id")==id)==1),"RS468 Discovery checks.");
+    foreach(var path469 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json","global.json"})
+        Exact(AtBaseline(pin469,path469),Read(path469),"Unchanged authority: "+path469);
+    var sdk469=Read("global.json")["sdk"]!;
+    Need(S(sdk469,"version")=="11.0.100" && S(sdk469,"rollForward")=="disable" &&
+        (bool?)sdk469["allowPrerelease"]==false,"Current SDK policy.");
+    var props469=System.Xml.Linq.XDocument.Load("Directory.Build.props");
+    foreach(var (name469,value469) in new[]{("TargetFramework","net11.0"),("LangVersion","15.0"),("Nullable","enable"),("TreatWarningsAsErrors","true"),("EnableNETAnalyzers","true"),("Deterministic","true")})
+        Need(props469.Descendants(name469).Single().Value==value469,"Current project policy: "+name469);
+    var readme469=File.ReadAllText("README.md");
+    var guide469=File.ReadAllText("docs/distribution/current-local-consumption.md");
+    var checklist469=File.ReadAllText("docs/engineering/dotnet-authoring-checklist.md");
+    const string auditedRestore469="dotnet restore dw.tools.math.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all";
+    foreach(var content469 in new[]{readme469,guide469})
+        Need(content469.Contains("11.0.100",StringComparison.Ordinal) &&
+            content469.Contains("net11.0",StringComparison.Ordinal) &&
+            content469.Contains("C# 15",StringComparison.Ordinal) &&
+            content469.Contains("dwf run next",StringComparison.Ordinal) &&
+            content469.Contains("dotnet --version",StringComparison.Ordinal) &&
+            content469.Contains(auditedRestore469,StringComparison.Ordinal) &&
+            content469.Contains("10.0.402",StringComparison.Ordinal),"Operational recipe and historical evidence.");
+    Need(readme469.Contains("At that checkpoint, `global.json` requested `10.0.401` with `latestPatch`",StringComparison.Ordinal) &&
+        !readme469.Contains("Use the repository's **existing** .NET 10 SDK policy",StringComparison.Ordinal) &&
+        guide469.Contains("historical evidence only, not an instruction for current candidate promotion or qualification",StringComparison.Ordinal) &&
+        guide469.Contains("RS127 freshly packed and SHA/nuspec/net10-inspected",StringComparison.Ordinal) &&
+        !guide469.Contains("and .NET 10 installed:",StringComparison.Ordinal) &&
+        checklist469.Contains("Planning uses executable .NET 11 C#",StringComparison.Ordinal) &&
+        checklist469.Contains("SDK 11.0.100",StringComparison.Ordinal) &&
+        checklist469.Contains("net11.0",StringComparison.Ordinal) &&
+        checklist469.Contains("C# 15",StringComparison.Ordinal) &&
+        checklist469.Contains("locked audited package restore remains mandatory",StringComparison.Ordinal) &&
+        checklist469.Contains("historical M0-W01-C01 checkpoint",StringComparison.Ordinal),"Current versus historical documentation.");
+    var expected469=AtBaseline(pin469,"docs/planning/backlog.json");
+    Need(S(expected469,"plan_version")=="0.1.231","RS469 baseline version.");
+    var chunk469=Objects(expected469,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path469 in new[]{"docs/distribution/current-local-consumption.md","docs/engineering/dotnet-authoring-checklist.md","docs/planning/decisions/m12-current-operational-documentation-rs469.md"})
+    {
+        Need(!Objects(chunk469,"files").Any(x=>x.GetValue<string>()==path469) && File.Exists(path469),"RS469 material.");
+        chunk469["files"]!.AsArray().Add(JsonValue.Create(path469));
+    }
+    chunk469["readiness"]="GREEN in progress; RS468 scoped alias Discovery classification and unchanged admitted boundary qualified. RS469 targets current .NET 11 operational documentation; independent C03 verification remains pending; no publication.";
+    chunk469["refinement"]="RS468 first-pass qualified six Documented forwarding methods and the four unchanged admitted Discovery capabilities with 15 structural checks. RS469 corrects three current operational documents while retaining historical .NET 10 evidence, distinguishes audited current restores and the ordinary DWF loop, and checks the live SDK and project policy.";
+    expected469["plan_version"]="0.1.232";
+    Exact(expected469,Read("docs/planning/backlog.json"),"RS469 canonical reconciliation.");
+    Exact(AtBaseline(pin469,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS469-OPERATIONAL-DOCS|documents=3|sdk=11.0.100|tfm=net11.0|language=15.0|audit=true|historicalEvidence=preserved|GREEN=in-progress|PASS");
+    return;
+}
 if (args is ["--m12-alias-discovery-boundary"])
 {
     const string pin468="58f6c15e8af57946f3f6b24247443333dae33c7f";

@@ -1,7 +1,7 @@
 # .NET and DWF authoring checklist
 
-Planning uses executable .NET 10 C# and the BCL. The validator requires no Python, NuGet package, or Unix shell.
-SDK 10.0.401 is the observed M0-W01-C01 baseline. `global.json` allows `latestPatch` only within the 10.0.4xx SDK feature band, selecting an installed stable patch at or above 10.0.401 (for example, 10.0.402). Record the actual selected SDK per run; locked package restore remains mandatory.
+Planning uses executable .NET 11 C# and the BCL. The planning validator requires no Python, NuGet package, or Unix shell.
+The current `global.json` pins stable SDK 11.0.100 with roll-forward and prerelease selection disabled. `Directory.Build.props` targets `net11.0` and C# 15, with nullable, analyzers, deterministic builds and warnings as errors enabled. Record the actual selected SDK per run; locked audited package restore remains mandatory. SDK 10.0.401 and the `latestPatch` feature-band policy belong to the historical M0-W01-C01 checkpoint, not the current checkout.
 
 - Project paths and command-facing project/solution names are lowercase; new namespaces are PascalCase. Preserve inherited dw.quantities namespaces during initial transfer unless an ADR justifies change.
 - Compiled output lives under build/artifacts/, packages under publish/. Do not ignore all build/ because source scripts may live there.
