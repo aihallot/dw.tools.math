@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.201",
+  "plan_version": "0.1.202",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11106,7 +11106,12 @@
         "docs/planning/decisions/m12-nuget-metadata-provider-intake-rs438.md",
         "docs/engineering/ProbeM12NuGetMetadataProvider.cs",
         "docs/engineering/fixtures/M12MetadataProviderFixture.cs",
-        "docs/engineering/fixtures/M12MetadataProviderConsumer.cs"
+        "docs/engineering/fixtures/M12MetadataProviderConsumer.cs",
+        "docs/planning/decisions/m12-provider-disposition-and-evaluated-projects-rs439.md",
+        "docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json",
+        "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md",
+        "docs/coordination/requests/README.md",
+        "docs/engineering/InspectM12EvaluatedProjects.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11114,7 +11119,8 @@
         "dotnet run --file docs/engineering/InspectM8W02TestCoverage.cs -- --check",
         "dotnet run --file docs/engineering/InspectM8Net11NumericApiSignals.cs -- --check",
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check",
+        "dotnet run --file docs/engineering/InspectM12EvaluatedProjects.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11152,8 +11158,8 @@
           ]
         }
       ],
-      "readiness": "RS437 delivered native Observation activation; RS438 reconciles it into canonical in_progress. Question stays done, Observation stays in progress, Decision stays unstarted; provider results require durable RS438 evidence.",
-      "refinement": "RS437 Observation activation and tracked-source qualification are reconciled. RS438 targets exact archive and net11 isolated NuGet metadata-provider qualification on bounded independent fixtures, recording represented and unrepresented shapes without claiming a complete Math API inventory."
+      "readiness": "Question done; Observation in progress. RS438 provider evidence is reconciled; RS439 evaluated-project results require its durable focused report. No complete API inventory, new production dependency, package publication or Decision activation.",
+      "refinement": "RS438 qualifies the exact released shared metadata reader for bounded public declarations in an isolated net11 Windows consumer. RS439 records its measured capabilities and explicit gaps, drafts an owner request for missing generic metadata accounting, and targets evaluated project/compile/package-reference evidence without building Math."
     },
     {
       "id": "M12-W01-C02",

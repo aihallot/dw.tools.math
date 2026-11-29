@@ -57,6 +57,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-evaluated-projects"])
+{
+    const string pin = "b21b3f786b3225a0f87e84a432ac19f269a1ad3b";
+    const string receipt = ".aura/workflow/reports/RS438/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.201","RS438 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-provider-disposition-and-evaluated-projects-rs439.md", "docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json", "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md", "docs/coordination/requests/README.md", "docs/engineering/InspectM12EvaluatedProjects.cs" })
+    {
+        Need(File.Exists(path),"Missing RS439 input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/InspectM12EvaluatedProjects.cs -- --check"));
+    inventory["refinement"] = "RS438 qualifies the exact released shared metadata reader for bounded public declarations in an isolated net11 Windows consumer. RS439 records its measured capabilities and explicit gaps, drafts an owner request for missing generic metadata accounting, and targets evaluated project/compile/package-reference evidence without building Math.";
+    inventory["readiness"] = "Question done; Observation in progress. RS438 provider evidence is reconciled; RS439 evaluated-project results require its durable focused report. No complete API inventory, new production dependency, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.202";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS439 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS439 native plan must remain unchanged.");
+    var delivered = Read(receipt);
+    var proof = Read(".workflow/runs/RS438/preparation-proof.json");
+    Need(S(delivered,"runId") == "RS438" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count == 0 &&
+        (bool?)proof["payloadCompiled"] == true && (int?)proof["rehearsedValidationCount"] == 10,"RS438 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x => S(x!,"Id") == "math-rs438-exact-nuget-metadata-provider")!;
+    Need((int?)focused["ExitCode"] == 0 && (bool?)focused["TimedOut"] == false && (bool?)focused["Cancelled"] == false,"RS438 focused outcome.");
+    var markerLines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x => x.TrimEnd('\r')).Where(x => x.StartsWith("MATH-RS438-PROVIDER",StringComparison.Ordinal)).ToArray();
+    var projection = Read("docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json");
+    Need(S(projection,"sourceResultCommit") == pin && S(projection,"reportPath") == receipt &&
+        S(projection,"validationId") == "math-rs438-exact-nuget-metadata-provider" &&
+        S(projection,"archiveSha256") == "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf" &&
+        S(projection,"dllSha256") == "b16d2e96f45862fbb0feb11d85b58d4a3a452555cd06444e3d6d53285de9bb61" &&
+        S(projection,"fixtureSha256") == "b74bd03d13e7e9d22baea4ee39e32bb5763cf81991bebe987aab97c49d666df9" &&
+        S(projection,"lockSha256") == "8946584bdc58718aaea22302dacf953db61928f5469daad76eaba3b3e9699e49" &&
+        markerLines.Length == 11 &&
+        markerLines.SequenceEqual(projection["markers"]!.AsArray().Select(x => (string)x!),StringComparer.Ordinal) &&
+        markerLines.Any(x => x.Contains("eventDeclaration=not-represented|eventAccessors=2|genericConstraints=not-exposed-by-reviewed-contract|protectedMembers=excluded|forwarders=not-tested|completeInventory=false",StringComparison.Ordinal)) &&
+        (bool?)projection["fullMathInventory"] == false && (bool?)projection["publication"] == false,"Provider evidence projection differs.");
+    Need(File.ReadAllText("docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md").Contains("Transmission: none from Math",StringComparison.Ordinal),"Request must remain an untransmitted draft.");
+    Console.WriteLine("MATH-RS439-M12-PROVIDER-DISPOSITION|boundedQualified=true|completeInventory=false|ownerRequest=draft|nativeUnchanged=true|PASS");
+    return;
+}
 if (args is ["--m12-provider-intake"])
 {
     const string pin = "20750fdee7d61d2432c55b841e91396d43a0a772";
