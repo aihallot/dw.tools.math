@@ -57,6 +57,48 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-binary64-conversion-budget"])
+{
+    const string pin462="74dfedd4c1c3475fe1b00b8660a05f38744821cf";
+    var report462=Read(".aura/workflow/reports/RS461/attempt-001.json");
+    var proof462=Read(".workflow/runs/RS461/preparation-proof.json");
+    Need(S(report462,"runId")=="RS461" && S(report462,"outcome")=="succeeded" &&
+        (int?)report462["attempt"]==1 && S(report462["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report462["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report462["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report462["boundaryViolations"]!.AsArray().Count==0 &&
+        report462["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof462["payloadCompiled"]==true && (int?)proof462["rehearsedValidationCount"]==10,"RS461 lineage.");
+    var focused462=Objects(report462,"validations").Single(x=>S(x,"Id")=="math-rs461-streaming-budget-focused");
+    Need((int?)focused462["ExitCode"]==0 && (bool?)focused462["TimedOut"]==false &&
+        (bool?)focused462["Cancelled"]==false,"RS461 focused success.");
+    var markers462=S(focused462,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS461-",StringComparison.Ordinal)).ToArray();
+    var ledger462=Read("docs/engineering/m12-streaming-budget-evidence-rs461.json");
+    Need(S(ledger462,"sourceResultCommit")==pin462 && S(ledger462,"reportPath")==".aura/workflow/reports/RS461/attempt-001.json" &&
+        S(ledger462,"validationId")=="math-rs461-streaming-budget-focused" &&
+        markers462.Length==10 && markers462.SequenceEqual(Objects(ledger462,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        (int?)ledger462["sequences"]==9 && (int?)ledger462["observations"]==2313 && (int?)ledger462["errorChecks"]==27 &&
+        (int?)ledger462["checkpointComparisons"]==9 && (int?)ledger462["addRefusals"]==6 &&
+        (bool?)ledger462["rebuild"]==false && (bool?)ledger462["publication"]==false,"RS461 exact ledger.");
+    var expected462=AtBaseline(pin462,"docs/planning/backlog.json");
+    Need(S(expected462,"plan_version")=="0.1.224","RS462 baseline version.");
+    var chunk462=Objects(expected462,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path462 in new[]{"docs/planning/decisions/m12-binary64-conversion-budget-rs462.md","docs/engineering/m12-streaming-budget-evidence-rs461.json"})
+    {
+        Need(!Objects(chunk462,"files").Any(x=>x.GetValue<string>()==path462) && File.Exists(path462),"RS462 material.");
+        chunk462["files"]!.AsArray().Add(JsonValue.Create(path462));
+    }
+    Need(Objects(chunk462,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1 && File.Exists("docs/engineering/ProbeM12QuantitiesCompatibility.cs"),"Reuse compatibility verifier.");
+    chunk462["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion"));
+    chunk462["readiness"]="GREEN in progress; RS461 streaming moments error budgets reconciled. RS462 targets scalar rational-to-binary64 rounding, exact error reports, typed refusal and atomic explicit matrix conversion. Other approximate families, aliases, Discovery and operational documentation remain pending; no publication.";
+    chunk462["refinement"]="RS461 first-pass qualified nine dyadic sequences, 27 exact error comparisons, nine checkpoint comparisons and eight refusal controls. RS462 reuses pinned Numerics and IR with repaired Quantities and compares expected IEEE bits, neighboring dyadic errors and matrix loss reports.";
+    expected462["plan_version"]="0.1.225";
+    Exact(expected462,Read("docs/planning/backlog.json"),"RS462 canonical reconciliation.");
+    Exact(AtBaseline(pin462,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS462-BINARY64-RECONCILIATION|GREEN=in-progress|priorErrorChecks=27|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-streaming-budget"])
 {
     const string pin461="e0e061327652b5ac457bdcbf9a8f0a414b23fbc0";
