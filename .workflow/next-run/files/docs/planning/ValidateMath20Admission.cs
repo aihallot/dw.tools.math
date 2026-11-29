@@ -131,10 +131,10 @@ if (args is ["--m12-inventory-frontier"])
         Need(path.StartsWith("docs/",StringComparison.Ordinal) && !path.Split('/').Any(x=>x is "" or "." or ".."),"Unsafe review path.");
         Need(GitText("rev-parse",pin+":"+path).Trim()==S(item!,"blob"),"Reviewed blob differs: "+path);
         var original=GitText("show",pin+":"+path).Replace("\r\n","\n",StringComparison.Ordinal);
-        var current=File.ReadAllText(path).Replace("\r\n","\n",StringComparison.Ordinal);
-        Need(original==current,"Reviewed source drift: "+path);
+        var reviewedCurrentText=File.ReadAllText(path).Replace("\r\n","\n",StringComparison.Ordinal);
+        Need(original==reviewedCurrentText,"Reviewed source drift: "+path);
         var anchors=item!["anchors"]!.AsArray();
-        Need(anchors.Count==2 && anchors.All(x=>current.Contains((string)x!,StringComparison.Ordinal)) &&
+        Need(anchors.Count==2 && anchors.All(x=>reviewedCurrentText.Contains((string)x!,StringComparison.Ordinal)) &&
             !string.IsNullOrWhiteSpace(S(item!,"disposition")) && !string.IsNullOrWhiteSpace(S(item!,"nextAction")),"Review anchor differs: "+path);
     }
     Console.WriteLine("MATH-RS443-INVENTORY-FRONTIER|assemblies=13|negativeControls=6|reviewedPaths=13|nativeUnchanged=true|ownerRequest=draft|completeInventory=false|PASS");
