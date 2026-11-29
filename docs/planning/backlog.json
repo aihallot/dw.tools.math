@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.226",
+  "plan_version": "0.1.227",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11368,7 +11368,9 @@
         "docs/planning/decisions/m12-binary64-conversion-budget-rs462.md",
         "docs/engineering/m12-streaming-budget-evidence-rs461.json",
         "docs/planning/decisions/m12-linear-algebra-budget-rs463.md",
-        "docs/engineering/m12-binary64-conversion-evidence-rs462.json"
+        "docs/engineering/m12-binary64-conversion-evidence-rs462.json",
+        "docs/planning/decisions/m12-numerical-budget-vocabulary-rs464.md",
+        "docs/engineering/m12-linear-algebra-budget-evidence-rs463.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11417,8 +11419,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS462 rational binary64 rounding and loss budgets reconciled. RS463 targets scaled bounded solve, LU, QR and 2x2 spectrum error and refusal contracts. Shared budget vocabulary, aliases, Discovery and operational documentation remain pending; no publication.",
-      "refinement": "RS462 first-pass qualified 20 finite scalar cases, nine typed refusals and four explicit matrix-policy controls. RS463 reuses pinned Numerics and IR with repaired Quantities and independent dyadic reconstruction and residual oracles on a bounded well-conditioned corpus."
+      "readiness": "GREEN in progress; RS463 bounded linear algebra qualification reconciled and scoped numerical budget, precision and refusal vocabulary consolidated. Alias compatibility, admitted Discovery and operational documentation remain pending; no publication.",
+      "refinement": "RS463 first-pass qualified six solves, six LU reconstructions, six QR reconstructions and orthogonality checks, three spectra, eight typed refusals, three invalid-request exceptions and two explicit threshold controls. RS464 records the exact observed markers and distinguishes runtime policies from finite-corpus error bounds."
     },
     {
       "id": "M12-W02-C01",
