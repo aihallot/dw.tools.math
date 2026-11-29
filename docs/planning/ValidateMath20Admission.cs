@@ -57,6 +57,42 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-comparison-experiment"])
+{
+    const string pin484="2449fb4edda1fdb032ca99690c93700065160359";
+    const string receipt484=".aura/workflow/reports/RS483/attempt-002.json";
+    var report484=Read(receipt484);
+    Exact(AtBaseline(pin484,receipt484),report484,"Immutable RS483 receipt.");
+    Need(S(report484,"runId")=="RS483" && S(report484,"outcome")=="succeeded" &&
+        (int?)report484["attempt"]==2 && S(report484["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report484["correctionMode"]==true && (int?)report484["correctionSourceAttempt"]==1 &&
+        (int?)report484["priorInvocationFailures"]!["count"]==1 &&
+        (int?)report484["priorInvocationFailures"]!["preparationFailureCount"]==0 &&
+        (int?)report484["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==1 &&
+        (bool?)report484["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        report484["boundaryViolations"]!.AsArray().Count==0,"RS483 corrected lineage.");
+    var result484=Objects(report484,"validations").Single(x=>S(x,"Id")=="math-rs483-retained-span-parsing");
+    Need((int?)result484["ExitCode"]==0 && S(result484,"StandardOutput").Contains(
+        "MATH-RS483-RETAINED-SPAN-PARSE|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|oracleCasesPerBuild=1578|negativeControls=2|fractionMaterial=true|mixedMaterial=true|fractionSafe=true|mixedSafe=true|decimalSafe=false|eligible=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal),"Retained span parsing rejection.");
+    var expected484=AtBaseline(pin484,"docs/planning/backlog.json");
+    Need(S(expected484,"plan_version")=="0.1.246","Canonical baseline.");
+    var chunk484=Canonical(expected484).Single(x=>S(x,"id")=="M12-W02-C01");
+    foreach(var path484 in new[]{"docs/planning/decisions/m12-comparison-experiment-rs484.md","docs/engineering/ProbeM12RationalComparison.cs","docs/engineering/fixtures/M12RationalComparisonCorpus.cs"})
+    {
+        Need(File.Exists(path484) && !Objects(chunk484,"files").Any(x=>x.GetValue<string>()==path484),"New comparison experiment material "+path484);
+        chunk484["files"]!.AsArray().Add(JsonValue.Create(path484));
+    }
+    const string command484="dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check";
+    Need(!Objects(chunk484,"commands").Any(x=>x.GetValue<string>()==command484),"New experiment command.");
+    chunk484["commands"]!.AsArray().Add(JsonValue.Create(command484));
+    chunk484["readiness"]="RS483 independently verified the rejected span parsing candidate. RS484 measures an isolated exact rational comparison candidate; production source remains unchanged and GREEN remains in progress.";
+    chunk484["refinement"]="Compare isolated builds with the original eight pinned workloads and two added ordinary comparison workloads, 1089 exact ordered pairs per build, and three alternating process pairs. Require a material gain on the long near-unit target and no allocation or latency regression beyond the declared ordinary comparison gates.";
+    expected484["plan_version"]="0.1.247";
+    Exact(expected484,Read("docs/planning/backlog.json"),"Canonical experiment evidence only.");
+    Exact(AtBaseline(pin484,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS484-COMPARE-ACTIVATION|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-span-parsing-rejection"])
 {
     const string pin483="25181944464e03288dc5e5bed916acae907c25ce";
