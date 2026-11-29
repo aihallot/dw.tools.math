@@ -57,6 +57,60 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-numerical-budget-vocabulary"])
+{
+    const string pin464="f15a495f7a75f99be4192d76743397bbc3ecd7e9";
+    const string reportPath464=".aura/workflow/reports/RS463/attempt-001.json";
+    var report464=Read(reportPath464);
+    var proof464=Read(".workflow/runs/RS463/preparation-proof.json");
+    Need(S(report464,"runId")=="RS463" && S(report464,"outcome")=="succeeded" &&
+        (int?)report464["attempt"]==1 && S(report464["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report464["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report464["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report464["boundaryViolations"]!.AsArray().Count==0 &&
+        report464["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof464["payloadCompiled"]==true && (int?)proof464["rehearsedValidationCount"]==10,"RS463 lineage.");
+    Exact(AtBaseline(pin464,reportPath464),report464,"RS463 immutable report.");
+    var focused464=Objects(report464,"validations").Single(x=>S(x,"Id")=="math-rs463-linear-algebra-budget-focused");
+    Need((int?)focused464["ExitCode"]==0 && (bool?)focused464["TimedOut"]==false &&
+        (bool?)focused464["Cancelled"]==false,"RS463 focused success.");
+    var markers464=S(focused464,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS463-",StringComparison.Ordinal)).ToArray();
+    var ledger464=Read("docs/engineering/m12-linear-algebra-budget-evidence-rs463.json");
+    Need(S(ledger464,"sourceResultCommit")==pin464 && S(ledger464,"reportPath")==reportPath464 &&
+        S(ledger464,"validationId")=="math-rs463-linear-algebra-budget-focused" &&
+        S(ledger464,"executor")=="0.1.82" && (int?)ledger464["attempt"]==1 && (bool?)ledger464["firstPass"]==true &&
+        markers464.Length==17 && markers464.SequenceEqual(Objects(ledger464,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        markers464.Count(x=>x.StartsWith("MATH-RS463-SOLVE-LU|",StringComparison.Ordinal))==6 &&
+        markers464.Count(x=>x.StartsWith("MATH-RS463-QR|",StringComparison.Ordinal))==6 &&
+        markers464.Count(x=>x.StartsWith("MATH-RS463-SPECTRUM|",StringComparison.Ordinal))==3 &&
+        markers464.All(x=>x.EndsWith("|PASS",StringComparison.Ordinal)) &&
+        markers464.Contains("MATH-RS463-REFUSALS|typed=8|exceptions=3|thresholdControls=2|noPartial=true|PASS",StringComparer.Ordinal) &&
+        markers464[^1]=="MATH-RS463-LINEAR-BUDGET|solveCases=6|luCases=6|qrCases=6|spectrumCases=3|typedRefusals=8|exceptionRefusals=3|thresholdControls=2|inputs=294|deltas=2|artifacts=10|rebuild=false|publication=false|PASS" &&
+        (int?)ledger464["solveCases"]==6 && (int?)ledger464["luCases"]==6 && (int?)ledger464["qrCases"]==6 &&
+        (int?)ledger464["spectrumCases"]==3 && (int?)ledger464["typedRefusals"]==8 &&
+        (int?)ledger464["exceptionRefusals"]==3 && (int?)ledger464["thresholdControls"]==2 &&
+        (int?)ledger464["inputs"]==294 && (int?)ledger464["deltas"]==2 && (int?)ledger464["artifacts"]==10 &&
+        (bool?)ledger464["rebuild"]==false && (bool?)ledger464["publication"]==false,"RS463 exact ledger.");
+    var expected464=AtBaseline(pin464,"docs/planning/backlog.json");
+    Need(S(expected464,"plan_version")=="0.1.226","RS464 baseline version.");
+    var chunk464=Objects(expected464,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path464 in new[]{"docs/planning/decisions/m12-numerical-budget-vocabulary-rs464.md","docs/engineering/m12-linear-algebra-budget-evidence-rs463.json"})
+    {
+        Need(!Objects(chunk464,"files").Any(x=>x.GetValue<string>()==path464) && File.Exists(path464),"RS464 material.");
+        chunk464["files"]!.AsArray().Add(JsonValue.Create(path464));
+    }
+    var vocabulary464=File.ReadAllText("docs/planning/decisions/m12-numerical-budget-vocabulary-rs464.md");
+    foreach(var token464 in new[]{"Resource budget","Numerical error budget","Typed refusal","Threshold","Atomicity","RequireExact","AllowRounded","2^-40","2^-38","1e-12","1e-6","4096-bit","No global epsilon","GREEN is not closed"})
+        Need(vocabulary464.Contains(token464,StringComparison.Ordinal),"RS464 vocabulary: "+token464);
+    chunk464["readiness"]="GREEN in progress; RS463 bounded linear algebra qualification reconciled and scoped numerical budget, precision and refusal vocabulary consolidated. Alias compatibility, admitted Discovery and operational documentation remain pending; no publication.";
+    chunk464["refinement"]="RS463 first-pass qualified six solves, six LU reconstructions, six QR reconstructions and orthogonality checks, three spectra, eight typed refusals, three invalid-request exceptions and two explicit threshold controls. RS464 records the exact observed markers and distinguishes runtime policies from finite-corpus error bounds.";
+    expected464["plan_version"]="0.1.227";
+    Exact(expected464,Read("docs/planning/backlog.json"),"RS464 canonical reconciliation.");
+    Exact(AtBaseline(pin464,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS464-BUDGET-VOCABULARY|markers=17|solve=6|lu=6|qr=6|spectrum=3|refusals=11|GREEN=in-progress|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-linear-algebra-budget"])
 {
     const string pin463="59a75a12cd74a18a6ff78d2e0d9e28cff1688f3e";
