@@ -4,7 +4,7 @@ Independent .NET 11 mathematical computation and representation libraries for ap
 
 ## Math 2.0 roadmap
 
-The owner requested a new prospective roadmap after RS429: measured modernization, automatic hierarchical agent Discovery, temporal computation, typed quantities and scientific laws, advanced statistics and numerics, composed calculations and release qualification. The [verbatim audit](docs/planning/math-2.0/audit-original.fr.md), [Discovery design](docs/planning/math-2.0/discovery-generation.md) and [roadmap](docs/planning/math-2.0/roadmap.md) preserve the evidence and intended scope. Canonical planning version 0.1.231 reconciles the qualified RS467 scientific aggregate forwarding facades and targets scoped Discovery classification of all six new forwarding methods. Operational documentation remains pending. Complete API accounting stays at M13-W01-C02 and MATH-XR-008 remains open. The remaining new scope is unchanged. No new capability, package publication, BrokerReady permission or external adoption is claimed. The [M11 private promotion disposition](docs/distribution/m11-private-promotion-blocked-rs433.md) remains BLOCKED independently of Math 2.0. The completed M0–M11 boundary is unchanged.
+The owner requested a new prospective roadmap after RS429: measured modernization, automatic hierarchical agent Discovery, temporal computation, typed quantities and scientific laws, advanced statistics and numerics, composed calculations and release qualification. The [verbatim audit](docs/planning/math-2.0/audit-original.fr.md), [Discovery design](docs/planning/math-2.0/discovery-generation.md) and [roadmap](docs/planning/math-2.0/roadmap.md) preserve the evidence and intended scope. Canonical planning version 0.1.232 reconciles the RS468 scoped Discovery disposition and targets the current .NET 11 operational documentation. Independent C03 verification remains pending. Complete API accounting stays at M13-W01-C02 and MATH-XR-008 remains open. The remaining new scope is unchanged. No new capability, package publication, BrokerReady permission or external adoption is claimed. The [M11 private promotion disposition](docs/distribution/m11-private-promotion-blocked-rs433.md) remains BLOCKED independently of Math 2.0. The completed M0–M11 boundary is unchanged.
 
 ## Historical checkpoint — completed M0–M11 bounded roadmap at RS429
 
@@ -26,12 +26,12 @@ The following dated M0–M7 snapshot is retained for traceability. Its original 
 
 The accepted M0–M7 product plan is `done` (backlog `0.1.122`, 541/541 DWF nodes). This means the **bounded accepted scope** is complete: it does **not** mean every mathematical family or planned advanced provider is implemented.
 
-Verified current-source local delivery evidence:
+Verified local delivery evidence at that historical source checkpoint:
 
 - **13 packable .NET 10 source libraries** and **11 solution test projects**. All thirteen preview packages were freshly packed together and independently inspected under RS127.
 - Local Release build and full solution tests passed under RS124. Selected consumers were independently restored from **local-only NuGet feeds with isolated caches**.
 - RS125–RS128 observed **7 independent source-free consumer executions** and **95 numbered functional probes**, plus a separately passing **unnumbered exact-quantity smoke**. These are selected finite tests, not universal API coverage.
-- Observed tooling: **.NET SDK 10.0.402, win-x64**. `global.json` requests `10.0.401` with `latestPatch`; do not infer another operating-system/RID qualification from this.
+- Observed tooling: **.NET SDK 10.0.402, win-x64**. At that checkpoint, `global.json` requested `10.0.401` with `latestPatch`; do not infer another operating-system/RID qualification from this.
 - **Not published:** no public NuGet distribution, stable semver/API/ABI compatibility certificate, other-RID support, generated `dw.discovery` Math skill, external recipient migration or automatic advanced M7 provider is approved.
 
 The consolidated source-pinned evidence is [RS129 delivery portfolio](docs/planning/evidence/RS129-post-m7-delivery-portfolio-qualified.json); see the [current local delivery and consumption guide](docs/distribution/current-local-consumption.md) for package names, runnable commands and bounded claims.
@@ -44,10 +44,11 @@ Do **not** infer a universal CAS, theorem prover, arbitrary-precision interval/t
 
 ## Build, test and inspect locally
 
-Use the repository's **existing** .NET 10 SDK policy:
+The current production source uses SDK **11.0.100**, `net11.0` and C# 15. `global.json` disables roll-forward and prerelease SDK selection. The following manual commands are for deliberate local inspection and broad qualification, not the normal per-run DWF loop (`dwf run next`). Verify the selected SDK before restore:
 
 ```powershell
-dotnet restore dw.tools.math.slnx --locked-mode
+dotnet --version
+dotnet restore dw.tools.math.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all
 dotnet build dw.tools.math.slnx -c Release --no-restore
 dotnet test dw.tools.math.slnx -c Release --no-build --no-restore
 dotnet run --file docs/planning/ValidatePlan.cs -- --check
