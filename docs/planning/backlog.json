@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.215",
+  "plan_version": "0.1.216",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11246,7 +11246,9 @@
         "docs/planning/decisions/m12-benchmark-green-closure-rs451.md",
         "docs/engineering/m12-benchmark-coverage-evidence-rs450.json",
         "docs/planning/decisions/m12-benchmark-verification-rs452.md",
-        "docs/engineering/VerifyM12RetainedBenchmark.cs"
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/planning/decisions/m12-benchmark-verification-closure-rs453.md",
+        "docs/engineering/m12-benchmark-verification-evidence-rs452.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check",
@@ -11292,8 +11294,8 @@
           ]
         }
       ],
-      "readiness": "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.",
-      "refinement": "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication."
+      "readiness": "Verification evidence delivered by RS452; RS453 targets native Verification, task and C02 completion. Canonical closure awaits its durable receipt. No independent branch reconstruction, full-solution coverage, optimization or complete API claim.",
+      "refinement": "RS452 independently qualified retained benchmark and coverage identities, 63 samples, three startups, 35 selected tests and ten negative controls. Coverage root counts are verified for both assemblies; Quantities line detail reconciles, Statistics has a one-line denominator discrepancy with overlap or method-only limitations, and branch detail is not independently reconstructable. RS453 targets bounded C02 closure without widening the accepted scope."
     },
     {
       "id": "M12-W01-C03",
@@ -11333,7 +11335,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-benchmark-verification-closure-rs453.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -11369,7 +11373,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "C03 remains canonically planned until durable RS453 closure is reconciled. Native readiness targets only C03 RED; author a focused compatibility and budget inventory/oracle in the next run.",
+      "refinement": "Reuse existing exact and approximate numerical contracts, golden fingerprints, negative budget/overflow cases and historical API/Discovery witnesses. Establish the bounded compatibility baseline before changing any production hot path."
     },
     {
       "id": "M12-W02-C01",

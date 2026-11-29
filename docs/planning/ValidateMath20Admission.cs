@@ -57,6 +57,80 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-verification-closure"])
+{
+    const string pin453="505f92ebea0fb5bccde880a88e7d00717da4cc03";
+    const string receipt453=".aura/workflow/reports/RS452/attempt-001.json";
+    var report453=Read(receipt453);
+    var proof453=Read(".workflow/runs/RS452/preparation-proof.json");
+    var failures453=report453["priorInvocationFailures"]!;
+    Need(S(report453,"runId")=="RS452" && S(report453,"outcome")=="succeeded" &&
+        (int?)report453["attempt"]==1 && S(report453["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report453["correctionMode"]==false && (int?)failures453["count"]==1 &&
+        (int?)failures453["preparationFailureCount"]==1 && (int?)failures453["allocatedAttemptFailureCount"]==0 &&
+        (bool?)failures453["firstPassSucceeded"]==false && report453["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof453["payloadCompiled"]==true && (int?)proof453["rehearsedValidationCount"]==10,
+        "RS452 corrected preselection lineage.");
+    var transitions453=Objects(report453["progress"]!,"transitions").ToArray();
+    Need(transitions453.Length==1 && S(transitions453[0],"id")=="M12-W01-C02-T1-V" &&
+        S(transitions453[0],"beforeState")=="ready" && S(transitions453[0],"afterState")=="in-progress","RS452 activation only.");
+    var focused453=Objects(report453,"validations").Single(x=>S(x,"Id")=="math-rs452-retained-benchmark-verification");
+    Need((int?)focused453["ExitCode"]==0 && (bool?)focused453["TimedOut"]==false &&
+        (bool?)focused453["Cancelled"]==false,"RS452 focused success.");
+    var markers453=S(focused453,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS452-",StringComparison.Ordinal)).ToArray();
+    var ledger453=Read("docs/engineering/m12-benchmark-verification-evidence-rs452.json");
+    Need(S(ledger453,"sourceResultCommit")==pin453 && S(ledger453,"reportPath")==receipt453 &&
+        S(ledger453,"validationId")=="math-rs452-retained-benchmark-verification" &&
+        markers453.Length==13 && markers453.SequenceEqual(Objects(ledger453,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),
+        "Exact verification marker projection.");
+    Need(markers453.Count(x=>x.StartsWith("MATH-RS452-NEGATIVE|",StringComparison.Ordinal) && x.EndsWith("|PASS",StringComparison.Ordinal))==10 &&
+        markers453.Contains("MATH-RS452-COVERAGE|assembly=dw.quantities|passed=9|physicalCopies=2|trxLinks=1|rootCounts=verified|uniqueClassLines=365|coveredClassLines=70|lineDetail=reconciled|classBranchCovered=0|classBranchTotal=0|branchDetail=limited-branch-mapping|PASS") &&
+        markers453.Contains("MATH-RS452-COVERAGE|assembly=dw.tools.math.statistics|passed=26|physicalCopies=2|trxLinks=1|rootCounts=verified|uniqueClassLines=521|coveredClassLines=185|lineDetail=limited-overlap-or-method-only|classBranchCovered=0|classBranchTotal=0|branchDetail=limited-branch-mapping|PASS") &&
+        markers453.Contains("MATH-RS452-RETAINED-VERIFICATION|samples=63|startupSamples=3|passed=35|coverageReports=2|lineDetailReconciled=1|branchDetailReconciled=0|negativeControls=10|artifactHashes=944|replay=false|publication=false|PASS"),"Bounded verification and limitations.");
+    Need((int?)ledger453["lineDetailReconciled"]==1 && (int?)ledger453["branchDetailReconciled"]==0 &&
+        (int?)ledger453["artifactHashes"]==944 && (bool?)ledger453["fullSolutionCoverage"]==false &&
+        (bool?)ledger453["performanceImprovementClaimed"]==false && (bool?)ledger453["publication"]==false,
+        "Nonclaims and limits.");
+    var canonical453=AtBaseline(pin453,"docs/planning/backlog.json");
+    Need(S(canonical453,"plan_version")=="0.1.215","Canonical source pin.");
+    var lab453=Canonical(canonical453).Single(x=>S(x,"id")=="M12-W01-C02");
+    var successor453=Canonical(canonical453).Single(x=>S(x,"id")=="M12-W01-C03");
+    var verification453=Canonical(canonical453).Single(x=>S(x,"id")=="M12-W01-C02-T1-V");
+    Need(S(lab453,"status")=="in_progress" && S(verification453,"status")=="in_progress" &&
+        verification453["evidence"]!.AsArray().Count==0 && S(successor453,"status")=="planned","Lifecycle baseline.");
+    foreach(var item453 in new[]{"docs/planning/decisions/m12-benchmark-verification-closure-rs453.md","docs/engineering/m12-benchmark-verification-evidence-rs452.json"})
+    {
+        Need(File.Exists(item453),"Missing closure evidence.");
+        lab453["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(item453));
+    }
+    successor453["files"]!.AsArray().Add((JsonNode?)JsonValue.Create("docs/planning/decisions/m12-benchmark-verification-closure-rs453.md"));
+    lab453["refinement"]="RS452 independently qualified retained benchmark and coverage identities, 63 samples, three startups, 35 selected tests and ten negative controls. Coverage root counts are verified for both assemblies; Quantities line detail reconciles, Statistics has a one-line denominator discrepancy with overlap or method-only limitations, and branch detail is not independently reconstructable. RS453 targets bounded C02 closure without widening the accepted scope.";
+    lab453["readiness"]="Verification evidence delivered by RS452; RS453 targets native Verification, task and C02 completion. Canonical closure awaits its durable receipt. No independent branch reconstruction, full-solution coverage, optimization or complete API claim.";
+    successor453["refinement"]="Reuse existing exact and approximate numerical contracts, golden fingerprints, negative budget/overflow cases and historical API/Discovery witnesses. Establish the bounded compatibility baseline before changing any production hot path.";
+    successor453["readiness"]="C03 remains canonically planned until durable RS453 closure is reconciled. Native readiness targets only C03 RED; author a focused compatibility and budget inventory/oracle in the next run.";
+    canonical453["plan_version"]="0.1.216";
+    Exact(canonical453,Read("docs/planning/backlog.json"),"RS453 canonical evidence delta only.");
+    var native453=AtBaseline(pin453,".aura/workflow/plan/project.json");
+    var nodes453=Objects(native453,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes453.Length==949,"Native node roster.");
+    foreach(var id453 in new[]{"M12-W01-C02-T1-V","M12-W01-C02-T1","M12-W01-C02"})
+    {
+        var node453=nodes453.Single(x=>S(x,"id")==id453);
+        Need(S(node453,"state")=="in-progress","Closure baseline "+id453);
+        node453["state"]="done";
+    }
+    foreach(var id453 in new[]{"M12-W01-C03","M12-W01-C03-T1","M12-W01-C03-T1-R"})
+    {
+        var node453=nodes453.Single(x=>S(x,"id")==id453);
+        Need(S(node453,"state")=="not-ready","Successor baseline "+id453);
+        node453["state"]="ready";
+    }
+    Exact(native453,Read(".aura/workflow/plan/project.json"),"RS453 exact closure and readiness.");
+    Need(S(Canonical(canonical453).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 full inventory gate.");
+    Console.WriteLine("MATH-RS453-BOUNDED-CLOSURE|C02=done|C03RED=ready|samples=63|tests=35|rootReports=2|lineDetail=1|branchDetail=0|negativeControls=10|hashes=944|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-verification"])
 {
     const string result = "b148dac72aba76b21a198282612e9d81b835ec35";
