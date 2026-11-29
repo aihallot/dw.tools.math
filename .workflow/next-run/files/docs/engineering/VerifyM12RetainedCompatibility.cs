@@ -1,6 +1,10 @@
 #:property PublishAot=false
 using System.Diagnostics;
 using System.Security.Cryptography;
+using System.Numerics;
+using System.Text;
+using System.Text.Json;
+using System.Globalization;
 using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Linq;
@@ -35,6 +39,7 @@ static void Hash(string path,string expected)
     using var stream=File.OpenRead(path);
     Need(string.Equals(Convert.ToHexString(SHA256.HashData(stream)),expected,StringComparison.OrdinalIgnoreCase),"Artifact digest mismatch: "+path);
 }
+if(args is ["--check-exact-replay"]){VerifyExactReplay();return;}
 Need(args is ["--check"],"Expected --check.");
 var cases=new[]
 {
@@ -89,3 +94,99 @@ foreach(var item in cases)
 }
 Need(identities==16 && resultsTotal==329,"Retained totals.");
 Console.WriteLine($"MATH-RS471-ARTIFACTS|workspaces={cases.Length}|identities={identities}|recordedPassed={resultsTotal}|rebuild=false|publication=false|PASS");
+
+static void VerifyExactReplay()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    static string Digest(string value)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
+    static string Ratio(BigInteger n,BigInteger d)
+    {
+        if(d.Sign<0){n=-n;d=-d;}
+        var gcd=BigInteger.GreatestCommonDivisor(BigInteger.Abs(n),d);
+        return (n/gcd).ToString(CultureInfo.InvariantCulture)+"/"+(d/gcd).ToString(CultureInfo.InvariantCulture);
+    }
+    static Dictionary<string,string> Fields(string marker)=>marker.Split('|').Skip(1).Where(x=>x.Contains('='))
+        .Select(x=>x.Split('=',2)).ToDictionary(x=>x[0],x=>x[1],StringComparer.Ordinal);
+    static string[] Markers(string run,string ledgerName,string validation,int count)
+    {
+        string path=".aura/workflow/reports/"+run+"/attempt-001.json";
+        var ledger=Pinned("docs/engineering/"+ledgerName);
+        var report=Pinned(path);
+        Need(S(ledger,"reportPath")==path && S(ledger,"validationId")==validation &&
+            S(report,"runId")==run && I(report,"attempt")==1 && S(report,"outcome")=="succeeded" &&
+            S(report["executor"]!,"toolVersion")=="0.1.82" &&
+            I(report["priorInvocationFailures"]!,"count")==0 &&
+            report["priorInvocationFailures"]!["firstPassSucceeded"]!.GetValue<bool>() &&
+            report["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage: "+run);
+        var result=report["validations"]!.AsArray().Select(x=>x!).Single(x=>S(x,"Id")==validation);
+        Need(I(result,"ExitCode")==0 && !result["TimedOut"]!.GetValue<bool>() && !result["Cancelled"]!.GetValue<bool>(),"Focused result: "+run);
+        var actual=S(result,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith("MATH-"+run+"-",StringComparison.Ordinal)).ToArray();
+        Need(actual.Length==count && actual.SequenceEqual(ledger["markers"]!.AsArray().Select(x=>x!.GetValue<string>()),StringComparer.Ordinal) &&
+            actual.All(x=>x.EndsWith("|PASS",StringComparison.Ordinal)),"Marker roster: "+run);
+        return actual;
+    }
+    var exact=Markers("RS459","m12-quantities-compatibility-evidence-rs459.json","math-rs459-quantities-compatibility-focused",2);
+    var rationalCases=new[]{"normalize="+Ratio(6,-8),"zero="+Ratio(0,1),"add="+Ratio(5+7,7*5),
+        "cancel="+Ratio(1-1,7),"multiply="+Ratio(1*1,7*7),"subtract="+Ratio(5*4-1*6,6*4),
+        "divide="+Ratio(-2*5,3*4),"divide-zero=DivideByZeroException"};
+    var surface=Fields(exact[0]);var replay=Fields(exact[1]);
+    Need(surface["types"]=="19" && surface["entries"]=="225" && surface["differences"]=="0" && surface["completeApi"]=="false" &&
+        surface["sha256"]==S(Pinned("docs/engineering/m12-quantities-compatibility-evidence-rs459.json"),"surfaceSha256"),"Recorded surface identity.");
+    Need(replay["cases"]=="8" && replay["sha256"]==Digest(string.Join("\n",rationalCases)) && replay["oracle"]=="true","Independent rational reference fingerprint.");
+    var ir=Markers("RS460","m12-ir-replay-evidence-rs460.json","math-rs460-ir-replay-compatibility-focused",7);
+    (string Name,string Json)[] fixtures=[
+        ("rational","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"-3\",\"denominator\":\"4\"}}"),
+        ("negative-zero","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}}"),
+        ("temperature","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"quantity\",\"value\":{\"kind\":\"exact\",\"numerator\":\"5463\",\"denominator\":\"20\"},\"unit\":\"si.kelvin\",\"system\":\"Si\",\"dimensions\":[0,0,0,0,1,0,0,0],\"temperature\":\"Absolute\"}}"),
+        ("scope","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"apply\",\"operator\":\"Add\",\"arguments\":[{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},{\"kind\":\"symbol\",\"identity\":\"bound:scope-a:0\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":\"scope-a\",\"slot\":0}]}}"),
+        ("restriction","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"restricted\",\"expression\":{\"kind\":\"apply\",\"operator\":\"Add\",\"arguments\":[{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"1\"}]},\"assumptions\":[{\"symbol\":{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},\"relation\":\"NotEqual\",\"right\":{\"kind\":\"exact\",\"numerator\":\"0\",\"denominator\":\"1\"}}]}}")
+    ];
+    static void WriteSemantic(Utf8JsonWriter writer,JsonElement element)
+    {
+        if(element.ValueKind==JsonValueKind.Object)
+        {
+            writer.WriteStartObject();
+            bool symbol=element.TryGetProperty("kind",out var kind) && kind.GetString()=="symbol";
+            foreach(var property in element.EnumerateObject())
+            {
+                if(symbol && property.Name=="label")continue;
+                writer.WritePropertyName(property.Name);WriteSemantic(writer,property.Value);
+            }
+            writer.WriteEndObject();
+        }
+        else if(element.ValueKind==JsonValueKind.Array)
+        {
+            writer.WriteStartArray();
+            foreach(var child in element.EnumerateArray())WriteSemantic(writer,child);
+            writer.WriteEndArray();
+        }
+        else element.WriteTo(writer);
+    }
+    static string SemanticJson(string json)
+    {
+        using var parsed=JsonDocument.Parse(json);
+        using var stream=new MemoryStream();
+        using(var writer=new Utf8JsonWriter(stream)){WriteSemantic(writer,parsed.RootElement);writer.Flush();}
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+    static string IrHash(string domain,string json)=>Digest("math-ir/1-sha256\n"+domain+"\n"+json);
+    foreach(var fixture in fixtures)
+    {
+        var entry=Fields(ir.Single(x=>x.StartsWith("MATH-RS460-IR-GOLDEN|case="+fixture.Name+"|",StringComparison.Ordinal)));
+        Need(entry["semantic"]==IrHash("semantic-structural",SemanticJson(fixture.Json)) &&
+            entry["presentation"]==IrHash("presentation",fixture.Json),"Independent IR digest: "+fixture.Name);
+    }
+    var scope=fixtures.Single(x=>x.Name=="scope").Json;
+    var relabelled=scope.Replace("\"label\":\"x\"","\"label\":\"renamed\"",StringComparison.Ordinal);
+    Need(relabelled!=scope && IrHash("semantic-structural",SemanticJson(relabelled))==IrHash("semantic-structural",SemanticJson(scope)) &&
+        IrHash("presentation",relabelled)!=IrHash("presentation",scope),"Passive label control.");
+    var keys=Fields(ir.Single(x=>x.StartsWith("MATH-RS460-REPLAY-GOLDEN|",StringComparison.Ordinal)));
+    string[] digests=[keys["base"],keys["catalog"],keys["amount"]];
+    Need(digests.All(x=>x.Length==64 && x.All(Uri.IsHexDigit)) && digests.Distinct(StringComparer.Ordinal).Count()==3 &&
+        keys["values"]==string.Join(",",new[]{5*60/2,5*60/2,6*60/2}) && keys["cacheHit"]=="true","Recorded replay keys and independent values.");
+    var summary=Fields(ir.Single(x=>x.StartsWith("MATH-RS460-IR-REPLAY|",StringComparison.Ordinal)));
+    Need(summary["contexts"]=="2" && summary["irFixtures"]=="5" && summary["irRefusals"]=="3" &&
+        summary["replayKeys"]=="3" && summary["cacheHit"]=="true" && summary["differences"]=="0","Recorded replay boundary.");
+    Console.WriteLine("MATH-RS472-EXACT-REPLAY|rationalCases=8|irDigests=10|recordedReplayKeys=3|independentReplayValues=3|labelControls=1|surfaceEntriesRecorded=225|keyReconstruction=false|productReplay=false|publication=false|PASS");
+}

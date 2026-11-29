@@ -57,6 +57,34 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-exact-replay-verification"])
+{
+    const string pin472="1290e15d9905ab05736e54ee701509db99c041b2";
+    const string receipt472=".aura/workflow/reports/RS471/attempt-001.json";
+    var report472=Read(receipt472);
+    Exact(AtBaseline(pin472,receipt472),report472,"RS471 immutable report.");
+    Need(S(report472,"runId")=="RS471" && S(report472,"outcome")=="succeeded" &&
+        (int?)report472["attempt"]==1 && S(report472["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report472["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report472["boundaryViolations"]!.AsArray().Count==0,"RS471 lineage.");
+    var result472=Objects(report472,"validations").Single(x=>S(x,"Id")=="math-rs471-retained-compatibility-artifacts");
+    Need((int?)result472["ExitCode"]==0 && S(result472,"StandardOutput").Contains("MATH-RS471-ARTIFACTS|workspaces=4|identities=16|recordedPassed=329|rebuild=false|publication=false|PASS",StringComparison.Ordinal),"Retained artifact receipt.");
+    var expected472=AtBaseline(pin472,"docs/planning/backlog.json");
+    Need(S(expected472,"plan_version")=="0.1.234","Canonical baseline.");
+    var chunk472=Canonical(expected472).Single(x=>S(x,"id")=="M12-W01-C03");
+    chunk472["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-exact-replay-verification-rs472.md"));
+    chunk472["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-exact-replay"));
+    chunk472["readiness"]="GREEN done; Verification in progress. RS471 verified retained artifacts. RS472 targets independent rational and IR reference fingerprints and bounded replay evidence. Numerical budgets, aliases and Discovery verification remain pending. No publication.";
+    chunk472["refinement"]="RS471 verified 16 retained artifact identities and 329 recorded passing outcomes. RS472 recomputes the eight-case rational fingerprint and ten IR digests and reconciles three recorded replay keys and independently derived speed values.";
+    expected472["plan_version"]="0.1.235";
+    Exact(expected472,Read("docs/planning/backlog.json"),"Canonical evidence delta.");
+    Exact(AtBaseline(pin472,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    foreach(var path472 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","global.json"})
+        Exact(AtBaseline(pin472,path472),Read(path472),"Unchanged authority "+path472);
+    Need(File.Exists("docs/planning/decisions/m12-exact-replay-verification-rs472.md") && File.Exists("docs/engineering/VerifyM12RetainedCompatibility.cs"),"Verification material.");
+    Console.WriteLine("MATH-RS472-EXACT-REPLAY-ACTIVATION|nativeVerification=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-compatibility-verification-artifacts"])
 {
     const string pin471="9002ac4f61b343aab8c05f4517fcae2c083b2daf";
