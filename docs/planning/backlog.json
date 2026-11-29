@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.209",
+  "plan_version": "0.1.210",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11058,7 +11058,7 @@
       "title": "Current source, API and evidence inventory",
       "kind": "spike",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -11141,15 +11141,19 @@
         "dotnet run --file docs/engineering/ProbeM12RetainedMetadata.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --check"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS446/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W01-C01-T1",
           "title": "Current source, API and evidence inventory",
           "behavior": "Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims. M12 accepts the measured bounded API baseline; M13-W01-C02 owns the deferred complete externally visible API inventory.",
           "test_case": "Reconcile the bounded observed public API subset and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence. Full externally visible API accounting and unresolved metadata categories are deferred by the owner to M13-W01-C02; no completeness claim in M12.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS446/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W01-C01-T1-A",
@@ -11173,13 +11177,15 @@
               "id": "M12-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS446/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS445 Decision activation reconciled; RS446 targets closure of Decision, T1 and C01 under the owner-approved bounded baseline, then native C02 RED readiness. Canonical closure and successor readiness await durable RS446 evidence.",
+      "readiness": "RS446 durable closure reconciled: Question, bounded Observation, Decision, task and C01 are done. Full externally visible API accounting remains deferred to M13-W01-C02.",
       "refinement": "RS437-RS445 provide the bounded engineering inventory and successor decision. Complete externally visible API accounting remains an explicit M13-W01-C02 acceptance condition. Preserve the original incomplete evidence and all historical qualifications."
     },
     {
@@ -11190,7 +11196,7 @@
       "title": "Quality and benchmark laboratory",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M12-W01-C01"
       ],
@@ -11223,9 +11229,14 @@
       "files": [
         "docs/planning/decisions/m12-engineering-baseline-and-benchmark-direction-rs445.md",
         "docs/engineering/m12-benchmark-laboratory-protocol-rs445.json",
-        "docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md"
+        "docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md",
+        "docs/planning/decisions/m12-benchmark-oracle-red-rs447.md",
+        "docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs",
+        "docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -11233,14 +11244,14 @@
           "title": "Quality and benchmark laboratory",
           "behavior": "Create an isolated C# benchmark/quality harness after assessing existing tools: timing, allocations, memory, startup, coverage and reproducibility; select critical exact and approximate property, differential and mutation tests.",
           "test_case": "Run controlled baseline on identified SDK/RID/CPU with bounded datasets and repeatability; report uncertainty and actual coverage/branch evidence; demonstrate a deliberately failing oracle and no change to runtime packages.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -11260,8 +11271,8 @@
           ]
         }
       ],
-      "readiness": "C02 remains canonically planned until RS446 delivery is reconciled. Native RED readiness targets the exact bounded engineering recipe in the RS446 closure record; the next controlled run must author and execute that RED probe, without claiming benchmark or coverage success.",
-      "refinement": "First RED slice: establish the missing harness boundary and qualify independent numerical positive/refusal and deliberately wrong-result oracles against the three existing API families using an isolated, locked net11 engineering consumer. Inspect actual coverage collector support separately; GREEN delivers measurement instrumentation and coverage qualification, then independent Verification. No production changes."
+      "readiness": "RS446 C02/T1/RED readiness reconciled. RS447 activates native RED and targets independent numerical oracle, refusal and collector intake evidence; no measurement or coverage success claimed before the focused result.",
+      "refinement": "Reuse exact retained RS440 Quantities and Statistics assemblies with independently rehashed pinned inputs and an isolated locked net11 engineering consumer. Qualify positive exact/approximate oracles, wrong-result rejection and bounded refusals; observe existing collector and runner availability without claiming coverage. GREEN measurement instrumentation and branch evidence remain pending."
     },
     {
       "id": "M12-W01-C03",

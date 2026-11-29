@@ -57,6 +57,79 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-red-active"])
+{
+    const string resultPin447="5657b3a69075226d51f2b92ba892e360a45998d0";
+    const string receipt447=".aura/workflow/reports/RS446/attempt-001.json";
+    var expectedBacklog447=AtBaseline(resultPin447,"docs/planning/backlog.json");
+    Need(S(expectedBacklog447,"plan_version")=="0.1.209","RS446 canonical pin.");
+    var canonical447=Canonical(expectedBacklog447).ToArray();
+    var closedIds447=new[]{"M12-W01-C01","M12-W01-C01-T1","M12-W01-C01-T1-C"};
+    var readyIds447=new[]{"M12-W01-C02","M12-W01-C02-T1","M12-W01-C02-T1-R"};
+    foreach(var id447 in closedIds447)
+    {
+        var item447=canonical447.Single(x=>S(x,"id")==id447);
+        Need(S(item447,"status")=="in_progress" && item447["evidence"]!.AsArray().Count==0,"Closure reconciliation baseline.");
+        item447["status"]="done";
+        item447["evidence"]=new JsonArray(JsonValue.Create(receipt447));
+    }
+    foreach(var id447 in readyIds447)
+    {
+        var item447=canonical447.Single(x=>S(x,"id")==id447);
+        Need(S(item447,"status")=="planned" && item447["evidence"]!.AsArray().Count==0,"Readiness reconciliation baseline.");
+        item447["status"]="ready";
+    }
+    var inventory447=canonical447.Single(x=>S(x,"id")=="M12-W01-C01");
+    var lab447=canonical447.Single(x=>S(x,"id")=="M12-W01-C02");
+    inventory447["readiness"]="RS446 durable closure reconciled: Question, bounded Observation, Decision, task and C01 are done. Full externally visible API accounting remains deferred to M13-W01-C02.";
+    foreach(var path447 in new[]{"docs/planning/decisions/m12-benchmark-oracle-red-rs447.md","docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs","docs/engineering/fixtures/M12BenchmarkOracleConsumer.cs"})
+    {
+        Need(File.Exists(path447),"RED input absent.");
+        lab447["files"]!.AsArray().Add(JsonValue.Create(path447));
+    }
+    lab447["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check"));
+    lab447["refinement"]="Reuse exact retained RS440 Quantities and Statistics assemblies with independently rehashed pinned inputs and an isolated locked net11 engineering consumer. Qualify positive exact/approximate oracles, wrong-result rejection and bounded refusals; observe existing collector and runner availability without claiming coverage. GREEN measurement instrumentation and branch evidence remain pending.";
+    lab447["readiness"]="RS446 C02/T1/RED readiness reconciled. RS447 activates native RED and targets independent numerical oracle, refusal and collector intake evidence; no measurement or coverage success claimed before the focused result.";
+    expectedBacklog447["plan_version"]="0.1.210";
+    Exact(expectedBacklog447,Read("docs/planning/backlog.json"),"RS447 canonical delta.");
+    var expectedNative447=AtBaseline(resultPin447,".aura/workflow/plan/project.json");
+    var nodes447=Objects(expectedNative447,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes447.Length==949 && closedIds447.All(id447=>S(nodes447.Single(x=>S(x,"id")==id447),"state")=="done"),"Native closure baseline.");
+    foreach(var id447 in readyIds447)
+    {
+        var item447=nodes447.Single(x=>S(x,"id")==id447);
+        Need(S(item447,"state")=="ready","Native readiness baseline.");
+        item447["state"]="in-progress";
+    }
+    Exact(expectedNative447,Read(".aura/workflow/plan/project.json"),"Only C02 RED activation admitted.");
+    var delivered447=Read(receipt447);
+    var proof447=Read(".workflow/runs/RS446/preparation-proof.json");
+    var moves447=delivered447["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered447,"runId")=="RS446" && S(delivered447,"outcome")=="succeeded" &&
+        (int?)delivered447["attempt"]==1 && S(delivered447["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)delivered447["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered447["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        delivered447["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof447["payloadCompiled"]==true && (int?)proof447["rehearsedValidationCount"]==10 &&
+        moves447.Count==6,"RS446 durable result.");
+    foreach(var id447 in closedIds447.Concat(readyIds447))
+    {
+        var move447=moves447.Single(x=>S(x!,"id")==id447)!;
+        bool completed447=closedIds447.Contains(id447,StringComparer.Ordinal);
+        Need(S(move447,"beforeState")== (completed447?"in-progress":"not-ready") &&
+            S(move447,"afterState")== (completed447?"done":"ready") &&
+            (bool?)move447["completed"]==completed447,"RS446 exact transition.");
+    }
+    var protocol447=Read("docs/engineering/m12-benchmark-laboratory-protocol-rs445.json");
+    Need(S(protocol447,"status")=="specified-not-executed" && S(protocol447,"fullInventoryDeferredTo")=="M13-W01-C02" &&
+        protocol447["workloads"]!.AsArray().Count==3 && !Directory.Exists("tools/dw.tools.math.benchmarks"),"RED missing harness and protocol boundary.");
+    var evaluated447=Read("docs/engineering/m12-evaluated-project-evidence-rs439.json");
+    var buildPin447=Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    Need(evaluated447["buildInputs"]!.AsArray().Count==294 && buildPin447["assemblies"]!.AsArray().Count==13 &&
+        S(evaluated447,"sourceCommit")==S(buildPin447,"sourceCommit"),"Source and assembly pin.");
+    Console.WriteLine("MATH-RS447-RED-ACTIVE|canonicalClosed=3|canonicalReadied=3|nativeActivated=3|oracles=pending-focused|coverageQualified=false|PASS");
+    return;
+}
 if (args is ["--m12-inventory-closure"])
 {
     const string resultPin446="337ffa1898646651530d90e4be3acfb17766b0fb";
