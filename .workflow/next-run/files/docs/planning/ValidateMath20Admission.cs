@@ -57,6 +57,56 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-engineering-baseline-work-package-closure"])
+{
+    const string pin476="b7cfadf8839f6d4893bab9e35640bd8e0b93e98f";
+    foreach(var (run476,phase476,validation476) in new[]{
+        ("RS446","M12-W01-C01","math-rs446-m12-inventory-closure"),
+        ("RS453","M12-W01-C02","math-rs453-m12-benchmark-verification-closure"),
+        ("RS475","M12-W01-C03","math-rs475-compatibility-verification-closure")})
+    {
+        var path476=".aura/workflow/reports/"+run476+"/attempt-001.json";
+        var report476=Read(path476);
+        Exact(AtBaseline(pin476,path476),report476,"Immutable closure receipt "+run476);
+        Need(S(report476,"runId")==run476 && S(report476,"outcome")=="succeeded" &&
+            (int?)report476["attempt"]==1 && S(report476["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report476["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report476["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report476["boundaryViolations"]!.AsArray().Count==0 &&
+            S(report476["preparationValidationEvidence"]!,"mode")=="reused" &&
+            Objects(report476["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")==validation476)==1,
+            "Closure lineage "+run476);
+        var transition476=Objects(report476["progress"]!,"transitions").Single(x=>S(x,"id")==phase476);
+        Need(S(transition476,"afterState")=="done" && (bool?)transition476["completed"]==true,"Phase closure "+phase476);
+    }
+    var expected476=AtBaseline(pin476,"docs/planning/backlog.json");
+    Need(S(expected476,"plan_version")=="0.1.238","Canonical baseline.");
+    var canonical476=Canonical(expected476).ToArray();
+    var chunk476=canonical476.Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var id476 in new[]{"M12-W01-C03","M12-W01-C03-T1","M12-W01-C03-T1-V"})
+    {
+        var node476=canonical476.Single(x=>S(x,"id")==id476);
+        Need(S(node476,"status")=="in_progress" && node476["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id476);
+        node476["status"]="done";
+        node476["evidence"]!.AsArray().Add(JsonValue.Create(".aura/workflow/reports/RS475/attempt-001.json"));
+    }
+    chunk476["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md"));
+    chunk476["readiness"]="RS475 durably completed native C03; canonical C03 lifecycle is reconciled. RS476 targets native M12-W01 closure only; canonical work package closure awaits its durable receipt. M12-W02 modernization remains planned.";
+    chunk476["refinement"]="All three M12-W01 phases have durable closure receipts: RS446 inventory, RS453 benchmark and coverage laboratory, and RS475 bounded compatibility verification. No optimization, full API accounting or package publication is claimed.";
+    expected476["plan_version"]="0.1.239";
+    Exact(expected476,Read("docs/planning/backlog.json"),"Only canonical C03 reconciliation and evidence.");
+    var native476=AtBaseline(pin476,".aura/workflow/plan/project.json");
+    var nodes476=Objects(native476,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id476 in new[]{"M12-W01-C01","M12-W01-C02","M12-W01-C03"})
+        Need(S(nodes476.Single(x=>S(x,"id")==id476),"state")=="done","Native phase completion "+id476);
+    var work476=nodes476.Single(x=>S(x,"id")=="M12-W01");
+    Need(S(work476,"state")=="in-progress","Native work package baseline.");
+    work476["state"]="done";
+    Exact(native476,Read(".aura/workflow/plan/project.json"),"Only native M12-W01 closure.");
+    Need(File.Exists("docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md"),"Closure document.");
+    Console.WriteLine("MATH-RS476-ENGINEERING-BASELINE-CLOSURE|phaseReceipts=3|canonicalC03=done|nativeWorkPackage=done|modernization=planned|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-compatibility-verification-closure"])
 {
     const string pin475="c0022972639119c5df6c1a760fef3397098fe240";

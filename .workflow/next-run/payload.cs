@@ -2,11 +2,15 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS474",1,"test: verify alias compatibility and Discovery boundary","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS475",1,"chore: close bounded compatibility verification","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12-W01-C01","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C02","done");
+p.ProjectPlan.RequireNodeState("M12-W01-C03","done");
+p.ProjectPlan.RequireNodeState("M12-W01-C03-T1","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-R","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-G","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.237"),JsonValue.Create("0.1.238"));
+p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-V","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.238"),JsonValue.Create("0.1.239"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
@@ -15,26 +19,42 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-compatibility-verification-closure-rs475.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
-    const string addition="docs/planning/decisions/m12-compatibility-verification-closure-rs475.md";
-    const string readiness="RS471-RS474 independently verified bounded C03 acceptance. RS475 targets native Verification, task and C03 completion. Canonical closure awaits the durable RS475 receipt. Work package closure, M13 API accounting and M11 distribution remain separate.";
-    const string refinement="RS471 verified 16 retained file identities and 329 recorded passing outcomes. RS472 independently recomputed eight rational cases and ten IR digests; RS473 checked 98 numerical errors; RS474 verified six direct forwarding bodies, four admitted Discovery capabilities and three operational documents. No full API, ABI, production replay or publication claim.";
-    var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    if((string?)doc["plan_version"]=="0.1.237")
+    var task=chunk["tasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1")!;
+    var verification=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-V")!;
+    const string receipt=".aura/workflow/reports/RS475/attempt-001.json";
+    const string addition="docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md";
+    const string readiness="RS475 durably completed native C03; canonical C03 lifecycle is reconciled. RS476 targets native M12-W01 closure only; canonical work package closure awaits its durable receipt. M12-W02 modernization remains planned.";
+    const string refinement="All three M12-W01 phases have durable closure receipts: RS446 inventory, RS453 benchmark and coverage laboratory, and RS475 bounded compatibility verification. No optimization, full API accounting or package publication is claimed.";
+    var target=(string?)doc["plan_version"]=="0.1.239";
+    if(!target && (string?)doc["plan_version"]!="0.1.238")throw new InvalidOperationException("RS476 version.");
+    foreach(var node in new[]{chunk,task,verification})
     {
-        if(paths.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS475 canonical baseline mismatch.");
+        var evidence=node["evidence"]!.AsArray();
+        if((string?)node["status"]!=(target?"done":"in_progress") ||
+            (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0))
+            throw new InvalidOperationException("RS476 lifecycle reconciliation.");
+        if(!target)
+        {
+            node["status"]="done";
+            node["evidence"]=p.Json.StringArray(new[]{receipt});
+        }
+    }
+    var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(!target)
+    {
+        if(paths.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS476 baseline path.");
         chunk["files"]=p.Json.StringArray(paths.Append(addition).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.238";
+        doc["plan_version"]="0.1.239";
     }
-    else if((string?)doc["plan_version"]!="0.1.238" || paths.Count(x=>x==addition)!=1 ||
-        (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS475 canonical target mismatch.");
+    else if(paths.Count(x=>x==addition)!=1 || (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
+        throw new InvalidOperationException("RS476 canonical target mismatch.");
 });
 using (var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -51,7 +71,5 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C03-T1-V");
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C03-T1");
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C03");
+p.ProjectPlan.ConvergeNodeToDone("M12-W01");
 return p.Complete();
