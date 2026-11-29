@@ -95,8 +95,14 @@ var dll=Path.Combine(root,"build","artifacts","bin","dw.quantities","Release","n
 var testDll=Path.Combine(root,"build","artifacts","bin",testName,"Release","net11.0",testName+".dll");
 var dllHash=Hash(dll);
 var testHash=Hash(testDll);
+// Use the exact pinned assembly identity already verified by CheckOriginals.
+// Reconstructing a dictionary path from separate segments can change slash
+// spelling on Windows without changing the underlying file.
+var originalQuantities=pin.GetProperty("assemblies").EnumerateArray()
+    .Single(x=>Text(x,"assemblyName")=="dw.quantities");
+var originalQuantitiesHash=Text(originalQuantities,"sha256");
 Need(Hash(Path.Combine(Path.GetDirectoryName(testDll)!,"dw.quantities.dll"))==dllHash &&
-    dllHash!=historical[Path.Combine(retained,"build","artifacts","bin","dw.quantities","Release","net11.0","dw.quantities.dll")],"Current binary identity.");
+    dllHash!=originalQuantitiesHash,"Current binary identity.");
 string[] classes=["M1W01C01BudgetTests","M11ExactInt64ScalingTests","M11ExactInt64ScalingVerificationTests"];
 var filter=string.Join("|",classes.Select(x=>"FullyQualifiedName~"+x+"."));
 var resultDir=Path.Combine(root,"test-results");
