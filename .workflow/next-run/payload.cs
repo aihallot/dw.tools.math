@@ -2,15 +2,10 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS475",1,"chore: close bounded compatibility verification","0.1.82",0,0,0,true);
-p.ProjectPlan.RequireNodeState("M12-W01-C01","done");
-p.ProjectPlan.RequireNodeState("M12-W01-C02","done");
+p.Workflow.RequirePriorSuccess("RS476",1,"chore: close M12 engineering baseline","0.1.82",1,1,0,false);
+p.ProjectPlan.RequireNodeState("M12-W01","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C03","done");
-p.ProjectPlan.RequireNodeState("M12-W01-C03-T1","done");
-p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-R","done");
-p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-G","done");
-p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-V","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.238"),JsonValue.Create("0.1.239"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.239"),JsonValue.Create("0.1.240"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
@@ -19,42 +14,35 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-modernization-red-readiness-rs477.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
-    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
-    var task=chunk["tasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1")!;
-    var verification=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-V")!;
-    const string receipt=".aura/workflow/reports/RS475/attempt-001.json";
-    const string addition="docs/planning/decisions/m12-engineering-baseline-work-package-closure-rs476.md";
-    const string readiness="RS475 durably completed native C03; canonical C03 lifecycle is reconciled. RS476 targets native M12-W01 closure only; canonical work package closure awaits its durable receipt. M12-W02 modernization remains planned.";
-    const string refinement="All three M12-W01 phases have durable closure receipts: RS446 inventory, RS453 benchmark and coverage laboratory, and RS475 bounded compatibility verification. No optimization, full API accounting or package publication is claimed.";
-    var target=(string?)doc["plan_version"]=="0.1.239";
-    if(!target && (string?)doc["plan_version"]!="0.1.238")throw new InvalidOperationException("RS476 version.");
-    foreach(var node in new[]{chunk,task,verification})
-    {
-        var evidence=node["evidence"]!.AsArray();
-        if((string?)node["status"]!=(target?"done":"in_progress") ||
-            (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0))
-            throw new InvalidOperationException("RS476 lifecycle reconciliation.");
-        if(!target)
-        {
-            node["status"]="done";
-            node["evidence"]=p.Json.StringArray(new[]{receipt});
-        }
-    }
+    var work=doc["work_packages"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01")!;
+    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C01")!;
+    const string receipt=".aura/workflow/reports/RS476/attempt-001.json";
+    const string addition="docs/planning/decisions/m12-modernization-red-readiness-rs477.md";
+    const string readiness="M12-W01 has durable closure. RS477 targets native W02 and C01 RED readiness; canonical W02 lifecycle remains planned until reconciled. Begin with a bounded read-only exact rational and parsing baseline; no production delta is yet admitted.";
+    const string refinement="Reuse the integrated RS343 span parsing delta rather than reintroducing it. Inspect ExactRational arithmetic, comparison and invariant parsing, and ExactRationalBudget raw-intermediate rules; measure current net11 allocation and timing on fixed small and long operands with independent exact and refusal oracles before selecting a change.";
+    var target=(string?)doc["plan_version"]=="0.1.240";
+    if(!target && (string?)doc["plan_version"]!="0.1.239")throw new InvalidOperationException("RS477 version.");
+    var evidence=work["evidence"]!.AsArray();
+    if((string?)work["status"]!=(target?"done":"in_progress") ||
+       (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
+       (string?)chunk["status"]!="planned")throw new InvalidOperationException("RS477 lifecycle baseline.");
     var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     if(!target)
     {
-        if(paths.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS476 baseline path.");
-        chunk["files"]=p.Json.StringArray(paths.Append(addition).ToArray());
+        if(paths.Length!=0)throw new InvalidOperationException("RS477 baseline paths.");
+        work["status"]="done";
+        work["evidence"]=p.Json.StringArray(new[]{receipt});
+        chunk["files"]=p.Json.StringArray(new[]{addition});
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.239";
+        doc["plan_version"]="0.1.240";
     }
-    else if(paths.Count(x=>x==addition)!=1 || (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS476 canonical target mismatch.");
+    else if(paths.Length!=1 || paths[0]!=addition || (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
+        throw new InvalidOperationException("RS477 canonical target mismatch.");
 });
 using (var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -71,5 +59,8 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W01");
+p.ProjectPlan.TransitionNode("M12-W02","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C01","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C01-T1","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C01-T1-R","not-ready","ready");
 return p.Complete();
