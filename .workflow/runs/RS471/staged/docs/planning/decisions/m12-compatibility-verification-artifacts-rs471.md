@@ -1,0 +1,7 @@
+# M12 — Independent compatibility Verification entry (RS471)
+
+[RS470 delivered result](https://github.com/aihallot/dw.tools.math/commit/9002ac4f61b343aab8c05f4517fcae2c083b2daf) completed GREEN and readied Verification, first-pass under DWF 0.1.82. Its durable report reconciles canonical GREEN; Verification is activated but not completed.
+
+The first bounded independent check pins the ledgers and focused receipts for RS456 attempt 002, RS458 attempt 001, RS466 attempt 001 and RS467 attempt 001 to the delivered RS470 Git tree. It independently reads the four retained workspaces: product DLL, test-local product DLL, test DLL and focused TRX. SHA-256 is recomputed over actual files; TRX counters, unique executed test IDs and passing outcomes must agree with the receipt (12, 15, 160 and 142 respectively). A missing or altered artifact fails rather than rebuilding. A successful validation reports sixteen checked file identities and 329 recorded passing results, not 329 newly executed tests.
+
+This is artifact and focused-result verification only. Exact/replay fingerprints, operation-specific error/refusal accounting, legacy and forwarding method contracts, Discovery and documentation verification remain separate bounded work. No full API accounting, binary compatibility claim, full suite, optimization, package rebuild or publication. M13 and M11 distribution boundaries remain unchanged.
