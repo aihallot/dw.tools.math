@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.243",
+  "plan_version": "0.1.244",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11512,12 +11512,15 @@
         "docs/engineering/VerifyM12RetainedBenchmark.cs",
         "docs/planning/decisions/m12-cross-cancellation-experiment-rs480.md",
         "docs/engineering/ProbeM12RationalCrossCancellation.cs",
-        "docs/engineering/fixtures/M12RationalCrossCancellationCorpus.cs"
+        "docs/engineering/fixtures/M12RationalCrossCancellationCorpus.cs",
+        "docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md",
+        "docs/engineering/m12-cross-cancellation-evidence-rs480.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths",
-        "dotnet run --file docs/engineering/ProbeM12RationalCrossCancellation.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12RationalCrossCancellation.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation"
       ],
       "evidence": [],
       "tasks": [
@@ -11555,8 +11558,8 @@
           ]
         }
       ],
-      "readiness": "RS479 closed RED and readied GREEN; RS480 reconciles RED and activates GREEN for a bounded isolated cross-cancellation experiment. Candidate admission depends on measured material gain and ordinary-product non-regression. Production source remains unchanged.",
-      "refinement": "Compare two isolated builds from the verified RS478 input roster, with only one candidate multiplication method delta, 440 extra exact multiplication cases per build and three alternating measurement pairs. Retain all eight workload observations and accept or reject the candidate using the declared paired rules."
+      "readiness": "RS480 completed a correct but ineligible isolated multiplication experiment. RS481 independently verifies the paired measurements and records rejection without production change. GREEN remains in progress.",
+      "refinement": "Reject cross-cancellation under the predeclared ordinary-product latency gates; do not relax thresholds. Next evaluate allocation reduction in invariant fraction and mixed parsing using spans, preserving whitespace, sign and refusal behavior. The already integrated RS343 decimal span optimization is unchanged."
     },
     {
       "id": "M12-W02-C02",

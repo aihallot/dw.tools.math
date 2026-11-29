@@ -57,6 +57,44 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-cross-cancellation-rejection"])
+{
+    const string pin481="2b8a9e99ea091b33455107f7b755582caf341ebe";
+    const string receipt481=".aura/workflow/reports/RS480/attempt-001.json";
+    var report481=Read(receipt481);
+    Exact(AtBaseline(pin481,receipt481),report481,"Immutable RS480 receipt.");
+    Need(S(report481,"runId")=="RS480" && S(report481,"outcome")=="succeeded" &&
+        (int?)report481["attempt"]==1 && S(report481["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report481["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report481["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report481["boundaryViolations"]!.AsArray().Count==0,"RS480 lineage.");
+    var result481=Objects(report481,"validations").Single(x=>S(x,"Id")=="math-rs480-cross-cancellation-paired");
+    var ledger481=Read("docs/engineering/m12-cross-cancellation-evidence-rs480.json");
+    Need((int?)result481["ExitCode"]==0 && S(ledger481,"sourceResultCommit")==pin481 &&
+        S(ledger481,"reportSha256")=="b4c6d96db617fae682460254bd0b852173f4f24c8606b301d12ad1c7b1198efa" &&
+        (bool?)ledger481["eligible"]==false &&
+        S(result481,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith("MATH-RS480-",StringComparison.Ordinal))
+            .SequenceEqual(Objects(ledger481,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"RS480 durable projection.");
+    var expected481=AtBaseline(pin481,"docs/planning/backlog.json");
+    Need(S(expected481,"plan_version")=="0.1.243","Canonical baseline.");
+    var chunk481=Canonical(expected481).Single(x=>S(x,"id")=="M12-W02-C01");
+    const string verifier481="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    Need(File.Exists(verifier481) && Objects(chunk481,"files").Count(x=>x.GetValue<string>()==verifier481)==1,"Existing verifier reference.");
+    foreach(var path481 in new[]{"docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md","docs/engineering/m12-cross-cancellation-evidence-rs480.json"})
+    {
+        Need(File.Exists(path481),"Experiment disposition material "+path481);
+        chunk481["files"]!.AsArray().Add(JsonValue.Create(path481));
+    }
+    chunk481["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation"));
+    chunk481["readiness"]="RS480 completed a correct but ineligible isolated multiplication experiment. RS481 independently verifies the paired measurements and records rejection without production change. GREEN remains in progress.";
+    chunk481["refinement"]="Reject cross-cancellation under the predeclared ordinary-product latency gates; do not relax thresholds. Next evaluate allocation reduction in invariant fraction and mixed parsing using spans, preserving whitespace, sign and refusal behavior. The already integrated RS343 decimal span optimization is unchanged.";
+    expected481["plan_version"]="0.1.244";
+    Exact(expected481,Read("docs/planning/backlog.json"),"Canonical evidence only.");
+    Exact(AtBaseline(pin481,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS481-CROSS-CANCEL-DISPOSITION|nativeGreen=in-progress|eligible=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-cross-cancellation-experiment"])
 {
     const string pin480="b8faeefa286ad3081f067cd2d07e2477b1f17cba";
