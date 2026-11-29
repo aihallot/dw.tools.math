@@ -57,6 +57,78 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-inventory-closure"])
+{
+    const string resultPin446="337ffa1898646651530d90e4be3acfb17766b0fb";
+    const string receipt446=".aura/workflow/reports/RS445/attempt-001.json";
+    const string closure446="docs/planning/decisions/m12-bounded-inventory-closure-and-benchmark-red-rs446.md";
+    var expectedBacklog446=AtBaseline(resultPin446,"docs/planning/backlog.json");
+    Need(S(expectedBacklog446,"plan_version")=="0.1.208","RS445 canonical pin.");
+    var inventory446=Canonical(expectedBacklog446).Single(x=>S(x,"id")=="M12-W01-C01");
+    var decision446=Canonical(expectedBacklog446).Single(x=>S(x,"id")=="M12-W01-C01-T1-C");
+    var observation446=Canonical(expectedBacklog446).Single(x=>S(x,"id")=="M12-W01-C01-T1-B");
+    var lab446=Canonical(expectedBacklog446).Single(x=>S(x,"id")=="M12-W01-C02");
+    Need(S(decision446,"status")=="ready" && decision446["evidence"]!.AsArray().Count==0 &&
+        S(observation446,"status")=="done" && S(lab446,"status")=="planned" &&
+        File.Exists(closure446),"Canonical Decision activation baseline.");
+    decision446["status"]="in_progress";
+    foreach(var chunk446 in new[]{inventory446,lab446})
+        chunk446["files"]!.AsArray().Add(JsonValue.Create(closure446));
+    inventory446["refinement"]="RS437-RS445 provide the bounded engineering inventory and successor decision. Complete externally visible API accounting remains an explicit M13-W01-C02 acceptance condition. Preserve the original incomplete evidence and all historical qualifications.";
+    inventory446["readiness"]="RS445 Decision activation reconciled; RS446 targets closure of Decision, T1 and C01 under the owner-approved bounded baseline, then native C02 RED readiness. Canonical closure and successor readiness await durable RS446 evidence.";
+    lab446["refinement"]="First RED slice: establish the missing harness boundary and qualify independent numerical positive/refusal and deliberately wrong-result oracles against the three existing API families using an isolated, locked net11 engineering consumer. Inspect actual coverage collector support separately; GREEN delivers measurement instrumentation and coverage qualification, then independent Verification. No production changes.";
+    lab446["readiness"]="C02 remains canonically planned until RS446 delivery is reconciled. Native RED readiness targets the exact bounded engineering recipe in the RS446 closure record; the next controlled run must author and execute that RED probe, without claiming benchmark or coverage success.";
+    expectedBacklog446["plan_version"]="0.1.209";
+    Exact(expectedBacklog446,Read("docs/planning/backlog.json"),"RS446 canonical delta.");
+    var expectedNative446=AtBaseline(resultPin446,".aura/workflow/plan/project.json");
+    var nodes446=Objects(expectedNative446,"milestones").SelectMany(Walk).ToArray();
+    Need(nodes446.Length==949,"Native roster.");
+    foreach(var id446 in new[]{"M12-W01-C01-T1-C","M12-W01-C01-T1","M12-W01-C01"})
+    {
+        var closing446=nodes446.Single(x=>S(x,"id")==id446);
+        Need(S(closing446,"state")=="in-progress","Closure baseline "+id446);
+        closing446["state"]="done";
+    }
+    foreach(var id446 in new[]{"M12-W01-C02","M12-W01-C02-T1","M12-W01-C02-T1-R"})
+    {
+        var opening446=nodes446.Single(x=>S(x,"id")==id446);
+        Need(S(opening446,"state")=="not-ready","Successor readiness baseline "+id446);
+        opening446["state"]="ready";
+    }
+    Exact(expectedNative446,Read(".aura/workflow/plan/project.json"),"Only C01 closure and C02 RED readiness admitted.");
+    var delivered446=Read(receipt446);
+    var proof446=Read(".workflow/runs/RS445/preparation-proof.json");
+    var moves446=delivered446["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered446,"runId")=="RS445" && S(delivered446,"outcome")=="succeeded" &&
+        (int?)delivered446["attempt"]==1 && S(delivered446["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)delivered446["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered446["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        delivered446["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof446["payloadCompiled"]==true && (int?)proof446["rehearsedValidationCount"]==10 &&
+        moves446.Count==1 && S(moves446[0]!,"id")=="M12-W01-C01-T1-C" &&
+        S(moves446[0]!,"beforeState")=="ready" && S(moves446[0]!,"afterState")=="in-progress" &&
+        (bool?)moves446[0]!["completed"]==false,"RS445 durable Decision activation.");
+    var baseline446=Read("docs/engineering/m12-inventory-frontier-rs443.json");
+    var declarations446=Read("docs/engineering/m12-bounded-declaration-evidence-rs441.json");
+    var protocol446=Read("docs/engineering/m12-benchmark-laboratory-protocol-rs445.json");
+    Need(baseline446["assemblies"]!.AsArray().Count==13 && baseline446["dispositions"]!.AsArray().Count==13 &&
+        (bool?)baseline446["completeInventory"]==false &&
+        (int?)declarations446["totals"]!["reportedTypes"]==367 &&
+        (int?)declarations446["totals"]!["publicMethods"]==2531 &&
+        (int?)declarations446["totals"]!["publicMembers"]==1526 &&
+        S(protocol446,"status")=="specified-not-executed" &&
+        S(protocol446,"destination")=="M12-W01-C02" && S(protocol446,"fullInventoryDeferredTo")=="M13-W01-C02" &&
+        protocol446["workloads"]!.AsArray().Count==3,"Bounded inventory and successor protocol.");
+    var deferral446=Canonical(expectedBacklog446).Single(x=>S(x,"id")=="M13-W01-C02");
+    Need(S(deferral446,"status")=="planned" && S(deferral446,"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal) &&
+        S(deferral446,"acceptance").Contains("before Discovery admission",StringComparison.Ordinal),"M13 full inventory gate preserved.");
+    var closureText446=File.ReadAllText(closure446);
+    Need(closureText446.Contains("dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check",StringComparison.Ordinal) &&
+        closureText446.Contains("Microsoft.CodeCoverage 18.10.1",StringComparison.Ordinal) &&
+        closureText446.Contains("20480/4095",StringComparison.Ordinal),"Exact successor recipe.");
+    Console.WriteLine("MATH-RS446-INVENTORY-CLOSURE|nativeClosed=3|nativeReadied=3|benchmarkRed=ready|completeInventory=false|benchmarksExecuted=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-direction"])
 {
     const string resultPin445="74fc068e65f7e025e83c2296648a098fbaa7916e";
