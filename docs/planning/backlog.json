@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.206",
+  "plan_version": "0.1.207",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11064,8 +11064,8 @@
       "requirements": [
         "M12-W01-C01-R1"
       ],
-      "deliverables": "Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims.",
-      "acceptance": "Reconcile public API and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence.",
+      "deliverables": "Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims. M12 accepts the measured bounded API baseline; M13-W01-C02 owns the deferred complete externally visible API inventory.",
+      "acceptance": "Reconcile the bounded observed public API subset and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence. Full externally visible API accounting and unresolved metadata categories are deferred by the owner to M13-W01-C02; no completeness claim in M12.",
       "boundary_acceptance": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
       "test_suites": [
         "PLANNING",
@@ -11123,7 +11123,8 @@
         "docs/engineering/m12-bounded-declaration-evidence-rs441.json",
         "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
         "docs/planning/decisions/m12-inventory-frontier-rs443.md",
-        "docs/engineering/m12-inventory-frontier-rs443.json"
+        "docs/engineering/m12-inventory-frontier-rs443.json",
+        "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11142,8 +11143,8 @@
         {
           "id": "M12-W01-C01-T1",
           "title": "Current source, API and evidence inventory",
-          "behavior": "Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims.",
-          "test_case": "Reconcile public API and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence.",
+          "behavior": "Pin source and package inventory, all 13 libraries, 24 maintained projects, historical consumers and existing API/qualification owners; distinguish current facts from RS429 audit claims. M12 accepts the measured bounded API baseline; M13-W01-C02 owns the deferred complete externally visible API inventory.",
+          "test_case": "Reconcile the bounded observed public API subset and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence. Full externally visible API accounting and unresolved metadata categories are deferred by the owner to M13-W01-C02; no completeness claim in M12.",
           "status": "in_progress",
           "evidence": [],
           "subtasks": [
@@ -11173,8 +11174,8 @@
           ]
         }
       ],
-      "readiness": "Question done; Observation in progress. RS442 gap evidence reconciled and selected documentation/validator dispositions recorded. Await durable RS443 structural validation and owner disposition; no native transition, publication or Decision activation.",
-      "refinement": "RS442 verifies retained declaration identity, six negative controls and raw metadata gap counts. RS443 reconciles those witnesses and classifies selected operational guides and reusable versus historical validators against the pinned net11 baseline. Generic API accounting remains incomplete pending MATH-XR-008 or explicit owner deferral."
+      "readiness": "Question done; RS444 targets native Observation closure against the owner-approved bounded baseline and Decision readiness. Canonical lifecycle reconciliation awaits the durable RS444 receipt; M13-W01-C02 retains the full accounting gate.",
+      "refinement": "Owner approves the bounded M12 engineering baseline supported by RS437-RS443 and explicitly defers complete externally visible API accounting to existing M13-W01-C02. Preserve the exact measured subset and unresolved generic metadata gaps; no API completeness or Discovery admission."
     },
     {
       "id": "M12-W01-C02",
@@ -11721,8 +11722,8 @@
       "requirements": [
         "M13-W01-C02-R1"
       ],
-      "deliverables": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading.",
-      "acceptance": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals.",
+      "deliverables": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading. Carry the owner-approved deferred M12 API accounting and remaining MATH-XR-008 requirements into this existing gate, before downstream Discovery admission.",
+      "acceptance": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence.",
       "boundary_acceptance": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
       "test_suites": [
         "CONTRACT",
@@ -11742,15 +11743,17 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
         {
           "id": "M13-W01-C02-T1",
           "title": "Safe full API introspection",
-          "behavior": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading.",
-          "test_case": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals.",
+          "behavior": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading. Carry the owner-approved deferred M12 API accounting and remaining MATH-XR-008 requirements into this existing gate, before downstream Discovery admission.",
+          "test_case": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence.",
           "status": "planned",
           "evidence": [],
           "subtasks": [
@@ -11778,7 +11781,7 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "Planned only. Owner-approved deferred M12 API accounting is required here before downstream Discovery work. Refine the shared reader contract, exact then-current inputs, independent fixtures, bounded commands and acceptance before readiness; MATH-XR-008 remains open."
     },
     {
       "id": "M13-W01-C03",
@@ -16415,7 +16418,7 @@
       "title": "Current source, API and evidence inventory",
       "release": "M12",
       "owner": "M12-W01-C01",
-      "acceptance": "Reconcile public API and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence."
+      "acceptance": "Reconcile the bounded observed public API subset and project/dependency roster to pinned assemblies and source; identify existing reusable tools, stale documentation and live vs historical validators; no new test/coverage claims without evidence. Full externally visible API accounting and unresolved metadata categories are deferred by the owner to M13-W01-C02; no completeness claim in M12."
     },
     {
       "id": "M12-W01-C02-R1",
@@ -16471,7 +16474,7 @@
       "title": "Safe full API introspection",
       "release": "M13",
       "owner": "M13-W01-C02",
-      "acceptance": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals."
+      "acceptance": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence."
     },
     {
       "id": "M13-W01-C03-R1",
