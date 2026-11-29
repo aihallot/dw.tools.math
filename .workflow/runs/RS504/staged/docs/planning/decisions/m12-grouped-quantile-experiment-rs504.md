@@ -18,3 +18,9 @@ Reuse the existing benchmark Measure, host/memory observations, locked audited n
 | grouped-repeated-sixteen | 65536 | 16 | 1 |
 
 Fixed query roster and deterministic permutation seed 504 are in the fixture. Three alternating pairs, three warmups and seven measured batches per workload/launch; 252 raw samples, aggregate measurement budget 180 seconds, maximum report 1 MiB. Target is shuffled eight. Group-specific design interest requires at least 25% median allocation reduction or 20% median paired latency reduction on target, and no median allocation increase or paired median latency ratio above 1.15 on target and all four other multi-query workloads. Single-query is diagnostic only, not an equivalent public API performance claim. Correct but ineligible is a successful experiment. Preserve retained full report, source and binary identities and verify independently before any disposition; even eligibility would only justify a separate API-design decision, not admission. No publication or general performance claim.
+
+## Attempt 001 correction — unused probe helper
+
+The allocated RS504 attempt 001 applied the bounded payload and passed all ten preparation-safe structural validations. Focused validation stopped at compiler error CS8321 because the isolated probe retained the unused local function Arr from the previous measurement driver. [Durable failure evidence](https://github.com/aihallot/dw.tools.math/commit/3b2a76fc41b38b471d3a4cf709ebd4ed6c7400a0).
+
+Remove only that unused helper; retain all workloads, oracle requirements, resource bounds, allocation and latency gates, and warnings-as-errors. No grouped measurement or candidate disposition was obtained from attempt 001. Preserve the same run, staged mutation provenance and correction history.

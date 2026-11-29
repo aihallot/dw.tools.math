@@ -175,7 +175,6 @@ static string Under(string root,string path)
     return Path.Combine(root,path);
 }
 static JsonObject Read(string path)=>JsonNode.Parse(File.ReadAllText(path))!.AsObject();
-static JsonNode[] Arr(JsonNode n,string key)=>n[key]!.AsArray().Select(x=>x!).ToArray();
 static string S(JsonNode n,string key)=>n[key]!.GetValue<string>();
 static int I(JsonNode n,string key)=>n[key]!.GetValue<int>();
 static long L(JsonNode n,string key)=>n[key]!.GetValue<long>();
