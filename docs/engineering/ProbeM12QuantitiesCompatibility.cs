@@ -9,7 +9,8 @@ using System.Text.Json;
 
 var irMode = args is ["--check-ir-replay"];
 var streamingMode = args is ["--check-streaming-budget"];
-if (!irMode && !streamingMode && args is not ["--check"]) throw new ArgumentException("Expected --check, --check-ir-replay or --check-streaming-budget.");
+var conversionMode = args is ["--check-binary64-conversion"];
+if (!irMode && !streamingMode && !conversionMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 var repo = Path.GetFullPath(".");
@@ -57,10 +58,11 @@ string PinnedDependency(string name)
     Pin(path,Text(row,"sha256"));
     return path;
 }
-var irPath=irMode?PinnedDependency("dw.tools.math.ir"):null;
+var irPath=(irMode||conversionMode)?PinnedDependency("dw.tools.math.ir"):null;
 var compositionPath=irMode?PinnedDependency("dw.tools.math.composition"):null;
 var statisticsPath=streamingMode?PinnedDependency("dw.tools.math.statistics"):null;
-Need(artifacts.Count==(irMode?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
+var numericsPath=conversionMode?PinnedDependency("dw.tools.math.numerics"):null;
+Need(artifacts.Count==((irMode||conversionMode)?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
 void CheckInputs()
 {
     foreach(var (path,oldHash) in inputs)
@@ -86,6 +88,19 @@ Need(oldAssembly.FullName==newAssembly.FullName && oldAssembly.GetName().Name=="
     AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
     AssemblyLoadContext.GetLoadContext(newAssembly)==newContext &&
     Hash(oldAssembly.Location)==Text(oldRow,"sha256") && Hash(newAssembly.Location)==Text(current,"dllSha256"),"Loaded identities.");
+if(conversionMode)
+{
+    var ir=newContext.LoadFromAssemblyPath(irPath!);
+    var numerics=newContext.LoadFromAssemblyPath(numericsPath!);
+    Need(AssemblyLoadContext.GetLoadContext(ir)==newContext && AssemblyLoadContext.GetLoadContext(numerics)==newContext &&
+        Hash(ir.Location)==artifacts[irPath!] && Hash(numerics.Location)==artifacts[numericsPath!],"Pinned conversion dependencies.");
+    Binary64Budget(numerics,ir,newAssembly);
+    CheckInputs();
+    oldContext.Unload();
+    newContext.Unload();
+    Console.WriteLine("MATH-RS462-BINARY64-BUDGET|finiteCases=20|typedRefusals=9|matrixCases=4|inputs=294|deltas=2|artifacts=10|rebuild=false|publication=false|PASS");
+    return;
+}
 if(streamingMode)
 {
     var statistics=newContext.LoadFromAssemblyPath(statisticsPath!);
@@ -343,18 +358,6 @@ static void StreamingBudget(Assembly assembly)
         (double)Value(after,"SampleVariance")! == 2d,"Continuation after refusal.");
     Atomic<InvalidOperationException>(momentOverflow,3d);
 
-    // Independent exact representation of the returned finite IEEE-754 value.
-    static (BigInteger N,BigInteger D) Dyadic(double value)
-    {
-        Need(double.IsFinite(value),"Nonfinite result.");
-        ulong bits=BitConverter.DoubleToUInt64Bits(value);
-        int exp=(int)((bits>>52)&0x7ffUL);
-        BigInteger significand=bits&0xfffffffffffffUL;
-        if(exp!=0) significand+=BigInteger.One<<52;
-        if((bits>>63)!=0) significand=-significand;
-        int power=exp==0?-1074:exp-1023-52;
-        return power>=0?(significand<<power,BigInteger.One):(significand,BigInteger.One<<-power);
-    }
     static (BigInteger N,BigInteger D) PowerOfTwo(int power)=>
         power>=0?(BigInteger.One<<power,BigInteger.One):(BigInteger.One,BigInteger.One<<-power);
     static string Error(double actual,BigInteger expectedN,BigInteger expectedD,int boundPower)
@@ -411,6 +414,150 @@ static void StreamingBudget(Assembly assembly)
             "|meanError="+meanError+"|meanBoundPower="+meanPower+"|populationError="+popError+
             "|sampleError="+sampleError+"|varianceBoundPower="+variancePower+"|PASS");
     }
+}
+// Independent exact representation of the returned finite IEEE-754 value.
+static (BigInteger N,BigInteger D) Dyadic(double value)
+{
+    Need(double.IsFinite(value),"Nonfinite result.");
+    ulong bits=BitConverter.DoubleToUInt64Bits(value);
+    int exp=(int)((bits>>52)&0x7ffUL);
+    BigInteger significand=bits&0xfffffffffffffUL;
+    if(exp!=0) significand+=BigInteger.One<<52;
+    if((bits>>63)!=0) significand=-significand;
+    int power=exp==0?-1074:exp-1023-52;
+    return power>=0?(significand<<power,BigInteger.One):(significand,BigInteger.One<<-power);
+}
+static void Binary64Budget(Assembly numerics,Assembly ir,Assembly quantities)
+{
+    var rational=quantities.GetType("dw.quantities.ExactRational",throwOnError:true)!;
+    var scalarType=ir.GetType("Dw.Tools.Math.Ir.IrExactScalar",throwOnError:true)!;
+    var matrixType=ir.GetType("Dw.Tools.Math.Ir.IrMatrix",throwOnError:true)!;
+    var irScalarType=ir.GetType("Dw.Tools.Math.Ir.IrScalar",throwOnError:true)!;
+    var scalarConversion=numerics.GetType("Dw.Tools.Math.Numerics.RationalBinary64Conversion",throwOnError:true)!;
+    var matrixConversion=numerics.GetType("Dw.Tools.Math.Numerics.ExactMatrixBinary64Conversion",throwOnError:true)!;
+    var policyType=numerics.GetType("Dw.Tools.Math.Numerics.RationalBinary64Policy",throwOnError:true)!;
+    var convert=scalarConversion.GetMethod("TryConvert",new[]{rational}) ?? throw new InvalidDataException("Scalar conversion missing.");
+    var matrixConvert=matrixConversion.GetMethod("TryConvert",new[]{matrixType,policyType}) ?? throw new InvalidDataException("Matrix conversion missing.");
+    var createMatrix=matrixType.GetMethod("Create",new[]{typeof(int),typeof(int),typeof(IEnumerable<>).MakeGenericType(irScalarType)}) ??
+        throw new InvalidDataException("Matrix constructor missing.");
+    Need((int)scalarConversion.GetField("MaximumOperandBits")!.GetRawConstantValue()! ==4096 &&
+        scalarType.GetProperty("Value")!.PropertyType.Assembly==quantities,"Conversion resource or dependency binding.");
+    static object? P(object instance,string property)=>(instance.GetType().GetProperty(property) ??
+        throw new InvalidDataException("Missing "+property)).GetValue(instance);
+    object Q(BigInteger n,BigInteger d)=>Activator.CreateInstance(rational,new object[]{n,d})!;
+    static (BigInteger N,BigInteger D) Difference(BigInteger n,BigInteger d,(BigInteger N,BigInteger D) value)
+    {
+        var en=BigInteger.Abs(n*value.D-value.N*d);
+        var ed=d*value.D;
+        var gcd=BigInteger.GreatestCommonDivisor(en,ed);
+        return (en/gcd,ed/gcd);
+    }
+    static int Compare((BigInteger N,BigInteger D) a,(BigInteger N,BigInteger D) b)=>(a.N*b.D).CompareTo(b.N*a.D);
+    static void ExactError(object actual,(BigInteger N,BigInteger D) expected)
+    {
+        Need((BigInteger)P(actual,"Numerator")! == expected.N &&
+            (BigInteger)P(actual,"Denominator")! == expected.D,"Reported exact absolute error.");
+    }
+    var one=BigInteger.One;
+    var max=( (one<<53)-one )<<971;
+    (string Name,BigInteger N,BigInteger D,ulong Bits)[] finite=[
+        ("zero",0,1,0x0000000000000000UL),
+        ("half",1,2,0x3fe0000000000000UL),
+        ("negative-half",-1,2,0xbfe0000000000000UL),
+        ("tenth",1,10,0x3fb999999999999aUL),
+        ("third",1,3,0x3fd5555555555555UL),
+        ("negative-third",-1,3,0xbfd5555555555555UL),
+        ("tie-lower",(one<<53)+1,1,0x4340000000000000UL),
+        ("tie-upper",(one<<53)+3,1,0x4340000000000002UL),
+        ("negative-tie",-((one<<53)+1),1,0xc340000000000000UL),
+        ("min-subnormal",1,one<<1074,0x0000000000000001UL),
+        ("negative-min-subnormal",-1,one<<1074,0x8000000000000001UL),
+        ("subnormal-tie-upper",3,one<<1075,0x0000000000000002UL),
+        ("subnormal-tie-lower",5,one<<1075,0x0000000000000002UL),
+        ("normal-transition",(one<<53)-1,one<<1075,0x0010000000000000UL),
+        ("max-finite",max,1,0x7fefffffffffffffUL),
+        ("below-overflow-tie",max+(one<<969),1,0x7fefffffffffffffUL),
+        ("min-normal",1,one<<1022,0x0010000000000000UL),
+        ("below-one-midpoint",(one<<54)+1,one<<54,0x3ff0000000000000UL),
+        ("above-one-midpoint",(one<<54)+3,one<<54,0x3ff0000000000001UL),
+        ("operand-4096-bit-ratio",(one<<4095)+1,one<<4095,0x3ff0000000000000UL)
+    ];
+    foreach(var item in finite)
+    {
+        var result=convert.Invoke(null,new[]{Q(item.N,item.D)})!;
+        Need(P(result,"IsFiniteResult") is true && P(result,"Value") is double,"Missing finite scalar: "+item.Name);
+        var actual=(double)P(result,"Value")!;
+        Need(BitConverter.DoubleToUInt64Bits(actual)==item.Bits,"Incorrect IEEE bits: "+item.Name);
+        var error=Difference(item.N,item.D,Dyadic(actual));
+        Need(P(result,"Status")?.ToString()==(error.N.IsZero?"Exact":"Rounded"),"Scalar status: "+item.Name);
+        ExactError(P(result,"AbsoluteError")!,error);
+        var magnitude=item.Bits&0x7fffffffffffffffUL;
+        if(magnitude!=0)
+        {
+            var lower=Dyadic(BitConverter.UInt64BitsToDouble(magnitude-1));
+            var upper=magnitude==0x7fefffffffffffffUL?(one<<1024,one):
+                Dyadic(BitConverter.UInt64BitsToDouble(magnitude+1));
+            int lowerComparison=Compare(error,Difference(BigInteger.Abs(item.N),item.D,lower));
+            int upperComparison=Compare(error,Difference(BigInteger.Abs(item.N),item.D,upper));
+            Need(lowerComparison<=0 && upperComparison<=0 &&
+                ((lowerComparison<0 && upperComparison<0) || (magnitude&1UL)==0),"Nearest-even oracle: "+item.Name);
+        }
+        else Need(item.N.IsZero && error.N.IsZero,"Zero was invented.");
+        Console.WriteLine("MATH-RS462-SCALAR|case="+item.Name+"|bits="+item.Bits.ToString("x16",CultureInfo.InvariantCulture)+
+            "|status="+P(result,"Status")+"|error="+error.N+"/"+error.D+"|PASS");
+    }
+    (string Name,BigInteger N,BigInteger D,string Status)[] refused=[
+        ("positive-half-subnormal",1,one<<1075,"Underflow"),
+        ("negative-half-subnormal",-1,one<<1075,"Underflow"),
+        ("below-half-subnormal",1,one<<1076,"Underflow"),
+        ("overflow",one<<1024,1,"Overflow"),
+        ("overflow-tie",max+(one<<970),1,"Overflow"),
+        ("numerator-budget",one<<4096,1,"BudgetExceeded"),
+        ("denominator-budget",1,one<<4096,"BudgetExceeded"),
+        ("admitted-large-numerator",one<<4095,1,"Overflow"),
+        ("admitted-large-denominator",1,one<<4095,"Underflow")
+    ];
+    foreach(var item in refused)
+    {
+        var result=convert.Invoke(null,new[]{Q(item.N,item.D)})!;
+        Need(P(result,"Status")?.ToString()==item.Status && P(result,"IsFiniteResult") is false &&
+            P(result,"Value") is null && P(result,"AbsoluteError") is null,"Typed refusal: "+item.Name);
+        Console.WriteLine("MATH-RS462-REFUSAL|case="+item.Name+"|status="+item.Status+"|value=false|error=false|PASS");
+    }
+    object Matrix(params (BigInteger N,BigInteger D)[] entries)
+    {
+        var cells=Array.CreateInstance(irScalarType,entries.Length);
+        for(int i=0;i<entries.Length;i++)
+            cells.SetValue(Activator.CreateInstance(scalarType,new[]{Q(entries[i].N,entries[i].D)}),i);
+        return createMatrix.Invoke(null,new object[]{1,entries.Length,cells})!;
+    }
+    object ConvertMatrix(object matrix,string policy)=>matrixConvert.Invoke(null,new[]{matrix,Enum.Parse(policyType,policy)})!;
+    void Accepted(object outcome,string status,int rounded,ulong[] expectedBits,(BigInteger N,BigInteger D) maximum)
+    {
+        Need(P(outcome,"Accepted") is true && P(outcome,"Status")?.ToString()==status &&
+            (int)P(outcome,"RoundedElements")! == rounded && P(outcome,"FirstRejectedIndex") is null,"Matrix success contract.");
+        ExactError(P(outcome,"MaximumAbsoluteError")!,maximum);
+        var matrix=P(outcome,"Matrix")!;
+        Need((int)P(matrix,"Rows")! ==1 && (int)P(matrix,"Columns")! ==expectedBits.Length,"Matrix shape.");
+        var at=matrix.GetType().GetMethod("At",new[]{typeof(int),typeof(int)}) ?? throw new InvalidDataException("Matrix At missing.");
+        for(int i=0;i<expectedBits.Length;i++)
+            Need(BitConverter.DoubleToUInt64Bits((double)at.Invoke(matrix,new object[]{0,i})!)==expectedBits[i],"Matrix cell bits.");
+    }
+    void Rejected(object outcome,string status)
+    {
+        Need(P(outcome,"Accepted") is false && P(outcome,"Status")?.ToString()==status &&
+            P(outcome,"Matrix") is null && P(outcome,"MaximumAbsoluteError") is null &&
+            P(outcome,"FirstRejectedIndex") is int index && index==1 && (int)P(outcome,"RoundedElements")! ==0,"Atomic matrix refusal.");
+    }
+    Accepted(ConvertMatrix(Matrix((1,2),(3,4)),"RequireExact"),"Exact",0,[0x3fe0000000000000UL,0x3fe8000000000000UL],(0,1));
+    var thirdError=Difference(1,3,Dyadic(BitConverter.UInt64BitsToDouble(0x3fd5555555555555UL)));
+    var tenthError=Difference(1,10,Dyadic(BitConverter.UInt64BitsToDouble(0x3fb999999999999aUL)));
+    var maximumError=Compare(thirdError,tenthError)>=0?thirdError:tenthError;
+    var mixed=Matrix((1,2),(1,3),(1,10));
+    Accepted(ConvertMatrix(mixed,"AllowRounded"),"Rounded",2,[0x3fe0000000000000UL,0x3fd5555555555555UL,0x3fb999999999999aUL],maximumError);
+    Rejected(ConvertMatrix(mixed,"RequireExact"),"Rounded");
+    Rejected(ConvertMatrix(Matrix((1,2),(one<<1024,one)),"AllowRounded"),"Overflow");
+    Console.WriteLine("MATH-RS462-MATRIX|exactSuccess=1|roundedSuccess=1|atomicRefusals=2|roundedElements=2|maxError="+maximumError.N+"/"+maximumError.D+"|PASS");
 }
 static string Text(JsonElement node,string key)=>node.GetProperty(key).GetString() ?? throw new InvalidDataException("Missing "+key);
 static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}

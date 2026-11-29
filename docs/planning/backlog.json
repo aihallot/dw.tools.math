@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.224",
+  "plan_version": "0.1.225",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11364,7 +11364,9 @@
         "docs/planning/decisions/m12-ir-replay-compatibility-rs460.md",
         "docs/engineering/m12-quantities-compatibility-evidence-rs459.json",
         "docs/planning/decisions/m12-streaming-moments-budget-rs461.md",
-        "docs/engineering/m12-ir-replay-evidence-rs460.json"
+        "docs/engineering/m12-ir-replay-evidence-rs460.json",
+        "docs/planning/decisions/m12-binary64-conversion-budget-rs462.md",
+        "docs/engineering/m12-streaming-budget-evidence-rs461.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11373,7 +11375,8 @@
         "dotnet run --file docs/engineering/ProbeM12AddBudgetGreen.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-ir-replay",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-streaming-budget",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion"
       ],
       "evidence": [],
       "tasks": [
@@ -11411,8 +11414,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS460 selected IR and replay fingerprints reconciled. RS461 targets bounded operation-specific streaming mean and variance error budgets and atomic refusals. Other approximate families, aliases, Discovery and operational documentation remain pending; no publication.",
-      "refinement": "RS460 first-pass qualified five canonical IR fixtures, ten IR digests, three refusal controls and three replay keys in two contexts. RS461 reuses the pinned Statistics DLL with the repaired Quantities dependency and checks exact rational sufficient statistics across a finite dyadic corpus."
+      "readiness": "GREEN in progress; RS461 streaming moments error budgets reconciled. RS462 targets scalar rational-to-binary64 rounding, exact error reports, typed refusal and atomic explicit matrix conversion. Other approximate families, aliases, Discovery and operational documentation remain pending; no publication.",
+      "refinement": "RS461 first-pass qualified nine dyadic sequences, 27 exact error comparisons, nine checkpoint comparisons and eight refusal controls. RS462 reuses pinned Numerics and IR with repaired Quantities and compares expected IEEE bits, neighboring dyadic errors and matrix loss reports."
     },
     {
       "id": "M12-W02-C01",
