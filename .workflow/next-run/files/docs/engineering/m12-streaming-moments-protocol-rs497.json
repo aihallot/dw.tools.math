@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-streaming-moments-red-baseline",
+  "sourceCommit": "ab3cac1326c747cb846b14c3bc7bb6f2f0621623",
+  "sdk": "11.0.100",
+  "targetFramework": "net11.0",
+  "configuration": "Release",
+  "workloads": [
+    {
+      "id": "moments-small",
+      "operationsPerBatch": 128,
+      "dataset": "32 mixed signed integers"
+    },
+    {
+      "id": "moments-pattern",
+      "operationsPerBatch": 16,
+      "dataset": "4096 observations repeating -3,-1,1,3"
+    },
+    {
+      "id": "moments-long",
+      "operationsPerBatch": 2,
+      "dataset": "65536 mixed integer observations"
+    },
+    {
+      "id": "moments-shifted",
+      "operationsPerBatch": 16,
+      "dataset": "4096 dyadic offsets around 2^40"
+    },
+    {
+      "id": "moments-shifted-reverse",
+      "operationsPerBatch": 16,
+      "dataset": "Same shifted observations in reverse order"
+    },
+    {
+      "id": "moments-checkpoint",
+      "operationsPerBatch": 32,
+      "dataset": "257 dyadic offsets with checkpoint restoration at six boundaries"
+    }
+  ],
+  "measurement": {
+    "warmupBatches": 3,
+    "measuredBatches": 7,
+    "processLaunches": 3,
+    "maxMeasurementSeconds": 180,
+    "maxSingleProcessSeconds": 90,
+    "maxReportBytes": 1048576
+  },
+  "oracle": {
+    "kind": "exact integer sufficient statistics",
+    "meanAbsoluteToleranceUnshifted": 1e-10,
+    "meanAbsoluteToleranceShifted": 0.00025,
+    "varianceAbsoluteTolerance": 1e-15,
+    "varianceRelativeTolerance": 1e-11,
+    "checkpoint": "same order and runtime, bitwise state and result equality",
+    "refusal": "exact type/parameter, atomic state"
+  },
+  "nonClaims": [
+    "No merge or reassociation admitted",
+    "No global performance or publication claim"
+  ]
+}
