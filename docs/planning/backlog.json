@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.212",
+  "plan_version": "0.1.213",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11239,11 +11239,15 @@
         "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
         "tools/dw.tools.math.benchmarks/Program.cs",
         "tools/dw.tools.math.benchmarks/packages.lock.json",
-        "docs/engineering/ProbeM12BenchmarkMeasurements.cs"
+        "docs/engineering/ProbeM12BenchmarkMeasurements.cs",
+        "docs/planning/decisions/m12-benchmark-coverage-green-rs450.md",
+        "docs/engineering/m12-benchmark-measurement-evidence-rs449.json",
+        "docs/engineering/ProbeM12BenchmarkCoverage.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkLaboratoryRed.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkCoverage.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11268,7 +11272,7 @@
               "id": "M12-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11281,8 +11285,8 @@
           ]
         }
       ],
-      "readiness": "RED done, GREEN ready reconciled from RS448; native GREEN activation and actual benchmark measurements require the RS449 durable receipt. No performance improvement or coverage qualification claimed.",
-      "refinement": "RS448 RED closure is reconciled. RS449 activates GREEN and delivers an isolated locked nonpackable benchmark project plus focused measurement validation for exact rational multiplication, finite Type7 median and streaming moments. Coverage execution and independent verification remain separate."
+      "readiness": "GREEN in progress; RS449 measurement evidence reconciled, coverage measurement awaits actual RS450 focused validation. No speed improvement, full solution coverage, or complete API claim.",
+      "refinement": "RS449 delivered the first bounded repeated timing/allocation and startup/memory baseline after one preparation correction. RS450 reconciles GREEN activation, preserves and rehashes the exact retained measurement report, and targets focused collector execution against the pinned Quantities/Statistics test graph. Independent verification and GREEN closure remain pending."
     },
     {
       "id": "M12-W01-C03",

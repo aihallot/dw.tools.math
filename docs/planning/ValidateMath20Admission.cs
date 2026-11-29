@@ -57,6 +57,55 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-coverage-green"])
+{
+    const string resultPin450="6d82ca8b6f336a9bdb785f63647b5425fc719b0e";
+    const string receipt450=".aura/workflow/reports/RS449/attempt-001.json";
+    var expectedBacklog450=AtBaseline(resultPin450,"docs/planning/backlog.json");
+    Need(S(expectedBacklog450,"plan_version")=="0.1.212","RS449 canonical pin.");
+    var lab450=Canonical(expectedBacklog450).Single(x=>S(x,"id")=="M12-W01-C02");
+    var green450=Canonical(expectedBacklog450).Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    Need(S(green450,"status")=="ready" && green450["evidence"]!.AsArray().Count==0,"GREEN reconciliation baseline.");
+    green450["status"]="in_progress";
+    foreach(var path450 in new[]{"docs/planning/decisions/m12-benchmark-coverage-green-rs450.md","docs/engineering/m12-benchmark-measurement-evidence-rs449.json","docs/engineering/ProbeM12BenchmarkCoverage.cs"})
+    {
+        Need(File.Exists(path450),"Coverage input missing.");
+        lab450["files"]!.AsArray().Add(JsonValue.Create(path450));
+    }
+    lab450["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12BenchmarkCoverage.cs -- --check"));
+    lab450["refinement"]="RS449 delivered the first bounded repeated timing/allocation and startup/memory baseline after one preparation correction. RS450 reconciles GREEN activation, preserves and rehashes the exact retained measurement report, and targets focused collector execution against the pinned Quantities/Statistics test graph. Independent verification and GREEN closure remain pending.";
+    lab450["readiness"]="GREEN in progress; RS449 measurement evidence reconciled, coverage measurement awaits actual RS450 focused validation. No speed improvement, full solution coverage, or complete API claim.";
+    expectedBacklog450["plan_version"]="0.1.213";
+    Exact(expectedBacklog450,Read("docs/planning/backlog.json"),"RS450 canonical delta.");
+    Exact(AtBaseline(resultPin450,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native GREEN remains active.");
+    var delivered450=Read(receipt450);
+    var proof450=Read(".workflow/runs/RS449/preparation-proof.json");
+    var failures450=delivered450["priorInvocationFailures"]!;
+    var moves450=delivered450["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered450,"runId")=="RS449" && S(delivered450,"outcome")=="succeeded" &&
+        (int?)delivered450["attempt"]==1 && S(delivered450["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered450["correctionMode"]==false && (int?)failures450["count"]==1 &&
+        (int?)failures450["preparationFailureCount"]==1 && (int?)failures450["allocatedAttemptFailureCount"]==0 &&
+        (bool?)failures450["firstPassSucceeded"]==false && delivered450["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof450["payloadCompiled"]==true && (int?)proof450["rehearsedValidationCount"]==10 &&
+        moves450.Count==1 && S(moves450[0]!,"id")=="M12-W01-C02-T1-G" &&
+        S(moves450[0]!,"beforeState")=="ready" && S(moves450[0]!,"afterState")=="in-progress","RS449 durable lineage.");
+    var focused450=delivered450["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs449-benchmark-measurements")!;
+    Need((int?)focused450["ExitCode"]==0 && (bool?)focused450["TimedOut"]==false &&
+        (bool?)focused450["Cancelled"]==false,"RS449 focused measurement success.");
+    var lines450=S(focused450,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS449-",StringComparison.Ordinal)).ToArray();
+    var ledger450=Read("docs/engineering/m12-benchmark-measurement-evidence-rs449.json");
+    Need(S(ledger450,"sourceResultCommit")==resultPin450 && S(ledger450,"reportPath")==receipt450 &&
+        lines450.Length==5 && lines450.SequenceEqual(ledger450["markers"]!.AsArray().Select(x=>(string)x!),StringComparer.Ordinal) &&
+        (int?)ledger450["samples"]==63 && (int?)ledger450["startupSamples"]==3 &&
+        ledger450["summaries"]!.AsArray().Count==3 && (bool?)ledger450["coverageQualified"]==false &&
+        (bool?)ledger450["performanceImprovementClaimed"]==false && (bool?)ledger450["publication"]==false &&
+        lines450.Any(x=>x.Contains("samples=63|startupSamples=3|audit=true|coverageQualified=false|publication=false|PASS",StringComparison.Ordinal)),
+        "Measurement evidence projection.");
+    Console.WriteLine("MATH-RS450-GREEN-COVERAGE|measurements=retained|samples=63|nativeGreen=in-progress|coverage=pending-focused|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-green-measurement"])
 {
     const string resultPin449="b5cbbfa7c117bdb58a973b0bc3669f2632d789dc";
