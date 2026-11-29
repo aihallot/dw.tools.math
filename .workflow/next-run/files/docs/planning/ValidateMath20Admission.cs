@@ -79,7 +79,9 @@ if (args is ["--m12-cross-cancellation-rejection"])
     var expected481=AtBaseline(pin481,"docs/planning/backlog.json");
     Need(S(expected481,"plan_version")=="0.1.243","Canonical baseline.");
     var chunk481=Canonical(expected481).Single(x=>S(x,"id")=="M12-W02-C01");
-    foreach(var path481 in new[]{"docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md","docs/engineering/m12-cross-cancellation-evidence-rs480.json","docs/engineering/VerifyM12RetainedBenchmark.cs"})
+    const string verifier481="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    Need(File.Exists(verifier481) && Objects(chunk481,"files").Count(x=>x.GetValue<string>()==verifier481)==1,"Existing verifier reference.");
+    foreach(var path481 in new[]{"docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md","docs/engineering/m12-cross-cancellation-evidence-rs480.json"})
     {
         Need(File.Exists(path481),"Experiment disposition material "+path481);
         chunk481["files"]!.AsArray().Add(JsonValue.Create(path481));
