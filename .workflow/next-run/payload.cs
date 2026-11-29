@@ -24,11 +24,14 @@ p.Json.EditObject("docs/planning/backlog.json",doc =>
     const string readiness="RS480 completed a correct but ineligible isolated multiplication experiment. RS481 independently verifies the paired measurements and records rejection without production change. GREEN remains in progress.";
     const string refinement="Reject cross-cancellation under the predeclared ordinary-product latency gates; do not relax thresholds. Next evaluate allocation reduction in invariant fraction and mixed parsing using spans, preserving whitespace, sign and refusal behavior. The already integrated RS343 decimal span optimization is unchanged.";
     const string command="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-cross-cancellation";
-    string[] additions=["docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md","docs/engineering/m12-cross-cancellation-evidence-rs480.json","docs/engineering/VerifyM12RetainedBenchmark.cs"];
+    const string existingVerifier="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    string[] additions=["docs/planning/decisions/m12-cross-cancellation-rejection-rs481.md","docs/engineering/m12-cross-cancellation-evidence-rs480.json"];
     var target=(string?)doc["plan_version"]=="0.1.244";
     if(!target && (string?)doc["plan_version"]!="0.1.243")throw new InvalidOperationException("RS481 version.");
     var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(paths.Count(x=>x==existingVerifier)!=1)
+        throw new InvalidOperationException("RS481 existing verifier reference mismatch.");
     if(!target)
     {
         if(additions.Any(x=>paths.Contains(x,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
