@@ -7,6 +7,11 @@ using System.Text.Json;
 using dw.quantities;
 using Dw.Tools.Math.Statistics;
 
+if (args is ["--self-test-quantiles"] or ["--measure-quantiles"])
+{
+    RunQuantileBaseline(args[0]=="--measure-quantiles");
+    return;
+}
 if (args is ["--startup"])
 {
     Console.WriteLine("MATH-BENCH-STARTUP|PASS");
@@ -232,4 +237,178 @@ static void RunRationalHotPaths(bool measure)
     Measure("rational-parse-mixed-long",64,MixedParse,CheckMixed);
     ReportMemory();
     Console.WriteLine("MATH-RATIONAL-HOT-MEASURE|workloads=8|warmupBatches=3|measuredBatches=7|samples=56|PASS");
+}
+
+static void RunQuantileBaseline(bool measure)
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    const double probability=0.375d;
+    var type7=QuantileConvention64.Type7;
+    var rank=QuantileConvention64.NearestRank;
+    var small=Enumerable.Range(0,32).Select(i=>(double)((i*13)%32-16)).ToArray();
+    var sorted=Enumerable.Range(-2500,5000).Select(i=>(double)i).ToArray();
+    var reverse=sorted.Reverse().ToArray();
+    var shuffled=Enumerable.Range(-32768,65536).Select(i=>(double)i).ToArray();
+    // Fixed arithmetic permutation, independent of System.Random implementation.
+    uint state=495;
+    for(int i=shuffled.Length-1;i>0;i--)
+    {
+        state=unchecked(1664525u*state+1013904223u);
+        int j=(int)(state%(uint)(i+1));
+        (shuffled[i],shuffled[j])=(shuffled[j],shuffled[i]);
+    }
+    double[] pattern=[21d,-8d,9d,2d];
+    var repeated=Enumerable.Range(0,65536).Select(i=>pattern[i%4]).ToArray();
+    var smallExact=Enumerable.Range(0,32).Select(i=>(i*13)%32-16).ToArray();
+    var longExact=Enumerable.Range(0,4096).Select(i=>(i*997)%4096-2048).ToArray();
+    var smallRationals=smallExact.Select(i=>new ExactRational(i,7)).ToArray();
+    var longRationals=longExact.Select(i=>new ExactRational(i,7)).ToArray();
+    var exactP=new ExactRational(1,3);
+    var finiteInputs=new[]{small,sorted,reverse,shuffled,repeated};
+    var finiteWitnesses=finiteInputs.Select(a=>a.Select(BitConverter.DoubleToInt64Bits).ToArray()).ToArray();
+    var exactInputs=new[]{smallRationals,longRationals};
+    var exactWitnesses=exactInputs.Select(a=>a.ToArray()).ToArray();
+    void CheckInputs()
+    {
+        Need(finiteInputs.Select((a,i)=>a.Select(BitConverter.DoubleToInt64Bits).SequenceEqual(finiteWitnesses[i])).All(x=>x) &&
+            exactInputs.Select((a,i)=>a.SequenceEqual(exactWitnesses[i])).All(x=>x),"quantile-input-mutated");
+    }
+    // Independent rank/index calculation over a private sorted copy. Preserve the
+    // current binary64 interpolation operation order and equal-value bit choice.
+    static double Reference(double[] values,double p,bool nearest)
+    {
+        var ordered=(double[])values.Clone();
+        Array.Sort(ordered);
+        if(nearest)
+        {
+            var oneBased=global::System.Math.Max(1,(int)global::System.Math.Ceiling(p*ordered.Length));
+            return ordered[oneBased-1];
+        }
+        var location=(ordered.Length-1)*p;
+        int left=(int)location;
+        double weight=location-left;
+        if(left+1==ordered.Length || weight==0d || ordered[left]==ordered[left+1])return ordered[left];
+        return ordered[left]+weight*(ordered[left+1]-ordered[left]);
+    }
+    static void Bits(double actual,double expected,string label)=>
+        Need(BitConverter.DoubleToInt64Bits(actual)==BitConverter.DoubleToInt64Bits(expected),label);
+    static (BigInteger Numerator,BigInteger Denominator) ExactReference(int[] numerators,bool nearest)
+    {
+        var ordered=numerators.Order().ToArray();
+        if(nearest)
+        {
+            int oneBased=(ordered.Length+2)/3;
+            return (ordered[oneBased-1],7);
+        }
+        int left=(ordered.Length-1)/3;
+        int remainder=(ordered.Length-1)%3;
+        return (new BigInteger(ordered[left])*(3-remainder)+new BigInteger(ordered[left+1])*remainder,21);
+    }
+    static void ExactCheck(ExactRational actual,(BigInteger Numerator,BigInteger Denominator) expected,string label)
+    {
+        Need(actual.Denominator>0 && BigInteger.GreatestCommonDivisor(BigInteger.Abs(actual.Numerator),actual.Denominator)==BigInteger.One &&
+            actual.Numerator*expected.Denominator==expected.Numerator*actual.Denominator,label);
+    }
+    double Finite(double[] a,QuantileConvention64 convention,double p=probability)=>
+        QuantileStatistics64.Evaluate(a,p,convention,a.Length);
+    double SmallType7()=>Finite(small,type7);
+    double SmallRank()=>Finite(small,rank);
+    double Sorted()=>Finite(sorted,type7);
+    double Reverse()=>Finite(reverse,rank);
+    double Shuffled()=>Finite(shuffled,type7);
+    double Repeated()=>Finite(repeated,rank);
+    double[] Multiple()=>[Finite(reverse,type7,0d),Finite(reverse,rank,0.25d),Finite(reverse,type7,0.5d),
+        Finite(reverse,rank,0.75d),Finite(reverse,type7,1d)];
+    ExactRational SmallExact()=>QuantileStatistics64.EvaluateExact(smallRationals,exactP,type7,smallRationals.Length);
+    ExactRational LongExact()=>QuantileStatistics64.EvaluateExact(longRationals,exactP,rank,longRationals.Length);
+    var expectedSmall=Reference(small,probability,false);
+    var expectedRank=Reference(small,probability,true);
+    var expectedSorted=Reference(sorted,probability,false);
+    var expectedReverse=Reference(reverse,probability,true);
+    var expectedShuffled=Reference(shuffled,probability,false);
+    var expectedRepeated=Reference(repeated,probability,true);
+    double[] expectedMultiple=[Reference(reverse,0d,false),Reference(reverse,0.25d,true),Reference(reverse,0.5d,false),
+        Reference(reverse,0.75d,true),Reference(reverse,1d,false)];
+    var expectedSmallExact=ExactReference(smallExact,false);
+    var expectedLongExact=ExactReference(longExact,true);
+    void MultipleCheck(double[] actual)
+    {
+        Need(actual.Length==expectedMultiple.Length,"quantile-multiple-count");
+        for(int i=0;i<actual.Length;i++)Bits(actual[i],expectedMultiple[i],"quantile-multiple-bits");
+    }
+    void SmallCheck(double v)=>Bits(v,expectedSmall,"quantile-small-type7");
+    void RankCheck(double v)=>Bits(v,expectedRank,"quantile-small-rank");
+    void SortedCheck(double v)=>Bits(v,expectedSorted,"quantile-sorted");
+    void ReverseCheck(double v)=>Bits(v,expectedReverse,"quantile-reverse");
+    void ShuffledCheck(double v)=>Bits(v,expectedShuffled,"quantile-shuffled");
+    void RepeatedCheck(double v)=>Bits(v,expectedRepeated,"quantile-repeated");
+    void SmallExactCheck(ExactRational v)=>ExactCheck(v,expectedSmallExact,"quantile-exact-small");
+    void LongExactCheck(ExactRational v)=>ExactCheck(v,expectedLongExact,"quantile-exact-long");
+    SmallCheck(SmallType7());RankCheck(SmallRank());SortedCheck(Sorted());ReverseCheck(Reverse());
+    ShuffledCheck(Shuffled());RepeatedCheck(Repeated());MultipleCheck(Multiple());
+    SmallExactCheck(SmallExact());LongExactCheck(LongExact());
+    double[] hand=[21d,-8d,9d,2d];
+    Bits(Finite(hand,type7,0.5d),5.5d,"quantile-hand-type7");
+    Bits(Finite(hand,rank,0.5d),2d,"quantile-hand-rank");
+    var negativeZero=BitConverter.Int64BitsToDouble(long.MinValue);
+    Bits(Finite([negativeZero],type7,0.5d),negativeZero,"quantile-negative-zero-singleton");
+    Bits(Finite([0d],rank,0.5d),0d,"quantile-positive-zero-singleton");
+    double[] zeros=[0d,negativeZero,negativeZero,0d,-1d,1d];
+    Bits(Finite(zeros,type7,0.5d),Reference(zeros,0.5d,false),"quantile-signed-zero-interpolation");
+    Bits(Finite(zeros,rank,0.5d),Reference(zeros,0.5d,true),"quantile-signed-zero-rank");
+    static void Reject<T>(Action action,string? parameter=null) where T:Exception
+    {
+        try{action();}
+        catch(Exception error)
+        {
+            Need(error.GetType()==typeof(T) && (error is not ArgumentException argument || argument.ParamName==parameter),
+                "quantile-refusal-type-or-parameter");
+            return;
+        }
+        throw new InvalidDataException("quantile-expected-refusal-"+typeof(T).Name);
+    }
+    Reject<ArgumentNullException>(()=>QuantileStatistics64.Evaluate(null!,0.5d,type7),"observations");
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(hand,double.NaN,type7),"probability");
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(hand,0.5d,(QuantileConvention64)99),"convention");
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(hand,0.5d,type7,0),"maxObservations");
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(hand,0.5d,type7,3),"count");
+    Reject<ArgumentException>(()=>QuantileStatistics64.Evaluate(Array.Empty<double>(),0.5d,type7));
+    Reject<ArithmeticException>(()=>Finite([1d,double.PositiveInfinity],type7));
+    Reject<ArithmeticException>(()=>Finite([-double.MaxValue,double.MaxValue],type7,0.5d));
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.EvaluateExact(smallRationals,new ExactRational(4,3),type7),"probability");
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.EvaluateExact(smallRationals,exactP,type7,8193),"maxObservations");
+    var huge=new ExactRational(BigInteger.One<<4095,BigInteger.One);
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.EvaluateExact(new[]{new ExactRational(-huge.Numerator,huge.Denominator),huge},new ExactRational(1,2),type7),"value");
+    int enumerated=0,disposed=0;
+    IEnumerable<double> Counted(int count)
+    {
+        try{for(int i=0;i<count;i++){enumerated++;yield return i;}}
+        finally{disposed++;}
+    }
+    Bits(QuantileStatistics64.Evaluate(Counted(3),0.5d,type7,3),1d,"quantile-enumeration-success");
+    Need(enumerated==3 && disposed==1,"quantile-enumeration-success-count");
+    enumerated=0;disposed=0;
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(Counted(10),0.5d,type7,3),"count");
+    Need(enumerated==4 && disposed==1,"quantile-enumeration-budget-count");
+    enumerated=0;disposed=0;
+    Reject<ArgumentOutOfRangeException>(()=>QuantileStatistics64.Evaluate(Counted(10),double.NaN,type7,3),"probability");
+    Need(enumerated==0 && disposed==0,"quantile-enumeration-invalid-probability");
+    WrongResult(()=>SmallCheck(expectedSmall+1d),"quantile-small-type7");
+    WrongResult(()=>SmallExactCheck(new ExactRational(expectedSmallExact.Numerator+1,expectedSmallExact.Denominator)),"quantile-exact-small");
+    CheckInputs();
+    Console.WriteLine("MATH-QUANTILE-SELFTEST|workloads=9|signedZeroFixtures=4|refusalControls=11|enumerationControls=3|negativeControls=2|PASS");
+    if(!measure)return;
+    ReportHost();
+    Measure("quantile-finite-small-type7",128,SmallType7,SmallCheck);
+    Measure("quantile-finite-small-rank",128,SmallRank,RankCheck);
+    Measure("quantile-finite-sorted",16,Sorted,SortedCheck);
+    Measure("quantile-finite-reverse",16,Reverse,ReverseCheck);
+    Measure("quantile-finite-shuffled",2,Shuffled,ShuffledCheck);
+    Measure("quantile-finite-repeated",2,Repeated,RepeatedCheck);
+    Measure("quantile-finite-multiple",4,Multiple,MultipleCheck);
+    Measure("quantile-exact-small",16,SmallExact,SmallExactCheck);
+    Measure("quantile-exact-long",2,LongExact,LongExactCheck);
+    CheckInputs();
+    ReportMemory();
+    Console.WriteLine("MATH-QUANTILE-MEASURE|workloads=9|warmupBatches=3|measuredBatches=7|samples=63|PASS");
 }

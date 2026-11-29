@@ -58,6 +58,64 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-quantile-red-baseline"])
+{
+    const string pin495="5667623c128d64217ebf459eed3f7fedeb944dc8";
+    const string receipt495=".aura/workflow/reports/RS494/attempt-001.json";
+    var report495=Read(receipt495);
+    Exact(AtBaseline(pin495,receipt495),report495,"Immutable RS494 receipt.");
+    Need(S(report495,"runId")=="RS494" && S(report495,"outcome")=="succeeded" &&
+        (int?)report495["attempt"]==1 && S(report495["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report495["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report495["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report495["boundaryViolations"]!.AsArray().Count==0,"RS494 lineage.");
+    string[] ids495=["M12-W02-C02","M12-W02-C02-T1","M12-W02-C02-T1-R"];
+    var transitions495=Objects(report495["progress"]!,"transitions").ToArray();
+    Need(transitions495.Length==3 && transitions495.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(ids495) &&
+        transitions495.All(x=>S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered C02 RED readiness.");
+    var expected495=AtBaseline(pin495,"docs/planning/backlog.json");
+    Need(S(expected495,"plan_version")=="0.1.256","Canonical baseline.");
+    var nodes495=Canonical(expected495).ToArray();
+    foreach(var id495 in ids495)
+    {
+        var node495=nodes495.Single(x=>S(x,"id")==id495);
+        Need(S(node495,"status")=="planned" && node495["evidence"]!.AsArray().Count==0,"Canonical activation baseline "+id495);
+        node495["status"]="in_progress";
+    }
+    var chunk495=nodes495.Single(x=>S(x,"id")=="M12-W02-C02");
+    foreach(var path495 in new[]{"docs/planning/decisions/m12-quantile-red-baseline-rs495.md","docs/engineering/m12-quantile-protocol-rs495.json","tools/dw.tools.math.benchmarks/Program.cs","docs/engineering/ProbeM12BenchmarkMeasurements.cs"})
+    {
+        Need(File.Exists(path495) && !Objects(chunk495,"files").Any(x=>x.GetValue<string>()==path495),"Baseline material "+path495);
+        chunk495["files"]!.AsArray().Add(JsonValue.Create(path495));
+    }
+    Need(chunk495["commands"]!.AsArray().Count==0,"Initial baseline command.");
+    chunk495["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles"));
+    chunk495["readiness"]="C02 RED in progress. RS495 measures the current-source finite and exact quantile baseline with independent oracles, boundary controls and retained raw samples. Candidate selection and remaining kernels stay separate.";
+    chunk495["refinement"]="Use the existing benchmark laboratory with nine fixed quantile workloads, three process launches, three warmups and seven measured batches per launch. Preserve Type7/NearestRank definitions, signed zeros, exact arithmetic, refusal and enumeration contracts; authenticate current input deltas, isolated binaries and the retained report. No production change or speed claim.";
+    expected495["plan_version"]="0.1.257";
+    Exact(expected495,Read("docs/planning/backlog.json"),"Canonical RED activation and baseline only.");
+    var native495=AtBaseline(pin495,".aura/workflow/plan/project.json");
+    var n495=Objects(native495,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id495 in ids495)
+    {
+        var node495=n495.Single(x=>S(x,"id")==id495);
+        Need(S(node495,"state")=="ready","Native RED baseline "+id495);
+        node495["state"]="in-progress";
+    }
+    Exact(native495,Read(".aura/workflow/plan/project.json"),"Only native RED activation.");
+    foreach(var path495 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11LargerSampleQuantilesTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11LargerSampleQuantilesVerificationTests.cs",
+        "src/projects/dw.quantities/ExactBinaryNumber.cs"})
+        Need(AtBaselineText(pin495,path495).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path495).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged baseline input "+path495);
+    var recipe495=Read("docs/engineering/m12-quantile-protocol-rs495.json");
+    Need(S(recipe495,"sourceCommit")==pin495 && S(recipe495,"sdk")=="11.0.100" &&
+        Objects(recipe495,"workloads").Count()==9 && (int?)recipe495["measurement"]!["processLaunches"]==3,"Bounded protocol.");
+    Console.WriteLine("MATH-RS495-QUANTILE-RED-ACTIVATION|nativeC02Red=in-progress|workloads=9|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-statistical-kernels-red-readiness"])
 {
     const string pin494="61ab162203747d08a485bc2631ab9ebdcba19459";
