@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.219",
+  "plan_version": "0.1.220",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11351,11 +11351,15 @@
         "docs/planning/decisions/m12-multiply-budget-green-rs456.md",
         "docs/engineering/ProbeM12MultiplyBudgetGreen.cs",
         "src/projects/dw.quantities/ExactRationalBudget.cs",
-        "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"
+        "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs",
+        "docs/planning/decisions/m12-add-budget-observation-rs457.md",
+        "docs/engineering/m12-multiply-budget-evidence-rs456.json",
+        "docs/engineering/ProbeM12AddBudgetBoundary.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12MultiplyBudgetGreen.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12MultiplyBudgetGreen.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12AddBudgetBoundary.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11380,7 +11384,7 @@
               "id": "M12-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11393,8 +11397,8 @@
           ]
         }
       ],
-      "readiness": "RED done, GREEN ready reconciled from RS455. RS456 targets native GREEN activation and focused multiplication repair qualification; remaining checked operations, approximate/replay/API and documentation obligations are pending. No budget widening or package publication.",
-      "refinement": "RS455 durable RED closure reconciled. RS456 activates GREEN and targets a minimal exact Multiply repair: check both actual raw products after the existing preflight and before normalization. Extend the existing budget suite with independent magnitude/reduction comparisons and preserve typed Int64 controls; explicitly distinguish the two current source changes from immutable historical inputs."
+      "readiness": "GREEN in progress; corrected multiplication evidence delivered and reconciled. RS457 targets read-only Add denominator-boundary observation, including preserved conservative sum refusal. Remaining exact/approximate, replay/API, aliases and documentation obligations are pending; no publication.",
+      "refinement": "RS456 attempt 002 qualified the multiplication repair with twelve tests, 7776 independent comparisons and exactly two current pinned input changes; the original allocated validation failure is preserved. RS457 reconciles GREEN activation and independently observes the separate Add raw denominator boundary on the exact retained corrected Quantities binary. Do not repair Add before its actual observation."
     },
     {
       "id": "M12-W02-C01",
