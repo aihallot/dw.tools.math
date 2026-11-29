@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-moments-baseline"]){CheckMomentsBaseline();return;}
 if (args is ["--check-quantile-baseline"]){CheckQuantileBaseline();return;}
 if (args is ["--check-decode-receipt"]){CheckDecodeReceipt();Console.WriteLine("MATH-RS487-DECODE-RECEIPT|PASS");return;}
 if (args is ["--check-decode-experiment"]){CheckDecodeExperiment();return;}
@@ -313,27 +314,53 @@ static void Reject(Action action,string label,string prefix="MATH-RS452")
     throw new InvalidDataException("Negative control accepted: "+label);
 }
 
-static void CheckQuantileBaseline()
+static void CheckQuantileBaseline() => CheckStatisticalBaseline(
+    "docs/engineering/m12-quantile-evidence-rs495.json",
+    "457bf7d45e8d260b7edfc977e6bfadb6f4ef708b",
+    "5667623c128d64217ebf459eed3f7fedeb944dc8",
+    "RS495","RS496","math-rs495-quantile-measurements",
+    "docs/engineering/m12-quantile-protocol-rs495.json",
+    "build/artifacts/m12-quantile-red-e82b095dda39",
+    "9c52a4549f634e08347bc5cab61f2d0997360bd3ec021a41d695a33a63fb78ac",50977,
+    [("quantile-finite-small-type7",128),("quantile-finite-small-rank",128),("quantile-finite-sorted",16),
+     ("quantile-finite-reverse",16),("quantile-finite-shuffled",2),("quantile-finite-repeated",2),
+     ("quantile-finite-multiple",4),("quantile-exact-small",16),("quantile-exact-long",2)],
+    "quantile","RETAINED-QUANTILES");
+
+static void CheckMomentsBaseline() => CheckStatisticalBaseline(
+    "docs/engineering/m12-streaming-moments-evidence-rs497.json","2e1dcd7dcc23d5fbf159934beab764fd091c5e6b","ab3cac1326c747cb846b14c3bc7bb6f2f0621623",
+    "RS497","RS498","math-rs497-streaming-moments-measurements","docs/engineering/m12-streaming-moments-protocol-rs497.json",
+    "build/artifacts/m12-moments-red-dc291e402113","72c989db49ba3b6c47d8c495ff1158dd794e8fbbdb5e27346812a62b631c5ce8",35162,
+    [("moments-small",128),("moments-pattern",16),("moments-long",2),
+     ("moments-shifted",16),("moments-shifted-reverse",16),("moments-checkpoint",32)],
+    "moments","RETAINED-MOMENTS");
+
+static void CheckStatisticalBaseline(string ledgerPath,string resultCommit,string sourceCommit,
+    string measuredRun,string verificationRun,string validationId,string protocolPath,
+    string workspace,string reportDigest,int reportBytes,(string Workload,int Operations)[] expectedPlan,
+    string controlLabel,string resultLabel)
 {
-    var ledger=Read("docs/engineering/m12-quantile-evidence-rs495.json");
-    Need(S(ledger,"sourceResultCommit")=="457bf7d45e8d260b7edfc977e6bfadb6f4ef708b" &&
-        S(ledger,"reportPath")==".aura/workflow/reports/RS495/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+    var ledger=Read(ledgerPath);
+    var prefix="MATH-"+measuredRun;
+    var verificationPrefix="MATH-"+verificationRun;
+    var sampleCount=expectedPlan.Length*21;
+    Need(S(ledger,"sourceResultCommit")==resultCommit &&
+        S(ledger,"reportPath")==".aura/workflow/reports/"+measuredRun+"/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
         I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
-        S(ledger,"validationId")=="math-rs495-quantile-measurements" &&
-        S(ledger,"workspace")=="build/artifacts/m12-quantile-red-e82b095dda39" &&
-        S(ledger,"reportSha256")=="9c52a4549f634e08347bc5cab61f2d0997360bd3ec021a41d695a33a63fb78ac" && I(ledger,"reportBytes")==50977 &&
-        I(ledger,"workloads")==9 && I(ledger,"launches")==3 && I(ledger,"samples")==189 &&
+        S(ledger,"validationId")==validationId &&
+        S(ledger,"workspace")==workspace &&
+        S(ledger,"reportSha256")==reportDigest && I(ledger,"reportBytes")==reportBytes &&
+        I(ledger,"workloads")==expectedPlan.Length && I(ledger,"launches")==3 && I(ledger,"samples")==sampleCount &&
         I(ledger,"startupSamples")==3 && !B(ledger,"coverageQualified") &&
-        !B(ledger,"performanceImprovementClaimed") && !B(ledger,"publication"),"Pinned RS495 receipt projection.");
-    CheckReceipt(ledger,"RS495","MATH-RS495-",1,0,0);
+        !B(ledger,"performanceImprovementClaimed") && !B(ledger,"publication"),"Pinned statistical receipt projection "+measuredRun);
+    CheckReceipt(ledger,measuredRun,prefix+"-",1,0,0);
     var root=S(ledger,"workspace");
     var reportPath=Under(root,"measurement-report.json");
     var bytes=File.ReadAllBytes(reportPath);
     Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained report identity.");
     var report=Read(reportPath);
-    const string protocolPath="docs/engineering/m12-quantile-protocol-rs495.json";
     var protocol=Read(protocolPath);
-    Need(S(protocol,"sourceCommit")=="5667623c128d64217ebf459eed3f7fedeb944dc8" &&
+    Need(S(protocol,"sourceCommit")==sourceCommit &&
         S(report,"sourceCommit")==S(protocol,"sourceCommit") && S(report,"sdk")=="11.0.100" &&
         S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"auditEnabled") &&
         !B(report,"coverageQualified") && !B(report,"performanceImprovementClaimed") && !B(report,"publication"),"Current baseline scope.");
@@ -377,14 +404,14 @@ static void CheckQuantileBaseline()
             Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),"Measured binary "+name);
     }
     var plan=Arr(protocol,"workloads").Select(x=>(S(x,"id"),I(x,"operationsPerBatch"))).ToArray();
-    Need(plan.SequenceEqual(new[]{("quantile-finite-small-type7",128),("quantile-finite-small-rank",128),("quantile-finite-sorted",16),("quantile-finite-reverse",16),("quantile-finite-shuffled",2),("quantile-finite-repeated",2),("quantile-finite-multiple",4),("quantile-exact-small",16),("quantile-exact-long",2)}),"Quantile protocol workload roster.");
-    CheckMeasurements(report,ledger,plan,"MATH-RS495");
+    Need(plan.SequenceEqual(expectedPlan),"Statistical protocol workload roster.");
+    CheckMeasurements(report,ledger,plan,prefix);
     var tampered=report.DeepClone().AsObject();
     tampered["samples"]!.AsArray()[0]!["ElapsedTicks"]=long.MaxValue/4;
-    Reject(()=>CheckMeasurements(tampered,ledger,plan,"MATH-RS495"),"quantile-altered-sample","MATH-RS496");
+    Reject(()=>CheckMeasurements(tampered,ledger,plan,prefix),controlLabel+"-altered-sample",verificationPrefix);
     bytes[0]^=1;
-    Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),"quantile-altered-digest","MATH-RS496");
-    Console.WriteLine("MATH-RS496-RETAINED-QUANTILES|workloads=9|samples=189|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
+    Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),controlLabel+"-altered-digest",verificationPrefix);
+    Console.WriteLine(verificationPrefix+"-"+resultLabel+"|workloads="+expectedPlan.Length+"|samples="+sampleCount+"|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
         "|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS");
 }
 
