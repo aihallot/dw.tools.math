@@ -57,6 +57,46 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-quantities-compatibility"])
+{
+    const string pin459="8eca0341521bdffc34f694eb7b8c5b22b4960f10";
+    var report459=Read(".aura/workflow/reports/RS458/attempt-001.json");
+    var proof459=Read(".workflow/runs/RS458/preparation-proof.json");
+    Need(S(report459,"runId")=="RS458" && S(report459,"outcome")=="succeeded" &&
+        (int?)report459["attempt"]==1 && S(report459["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report459["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report459["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report459["boundaryViolations"]!.AsArray().Count==0 &&
+        report459["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof459["payloadCompiled"]==true && (int?)proof459["rehearsedValidationCount"]==10,"RS458 lineage.");
+    var focused459=Objects(report459,"validations").Single(x=>S(x,"Id")=="math-rs458-add-budget-focused");
+    Need((int?)focused459["ExitCode"]==0 && (bool?)focused459["TimedOut"]==false &&
+        (bool?)focused459["Cancelled"]==false,"RS458 focused success.");
+    var markers459=S(focused459,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS458-",StringComparison.Ordinal)).ToArray();
+    var ledger459=Read("docs/engineering/m12-add-budget-evidence-rs458.json");
+    Need(S(ledger459,"sourceResultCommit")==pin459 && S(ledger459,"reportPath")==".aura/workflow/reports/RS458/attempt-001.json" &&
+        S(ledger459,"validationId")=="math-rs458-add-budget-focused" &&
+        markers459.Length==4 && markers459.SequenceEqual(Objects(ledger459,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        (int?)ledger459["passed"]==15 && (int?)ledger459["addCases"]==7776 && (int?)ledger459["multiplyCases"]==7776 &&
+        (bool?)ledger459["publication"]==false,"RS458 exact ledger.");
+    var expected459=AtBaseline(pin459,"docs/planning/backlog.json");
+    Need(S(expected459,"plan_version")=="0.1.221","RS459 baseline version.");
+    var chunk459=Objects(expected459,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path459 in new[]{"docs/planning/decisions/m12-quantities-compatibility-rs459.md","docs/engineering/m12-add-budget-evidence-rs458.json","docs/engineering/ProbeM12QuantitiesCompatibility.cs"})
+    {
+        Need(!Objects(chunk459,"files").Any(x=>x.GetValue<string>()==path459) && File.Exists(path459),"RS459 material.");
+        chunk459["files"]!.AsArray().Add(JsonValue.Create(path459));
+    }
+    chunk459["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check"));
+    chunk459["readiness"]="GREEN in progress; exact Add and Multiply budget repair evidence reconciled. RS459 targets a bounded public/protected signature comparison and independent exact rational replay on retained binaries. IR replay, approximate budgets, aliases, Discovery and operational documentation remain pending; no publication.";
+    chunk459["refinement"]="RS458 first-pass qualified the exact Add repair with 15 passing tests and 7776 comparisons for each operation. RS459 compares the pinned RS440 and RS458 Quantities binary surfaces and bounded exact rational controls without rebuilding or claiming complete API accounting.";
+    expected459["plan_version"]="0.1.222";
+    Exact(expected459,Read("docs/planning/backlog.json"),"RS459 canonical reconciliation.");
+    Exact(AtBaseline(pin459,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS459-COMPATIBILITY-RECONCILIATION|GREEN=in-progress|priorTests=15|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-add-budget-green"])
 {
     const string pin458="4291af47616dde17cfcf83507faad4c81297289f";
