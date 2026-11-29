@@ -57,6 +57,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-pinned-assemblies"])
+{
+    const string pin = "e43293e1668be44c2a1c89dbb73cce6f68e5fc65";
+    const string receipt = ".aura/workflow/reports/RS439/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.202","RS439 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-pinned-assembly-observation-rs440.md", "docs/engineering/m12-evaluated-project-evidence-rs439.json", "docs/engineering/ProbeM12PinnedAssemblies.cs" })
+    {
+        Need(File.Exists(path),"Missing RS440 input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --check"));
+    inventory["refinement"] = "RS439 evaluates all 24 maintained projects and confirms 239 Compile inputs, 16 production edges, 23 test edges, 33 direct package references and 24 locks. RS440 reconciles that evidence and targets one locked isolated Release build of pinned inputs with exact metadata-only assembly identity witnesses. No complete API inventory or modernization.";
+    inventory["readiness"] = "Question done; Observation in progress. RS439 evaluated project evidence is reconciled; RS440 build and assembly identities require durable focused evidence. No native transition, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.203";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS440 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS440 native plan must remain unchanged.");
+    var delivered = Read(receipt);
+    var evaluatedProof = Read(".workflow/runs/RS439/preparation-proof.json");
+    Need(S(delivered,"runId") == "RS439" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count == 0 &&
+        (bool?)evaluatedProof["payloadCompiled"] == true && (int?)evaluatedProof["rehearsedValidationCount"] == 10,"RS439 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x => S(x!,"Id") == "math-rs439-evaluated-maintained-projects")!;
+    Need((int?)focused["ExitCode"] == 0 && (bool?)focused["TimedOut"] == false && (bool?)focused["Cancelled"] == false,"RS439 focused outcome.");
+    const string prefix = "MATH-RS439-PROJECT|";
+    var lines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x => x.TrimEnd('\r')).ToArray();
+    var rawRows = lines.Where(x => x.StartsWith(prefix,StringComparison.Ordinal)).Select(x => x[prefix.Length..]).ToArray();
+    var projection = Read("docs/engineering/m12-evaluated-project-evidence-rs439.json");
+    var projected = projection["projects"]!.AsArray();
+    Need(S(projection,"sourceResultCommit") == pin && S(projection,"reportPath") == receipt &&
+        S(projection,"sourceCommit") == "155d0d9aa2c3b2237c5a2b30e44a504a710cc366" && rawRows.Length == 24 && projected.Count == 24 &&
+        S(projection,"projectRowsSha256") == "ecfe678307f7cd3a2a10154dce37865dd9165c183fcde4ac7f47f0b00afcb4bc" &&
+        Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join("\n",rawRows)))) == "ecfe678307f7cd3a2a10154dce37865dd9165c183fcde4ac7f47f0b00afcb4bc" &&
+        S(projection,"summary") == lines.Single(x => x.StartsWith("MATH-RS439-EVALUATED|",StringComparison.Ordinal)) &&
+        (bool?)projection["buildObserved"] == false && (bool?)projection["apiComplete"] == false &&
+        (bool?)projection["publication"] == false,"Evaluated evidence identity differs.");
+    for (var i = 0; i < rawRows.Length; i++) Exact(JsonNode.Parse(rawRows[i]),projected[i],"Evaluated project row differs.");
+    Need(projection["buildInputs"]!.AsArray().Count == 294,"Build input roster size differs.");
+    Console.WriteLine("MATH-RS440-M12-EVALUATED-RECONCILIATION|projects=24|compile=239|nativeUnchanged=true|assemblyObservation=pending-focused|PASS");
+    return;
+}
 if (args is ["--m12-evaluated-projects"])
 {
     const string pin = "b21b3f786b3225a0f87e84a432ac19f269a1ad3b";
