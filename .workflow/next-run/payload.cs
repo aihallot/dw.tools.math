@@ -2,41 +2,51 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p = PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS450", 2, "test: qualify M12 focused line and branch coverage", "0.1.82", 1, 0, 1, false, expectedCorrectionMode: true, expectedCorrectionSourceAttempt: 1);
+p.Workflow.RequirePriorSuccess("RS451", 1, "chore: close M12 benchmark GREEN and ready verification", "0.1.82", 0, 0, 0, true);
 p.ProjectPlan.RequireNodeState("M10", "done");
 p.ProjectPlan.RequireNodeState("M11", "done");
-p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-A", "done");
-p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-B", "done");
-p.ProjectPlan.RequireNodeState("M12-W01-C01-T1-C", "done");
-p.ProjectPlan.RequireNodeState("M12-W01-C01-T1", "done");
 p.ProjectPlan.RequireNodeState("M12-W01-C01", "done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.213"), JsonValue.Create("0.1.214"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.214"), JsonValue.Create("0.1.215"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json", "/guidanceVersion", JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9RequestDeliveryReconciliation.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/m12-benchmark-coverage-evidence-rs450.json"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedBenchmark.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateAssessaM9Admission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-benchmark-green-closure-rs451.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-benchmark-verification-rs452.md"));
 p.Json.EditObject("docs/planning/backlog.json", doc =>
 {
-    var lab451=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C02")!;
-    var task451=lab451["tasks"]!.AsArray().Single()!;
-    var green451=task451["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C02-T1-G")!;
-    var verification451=task451["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C02-T1-V")!;
-    if((string?)green451["status"]!="in_progress" || (string?)verification451["status"]!="planned" ||
-        green451["evidence"]!.AsArray().Count!=0 || verification451["evidence"]!.AsArray().Count!=0)
-        throw new InvalidOperationException("RS451 canonical GREEN boundary.");
-    var prior451=lab451["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var additions451=new[]{"docs/planning/decisions/m12-benchmark-green-closure-rs451.md","docs/engineering/m12-benchmark-coverage-evidence-rs450.json"}.Where(x=>!prior451.Contains(x,StringComparer.Ordinal));
-    lab451["files"]=p.Json.StringArray(prior451.Concat(additions451).ToArray());
-    lab451["refinement"]="RS449 qualified the bounded 63-sample timing/allocation and startup/memory baseline; RS450 attempt 002 qualified the 35 targeted tests, two actual line/branch coverage reports and exact measurement rehash. RS451 consolidates their durable evidence and targets native GREEN closure and Verification readiness. Independent retained-artifact, compatibility and boundary checks remain pending.";
-    lab451["readiness"]="GREEN evidence delivered by RS449 and corrected RS450. RS451 targets native GREEN completion and Verification readiness; canonical lifecycle reconciliation awaits its durable receipt. No full-solution coverage, performance improvement or complete API claim.";
-    doc["plan_version"]="0.1.214";
+    var lab = doc["chunks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02")!;
+    var task = lab["tasks"]!.AsArray().Single()!;
+    var green = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-G")!;
+    var verify = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M12-W01-C02-T1-V")!;
+    if ((string?)doc["plan_version"] == "0.1.213" || (string?)doc["plan_version"] == "0.1.214")
+    {
+        if ((string?)doc["plan_version"] != "0.1.214" || (string?)green["status"] != "in_progress" || (string?)verify["status"] != "planned" ||
+            green["evidence"]!.AsArray().Count != 0 || verify["evidence"]!.AsArray().Count != 0)
+            throw new InvalidOperationException("RS452 canonical baseline differs.");
+        green["status"] = "done";
+        green["evidence"]!.AsArray().Add(JsonValue.Create(".aura/workflow/reports/RS451/attempt-001.json"));
+        verify["status"] = "in_progress";
+        lab["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-benchmark-verification-rs452.md"));
+        lab["files"]!.AsArray().Add(JsonValue.Create("docs/engineering/VerifyM12RetainedBenchmark.cs"));
+        lab["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check"));
+        lab["refinement"] = "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication.";
+        lab["readiness"] = "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim.";
+        doc["plan_version"] = "0.1.215";
+    }
+    else if ((string?)doc["plan_version"] != "0.1.215" || (string?)green["status"] != "done" ||
+        green["evidence"]!.AsArray().Count != 1 || (string?)green["evidence"]![0] != ".aura/workflow/reports/RS451/attempt-001.json" ||
+        (string?)verify["status"] != "in_progress" || verify["evidence"]!.AsArray().Count != 0 ||
+        (string?)lab["refinement"] != "RS451 closed native GREEN and readied Verification. RS452 reconciles canonical GREEN evidence, activates Verification, and independently inspects retained raw measurements, source/lock/binary identity, coverage reports and focused TRX results. No replay, production changes or publication." || (string?)lab["readiness"] != "GREEN done; Verification in progress. Independent read-only qualification awaits the RS452 durable receipt. Complete API accounting remains M13-W01-C02; no optimization or solution-wide coverage claim." ||
+        lab["files"]!.AsArray().Count(x => (string?)x == "docs/planning/decisions/m12-benchmark-verification-rs452.md") != 1 ||
+        lab["files"]!.AsArray().Count(x => (string?)x == "docs/engineering/VerifyM12RetainedBenchmark.cs") != 1 ||
+        lab["commands"]!.AsArray().Count(x => (string?)x == "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check") != 1)
+        throw new InvalidOperationException("RS452 canonical target differs.");
 });
 using (var process = new Process { StartInfo = new ProcessStartInfo
 {
@@ -54,6 +64,6 @@ using (var process = new Process { StartInfo = new ProcessStartInfo
     if (process.ExitCode != 0) throw new InvalidOperationException("Renderer failed: " + output);
 }
 p.ProjectPlan.RequireNodeState("M12-W01-C02-T1-R", "done");
-p.ProjectPlan.ConvergeNodeToDone("M12-W01-C02-T1-G");
-p.ProjectPlan.TransitionNode("M12-W01-C02-T1-V", "not-ready", "ready");
+p.ProjectPlan.RequireNodeState("M12-W01-C02-T1-G", "done");
+p.ProjectPlan.TransitionNode("M12-W01-C02-T1-V", "ready", "in-progress");
 return p.Complete();
