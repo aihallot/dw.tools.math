@@ -58,6 +58,65 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-statistical-kernels-red-readiness"])
+{
+    const string pin494="61ab162203747d08a485bc2631ab9ebdcba19459";
+    const string receipt494=".aura/workflow/reports/RS493/attempt-001.json";
+    var report494=Read(receipt494);
+    Exact(AtBaseline(pin494,receipt494),report494,"Immutable RS493 receipt.");
+    Need(S(report494,"runId")=="RS493" && S(report494,"outcome")=="succeeded" &&
+        (int?)report494["attempt"]==1 && S(report494["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report494["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report494["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report494["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report494["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs493-m12-rational-hot-path-verification-closure") &&
+        (bool?)Read(".workflow/runs/RS493/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS493/preparation-proof.json")["rehearsedValidationCount"]==10,
+        "RS493 closure lineage.");
+    string[] closed494=["M12-W02-C01","M12-W02-C01-T1","M12-W02-C01-T1-V"];
+    var transitions494=Objects(report494["progress"]!,"transitions").ToArray();
+    Need(transitions494.Length==3 && transitions494.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(closed494) &&
+        transitions494.All(x=>S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true),"Delivered C01 closure.");
+    var expected494=AtBaseline(pin494,"docs/planning/backlog.json");
+    Need(S(expected494,"plan_version")=="0.1.255","Canonical baseline.");
+    var nodes494=Canonical(expected494).ToArray();
+    foreach(var id494 in closed494)
+    {
+        var node494=nodes494.Single(x=>S(x,"id")==id494);
+        Need(S(node494,"status")=="in_progress" && node494["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id494);
+        node494["status"]="done";
+        node494["evidence"]!.AsArray().Add(JsonValue.Create(receipt494));
+    }
+    nodes494.Single(x=>S(x,"id")=="M12-W02-C01")["readiness"]="C01 completed by durable RS493: eight baseline workloads, three rejected candidates and one qualified exact decoder. All lifecycle levels are reconciled; no global performance or publication claim.";
+    var next494=nodes494.Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(next494,"status")=="planned" && next494["files"]!.AsArray().Count==0 &&
+        next494["commands"]!.AsArray().Count==0 && File.Exists("docs/planning/decisions/m12-statistical-kernels-red-readiness-rs494.md"),"C02 readiness baseline.");
+    next494["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-statistical-kernels-red-readiness-rs494.md"));
+    next494["readiness"]="RS494 reconciles C01 closure and targets native C02 RED readiness. Begin with a current-source finite and exact quantile baseline; canonical C02 lifecycle remains planned until readiness is delivered. No candidate is admitted.";
+    next494["refinement"]="Reuse QuantileStatistics64 and existing M11 quantile tests. Measure single and repeated Type7/NearestRank queries across small and large samples with independent sorting oracles, exact rational checks, signed-zero bit identity, typed refusals and input preservation. Separately refine moments and other numerical kernels before selection; no new API or production delta.";
+    expected494["plan_version"]="0.1.256";
+    Exact(expected494,Read("docs/planning/backlog.json"),"Canonical C01 reconciliation and C02 readiness only.");
+    var native494=AtBaseline(pin494,".aura/workflow/plan/project.json");
+    var n494=Objects(native494,"milestones").SelectMany(Walk).ToArray();
+    Need(closed494.All(id=>S(n494.Single(x=>S(x,"id")==id),"state")=="done"),"Native C01 closed.");
+    foreach(var id494 in new[]{"M12-W02-C02","M12-W02-C02-T1","M12-W02-C02-T1-R"})
+    {
+        var node494=n494.Single(x=>S(x,"id")==id494);
+        Need(S(node494,"state")=="not-ready","Native readiness baseline "+id494);
+        node494["state"]="ready";
+    }
+    Exact(native494,Read(".aura/workflow/plan/project.json"),"Only C02 RED readiness admitted.");
+    foreach(var path494 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11LargerSampleQuantilesTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M11LargerSampleQuantilesVerificationTests.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs",
+        "src/projects/dw.quantities/ExactBinaryNumber.cs"})
+        Need(AtBaselineText(pin494,path494).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path494).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged readiness input "+path494);
+    Console.WriteLine("MATH-RS494-STATISTICAL-KERNELS-RED-READINESS|canonicalC01=done|nativeC02Red=ready|optimization=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-rational-hot-path-verification-closure"])
 {
     const string pin493="469f25e0a9ffe61ca22597f17a8819e4cf6e0a77";

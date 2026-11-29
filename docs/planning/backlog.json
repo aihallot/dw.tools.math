@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.255",
+  "plan_version": "0.1.256",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11471,7 +11471,7 @@
       "title": "Exact rational and parsing hot paths",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W01-C03"
       ],
@@ -11557,15 +11557,19 @@
         "dotnet run --file docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-integrated-decoder-compatibility"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS493/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W02-C01-T1",
           "title": "Exact rational and parsing hot paths",
           "behavior": "Measure BigInteger reduction-before-multiplication, comparison, long parsing, conversions and Span/TryParsePartial options; reuse RS343 and preserve exact binary64 error accounting.",
           "test_case": "Independent rational and round-trip oracles, pathological length and allocation benchmarks, exact legacy error/replay equality; admit only justified changes.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS493/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W02-C01-T1-R",
@@ -11589,13 +11593,15 @@
               "id": "M12-W02-C01-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS493/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS479 and RS481-RS492 establish bounded C01 acceptance. RS493 targets native Verification, task and C01 completion. Canonical lifecycle reconciliation awaits its durable receipt; C02 numerical and statistical kernels remain separate.",
+      "readiness": "C01 completed by durable RS493: eight baseline workloads, three rejected candidates and one qualified exact decoder. All lifecycle levels are reconciled; no global performance or publication claim.",
       "refinement": "Eight baseline workloads, three rejected candidates and one qualified exact decoder are accounted for. RS490 verified 295 inputs, seven binary identities and 16 passing tests; RS492 confirmed 225 signatures, eight exact replay cases, 30 forward markers and unchanged admitted Discovery. No global performance, complete API, ABI or publication claim."
     },
     {
@@ -11636,7 +11642,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-statistical-kernels-red-readiness-rs494.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -11672,7 +11680,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS494 reconciles C01 closure and targets native C02 RED readiness. Begin with a current-source finite and exact quantile baseline; canonical C02 lifecycle remains planned until readiness is delivered. No candidate is admitted.",
+      "refinement": "Reuse QuantileStatistics64 and existing M11 quantile tests. Measure single and repeated Type7/NearestRank queries across small and large samples with independent sorting oracles, exact rational checks, signed-zero bit identity, typed refusals and input preservation. Separately refine moments and other numerical kernels before selection; no new API or production delta."
     },
     {
       "id": "M12-W02-C03",
