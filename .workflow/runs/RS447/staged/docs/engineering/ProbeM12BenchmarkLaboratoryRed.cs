@@ -121,13 +121,71 @@ var collectorNamedDlls=0;
 if(File.Exists(archive))
 {
     Need(new FileInfo(archive).Length is >0 and <=134_217_728,"Coverage archive budget.");
-    using(var stream=File.OpenRead(archive))
-        Need(Convert.ToBase64String(SHA512.HashData(stream))==coverageHashes[0],"Retained coverage archive digest differs.");
-    using var zip=ZipFile.OpenRead(archive);
-    Need(zip.Entries.Count<=4096,"Coverage archive entry budget.");
-    collectorNamedDlls=zip.Entries.Count(x=>x.Name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) &&
+    // NuGet lock contentHash is not the raw archive hash for a signed nupkg.
+    // Reuse the SDK's NuGet restore/content-hash implementation, never strip or
+    // reconstruct a signature. Keep physical identity checks separate.
+    var coverageArchiveSha=Hash(archive);
+    string coverageRawSha512;
+    using(var coverageArchiveStream=File.OpenRead(archive))
+        coverageRawSha512=Convert.ToBase64String(SHA512.HashData(coverageArchiveStream));
+    var coverageSidecar=archive+".sha512";
+    if(File.Exists(coverageSidecar))
+        Need(File.ReadAllText(coverageSidecar).Trim()==coverageRawSha512,"Retained coverage physical SHA512 sidecar differs.");
+    var coverageRoot=Path.Combine(root,"coverage-intake");
+    var coverageFeed=Path.Combine(coverageRoot,"feed");
+    var coverageCache=Path.Combine(coverageRoot,"packages");
+    var coverageProjectDir=Path.Combine(coverageRoot,"probe");
+    Directory.CreateDirectory(coverageFeed);
+    Directory.CreateDirectory(coverageProjectDir);
+    var coverageCopy=Path.Combine(coverageFeed,Path.GetFileName(archive));
+    File.Copy(archive,coverageCopy,overwrite:false);
+    Need(Hash(coverageCopy)==coverageArchiveSha,"Coverage archive copy differs.");
+    var coverageConfig=Path.Combine(coverageRoot,"NuGet.config");
+    new XDocument(new XElement("configuration",
+        new XElement("packageSources",new XElement("clear"),
+            new XElement("add",new XAttribute("key","retained"),new XAttribute("value",coverageFeed))),
+        new XElement("packageSourceMapping",
+            new XElement("packageSource",new XAttribute("key","retained"),
+                new XElement("package",new XAttribute("pattern",coverageId)))),
+        new XElement("auditSources",new XElement("clear"),
+            new XElement("add",new XAttribute("key","nuget.org"),
+                new XAttribute("value","https://api.nuget.org/v3/index.json"),new XAttribute("protocolVersion","3"))))).Save(coverageConfig);
+    var coverageProject=Path.Combine(coverageProjectDir,"coverage-intake.csproj");
+    new XDocument(new XElement("Project",new XAttribute("Sdk","Microsoft.NET.Sdk"),
+        new XElement("PropertyGroup",new XElement("IsPackable","false")),
+        new XElement("ItemGroup",new XElement("PackageReference",new XAttribute("Include",coverageId),
+            new XAttribute("Version","["+coverageVersion+"]"))))).Save(coverageProject);
+    string[] coverageRestore=["restore",coverageProject,"--configfile",coverageConfig,"--packages",coverageCache,
+        "--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror"];
+    _=Run(coverageProjectDir,coverageRoot,60000,true,coverageRestore);
+    var coverageLock=Path.Combine(coverageProjectDir,"packages.lock.json");
+    var coverageLockSha=Hash(coverageLock);
+    using(var coverageLocked=JsonDocument.Parse(File.ReadAllText(coverageLock)))
+    {
+        var coverageTargets=coverageLocked.RootElement.GetProperty("dependencies").EnumerateObject().ToArray();
+        Need(coverageTargets.Length==1 && coverageTargets[0].Name=="net11.0","Coverage intake target differs.");
+        var coverageEntries=coverageTargets[0].Value.EnumerateObject().ToArray();
+        Need(coverageEntries.Length==1 && coverageEntries[0].Name==coverageId,"Coverage intake dependency roster differs.");
+        var coverageEntry=coverageEntries[0].Value;
+        Need(Text(coverageEntry,"type")=="Direct" && Text(coverageEntry,"resolved")==coverageVersion &&
+            Text(coverageEntry,"contentHash")==coverageHashes[0],"NuGet-computed coverage content hash differs from test locks.");
+    }
+    var coverageRestored=Path.Combine(coverageCache,coverageId.ToLowerInvariant(),coverageVersion,
+        coverageId.ToLowerInvariant()+"."+coverageVersion+".nupkg");
+    Need(Hash(coverageRestored)==coverageArchiveSha,"Restored coverage archive differs from retained bytes.");
+    _=Run(coverageProjectDir,coverageRoot,60000,true,[..coverageRestore,"--locked-mode"]);
+    Need(Hash(coverageLock)==coverageLockSha && Hash(coverageRestored)==coverageArchiveSha &&
+        Hash(coverageCopy)==coverageArchiveSha && Hash(archive)==coverageArchiveSha,"Coverage intake lock/archive drift.");
+    using var coverageZip=ZipFile.OpenRead(archive);
+    Need(coverageZip.Entries.Count<=4096,"Coverage archive entry budget.");
+    collectorNamedDlls=coverageZip.Entries.Count(x=>x.Name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) &&
         x.Name.Contains("collector",StringComparison.OrdinalIgnoreCase));
-    archiveStatus="lock-digest-matched";
+    archiveStatus="nuget-content-hash-matched";
+    Console.WriteLine("MATH-RS447-COVERAGE-IDENTITY|archiveSha256="+coverageArchiveSha+
+        "|rawSha512="+coverageRawSha512+"|nugetContentHash="+coverageHashes[0]+
+        "|rawEqualsContent="+(coverageRawSha512==coverageHashes[0]?"true":"false")+
+        "|signatureEntry="+(coverageZip.Entries.Any(x=>x.FullName==".signature.p7s")?"present":"absent")+
+        "|lockSha256="+coverageLockSha+"|restoredBytes=PASS|lockedRestore=PASS|audit=true|PASS");
 }
 var help=Run(repo,root,30000,false,"test","--help");
 Console.WriteLine("MATH-RS447-COVERAGE-INTAKE|provider="+coverageId+"|version="+coverageVersion+
