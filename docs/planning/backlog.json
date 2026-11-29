@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.217",
+  "plan_version": "0.1.218",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11311,7 +11311,7 @@
       "title": "Compatibility, budgets and documentation consolidation",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M12-W01-C02"
       ],
@@ -11345,7 +11345,9 @@
         "docs/planning/decisions/m12-benchmark-verification-closure-rs453.md",
         "docs/planning/decisions/m12-compatibility-budget-red-rs454.md",
         "docs/engineering/ProbeM12CompatibilityRed.cs",
-        "docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs"
+        "docs/engineering/fixtures/M12CompatibilityOracleConsumer.cs",
+        "docs/planning/decisions/m12-compatibility-red-closure-rs455.md",
+        "docs/engineering/m12-compatibility-red-evidence-rs454.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check"
@@ -11357,14 +11359,14 @@
           "title": "Compatibility, budgets and documentation consolidation",
           "behavior": "Define shared but operation-specific numerical budgets, refusal and precision vocabulary; update stale operational net10 instructions; qualify stable business-facing names with legacy aliases and consolidate qualification reuse.",
           "test_case": "Historical API and exact golden fingerprints unchanged; explicit approximate error budgets, negative limit/overflow cases, public API diff and scoped documentation/qualification consistency; no global loosened bounds.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11384,8 +11386,8 @@
           ]
         }
       ],
-      "readiness": "RS453 C03/T1/RED readiness reconciled; RS454 activates native RED and targets the suspected multiplication boundary observation. No repair, new API, budget widening or compatibility certification before actual evidence.",
-      "refinement": "Reuse the pinned RS440 Quantities and Statistics binaries and the existing isolated locked net11 consumer recipe. Test the ambiguous multiplication product bit boundary against an independent integer oracle, with exact in-budget controls, existing typed Int64 refusal precedence and finite streaming moment/atomic overflow controls. Preserve historical replay and Discovery obligations."
+      "readiness": "RS454 durable RED evidence reconciled. RS455 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits its durable receipt. Product repair, broader compatibility, API and documentation consolidation remain pending.",
+      "refinement": "RS454 first-pass binary oracle confirmed two exact multiplication budget defects: magnitude 49 is accepted at maxBits=5 where the limit is 31, for both numerator and denominator. Existing in-budget exact arithmetic, typed Int64 and finite streaming refusal controls passed. RS455 reconciles RED activation and targets RED closure and GREEN readiness. GREEN must repair the minimum bounded multiplication path and qualify compatibility without widening budgets."
     },
     {
       "id": "M12-W02-C01",
