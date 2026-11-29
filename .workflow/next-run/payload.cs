@@ -2,15 +2,11 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS491",1,"chore: close rational hot-path GREEN and ready verification","0.1.82",0,0,0,true);
-p.ProjectPlan.RequireNodeState("M10","done");
-p.ProjectPlan.RequireNodeState("M11","done");
+p.Workflow.RequirePriorSuccess("RS492",1,"test: verify retained decoder compatibility and Discovery boundary","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M12-W01-C03","done");
-p.ProjectPlan.RequireNodeState("M12-W02-C01","in-progress");
-p.ProjectPlan.RequireNodeState("M12-W02-C01-T1","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W02-C01-T1-R","done");
 p.ProjectPlan.RequireNodeState("M12-W02-C01-T1-G","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.253"),JsonValue.Create("0.1.254"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.254"),JsonValue.Create("0.1.255"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -20,42 +16,25 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12QuantitiesCompatibility.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-rational-hot-path-verification-closure-rs493.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C01")!;
-    var task=chunk["tasks"]!.AsArray().Single()!;
-    var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C01-T1-G")!;
-    var verify=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C01-T1-V")!;
-    const string receipt=".aura/workflow/reports/RS491/attempt-001.json";
-    const string readiness="GREEN done; Verification in progress. RS492 targets retained integrated Quantities surface, exact rational replay, forward conversion and unchanged admitted Discovery evidence. Final C01 closure remains separate.";
-    const string refinement="RS491 closed native GREEN and readied Verification. RS492 reconciles its durable receipt and compares the retained RS440 and RS489 Quantities assemblies against the historical RS459 surface and exact replay digests; replay the RS462 forward oracle on the retained RS489 integrated graph. No rebuild, benchmark replay, publication or complete API claim.";
-    string[] additions=["docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"];
-    const string command="dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-integrated-decoder-compatibility";
+    const string addition="docs/planning/decisions/m12-rational-hot-path-verification-closure-rs493.md";
+    const string readiness="RS479 and RS481-RS492 establish bounded C01 acceptance. RS493 targets native Verification, task and C01 completion. Canonical lifecycle reconciliation awaits its durable receipt; C02 numerical and statistical kernels remain separate.";
+    const string refinement="Eight baseline workloads, three rejected candidates and one qualified exact decoder are accounted for. RS490 verified 295 inputs, seven binary identities and 16 passing tests; RS492 confirmed 225 signatures, eight exact replay cases, 30 forward markers and unchanged admitted Discovery. No global performance, complete API, ABI or publication claim.";
     var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
-    if((string?)doc["plan_version"]=="0.1.253")
+    if((string?)doc["plan_version"]=="0.1.254")
     {
-        if((string?)green["status"]!="in_progress" || (string?)verify["status"]!="planned" ||
-            green["evidence"]!.AsArray().Count!=0 || verify["evidence"]!.AsArray().Count!=0 ||
-            additions.Any(x=>paths.Contains(x,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
-            throw new InvalidOperationException("RS492 canonical baseline mismatch.");
-        green["status"]="done";
-        green["evidence"]=p.Json.StringArray(new[]{receipt});
-        verify["status"]="in_progress";
-        chunk["files"]=p.Json.StringArray(paths.Concat(additions).ToArray());
-        chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
+        if(paths.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS493 canonical baseline mismatch.");
+        chunk["files"]=p.Json.StringArray(paths.Append(addition).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.254";
+        doc["plan_version"]="0.1.255";
     }
-    else if((string?)doc["plan_version"]!="0.1.254" || (string?)green["status"]!="done" ||
-        green["evidence"]!.AsArray().Count!=1 || (string?)green["evidence"]![0]!=receipt ||
-        (string?)verify["status"]!="in_progress" || verify["evidence"]!.AsArray().Count!=0 ||
-        additions.Any(x=>paths.Count(y=>y==x)!=1) || commands.Count(x=>x==command)!=1 ||
+    else if((string?)doc["plan_version"]!="0.1.255" || paths.Count(x=>x==addition)!=1 ||
         (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS492 canonical target mismatch.");
+        throw new InvalidOperationException("RS493 canonical target mismatch.");
 });
 using (var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -72,5 +51,7 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.TransitionNode("M12-W02-C01-T1-V","ready","in-progress");
+p.ProjectPlan.ConvergeNodeToDone("M12-W02-C01-T1-V");
+p.ProjectPlan.ConvergeNodeToDone("M12-W02-C01-T1");
+p.ProjectPlan.ConvergeNodeToDone("M12-W02-C01");
 return p.Complete();
