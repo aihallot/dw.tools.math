@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.258",
+  "plan_version": "0.1.259",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11652,12 +11652,20 @@
         "docs/planning/decisions/m12-quantile-baseline-verification-rs496.md",
         "docs/engineering/VerifyM12RetainedBenchmark.cs",
         "docs/planning/decisions/m12-streaming-moments-red-baseline-rs497.md",
-        "docs/engineering/m12-streaming-moments-protocol-rs497.json"
+        "docs/engineering/m12-streaming-moments-protocol-rs497.json",
+        "docs/engineering/m12-streaming-moments-evidence-rs497.json",
+        "docs/planning/decisions/m12-streaming-moments-baseline-verification-rs498.md",
+        "docs/planning/decisions/m12-numerical-kernels-red-baseline-rs499.md",
+        "docs/engineering/m12-numerical-kernels-protocol-rs499.json",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "tools/dw.tools.math.benchmarks/packages.lock.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-quantile-baseline",
-        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-streaming-moments"
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-streaming-moments",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-baseline",
+        "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels"
       ],
       "evidence": [],
       "tasks": [
@@ -11693,8 +11701,8 @@
           ]
         }
       ],
-      "readiness": "C02 RED in progress. RS496 independently verified the quantile baseline. RS497 measures the existing streaming moments implementation against independent exact integer sufficient statistics and same-order checkpoint controls. Candidate selection remains separate.",
-      "refinement": "Reconcile RS496 retained quantile evidence. Measure six moments workloads with the same isolated three-launch protocol, fixed order, signed-zero and atomic refusal controls, exact sufficient-statistics reference and declared finite error limits. Preserve the versioned shifted Welford checkpoint; merging, vectorization and other kernels are not yet admitted."
+      "readiness": "C02 RED in progress. RS498 independently verified the streaming moments baseline. RS499 measures current finite vector and matrix kernels with independent exact integer oracles and floating-order controls. Candidate selection remains separate.",
+      "refinement": "Reconcile RS498 retained moments evidence. Extend only the benchmark tool graph with existing Numerics and IR projects; measure six scalar-kernel workloads under the existing three-launch protocol. Preserve row-major immutable storage, scalar order, signed-zero bits, finite intermediates and cell/work budgets. SIMD, contiguous access and other candidates require independent bounded evidence before admission."
     },
     {
       "id": "M12-W02-C03",
