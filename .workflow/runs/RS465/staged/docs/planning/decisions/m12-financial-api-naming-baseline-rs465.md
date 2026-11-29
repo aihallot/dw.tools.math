@@ -1,0 +1,14 @@
+# M12 — Selected financial API naming baseline (RS465)
+
+[RS464 result](https://github.com/aihallot/dw.tools.math/commit/0df9e6630d71a44314916a53398da06d6b5727da) and [report](https://github.com/aihallot/dw.tools.math/blob/0df9e6630d71a44314916a53398da06d6b5727da/.aura/workflow/reports/RS464/attempt-001.json) reconcile RS463 and consolidate scoped numerical budget vocabulary. This slice establishes a bounded naming and legacy compatibility baseline before adding any facade. No production source modification or new public API in RS465.
+
+| Existing public entry type | Proposed business-facing entry type | Selected methods |
+| --- | --- | --- |
+| M6W02C04Contract | BoundedFinancialMath64 | Discount, SolveIrr |
+| M6W02C04Boundary64 | BoundedDatedFinancialMath64 | DiscountDated, SolveDatedIrr |
+
+Both proposed names are developer-facing candidates only. Preserve the original public entry types, method signatures, parameter names, optional cancellation parameter, public constants, result types, status meanings and RuleIds. The original types remain supported legacy entry points; a future forwarding facade must reuse the existing implementation without new policy or numeric engine. Do not rename result/status types, mark old APIs obsolete, or migrate consumers silently. No expansion of financial semantics: effective per-period rates and explicitly selected actual-day conventions remain distinct. No financial advice or decision ranking.
+
+Authenticate the pinned RS440 Scientific DLL, retain the repaired Quantities compatibility context and all 294 original input identities with the same two admitted changes. Check both original entry types and their four public static methods with exact argument and return types, parameter names, optional cancellation and the ten declared public constants. Confirm the proposed names are absent from the pinned assembly. Independently exercise each method once with a deterministic admitted case, once with a typed refusal, and once with pre-cancelled input. Require exact binary64 values for the four simple admitted controls, status, RuleId, absence of certified error bound and no partial value or elapsed days on refusal. Confirm the current selected Discovery manifest still has the same four existing capability IDs, none bound to Scientific. Neither a new AgentCallable capability nor BrokerReady is admitted; any future facade must be classified developer-facing unless separately qualified.
+
+This is a scoped baseline, not complete public API accounting, a binary migration, a claim that all legacy names have been reviewed, or a new qualification of arbitrary financial inputs. The scientific C03 aggregate naming and other candidates remain for review. No restore or rebuild of production binaries, no package publication. Complete API accounting stays at M13-W01-C02; M11 distribution stays independent.
