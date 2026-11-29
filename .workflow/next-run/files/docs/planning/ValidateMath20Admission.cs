@@ -57,6 +57,91 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-compatibility-red-closure"])
+{
+    const string pin455="a601c639005d16c2530a4a0e4c5eede11a056c4b";
+    const string receipt455=".aura/workflow/reports/RS454/attempt-001.json";
+    var report455=Read(receipt455);
+    var proof455=Read(".workflow/runs/RS454/preparation-proof.json");
+    Need(S(report455,"runId")=="RS454" && S(report455,"outcome")=="succeeded" &&
+        (int?)report455["attempt"]==1 && S(report455["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report455["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report455["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report455["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof455["payloadCompiled"]==true && (int?)proof455["rehearsedValidationCount"]==10,
+        "RS454 first-pass RED.");
+    string[] ids455=["M12-W01-C03","M12-W01-C03-T1","M12-W01-C03-T1-R"];
+    var transitions455=Objects(report455["progress"]!,"transitions").ToArray();
+    Need(transitions455.Length==3 && ids455.All(id=>transitions455.Any(x=>S(x,"id")==id &&
+        S(x,"beforeState")=="ready" && S(x,"afterState")=="in-progress")),"RS454 native activation.");
+    var focused455=Objects(report455,"validations").Single(x=>S(x,"Id")=="math-rs454-compatibility-red-oracles");
+    Need((int?)focused455["ExitCode"]==0 && (bool?)focused455["TimedOut"]==false &&
+        (bool?)focused455["Cancelled"]==false,"RS454 focused result.");
+    var actualMarkers455=S(focused455,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS454-",StringComparison.Ordinal)).ToArray();
+    var ledger455=Read("docs/engineering/m12-compatibility-red-evidence-rs454.json");
+    Need(S(ledger455,"sourceResultCommit")==pin455 && S(ledger455,"reportPath")==receipt455 &&
+        S(ledger455,"validationId")=="math-rs454-compatibility-red-oracles" &&
+        actualMarkers455.Length==4 && actualMarkers455.SequenceEqual(Objects(ledger455,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),
+        "Exact RED marker projection.");
+    Need(actualMarkers455.Contains("MATH-RS454-MULTIPLY-RED|budget=5|maxMagnitude=31|numerator=49|denominator=49|expected=refusal|observed=accepted|gaps=2|PASS") &&
+        actualMarkers455.Contains("MATH-RS454-PRESERVED-CONTROLS|exactInBudget=3|strictRefusals=3|unbudgetedExact=2|typedScale=4|streamingOracle=1|atomicRefusals=2|PASS") &&
+        actualMarkers455.Contains("MATH-RS454-BINARY-ORACLE|quantitiesSha256=7dcbe41c68ac6829b47bcfdd665b1953043c90a3e2cddc40cc32f582276e4c48|statisticsSha256=6cf679152c9f004824b6253fd8a3f21c7d68892f3e70868b58d6c53837438b8b|rid=win-x64|PASS") &&
+        actualMarkers455.Contains("MATH-RS454-COMPATIBILITY-RED|workspace=build/artifacts/m12-compatibility-red-84e3abe7d8e5|sdk=11.0.100|pinnedInputs=294|gaps=2|consumerLockSha256=cede08d375a6b412b026cd3a06c711daa6808045098246abac7657674971ecb9|sourceMutation=false|publication=false|PASS"),
+        "Exact observed defect and preserved controls.");
+    Need((int?)ledger455["gaps"]==2 && (int?)ledger455["maxBits"]==5 && (int?)ledger455["maxMagnitude"]==31 &&
+        (int?)ledger455["observedMagnitude"]==49 && (int?)ledger455["pinnedInputs"]==294 &&
+        (bool?)ledger455["sourceMutation"]==false && (bool?)ledger455["publication"]==false &&
+        (bool?)ledger455["repairQualified"]==false,"RED boundary.");
+    static JsonArray Strings455(params string[] values)=>new JsonArray(values.Select(x=>(JsonNode?)JsonValue.Create(x)).ToArray());
+    var doc=AtBaseline(pin455,"docs/planning/backlog.json");
+    var c455=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
+    var task455=c455["tasks"]!.AsArray().Single()!;
+    var red455=task455["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-R")!;
+    var green455=task455["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-G")!;
+    bool target455=(string?)doc["plan_version"]=="0.1.218";
+    if(!target455 && (string?)doc["plan_version"]!="0.1.217") throw new InvalidOperationException("RS455 canonical version.");
+    foreach(var entry455 in new[]{c455,task455,red455})
+    {
+        if((string?)entry455["status"]!=(target455?"in_progress":"ready") || entry455["evidence"]!.AsArray().Count!=0)
+            throw new InvalidOperationException("RS455 activation reconciliation.");
+        entry455["status"]="in_progress";
+    }
+    if((string?)green455["status"]!="planned" || green455["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS455 GREEN canonical baseline.");
+    var prior455=c455["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var additions455=new[]{"docs/planning/decisions/m12-compatibility-red-closure-rs455.md","docs/engineering/m12-compatibility-red-evidence-rs454.json"};
+    if(target455)
+    {
+        if(additions455.Any(x=>prior455.Count(y=>y==x)!=1) ||
+            (string?)c455["refinement"]!="RS454 first-pass binary oracle confirmed two exact multiplication budget defects: magnitude 49 is accepted at maxBits=5 where the limit is 31, for both numerator and denominator. Existing in-budget exact arithmetic, typed Int64 and finite streaming refusal controls passed. RS455 reconciles RED activation and targets RED closure and GREEN readiness. GREEN must repair the minimum bounded multiplication path and qualify compatibility without widening budgets." || (string?)c455["readiness"]!="RS454 durable RED evidence reconciled. RS455 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits its durable receipt. Product repair, broader compatibility, API and documentation consolidation remain pending.")
+            throw new InvalidOperationException("RS455 canonical target.");
+    }
+    else
+    {
+        if(additions455.Any(x=>prior455.Contains(x,StringComparer.Ordinal)))
+            throw new InvalidOperationException("RS455 unexpected preexisting material.");
+        c455["files"]=Strings455(prior455.Concat(additions455).ToArray());
+        c455["refinement"]="RS454 first-pass binary oracle confirmed two exact multiplication budget defects: magnitude 49 is accepted at maxBits=5 where the limit is 31, for both numerator and denominator. Existing in-budget exact arithmetic, typed Int64 and finite streaming refusal controls passed. RS455 reconciles RED activation and targets RED closure and GREEN readiness. GREEN must repair the minimum bounded multiplication path and qualify compatibility without widening budgets.";
+        c455["readiness"]="RS454 durable RED evidence reconciled. RS455 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits its durable receipt. Product repair, broader compatibility, API and documentation consolidation remain pending.";
+        doc["plan_version"]="0.1.218";
+    }
+    Exact(doc,Read("docs/planning/backlog.json"),"RS455 exact canonical RED reconciliation.");
+    var native455=AtBaseline(pin455,".aura/workflow/plan/project.json");
+    var nodes455=Objects(native455,"milestones").SelectMany(Walk).ToArray();
+    var nativeRed455=nodes455.Single(x=>S(x,"id")=="M12-W01-C03-T1-R");
+    var nativeGreen455=nodes455.Single(x=>S(x,"id")=="M12-W01-C03-T1-G");
+    Need(nodes455.Length==949 && S(nativeRed455,"state")=="in-progress" &&
+        S(nativeGreen455,"state")=="not-ready" &&
+        S(nodes455.Single(x=>S(x,"id")=="M12-W01-C03-T1-V"),"state")=="not-ready","RS455 native RED baseline.");
+    nativeRed455["state"]="done";
+    nativeGreen455["state"]="ready";
+    Exact(native455,Read(".aura/workflow/plan/project.json"),"RS455 only RED closure and GREEN readiness.");
+    Need(S(Canonical(doc).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 gate.");
+    Need(File.Exists("docs/planning/decisions/m12-compatibility-red-closure-rs455.md") && File.Exists("docs/engineering/m12-compatibility-red-evidence-rs454.json"),"Missing RED closure material.");
+    Console.WriteLine("MATH-RS455-COMPATIBILITY-RED-CLOSURE|gaps=2|pinnedInputs=294|RED=done|GREEN=ready|repair=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-compatibility-red"])
 {
     const string pin454="b3de36960b4ede932bf32f273dbe482b9e0a0bdf";
