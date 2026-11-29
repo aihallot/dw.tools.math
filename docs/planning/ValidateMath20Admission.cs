@@ -58,6 +58,72 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-rational-hot-path-green-closure"])
+{
+    const string pin491="3097ab6f0efa082d6199134128215b2ce9eb4a31";
+    void Check491(int number,int attempt,int failures,string id,string prefix,string[] required)
+    {
+        var run="RS"+number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var receipt=".aura/workflow/reports/"+run+"/attempt-"+attempt.ToString("D3",System.Globalization.CultureInfo.InvariantCulture)+".json";
+        var report=Read(receipt);
+        Exact(AtBaseline(pin491,receipt),report,"Immutable receipt "+run);
+        Need(S(report,"runId")==run && S(report,"outcome")=="succeeded" &&
+            (int?)report["attempt"]==attempt && S(report["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report["priorInvocationFailures"]!["count"]==failures &&
+            (bool?)report["priorInvocationFailures"]!["firstPassSucceeded"]==(failures==0) &&
+            report["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage "+run);
+        var result=Objects(report,"validations").Single(x=>S(x,"Id")==id);
+        Need((int?)result["ExitCode"]==0 && (bool?)result["TimedOut"]==false &&
+            (bool?)result["Cancelled"]==false,"Focused success "+id);
+        var marker=S(result,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+            .Select(x=>x.TrimEnd('\r')).Single(x=>x.StartsWith(prefix,StringComparison.Ordinal));
+        Need(marker.EndsWith("|PASS",StringComparison.Ordinal) &&
+            required.All(x=>marker.Contains(x,StringComparison.Ordinal)),"Bounded evidence "+prefix);
+    }
+    Check491(481,1,2,"math-rs481-retained-cross-cancellation","MATH-RS481-RETAINED-CROSS-CANCEL|",["|workloads=8|pairs=3|samples=336|","|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS"]);
+    Check491(483,2,1,"math-rs483-retained-span-parsing","MATH-RS483-RETAINED-SPAN-PARSE|",["|oracleCasesPerBuild=1578|","|decimalSafe=false|eligible=false|productionChanged=false|publication=false|PASS"]);
+    Check491(485,1,0,"math-rs485-retained-comparison","MATH-RS485-RETAINED-COMPARE|",["|oracleCasesPerBuild=1089|","|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS"]);
+    Check491(487,1,0,"math-rs487-retained-binary64-decode","MATH-RS487-RETAINED-DECODE|",["|oracleFinitePerBuild=24564|oracleRefusedPerBuild=6|","|material=true|targetSafe=true|smallSafe=true|subnormalSafe=true|integerSafe=true|eligible=true|productionChanged=false|publication=false|PASS"]);
+    Check491(488,1,0,"math-rs488-binary64-forward-qualified","MATH-RS488-FORWARD-QUALIFICATION|",["|finiteCasesPerBuild=20|typedRefusalsPerBuild=9|matrixCasesPerBuild=4|exactMarkerParity=true|","|rebuild=false|productionChanged=false|publication=false|PASS"]);
+    Check491(489,1,0,"math-rs489-integrated-decoder-focused","MATH-RS489-INTEGRATED-DECODER|",["|sourceSha256=3833347cd7d2f246a122e1c764ebeb758ec00ce8a0743c4a6a5da343fb0281fe|candidateSourceSha256=3833347cd7d2f246a122e1c764ebeb758ec00ce8a0743c4a6a5da343fb0281fe|","|historicalInputs=294|currentInputs=295|priorDeltas=2|decoderDelta=1|newTestFiles=1|focusedPassed=16|forwardMarkers=30|lockedRestore=true|audit=true|publication=false|PASS"]);
+    Check491(490,1,0,"math-rs490-retained-integrated-decoder","MATH-RS490-RETAINED-INTEGRATION|",["|historicalInputs=294|currentInputs=295|priorDeltas=2|decoderDelta=1|newTestFiles=1|binaryCopies=7|focusedPassed=16|forwardMarkers=30|","|oracleSha256=f40bb537178a4981106f32ee259a1f7a3bb83272b1c916aff901a307d03c9b06|rebuild=false|productionChanged=false|publication=false|PASS"]);
+    var expected491=AtBaseline(pin491,"docs/planning/backlog.json");
+    Need(S(expected491,"plan_version")=="0.1.252","Canonical closure baseline.");
+    var chunk491=Canonical(expected491).Single(x=>S(x,"id")=="M12-W02-C01");
+    var green491=Canonical(expected491).Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    var verify491=Canonical(expected491).Single(x=>S(x,"id")=="M12-W02-C01-T1-V");
+    Need(S(green491,"status")=="in_progress" && S(verify491,"status")=="planned" &&
+        green491["evidence"]!.AsArray().Count==0 && verify491["evidence"]!.AsArray().Count==0,"Canonical GREEN boundary.");
+    foreach(var path491 in new[]{"docs/engineering/VerifyM12IntegratedBinary64Decoder.cs","docs/planning/decisions/m12-binary64-decode-verification-rs490.md","docs/planning/decisions/m12-rational-hot-path-green-closure-rs491.md"})
+    {
+        Need(File.Exists(path491) && !Objects(chunk491,"files").Any(x=>x.GetValue<string>()==path491),"Closure material "+path491);
+        chunk491["files"]!.AsArray().Add(JsonValue.Create(path491));
+    }
+    const string command491="dotnet run --file docs/engineering/VerifyM12IntegratedBinary64Decoder.cs";
+    Need(!Objects(chunk491,"commands").Any(x=>x.GetValue<string>()==command491),"New verification command.");
+    chunk491["commands"]!.AsArray().Add(JsonValue.Create(command491));
+    chunk491["readiness"]="RS490 independently verified the retained RS489 decoder integration. RS491 targets native GREEN completion and Verification readiness, with canonical lifecycle reconciliation pending its durable receipt. Final bounded acceptance and API/Discovery disposition remain separate.";
+    chunk491["refinement"]="Retain the cross-cancellation, span-parsing and rational comparison rejections; admit only the qualified exact binary64 decoder. Preserve all 295 integrated inputs, seven binary identities, 16 focused tests and 30 historical forward markers. No benchmark replay, global performance claim, publication or complete API claim.";
+    expected491["plan_version"]="0.1.253";
+    Exact(expected491,Read("docs/planning/backlog.json"),"Canonical evidence delta only.");
+    var native491=AtBaseline(pin491,".aura/workflow/plan/project.json");
+    var nodes491=Objects(native491,"milestones").SelectMany(Walk).ToArray();
+    var nativeGreen491=nodes491.Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    var nativeVerify491=nodes491.Single(x=>S(x,"id")=="M12-W02-C01-T1-V");
+    Need(S(nativeGreen491,"state")=="in-progress" && S(nativeVerify491,"state")=="not-ready","Native closure baseline.");
+    nativeGreen491["state"]="done";
+    nativeVerify491["state"]="ready";
+    Exact(native491,Read(".aura/workflow/plan/project.json"),"Only GREEN closure and Verification readiness admitted.");
+    foreach(var path491 in new[]{"src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs",
+        "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs","docs/planning/decisions/m12-binary64-decode-verification-rs490.md",
+        "docs/discovery/qualification/m8-discovery-manifest.json",
+        ".agents/skills/dw-tools-math/references/manifest.json","global.json"})
+        Need(AtBaselineText(pin491,path491).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path491).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path491);
+    Console.WriteLine("MATH-RS491-RATIONAL-GREEN-CLOSURE|rejected=3|integrated=1|retainedReceipts=7|nativeGreen=done|nativeVerification=ready|finalVerification=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-binary64-decode-integration"])
 {
     const string pin489="94cd1b58af3a6ef57446af03684b3a4e3ff52249";

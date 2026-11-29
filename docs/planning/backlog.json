@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.252",
+  "plan_version": "0.1.253",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11534,7 +11534,10 @@
         "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
         "docs/planning/decisions/m12-binary64-decode-integration-rs489.md",
         "src/projects/dw.quantities/ExactBinaryNumber.cs",
-        "tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs"
+        "tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs",
+        "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
+        "docs/planning/decisions/m12-binary64-decode-verification-rs490.md",
+        "docs/planning/decisions/m12-rational-hot-path-green-closure-rs491.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11548,7 +11551,8 @@
         "dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-decode-forward",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-integrated-binary64-decoder"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-integrated-binary64-decoder",
+        "dotnet run --file docs/engineering/VerifyM12IntegratedBinary64Decoder.cs"
       ],
       "evidence": [],
       "tasks": [
@@ -11586,8 +11590,8 @@
           ]
         }
       ],
-      "readiness": "RS488 qualified the exact retained decoder candidate against the historical forward-conversion oracle. RS489 integrates only that decoder method, adds focused persistent tests and qualifies the fresh isolated build; GREEN remains in progress.",
-      "refinement": "Preserve the exact RS486 candidate method and all previous numerical contracts. Reconcile the 294 historical inputs and two earlier admitted deltas with only the decoder source delta and one new test file; require 16 focused tests and all 30 forward-oracle markers on the fresh assembly context. Historical probes retain their pinned checkout scope. No global performance or publication claim."
+      "readiness": "RS490 independently verified the retained RS489 decoder integration. RS491 targets native GREEN completion and Verification readiness, with canonical lifecycle reconciliation pending its durable receipt. Final bounded acceptance and API/Discovery disposition remain separate.",
+      "refinement": "Retain the cross-cancellation, span-parsing and rational comparison rejections; admit only the qualified exact binary64 decoder. Preserve all 295 integrated inputs, seven binary identities, 16 focused tests and 30 historical forward markers. No benchmark replay, global performance claim, publication or complete API claim."
     },
     {
       "id": "M12-W02-C02",
