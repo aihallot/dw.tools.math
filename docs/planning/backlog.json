@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.229",
+  "plan_version": "0.1.230",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11376,7 +11376,11 @@
         "tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs",
         "docs/engineering/ProbeM12FinancialAliases.cs",
         "docs/planning/decisions/m12-financial-aliases-rs466.md",
-        "docs/engineering/m12-financial-naming-evidence-rs465.json"
+        "docs/engineering/m12-financial-naming-evidence-rs465.json",
+        "src/projects/dw.tools.math.scientific/BoundedScientificAggregate64.cs",
+        "tests/projects/dw.tools.math.scientific.tests/BoundedScientificAggregate64AliasTests.cs",
+        "docs/planning/decisions/m12-scientific-aggregate-aliases-rs467.md",
+        "docs/engineering/m12-financial-alias-evidence-rs466.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11389,7 +11393,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-conversion",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline",
-        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate"
       ],
       "evidence": [],
       "tasks": [
@@ -11427,8 +11432,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS465 historical financial API naming baseline reconciled. RS466 targets additive developer-facing financial aliases and scoped legacy compatibility; further alias review, admitted Discovery consistency and operational documentation remain pending; no publication.",
-      "refinement": "RS465 first-pass qualified two historical entry types, four methods, ten constants and twelve outcome controls. RS466 adds two forwarding entry types and four methods, with isolated audited build, retained Scientific public member comparison and 160 focused tests."
+      "readiness": "GREEN in progress; RS466 financial aliases qualified and reconciled. RS467 targets two additive scientific aggregate entry aliases; scoped Discovery consistency and operational documentation remain pending; no publication.",
+      "refinement": "RS466 first-pass preserved 59 historical public types and qualified four forwarding methods with 160 tests. RS467 reuses the Scientific alias verifier to preserve all 61 RS466 public types and qualify two aggregate forwarding methods with 142 focused tests."
     },
     {
       "id": "M12-W02-C01",

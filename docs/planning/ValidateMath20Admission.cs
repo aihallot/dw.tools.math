@@ -57,6 +57,65 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-scientific-aggregate-aliases"])
+{
+    const string pin467="212be84c2e6dc80073bcf256715c2026d345e284";
+    const string reportPath467=".aura/workflow/reports/RS466/attempt-001.json";
+    var report467=Read(reportPath467);
+    var proof467=Read(".workflow/runs/RS466/preparation-proof.json");
+    Need(S(report467,"runId")=="RS466" && S(report467,"outcome")=="succeeded" &&
+        (int?)report467["attempt"]==1 && S(report467["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report467["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report467["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report467["boundaryViolations"]!.AsArray().Count==0 &&
+        report467["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof467["payloadCompiled"]==true && (int?)proof467["rehearsedValidationCount"]==10,"RS466 lineage.");
+    Exact(AtBaseline(pin467,reportPath467),report467,"RS466 immutable report.");
+    var focused467=Objects(report467,"validations").Single(x=>S(x,"Id")=="math-rs466-financial-aliases-focused");
+    Need((int?)focused467["ExitCode"]==0 && (bool?)focused467["TimedOut"]==false &&
+        (bool?)focused467["Cancelled"]==false,"RS466 focused success.");
+    var markers467=S(focused467,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS466-",StringComparison.Ordinal)).ToArray();
+    var ledger467=Read("docs/engineering/m12-financial-alias-evidence-rs466.json");
+    Need(S(ledger467,"sourceResultCommit")==pin467 && S(ledger467,"reportPath")==reportPath467 &&
+        S(ledger467,"validationId")=="math-rs466-financial-aliases-focused" &&
+        S(ledger467,"executor")=="0.1.82" && (int?)ledger467["attempt"]==1 && (bool?)ledger467["firstPass"]==true &&
+        markers467.Length==1 && markers467.SequenceEqual(Objects(ledger467,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        markers467[0].EndsWith("|lockedRestore=true|audit=true|publication=false|PASS",StringComparison.Ordinal) &&
+        (int?)ledger467["oldPublicTypes"]==59 && (int?)ledger467["addedTypes"]==2 && (int?)ledger467["addedMethods"]==4 &&
+        (int?)ledger467["legacyTests"]==156 && (int?)ledger467["aliasTests"]==4 && (int?)ledger467["passed"]==160 &&
+        (bool?)ledger467["publication"]==false,"RS466 exact ledger.");
+    var fields467=markers467[0].Split('|').Skip(1).SkipLast(1).Select(x=>x.Split('=',2))
+        .ToDictionary(x=>x[0],x=>x[1],StringComparer.Ordinal);
+    foreach(var key467 in new[]{"workspace","dllSha256","testDllSha256","trxSha256"})
+        Need(fields467[key467]==S(ledger467,key467),"RS466 artifact identity "+key467);
+    foreach(var (path467,key467) in new[]{
+        ("src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs","sourceSha256"),
+        ("tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs","testSourceSha256")})
+    {
+        var operation467=Objects(report467["payloadObservation"]!,"Operations").Single(x=>S(x,"Path")==path467 && S(x,"Operation")=="replace-from-staged");
+        Need(S(operation467,"AfterSha256")==S(ledger467,key467),"RS466 added source identity.");
+    }
+    var expected467=AtBaseline(pin467,"docs/planning/backlog.json");
+    Need(S(expected467,"plan_version")=="0.1.229","RS467 baseline version.");
+    var chunk467=Objects(expected467,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path467 in new[]{"src/projects/dw.tools.math.scientific/BoundedScientificAggregate64.cs","tests/projects/dw.tools.math.scientific.tests/BoundedScientificAggregate64AliasTests.cs","docs/planning/decisions/m12-scientific-aggregate-aliases-rs467.md","docs/engineering/m12-financial-alias-evidence-rs466.json"})
+    {
+        Need(!Objects(chunk467,"files").Any(x=>x.GetValue<string>()==path467) && File.Exists(path467),"RS467 material.");
+        chunk467["files"]!.AsArray().Add(JsonValue.Create(path467));
+    }
+    const string command467="dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate";
+    Need(!Objects(chunk467,"commands").Any(x=>x.GetValue<string>()==command467),"RS467 command baseline.");
+    chunk467["commands"]!.AsArray().Add(JsonValue.Create(command467));
+    chunk467["readiness"]="GREEN in progress; RS466 financial aliases qualified and reconciled. RS467 targets two additive scientific aggregate entry aliases; scoped Discovery consistency and operational documentation remain pending; no publication.";
+    chunk467["refinement"]="RS466 first-pass preserved 59 historical public types and qualified four forwarding methods with 160 tests. RS467 reuses the Scientific alias verifier to preserve all 61 RS466 public types and qualify two aggregate forwarding methods with 142 focused tests.";
+    expected467["plan_version"]="0.1.230";
+    Exact(expected467,Read("docs/planning/backlog.json"),"RS467 canonical reconciliation.");
+    Exact(AtBaseline(pin467,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Exact(AtBaseline(pin467,".agents/skills/dw-tools-math/references/manifest.json"),Read(".agents/skills/dw-tools-math/references/manifest.json"),"No Discovery change.");
+    Console.WriteLine("MATH-RS467-AGGREGATE-RECONCILIATION|GREEN=in-progress|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-financial-aliases"])
 {
     const string pin466="cc289ed2de99f916542b34a4683124230ff536c2";
