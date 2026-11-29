@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.233",
+  "plan_version": "0.1.234",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11387,7 +11387,9 @@
         "docs/distribution/current-local-consumption.md",
         "docs/engineering/dotnet-authoring-checklist.md",
         "docs/planning/decisions/m12-current-operational-documentation-rs469.md",
-        "docs/planning/decisions/m12-compatibility-green-closure-rs470.md"
+        "docs/planning/decisions/m12-compatibility-green-closure-rs470.md",
+        "docs/planning/decisions/m12-compatibility-verification-artifacts-rs471.md",
+        "docs/engineering/VerifyM12RetainedCompatibility.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11401,7 +11403,8 @@
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline",
         "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate"
+        "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate",
+        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11426,21 +11429,23 @@
               "id": "M12-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS470/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W01-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "GREEN evidence delivered by RS456 through RS469. RS470 targets native GREEN completion and Verification readiness; canonical lifecycle reconciliation awaits its durable receipt. Independent retained-artifact and bounded acceptance verification remain pending; no publication.",
-      "refinement": "RS456 corrected Multiply and RS458 qualified Add with 7776 independent comparisons each. RS459-RS469 qualified bounded compatibility, numerical budgets, six forwarding methods, unchanged admitted Discovery and three current operational documents. RS470 consolidates their durable evidence without replay or wider certification."
+      "readiness": "GREEN done; Verification in progress. RS471 targets read-only independent verification of four retained build/test workspaces; exact/replay, scoped alias and Discovery acceptance remain to be reconciled. No publication.",
+      "refinement": "RS470 closed native GREEN and readied Verification. RS471 reconciles the durable GREEN receipt, activates Verification and checks four retained corrected-rational and alias build/test artifact identities and TRX outcomes without rebuilding."
     },
     {
       "id": "M12-W02-C01",

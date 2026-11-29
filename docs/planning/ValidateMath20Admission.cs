@@ -57,6 +57,47 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-compatibility-verification-artifacts"])
+{
+    const string pin471="9002ac4f61b343aab8c05f4517fcae2c083b2daf";
+    const string receiptPath471=".aura/workflow/reports/RS470/attempt-001.json";
+    var receipt471=Read(receiptPath471);
+    Exact(AtBaseline(pin471,receiptPath471),receipt471,"RS470 immutable receipt.");
+    Need(S(receipt471,"runId")=="RS470" && S(receipt471,"outcome")=="succeeded" &&
+        (int?)receipt471["attempt"]==1 && S(receipt471["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)receipt471["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)receipt471["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        receipt471["boundaryViolations"]!.AsArray().Count==0,"RS470 lineage.");
+    var old471=AtBaseline(pin471,"docs/planning/backlog.json");
+    Need(S(old471,"plan_version")=="0.1.233","Canonical baseline.");
+    var chunk471=Canonical(old471).Single(x=>S(x,"id")=="M12-W01-C03");
+    var green471=Canonical(old471).Single(x=>S(x,"id")=="M12-W01-C03-T1-G");
+    var verify471=Canonical(old471).Single(x=>S(x,"id")=="M12-W01-C03-T1-V");
+    Need(S(green471,"status")=="in_progress" && S(verify471,"status")=="planned" &&
+        green471["evidence"]!.AsArray().Count==0 && verify471["evidence"]!.AsArray().Count==0,"Canonical reconciliation boundary.");
+    green471["status"]="done";
+    green471["evidence"]!.AsArray().Add(JsonValue.Create(receiptPath471));
+    verify471["status"]="in_progress";
+    chunk471["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-compatibility-verification-artifacts-rs471.md"));
+    chunk471["files"]!.AsArray().Add(JsonValue.Create("docs/engineering/VerifyM12RetainedCompatibility.cs"));
+    chunk471["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check"));
+    chunk471["readiness"]="GREEN done; Verification in progress. RS471 targets read-only independent verification of four retained build/test workspaces; exact/replay, scoped alias and Discovery acceptance remain to be reconciled. No publication.";
+    chunk471["refinement"]="RS470 closed native GREEN and readied Verification. RS471 reconciles the durable GREEN receipt, activates Verification and checks four retained corrected-rational and alias build/test artifact identities and TRX outcomes without rebuilding.";
+    old471["plan_version"]="0.1.234";
+    Exact(old471,Read("docs/planning/backlog.json"),"Canonical verification activation delta only.");
+    var native471=AtBaseline(pin471,".aura/workflow/plan/project.json");
+    var nodes471=Objects(native471,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes471.Single(x=>S(x,"id")=="M12-W01-C03-T1-G"),"state")=="done","Native GREEN baseline.");
+    var nativeVerify471=nodes471.Single(x=>S(x,"id")=="M12-W01-C03-T1-V");
+    Need(S(nativeVerify471,"state")=="ready","Native Verification baseline.");
+    nativeVerify471["state"]="in-progress";
+    Exact(native471,Read(".aura/workflow/plan/project.json"),"Only Verification activation admitted.");
+    foreach(var path471 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","global.json"})
+        Exact(AtBaseline(pin471,path471),Read(path471),"Unchanged authority "+path471);
+    Need(File.Exists("docs/planning/decisions/m12-compatibility-verification-artifacts-rs471.md") && File.Exists("docs/engineering/VerifyM12RetainedCompatibility.cs"),"Verification material.");
+    Console.WriteLine("MATH-RS471-VERIFICATION-ACTIVATION|nativeGreen=done|nativeVerification=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-compatibility-green-closure"])
 {
     const string pin470="19cfd5e191ab167bab1e9fe42915621e9f49ee09";
