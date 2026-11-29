@@ -10,7 +10,8 @@ using System.Text.Json;
 var irMode = args is ["--check-ir-replay"];
 var streamingMode = args is ["--check-streaming-budget"];
 var conversionMode = args is ["--check-binary64-conversion"];
-if (!irMode && !streamingMode && !conversionMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
+var linearMode = args is ["--check-linear-algebra-budget"];
+if (!irMode && !streamingMode && !conversionMode && !linearMode && args is not ["--check"]) throw new ArgumentException("Expected a supported compatibility check mode.");
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 var repo = Path.GetFullPath(".");
@@ -58,11 +59,11 @@ string PinnedDependency(string name)
     Pin(path,Text(row,"sha256"));
     return path;
 }
-var irPath=(irMode||conversionMode)?PinnedDependency("dw.tools.math.ir"):null;
+var irPath=(irMode||conversionMode||linearMode)?PinnedDependency("dw.tools.math.ir"):null;
 var compositionPath=irMode?PinnedDependency("dw.tools.math.composition"):null;
 var statisticsPath=streamingMode?PinnedDependency("dw.tools.math.statistics"):null;
-var numericsPath=conversionMode?PinnedDependency("dw.tools.math.numerics"):null;
-Need(artifacts.Count==((irMode||conversionMode)?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
+var numericsPath=(conversionMode||linearMode)?PinnedDependency("dw.tools.math.numerics"):null;
+Need(artifacts.Count==((irMode||conversionMode||linearMode)?10:streamingMode?9:8) && Hash(oldDll)!=Hash(newDll),"Distinct qualified DLLs.");
 void CheckInputs()
 {
     foreach(var (path,oldHash) in inputs)
@@ -88,6 +89,19 @@ Need(oldAssembly.FullName==newAssembly.FullName && oldAssembly.GetName().Name=="
     AssemblyLoadContext.GetLoadContext(oldAssembly)==oldContext &&
     AssemblyLoadContext.GetLoadContext(newAssembly)==newContext &&
     Hash(oldAssembly.Location)==Text(oldRow,"sha256") && Hash(newAssembly.Location)==Text(current,"dllSha256"),"Loaded identities.");
+if(linearMode)
+{
+    var ir=newContext.LoadFromAssemblyPath(irPath!);
+    var numerics=newContext.LoadFromAssemblyPath(numericsPath!);
+    Need(AssemblyLoadContext.GetLoadContext(ir)==newContext && AssemblyLoadContext.GetLoadContext(numerics)==newContext &&
+        Hash(ir.Location)==artifacts[irPath!] && Hash(numerics.Location)==artifacts[numericsPath!],"Pinned linear algebra dependencies.");
+    LinearAlgebraBudget(numerics);
+    CheckInputs();
+    oldContext.Unload();
+    newContext.Unload();
+    Console.WriteLine("MATH-RS463-LINEAR-BUDGET|solveCases=6|luCases=6|qrCases=6|spectrumCases=3|typedRefusals=8|exceptionRefusals=3|thresholdControls=2|inputs=294|deltas=2|artifacts=10|rebuild=false|publication=false|PASS");
+    return;
+}
 if(conversionMode)
 {
     var ir=newContext.LoadFromAssemblyPath(irPath!);
@@ -558,6 +572,199 @@ static void Binary64Budget(Assembly numerics,Assembly ir,Assembly quantities)
     Rejected(ConvertMatrix(mixed,"RequireExact"),"Rounded");
     Rejected(ConvertMatrix(Matrix((1,2),(one<<1024,one)),"AllowRounded"),"Overflow");
     Console.WriteLine("MATH-RS462-MATRIX|exactSuccess=1|roundedSuccess=1|atomicRefusals=2|roundedElements=2|maxError="+maximumError.N+"/"+maximumError.D+"|PASS");
+}
+static void LinearAlgebraBudget(Assembly numerics)
+{
+    var matrixType=numerics.GetType("Dw.Tools.Math.Numerics.FiniteMatrix64",throwOnError:true)!;
+    var vectorType=numerics.GetType("Dw.Tools.Math.Numerics.FiniteVector64",throwOnError:true)!;
+    var algebra=numerics.GetType("Dw.Tools.Math.Numerics.BoundedLinearAlgebra64",throwOnError:true)!;
+    static MethodInfo M(Type type,string name,params Type[] parameters)=>type.GetMethod(name,parameters) ??
+        throw new InvalidDataException("Missing "+type.Name+"."+name);
+    static object? P(object instance,string name)=>(instance.GetType().GetProperty(name) ??
+        throw new InvalidDataException("Missing "+name)).GetValue(instance);
+    var createMatrix=M(matrixType,"Create",typeof(int),typeof(int),typeof(IEnumerable<double>));
+    var createVector=M(vectorType,"Create",typeof(IEnumerable<double>));
+    var solve=M(algebra,"Solve",matrixType,vectorType,typeof(double));
+    var lu=M(algebra,"FactorLu",matrixType,typeof(double));
+    var qr=M(algebra,"FactorQr",matrixType,typeof(double));
+    var spectrum=M(algebra,"SingularValues2x2",matrixType);
+    var matrixCopy=M(matrixType,"ToProviderArrayCopy");
+    var at=M(vectorType,"At",typeof(int));
+    const double threshold=1e-12;
+    Need((int)algebra.GetField("MaximumDimension")!.GetRawConstantValue()! ==16 &&
+        (double)algebra.GetField("DefaultRelativeThreshold")!.GetRawConstantValue()! ==threshold,"Existing dimension and threshold contract.");
+    object Matrix(int rows,int cols,double[] values)=>createMatrix.Invoke(null,new object[]{rows,cols,values})!;
+    object Vector(double[] values)=>createVector.Invoke(null,new object[]{values})!;
+    object Solve(object matrix,object rhs,double tolerance=threshold)=>solve.Invoke(null,new[]{matrix,rhs,(object)tolerance})!;
+    object Lu(object matrix)=>lu.Invoke(null,new[]{matrix,(object)threshold})!;
+    object Qr(object matrix,double tolerance=threshold)=>qr.Invoke(null,new[]{matrix,(object)tolerance})!;
+    object Spectrum(object matrix)=>spectrum.Invoke(null,new[]{matrix})!;
+    static (BigInteger N,BigInteger D) Reduced(BigInteger n,BigInteger d)
+    {
+        var gcd=BigInteger.GreatestCommonDivisor(BigInteger.Abs(n),d);
+        return(n/gcd,d/gcd);
+    }
+    static (BigInteger N,BigInteger D) Plus((BigInteger N,BigInteger D) a,(BigInteger N,BigInteger D) b)=>
+        Reduced(a.N*b.D+b.N*a.D,a.D*b.D);
+    static (BigInteger N,BigInteger D) Product((BigInteger N,BigInteger D) a,(BigInteger N,BigInteger D) b)=>
+        Reduced(a.N*b.N,a.D*b.D);
+    static (BigInteger N,BigInteger D) Error((BigInteger N,BigInteger D) actual,double expected)
+    {
+        var target=Dyadic(expected);
+        return Reduced(BigInteger.Abs(actual.N*target.D-target.N*actual.D),actual.D*target.D);
+    }
+    static (BigInteger N,BigInteger D) Max((BigInteger N,BigInteger D) a,(BigInteger N,BigInteger D) b)=>
+        a.N*b.D>=b.N*a.D?a:b;
+    static string Check((BigInteger N,BigInteger D) error,string label)
+    {
+        Need(error.N>=0 && error.D>0 && (error.N<<40)<=error.D,"Error budget exceeded: "+label);
+        return error.N.ToString(CultureInfo.InvariantCulture)+"/"+error.D.ToString(CultureInfo.InvariantCulture);
+    }
+    static (BigInteger N,BigInteger D) Dot(double[] left,double[] right)
+    {
+        Need(left.Length==right.Length,"Oracle dot shape.");
+        (BigInteger N,BigInteger D) result=(0,1);
+        for(int i=0;i<left.Length;i++) result=Plus(result,Product(Dyadic(left[i]),Dyadic(right[i])));
+        return result;
+    }
+    static double[] Scaled(double[] values,int power)=>values.Select(x=>Math.ScaleB(x,power)).ToArray();
+    static double[] Row(double[,] values,int row)=>Enumerable.Range(0,values.GetLength(1)).Select(i=>values[row,i]).ToArray();
+    static double[] Column(double[,] values,int col)=>Enumerable.Range(0,values.GetLength(0)).Select(i=>values[i,col]).ToArray();
+    double[,] Copy(object result,string property,int rows,int cols)
+    {
+        var matrix=P(result,property) ?? throw new InvalidDataException("Missing result matrix "+property);
+        var copy=(double[,])matrixCopy.Invoke(matrix,null)!;
+        Need(copy.GetLength(0)==rows && copy.GetLength(1)==cols,"Result matrix shape.");
+        return copy;
+    }
+    static void Status(object result,string expected)
+    {
+        Need(P(result,"Status")?.ToString()==expected,"Expected "+expected+"; observed "+P(result,"Status"));
+    }
+    static void NoResult(object result,string status,params string[] fields)
+    {
+        Status(result,status);
+        foreach(var field in fields) Need(P(result,field) is null,"Refusal exposed "+field);
+    }
+    (string Name,double[] A,double[] X,double[] B,int[] Permutation)[] systems=[
+        ("regular",[3,2,1,4],[1,-2],[-1,-7],[0,1]),
+        ("pivot-swap",[0,2,3,1],[2,-1],[-2,5],[1,0])
+    ];
+    (string Name,int Rows,double[] A)[] qrCases=[
+        ("square",2,[3,2,1,4]),
+        ("tall",3,[1,2,3,-4,-2,5])
+    ];
+    foreach(int power in new[]{-100,0,100})
+    {
+        foreach(var fixture in systems)
+        {
+            var matrix=Matrix(2,2,Scaled(fixture.A,power));
+            var result=Solve(matrix,Vector(Scaled(fixture.B,power)));
+            Status(result,"Success");
+            Need(P(result,"HasUniqueSolution") is true,"Missing unique solution.");
+            var solution=P(result,"Solution")!;
+            Need((int)P(solution,"Length")! ==2,"Solution shape.");
+            var x=new[]{(double)at.Invoke(solution,new object[]{0})!,(double)at.Invoke(solution,new object[]{1})!};
+            (BigInteger N,BigInteger D) forward=(0,1),residual=(0,1),reconstruction=(0,1);
+            for(int i=0;i<2;i++)
+            {
+                forward=Max(forward,Error(Dyadic(x[i]),fixture.X[i]));
+                residual=Max(residual,Error(Dot(fixture.A.Skip(2*i).Take(2).ToArray(),x),fixture.B[i]));
+            }
+            var reportedAbsolute=(double)P(result,"AbsoluteResidualInfinity")!;
+            var reportedRelative=(double)P(result,"RelativeResidualInfinity")!;
+            Need(reportedAbsolute>=0 && reportedRelative>=0,"Residual sign.");
+            var forwardText=Check(forward,"forward");
+            var residualText=Check(residual,"independent normalized residual");
+            var reportedAbsText=Check(Reduced(Dyadic(Math.ScaleB(reportedAbsolute,-power)).N,Dyadic(Math.ScaleB(reportedAbsolute,-power)).D),"reported normalized residual");
+            var reportedRelText=Check(Dyadic(reportedRelative),"reported relative residual");
+            var factors=Lu(matrix);
+            Status(factors,"Success");
+            Need(P(factors,"Factored") is true,"LU incomplete.");
+            var perm=(IEnumerable<int>)P(factors,"RowPermutation")!;
+            var permutation=perm.ToArray();
+            Need(permutation.SequenceEqual(fixture.Permutation),"Unexpected LU pivot permutation.");
+            var lower=Copy(factors,"Lower",2,2);
+            var upper=Copy(factors,"Upper",2,2);
+            for(int i=0;i<2;i++)
+            for(int j=0;j<2;j++)
+            {
+                Need((i!=j || lower[i,j]==1d) && (i<=j || upper[i,j]==0d) &&
+                    (i>=j || lower[i,j]==0d),"LU triangular structure.");
+                reconstruction=Max(reconstruction,Error(Dot(Row(lower,i),Scaled(Column(upper,j),-power)),fixture.A[2*permutation[i]+j]));
+            }
+            Console.WriteLine("MATH-RS463-SOLVE-LU|case="+fixture.Name+"|scalePower="+power+"|forward="+forwardText+
+                "|residual="+residualText+"|reportedAbsolute="+reportedAbsText+"|reportedRelative="+reportedRelText+
+                "|reconstruction="+Check(reconstruction,"LU reconstruction")+"|boundPower=-40|PASS");
+        }
+        foreach(var fixture in qrCases)
+        {
+            var result=Qr(Matrix(fixture.Rows,2,Scaled(fixture.A,power)));
+            Status(result,"Success");
+            Need(P(result,"Factored") is true,"QR incomplete.");
+            var q=Copy(result,"Q",fixture.Rows,fixture.Rows);
+            var r=Copy(result,"R",fixture.Rows,2);
+            (BigInteger N,BigInteger D) reconstruction=(0,1),orthogonality=(0,1);
+            for(int i=0;i<fixture.Rows;i++)
+            {
+                for(int j=0;j<2;j++)
+                {
+                    Need(i<=j || r[i,j]==0d,"QR triangular structure.");
+                    reconstruction=Max(reconstruction,Error(Dot(Row(q,i),Scaled(Column(r,j),-power)),fixture.A[2*i+j]));
+                }
+                for(int j=0;j<fixture.Rows;j++)
+                    orthogonality=Max(orthogonality,Error(Dot(Column(q,i),Column(q,j)),i==j?1d:0d));
+            }
+            Console.WriteLine("MATH-RS463-QR|case="+fixture.Name+"|scalePower="+power+
+                "|reconstruction="+Check(reconstruction,"QR reconstruction")+"|orthogonality="+Check(orthogonality,"QR orthogonality")+"|boundPower=-40|PASS");
+        }
+        var spec=Spectrum(Matrix(2,2,Scaled([2,0,0,-1],power)));
+        Status(spec,"Success");
+        var largestError=Error(Dyadic(Math.ScaleB((double)P(spec,"LargestSingularValue")!,-power)),2d);
+        var smallestError=Error(Dyadic(Math.ScaleB((double)P(spec,"SmallestSingularValue")!,-power)),1d);
+        var ratioError=Error(Dyadic((double)P(spec,"ConditionRatio")!),2d);
+        Console.WriteLine("MATH-RS463-SPECTRUM|scalePower="+power+"|largest="+Check(largestError,"largest singular value")+
+            "|smallest="+Check(smallestError,"smallest singular value")+"|ratio="+Check(ratioError,"condition ratio")+"|boundPower=-40|PASS");
+    }
+    string[] solveFields=["Solution","AbsoluteResidualInfinity","RelativeResidualInfinity","TwoByTwoSpectralConditionEstimate"];
+    string[] qrFields=["Q","R"];
+    string[] spectrumFields=["LargestSingularValue","SmallestSingularValue","ConditionRatio"];
+    var rankOne=Matrix(2,2,[1,2,2,4]);
+    var nearValue=Math.ScaleB(1d,-44);
+    var near=Matrix(2,2,[1,0,0,nearValue]);
+    var nearRight=Vector([1,nearValue]);
+    var tooLarge=Matrix(17,17,new double[289]);
+    var overflow=Matrix(2,2,[double.MaxValue,double.MaxValue,-double.MaxValue,double.MaxValue]);
+    NoResult(Solve(rankOne,Vector([3,6])),"Singular",solveFields);
+    NoResult(Solve(near,nearRight),"Singular",solveFields);
+    NoResult(Solve(tooLarge,Vector(new double[17])),"BudgetExceeded",solveFields);
+    NoResult(Solve(overflow,Vector([1,1])),"NonFiniteIntermediate",solveFields);
+    NoResult(Qr(rankOne),"RankDeficient",qrFields);
+    NoResult(Qr(near),"RankDeficient",qrFields);
+    NoResult(Qr(tooLarge),"BudgetExceeded",qrFields);
+    NoResult(Spectrum(Matrix(2,2,[double.MaxValue,0,0,double.MaxValue])),"NonFiniteIntermediate",spectrumFields);
+    static void Refuse<T>(Action action) where T:Exception
+    {
+        try { action(); }
+        catch(TargetInvocationException error) when(error.InnerException?.GetType()==typeof(T)) { return; }
+        throw new InvalidDataException("Expected "+typeof(T).Name);
+    }
+    Refuse<ArgumentOutOfRangeException>(()=>_ = Solve(near,nearRight,double.NaN));
+    Refuse<ArgumentException>(()=>_ = Qr(Matrix(1,2,[1,2])));
+    Refuse<NotSupportedException>(()=>_ = Spectrum(Matrix(1,1,[1])));
+    var admittedSolve=Solve(near,nearRight,1e-15);
+    Status(admittedSolve,"Success");
+    var admittedVector=P(admittedSolve,"Solution")!;
+    for(int i=0;i<2;i++)
+        _=Check(Error(Dyadic((double)at.Invoke(admittedVector,new object[]{i})!),1d),"explicit threshold solution");
+    var admittedQr=Qr(near,1e-15);
+    Status(admittedQr,"Success");
+    var admittedQ=Copy(admittedQr,"Q",2,2);
+    var admittedR=Copy(admittedQr,"R",2,2);
+    for(int i=0;i<2;i++)
+    for(int j=0;j<2;j++)
+        _=Check(Error(Dot(Row(admittedQ,i),Column(admittedR,j)),i==j?(i==0?1d:nearValue):0d),"explicit threshold QR");
+    Console.WriteLine("MATH-RS463-REFUSALS|typed=8|exceptions=3|thresholdControls=2|noPartial=true|PASS");
 }
 static string Text(JsonElement node,string key)=>node.GetProperty(key).GetString() ?? throw new InvalidDataException("Missing "+key);
 static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}

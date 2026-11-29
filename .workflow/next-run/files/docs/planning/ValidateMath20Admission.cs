@@ -57,6 +57,47 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-linear-algebra-budget"])
+{
+    const string pin463="59a75a12cd74a18a6ff78d2e0d9e28cff1688f3e";
+    var report463=Read(".aura/workflow/reports/RS462/attempt-001.json");
+    var proof463=Read(".workflow/runs/RS462/preparation-proof.json");
+    Need(S(report463,"runId")=="RS462" && S(report463,"outcome")=="succeeded" &&
+        (int?)report463["attempt"]==1 && S(report463["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report463["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report463["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report463["boundaryViolations"]!.AsArray().Count==0 &&
+        report463["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof463["payloadCompiled"]==true && (int?)proof463["rehearsedValidationCount"]==10,"RS462 lineage.");
+    var focused463=Objects(report463,"validations").Single(x=>S(x,"Id")=="math-rs462-binary64-conversion-budget-focused");
+    Need((int?)focused463["ExitCode"]==0 && (bool?)focused463["TimedOut"]==false &&
+        (bool?)focused463["Cancelled"]==false,"RS462 focused success.");
+    var markers463=S(focused463,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS462-",StringComparison.Ordinal)).ToArray();
+    var ledger463=Read("docs/engineering/m12-binary64-conversion-evidence-rs462.json");
+    Need(S(ledger463,"sourceResultCommit")==pin463 && S(ledger463,"reportPath")==".aura/workflow/reports/RS462/attempt-001.json" &&
+        S(ledger463,"validationId")=="math-rs462-binary64-conversion-budget-focused" &&
+        markers463.Length==31 && markers463.SequenceEqual(Objects(ledger463,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        (int?)ledger463["finiteCases"]==20 && (int?)ledger463["typedRefusals"]==9 && (int?)ledger463["matrixCases"]==4 &&
+        (bool?)ledger463["rebuild"]==false && (bool?)ledger463["publication"]==false,"RS462 exact ledger.");
+    var expected463=AtBaseline(pin463,"docs/planning/backlog.json");
+    Need(S(expected463,"plan_version")=="0.1.225","RS463 baseline version.");
+    var chunk463=Objects(expected463,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path463 in new[]{"docs/planning/decisions/m12-linear-algebra-budget-rs463.md","docs/engineering/m12-binary64-conversion-evidence-rs462.json"})
+    {
+        Need(!Objects(chunk463,"files").Any(x=>x.GetValue<string>()==path463) && File.Exists(path463),"RS463 material.");
+        chunk463["files"]!.AsArray().Add(JsonValue.Create(path463));
+    }
+    Need(Objects(chunk463,"files").Count(x=>x.GetValue<string>()=="docs/engineering/ProbeM12QuantitiesCompatibility.cs")==1 && File.Exists("docs/engineering/ProbeM12QuantitiesCompatibility.cs"),"Reuse compatibility verifier.");
+    chunk463["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-linear-algebra-budget"));
+    chunk463["readiness"]="GREEN in progress; RS462 rational binary64 rounding and loss budgets reconciled. RS463 targets scaled bounded solve, LU, QR and 2x2 spectrum error and refusal contracts. Shared budget vocabulary, aliases, Discovery and operational documentation remain pending; no publication.";
+    chunk463["refinement"]="RS462 first-pass qualified 20 finite scalar cases, nine typed refusals and four explicit matrix-policy controls. RS463 reuses pinned Numerics and IR with repaired Quantities and independent dyadic reconstruction and residual oracles on a bounded well-conditioned corpus.";
+    expected463["plan_version"]="0.1.226";
+    Exact(expected463,Read("docs/planning/backlog.json"),"RS463 canonical reconciliation.");
+    Exact(AtBaseline(pin463,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS463-LINEAR-RECONCILIATION|GREEN=in-progress|priorScalarCases=20|qualification=pending|nativeTransitions=0|PASS");
+    return;
+}
 if (args is ["--m12-binary64-conversion-budget"])
 {
     const string pin462="74dfedd4c1c3475fe1b00b8660a05f38744821cf";
