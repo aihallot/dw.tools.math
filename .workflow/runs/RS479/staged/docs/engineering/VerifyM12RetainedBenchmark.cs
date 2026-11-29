@@ -1,0 +1,361 @@
+#:property PublishAot=false
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
+
+if (args is ["--check-rational-hot-paths"]){CheckRationalHotPaths();return;}
+if (args is not ["--check"]) throw new ArgumentException("Expected --check or --check-rational-hot-paths.");
+var measurement = Read("docs/engineering/m12-benchmark-measurement-evidence-rs449.json");
+var coverage = Read("docs/engineering/m12-benchmark-coverage-evidence-rs450.json");
+var pin = Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+CheckReceipt(measurement, "RS449", "MATH-RS449-", 1, 1, 0);
+CheckReceipt(coverage, "RS450", "MATH-RS450-", 2, 0, 1);
+Need(S(measurement,"reportSha256")==S(coverage,"measurementReportSha256"),"Measurement/coverage linkage.");
+Need(S(pin,"sourceCommit")=="155d0d9aa2c3b2237c5a2b30e44a504a710cc366" && !B(pin,"apiComplete") && !B(pin,"publication"),"Source/qualification boundary.");
+var originalRoot = S(pin,"workspace");
+var measurementRoot = S(measurement,"workspace");
+var coverageRoot = S(coverage,"workspace");
+var observed = new Dictionary<string,string>(StringComparer.Ordinal);
+void Witness(string path,string expected)
+{
+    Need(Hash(path)==expected,"Artifact identity: "+path);
+    if(observed.TryGetValue(path,out var previous)) Need(previous==expected,"Conflicting identity.");
+    else observed.Add(path,expected);
+}
+string Measure(string p) => Under(measurementRoot,p);
+string Cover(string p) => Under(coverageRoot,p);
+string Original(string p) => Under(originalRoot,p);
+Witness(Original("source-snapshot.json"),S(pin,"sourceSnapshotSha256"));
+Witness(Original("assembly-identities.json"),S(pin,"identityReportSha256"));
+var inputs = Read(Original("source-snapshot.json"))["inputs"]!.AsObject();
+Need(inputs.Count==294,"Pinned source roster.");
+foreach(var (relative,digest) in inputs)
+{
+    Witness(Under(".",relative),digest!.GetValue<string>());
+    Witness(Original(relative),digest.GetValue<string>());
+    Witness(Cover(relative),digest.GetValue<string>());
+}
+var measurementPath=Measure("measurement-report.json");
+var coveragePath=Cover("coverage-observation.json");
+Witness(measurementPath,S(measurement,"reportSha256"));
+Witness(coveragePath,S(coverage,"reportSha256"));
+Need(new FileInfo(measurementPath).Length==I(measurement,"reportBytes") &&
+    new FileInfo(coveragePath).Length==I(coverage,"reportBytes"),"Report length.");
+var m=Read(measurementPath);
+var c=Read(coveragePath);
+foreach(var report in new[]{m,c})
+    Need(S(report,"sourceCommit")==S(pin,"sourceCommit") && S(report,"sdk")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"auditEnabled") &&
+        !B(report,"performanceImprovementClaimed") && !B(report,"publication"),"Report scope.");
+Need(!B(m,"coverageQualified") && B(c,"coverageQualified") &&
+    S(c,"measurementReportSha256")==S(measurement,"reportSha256") &&
+    S(c,"scope")==S(coverage,"coverageScope"),"Coverage scope.");
+Witness("docs/engineering/m12-benchmark-laboratory-protocol-rs445.json",S(m,"protocolSha256"));
+Witness("docs/engineering/ProbeM12BenchmarkMeasurements.cs",S(m,"driverSha256"));
+var expectedMeasurementInputs=inputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
+    x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
+    x is "global.json" or "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" ||
+    x.StartsWith("docs/distribution/m5-package-",StringComparison.Ordinal)).Concat(new[]{
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/packages.lock.json"}).ToHashSet(StringComparer.Ordinal);
+var measureInputs=m["inputHashes"]!.AsObject();
+Need(expectedMeasurementInputs.SetEquals(measureInputs.Select(x=>x.Key)),"Measurement input roster.");
+foreach(var (relative,digest) in measureInputs)
+{
+    Witness(Under(".",relative),digest!.GetValue<string>());
+    Witness(Measure(relative),digest.GetValue<string>());
+}
+var binary=m["binaryHashes"]!.AsObject();
+Need(binary.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"}),"Measured binaries.");
+foreach(var (name,digest) in binary)
+{
+    Witness(Measure("build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"),digest!.GetValue<string>());
+    Witness(Measure("build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"),digest.GetValue<string>());
+}
+CheckMeasurements(m,measurement);
+var tampered=m.DeepClone().AsObject();
+tampered["samples"]!.AsArray()[0]!["ElapsedTicks"]=long.MaxValue/4;
+Reject(()=>CheckMeasurements(tampered,measurement),"altered sample");
+var bytes=File.ReadAllBytes(measurementPath);
+bytes[0]^=1;
+Reject(()=>Need(Digest(bytes)==S(measurement,"reportSha256"),"Altered report digest."),"altered digest");
+const string contentHash="tV7tCyp/t+DuwQugLkCeUN7NBFFB4fEGRPr0gkMQ2nQgAvQQjmGlZZi1dsLzbyoe/A0mbnKybmkIh8qhT9p4Zw==";
+Need(S(c,"provider")=="Microsoft.CodeCoverage" && S(c,"providerVersion")=="18.10.1" &&
+    S(c,"providerArchiveSha256")==S(coverage,"providerArchiveSha256") && S(c,"providerContentHash")==contentHash,"Collector identity.");
+Witness(Cover("packages/microsoft.codecoverage/18.10.1/microsoft.codecoverage.18.10.1.nupkg"),S(c,"providerArchiveSha256"));
+Need(JsonNode.DeepEquals(c["observations"],coverage["witnesses"]),"Coverage observations differ from durable ledger.");
+var groups=Arr(c,"observations");
+Need(groups.Length==2 && groups.Select(x=>S(x,"Assembly")).ToHashSet(StringComparer.Ordinal)
+    .SetEquals(new[]{"dw.quantities","dw.tools.math.statistics"}) && groups.Sum(x=>I(x,"Passed"))==35,"Assembly roster.");
+int fullLineDetails=0,fullBranchDetails=0;
+foreach(var w in groups)
+{
+    var assembly=S(w,"Assembly");
+    var test=assembly+".tests";
+    var testProject=S(w,"TestProject");
+    Need(testProject=="tests/projects/"+test+"/"+test+".csproj","Test project scope.");
+    var dep=Read(Cover("tests/projects/"+test+"/packages.lock.json"))["dependencies"]!["net11.0"]!["Microsoft.CodeCoverage"]!;
+    Need(S(dep,"resolved")=="18.10.1" && S(dep,"contentHash")==contentHash,"Locked collector.");
+    foreach(var name in new[]{assembly,test})
+    {
+        var dir="build/artifacts/bin/"+name+"/Release/net11.0/";
+        Witness(Cover(dir+assembly+".dll"),S(w,"DllSha256"));
+        Witness(Cover(dir+assembly+".pdb"),S(w,"PdbSha256"));
+    }
+    var trxPath=S(w,"TrxPath");
+    var settingsPath=S(w,"SettingsPath");
+    var reportPath=S(w,"CoberturaPath");
+    var resultRoot=Cover("coverage-results/"+assembly);
+    Need(trxPath==resultRoot+"/focused.trx" && settingsPath==resultRoot+"/focused.runsettings" &&
+        reportPath.StartsWith(resultRoot+"/",StringComparison.Ordinal),"Coverage path scope.");
+    Witness(trxPath,S(w,"TrxSha256"));
+    Witness(settingsPath,S(w,"SettingsSha256"));
+    Witness(reportPath,S(w,"CoberturaSha256"));
+    var settings=Xml(settingsPath);
+    Need(settings.Descendants("Format").Single().Value=="Cobertura" &&
+        settings.Descendants("IncludeTestAssembly").Single().Value=="False" &&
+        settings.Descendants("ModulePath").Single().Value==@"(^|[\\/])"+Regex.Escape(assembly)+@"\.dll$","Collector scope settings.");
+    var trx=Xml(trxPath);
+    var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+    var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+        x=>(string)x.Attribute("id")!,x=>x.Elements().Single(e=>e.Name.LocalName=="TestMethod"),StringComparer.OrdinalIgnoreCase);
+    var results=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+    var ids=results.Select(x=>(string)x.Attribute("testId")!).ToArray();
+    var classes=ids.Select(id=>((string)definitions[id].Attribute("className")!).Split('.').Last()).ToHashSet(StringComparer.Ordinal);
+    Need(new[]{"total","executed","passed"}.All(n=>(int?)counters.Attribute(n)==I(w,"Passed")) &&
+        (int?)counters.Attribute("failed")==0 && results.Length==I(w,"Passed") &&
+        ids.Distinct(StringComparer.OrdinalIgnoreCase).Count()==ids.Length &&
+        classes.SetEquals(Arr(w,"Classes").Select(x=>x.GetValue<string>())) &&
+        results.All(x=>(string?)x.Attribute("outcome")=="Passed"),"TRX result roster.");
+    var copies=Directory.EnumerateFiles(resultRoot,"*",new EnumerationOptions{RecurseSubdirectories=true,MaxRecursionDepth=8,
+        IgnoreInaccessible=false,AttributesToSkip=FileAttributes.ReparsePoint})
+        .Where(x=>x.EndsWith(".cobertura.xml",StringComparison.OrdinalIgnoreCase))
+        .Select(x=>Path.GetRelativePath(Directory.GetCurrentDirectory(),Path.GetFullPath(x)).Replace('\\','/')).Order(StringComparer.Ordinal).Take(3).ToArray();
+    void Roster(string[] paths)
+    {
+        Need(paths.Length==2 && paths.Distinct(StringComparer.OrdinalIgnoreCase).Count()==2 &&
+            paths.Contains(reportPath,StringComparer.OrdinalIgnoreCase),"Physical/logical copy roster.");
+    }
+    Roster(copies);
+    Reject(()=>Roster(copies.Take(1).ToArray()),"missing attachment "+assembly);
+    Reject(()=>Roster(copies.Append(copies[0]).ToArray()),"duplicate attachment "+assembly);
+    foreach(var path in copies) Witness(path,S(w,"CoberturaSha256"));
+    var links=trx.Descendants().Where(x=>x.Name.LocalName=="A" && x.Ancestors().Any(a=>a.Name.LocalName=="UriAttachment"))
+        .Select(x=>(string?)x.Attribute("href")).OfType<string>().Where(x=>x.EndsWith(".cobertura.xml",StringComparison.OrdinalIgnoreCase))
+        .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    Need(links.Length==1,"TRX attachment link roster.");
+    var link=Uri.UnescapeDataString(links[0]);
+    if(link.StartsWith("file:",StringComparison.OrdinalIgnoreCase)) { var uri=new Uri(link); Need(uri.IsFile,"Attachment URI.");link=uri.LocalPath; }
+    link=link.Replace('\\','/');
+    if(Path.IsPathFullyQualified(link))
+        Need(copies.Any(p=>string.Equals(Path.GetFullPath(p),Path.GetFullPath(link),StringComparison.OrdinalIgnoreCase)),"Absolute attachment link.");
+    else
+        Need(!link.Contains(':') && !link.Split('/').Any(x=>x is "" or "." or "..") &&
+            copies.Any(p=>p.EndsWith("/"+link,StringComparison.OrdinalIgnoreCase)),"Relative attachment link.");
+    var root=Xml(reportPath).Root!;
+    void RootCounts(XElement element)
+    {
+        Need(element.Name.LocalName=="coverage","Coverage root.");
+        foreach(var (attribute,property) in new[]{("lines-covered","LinesCovered"),("lines-valid","LinesValid"),
+            ("branches-covered","BranchesCovered"),("branches-valid","BranchesValid")})
+            Need((long?)element.Attribute(attribute)==I(w,property),"Coverage count differs: "+attribute);
+        Need(I(w,"LinesCovered")>0 && I(w,"LinesCovered")<=I(w,"LinesValid") &&
+            I(w,"BranchesCovered")>0 && I(w,"BranchesCovered")<=I(w,"BranchesValid"),"Coverage bounds.");
+    }
+    RootCounts(root);
+    var wrong=new XElement(root);
+    wrong.SetAttributeValue("lines-covered",I(w,"LinesCovered")+1);
+    Reject(()=>RootCounts(wrong),"altered root count "+assembly);
+    var owned=inputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/"+assembly+"/",StringComparison.Ordinal) &&
+        x.EndsWith(".cs",StringComparison.Ordinal)).ToArray();
+    string Resolve(string filename)
+    {
+        filename=filename.Replace('\\','/');
+        var matches=owned.Where(x=>filename==x || filename.EndsWith("/"+x,StringComparison.OrdinalIgnoreCase) ||
+            filename.EndsWith("/"+assembly+"/"+Path.GetFileName(x),StringComparison.OrdinalIgnoreCase)).ToArray();
+        if(matches.Length==0 && !filename.Contains('/'))
+            matches=owned.Where(x=>Path.GetFileName(x)==filename && inputs.Count(y=>y.Key.EndsWith("/"+filename,StringComparison.Ordinal))==1).ToArray();
+        Need(matches.Length==1,"Unowned or ambiguous coverage source: "+filename);
+        return matches[0];
+    }
+    Reject(()=>Resolve("not-a-qualified-source.cs"),"altered source association "+assembly);
+    var sourceSet=new HashSet<string>(StringComparer.Ordinal);
+    var records=new List<(string Source,int Number,long Hits,bool Branch,int? Covered,int? Total)>();
+    bool methodOnly=false,missingBranch=false;
+    foreach(var cls in root.Descendants("class").Where(x=>x.Descendants("line").Any()))
+    {
+        var source=Resolve((string?)cls.Attribute("filename") ?? "");
+        sourceSet.Add(source);
+        var classLines=cls.Element("lines")?.Elements("line").ToArray() ?? [];
+        if(classLines.Length==0){methodOnly=true;continue;}
+        foreach(var line in classLines)
+        {
+            int number=(int?)line.Attribute("number") ?? 0;
+            long hits=(long?)line.Attribute("hits") ?? -1;
+            Need(number>0 && hits>=0,"Invalid line record.");
+            bool branch=(string?)line.Attribute("branch")=="true";
+            int? covered=null,total=null;
+            if(branch)
+            {
+                var match=Regex.Match((string?)line.Attribute("condition-coverage") ?? "",@"\((\d+)/(\d+)\)");
+                if(match.Success){covered=int.Parse(match.Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture);
+                    total=int.Parse(match.Groups[2].Value,System.Globalization.CultureInfo.InvariantCulture);
+                    Need(total>0 && covered>=0 && covered<=total,"Invalid branch detail.");}
+                else missingBranch=true;
+            }
+            records.Add((source,number,hits,branch,covered,total));
+        }
+    }
+    Need(sourceSet.SetEquals(Arr(w,"Sources").Select(x=>x.GetValue<string>())) && sourceSet.Count>0,"Coverage source roster.");
+    Need(records.Count>0 || methodOnly,"Unsupported coverage detail shape.");
+    var unique=records.GroupBy(x=>(x.Source,x.Number)).ToArray();
+    bool overlap=unique.Any(x=>x.Count()>1);
+    int coveredLines=unique.Count(g=>g.Any(x=>x.Hits>0));
+    bool linesMatch=unique.Length==I(w,"LinesValid") && coveredLines==I(w,"LinesCovered");
+    if(!methodOnly && !overlap) Need(linesMatch,"Unambiguous class line totals differ from root.");
+    if(linesMatch && !methodOnly) fullLineDetails++;
+    var branchRows=records.Where(x=>x.Branch).ToArray();
+    bool branchOverlap=branchRows.GroupBy(x=>(x.Source,x.Number)).Any(g=>g.Count()>1);
+    int coveredBranches=branchRows.Sum(x=>x.Covered??0), totalBranches=branchRows.Sum(x=>x.Total??0);
+    bool branchMatch=coveredBranches==I(w,"BranchesCovered") && totalBranches==I(w,"BranchesValid");
+    bool branchDetail=!methodOnly && !missingBranch && !branchOverlap && branchRows.Length>0;
+    if(branchDetail) Need(branchMatch,"Unambiguous branch totals differ from root.");
+    if(branchDetail && branchMatch) fullBranchDetails++;
+    Console.WriteLine($"MATH-RS452-COVERAGE|assembly={assembly}|passed={I(w,"Passed")}|physicalCopies=2|trxLinks=1|rootCounts=verified|uniqueClassLines={unique.Length}|coveredClassLines={coveredLines}|lineDetail={(linesMatch&&!methodOnly?"reconciled":"limited-overlap-or-method-only")}|classBranchCovered={coveredBranches}|classBranchTotal={totalBranches}|branchDetail={(branchDetail&&branchMatch?"reconciled":"limited-branch-mapping")}|PASS");
+}
+Need(observed.All(x=>Hash(x.Key)==x.Value),"Read-only artifact identity drift.");
+Console.WriteLine($"MATH-RS452-RETAINED-VERIFICATION|samples=63|startupSamples=3|passed=35|coverageReports=2|lineDetailReconciled={fullLineDetails}|branchDetailReconciled={fullBranchDetails}|negativeControls=10|artifactHashes={observed.Count}|replay=false|publication=false|PASS");
+
+static void CheckReceipt(JsonNode ledger,string run,string prefix,int attempt,int prep,int allocated)
+{
+    var r=Read(S(ledger,"reportPath"));
+    Need(S(r,"runId")==run && S(r,"outcome")=="succeeded" && I(r,"attempt")==attempt &&
+        S(r["executor"]!,"toolVersion")==S(ledger,"executor") && Arr(r,"boundaryViolations").Length==0 &&
+        I(r["priorInvocationFailures"]!,"preparationFailureCount")==prep &&
+        I(r["priorInvocationFailures"]!,"allocatedAttemptFailureCount")==allocated &&
+        B(r["priorInvocationFailures"]!,"firstPassSucceeded")== (prep==0 && allocated==0),"Durable failure lineage "+run);
+    var v=Arr(r,"validations").Single(x=>S(x,"Id")==S(ledger,"validationId"));
+    Need(I(v,"ExitCode")==0 && !B(v,"TimedOut") && !B(v,"Cancelled"),"Validation outcome "+run);
+    var markers=S(v,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith(prefix,StringComparison.Ordinal));
+    Need(markers.SequenceEqual(Arr(ledger,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"Durable marker projection "+run);
+}
+static void CheckMeasurements(JsonNode m,JsonNode ledger,(string Workload,int Operations)[]? workloadPlan=null,string prefix="MATH-RS449")
+{
+    var workloads=workloadPlan??[("exact-rational-product",200),("finite-type7-median",32),("streaming-moments",32)];
+    var launches=Arr(m,"launches");
+    var startup=Arr(m,"startupTicks").Select(x=>x.GetValue<long>()).ToArray();
+    Need(launches.Length==3 && launches.Select(x=>I(x,"launch")).Order().SequenceEqual(Enumerable.Range(0,3)) &&
+        startup.Length==3 && startup.All(x=>x>0) && L(m,"startupFrequency")>0 && L(m,"measurementElapsedMilliseconds")<=180000,
+        "Launch/startup roster.");
+    var marker=prefix+"-STARTUP|ticks="+string.Join(",",startup)+"|frequency="+L(m,"startupFrequency")+"|scope=host-inclusive|PASS";
+    Need(Arr(ledger,"markers").Any(x=>x.GetValue<string>()==marker),"Startup durable projection.");
+    foreach(var launch in launches)
+    {
+        var host=launch["host"]!; var memory=launch["memory"]!;
+        Need(L(host,"stopwatchFrequency")>0 && I(host,"logicalProcessors")>0 && !string.IsNullOrWhiteSpace(S(host,"cpu")) &&
+            L(memory,"workingSetBytes")>0 && L(memory,"peakWorkingSetBytes")>=L(memory,"workingSetBytes"),"Host/memory observation.");
+    }
+    var samples=Arr(m,"samples");
+    Need(samples.Length==workloads.Length*21 && Arr(m,"summaries").Length==workloads.Length && JsonNode.DeepEquals(m["summaries"],ledger["summaries"]),"Sample/summary projection.");
+    foreach(var (workload,ops) in workloads)
+    {
+        var rows=samples.Where(x=>S(x,"Workload")==workload).ToArray();
+        Need(rows.Length==21,"Workload sample roster.");
+        foreach(var launch in launches)
+        {
+            var group=rows.Where(x=>I(x,"Launch")==I(launch,"launch")).ToArray();
+            Need(group.Select(x=>I(x,"Batch")).Order().SequenceEqual(Enumerable.Range(0,7)) &&
+                group.All(x=>I(x,"Operations")==ops && L(x,"ElapsedTicks")>0 && L(x,"AllocatedBytes")>=0 &&
+                    L(x,"Frequency")==L(launch["host"]!,"stopwatchFrequency")),"Raw measurement roster.");
+        }
+        var t=rows.Select(x=>(double)L(x,"ElapsedTicks")*1e9/L(x,"Frequency")/ops).Order().ToArray();
+        var a=rows.Select(x=>(double)L(x,"AllocatedBytes")/ops).Order().ToArray();
+        var s=Arr(m,"summaries").Single(x=>S(x,"workload")==workload);
+        Need(I(s,"samples")==21 && t.All(double.IsFinite) && a.All(double.IsFinite),"Summary roster.");
+        foreach(var (key,value) in new[]{("minNsPerOp",t[0]),("medianNsPerOp",t[10]),("maxNsPerOp",t[^1]),
+            ("rangeNsPerOp",t[^1]-t[0]),("minBytesPerOp",a[0]),("medianBytesPerOp",a[10]),("maxBytesPerOp",a[^1])})
+            Need(s[key]!.GetValue<double>()==value,"Independent summary differs: "+workload+"/"+key);
+    }
+}
+static string Under(string root,string relative)
+{
+    Need(!Path.IsPathRooted(relative) && !relative.Contains('\\') && !relative.Contains(':') &&
+        !relative.Split('/').Any(x=>x is "" or "." or ".."),"Unsafe retained path.");
+    return root=="."?relative:root.TrimEnd('/')+"/"+relative;
+}
+static XDocument Xml(string path)
+{
+    Need(new FileInfo(path).Length is >0 and <=33554432,"XML size.");
+    using var reader=XmlReader.Create(path,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=67108864});
+    return XDocument.Load(reader);
+}
+static JsonObject Read(string path) => JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+static JsonNode[] Arr(JsonNode n,string key) => n[key]!.AsArray().Select(x=>x!).ToArray();
+static string S(JsonNode n,string key) => n[key]!.GetValue<string>();
+static int I(JsonNode n,string key) => n[key]!.GetValue<int>();
+static long L(JsonNode n,string key) => n[key]!.GetValue<long>();
+static bool B(JsonNode n,string key) => n[key]!.GetValue<bool>();
+static string Digest(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
+static string Hash(string path){using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream));}
+static void Need(bool condition,string label){if(!condition)throw new InvalidDataException("M12 retained verification: "+label);}
+static void Reject(Action action,string label,string prefix="MATH-RS452")
+{
+    try{action();}catch(InvalidDataException){Console.WriteLine(prefix+"-NEGATIVE|"+label+"|PASS");return;}
+    throw new InvalidDataException("Negative control accepted: "+label);
+}
+
+static void CheckRationalHotPaths()
+{
+    var ledger=Read("docs/engineering/m12-rational-hot-path-evidence-rs478.json");
+    Need(S(ledger,"sourceResultCommit")=="d40470daa9df75a15d857ea0864e95d2971aab06" && S(ledger,"reportPath")==".aura/workflow/reports/RS478/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs478-rational-hot-path-measurements" &&
+        B(ledger,"firstPass") && S(ledger,"workspace")=="build/artifacts/m12-rational-red-3bc848aee565" &&
+        S(ledger,"reportSha256")=="2d9ba912d9720a3049a2cee1782802f7be7161e31ed7661a9da7dceaa7675fdc","Pinned RS478 receipt projection.");
+    CheckReceipt(ledger,"RS478","MATH-RS478-",1,0,0);
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"measurement-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained report identity.");
+    var report=Read(reportPath);
+    const string protocolPath="docs/engineering/m12-rational-hot-paths-protocol-rs478.json";
+    var protocol=Read(protocolPath);
+    Need(S(report,"sourceCommit")==S(protocol,"sourceCommit") && S(report,"sdk")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"auditEnabled") &&
+        !B(report,"coverageQualified") && !B(report,"performanceImprovementClaimed") && !B(report,"publication"),"Current baseline scope.");
+    Need(Hash(protocolPath)==S(report,"protocolSha256") &&
+        Hash("docs/engineering/ProbeM12BenchmarkMeasurements.cs")==S(report,"driverSha256"),"Protocol and driver identity.");
+    var pin=Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    var snapshotPath=Under(S(pin,"workspace"),"source-snapshot.json");
+    Need(Hash(snapshotPath)==S(pin,"sourceSnapshotSha256"),"Pinned original snapshot.");
+    var originalInputs=Read(snapshotPath)["inputs"]!.AsObject();
+    Need(originalInputs.Count==294,"Original input count.");
+    var expected=originalInputs.Select(x=>x.Key).Where(x=>x.StartsWith("src/projects/dw.quantities/",StringComparison.Ordinal) ||
+        x.StartsWith("src/projects/dw.tools.math.statistics/",StringComparison.Ordinal) ||
+        x is "global.json" or "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" ||
+        x.StartsWith("docs/distribution/m5-package-",StringComparison.Ordinal)).Concat(new[]{
+            "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/Program.cs",
+            "tools/dw.tools.math.benchmarks/packages.lock.json"}).ToHashSet(StringComparer.Ordinal);
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(expected.SetEquals(inputs.Select(x=>x.Key)),"Retained measured input roster.");
+    foreach(var (path,digest) in inputs)
+        Need(Hash(Under(".",path))==digest!.GetValue<string>() && Hash(Under(root,path))==digest.GetValue<string>(),"Retained measured input "+path);
+    var binaries=report["binaryHashes"]!.AsObject();
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"dw.quantities","dw.tools.math.statistics","dw.tools.math.benchmarks"}),"Binary roster.");
+    foreach(var (name,digest) in binaries)
+    {
+        Need(Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+            Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),"Measured binary "+name);
+    }
+    var plan=Arr(protocol,"workloads").Select(x=>(S(x,"id"),I(x,"operationsPerBatch"))).ToArray();
+    Need(plan.Length==8 && plan.Select(x=>x.Item1).Distinct(StringComparer.Ordinal).Count()==8,"Rational protocol workload roster.");
+    CheckMeasurements(report,ledger,plan,"MATH-RS478");
+    var tampered=report.DeepClone().AsObject();
+    tampered["samples"]!.AsArray()[0]!["ElapsedTicks"]=long.MaxValue/4;
+    Reject(()=>CheckMeasurements(tampered,ledger,plan,"MATH-RS478"),"rational-altered-sample","MATH-RS479");
+    bytes[0]^=1;
+    Reject(()=>Need(Digest(bytes)==S(ledger,"reportSha256"),"Altered report digest."),"rational-altered-digest","MATH-RS479");
+    Console.WriteLine("MATH-RS479-RETAINED-RED|workloads=8|samples=168|startupSamples=3|negativeControls=2|inputIdentities="+inputs.Count+
+        "|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS");
+}
