@@ -1,0 +1,11 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS502",1,"test: measure isolated finite quantile selection candidate","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-G","in-progress");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.261"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedBenchmark.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/m12-quantile-selection-evidence-rs502.json"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-quantile-selection-verification-rs503.md"));
+return p.Complete();
