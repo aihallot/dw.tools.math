@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.242",
+  "plan_version": "0.1.243",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11509,11 +11509,15 @@
         "tools/dw.tools.math.benchmarks/Program.cs",
         "docs/planning/decisions/m12-rational-hot-path-red-closure-rs479.md",
         "docs/engineering/m12-rational-hot-path-evidence-rs478.json",
-        "docs/engineering/VerifyM12RetainedBenchmark.cs"
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/planning/decisions/m12-cross-cancellation-experiment-rs480.md",
+        "docs/engineering/ProbeM12RationalCrossCancellation.cs",
+        "docs/engineering/fixtures/M12RationalCrossCancellationCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-rational-hot-paths",
+        "dotnet run --file docs/engineering/ProbeM12RationalCrossCancellation.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11529,14 +11533,16 @@
               "id": "M12-W02-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS479/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C01-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11549,8 +11555,8 @@
           ]
         }
       ],
-      "readiness": "RS478 measured the current net11 rational hot paths; RS479 independently verifies the retained reference and targets native RED closure and GREEN readiness. Canonical lifecycle reconciliation awaits delivery. Candidate experiments remain isolated.",
-      "refinement": "Evaluate cross-cancellation before multiplication only in unbudgeted ExactRational operator *, preserving small-operand behavior and raw-intermediate budgeted operations. Compare isolated baseline/candidate on the same host and workload protocol; admit only a material allocation or latency gain without unacceptable ordinary-case regression. Parsing and other candidate dispositions remain pending."
+      "readiness": "RS479 closed RED and readied GREEN; RS480 reconciles RED and activates GREEN for a bounded isolated cross-cancellation experiment. Candidate admission depends on measured material gain and ordinary-product non-regression. Production source remains unchanged.",
+      "refinement": "Compare two isolated builds from the verified RS478 input roster, with only one candidate multiplication method delta, 440 extra exact multiplication cases per build and three alternating measurement pairs. Retain all eight workload observations and accept or reject the candidate using the declared paired rules."
     },
     {
       "id": "M12-W02-C02",

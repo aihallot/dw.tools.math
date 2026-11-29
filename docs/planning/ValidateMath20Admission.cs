@@ -57,6 +57,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-cross-cancellation-experiment"])
+{
+    const string pin480="b8faeefa286ad3081f067cd2d07e2477b1f17cba";
+    const string receipt480=".aura/workflow/reports/RS479/attempt-001.json";
+    var report480=Read(receipt480);
+    Exact(AtBaseline(pin480,receipt480),report480,"Immutable RS479 receipt.");
+    Need(S(report480,"runId")=="RS479" && S(report480,"outcome")=="succeeded" &&
+        (int?)report480["attempt"]==1 && S(report480["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report480["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report480["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report480["boundaryViolations"]!.AsArray().Count==0,"RS479 lineage.");
+    var result480=Objects(report480,"validations").Single(x=>S(x,"Id")=="math-rs479-retained-rational-red");
+    Need((int?)result480["ExitCode"]==0 && S(result480,"StandardOutput").Contains(
+        "MATH-RS479-RETAINED-RED|workloads=8|samples=168|startupSamples=3|negativeControls=2|inputIdentities=31|binaryIdentities=3|replay=false|optimization=false|publication=false|PASS",StringComparison.Ordinal),"Retained RED verification.");
+    var expected480=AtBaseline(pin480,"docs/planning/backlog.json");
+    Need(S(expected480,"plan_version")=="0.1.242","Canonical baseline.");
+    var canonical480=Canonical(expected480).ToArray();
+    var chunk480=canonical480.Single(x=>S(x,"id")=="M12-W02-C01");
+    var red480=canonical480.Single(x=>S(x,"id")=="M12-W02-C01-T1-R");
+    var green480=canonical480.Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    Need(S(red480,"status")=="in_progress" && S(green480,"status")=="planned" &&
+        red480["evidence"]!.AsArray().Count==0 && green480["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    red480["status"]="done";
+    red480["evidence"]!.AsArray().Add(JsonValue.Create(receipt480));
+    green480["status"]="in_progress";
+    foreach(var path480 in new[]{"docs/planning/decisions/m12-cross-cancellation-experiment-rs480.md","docs/engineering/ProbeM12RationalCrossCancellation.cs","docs/engineering/fixtures/M12RationalCrossCancellationCorpus.cs"})
+    {
+        Need(File.Exists(path480),"Experiment material "+path480);
+        chunk480["files"]!.AsArray().Add(JsonValue.Create(path480));
+    }
+    chunk480["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12RationalCrossCancellation.cs -- --check"));
+    chunk480["readiness"]="RS479 closed RED and readied GREEN; RS480 reconciles RED and activates GREEN for a bounded isolated cross-cancellation experiment. Candidate admission depends on measured material gain and ordinary-product non-regression. Production source remains unchanged.";
+    chunk480["refinement"]="Compare two isolated builds from the verified RS478 input roster, with only one candidate multiplication method delta, 440 extra exact multiplication cases per build and three alternating measurement pairs. Retain all eight workload observations and accept or reject the candidate using the declared paired rules.";
+    expected480["plan_version"]="0.1.243";
+    Exact(expected480,Read("docs/planning/backlog.json"),"Canonical RED reconciliation and GREEN activation.");
+    var native480=AtBaseline(pin480,".aura/workflow/plan/project.json");
+    var nodes480=Objects(native480,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes480.Single(x=>S(x,"id")=="M12-W02-C01-T1-R"),"state")=="done","Native RED closure.");
+    var nativeGreen480=nodes480.Single(x=>S(x,"id")=="M12-W02-C01-T1-G");
+    Need(S(nativeGreen480,"state")=="ready","GREEN baseline.");
+    nativeGreen480["state"]="in-progress";
+    Exact(native480,Read(".aura/workflow/plan/project.json"),"Only GREEN activation.");
+    Console.WriteLine("MATH-RS480-CROSS-CANCEL-ACTIVATION|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-rational-hot-path-red-closure"])
 {
     const string pin479="d40470daa9df75a15d857ea0864e95d2971aab06";
