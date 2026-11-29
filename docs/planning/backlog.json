@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.205",
+  "plan_version": "0.1.206",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11121,7 +11121,9 @@
         "docs/engineering/fixtures/M12RetainedMetadataConsumer.cs",
         "docs/planning/decisions/m12-declaration-evidence-and-gap-controls-rs442.md",
         "docs/engineering/m12-bounded-declaration-evidence-rs441.json",
-        "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs"
+        "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
+        "docs/planning/decisions/m12-inventory-frontier-rs443.md",
+        "docs/engineering/m12-inventory-frontier-rs443.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target",
@@ -11171,8 +11173,8 @@
           ]
         }
       ],
-      "readiness": "Question done; Observation in progress. RS441 bounded reader evidence reconciled; RS442 integrity and gap controls require durable focused evidence. Complete externally visible API accounting remains open; no native transition, publication or Decision activation.",
-      "refinement": "RS441 independently rehashes all 13 retained production assemblies and observes 367 reported types, 2531 public methods and 1526 public fields/properties, with no reader refusals. RS442 reconciles the durable observations, checks exact retained declaration reports and exercises missing, duplicate and digest-drift controls. Raw metadata-table counts characterize unresolved shapes without a second API parser."
+      "readiness": "Question done; Observation in progress. RS442 gap evidence reconciled and selected documentation/validator dispositions recorded. Await durable RS443 structural validation and owner disposition; no native transition, publication or Decision activation.",
+      "refinement": "RS442 verifies retained declaration identity, six negative controls and raw metadata gap counts. RS443 reconciles those witnesses and classifies selected operational guides and reusable versus historical validators against the pinned net11 baseline. Generic API accounting remains incomplete pending MATH-XR-008 or explicit owner deferral."
     },
     {
       "id": "M12-W01-C02",

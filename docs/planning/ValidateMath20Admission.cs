@@ -57,6 +57,89 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-inventory-frontier"])
+{
+    const string pin="fb2fb8696d2866b84386e6003bfa4e4f816246c5";
+    const string receipt=".aura/workflow/reports/RS442/attempt-001.json";
+    var expectedBacklog=AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version")=="0.1.205","RS442 canonical pin.");
+    var inventory=Canonical(expectedBacklog).Single(x=>S(x,"id")=="M12-W01-C01");
+    foreach(var path in new[]{ "docs/planning/decisions/m12-inventory-frontier-rs443.md", "docs/engineering/m12-inventory-frontier-rs443.json" })
+    {
+        Need(File.Exists(path),"Missing RS443 input "+path);
+        inventory["files"]!.AsArray().Add(JsonValue.Create(path));
+    }
+    inventory["refinement"]="RS442 verifies retained declaration identity, six negative controls and raw metadata gap counts. RS443 reconciles those witnesses and classifies selected operational guides and reusable versus historical validators against the pinned net11 baseline. Generic API accounting remains incomplete pending MATH-XR-008 or explicit owner deferral.";
+    inventory["readiness"]="Question done; Observation in progress. RS442 gap evidence reconciled and selected documentation/validator dispositions recorded. Await durable RS443 structural validation and owner disposition; no native transition, publication or Decision activation.";
+    expectedBacklog["plan_version"]="0.1.206";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS443 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS443 native plan unchanged.");
+    var delivered=Read(receipt);
+    var proof=Read(".workflow/runs/RS442/preparation-proof.json");
+    Need(S(delivered,"runId")=="RS442" && S(delivered,"outcome")=="succeeded" &&
+        (int?)delivered["attempt"]==1 && S(delivered["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)delivered["priorInvocationFailures"]!["count"]==0 && delivered["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,"RS442 durable qualification.");
+    var focused=delivered["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs442-declaration-gap-controls")!;
+    Need((int?)focused["ExitCode"]==0 && (bool?)focused["TimedOut"]==false && (bool?)focused["Cancelled"]==false,"RS442 focused outcome.");
+    var lines=S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r')).ToArray();
+    const string prefix="MATH-RS442-GAP-ROWS|";
+    var rows=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>JsonNode.Parse(x[prefix.Length..])).ToArray();
+    var markers=lines.Where(x=>x.StartsWith("MATH-RS442-",StringComparison.Ordinal) && !x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+    var evidence=Read("docs/engineering/m12-inventory-frontier-rs443.json");
+    Need(S(evidence,"sourceResultCommit")==pin && S(evidence,"reviewedAtCommit")==pin && S(evidence,"reportPath")==receipt &&
+        rows.Length==13 && evidence["assemblies"]!.AsArray().Count==13 &&
+        markers.Length==2 && markers.SequenceEqual(evidence["markers"]!.AsArray().Select(x=>(string)x!),StringComparer.Ordinal) &&
+        markers.Any(x=>x.Contains("negativeControls=6|completeInventory=false|publication=false|PASS",StringComparison.Ordinal)) &&
+        (bool?)evidence["completeInventory"]==false && (bool?)evidence["publication"]==false &&
+        S(evidence,"ownerRequestDisposition")=="draft-not-transmitted","RS442 projected evidence.");
+    for(var i=0;i<rows.Length;i++) Exact(rows[i],evidence["assemblies"]![i],"Gap witness differs.");
+    foreach(var pair in evidence["totals"]!.AsObject())
+        Need(rows.Sum(x=>(int)x![pair.Key]!)==(int)pair.Value!,"Gap aggregate differs.");
+    Need((int)evidence["totals"]!["genericParameterRows"]! == 20 &&
+        (int)evidence["totals"]!["genericConstraintRows"]! == 3 &&
+        (int)evidence["totals"]!["methodImplementationRows"]! == 223 &&
+        (int)evidence["totals"]!["interfaceImplementationRows"]! == 188 &&
+        (int)evidence["totals"]!["protectedMethodRows"]! == 29,"Observed gap totals differ.");
+    var sdk=Read("global.json")["sdk"]!;
+    var props=System.Xml.Linq.XDocument.Load("Directory.Build.props");
+    Need(S(sdk,"version")==S(evidence,"currentSdk") && S(sdk,"rollForward")=="disable" &&
+        props.Descendants("TargetFramework").Single().Value==S(evidence,"currentTfm") &&
+        props.Descendants("LangVersion").Single().Value==S(evidence,"currentLangVersion"),"Live target pin differs.");
+    string GitText(params string[] arguments)
+    {
+        using var p=new Process { StartInfo=new ProcessStartInfo
+        {
+            FileName="git",UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,
+            StandardOutputEncoding=System.Text.Encoding.UTF8
+        }};
+        foreach(var arg in arguments) p.StartInfo.ArgumentList.Add(arg);
+        Need(p.Start(),"Git unavailable.");
+        var stdout=p.StandardOutput.ReadToEndAsync();
+        var stderr=p.StandardError.ReadToEndAsync();
+        if(!p.WaitForExit(30000)) { p.Kill(entireProcessTree:true); throw new TimeoutException("Git pin check timed out."); }
+        Need(p.ExitCode==0,"Git pin check failed: "+stderr.GetAwaiter().GetResult());
+        return stdout.GetAwaiter().GetResult();
+    }
+    var dispositions=evidence["dispositions"]!.AsArray();
+    Need(dispositions.Count==13 && dispositions.Select(x=>S(x!,"path")).Distinct(StringComparer.Ordinal).Count()==13,"Review roster differs.");
+    foreach(var item in dispositions)
+    {
+        var path=S(item!,"path");
+        Need(path.StartsWith("docs/",StringComparison.Ordinal) && !path.Split('/').Any(x=>x is "" or "." or ".."),"Unsafe review path.");
+        Need(GitText("rev-parse",pin+":"+path).Trim()==S(item!,"blob"),"Reviewed blob differs: "+path);
+        var original=GitText("show",pin+":"+path).Replace("\r\n","\n",StringComparison.Ordinal);
+        var reviewedCurrentText=File.ReadAllText(path).Replace("\r\n","\n",StringComparison.Ordinal);
+        Need(original==reviewedCurrentText,"Reviewed source drift: "+path);
+        var anchors=item!["anchors"]!.AsArray();
+        Need(anchors.Count==2 && anchors.All(x=>reviewedCurrentText.Contains((string)x!,StringComparison.Ordinal)) &&
+            !string.IsNullOrWhiteSpace(S(item!,"disposition")) && !string.IsNullOrWhiteSpace(S(item!,"nextAction")),"Review anchor differs: "+path);
+    }
+    Console.WriteLine("MATH-RS443-INVENTORY-FRONTIER|assemblies=13|negativeControls=6|reviewedPaths=13|nativeUnchanged=true|ownerRequest=draft|completeInventory=false|PASS");
+    return;
+}
 if (args is ["--m12-declaration-evidence"])
 {
     const string pin = "4f9e6381b132671a46ce91dd608700ba0714f8f6";
