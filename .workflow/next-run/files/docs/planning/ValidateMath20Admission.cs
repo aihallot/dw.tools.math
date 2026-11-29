@@ -57,6 +57,87 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-green-closure"])
+{
+    const string resultPin451="f6dd19cef9ecf9ad3480470e11dde78aa32b84c9";
+    const string receipt451=".aura/workflow/reports/RS450/attempt-002.json";
+    var expectedBacklog451=AtBaseline(resultPin451,"docs/planning/backlog.json");
+    Need(S(expectedBacklog451,"plan_version")=="0.1.213","RS450 canonical pin.");
+    var lab451=Canonical(expectedBacklog451).Single(x=>S(x,"id")=="M12-W01-C02");
+    var green451=Canonical(expectedBacklog451).Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    var verification451=Canonical(expectedBacklog451).Single(x=>S(x,"id")=="M12-W01-C02-T1-V");
+    Need(S(green451,"status")=="in_progress" && S(verification451,"status")=="planned" &&
+        green451["evidence"]!.AsArray().Count==0 && verification451["evidence"]!.AsArray().Count==0,"Canonical GREEN boundary.");
+    foreach(var path451 in new[]{"docs/planning/decisions/m12-benchmark-green-closure-rs451.md","docs/engineering/m12-benchmark-coverage-evidence-rs450.json"})
+    {
+        Need(File.Exists(path451),"Closure input missing.");
+        lab451["files"]!.AsArray().Add(JsonValue.Create(path451));
+    }
+    lab451["refinement"]="RS449 qualified the bounded 63-sample timing/allocation and startup/memory baseline; RS450 attempt 002 qualified the 35 targeted tests, two actual line/branch coverage reports and exact measurement rehash. RS451 consolidates their durable evidence and targets native GREEN closure and Verification readiness. Independent retained-artifact, compatibility and boundary checks remain pending.";
+    lab451["readiness"]="GREEN evidence delivered by RS449 and corrected RS450. RS451 targets native GREEN completion and Verification readiness; canonical lifecycle reconciliation awaits its durable receipt. No full-solution coverage, performance improvement or complete API claim.";
+    expectedBacklog451["plan_version"]="0.1.214";
+    Exact(expectedBacklog451,Read("docs/planning/backlog.json"),"RS451 canonical delta.");
+    var expectedNative451=AtBaseline(resultPin451,".aura/workflow/plan/project.json");
+    var nativeNodes451=Objects(expectedNative451,"milestones").SelectMany(Walk).ToArray();
+    var nativeGreen451=nativeNodes451.Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    var nativeVerify451=nativeNodes451.Single(x=>S(x,"id")=="M12-W01-C02-T1-V");
+    Need(nativeNodes451.Length==949 && S(nativeGreen451,"state")=="in-progress" &&
+        S(nativeVerify451,"state")=="not-ready","Native closure baseline.");
+    nativeGreen451["state"]="done";
+    nativeVerify451["state"]="ready";
+    Exact(expectedNative451,Read(".aura/workflow/plan/project.json"),"Only GREEN closure and Verification readiness admitted.");
+    var delivered451=Read(receipt451);
+    var proof451=Read(".workflow/runs/RS450/preparation-proof.json");
+    var failures451=delivered451["priorInvocationFailures"]!;
+    Need(S(delivered451,"runId")=="RS450" && S(delivered451,"outcome")=="succeeded" &&
+        (int?)delivered451["attempt"]==2 && S(delivered451["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered451["correctionMode"]==true && (int?)delivered451["correctionSourceAttempt"]==1 &&
+        (int?)failures451["count"]==1 && (int?)failures451["preparationFailureCount"]==0 &&
+        (int?)failures451["allocatedAttemptFailureCount"]==1 && (bool?)failures451["firstPassSucceeded"]==false &&
+        delivered451["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered451["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof451["payloadCompiled"]==true && (int?)proof451["rehearsedValidationCount"]==10,"RS450 corrected durable lineage.");
+    var focused451=delivered451["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs450-benchmark-coverage")!;
+    Need((int?)focused451["ExitCode"]==0 && (bool?)focused451["TimedOut"]==false &&
+        (bool?)focused451["Cancelled"]==false,"RS450 focused result.");
+    var lines451=S(focused451,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS450-",StringComparison.Ordinal)).ToArray();
+    var evidence451=Read("docs/engineering/m12-benchmark-coverage-evidence-rs450.json");
+    Need(lines451.Length==6 && lines451.SequenceEqual(evidence451["markers"]!.AsArray().Select(x=>(string)x!),StringComparer.Ordinal) &&
+        S(evidence451,"sourceResultCommit")==resultPin451 && S(evidence451,"reportPath")==receipt451 &&
+        (int?)evidence451["attempt"]==2 && (bool?)evidence451["firstPass"]==false &&
+        (int?)evidence451["passed"]==35 && (int?)evidence451["assemblies"]==2 &&
+        (bool?)evidence451["coverageQualified"]==true && (bool?)evidence451["measurementReplayed"]==false &&
+        (bool?)evidence451["performanceImprovementClaimed"]==false && (bool?)evidence451["publication"]==false,
+        "Coverage evidence projection.");
+    var rows451=lines451.Where(x=>x.StartsWith("MATH-RS450-COVERAGE|",StringComparison.Ordinal))
+        .Select(x=>JsonNode.Parse(x["MATH-RS450-COVERAGE|".Length..])!).ToArray();
+    var ledgerRows451=evidence451["witnesses"]!.AsArray();
+    Need(rows451.Length==2 && ledgerRows451.Count==2 &&
+        rows451.Select((row,index)=>JsonNode.DeepEquals(row,ledgerRows451[index])).All(x=>x),"Exact coverage row projection.");
+    var quantities451=rows451.Single(x=>S(x,"Assembly")=="dw.quantities");
+    var statistics451=rows451.Single(x=>S(x,"Assembly")=="dw.tools.math.statistics");
+    Need((int?)quantities451["Passed"]==9 && (int?)quantities451["LinesCovered"]==70 &&
+        (int?)quantities451["LinesValid"]==365 && (int?)quantities451["BranchesCovered"]==20 &&
+        (int?)quantities451["BranchesValid"]==204 &&
+        (int?)statistics451["Passed"]==26 && (int?)statistics451["LinesCovered"]==185 &&
+        (int?)statistics451["LinesValid"]==522 && (int?)statistics451["BranchesCovered"]==129 &&
+        (int?)statistics451["BranchesValid"]==306,"Exact observed coverage counts.");
+    Need(lines451.Count(x=>x.StartsWith("MATH-RS450-COVERAGE-ATTACHMENT|",StringComparison.Ordinal) &&
+        x.Contains("physicalCopies=2|trxLinks=1|selected=vstest-announcement",StringComparison.Ordinal) &&
+        x.EndsWith("|logicalReports=1|PASS",StringComparison.Ordinal))==2 &&
+        lines451.Any(x=>x.Contains("recomputed=true|replayed=false|PASS",StringComparison.Ordinal)) &&
+        lines451.Any(x=>x.Contains("assemblies=2|passed=35|lineBranchDenominators=observed|measurementReplayed=false|audit=true|publication=false|PASS",StringComparison.Ordinal)),
+        "Coverage attachment and measurement evidence.");
+    var measurements451=Read("docs/engineering/m12-benchmark-measurement-evidence-rs449.json");
+    Need(S(measurements451,"reportSha256")==S(evidence451,"measurementReportSha256") &&
+        (int?)measurements451["samples"]==63 && (int?)measurements451["startupSamples"]==3 &&
+        (bool?)measurements451["performanceImprovementClaimed"]==false,"Measurement evidence retained.");
+    Need(S(Canonical(expectedBacklog451).Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance")
+        .Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"Full inventory gate retained.");
+    Console.WriteLine("MATH-RS451-GREEN-CLOSURE|measurementSamples=63|startupSamples=3|passed=35|coverageReports=2|nativeGreen=done|nativeVerification=ready|independentVerification=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-coverage-green"])
 {
     const string resultPin450="6d82ca8b6f336a9bdb785f63647b5425fc719b0e";
