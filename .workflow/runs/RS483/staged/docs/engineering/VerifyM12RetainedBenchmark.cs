@@ -532,7 +532,7 @@ static void CheckSpanParsing()
         B(report,"lockedRestore") && B(report,"auditEnabled") &&
         S(report,"experimentBaselineCommit")=="5fe5eed25820a11c82869324c2bc9c1f6a83d1b4" &&
         S(report,"oracleMarker")==S(ledger,"oracleMarker") &&
-        S(ledger,"oracleMarker")=="MATH-RS482-PARSE-CORPUS|cases=1578|accepted=235|refused=1343|PASS",
+        S(ledger,"oracleMarker")=="MATH-RS482-PARSE-CORPUS|cases=1578|accepted=235|refused=1343|PASS" &&
         !B(report,"productionChanged") && !B(report,"publication") &&
         Hash(driver)==S(report,"driverSha256") && Hash(fixture)==S(report,"fixtureSha256"),"Experiment scope and identity.");
     var inputs=report["inputHashes"]!.AsObject();
