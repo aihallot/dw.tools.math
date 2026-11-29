@@ -1,4 +1,5 @@
 #:property PublishAot=false
+using System.Diagnostics;
 using System.Globalization;
 using System.Numerics;
 using System.Reflection;
@@ -6,7 +7,14 @@ using System.Runtime.Loader;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Xml;
+using System.Xml.Linq;
 
+if(args is ["--check-integrated-binary64-decoder"])
+{
+    CheckIntegratedBinary64Decoder();
+    return;
+}
 if(args is ["--check-binary64-decode-forward-receipt"])
 {
     var expected=CheckForwardOracleReceipt();
@@ -263,6 +271,212 @@ CheckInputs();
 oldContext.Unload();
 newContext.Unload();
 Console.WriteLine("MATH-RS459-EXACT-REPLAY|cases="+oldReplay.Length+"|sha256="+replayHash+"|oracle=true|inputs=294|deltas=2|artifacts=8|rebuild=false|publication=false|PASS");
+
+static void CheckIntegratedBinary64Decoder()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture=CultureInfo.InvariantCulture;
+    const string decoder="src/projects/dw.quantities/ExactBinaryNumber.cs";
+    const string testPath="tests/projects/dw.quantities.tests/M12Binary64DecodeIntegrationTests.cs";
+    var repo=Path.GetFullPath(".");
+    string Normalize(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    using var pinDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-pinned-assembly-evidence-rs440.json"));
+    using var priorDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-add-budget-evidence-rs458.json"));
+    using var ledgerDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-binary64-decode-evidence-rs486.json"));
+    var pin=pinDoc.RootElement;
+    var prior=priorDoc.RootElement;
+    var ledger=ledgerDoc.RootElement;
+    Need(Text(pin,"sourceCommit")=="155d0d9aa2c3b2237c5a2b30e44a504a710cc366" &&
+        Text(prior,"sourceResultCommit")=="8eca0341521bdffc34f694eb7b8c5b22b4960f10" &&
+        Text(ledger,"sourceResultCommit")=="e5955f882094763542189765d32269a0b5fe0021" &&
+        ledger.GetProperty("eligible").GetBoolean() &&
+        Text(ledger,"reportSha256")=="22cedfef52c1329489f459592141955cfac760ef7de3a9aa07981e9b2e38b643",
+        "Pinned integration evidence.");
+    var oldRoot=Path.Combine(repo,Text(pin,"workspace"));
+    var priorRoot=Path.Combine(repo,Text(prior,"workspace"));
+    var experimentRoot=Path.Combine(repo,Text(ledger,"workspace"));
+    var historical=new Dictionary<string,string>(StringComparer.Ordinal);
+    void Pin(string path,string digest)
+    {
+        Need(Hash(path)==digest,"Retained artifact drift: "+path);
+        historical.Add(path,digest);
+    }
+    var snapshot=Path.Combine(oldRoot,"source-snapshot.json");
+    Pin(snapshot,Text(pin,"sourceSnapshotSha256"));
+    Pin(Path.Combine(oldRoot,"assembly-identities.json"),Text(pin,"identityReportSha256"));
+    var reportPath=Path.Combine(experimentRoot,"comparison-report.json");
+    Pin(reportPath,Text(ledger,"reportSha256"));
+    using var snapshotDoc=JsonDocument.Parse(File.ReadAllText(snapshot));
+    using var experimentDoc=JsonDocument.Parse(File.ReadAllText(reportPath));
+    var experiment=experimentDoc.RootElement;
+    var inputs=snapshotDoc.RootElement.GetProperty("inputs").EnumerateObject()
+        .ToDictionary(x=>x.Name,x=>x.Value.GetString()!,StringComparer.Ordinal);
+    Need(inputs.Count==294 && inputs.Keys.All(x=>!Path.IsPathRooted(x) && !x.Contains('\\') &&
+        !x.Contains(':') && !x.Split('/').Any(p=>p is "" or "." or "..")),"Pinned input roster.");
+    var deltas=prior.GetProperty("sourceDeltas").EnumerateArray().ToDictionary(x=>Text(x,"path"),StringComparer.Ordinal);
+    Need(deltas.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"src/projects/dw.quantities/ExactRationalBudget.cs",
+        "tests/projects/dw.quantities.tests/M1W01C01BudgetTests.cs"}) &&
+        deltas.All(x=>Text(x.Value,"oldSha256")==inputs[x.Key]),"Previously admitted deltas.");
+    Need(experiment.GetProperty("eligible").GetBoolean() &&
+        Text(experiment,"baselineSourceSha256")==inputs[decoder] &&
+        Text(experiment,"candidateSourceSha256")!=inputs[decoder],"Exact decoder source lineage.");
+    var candidateSource=Path.Combine(experimentRoot,"candidate",decoder);
+    Pin(Path.Combine(experimentRoot,"baseline",decoder),inputs[decoder]);
+    Pin(candidateSource,Text(experiment,"candidateSourceSha256"));
+    Need(Normalize(File.ReadAllText(Path.Combine(repo,decoder)))==Normalize(File.ReadAllText(candidateSource)),
+        "Current decoder differs from the exact retained candidate.");
+    foreach(var variant in new[]{"baseline","candidate"})
+    {
+        var digest=Text(experiment.GetProperty("binaryHashes").GetProperty(variant),"dw.quantities");
+        Pin(Path.Combine(experimentRoot,variant,"build","artifacts","bin","dw.quantities","Release","net11.0","dw.quantities.dll"),digest);
+        Pin(Path.Combine(experimentRoot,variant,"build","artifacts","bin","dw.tools.math.benchmarks","Release","net11.0","dw.quantities.dll"),digest);
+    }
+    using var forwardDoc=JsonDocument.Parse(File.ReadAllText(".aura/workflow/reports/RS488/attempt-001.json"));
+    var forward=forwardDoc.RootElement;
+    var validation=forward.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs488-binary64-forward-qualified");
+    var expected=CheckForwardOracleReceipt();
+    var oracleHash=Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",expected))));
+    var candidateHash=Text(experiment.GetProperty("binaryHashes").GetProperty("candidate"),"dw.quantities");
+    var baselineHash=Text(experiment.GetProperty("binaryHashes").GetProperty("baseline"),"dw.quantities");
+    Need(Text(forward,"runId")=="RS488" && Text(forward,"outcome")=="succeeded" &&
+        validation.GetProperty("ExitCode").GetInt32()==0 && new[]{("baseline",baselineHash),("candidate",candidateHash)}.All(x=>
+        Text(validation,"StandardOutput").Split('\n').Any(line=>line.StartsWith("MATH-RS488-FORWARD|variant="+x.Item1+
+            "|quantitiesSha256="+x.Item2+"|",StringComparison.Ordinal) && line.Contains("|oracleSha256="+oracleHash+
+            "|markers=30|finiteCases=20|typedRefusals=9|matrixCases=4|PASS",StringComparison.Ordinal))),
+        "Qualified exact candidate and oracle identity.");
+
+    var currentHashes=new Dictionary<string,string>(StringComparer.Ordinal);
+    foreach(var (path,digest) in inputs)
+    {
+        var priorHash=deltas.TryGetValue(path,out var delta)?Text(delta,"currentSha256"):digest;
+        Need(Hash(Path.Combine(oldRoot,path))==digest && Hash(Path.Combine(priorRoot,path))==priorHash,"Historical input drift: "+path);
+        var actual=Hash(Path.Combine(repo,path));
+        if(path!=decoder) Need(actual==priorHash,"Unadmitted current input delta: "+path);
+        else Need(actual!=priorHash,"Decoder integration missing.");
+        currentHashes.Add(path,actual);
+    }
+    Need(!currentHashes.ContainsKey(testPath),"New test must not rewrite the historical roster.");
+    currentHashes.Add(testPath,Hash(Path.Combine(repo,testPath)));
+    string[] projectRoots=["src/projects/dw.quantities","src/projects/dw.quantities.standard",
+        "src/projects/dw.quantities.expression","src/projects/dw.tools.math.ir",
+        "src/projects/dw.tools.math.numerics","tests/projects/dw.quantities.tests"];
+    foreach(var projectRoot in projectRoots)
+    {
+        var actual=Directory.EnumerateFiles(Path.Combine(repo,projectRoot),"*",SearchOption.AllDirectories)
+            .Where(x=>x.EndsWith(".cs",StringComparison.Ordinal)||x.EndsWith(".csproj",StringComparison.Ordinal)||
+                Path.GetFileName(x)=="packages.lock.json")
+            .Select(x=>Path.GetRelativePath(repo,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal);
+        Need(actual.SetEquals(currentHashes.Keys.Where(x=>x.StartsWith(projectRoot+"/",StringComparison.Ordinal))),
+            "Current project roster is not fully copied: "+projectRoot);
+    }
+    var root=Path.Combine(repo,"build","artifacts","m12-decoder-integration-"+Guid.NewGuid().ToString("N")[..12]);
+    Directory.CreateDirectory(root);
+    foreach(var (path,digest) in currentHashes)
+    {
+        var copy=Path.Combine(root,path);
+        Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+        File.Copy(Path.Combine(repo,path),copy,overwrite:false);
+        Need(Hash(copy)==digest,"Current isolated copy drift: "+path);
+    }
+    File.WriteAllText(Path.Combine(root,"Directory.Build.targets"),"<Project />\n");
+    var sdk=RunDecoderBuild(root,30000,"--version").Trim();
+    Need(sdk=="11.0.100","SDK pin.");
+    var quantitiesProject=Path.Combine(root,"tests","projects","dw.quantities.tests","dw.quantities.tests.csproj");
+    var numericsProject=Path.Combine(root,"src","projects","dw.tools.math.numerics","dw.tools.math.numerics.csproj");
+    foreach(var project in new[]{quantitiesProject,numericsProject})
+    {
+        _=RunDecoderBuild(root,180000,"restore",project,"--locked-mode","--configfile",Path.Combine(root,"NuGet.config"),
+            "--packages",Path.Combine(root,"packages"),"--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror");
+        _=RunDecoderBuild(root,180000,"build",project,"-c","Release","--no-restore","-warnaserror");
+    }
+    string[] classes=["M12Binary64DecodeIntegrationTests","M1W01C01BoundaryTests","M1W01C01BudgetTests"];
+    var filter=string.Join("|",classes.Select(x=>"FullyQualifiedName~"+x+"."));
+    var results=Path.Combine(root,"test-results");
+    Directory.CreateDirectory(results);
+    _=RunDecoderBuild(root,180000,"test",quantitiesProject,"-c","Release","--no-build","--no-restore","--filter",filter,
+        "--results-directory",results,"--logger","trx;LogFileName=focused.trx");
+    var trxPath=Path.Combine(results,"focused.trx");
+    Need(new FileInfo(trxPath).Length is >0 and <=8388608,"TRX size.");
+    using var xmlReader=XmlReader.Create(trxPath,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=16777216});
+    var trx=XDocument.Load(xmlReader);
+    var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+    var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+        x=>(string)x.Attribute("id")!,x=>x.Elements().Single(e=>e.Name.LocalName=="TestMethod"),StringComparer.OrdinalIgnoreCase);
+    var outcomes=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+    var tested=outcomes.Select(x=>definitions[(string)x.Attribute("testId")!]).ToArray();
+    Need((int?)counters.Attribute("total")==16 && (int?)counters.Attribute("executed")==16 &&
+        (int?)counters.Attribute("passed")==16 && (int?)counters.Attribute("failed")==0 &&
+        outcomes.Length==16 && outcomes.All(x=>(string?)x.Attribute("outcome")=="Passed") &&
+        tested.Select(x=>((string)x.Attribute("className")!).Split('.').Last()).ToHashSet(StringComparer.Ordinal).SetEquals(classes) &&
+        tested.Where(x=>((string)x.Attribute("className")!).EndsWith(".M12Binary64DecodeIntegrationTests",StringComparison.Ordinal))
+            .Select(x=>(string)x.Attribute("name")!).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"SignedZerosRemainCanonical",
+                "FiniteDyadicsAndBoundariesRemainExact","NonfiniteInputsRemainTypedRefusals"}),"Focused test roster.");
+    string Built(string name)=>Path.Combine(root,"build","artifacts","bin",name,"Release","net11.0",name+".dll");
+    var qdll=Built("dw.quantities");
+    var irdll=Built("dw.tools.math.ir");
+    var ndll=Built("dw.tools.math.numerics");
+    var tdll=Built("dw.quantities.tests");
+    var qhash=Hash(qdll);
+    var irhash=Hash(irdll);
+    var nhash=Hash(ndll);
+    var thash=Hash(tdll);
+    var trxhash=Hash(trxPath);
+    Need(Hash(Path.Combine(Path.GetDirectoryName(tdll)!,"dw.quantities.dll"))==qhash &&
+        Hash(Path.Combine(Path.GetDirectoryName(ndll)!,"dw.quantities.dll"))==qhash &&
+        Hash(Path.Combine(Path.GetDirectoryName(ndll)!,"dw.tools.math.ir.dll"))==irhash,"Fresh consumer assembly copies.");
+    var context=new AssemblyLoadContext("rs489-integrated",isCollectible:true);
+    try
+    {
+        var quantities=context.LoadFromAssemblyPath(qdll);
+        var ir=context.LoadFromAssemblyPath(irdll);
+        var numerics=context.LoadFromAssemblyPath(ndll);
+        Need(AssemblyLoadContext.GetLoadContext(quantities)==context && AssemblyLoadContext.GetLoadContext(ir)==context &&
+            AssemblyLoadContext.GetLoadContext(numerics)==context &&
+            Hash(quantities.Location)==qhash && Hash(ir.Location)==irhash && Hash(numerics.Location)==nhash,
+            "Fresh isolated assembly identities.");
+        using var capture=new StringWriter(CultureInfo.InvariantCulture);
+        var saved=Console.Out;
+        try{Console.SetOut(capture);Binary64Budget(numerics,ir,quantities);}
+        finally{Console.SetOut(saved);}
+        Need(ForwardMarkerLines(capture.ToString()).SequenceEqual(expected,StringComparer.Ordinal),"Fresh forward oracle parity.");
+    }
+    finally{context.Unload();}
+    Need(inputs.All(x=>Hash(Path.Combine(oldRoot,x.Key))==x.Value) &&
+        inputs.All(x=>Hash(Path.Combine(priorRoot,x.Key))==(deltas.TryGetValue(x.Key,out var delta)?Text(delta,"currentSha256"):x.Value)) &&
+        historical.All(x=>Hash(x.Key)==x.Value) &&
+        currentHashes.All(x=>Hash(Path.Combine(repo,x.Key))==x.Value && Hash(Path.Combine(root,x.Key))==x.Value) &&
+        Hash(qdll)==qhash && Hash(irdll)==irhash && Hash(ndll)==nhash && Hash(tdll)==thash && Hash(trxPath)==trxhash,
+        "Historical, current or fresh artifact drift.");
+    Console.WriteLine("MATH-RS489-INTEGRATED-DECODER|workspace="+Path.GetRelativePath(repo,root).Replace('\\','/')+
+        "|sourceSha256="+currentHashes[decoder]+"|candidateSourceSha256="+Text(experiment,"candidateSourceSha256")+
+        "|testSourceSha256="+currentHashes[testPath]+"|quantitiesSha256="+qhash+"|irSha256="+irhash+"|numericsSha256="+nhash+
+        "|testDllSha256="+thash+"|trxSha256="+trxhash+"|oracleSha256="+oracleHash+
+        "|historicalInputs=294|currentInputs=295|priorDeltas=2|decoderDelta=1|newTestFiles=1|focusedPassed=16|forwardMarkers=30|lockedRestore=true|audit=true|publication=false|PASS");
+}
+
+static string RunDecoderBuild(string root,int timeout,params string[] arguments)
+{
+    var info=new ProcessStartInfo("dotnet"){WorkingDirectory=root,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
+    info.Environment["NUGET_PACKAGES"]=Path.Combine(root,"packages");
+    info.Environment["NUGET_HTTP_CACHE_PATH"]=Path.Combine(root,"http-cache");
+    info.Environment["NUGET_PLUGINS_CACHE_PATH"]=Path.Combine(root,"plugins-cache");
+    foreach(var argument in arguments)info.ArgumentList.Add(argument);
+    using var process=Process.Start(info)??throw new InvalidOperationException("dotnet unavailable.");
+    var stdout=process.StandardOutput.ReadToEndAsync();
+    var stderr=process.StandardError.ReadToEndAsync();
+    if(!process.WaitForExit(timeout))
+    {
+        process.Kill(entireProcessTree:true);
+        throw new TimeoutException("dotnet "+arguments[0]);
+    }
+    var output=stdout.GetAwaiter().GetResult();
+    var errors=stderr.GetAwaiter().GetResult();
+    Need(output.Length<=1048576 && errors.Length<=1048576,"Process output budget.");
+    if(process.ExitCode!=0)throw new InvalidDataException("dotnet failed: "+arguments[0]+"\n"+output+"\n"+errors);
+    if(arguments[0]!="--version")Console.WriteLine(output);
+    if(!string.IsNullOrWhiteSpace(errors))Console.WriteLine(errors);
+    return output;
+}
 
 static string[] ForwardMarkerLines(string output)=>output.Split('\n').Select(x=>x.TrimEnd('\r'))
     .Where(x=>x.StartsWith("MATH-RS462-",StringComparison.Ordinal)).ToArray();
