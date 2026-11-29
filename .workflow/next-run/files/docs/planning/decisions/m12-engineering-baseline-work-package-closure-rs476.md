@@ -11,3 +11,5 @@ All three engineering baseline phases have durable first-pass closure receipts u
 RS476 reconciles the three C03 canonical lifecycle nodes from the durable RS475 receipt, preserving RED and GREEN lineage. It targets native M12-W01 completion only. Canonical work package completion must follow the delivered RS476 receipt.
 
 No product code, benchmark rerun, optimization, complete API accounting, binary compatibility certification, package rebuild, publication or additional Discovery admission is requested. M12-W02 remains planned. Its first phase must establish measured exact-rational and parsing hot-path RED evidence before any optimization.
+
+The first RS476 invocation was refused before attempt allocation because its validator omitted the `m12-` segment of the recorded RS475 structural validation ID. The corrected preparation uses the exact durable ID `math-rs475-m12-compatibility-verification-closure`; all receipt requirements, scope and validation gates remain unchanged. [Failure evidence](https://github.com/aihallot/dw.tools.math/commit/c70096786245dc72330fa69317d0892f588c3098).

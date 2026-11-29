@@ -63,7 +63,7 @@ if (args is ["--m12-engineering-baseline-work-package-closure"])
     foreach(var (run476,phase476,validation476) in new[]{
         ("RS446","M12-W01-C01","math-rs446-m12-inventory-closure"),
         ("RS453","M12-W01-C02","math-rs453-m12-benchmark-verification-closure"),
-        ("RS475","M12-W01-C03","math-rs475-compatibility-verification-closure")})
+        ("RS475","M12-W01-C03","math-rs475-m12-compatibility-verification-closure")})
     {
         var path476=".aura/workflow/reports/"+run476+"/attempt-001.json";
         var report476=Read(path476);
