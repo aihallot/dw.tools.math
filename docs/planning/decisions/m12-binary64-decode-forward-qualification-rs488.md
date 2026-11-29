@@ -1,0 +1,9 @@
+# M12 — Forward conversion qualification of the exact binary64 decoder candidate (RS488)
+
+[RS487 result](https://github.com/aihallot/dw.tools.math/commit/f8035b49a9fa0c7ea59149ec10842923d66f6694) independently verified the RS486 decoder candidate's bounded eligibility. This run does not integrate that candidate.
+
+Reuse the qualified RS462 forward conversion oracle in `docs/engineering/ProbeM12QuantitiesCompatibility.cs` through a distinct mode; leave its original execution path unchanged. Authenticate the retained RS486 report against its pinned digest, both experimental Quantities DLLs and their benchmark-consumer copies, and the unchanged production decoder and exact baseline/candidate source digests. Preserve the existing 294-input, two-admitted-delta and RS440 IR/Numerics identity checks.
+
+Run the identical historical scalar and atomic matrix oracles in separate collectible assembly load contexts for the original RS486 baseline and the exact RS486 candidate Quantities assemblies, using the same pinned IR and Numerics dependencies. Require exact equality of the 30 historical markers from the independently qualified RS462 receipt: 20 expected-bit finite scalars, nine typed refusals, four matrix controls represented by the matrix marker. Preserve nearest-even, exact absolute error, signed boundary cases, 4096-bit operand budget and atomic matrix refusals. Verify dependency binding and all retained artifact identities before/after; emit per-variant assembly and oracle digests.
+
+No rebuild of retained artifacts, production mutation, benchmark replay, speed claim for forward conversion, package publication, or general API/IEEE conformance claim. If this qualification succeeds, integration remains a separate controlled change with targeted tests and compatibility reconciliation.

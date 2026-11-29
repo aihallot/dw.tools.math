@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.250",
+  "plan_version": "0.1.251",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11529,7 +11529,9 @@
         "docs/engineering/ProbeM12Binary64Decode.cs",
         "docs/engineering/fixtures/M12Binary64DecodeCorpus.cs",
         "docs/planning/decisions/m12-binary64-decode-eligibility-rs487.md",
-        "docs/engineering/m12-binary64-decode-evidence-rs486.json"
+        "docs/engineering/m12-binary64-decode-evidence-rs486.json",
+        "docs/planning/decisions/m12-binary64-decode-forward-qualification-rs488.md",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11541,7 +11543,8 @@
         "dotnet run --file docs/engineering/ProbeM12RationalComparison.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-comparison-experiment",
         "dotnet run --file docs/engineering/ProbeM12Binary64Decode.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-decode-experiment",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-binary64-decode-forward"
       ],
       "evidence": [],
       "tasks": [
@@ -11579,8 +11582,8 @@
           ]
         }
       ],
-      "readiness": "RS486 completed an eligible isolated exact binary64 decoder experiment. RS487 independently verifies retained measurements, identities and eligibility; production source remains unchanged and GREEN remains in progress.",
-      "refinement": "Retain the decoder candidate without integration. Next qualify the forward exact-to-binary64 scalar and atomic matrix contracts against the exact candidate Quantities binary, preserving RS462 rounding, error, refusal and budget evidence. No global performance claim."
+      "readiness": "RS487 independently verified retained decoder eligibility. RS488 qualifies forward scalar and atomic matrix conversion against the exact retained experimental assemblies; production source remains unchanged and GREEN remains in progress.",
+      "refinement": "Replay the qualified RS462 forward oracle against the exact RS486 baseline and candidate Quantities DLLs with pinned IR and Numerics dependencies. Require all 30 historical markers to match per build, preserving 20 finite scalar cases, nine typed refusals and four matrix controls. No rebuild, production integration or global performance claim."
     },
     {
       "id": "M12-W02-C02",
