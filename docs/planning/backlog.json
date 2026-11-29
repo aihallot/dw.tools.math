@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.260",
+  "plan_version": "0.1.261",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11661,7 +11661,10 @@
         "tools/dw.tools.math.benchmarks/packages.lock.json",
         "docs/engineering/m12-numerical-kernels-evidence-rs499.json",
         "docs/planning/decisions/m12-numerical-kernels-baseline-verification-rs500.md",
-        "docs/planning/decisions/m12-kernels-red-closure-rs501.md"
+        "docs/planning/decisions/m12-kernels-red-closure-rs501.md",
+        "docs/planning/decisions/m12-quantile-selection-experiment-rs502.md",
+        "docs/engineering/ProbeM12KernelExperiment.cs",
+        "docs/engineering/fixtures/M12QuantileSelectionCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11669,7 +11672,8 @@
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-streaming-moments",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-baseline",
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-numerical-baseline"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-numerical-baseline",
+        "dotnet run --file docs/engineering/ProbeM12KernelExperiment.cs -- --check-quantile-selection"
       ],
       "evidence": [],
       "tasks": [
@@ -11685,14 +11689,16 @@
               "id": "M12-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS501/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11705,8 +11711,8 @@
           ]
         }
       ],
-      "readiness": "RS496, RS498 and RS500 independently verified the quantile, moments and finite numerical kernel baselines. RS501 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows the durable receipt. Candidate experiments remain isolated.",
-      "refinement": "Evaluate finite quantile selection first with bounded fallback to the current sort, including mixed signed zeros and fixed interpolation semantics. Separately compare repeated-query sorting, ordered contiguous numerical access, independent elementwise SIMD and moments merging; retain explicit decisions for all remaining hypotheses. Admit only exact contract parity and predeclared paired material-gain and non-regression criteria."
+      "readiness": "RED done; GREEN in progress. RS502 targets the isolated finite quantile selection experiment using the existing full-sort control and verified kernel input graph. No production delta is admitted.",
+      "refinement": "Preserve existing finite validation, exact overloads, interpolation and signed-zero semantics. Compare bounded three-way selection with small-sample/mixed-zero and exhausted-work sort fallbacks against the existing sort on nine workloads; require 1540 independent oracle cases per build, 378 paired samples and predeclared eligibility. Independently verify before integration or rejection."
     },
     {
       "id": "M12-W02-C03",
