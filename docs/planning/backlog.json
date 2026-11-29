@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.254",
+  "plan_version": "0.1.255",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11538,7 +11538,8 @@
         "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
         "docs/planning/decisions/m12-binary64-decode-verification-rs490.md",
         "docs/planning/decisions/m12-rational-hot-path-green-closure-rs491.md",
-        "docs/planning/decisions/m12-rational-hot-path-verification-rs492.md"
+        "docs/planning/decisions/m12-rational-hot-path-verification-rs492.md",
+        "docs/planning/decisions/m12-rational-hot-path-verification-closure-rs493.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-rational-hot-paths",
@@ -11594,8 +11595,8 @@
           ]
         }
       ],
-      "readiness": "GREEN done; Verification in progress. RS492 targets retained integrated Quantities surface, exact rational replay, forward conversion and unchanged admitted Discovery evidence. Final C01 closure remains separate.",
-      "refinement": "RS491 closed native GREEN and readied Verification. RS492 reconciles its durable receipt and compares the retained RS440 and RS489 Quantities assemblies against the historical RS459 surface and exact replay digests; replay the RS462 forward oracle on the retained RS489 integrated graph. No rebuild, benchmark replay, publication or complete API claim."
+      "readiness": "RS479 and RS481-RS492 establish bounded C01 acceptance. RS493 targets native Verification, task and C01 completion. Canonical lifecycle reconciliation awaits its durable receipt; C02 numerical and statistical kernels remain separate.",
+      "refinement": "Eight baseline workloads, three rejected candidates and one qualified exact decoder are accounted for. RS490 verified 295 inputs, seven binary identities and 16 passing tests; RS492 confirmed 225 signatures, eight exact replay cases, 30 forward markers and unchanged admitted Discovery. No global performance, complete API, ABI or publication claim."
     },
     {
       "id": "M12-W02-C02",
