@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.235",
+  "plan_version": "0.1.236",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11390,7 +11390,8 @@
         "docs/planning/decisions/m12-compatibility-green-closure-rs470.md",
         "docs/planning/decisions/m12-compatibility-verification-artifacts-rs471.md",
         "docs/engineering/VerifyM12RetainedCompatibility.cs",
-        "docs/planning/decisions/m12-exact-replay-verification-rs472.md"
+        "docs/planning/decisions/m12-exact-replay-verification-rs472.md",
+        "docs/planning/decisions/m12-numerical-budget-verification-rs473.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11406,7 +11407,8 @@
         "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check-scientific-aggregate",
         "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-exact-replay"
+        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-exact-replay",
+        "dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-numerical-budgets"
       ],
       "evidence": [],
       "tasks": [
@@ -11446,8 +11448,8 @@
           ]
         }
       ],
-      "readiness": "GREEN done; Verification in progress. RS471 verified retained artifacts. RS472 targets independent rational and IR reference fingerprints and bounded replay evidence. Numerical budgets, aliases and Discovery verification remain pending. No publication.",
-      "refinement": "RS471 verified 16 retained artifact identities and 329 recorded passing outcomes. RS472 recomputes the eight-case rational fingerprint and ten IR digests and reconciles three recorded replay keys and independently derived speed values."
+      "readiness": "GREEN done; Verification in progress. RS471 verified retained artifacts and RS472 verified bounded exact/replay evidence. RS473 targets independent checks of recorded operation-specific numerical errors and refusals. Alias and Discovery verification remain pending. No publication.",
+      "refinement": "RS473 checks 27 streaming errors and 51 linear-algebra error bounds using exact integer comparisons, independently checks 20 binary64 conversion errors and nearest-even choices, and reconciles recorded refusal and matrix controls from RS461-RS463."
     },
     {
       "id": "M12-W02-C01",

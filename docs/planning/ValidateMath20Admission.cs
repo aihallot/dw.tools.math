@@ -57,6 +57,34 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-numerical-budget-verification"])
+{
+    const string pin473="5a63be793045b4f85b1236a6764bf7733a852adc";
+    const string receipt473=".aura/workflow/reports/RS472/attempt-001.json";
+    var report473=Read(receipt473);
+    Exact(AtBaseline(pin473,receipt473),report473,"RS472 immutable report.");
+    Need(S(report473,"runId")=="RS472" && S(report473,"outcome")=="succeeded" &&
+        (int?)report473["attempt"]==1 && S(report473["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)report473["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report473["boundaryViolations"]!.AsArray().Count==0,"RS472 lineage.");
+    var result473=Objects(report473,"validations").Single(x=>S(x,"Id")=="math-rs472-exact-replay-fingerprints");
+    Need((int?)result473["ExitCode"]==0 && S(result473,"StandardOutput").Contains("MATH-RS472-EXACT-REPLAY|rationalCases=8|irDigests=10|recordedReplayKeys=3|independentReplayValues=3|labelControls=1|surfaceEntriesRecorded=225|keyReconstruction=false|productReplay=false|publication=false|PASS",StringComparison.Ordinal),"Exact/replay receipt.");
+    var expected473=AtBaseline(pin473,"docs/planning/backlog.json");
+    Need(S(expected473,"plan_version")=="0.1.235","Canonical baseline.");
+    var chunk473=Canonical(expected473).Single(x=>S(x,"id")=="M12-W01-C03");
+    chunk473["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-numerical-budget-verification-rs473.md"));
+    chunk473["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/VerifyM12RetainedCompatibility.cs -- --check-numerical-budgets"));
+    chunk473["readiness"]="GREEN done; Verification in progress. RS471 verified retained artifacts and RS472 verified bounded exact/replay evidence. RS473 targets independent checks of recorded operation-specific numerical errors and refusals. Alias and Discovery verification remain pending. No publication.";
+    chunk473["refinement"]="RS473 checks 27 streaming errors and 51 linear-algebra error bounds using exact integer comparisons, independently checks 20 binary64 conversion errors and nearest-even choices, and reconciles recorded refusal and matrix controls from RS461-RS463.";
+    expected473["plan_version"]="0.1.236";
+    Exact(expected473,Read("docs/planning/backlog.json"),"Canonical evidence delta.");
+    Exact(AtBaseline(pin473,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    foreach(var path473 in new[]{"docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","global.json"})
+        Exact(AtBaseline(pin473,path473),Read(path473),"Unchanged authority "+path473);
+    Need(File.Exists("docs/planning/decisions/m12-numerical-budget-verification-rs473.md") && File.Exists("docs/engineering/VerifyM12RetainedCompatibility.cs"),"Verification material.");
+    Console.WriteLine("MATH-RS473-NUMERICAL-BUDGET-ACTIVATION|nativeVerification=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-exact-replay-verification"])
 {
     const string pin472="1290e15d9905ab05736e54ee701509db99c041b2";
