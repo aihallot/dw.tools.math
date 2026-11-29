@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.230",
+  "plan_version": "0.1.231",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11380,7 +11380,10 @@
         "src/projects/dw.tools.math.scientific/BoundedScientificAggregate64.cs",
         "tests/projects/dw.tools.math.scientific.tests/BoundedScientificAggregate64AliasTests.cs",
         "docs/planning/decisions/m12-scientific-aggregate-aliases-rs467.md",
-        "docs/engineering/m12-financial-alias-evidence-rs466.json"
+        "docs/engineering/m12-financial-alias-evidence-rs466.json",
+        "docs/planning/decisions/m12-alias-discovery-boundary-rs468.md",
+        "docs/engineering/m12-scientific-aggregate-alias-evidence-rs467.json",
+        "docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12CompatibilityRed.cs -- --check",
@@ -11432,8 +11435,8 @@
           ]
         }
       ],
-      "readiness": "GREEN in progress; RS466 financial aliases qualified and reconciled. RS467 targets two additive scientific aggregate entry aliases; scoped Discovery consistency and operational documentation remain pending; no publication.",
-      "refinement": "RS466 first-pass preserved 59 historical public types and qualified four forwarding methods with 160 tests. RS467 reuses the Scientific alias verifier to preserve all 61 RS466 public types and qualify two aggregate forwarding methods with 142 focused tests."
+      "readiness": "GREEN in progress; RS467 scientific aggregate aliases qualified and reconciled. RS468 classifies all six new forwarding methods as developer-facing and checks the existing admitted Discovery boundary; current operational documentation remains pending; no publication.",
+      "refinement": "RS467 first-pass preserved 61 prior public types and qualified two aggregate forwarding methods with 142 tests. RS468 reconciles the exact report and records six Documented methods without changing the four admitted capabilities or adding AgentCallable or BrokerReady exposure."
     },
     {
       "id": "M12-W02-C01",

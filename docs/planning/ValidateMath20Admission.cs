@@ -57,6 +57,85 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-alias-discovery-boundary"])
+{
+    const string pin468="58f6c15e8af57946f3f6b24247443333dae33c7f";
+    const string reportPath468=".aura/workflow/reports/RS467/attempt-001.json";
+    var report468=Read(reportPath468);
+    var proof468=Read(".workflow/runs/RS467/preparation-proof.json");
+    Need(S(report468,"runId")=="RS467" && S(report468,"outcome")=="succeeded" &&
+        (int?)report468["attempt"]==1 && S(report468["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report468["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report468["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report468["boundaryViolations"]!.AsArray().Count==0 &&
+        report468["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof468["payloadCompiled"]==true && (int?)proof468["rehearsedValidationCount"]==10,"RS467 lineage.");
+    Exact(AtBaseline(pin468,reportPath468),report468,"RS467 immutable report.");
+    var focused468=Objects(report468,"validations").Single(x=>S(x,"Id")=="math-rs467-scientific-aggregate-aliases-focused");
+    Need((int?)focused468["ExitCode"]==0 && (bool?)focused468["TimedOut"]==false &&
+        (bool?)focused468["Cancelled"]==false,"RS467 focused success.");
+    var markers468=S(focused468,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS467-",StringComparison.Ordinal)).ToArray();
+    var ledger468=Read("docs/engineering/m12-scientific-aggregate-alias-evidence-rs467.json");
+    Need(S(ledger468,"sourceResultCommit")==pin468 && S(ledger468,"reportPath")==reportPath468 &&
+        S(ledger468,"validationId")=="math-rs467-scientific-aggregate-aliases-focused" &&
+        S(ledger468,"executor")=="0.1.82" && (int?)ledger468["attempt"]==1 && (bool?)ledger468["firstPass"]==true &&
+        markers468.Length==1 && markers468.SequenceEqual(Objects(ledger468,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+        markers468[0].EndsWith("|lockedRestore=true|audit=true|publication=false|PASS",StringComparison.Ordinal),"RS467 exact ledger.");
+    var fields468=markers468[0].Split('|').Skip(1).SkipLast(1).Select(x=>x.Split('=',2))
+        .ToDictionary(x=>x[0],x=>x[1],StringComparer.Ordinal);
+    foreach(var key468 in new[]{"workspace","dllSha256","testDllSha256","trxSha256"})
+        Need(fields468[key468]==S(ledger468,key468),"RS467 artifact identity "+key468);
+    foreach(var (key468,value468) in new[]{("oldPublicTypes",61),("addedTypes",2),("addedMethods",2),("legacyAggregateTests",134),("retainedFinancialAliasTests",4),("aggregateAliasTests",4),("passed",142)})
+        Need((int?)ledger468[key468]==value468 && fields468[key468]==value468.ToString(System.Globalization.CultureInfo.InvariantCulture),"RS467 count "+key468);
+    Need((bool?)ledger468["publication"]==false,"No publication.");
+    var classified468=Read("docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json");
+    var entries468=Objects(classified468,"entries").ToArray();
+    var expectedEntries468=new[]{
+        ("Dw.Tools.Math.Scientific.BoundedFinancialMath64","Discount","Dw.Tools.Math.Scientific.M6W02C04Contract","RS466"),
+        ("Dw.Tools.Math.Scientific.BoundedFinancialMath64","SolveIrr","Dw.Tools.Math.Scientific.M6W02C04Contract","RS466"),
+        ("Dw.Tools.Math.Scientific.BoundedDatedFinancialMath64","DiscountDated","Dw.Tools.Math.Scientific.M6W02C04Boundary64","RS466"),
+        ("Dw.Tools.Math.Scientific.BoundedDatedFinancialMath64","SolveDatedIrr","Dw.Tools.Math.Scientific.M6W02C04Boundary64","RS466"),
+        ("Dw.Tools.Math.Scientific.BoundedScientificAggregate64","Evaluate","Dw.Tools.Math.Scientific.M6W02C03Contract","RS467"),
+        ("Dw.Tools.Math.Scientific.BoundedScientificBoundaryAggregate64","Evaluate","Dw.Tools.Math.Scientific.M6W02C03BoundaryAggregate64","RS467")
+    };
+    Need((int?)classified468["schemaVersion"]==1 && S(classified468,"kind")=="scoped-developer-facing-alias-disposition" &&
+        S(classified468,"sourceResultCommit")==pin468 && entries468.Length==6 &&
+        (int?)classified468["addedAgentCallable"]==0 && (int?)classified468["addedBrokerReady"]==0 &&
+        (bool?)classified468["completeApiAccounting"]==false && (bool?)classified468["publication"]==false,"Scoped disposition.");
+    foreach(var (type468,member468,legacy468,run468) in expectedEntries468)
+    {
+        var entry468=entries468.Single(x=>S(x,"type")==type468 && S(x,"member")==member468);
+        Need(S(entry468,"legacyType")==legacy468 && S(entry468,"legacyMember")==member468 &&
+            S(entry468,"sourceRun")==run468 && S(entry468,"exposure")=="Documented" &&
+            (bool?)entry468["agentCallable"]==false && (bool?)entry468["brokerReady"]==false,"Alias exposure.");
+    }
+    string[] ids468=["math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"];
+    Need(Objects(classified468,"admittedCapabilityIds").Select(x=>x.GetValue<string>()).SequenceEqual(ids468,StringComparer.Ordinal),"Disposition admitted IDs.");
+    foreach(var path468 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json"})
+        Exact(AtBaseline(pin468,path468),Read(path468),"Existing Discovery authority unchanged.");
+    var manifest468=Read(".agents/skills/dw-tools-math/references/manifest.json");
+    var caps468=Objects(manifest468,"capabilities").ToArray();
+    Need(caps468.Select(x=>S(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(ids468) &&
+        caps468.Length==4 && caps468.All(x=>S(x,"exposure")=="AgentCallable" &&
+        !S(x["binding"]!,"type").StartsWith("Dw.Tools.Math.Scientific.",StringComparison.Ordinal) &&
+        x["legacyIds"]!.AsArray().Count==0) && manifest468["brokerCandidateIds"]!.AsArray().Count==0,"Existing selected boundary.");
+    var expected468=AtBaseline(pin468,"docs/planning/backlog.json");
+    Need(S(expected468,"plan_version")=="0.1.230","RS468 baseline version.");
+    var chunk468=Objects(expected468,"chunks").Single(x=>S(x,"id")=="M12-W01-C03");
+    foreach(var path468 in new[]{"docs/planning/decisions/m12-alias-discovery-boundary-rs468.md","docs/engineering/m12-scientific-aggregate-alias-evidence-rs467.json","docs/discovery/qualification/m12-developer-facing-alias-disposition-rs468.json"})
+    {
+        Need(!Objects(chunk468,"files").Any(x=>x.GetValue<string>()==path468) && File.Exists(path468),"RS468 material.");
+        chunk468["files"]!.AsArray().Add(JsonValue.Create(path468));
+    }
+    chunk468["readiness"]="GREEN in progress; RS467 scientific aggregate aliases qualified and reconciled. RS468 classifies all six new forwarding methods as developer-facing and checks the existing admitted Discovery boundary; current operational documentation remains pending; no publication.";
+    chunk468["refinement"]="RS467 first-pass preserved 61 prior public types and qualified two aggregate forwarding methods with 142 tests. RS468 reconciles the exact report and records six Documented methods without changing the four admitted capabilities or adding AgentCallable or BrokerReady exposure.";
+    expected468["plan_version"]="0.1.231";
+    Exact(expected468,Read("docs/planning/backlog.json"),"RS468 canonical reconciliation.");
+    Exact(AtBaseline(pin468,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No native lifecycle transition.");
+    Console.WriteLine("MATH-RS468-ALIAS-DISCOVERY|documented=6|selected=4|newAgentCallable=0|brokerReady=0|GREEN=in-progress|PASS");
+    return;
+}
 if (args is ["--m12-scientific-aggregate-aliases"])
 {
     const string pin467="212be84c2e6dc80073bcf256715c2026d345e284";
