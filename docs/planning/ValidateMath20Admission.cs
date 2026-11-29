@@ -57,6 +57,41 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-span-parsing-rejection"])
+{
+    const string pin483="25181944464e03288dc5e5bed916acae907c25ce";
+    const string receipt483=".aura/workflow/reports/RS482/attempt-001.json";
+    var report483=Read(receipt483);
+    Exact(AtBaseline(pin483,receipt483),report483,"Immutable RS482 receipt.");
+    Need(S(report483,"runId")=="RS482" && S(report483,"outcome")=="succeeded" &&
+        (int?)report483["attempt"]==1 && S(report483["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report483["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report483["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report483["boundaryViolations"]!.AsArray().Count==0,"RS482 lineage.");
+    var result483=Objects(report483,"validations").Single(x=>S(x,"Id")=="math-rs482-span-parsing-paired");
+    Need((int?)result483["ExitCode"]==0 && S(result483,"StandardOutput").Contains(
+        "MATH-RS482-SPAN-PARSE|workspace=build/artifacts/m12-rational-span-parse-877bcfed0c4c|reportSha256=7e5c434f7fdf5b8f6e0e1e4e87fb724ccb696ce97352d56cf728a8061934af78|reportBytes=96288|pairs=3|samples=336|oracleCasesPerBuild=1578|fractionMaterial=true|mixedMaterial=true|fractionSafe=true|mixedSafe=true|decimalSafe=false|eligible=false|productionChanged=false|audit=true|publication=false|PASS",StringComparison.Ordinal),"Retained span parsing rejection.");
+    var expected483=AtBaseline(pin483,"docs/planning/backlog.json");
+    Need(S(expected483,"plan_version")=="0.1.245","Canonical baseline.");
+    var chunk483=Canonical(expected483).Single(x=>S(x,"id")=="M12-W02-C01");
+    const string existing483="docs/engineering/VerifyM12RetainedBenchmark.cs";
+    Need(File.Exists(existing483) && Objects(chunk483,"files").Count(x=>x.GetValue<string>()==existing483)==1,"Existing verifier reference.");
+    foreach(var path483 in new[]{"docs/planning/decisions/m12-span-parsing-rejection-rs483.md","docs/engineering/m12-span-parsing-evidence-rs482.json"})
+    {
+        Need(File.Exists(path483) && !Objects(chunk483,"files").Any(x=>x.GetValue<string>()==path483),"New disposition material "+path483);
+        chunk483["files"]!.AsArray().Add(JsonValue.Create(path483));
+    }
+    const string command483="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-span-parsing";
+    Need(!Objects(chunk483,"commands").Any(x=>x.GetValue<string>()==command483),"New verification command.");
+    chunk483["commands"]!.AsArray().Add(JsonValue.Create(command483));
+    chunk483["readiness"]="RS482 completed a correct but ineligible isolated span parsing experiment. RS483 independently verifies its retained paired measurements and rejection; production source remains unchanged and GREEN remains in progress.";
+    chunk483["refinement"]="Reject the span parsing candidate under the unchanged decimal latency safety gate. Next evaluate an isolated exact comparison candidate with predeclared acceptance, preserving order and budgeted contracts. Parsing reconsideration requires a distinct candidate and protocol.";
+    expected483["plan_version"]="0.1.246";
+    Exact(expected483,Read("docs/planning/backlog.json"),"Canonical rejection evidence only.");
+    Exact(AtBaseline(pin483,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"No lifecycle transition.");
+    Console.WriteLine("MATH-RS483-SPAN-PARSE-DISPOSITION|nativeGreen=in-progress|eligible=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-span-parsing-experiment"])
 {
     const string pin482="5fe5eed25820a11c82869324c2bc9c1f6a83d1b4";
