@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p = PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS464",1,"docs: consolidate scoped numerical budget vocabulary","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS465",1,"test: qualify legacy financial API naming baseline","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M10","done");
 p.ProjectPlan.RequireNodeState("M11","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C02","done");
@@ -10,7 +10,7 @@ p.ProjectPlan.RequireNodeState("M12-W01-C03","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W01-C03-T1","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-R","done");
 p.ProjectPlan.RequireNodeState("M12-W01-C03-T1-G","in-progress");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.227"),JsonValue.Create("0.1.228"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.228"),JsonValue.Create("0.1.229"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -20,35 +20,38 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12QuantitiesCompatibility.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12FinancialAliases.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-financial-aliases-rs466.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/m12-financial-naming-evidence-rs465.json"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03")!;
     var task=chunk["tasks"]!.AsArray().Single()!;
     var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W01-C03-T1-G")!;
     if((string?)chunk["status"]!="in_progress" || (string?)task["status"]!="in_progress" ||
-        (string?)green["status"]!="in_progress" || green["evidence"]!.AsArray().Count!=0) throw new InvalidOperationException("RS465 lifecycle.");
+        (string?)green["status"]!="in_progress" || green["evidence"]!.AsArray().Count!=0) throw new InvalidOperationException("RS466 lifecycle.");
     var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
-    const string path="docs/planning/decisions/m12-financial-api-naming-baseline-rs465.md";
-    const string command="dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-financial-naming-baseline";
-    const string readiness="GREEN in progress; scoped numerical budget vocabulary reconciled. RS465 targets the selected legacy financial API and prospective stable-name baseline; alias implementation, admitted Discovery consistency and operational documentation remain pending; no publication.";
-    const string refinement="RS464 first-pass consolidated the scoped budget and refusal vocabulary without production changes. RS465 observes two legacy financial entry types, four method signatures and twelve selected success, refusal and cancellation controls against the pinned Scientific assembly; candidate stable names are not yet implemented.";
-    if((string?)doc["plan_version"]=="0.1.228")
+    var additions=new[]{"src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs","tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs","docs/engineering/ProbeM12FinancialAliases.cs","docs/planning/decisions/m12-financial-aliases-rs466.md","docs/engineering/m12-financial-naming-evidence-rs465.json"};
+    const string command="dotnet run --file docs/engineering/ProbeM12FinancialAliases.cs -- --check";
+    const string readiness="GREEN in progress; RS465 historical financial API naming baseline reconciled. RS466 targets additive developer-facing financial aliases and scoped legacy compatibility; further alias review, admitted Discovery consistency and operational documentation remain pending; no publication.";
+    const string refinement="RS465 first-pass qualified two historical entry types, four methods, ten constants and twelve outcome controls. RS466 adds two forwarding entry types and four methods, with isolated audited build, retained Scientific public member comparison and 160 focused tests.";
+    if((string?)doc["plan_version"]=="0.1.229")
     {
-        if(paths.Count(x=>x==path)!=1 || commands.Count(x=>x==command)!=1 || (string?)chunk["readiness"]!=readiness ||
-            (string?)chunk["refinement"]!=refinement) throw new InvalidOperationException("RS465 target mismatch.");
+        if(additions.Any(path=>paths.Count(x=>x==path)!=1) || commands.Count(x=>x==command)!=1 ||
+            (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement) throw new InvalidOperationException("RS466 target mismatch.");
     }
     else
     {
-        if((string?)doc["plan_version"]!="0.1.227" || paths.Contains(path,StringComparer.Ordinal) || commands.Contains(command,StringComparer.Ordinal))
-            throw new InvalidOperationException("RS465 baseline mismatch.");
-        chunk["files"]=p.Json.StringArray(paths.Append(path).ToArray());
+        if((string?)doc["plan_version"]!="0.1.228" || additions.Any(path=>paths.Contains(path,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
+            throw new InvalidOperationException("RS466 baseline mismatch.");
+        chunk["files"]=p.Json.StringArray(paths.Concat(additions).ToArray());
         chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.228";
+        doc["plan_version"]="0.1.229";
     }
 });
 using (var process = new Process { StartInfo = new ProcessStartInfo
