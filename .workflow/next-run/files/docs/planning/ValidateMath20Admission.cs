@@ -57,6 +57,72 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-benchmark-red-closure"])
+{
+    const string resultPin448="ebb33a5aa6538cc86fb6066ca843d2a30fa0b632";
+    const string receipt448=".aura/workflow/reports/RS447/attempt-002.json";
+    var expectedBacklog448=AtBaseline(resultPin448,"docs/planning/backlog.json");
+    Need(S(expectedBacklog448,"plan_version")=="0.1.210","RS447 canonical pin.");
+    var nodes448=Canonical(expectedBacklog448).ToArray();
+    var activeIds448=new[]{"M12-W01-C02","M12-W01-C02-T1","M12-W01-C02-T1-R"};
+    foreach(var id448 in activeIds448)
+    {
+        var entry448=nodes448.Single(x=>S(x,"id")==id448);
+        Need(S(entry448,"status")=="ready" && entry448["evidence"]!.AsArray().Count==0,"Canonical activation baseline.");
+        entry448["status"]="in_progress";
+    }
+    var lab448=nodes448.Single(x=>S(x,"id")=="M12-W01-C02");
+    foreach(var path448 in new[]{"docs/planning/decisions/m12-benchmark-red-closure-rs448.md","docs/engineering/m12-benchmark-red-evidence-rs447.json"})
+    {
+        Need(File.Exists(path448),"Closure input missing.");
+        lab448["files"]!.AsArray().Add(JsonValue.Create(path448));
+    }
+    lab448["refinement"]="RS447 attempt 002 qualifies three independent numerical oracles, five negative controls and exact retained signed collector package identity via NuGet contentHash and locked audited restore. RS448 reconciles RED activation and targets RED closure and GREEN readiness. Actual measurements and line/branch coverage remain pending.";
+    lab448["readiness"]="RS447 corrected durable oracle and collector intake evidence reconciled. RS448 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation awaits the durable receipt. No benchmark or coverage qualification claimed.";
+    expectedBacklog448["plan_version"]="0.1.211";
+    Exact(expectedBacklog448,Read("docs/planning/backlog.json"),"RS448 canonical delta.");
+    var expectedNative448=AtBaseline(resultPin448,".aura/workflow/plan/project.json");
+    var nativeNodes448=Objects(expectedNative448,"milestones").SelectMany(Walk).ToArray();
+    var red448=nativeNodes448.Single(x=>S(x,"id")=="M12-W01-C02-T1-R");
+    var green448=nativeNodes448.Single(x=>S(x,"id")=="M12-W01-C02-T1-G");
+    Need(nativeNodes448.Length==949 && S(red448,"state")=="in-progress" && S(green448,"state")=="not-ready","Native closure baseline.");
+    red448["state"]="done";
+    green448["state"]="ready";
+    Exact(expectedNative448,Read(".aura/workflow/plan/project.json"),"Only RED closure and GREEN readiness admitted.");
+    var delivered448=Read(receipt448);
+    var proof448=Read(".workflow/runs/RS447/preparation-proof.json");
+    var failures448=delivered448["priorInvocationFailures"]!;
+    var moves448=delivered448["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered448,"runId")=="RS447" && S(delivered448,"outcome")=="succeeded" &&
+        (int?)delivered448["attempt"]==2 && S(delivered448["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered448["correctionMode"]==true && (int?)delivered448["correctionSourceAttempt"]==1 &&
+        (int?)failures448["count"]==1 && (int?)failures448["preparationFailureCount"]==0 &&
+        (int?)failures448["allocatedAttemptFailureCount"]==1 && (bool?)failures448["firstPassSucceeded"]==false &&
+        delivered448["boundaryViolations"]!.AsArray().Count==0 &&
+        (bool?)proof448["payloadCompiled"]==true && (int?)proof448["rehearsedValidationCount"]==10 &&
+        moves448.Count==3 && moves448.Select(x=>S(x!,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(activeIds448) &&
+        moves448.All(x=>S(x!,"beforeState")=="ready" && S(x!,"afterState")=="in-progress" && (bool?)x!["completed"]==false),"RS447 corrected result.");
+    var focused448=delivered448["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs447-benchmark-red-oracles")!;
+    Need((int?)focused448["ExitCode"]==0 && (bool?)focused448["TimedOut"]==false &&
+        (bool?)focused448["Cancelled"]==false,"RS447 focused success.");
+    var lines448=S(focused448,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith("MATH-RS447-",StringComparison.Ordinal)).ToArray();
+    var evidence448=Read("docs/engineering/m12-benchmark-red-evidence-rs447.json");
+    Need(S(evidence448,"sourceResultCommit")==resultPin448 && S(evidence448,"reportPath")==receipt448 &&
+        (int?)evidence448["attempt"]==2 && (bool?)evidence448["firstPass"]==false &&
+        (int?)evidence448["oracles"]==3 && (int?)evidence448["negativeControls"]==5 &&
+        lines448.Length==6 && lines448.SequenceEqual(evidence448["markers"]!.AsArray().Select(x=>(string)x!),StringComparer.Ordinal) &&
+        lines448.Any(x=>x.Contains("oracles=3|negativeControls=5|PASS",StringComparison.Ordinal)) &&
+        lines448.Any(x=>x.Contains("rawEqualsContent=false|signatureEntry=present",StringComparison.Ordinal) &&
+            x.Contains("restoredBytes=PASS|lockedRestore=PASS|audit=true|PASS",StringComparison.Ordinal)) &&
+        lines448.Any(x=>x.Contains("archive=nuget-content-hash-matched",StringComparison.Ordinal) &&
+            x.Contains("collectOption=observed|settingsOption=observed|collectorExecuted=false|coverageQualified=false|PASS",StringComparison.Ordinal)) &&
+        (bool?)evidence448["coverageQualified"]==false && (bool?)evidence448["benchmarksExecuted"]==false &&
+        (bool?)evidence448["publication"]==false,"RED evidence projection.");
+    Need(S(nodes448.Single(x=>S(x,"id")=="M13-W01-C02"),"acceptance").Contains("Resolve MATH-XR-008",StringComparison.Ordinal),"M13 gate retained.");
+    Console.WriteLine("MATH-RS448-RED-CLOSURE|oracles=3|negativeControls=5|collectorIdentity=qualified|nativeRed=done|nativeGreen=ready|benchmarksExecuted=false|coverageQualified=false|PASS");
+    return;
+}
 if (args is ["--m12-benchmark-red-active"])
 {
     const string resultPin447="5657b3a69075226d51f2b92ba892e360a45998d0";
