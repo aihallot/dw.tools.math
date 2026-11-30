@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.276",
+  "plan_version": "0.1.277",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11849,10 +11849,17 @@
         "docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md",
         "docs/planning/decisions/m12-ir-canonical-red-baseline-rs530.md",
         "docs/engineering/m12-ir-canonical-protocol-rs530.json",
-        "docs/engineering/ProbeM12IrCanonicalBaseline.cs"
+        "docs/engineering/ProbeM12IrCanonicalBaseline.cs",
+        "docs/engineering/m12-ir-canonical-evidence-rs530.json",
+        "docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md",
+        "docs/planning/decisions/m12-codecs-red-baseline-rs532.md",
+        "docs/engineering/m12-codecs-protocol-rs532.json",
+        "docs/engineering/ProbeM12CodecsBaseline.cs"
       ],
       "commands": [
-        "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-ir-canonical-baseline",
+        "dotnet run --file docs/engineering/ProbeM12CodecsBaseline.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11888,8 +11895,8 @@
           ]
         }
       ],
-      "readiness": "C03 RED in progress. RS530 qualifies the current-source math-ir/1 canonical byte, hash and typed refusal baseline. Codec, SplitMix64 and stable SDK feature probes remain separate.",
-      "refinement": "Reuse the 23 qualified IR/Quantities/build inputs and nine historical IR test inputs. Require 26 exact focused tests, three binary identities, 13 independent literal cases with five historical fixtures, 13 typed refusals and three negative controls on an isolated locked audited net11 graph. No timing, production change or candidate admission."
+      "readiness": "C03 RED in progress. RS531 independently verified the canonical IR baseline. RS532 qualifies the current-source display and interoperability codecs; SplitMix64 and stable SDK feature probes remain separate.",
+      "refinement": "Reuse 23 verified IR/Quantities/build inputs, 11 historical codec source/build inputs and 18 historical codec test inputs. Qualify 350 tests in 16 classes, four binary identities, eight literal representation cases, five typed refusals and three negative controls on an isolated locked audited net11 graph. Retain raw serialization without claiming general inverse typography."
     },
     {
       "id": "M12-W02-C04",

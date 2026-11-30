@@ -58,6 +58,66 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-codecs-red-baseline"])
+{
+    const string pin532="9fbe1f334022ec5198c65a4b071e34647722f09c";
+    const string receipt532=".aura/workflow/reports/RS531/attempt-001.json";
+    var report532=Read(receipt532);
+    Exact(AtBaseline(pin532,receipt532),report532,"Immutable RS531 receipt.");
+    Need(S(report532,"runId")=="RS531" && S(report532,"outcome")=="succeeded" &&
+        (int?)report532["attempt"]==1 && S(report532["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report532["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report532["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report532["correctionMode"]==false && report532["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report532["progress"]!,"transitions").Count()==0,"RS531 lineage.");
+    var validation532=Objects(report532,"validations").Single(x=>S(x,"Id")=="math-rs531-retained-ir-canonical-baseline");
+    Need((int?)validation532["ExitCode"]==0 && (bool?)validation532["TimedOut"]==false &&
+        (bool?)validation532["Cancelled"]==false &&
+        S(validation532,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+            .Count(x=>x.TrimEnd('\r')=="MATH-RS531-RETAINED-IR-CANONICAL-BASELINE|inputs=32|binaryIdentities=3|focusedPassed=26|historicalFixtures=5|canonicalCases=13|recomputedDigests=26|typedRefusals=13|historicalNegativeControls=3|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS")==1 &&
+        (bool?)Read(".workflow/runs/RS531/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS531/preparation-proof.json")["rehearsedValidationCount"]==2,
+        "Independent IR baseline verification.");
+    var expected532=AtBaseline(pin532,"docs/planning/backlog.json");
+    Need(S(expected532,"plan_version")=="0.1.276","Canonical baseline.");
+    var chunk532=Canonical(expected532).Single(x=>S(x,"id")=="M12-W02-C03");
+    Need(S(Canonical(expected532).Single(x=>S(x,"id")=="M12-W02-C03-T1-R"),"status")=="in_progress" &&
+        S(Canonical(expected532).Single(x=>S(x,"id")=="M12-W02-C03-T1-G"),"status")=="planned","Unchanged RED lifecycle.");
+    foreach(var path532 in new[]{"docs/engineering/m12-ir-canonical-evidence-rs530.json","docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md","docs/planning/decisions/m12-codecs-red-baseline-rs532.md","docs/engineering/m12-codecs-protocol-rs532.json","docs/engineering/ProbeM12CodecsBaseline.cs"})
+    {
+        Need(File.Exists(path532) && !Objects(chunk532,"files").Any(x=>x.GetValue<string>()==path532),"New baseline material "+path532);
+        chunk532["files"]!.AsArray().Add(JsonValue.Create(path532));
+    }
+    foreach(var cmd532 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-ir-canonical-baseline","dotnet run --file docs/engineering/ProbeM12CodecsBaseline.cs -- --check"})
+    {
+        Need(!Objects(chunk532,"commands").Any(x=>x.GetValue<string>()==cmd532),"New baseline command.");
+        chunk532["commands"]!.AsArray().Add(JsonValue.Create(cmd532));
+    }
+    chunk532["readiness"]="C03 RED in progress. RS531 independently verified the canonical IR baseline. RS532 qualifies the current-source display and interoperability codecs; SplitMix64 and stable SDK feature probes remain separate.";
+    chunk532["refinement"]="Reuse 23 verified IR/Quantities/build inputs, 11 historical codec source/build inputs and 18 historical codec test inputs. Qualify 350 tests in 16 classes, four binary identities, eight literal representation cases, five typed refusals and three negative controls on an isolated locked audited net11 graph. Retain raw serialization without claiming general inverse typography.";
+    expected532["plan_version"]="0.1.277";
+    Exact(expected532,Read("docs/planning/backlog.json"),"Only bounded codec RED refinement.");
+    Exact(AtBaseline(pin532,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path532 in new[]{"src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonGuard.cs","src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+        "src/projects/dw.tools.math.codecs/CanonicalMathNotation.cs","src/projects/dw.tools.math.codecs/BoundedLatexImporter.cs",
+        "src/projects/dw.tools.math.codecs/ExactMathMlInterop.cs","src/projects/dw.tools.math.codecs/ExactOfficeOmmlCodec.cs",
+        "src/projects/dw.tools.math.codecs/MarkdownUnicodeMathCodec.cs","src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj",
+        "src/projects/dw.tools.math.codecs/packages.lock.json","tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj",
+        "tests/projects/dw.tools.math.codecs.tests/packages.lock.json","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/ProbeM12IrCanonicalBaseline.cs","docs/engineering/m12-ir-canonical-protocol-rs530.json",
+        "docs/engineering/m12-ir-canonical-evidence-rs530.json","docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md","global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin532,path532).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path532).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path532);
+    var recipe532=Read("docs/engineering/m12-codecs-protocol-rs532.json");
+    Need(S(recipe532,"sourceCommit")==pin532 && S(recipe532,"sdk")=="11.0.100" && S(recipe532,"tfm")=="net11.0" &&
+        (int?)recipe532["inputCount"]==52 && (int?)recipe532["focusedTests"]==350 &&
+        recipe532["classes"]!.AsObject().Count==16 && recipe532["classes"]!.AsObject().Sum(x=>x.Value!.GetValue<int>())==350 &&
+        recipe532["goldens"]!.AsObject().Count==8 && recipe532["refusals"]!.AsObject().Count==5 &&
+        (int?)recipe532["negativeControls"]==3,"Bounded codec protocol.");
+    Console.WriteLine("MATH-RS532-CODECS-RED-SCOPE|canonicalBaselineVerified=true|nativeRed=in-progress|inputs=52|focusedTests=350|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-ir-canonical-red-baseline"])
 {
     const string pin530="db2085b26fcca8f466c9160f89c439c928e18449";
