@@ -10,6 +10,11 @@ using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
 
+if(args is ["--check-retained-kernel-compatibility"])
+{
+    CheckRetainedKernelCompatibility();
+    return;
+}
 if(args is ["--check-retained-integrated-decoder-compatibility"])
 {
     CheckRetainedIntegratedDecoderCompatibility();
@@ -1273,4 +1278,167 @@ static void FinancialNamingBaseline(Assembly assembly)
         new[]{"math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"}) &&
         caps.All(x=>!Text(x.GetProperty("binding"),"type").StartsWith(ns,StringComparison.Ordinal)) &&
         manifest.RootElement.GetProperty("brokerCandidateIds").GetArrayLength()==0,"Selected Discovery boundary.");
+}
+
+static void CheckRetainedKernelCompatibility()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture=CultureInfo.InvariantCulture;
+    const string oldRoot="build/artifacts/m12-rs440-f592afe88f61";
+    const string baselineRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    const string currentRoot="build/artifacts/m12-integrated-kernels-verification-b4075c45489d";
+    const string baselineHash="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf";
+    const string currentHash="fe31b941567b78b8ba1214d845ba82e71a55dcb3be7315e6be5e0d6752e1c3f5";
+    var pins=new Dictionary<string,string>(StringComparer.Ordinal);
+    string Pin(string path,string digest)
+    {
+        path=Path.GetFullPath(path);
+        Need(digest.Length==64 && Hash(path)==digest,"Retained artifact identity "+path);
+        if(pins.TryGetValue(path,out var prior))Need(prior==digest,"Conflicting artifact identity.");
+        else pins.Add(path,digest);
+        return path;
+    }
+    using var historicalDoc=JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-pinned-assembly-evidence-rs440.json"));
+    var historical=historicalDoc.RootElement;
+    Need(Text(historical,"sourceCommit")=="155d0d9aa2c3b2237c5a2b30e44a504a710cc366" &&
+        Text(historical,"workspace")==oldRoot && Text(historical,"identityReportSha256")=="d1e2328544af37a821d153134126e1283c4abb8805c2dc4e270b20e00002a4ba",
+        "Historical assembly authority.");
+    Pin(Path.Combine(oldRoot,"assembly-identities.json"),Text(historical,"identityReportSha256"));
+    using var baselineDoc=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(baselineRoot,"measurement-report.json"),baselineHash)));
+    using var currentDoc=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(currentRoot,"verification-report.json"),currentHash)));
+    var baseline=baselineDoc.RootElement;
+    var current=currentDoc.RootElement;
+    foreach(var report in new[]{baseline,current})
+        Need(Text(report,"sdk")=="11.0.100" && Text(report,"tfm")=="net11.0" && Text(report,"configuration")=="Release" &&
+            report.GetProperty("auditEnabled").GetBoolean() && !report.GetProperty("publication").GetBoolean(),"Retained graph scope.");
+    Need(Text(current,"sourceCommit")=="29c08e1edec98e2d791bd06a94a92ff6842dce4c" &&
+        current.GetProperty("lockedRestore").GetBoolean() && !current.GetProperty("productionChanged").GetBoolean() &&
+        !current.GetProperty("newMeasurements").GetBoolean() &&
+        current.GetProperty("focusedStatistics").GetInt32()==12 && current.GetProperty("focusedNumerics").GetInt32()==25 &&
+        Text(current,"exactSourceSha256")=="d1a728cdcdb874c99f2220af658fa4fe50b0752944bd7223fea8f2bf0016073e" &&
+        Text(current,"outputSourceSha256")=="e11b5d200880e7e2796011e47b140da3e21cc1e1dc938e9600d772c1e0e41bfe",
+        "Combined verified source lineage.");
+    const string statisticsPath="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string numericsPath="src/projects/dw.tools.math.numerics/NumericalMatrices.cs";
+    Pin(statisticsPath,Text(current,"exactSourceSha256"));
+    Pin(numericsPath,Text(current,"outputSourceSha256"));
+    foreach(var path in new[]{statisticsPath,numericsPath,"src/projects/dw.tools.math.statistics/StreamingMoments64.cs"})
+        Need(Hash(path)==Text(current.GetProperty("currentInputHashes"),path),"Current kernel source identity.");
+
+    string[] names=["dw.quantities","dw.tools.math.ir","dw.tools.math.statistics","dw.tools.math.numerics"];
+    string[] targets=["dw.tools.math.statistics","dw.tools.math.numerics"];
+    string Built(string root,string assembly,string file)=>Path.Combine(root,"build/artifacts/bin",assembly,"Release/net11.0",file+".dll");
+    var oldPaths=new Dictionary<string,string>(StringComparer.Ordinal);
+    var baselinePaths=new Dictionary<string,string>(StringComparer.Ordinal);
+    var currentPaths=new Dictionary<string,string>(StringComparer.Ordinal);
+    foreach(var name in names)
+    {
+        var row=historical.GetProperty("assemblies").EnumerateArray().Single(x=>Text(x,"assemblyName")==name);
+        Need(Text(row,"targetFramework")=="net11.0","Historical assembly framework.");
+        var oldPath=Path.Combine(oldRoot,Text(row,"targetPath"));
+        Need(Path.GetFullPath(oldPath)==Path.GetFullPath(Built(oldRoot,name,name)),"Historical producer path.");
+        oldPaths.Add(name,Pin(oldPath,Text(row,"sha256")));
+        var baselineDigest=Text(baseline.GetProperty("binaryHashes"),name);
+        var currentDigest=Text(current.GetProperty("binaryHashes"),name);
+        baselinePaths.Add(name,Pin(Built(baselineRoot,name,name),baselineDigest));
+        currentPaths.Add(name,Pin(Built(currentRoot,name,name),currentDigest));
+        Pin(Built(baselineRoot,"dw.tools.math.benchmarks",name),baselineDigest);
+        Pin(Built(currentRoot,"dw.tools.math.benchmarks",name),currentDigest);
+    }
+    var oldContext=new AssemblyLoadContext("rs527-historical",isCollectible:true);
+    var baselineContext=new AssemblyLoadContext("rs527-pre-green",isCollectible:true);
+    var currentContext=new AssemblyLoadContext("rs527-combined",isCollectible:true);
+    string Digest(string[] rows)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",rows))));
+    void CheckSurface(string[] expected,string[] actual,string label)
+    {
+        Need(expected.Length>0 && expected.SequenceEqual(actual,StringComparer.Ordinal),"Scoped surface mismatch "+label);
+    }
+    void Reject(Action action,string label)
+    {
+        try{action();}catch(InvalidDataException){Console.WriteLine("MATH-RS527-NEGATIVE|"+label+"|PASS");return;}
+        throw new InvalidDataException("Negative control accepted: "+label);
+    }
+    try
+    {
+        Dictionary<string,Assembly> Load(AssemblyLoadContext context,Dictionary<string,string> paths)
+        {
+            var result=new Dictionary<string,Assembly>(StringComparer.Ordinal);
+            foreach(var name in names)
+            {
+                var assembly=context.LoadFromAssemblyPath(paths[name]);
+                Need(assembly.GetName().Name==name && AssemblyLoadContext.GetLoadContext(assembly)==context &&
+                    Path.GetFullPath(assembly.Location)==paths[name] && Hash(assembly.Location)==pins[paths[name]],"Loaded identity "+name);
+                result.Add(name,assembly);
+            }
+            return result;
+        }
+        var old=Load(oldContext,oldPaths);
+        var before=Load(baselineContext,baselinePaths);
+        var after=Load(currentContext,currentPaths);
+        int totalTypes=0,totalEntries=0;
+        foreach(var name in targets)
+        {
+            Need(old[name].FullName==before[name].FullName && before[name].FullName==after[name].FullName,
+                "Scoped assembly identity "+name);
+            var expected=Surface(old[name]);
+            var baselineSurface=Surface(before[name]);
+            var actual=Surface(after[name]);
+            CheckSurface(expected,baselineSurface,name+"/pre-green");
+            CheckSurface(expected,actual,name+"/combined");
+            int types=old[name].GetExportedTypes().Length;
+            Need(types>0 && before[name].GetExportedTypes().Length==types && after[name].GetExportedTypes().Length==types,"Exported type roster.");
+            totalTypes+=types;totalEntries+=expected.Length;
+            Console.WriteLine("MATH-RS527-SURFACE|assembly="+name+"|types="+types+"|entries="+expected.Length+
+                "|sha256="+Digest(expected)+"|differences=0|PASS");
+        }
+        var control=Surface(after[targets[0]]);
+        Reject(()=>CheckSurface(control,control[..^1],"missing member"),"altered-surface");
+        var wrong=Text(current.GetProperty("binaryHashes"),"dw.tools.math.statistics");
+        Reject(()=>Pin(currentPaths["dw.tools.math.numerics"],wrong),"substituted-binary");
+        Console.WriteLine("MATH-RS527-API|contexts=3|scopedAssemblies=2|types="+totalTypes+"|surfaceEntries="+totalEntries+
+            "|differences=0|completeApi=false|abi=false|PASS");
+    }
+    finally{oldContext.Unload();baselineContext.Unload();currentContext.Unload();}
+
+    string[] ids=["math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"];
+    string[] fingerprints=["2d0a6e50c25ec8a6fe0fd66c57480c62af20ebeb8552a7c8f52579de2e228fff",
+        "8aa8781f285cb4b36bdd7eda6bedada37ee9bba5095de72f564e95b99e50e5ce",
+        "ec4026982c019292a25cf8a683210890ce30d6cd3da8bc0c58c069a324345676",
+        "bee43baf778153e5d26959e8c803de9fc25df0026c65aa40f55f16dd189a621c"];
+    void CheckDiscovery(JsonElement manifest)
+    {
+        var capabilities=manifest.GetProperty("capabilities").EnumerateArray().ToArray();
+        Need(capabilities.Length==4 && capabilities.Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+            manifest.GetProperty("brokerCandidateIds").GetArrayLength()==0,"Admitted Discovery roster.");
+        for(int i=0;i<ids.Length;i++)
+        {
+            var capability=capabilities.Single(x=>Text(x,"capabilityId")==ids[i]);
+            var binding=capability.GetProperty("binding");
+            var signature=Text(binding,"canonicalSignature");
+            Need(Text(capability,"exposure")=="AgentCallable" && capability.GetProperty("legacyIds").GetArrayLength()==0 &&
+                Text(binding,"assembly")==(i<2?"dw.tools.math.composition":"dw.tools.math.ir") &&
+                Text(binding,"fingerprint")==fingerprints[i] &&
+                Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(signature)))==fingerprints[i],
+                "Admitted binding fingerprint "+ids[i]);
+        }
+    }
+    const string canonicalPath="docs/discovery/qualification/m8-discovery-manifest.json";
+    const string bundlePath=".agents/skills/dw-tools-math/references/manifest.json";
+    var canonicalText=File.ReadAllText(canonicalPath);
+    using var canonical=JsonDocument.Parse(canonicalText);
+    using var bundle=JsonDocument.Parse(File.ReadAllText(bundlePath));
+    CheckDiscovery(canonical.RootElement);
+    CheckDiscovery(bundle.RootElement);
+    Need(JsonElement.DeepEquals(canonical.RootElement,bundle.RootElement),"Canonical and bundled Discovery parity.");
+    using var candidates=JsonDocument.Parse(File.ReadAllText("docs/discovery/agent-surface-candidates.json"));
+    var policy=candidates.RootElement;
+    Need(policy.GetProperty("proposed_agent_callable_seed").EnumerateArray().Select(x=>Text(x,"capabilityId"))
+        .ToHashSet(StringComparer.Ordinal).SetEquals(ids),"Existing selected seed.");
+    var deferred=policy.GetProperty("deferred_agent_operations").EnumerateArray().Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal);
+    Need(deferred.SetEquals(new[]{"math.numerics.matrix.multiply","math.numerics.vector.dot","math.numerics.matrix.solve"}),
+        "Existing deferred numerical operations.");
+    using var substituted=JsonDocument.Parse(canonicalText.Replace(ids[0],"math.numerics.matrix.multiply",StringComparison.Ordinal));
+    Reject(()=>CheckDiscovery(substituted.RootElement),"substituted-discovery-id");
+    Need(pins.All(x=>Hash(x.Key)==x.Value),"Retained artifact drift.");
+    Console.WriteLine("MATH-RS527-KERNEL-COMPATIBILITY|contexts=3|scopedAssemblies=2|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|productionChanged=false|publication=false|PASS");
 }
