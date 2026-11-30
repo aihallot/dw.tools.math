@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-output-allocation-experiment"]){CheckOutputAllocationExperiment();return;}
 if (args is ["--check-integrated-contiguous-access"]){CheckIntegratedContiguousAccess();return;}
 if (args is ["--check-contiguous-access-experiment"]){CheckContiguousAccessExperiment();return;}
 if (args is ["--check-moments-merge-experiment"]){CheckMomentsMergeExperiment();return;}
@@ -579,12 +580,12 @@ static void CheckCrossCancellation()
     Reject(()=>CheckPairs(flipped,ledger,plan),"altered-eligibility","MATH-RS481");
     Console.WriteLine("MATH-RS481-RETAINED-CROSS-CANCEL|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS");
 }
-static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false,bool exactQuantileExperiment=false,bool genericMathExperiment=false,bool momentsMergeExperiment=false,bool contiguousAccessExperiment=false)
+static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false,bool exactQuantileExperiment=false,bool genericMathExperiment=false,bool momentsMergeExperiment=false,bool contiguousAccessExperiment=false,bool outputAllocationExperiment=false)
 {
     var samples=Arr(report,"samples");
     var launches=Arr(report,"launches");
-    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)+(exactQuantileExperiment?1:0)+(genericMathExperiment?1:0)+(momentsMergeExperiment?1:0)+(contiguousAccessExperiment?1:0)<=1,"One experiment scope.");
-    int expectedWorkloads=(groupedQuantileExperiment||exactQuantileExperiment||genericMathExperiment||momentsMergeExperiment||contiguousAccessExperiment)?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
+    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)+(exactQuantileExperiment?1:0)+(genericMathExperiment?1:0)+(momentsMergeExperiment?1:0)+(contiguousAccessExperiment?1:0)+(outputAllocationExperiment?1:0)<=1,"One experiment scope.");
+    int expectedWorkloads=(groupedQuantileExperiment||exactQuantileExperiment||genericMathExperiment||momentsMergeExperiment||contiguousAccessExperiment||outputAllocationExperiment)?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
     Need(plan.Length==expectedWorkloads && samples.Length==expectedWorkloads*42 && launches.Length==6 &&
         L(report,"measurementElapsedMilliseconds") is >0 and <=180000,"Paired report roster.");
     for(int pair=0;pair<3;pair++)
@@ -645,6 +646,21 @@ static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operatio
         foreach(var (key,value) in new[]{("material",mergeMaterial),( "targetSafe",mergeTargetSafe),("ordinarySafe",mergeOrdinarySafe),("eligible",mergeEligible)})
             Need(B(report,key)==value && B(ledger,key)==value,"Independent merge design decision "+key);
         Need(!mergeMaterial && !mergeTargetSafe && !mergeOrdinarySafe && !mergeEligible,"Observed merge ineligibility.");
+        return;
+    }
+    if(outputAllocationExperiment)
+    {
+        var allocationTarget=Arr(report,"comparisons").Single(x=>S(x,"Workload")=="numerical-matrix-add");
+        var allocationOrdinary=Arr(report,"comparisons").Where(x=>S(x,"Workload")!="numerical-matrix-add" &&
+            !S(x,"Workload").StartsWith("numerical-dot-",StringComparison.Ordinal)).ToArray();
+        Need(allocationOrdinary.Length==3,"Changed ordinary allocation workload roster.");
+        bool allocationMaterial=(D(allocationTarget,"BaselineBytes")>0 && D(allocationTarget,"CandidateBytes")<=D(allocationTarget,"BaselineBytes")*0.75) ||
+            D(allocationTarget,"MedianPairedRatio")<=0.80;
+        bool allocationTargetSafe=Safe(allocationTarget),allocationOrdinarySafe=allocationOrdinary.All(Safe);
+        bool allocationEligible=allocationMaterial && allocationTargetSafe && allocationOrdinarySafe;
+        foreach(var (key,value) in new[]{("material",allocationMaterial),("targetSafe",allocationTargetSafe),("ordinarySafe",allocationOrdinarySafe),("eligible",allocationEligible)})
+            Need(B(report,key)==value && B(ledger,key)==value,"Independent allocation decision "+key);
+        Need(allocationEligible,"Observed allocation candidate eligibility.");
         return;
     }
     if(genericMathExperiment || contiguousAccessExperiment)
@@ -2221,4 +2237,174 @@ static void CheckIntegratedContiguousAccess()
     changed[0]^=1;
     Reject(()=>Need(Digest(changed)==S(ledger,"reportSha256"),"Altered integration report digest."),"altered-report-digest","MATH-RS517");
     Console.WriteLine("MATH-RS517-RETAINED-CONTIGUOUS-ACCESS-INTEGRATION|historicalInputs=44|historicalTestInputs=10|currentInputs=55|admittedExactSourceDelta=1|contiguousSourceDelta=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=21|oracleCases=168|oracleRefusals=39|negativeControls=3|rebuild=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckOutputAllocationExperiment()
+{
+    var ledger=Read("docs/engineering/m12-output-allocation-evidence-rs518.json");
+    Need(S(ledger,"sourceResultCommit")=="b01b95d801af3e26a30162a29003fbcb881b1755" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS518/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs518-output-allocation-paired" && I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-output-allocation-0f0002e6ef97" &&
+        S(ledger,"reportSha256")=="a292684d27399ba5d98aaac72e39512539179e10d15aff9fca1aac28d7346e6b" &&
+        I(ledger,"reportBytes")==77357 && I(ledger,"pairs")==3 && I(ledger,"samples")==252 &&
+        I(ledger,"oracleCasesPerBuild")==168 && I(ledger,"oracleRefusalsPerBuild")==39 && I(ledger,"ownershipCasesPerBuild")==36 &&
+        I(ledger,"ownershipRefusalsPerBuild")==6 && I(ledger,"ownershipControlsPerBuild")==8 && Arr(ledger,"comparisons").Length==6 &&
+        B(ledger,"material") && B(ledger,"targetSafe") && B(ledger,"ordinarySafe") && B(ledger,"eligible") &&
+        !B(ledger,"productionChanged") && !B(ledger,"publication"),"Pinned output allocation experiment receipt.");
+    CheckReceipt(ledger,"RS518","MATH-RS518-",1,0,0);
+    const string oracle="MATH-RS510-GENERIC-CORPUS|cases=168|refusals=39|sha256=37ae4ddd5c358cb2fa3882cf81302f64f7e007b12cfa4bbf510db8369eee864e|PASS";
+    Need(S(ledger,"oracleMarker")==oracle && new[]{"baseline","candidate"}.All(variant=>Arr(ledger,"markers").Any(x=>
+        x.GetValue<string>()=="MATH-RS518-ORACLE|variant="+variant+"|"+oracle)),"Independent corpus receipt parity.");
+    const string ownership="MATH-RS518-OWNERSHIP-CORPUS|cases=36|refusals=6|controls=8|sha256=cb9a04d3e828f0c36a0693365de9871c0e9c2d51219a8684613f6130f649cc19|PASS";
+    Need(S(ledger,"ownershipMarker")==ownership && new[]{"baseline","candidate"}.All(variant=>Arr(ledger,"markers").Any(x=>
+        x.GetValue<string>()=="MATH-RS518-OWNERSHIP-ORACLE|variant="+variant+"|"+ownership)),"Ownership receipt parity.");
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"comparison-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained comparison identity.");
+    var report=Read(reportPath);
+    const string product="src/projects/dw.tools.math.numerics/NumericalMatrices.cs";
+    const string tool="tools/dw.tools.math.benchmarks";
+    const string fixture="docs/engineering/fixtures/M12GenericMathKernelCorpus.cs";
+    const string driver="docs/engineering/ProbeM12NumericalOutputAllocation.cs";
+    const string ownershipFixture="docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs";
+    const string protocolPath="docs/planning/decisions/m12-numerical-output-allocation-experiment-rs518.md";
+    const string referenceRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    var referencePath=Under(referenceRoot,"measurement-report.json");
+    Need(Hash(referencePath)==S(report,"sourceReferenceSha256") &&
+        S(report,"sourceReferenceSha256")=="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf" &&
+        S(report,"sourceCommit")=="569a5a5d9c22c3e640bf99bb60226653b741be9f","Pinned experiment source.");
+    var reference=Read(referencePath);
+    Need(S(reference,"sourceCommit")=="f75812220598c9ec98377414c0e6926ef59bcc44" &&
+        S(report["sdk"]!,"baseline")=="11.0.100" && S(report["sdk"]!,"candidate")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" &&
+        B(report,"lockedRestore") && B(report,"auditEnabled") && !B(report,"productionChanged") && !B(report,"publication") &&
+        Hash(driver)==S(report,"driverSha256") && Hash(fixture)==S(report,"fixtureSha256") && Hash(protocolPath)==S(report,"protocolSha256") &&
+        I(report,"oracleCasesPerBuild")==168 && S(report["oracles"]!,"baseline")==oracle && S(report["oracles"]!,"candidate")==oracle,
+        "Experiment scope and corpus identity.");
+    void CheckOwnership(JsonNode observed)
+    {
+        Need(Hash(ownershipFixture)==S(observed,"ownershipFixtureSha256") &&
+            I(observed,"ownershipCasesPerBuild")==36 && I(observed,"ownershipRefusalsPerBuild")==6 &&
+            I(observed,"ownershipControlsPerBuild")==8 && S(observed["ownershipOracles"]!,"baseline")==ownership &&
+            S(observed["ownershipOracles"]!,"candidate")==ownership,"Ownership corpus identity.");
+    }
+    CheckOwnership(report);
+    const string exactProduct="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string exactSourceSha="d1a728cdcdb874c99f2220af658fa4fe50b0752944bd7223fea8f2bf0016073e";
+    const string integratedRoot="build/artifacts/m12-exact-quantile-integration-94c2ea5456c4";
+    var integratedPath=Under(integratedRoot,"integration-report.json");
+    Need(Hash(integratedPath)=="29ae64aa0f8f84f714a35c496b19d4565caec32e6a2dd37bb936f1f4606cb04e" &&
+        Hash(integratedPath)==S(report,"integrationReferenceSha256") &&
+        S(report,"admittedExactSourceSha256")==exactSourceSha,"Verified integration reference.");
+    var integrated=Read(integratedPath);
+    Need(S(integrated,"currentSourceSha256")==exactSourceSha && S(integrated,"candidateSourceSha256")==exactSourceSha &&
+        Hash(Under(integratedRoot,exactProduct))==exactSourceSha,"Admitted exact source delta.");
+    const string contiguousRoot="build/artifacts/m12-contiguous-access-integration-ae13b5d81062";
+    const string contiguousSha="51ae884bc08b82682cc1d278e9f4b473b46b53fbada41184708b01494ab9c3f3";
+    const string contiguousReportSha="bae219f9ce98943693c107c61135d3518e6105cb9315c9532d46102328519a36";
+    var contiguousPath=Under(contiguousRoot,"integration-report.json");
+    Need(Hash(contiguousPath)==contiguousReportSha && S(report,"contiguousReferenceSha256")==contiguousReportSha &&
+        S(report,"admittedContiguousSourceSha256")==contiguousSha,"Verified contiguous integration reference.");
+    var contiguous=Read(contiguousPath);
+    Need(S(contiguous,"currentSourceSha256")==contiguousSha && S(contiguous,"candidateSourceSha256")==contiguousSha &&
+        S(contiguous,"admittedExactSourceSha256")==exactSourceSha && S(contiguous,"integrationReferenceSha256")==S(report,"integrationReferenceSha256") &&
+        Hash(Under(contiguousRoot,product))==contiguousSha && B(contiguous,"lockedRestore") && B(contiguous,"auditEnabled") &&
+        !B(contiguous,"publication"),"Admitted contiguous source delta.");
+    var current=contiguous["currentInputHashes"]!.AsObject();
+    var historical=reference["inputHashes"]!.AsObject();
+    var admitted=integrated["currentInputHashes"]!.AsObject();
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(inputs.Count==44 && historical.Count==44 && admitted.Count==64 && current.Count==55 &&
+        inputs.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(historical.Select(x=>x.Key)) &&
+        inputs.ContainsKey(product) && inputs.ContainsKey(tool+"/Program.cs") &&
+        S(historical,exactProduct)!=exactSourceSha && S(historical,product)!=contiguousSha,"Reconciled graph roster.");
+    foreach(var (path,digest) in historical)
+    {
+        string previous=digest!.GetValue<string>();
+        string prior=path==exactProduct?exactSourceSha:previous;
+        string expected=path==product?contiguousSha:prior;
+        Need(S(inputs,path)==expected && S(admitted,path)==prior && S(current,path)==expected &&
+            Hash(Under(".",path))==expected && Hash(Under(referenceRoot,path))==previous,"Exact current and historical input "+path);
+        if(path!=tool+"/Program.cs")Need(Hash(Under(root,"baseline/"+path))==expected,"Baseline input "+path);
+        if(path!=tool+"/Program.cs" && path!=product)Need(Hash(Under(root,"candidate/"+path))==expected,"Candidate unrelated input "+path);
+    }
+    Need(Hash(Under(root,"baseline/"+product))==S(report,"baselineSourceSha256") &&
+        Hash(Under(root,"candidate/"+product))==S(report,"candidateSourceSha256") &&
+        S(report,"baselineSourceSha256")==contiguousSha && S(report,"baselineSourceSha256")!=S(report,"candidateSourceSha256"),"Product delta identity.");
+    static string Normalize(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    static string MethodText(string text,string name)
+    {
+        string start="const string "+name+"=\"\"\"\n";
+        var parts=text.Split(start,StringSplitOptions.None);
+        Need(parts.Length==2,"Method declaration "+name);
+        int end=parts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+        Need(end>=0,"Method terminator "+name);
+        return parts[1][..end];
+    }
+    var baseSource=Normalize(File.ReadAllText(Under(root,"baseline/"+product)));
+    var candidateSource=Normalize(File.ReadAllText(Under(root,"candidate/"+product)));
+    var experimentDriver=Normalize(File.ReadAllText(driver));
+    var patches=new (string Before,string After)[]
+    {
+        (MethodText(experimentDriver,"originalMatrixCreate"),MethodText(experimentDriver,"candidateMatrixCreate")),
+        (MethodText(experimentDriver,"originalMatrixAdd"),MethodText(experimentDriver,"candidateMatrixAdd")),
+        (MethodText(experimentDriver,"originalMatrixProduct"),MethodText(experimentDriver,"candidateMatrixProduct")),
+        (MethodText(experimentDriver,"originalMatrixResult"),MethodText(experimentDriver,"candidateMatrixResult")),
+        (MethodText(experimentDriver,"originalVectorProduct"),MethodText(experimentDriver,"candidateVectorProduct")),
+        (MethodText(experimentDriver,"originalVectorResult"),MethodText(experimentDriver,"candidateVectorResult")),
+        (MethodText(experimentDriver,"originalVectorCreate"),MethodText(experimentDriver,"candidateVectorCreate"))
+    };
+    var patched=baseSource;
+    foreach(var (before,after) in patches)
+    {
+        Need(patched.Split(before,StringSplitOptions.None).Length==2,"Exact output allocation source patch anchor.");
+        patched=patched.Replace(before,after,StringComparison.Ordinal);
+    }
+    Need(patched==candidateSource,"Only seven declared immutable output patches.");
+    var originalProgram=Normalize(File.ReadAllText(Under(".",tool+"/Program.cs")));
+    const string startup="if (args is [\"--startup\"])";
+    const string modeStart="const string corpusMode= \"\"\"\n";
+    var modeParts=experimentDriver.Split(modeStart,StringSplitOptions.None);
+    Need(modeParts.Length==2,"Benchmark mode anchor.");
+    int modeEnd=modeParts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+    Need(modeEnd>=0,"Benchmark mode terminator.");
+    Need(originalProgram.Split(startup,StringSplitOptions.None).Length==2,"Benchmark startup anchor.");
+    var expectedProgram=originalProgram.Replace(startup,modeParts[1][..modeEnd]+"\n"+startup,StringComparison.Ordinal);
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"];
+    foreach(var variant in new[]{"baseline","candidate"})
+    {
+        Need(Normalize(File.ReadAllText(Under(root,variant+"/"+tool+"/Program.cs")))==expectedProgram &&
+            Hash(Under(root,variant+"/"+tool+"/Program.cs"))==S(report,"experimentProgramSha256") &&
+            Hash(Under(root,variant+"/"+tool+"/M12GenericMathKernelCorpus.cs"))==S(report,"fixtureSha256") &&
+            Hash(Under(root,variant+"/"+tool+"/M12NumericalOutputOwnershipCorpus.cs"))==S(report,"ownershipFixtureSha256") &&
+            File.ReadAllText(Under(root,variant+"/Directory.Build.targets"))=="<Project />\n","Declared experiment sources "+variant);
+        var binaries=report["binaryHashes"]![variant]!.AsObject();
+        Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Binary roster "+variant);
+        foreach(var (name,digest) in binaries)
+            Need(Hash(Under(root,variant+"/build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+                Hash(Under(root,variant+"/build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),
+                "Producer/consumer binary "+variant+"/"+name);
+    }
+    Need(S(report["binaryHashes"]!["baseline"]!,"dw.tools.math.numerics")!=S(report["binaryHashes"]!["candidate"]!,"dw.tools.math.numerics"),
+        "Candidate binary delta.");
+    (string Name,int Operations)[] plan=[("numerical-dot-small",256),("numerical-dot-long",32),("numerical-matrix-add",16),("numerical-matrix-vector",16),("numerical-matrix-product-small",32),("numerical-matrix-product-budget",2)];
+    var workloadPlan=report["workloadPlan"]!.AsObject();
+    Need(workloadPlan.Count==plan.Length && plan.All(x=>I(workloadPlan,x.Name)==x.Operations),"Measured workload roster.");
+    CheckPairs(report,ledger,plan,outputAllocationExperiment:true);
+    var altered=report.DeepClone().AsObject();
+    foreach(var sample in Arr(altered,"samples").Where(x=>S(x,"Variant")=="candidate" && S(x,"Workload")=="numerical-matrix-product-budget"))
+        sample["ElapsedTicks"]=long.MaxValue/4;
+    Reject(()=>CheckPairs(altered,ledger,plan,outputAllocationExperiment:true),"altered-paired-ticks","MATH-RS519");
+    var flipped=report.DeepClone().AsObject();
+    flipped["eligible"]=false;
+    Reject(()=>CheckPairs(flipped,ledger,plan,outputAllocationExperiment:true),"altered-eligibility","MATH-RS519");
+    var wrongOwnership=report.DeepClone().AsObject();
+    wrongOwnership["ownershipOracles"]!["candidate"]="substituted";
+    Reject(()=>CheckOwnership(wrongOwnership),"altered-ownership-corpus","MATH-RS519");
+    var alteredBytes=(byte[])bytes.Clone();
+    alteredBytes[0]^=1;
+    Reject(()=>Need(Digest(alteredBytes)==S(ledger,"reportSha256"),"Altered digest."),"altered-report-digest","MATH-RS519");
+    Console.WriteLine("MATH-RS519-RETAINED-OUTPUT-ALLOCATION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|ownershipCasesPerBuild=36|ownershipRefusalsPerBuild=6|ownershipControlsPerBuild=8|admittedSourceDeltas=2|negativeControls=4|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS");
 }
