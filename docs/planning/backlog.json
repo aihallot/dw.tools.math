@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.266",
+  "plan_version": "0.1.267",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11690,7 +11690,11 @@
         "docs/planning/decisions/m12-generic-math-kernel-verification-rs511.md",
         "docs/planning/decisions/m12-streaming-moments-merge-experiment-rs512.md",
         "docs/engineering/ProbeM12MomentsMerge.cs",
-        "docs/engineering/fixtures/M12MomentsMergeCorpus.cs"
+        "docs/engineering/fixtures/M12MomentsMergeCorpus.cs",
+        "docs/engineering/m12-moments-merge-evidence-rs512.json",
+        "docs/planning/decisions/m12-streaming-moments-merge-verification-rs513.md",
+        "docs/planning/decisions/m12-contiguous-numerical-access-experiment-rs514.md",
+        "docs/engineering/ProbeM12ContiguousNumericalAccess.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11709,7 +11713,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-exact-quantiles",
         "dotnet run --file docs/engineering/ProbeM12GenericMathKernel.cs -- --check-generic-math-kernel",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-generic-math-kernel-experiment",
-        "dotnet run --file docs/engineering/ProbeM12MomentsMerge.cs -- --check-moments-merge"
+        "dotnet run --file docs/engineering/ProbeM12MomentsMerge.cs -- --check-moments-merge",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-merge-experiment",
+        "dotnet run --file docs/engineering/ProbeM12ContiguousNumericalAccess.cs -- --check-contiguous-access"
       ],
       "evidence": [],
       "tasks": [
@@ -11747,8 +11753,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS511 independently rejected the bounded Generic Math candidate. RS512 evaluates a separate partition-and-merge moments operation without changing the streaming contract.",
-      "refinement": "Preserve the verified exact quantile source delta and existing scalar kernels. Compare sequential independent partial moments and bounded private merges with ordered Add and integer sufficient-statistics references. Retain 84 corpus cases, 252 numerical outcomes, eight boundary controls, order-sensitivity evidence and 252 paired timing/allocation observations. No public merge, checkpoint change or parallelism is admitted."
+      "readiness": "RED done; GREEN in progress. RS513 independently verified the bounded streaming moments merge rejection; RS514 evaluates direct contiguous numerical access without production mutation.",
+      "refinement": "Preserve the exact quantile source delta, rejected candidates and scalar order. Isolate read-only span access in dot, matrix-vector and matrix-product kernels, retaining shape/work bounds and per-intermediate finite checks. Reuse 168 independent bit/refusal cases and six numerical workloads with 252 paired observations. Output allocation reduction and elementwise SIMD remain separate hypotheses."
     },
     {
       "id": "M12-W02-C03",

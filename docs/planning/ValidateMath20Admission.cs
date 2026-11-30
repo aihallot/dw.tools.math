@@ -58,6 +58,52 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-contiguous-access-experiment"])
+{
+    const string pin514="8f34e3dbff2eba71a9f98a15db8fdcc562db2888";
+    const string receipt514=".aura/workflow/reports/RS513/attempt-001.json";
+    var delivered514=Read(receipt514);
+    Exact(AtBaseline(pin514,receipt514),delivered514,"Immutable RS513 receipt.");
+    Need(S(delivered514,"runId")=="RS513" && S(delivered514,"outcome")=="succeeded" && (int?)delivered514["attempt"]==1 &&
+        S(delivered514["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered514["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered514["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered514["correctionMode"]==false &&
+        delivered514["boundaryViolations"]!.AsArray().Count==0 && delivered514["progress"]!["transitions"]!.AsArray().Count==0,"RS513 lineage.");
+    var focused514=Objects(delivered514,"validations").Single(x=>S(x,"Id")=="math-rs513-retained-moments-merge");
+    Need((int?)focused514["ExitCode"]==0 && S(focused514,"StandardOutput").Contains("MATH-RS513-RETAINED-MOMENTS-MERGE|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=84|oracleOutcomes=252|oracleControls=8|orderDifferences=18|orderedDifferences=29|admittedExactSourceDelta=1|negativeControls=3|sameBinary=true|material=false|targetSafe=false|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS513/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS513/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent merge disposition.");
+    var expected514=AtBaseline(pin514,"docs/planning/backlog.json");
+    Need(S(expected514,"plan_version")=="0.1.266","Canonical baseline.");
+    var chunk514=Canonical(expected514).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected514).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected514).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    Need(Objects(chunk514,"files").Count(x=>x.GetValue<string>()=="docs/engineering/fixtures/M12GenericMathKernelCorpus.cs")==1,"Reuse existing numerical corpus.");
+    foreach(var path514 in new[]{"docs/engineering/m12-moments-merge-evidence-rs512.json","docs/planning/decisions/m12-streaming-moments-merge-verification-rs513.md","docs/planning/decisions/m12-contiguous-numerical-access-experiment-rs514.md","docs/engineering/ProbeM12ContiguousNumericalAccess.cs"})
+    {
+        Need(File.Exists(path514) && !Objects(chunk514,"files").Any(x=>x.GetValue<string>()==path514),"New evidence or experiment material "+path514);
+        chunk514["files"]!.AsArray().Add(JsonValue.Create(path514));
+    }
+    foreach(var cmd514 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-merge-experiment","dotnet run --file docs/engineering/ProbeM12ContiguousNumericalAccess.cs -- --check-contiguous-access"})
+    {
+        Need(!Objects(chunk514,"commands").Any(x=>x.GetValue<string>()==cmd514),"New command.");
+        chunk514["commands"]!.AsArray().Add(JsonValue.Create(cmd514));
+    }
+    chunk514["readiness"]="RED done; GREEN in progress. RS513 independently verified the bounded streaming moments merge rejection; RS514 evaluates direct contiguous numerical access without production mutation.";
+    chunk514["refinement"]="Preserve the exact quantile source delta, rejected candidates and scalar order. Isolate read-only span access in dot, matrix-vector and matrix-product kernels, retaining shape/work bounds and per-intermediate finite checks. Reuse 168 independent bit/refusal cases and six numerical workloads with 252 paired observations. Output allocation reduction and elementwise SIMD remain separate hypotheses.";
+    expected514["plan_version"]="0.1.267";
+    Exact(expected514,Read("docs/planning/backlog.json"),"Only bounded contiguous-access refinement.");
+    Exact(AtBaseline(pin514,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path514 in new[]{"src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "docs/engineering/ProbeM12MomentsMerge.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs","docs/engineering/m12-moments-merge-evidence-rs512.json",
+        "docs/planning/decisions/m12-streaming-moments-merge-verification-rs513.md"})
+        Need(AtBaselineText(pin514,path514).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path514).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path514);
+    Console.WriteLine("MATH-RS514-CONTIGUOUS-SCOPE|mergeRejected=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-moments-merge-experiment"])
 {
     const string pin512="88c014adac62eac7082a66a7b8c9b33dcd1b1386";
