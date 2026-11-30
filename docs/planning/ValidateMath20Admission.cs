@@ -58,6 +58,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-output-allocation-experiment"])
+{
+    const string pin518="569a5a5d9c22c3e640bf99bb60226653b741be9f";
+    const string receipt518=".aura/workflow/reports/RS517/attempt-001.json";
+    var delivered518=Read(receipt518);
+    Exact(AtBaseline(pin518,receipt518),delivered518,"Immutable RS517 receipt.");
+    Need(S(delivered518,"runId")=="RS517" && S(delivered518,"outcome")=="succeeded" && (int?)delivered518["attempt"]==1 &&
+        S(delivered518["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered518["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered518["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered518["correctionMode"]==false &&
+        delivered518["boundaryViolations"]!.AsArray().Count==0 && delivered518["progress"]!["transitions"]!.AsArray().Count==0,"RS517 lineage.");
+    var focused518=Objects(delivered518,"validations").Single(x=>S(x,"Id")=="math-rs517-retained-contiguous-access-integration");
+    Need((int?)focused518["ExitCode"]==0 && S(focused518,"StandardOutput").Contains("MATH-RS517-RETAINED-CONTIGUOUS-ACCESS-INTEGRATION|historicalInputs=44|historicalTestInputs=10|currentInputs=55|admittedExactSourceDelta=1|contiguousSourceDelta=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=21|oracleCases=168|oracleRefusals=39|negativeControls=3|rebuild=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS517/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS517/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent integration evidence.");
+    var expected518=AtBaseline(pin518,"docs/planning/backlog.json");
+    Need(S(expected518,"plan_version")=="0.1.268","Canonical baseline.");
+    var chunk518=Canonical(expected518).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected518).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected518).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    Need(Objects(chunk518,"files").Count(x=>x.GetValue<string>()=="docs/engineering/fixtures/M12GenericMathKernelCorpus.cs")==1,"Reuse existing ordered corpus.");
+    foreach(var path518 in new[]{"docs/engineering/m12-integrated-contiguous-access-evidence-rs516.json","docs/planning/decisions/m12-contiguous-numerical-access-integration-verification-rs517.md","docs/planning/decisions/m12-numerical-output-allocation-experiment-rs518.md","docs/engineering/ProbeM12NumericalOutputAllocation.cs","docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs"})
+    {
+        Need(File.Exists(path518) && !Objects(chunk518,"files").Any(x=>x.GetValue<string>()==path518),"New evidence or experiment material "+path518);
+        chunk518["files"]!.AsArray().Add(JsonValue.Create(path518));
+    }
+    foreach(var cmd518 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-contiguous-access","dotnet run --file docs/engineering/ProbeM12NumericalOutputAllocation.cs -- --check-output-allocation"})
+    {
+        Need(!Objects(chunk518,"commands").Any(x=>x.GetValue<string>()==cmd518),"New command.");
+        chunk518["commands"]!.AsArray().Add(JsonValue.Create(cmd518));
+    }
+    chunk518["readiness"]="RED done; GREEN in progress. RS517 independently verified contiguous numerical access integration; RS518 evaluates direct immutable result construction in isolation.";
+    chunk518["refinement"]="Preserve both admitted source deltas and scalar order. Use exact-capacity immutable builders for matrix addition and matrix/vector products, retaining output validation and public input copying. Reuse 168 ordered outcomes, add 36 addition cases and eight ownership/boundary controls, and compare six workloads with 252 paired observations. Elementwise SIMD remains separate.";
+    expected518["plan_version"]="0.1.269";
+    Exact(expected518,Read("docs/planning/backlog.json"),"Only bounded allocation experiment refinement.");
+    Exact(AtBaseline(pin518,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path518 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","docs/engineering/ProbeM12IntegratedContiguousAccess.cs",
+        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-integrated-contiguous-access-evidence-rs516.json","docs/planning/decisions/m12-contiguous-numerical-access-integration-verification-rs517.md"})
+        Need(AtBaselineText(pin518,path518).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path518).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path518);
+    Console.WriteLine("MATH-RS518-ALLOCATION-SCOPE|contiguousIntegrationVerified=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-contiguous-access-integration"])
 {
     const string pin516="03be85f4c3146dbefa943b7ad83c08ef88e34eef";
