@@ -103,6 +103,71 @@ if (args is ["--m12-output-allocation-experiment"])
     Console.WriteLine("MATH-RS518-ALLOCATION-SCOPE|contiguousIntegrationVerified=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
     return;
 }
+if (args is ["--m12-output-allocation-integration"])
+{
+    const string pin520="1f0fe53a28785c07632941438549c4144ad4a0a8";
+    const string receipt520=".aura/workflow/reports/RS519/attempt-001.json";
+    var delivered520=Read(receipt520);
+    Exact(AtBaseline(pin520,receipt520),delivered520,"Immutable RS519 receipt.");
+    Need(S(delivered520,"runId")=="RS519" && S(delivered520,"outcome")=="succeeded" && (int?)delivered520["attempt"]==1 &&
+        S(delivered520["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered520["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered520["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered520["correctionMode"]==false &&
+        delivered520["boundaryViolations"]!.AsArray().Count==0 && delivered520["progress"]!["transitions"]!.AsArray().Count==0,"RS519 lineage.");
+    var focused520=Objects(delivered520,"validations").Single(x=>S(x,"Id")=="math-rs519-retained-output-allocation");
+    Need((int?)focused520["ExitCode"]==0 && S(focused520,"StandardOutput").Contains("MATH-RS519-RETAINED-OUTPUT-ALLOCATION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|ownershipCasesPerBuild=36|ownershipRefusalsPerBuild=6|ownershipControlsPerBuild=8|admittedSourceDeltas=2|negativeControls=4|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS519/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS519/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent output allocation eligibility.");
+    var expected520=AtBaseline(pin520,"docs/planning/backlog.json");
+    Need(S(expected520,"plan_version")=="0.1.269","Canonical baseline.");
+    var chunk520=Canonical(expected520).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected520).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected520).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    foreach(var path520 in new[]{"docs/engineering/m12-output-allocation-evidence-rs518.json","docs/planning/decisions/m12-numerical-output-allocation-experiment-verification-rs519.md","docs/planning/decisions/m12-numerical-output-allocation-integration-rs520.md","docs/engineering/ProbeM12IntegratedOutputAllocation.cs","tests/projects/dw.tools.math.numerics.tests/M12NumericalOutputAllocationIntegrationTests.cs"})
+    {
+        Need(File.Exists(path520) && !Objects(chunk520,"files").Any(x=>x.GetValue<string>()==path520),"New evidence or integration material "+path520);
+        chunk520["files"]!.AsArray().Add(JsonValue.Create(path520));
+    }
+    foreach(var cmd520 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-output-allocation-experiment","dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check"})
+    {
+        Need(!Objects(chunk520,"commands").Any(x=>x.GetValue<string>()==cmd520),"New command.");
+        chunk520["commands"]!.AsArray().Add(JsonValue.Create(cmd520));
+    }
+    chunk520["readiness"]="RED done; GREEN in progress. RS519 independently verified output allocation eligibility. RS520 integrates exactly the seven qualified patches and qualifies the fresh binary without changing ordered arithmetic or public ownership.";
+    chunk520["refinement"]="Preserve the two previously admitted source deltas, scalar order, immutable storage, shape/work budgets and finite checks. Qualify 25 focused persistent tests, 168 reused bit/refusal cases, 36 ownership/addition cases with eight controls and existing numerical and quantile controls on an audited isolated build. Elementwise SIMD remains a separate hypothesis.";
+    expected520["plan_version"]="0.1.270";
+    Exact(expected520,Read("docs/planning/backlog.json"),"Only bounded output allocation integration refinement.");
+    Exact(AtBaseline(pin520,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    static string Normalize520(string s)=>s.Replace("\r\n","\n",StringComparison.Ordinal);
+    const string product520="src/projects/dw.tools.math.numerics/NumericalMatrices.cs";
+    const string driver520="docs/engineering/ProbeM12NumericalOutputAllocation.cs";
+    var oldSource520=Normalize520(AtBaselineText(pin520,product520));
+    var driverText520=Normalize520(AtBaselineText(pin520,driver520));
+    string PatchText520(string name)
+    {
+        var parts=driverText520.Split("const string "+name+"=\"\"\"\n",StringSplitOptions.None);
+        Need(parts.Length==2,"Exact candidate patch anchor "+name);
+        int end=parts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+        Need(end>=0,"Exact patch terminator.");
+        return parts[1][..end];
+    }
+    foreach(var name520 in new[]{"MatrixCreate","MatrixAdd","MatrixProduct","MatrixResult","VectorProduct","VectorResult","VectorCreate"})
+    {
+        var before520=PatchText520("original"+name520);
+        var after520=PatchText520("candidate"+name520);
+        Need(oldSource520.Split(before520,StringSplitOptions.None).Length==2,"Exact source patch "+name520);
+        oldSource520=oldSource520.Replace(before520,after520,StringComparison.Ordinal);
+    }
+    Need(oldSource520==Normalize520(File.ReadAllText(product520)),"Only qualified output allocation patches integrated.");
+    foreach(var path520 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj",
+        "tests/projects/dw.tools.math.numerics.tests/packages.lock.json","tests/projects/dw.tools.math.numerics.tests/M3W01C02Tests.cs",
+        driver520,"docs/engineering/fixtures/M12GenericMathKernelCorpus.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-output-allocation-evidence-rs518.json","docs/planning/decisions/m12-numerical-output-allocation-experiment-verification-rs519.md","docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs","tests/projects/dw.tools.math.numerics.tests/M12ContiguousNumericalAccessIntegrationTests.cs"})
+        Need(Normalize520(AtBaselineText(pin520,path520))==Normalize520(File.ReadAllText(path520)),"Unchanged retained authority "+path520);
+    Console.WriteLine("MATH-RS520-OUTPUT-ALLOCATION-INTEGRATION-SCOPE|verifiedCandidate=true|exactPatches=7|nativeGreen=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-contiguous-access-integration"])
 {
     const string pin516="03be85f4c3146dbefa943b7ad83c08ef88e34eef";

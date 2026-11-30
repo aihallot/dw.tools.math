@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.269",
+  "plan_version": "0.1.270",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11705,7 +11705,12 @@
         "docs/planning/decisions/m12-contiguous-numerical-access-integration-verification-rs517.md",
         "docs/planning/decisions/m12-numerical-output-allocation-experiment-rs518.md",
         "docs/engineering/ProbeM12NumericalOutputAllocation.cs",
-        "docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs"
+        "docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs",
+        "docs/engineering/m12-output-allocation-evidence-rs518.json",
+        "docs/planning/decisions/m12-numerical-output-allocation-experiment-verification-rs519.md",
+        "docs/planning/decisions/m12-numerical-output-allocation-integration-rs520.md",
+        "docs/engineering/ProbeM12IntegratedOutputAllocation.cs",
+        "tests/projects/dw.tools.math.numerics.tests/M12NumericalOutputAllocationIntegrationTests.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11730,7 +11735,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-contiguous-access-experiment",
         "dotnet run --file docs/engineering/ProbeM12IntegratedContiguousAccess.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-contiguous-access",
-        "dotnet run --file docs/engineering/ProbeM12NumericalOutputAllocation.cs -- --check-output-allocation"
+        "dotnet run --file docs/engineering/ProbeM12NumericalOutputAllocation.cs -- --check-output-allocation",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-output-allocation-experiment",
+        "dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11768,8 +11775,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS517 independently verified contiguous numerical access integration; RS518 evaluates direct immutable result construction in isolation.",
-      "refinement": "Preserve both admitted source deltas and scalar order. Use exact-capacity immutable builders for matrix addition and matrix/vector products, retaining output validation and public input copying. Reuse 168 ordered outcomes, add 36 addition cases and eight ownership/boundary controls, and compare six workloads with 252 paired observations. Elementwise SIMD remains separate."
+      "readiness": "RED done; GREEN in progress. RS519 independently verified output allocation eligibility. RS520 integrates exactly the seven qualified patches and qualifies the fresh binary without changing ordered arithmetic or public ownership.",
+      "refinement": "Preserve the two previously admitted source deltas, scalar order, immutable storage, shape/work budgets and finite checks. Qualify 25 focused persistent tests, 168 reused bit/refusal cases, 36 ownership/addition cases with eight controls and existing numerical and quantile controls on an audited isolated build. Elementwise SIMD remains a separate hypothesis."
     },
     {
       "id": "M12-W02-C03",

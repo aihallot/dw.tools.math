@@ -30,11 +30,16 @@ public sealed class FiniteMatrix64
         ValidateShape(rows, columns);
         var count = checked(rows * columns);
         var entries = values.Take(count + 1).ToImmutableArray();
-        if (entries.Length != count)
+        return CreateValidated(rows, columns, entries);
+    }
+
+    private static FiniteMatrix64 CreateValidated(int rows, int columns, ImmutableArray<double> values)
+    {
+        if (values.Length != checked(rows * columns))
             throw new ArgumentException("The number of matrix entries must match its shape.", nameof(values));
-        foreach (var number in entries)
+        foreach (var number in values)
             RequireFinite(number);
-        return new(rows, columns, entries);
+        return new(rows, columns, values);
     }
 
     public static FiniteMatrix64 FromProviderArrayCopy(double[,] values)
@@ -73,10 +78,10 @@ public sealed class FiniteMatrix64
         ArgumentNullException.ThrowIfNull(other);
         if (Rows != other.Rows || Columns != other.Columns)
             throw new ArgumentException("Matrix addition requires identical dimensions.", nameof(other));
-        var sum = new double[_values.Length];
-        for (var i = 0; i < sum.Length; i++)
-            sum[i] = RequireFinite(_values[i] + other._values[i]);
-        return Create(Rows, Columns, sum);
+        var sum = ImmutableArray.CreateBuilder<double>(_values.Length);
+        for (var i = 0; i < _values.Length; i++)
+            sum.Add(RequireFinite(_values[i] + other._values[i]));
+        return CreateValidated(Rows, Columns, sum.MoveToImmutable());
     }
 
     public FiniteMatrix64 Multiply(FiniteMatrix64 other)
@@ -88,7 +93,7 @@ public sealed class FiniteMatrix64
         var operations = (long)Rows * Columns * other.Columns;
         if (operations > MaximumScalarProducts)
             throw new ArgumentOutOfRangeException(nameof(other), "Matrix multiplication work budget exceeded.");
-        var result = new double[checked(Rows * other.Columns)];
+        var result = ImmutableArray.CreateBuilder<double>(checked(Rows * other.Columns));
         var left = _values.AsSpan();
         var right = other._values.AsSpan();
         for (var row = 0; row < Rows; row++)
@@ -102,10 +107,10 @@ public sealed class FiniteMatrix64
                     var term = RequireFinite(leftRow[k] * right[k * other.Columns + column]);
                     sum = RequireFinite(sum + term);
                 }
-                result[row * other.Columns + column] = sum;
+                result.Add(sum);
             }
         }
-        return Create(Rows, other.Columns, result);
+        return CreateValidated(Rows, other.Columns, result.MoveToImmutable());
     }
 
     public FiniteVector64 Multiply(FiniteVector64 vector)
@@ -113,7 +118,7 @@ public sealed class FiniteMatrix64
         ArgumentNullException.ThrowIfNull(vector);
         if (Columns != vector.Length)
             throw new ArgumentException("Matrix-vector multiplication requires a compatible vector length.", nameof(vector));
-        var result = new double[Rows];
+        var result = ImmutableArray.CreateBuilder<double>(Rows);
         var left = _values.AsSpan();
         var right = vector.AsReadOnlySpan();
         for (var row = 0; row < Rows; row++)
@@ -122,9 +127,9 @@ public sealed class FiniteMatrix64
             var sum = 0d;
             for (var k = 0; k < Columns; k++)
                 sum = RequireFinite(sum + RequireFinite(leftRow[k] * right[k]));
-            result[row] = sum;
+            result.Add(sum);
         }
-        return FiniteVector64.Create(result);
+        return FiniteVector64.CreateValidated(result.MoveToImmutable());
     }
 
     internal static void ValidateShape(int rows, int columns)
@@ -154,11 +159,16 @@ public sealed class FiniteVector64
     {
         ArgumentNullException.ThrowIfNull(values);
         var copy = values.Take(FiniteMatrix64.MaximumElements + 1).ToImmutableArray();
-        if (copy.Length is < 1 or > FiniteMatrix64.MaximumElements)
+        return CreateValidated(copy);
+    }
+
+    internal static FiniteVector64 CreateValidated(ImmutableArray<double> values)
+    {
+        if (values.IsDefaultOrEmpty || values.Length > FiniteMatrix64.MaximumElements)
             throw new ArgumentOutOfRangeException(nameof(values), "Vector length must be 1..4096.");
-        foreach (var value in copy)
+        foreach (var value in values)
             FiniteMatrix64.RequireFinite(value);
-        return new(copy);
+        return new(values);
     }
 
     internal ReadOnlySpan<double> AsReadOnlySpan() => _values.AsSpan();
