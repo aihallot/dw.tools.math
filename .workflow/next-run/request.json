@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "RS531",
+  "title": "Independently verify retained canonical IR RED baseline",
+  "commitMessage": "test: verify retained canonical IR baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS530 and independently verify retained math-ir/1 baseline.",
+    "value": "Verify 32 source/build/test inputs, three binary identities, 26 passing tests, 26 independently recomputed digests, 13 typed refusal receipts and six negative controls without replay.",
+    "debtChanges": [
+      "Codec and SplitMix64 baselines and stable toolchain feature probes remain required.",
+      "No new API, product mutation or publication."
+    ],
+    "nextAction": "Reconcile verified canonical IR baseline evidence and qualify current-source display/interop codec golden and boundary contracts.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-ir-canonical-evidence-rs530.json",
+    "docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "docs/engineering/VerifyM12RetainedBenchmark.cs",
+      "sourcePath": "files/docs/engineering/VerifyM12RetainedBenchmark.cs"
+    },
+    {
+      "path": "docs/engineering/m12-ir-canonical-evidence-rs530.json",
+      "sourcePath": "files/docs/engineering/m12-ir-canonical-evidence-rs530.json"
+    },
+    {
+      "path": "docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md",
+      "sourcePath": "files/docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS530/preparation-proof.json",
+      "jsonPointer": "/payloadCompiled",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS530/preparation-proof.json",
+      "jsonPointer": "/rehearsedValidationCount",
+      "expectedValue": 10
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": "M12-W02-C03-T1-R"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.276"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/workflow/manifest.json",
+      "jsonPointer": "/guidanceVersion",
+      "expectedValue": "0.32"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/version",
+      "expectedValue": "11.0.100"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/allocatedAttemptFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/preparationFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/correctionMode",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS530/attempt-001.json",
+      "jsonPointer": "/correctionSourceAttempt",
+      "expectedValue": null
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs531-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs531-retained-ir-canonical-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-ir-canonical-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
