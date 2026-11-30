@@ -58,6 +58,50 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-moments-merge-experiment"])
+{
+    const string pin512="88c014adac62eac7082a66a7b8c9b33dcd1b1386";
+    const string receipt512=".aura/workflow/reports/RS511/attempt-001.json";
+    var delivered512=Read(receipt512);
+    Exact(AtBaseline(pin512,receipt512),delivered512,"Immutable RS511 receipt.");
+    Need(S(delivered512,"runId")=="RS511" && S(delivered512,"outcome")=="succeeded" && (int?)delivered512["attempt"]==1 &&
+        S(delivered512["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered512["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered512["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered512["correctionMode"]==false &&
+        delivered512["boundaryViolations"]!.AsArray().Count==0 && delivered512["progress"]!["transitions"]!.AsArray().Count==0,"RS511 lineage.");
+    var focused512=Objects(delivered512,"validations").Single(x=>S(x,"Id")=="math-rs511-retained-generic-math-kernel");
+    Need((int?)focused512["ExitCode"]==0 && S(focused512,"StandardOutput").Contains("MATH-RS511-RETAINED-GENERIC-MATH-KERNEL|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|admittedExactSourceDelta=1|negativeControls=2|material=false|targetSafe=true|ordinarySafe=true|eligible=false|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS511/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS511/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent Generic Math disposition.");
+    var expected512=AtBaseline(pin512,"docs/planning/backlog.json");
+    Need(S(expected512,"plan_version")=="0.1.265","Canonical baseline.");
+    var chunk512=Canonical(expected512).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected512).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected512).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    foreach(var path512 in new[]{"docs/engineering/m12-generic-math-kernel-evidence-rs510.json","docs/planning/decisions/m12-generic-math-kernel-verification-rs511.md","docs/planning/decisions/m12-streaming-moments-merge-experiment-rs512.md","docs/engineering/ProbeM12MomentsMerge.cs","docs/engineering/fixtures/M12MomentsMergeCorpus.cs"})
+    {
+        Need(File.Exists(path512) && !Objects(chunk512,"files").Any(x=>x.GetValue<string>()==path512),"New evidence or experiment material "+path512);
+        chunk512["files"]!.AsArray().Add(JsonValue.Create(path512));
+    }
+    foreach(var cmd512 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-generic-math-kernel-experiment","dotnet run --file docs/engineering/ProbeM12MomentsMerge.cs -- --check-moments-merge"})
+    {
+        Need(!Objects(chunk512,"commands").Any(x=>x.GetValue<string>()==cmd512),"New command.");
+        chunk512["commands"]!.AsArray().Add(JsonValue.Create(cmd512));
+    }
+    chunk512["readiness"]="RED done; GREEN in progress. RS511 independently rejected the bounded Generic Math candidate. RS512 evaluates a separate partition-and-merge moments operation without changing the streaming contract.";
+    chunk512["refinement"]="Preserve the verified exact quantile source delta and existing scalar kernels. Compare sequential independent partial moments and bounded private merges with ordered Add and integer sufficient-statistics references. Retain 84 corpus cases, 252 numerical outcomes, eight boundary controls, order-sensitivity evidence and 252 paired timing/allocation observations. No public merge, checkpoint change or parallelism is admitted.";
+    expected512["plan_version"]="0.1.266";
+    Exact(expected512,Read("docs/planning/backlog.json"),"Only bounded merge experiment refinement.");
+    Exact(AtBaseline(pin512,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path512 in new[]{"src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "docs/engineering/ProbeM12GenericMathKernel.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-generic-math-kernel-evidence-rs510.json","docs/planning/decisions/m12-generic-math-kernel-verification-rs511.md"})
+        Need(AtBaselineText(pin512,path512).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path512).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path512);
+    Console.WriteLine("MATH-RS512-MERGE-SCOPE|genericRejected=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-generic-math-kernel-experiment"])
 {
     const string pin510="d6c839ae5e3758bf43e61ab2c67ed0f75d9b5e2c";
