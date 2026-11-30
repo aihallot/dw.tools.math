@@ -58,6 +58,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-elementwise-simd-experiment"])
+{
+    const string pin522="b5a33079b4ad88900203ded56543a25f54829076";
+    const string receipt522=".aura/workflow/reports/RS521/attempt-001.json";
+    var delivered522=Read(receipt522);
+    Exact(AtBaseline(pin522,receipt522),delivered522,"Immutable RS521 receipt.");
+    Need(S(delivered522,"runId")=="RS521" && S(delivered522,"outcome")=="succeeded" && (int?)delivered522["attempt"]==1 &&
+        S(delivered522["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered522["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered522["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered522["correctionMode"]==false &&
+        delivered522["boundaryViolations"]!.AsArray().Count==0 && delivered522["progress"]!["transitions"]!.AsArray().Count==0,"RS521 lineage.");
+    var focused522=Objects(delivered522,"validations").Single(x=>S(x,"Id")=="math-rs521-retained-integrated-output-allocation");
+    Need((int?)focused522["ExitCode"]==0 && S(focused522,"StandardOutput").Contains("MATH-RS521-RETAINED-OUTPUT-ALLOCATION-INTEGRATION|historicalInputs=44|historicalTestInputs=10|currentInputs=56|admittedSourceDeltas=3|priorTestFiles=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=25|oracleCases=168|oracleRefusals=39|ownershipCases=36|ownershipRefusals=6|ownershipControls=8|negativeControls=4|rebuild=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS521/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS521/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent integration evidence.");
+    var expected522=AtBaseline(pin522,"docs/planning/backlog.json");
+    Need(S(expected522,"plan_version")=="0.1.270","Canonical baseline.");
+    var chunk522=Canonical(expected522).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected522).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected522).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    Need(Objects(chunk522,"files").Count(x=>x.GetValue<string>()=="docs/engineering/fixtures/M12GenericMathKernelCorpus.cs")==1,"Reuse existing ordered corpus.");
+    foreach(var path522 in new[]{"docs/engineering/m12-integrated-output-allocation-evidence-rs520.json","docs/planning/decisions/m12-numerical-output-allocation-integration-verification-rs521.md","docs/planning/decisions/m12-elementwise-simd-experiment-rs522.md","docs/engineering/ProbeM12ElementwiseSimd.cs","docs/engineering/fixtures/M12ElementwiseSimdCorpus.cs"})
+    {
+        Need(File.Exists(path522) && !Objects(chunk522,"files").Any(x=>x.GetValue<string>()==path522),"New evidence or experiment material "+path522);
+        chunk522["files"]!.AsArray().Add(JsonValue.Create(path522));
+    }
+    foreach(var cmd522 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-output-allocation","dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd"})
+    {
+        Need(!Objects(chunk522,"commands").Any(x=>x.GetValue<string>()==cmd522),"New command.");
+        chunk522["commands"]!.AsArray().Add(JsonValue.Create(cmd522));
+    }
+    chunk522["readiness"]="RED done; GREEN in progress. RS521 independently verified immutable numerical output allocation integration; RS522 evaluates hardware-guarded elementwise SIMD addition in isolation.";
+    chunk522["refinement"]="Preserve the three admitted source deltas, ordered reductions, immutable builders and finite checks. Reuse 168 ordered cases and 36 ownership cases with eight controls; add 105 SIMD boundary cases and forced scalar parity. Measure eight workloads with 336 paired observations and observed acceleration; correctness without material improvement remains ineligible.";
+    expected522["plan_version"]="0.1.271";
+    Exact(expected522,Read("docs/planning/backlog.json"),"Only bounded elementwise SIMD experiment refinement.");
+    Exact(AtBaseline(pin522,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path522 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","docs/engineering/ProbeM12IntegratedContiguousAccess.cs",
+        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-integrated-output-allocation-evidence-rs520.json","docs/planning/decisions/m12-numerical-output-allocation-integration-verification-rs521.md","docs/engineering/ProbeM12IntegratedOutputAllocation.cs","docs/engineering/ProbeM12NumericalOutputAllocation.cs","docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs","tests/projects/dw.tools.math.numerics.tests/M12NumericalOutputAllocationIntegrationTests.cs"})
+        Need(AtBaselineText(pin522,path522).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path522).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path522);
+    Console.WriteLine("MATH-RS522-SIMD-SCOPE|allocationIntegrationVerified=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-output-allocation-experiment"])
 {
     const string pin518="569a5a5d9c22c3e640bf99bb60226653b741be9f";
