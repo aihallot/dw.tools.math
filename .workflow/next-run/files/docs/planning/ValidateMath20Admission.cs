@@ -58,6 +58,69 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-splitmix64-red-baseline"])
+{
+    const string pin534="7cfb60a139bdd1de7f884584126c113107a42bf2";
+    const string receipt534=".aura/workflow/reports/RS533/attempt-001.json";
+    var report534=Read(receipt534);
+    Exact(AtBaseline(pin534,receipt534),report534,"Immutable RS533 receipt.");
+    Need(S(report534,"runId")=="RS533" && S(report534,"outcome")=="succeeded" &&
+        (int?)report534["attempt"]==1 && S(report534["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report534["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report534["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report534["correctionMode"]==false && report534["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report534["progress"]!,"transitions").Count()==0,"RS533 lineage.");
+    var validation534=Objects(report534,"validations").Single(x=>S(x,"Id")=="math-rs533-retained-codecs-baseline");
+    Need((int?)validation534["ExitCode"]==0 && (bool?)validation534["TimedOut"]==false &&
+        (bool?)validation534["Cancelled"]==false &&
+        S(validation534,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+            .Count(x=>x.TrimEnd('\r')=="MATH-RS533-RETAINED-CODECS-BASELINE|inputs=52|binaryIdentities=4|focusedPassed=350|classes=16|canonicalRepresentations=8|recomputedDigests=8|typedRefusals=5|historicalNegativeControls=3|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS")==1 &&
+        (bool?)Read(".workflow/runs/RS533/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS533/preparation-proof.json")["rehearsedValidationCount"]==2,
+        "Independent codec baseline verification.");
+    var expected534=AtBaseline(pin534,"docs/planning/backlog.json");
+    Need(S(expected534,"plan_version")=="0.1.277","Canonical baseline.");
+    var chunk534=Canonical(expected534).Single(x=>S(x,"id")=="M12-W02-C03");
+    Need(S(Canonical(expected534).Single(x=>S(x,"id")=="M12-W02-C03-T1-R"),"status")=="in_progress" &&
+        S(Canonical(expected534).Single(x=>S(x,"id")=="M12-W02-C03-T1-G"),"status")=="planned","Unchanged RED lifecycle.");
+    foreach(var path534 in new[]{"docs/engineering/m12-codecs-evidence-rs532.json","docs/planning/decisions/m12-codecs-retained-verification-rs533.md","docs/planning/decisions/m12-splitmix64-red-baseline-rs534.md","docs/engineering/m12-splitmix64-protocol-rs534.json","docs/engineering/ProbeM12SplitMix64Baseline.cs"})
+    {
+        Need(File.Exists(path534) && !Objects(chunk534,"files").Any(x=>x.GetValue<string>()==path534),"New baseline material "+path534);
+        chunk534["files"]!.AsArray().Add(JsonValue.Create(path534));
+    }
+    foreach(var cmd534 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-codecs-baseline","dotnet run --file docs/engineering/ProbeM12SplitMix64Baseline.cs -- --check"})
+    {
+        Need(!Objects(chunk534,"commands").Any(x=>x.GetValue<string>()==cmd534),"New baseline command.");
+        chunk534["commands"]!.AsArray().Add(JsonValue.Create(cmd534));
+    }
+    chunk534["readiness"]="C03 RED in progress. RS533 independently verified the display and interoperability codec baseline. RS534 qualifies the existing SplitMix64 stream, bounded transformations and portable checkpoints; stable SDK feature probes remain separate.";
+    chunk534["refinement"]="Reuse 46 qualified Statistics/Quantities/build/test inputs. Require 73 focused tests in five classes, three binary identities, 16 independent vectors with 80 raw words and 80 unit-interval bit patterns, 32 bounded and 16 signed range cases, ten typed refusals and four negative controls. Preserve splitmix64/v1 and its rejection transform; no algorithm substitution.";
+    expected534["plan_version"]="0.1.278";
+    Exact(expected534,Read("docs/planning/backlog.json"),"Only bounded generator RED refinement.");
+    Exact(AtBaseline(pin534,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path534 in new[]{"src/projects/dw.tools.math.statistics/SplitMix64Random.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64PositionCodec.cs","src/projects/dw.tools.math.statistics/BernoulliDistribution64.cs",
+        "src/projects/dw.tools.math.statistics/ContinuousUniformDistribution64.cs","src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj",
+        "src/projects/dw.tools.math.statistics/packages.lock.json","tests/projects/dw.tools.math.statistics.tests/M3W02C03T1Tests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C03T1RedTests.cs","tests/projects/dw.tools.math.statistics.tests/M3W02C03T2Tests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C03T2RedTests.cs","tests/projects/dw.tools.math.statistics.tests/M9W01C01BoundedSamplingTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj","tests/projects/dw.tools.math.statistics.tests/packages.lock.json",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12CodecsBaseline.cs","docs/engineering/m12-codecs-protocol-rs532.json",
+        "docs/engineering/m12-integrated-kernels-evidence-rs525.json","docs/engineering/m12-codecs-evidence-rs532.json","docs/planning/decisions/m12-codecs-retained-verification-rs533.md","global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin534,path534).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path534).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path534);
+    var recipe534=Read("docs/engineering/m12-splitmix64-protocol-rs534.json");
+    Need(S(recipe534,"sourceCommit")==pin534 && S(recipe534,"sdk")=="11.0.100" && S(recipe534,"tfm")=="net11.0" &&
+        (int?)recipe534["inputCount"]==46 && (int?)recipe534["focusedTests"]==73 &&
+        recipe534["classes"]!.AsObject().Count==5 && recipe534["classes"]!.AsObject().Sum(x=>x.Value!.GetValue<int>())==73 &&
+        Objects(recipe534,"seeds").Count()==4 && Objects(recipe534,"counters").Count()==4 && (int?)recipe534["drawsPerVector"]==5 &&
+        Objects(recipe534,"bounds").Count()==4 && Objects(recipe534,"budgets").Count()==2 &&
+        Objects(recipe534,"signedRanges").Count()==4 && recipe534["historicalVectors"]!.AsObject().Count==3 &&
+        S(recipe534,"algorithm")=="splitmix64/v1" && S(recipe534,"boundedTransform")=="splitmix64-bounded-rejection/v1" &&
+        (int?)recipe534["typedRefusals"]==10 && (int?)recipe534["negativeControls"]==4,"Bounded generator protocol.");
+    Console.WriteLine("MATH-RS534-SPLITMIX64-RED-SCOPE|codecBaselineVerified=true|nativeRed=in-progress|inputs=46|focusedTests=73|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-codecs-red-baseline"])
 {
     const string pin532="9fbe1f334022ec5198c65a4b071e34647722f09c";
