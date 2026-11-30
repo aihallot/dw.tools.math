@@ -58,6 +58,49 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-grouped-quantile-experiment"])
+{
+    const string pin504="f4d71e37a0fda66c3e0da503678fe4cdda6aa3d0";
+    const string receipt504=".aura/workflow/reports/RS503/attempt-001.json";
+    var delivered504=Read(receipt504);
+    Exact(AtBaseline(pin504,receipt504),delivered504,"Immutable RS503 receipt.");
+    Need(S(delivered504,"runId")=="RS503" && S(delivered504,"outcome")=="succeeded" && (int?)delivered504["attempt"]==1 &&
+        S(delivered504["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered504["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered504["priorInvocationFailures"]!["firstPassSucceeded"]==true && delivered504["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered504["progress"]!["transitions"]!.AsArray().Count==0,"RS503 lineage.");
+    var focused504=Objects(delivered504,"validations").Single(x=>S(x,"Id")=="math-rs503-retained-quantile-selection");
+    Need((int?)focused504["ExitCode"]==0 && S(focused504,"StandardOutput").Contains("MATH-RS503-RETAINED-QUANTILE-SELECTION|workloads=9|pairs=3|samples=378|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=1540|negativeControls=2|material=true|targetSafe=true|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS503/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS503/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent rejection evidence.");
+    var expected504=AtBaseline(pin504,"docs/planning/backlog.json");
+    Need(S(expected504,"plan_version")=="0.1.261","Canonical baseline.");
+    var chunk504=Canonical(expected504).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected504).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected504).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    foreach(var path504 in new[]{"docs/engineering/m12-quantile-selection-evidence-rs502.json","docs/planning/decisions/m12-quantile-selection-verification-rs503.md","docs/planning/decisions/m12-grouped-quantile-experiment-rs504.md","docs/engineering/ProbeM12GroupedQuantiles.cs","docs/engineering/fixtures/M12GroupedQuantileCorpus.cs"})
+    {
+        Need(File.Exists(path504) && !Objects(chunk504,"files").Any(x=>x.GetValue<string>()==path504),"New evidence or experiment material "+path504);
+        chunk504["files"]!.AsArray().Add(JsonValue.Create(path504));
+    }
+    foreach(var cmd504 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-quantile-selection-experiment","dotnet run --file docs/engineering/ProbeM12GroupedQuantiles.cs -- --check-grouped-quantiles"})
+    {
+        Need(!Objects(chunk504,"commands").Any(x=>x.GetValue<string>()==cmd504),"New command.");
+        chunk504["commands"]!.AsArray().Add(JsonValue.Create(cmd504));
+    }
+    chunk504["readiness"]="RED done; GREEN in progress. RS503 independently rejected the isolated finite selection candidate; RS504 evaluates grouped finite quantile queries against independent calls without a public API change.";
+    chunk504["refinement"]="Retain the full-sort production path and predeclared rejection. Compare stable finite sample groups with valid ordered queries, including signed zeros and typed interpolation refusal; measure six distinct group workloads with a single shared binary and 252 paired samples. Independently verify the group-specific disposition; exact quantiles, generic math, moments and numerical alternatives remain open.";
+    expected504["plan_version"]="0.1.262";
+    Exact(expected504,Read("docs/planning/backlog.json"),"Only bounded group experiment refinement.");
+    Exact(AtBaseline(pin504,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path504 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","docs/engineering/ProbeM12KernelExperiment.cs",
+        "docs/engineering/fixtures/M12QuantileSelectionCorpus.cs","docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-quantile-selection-evidence-rs502.json","docs/planning/decisions/m12-quantile-selection-verification-rs503.md"})
+        Need(AtBaselineText(pin504,path504).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path504).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path504);
+    Console.WriteLine("MATH-RS504-GROUPED-SCOPE|selectionRejected=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-quantile-selection-experiment"])
 {
     const string pin502="9ef84031c5aa2696888c27563ea0d8d490179b2a";

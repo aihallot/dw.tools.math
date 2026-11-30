@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.261",
+  "plan_version": "0.1.262",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11664,7 +11664,12 @@
         "docs/planning/decisions/m12-kernels-red-closure-rs501.md",
         "docs/planning/decisions/m12-quantile-selection-experiment-rs502.md",
         "docs/engineering/ProbeM12KernelExperiment.cs",
-        "docs/engineering/fixtures/M12QuantileSelectionCorpus.cs"
+        "docs/engineering/fixtures/M12QuantileSelectionCorpus.cs",
+        "docs/engineering/m12-quantile-selection-evidence-rs502.json",
+        "docs/planning/decisions/m12-quantile-selection-verification-rs503.md",
+        "docs/planning/decisions/m12-grouped-quantile-experiment-rs504.md",
+        "docs/engineering/ProbeM12GroupedQuantiles.cs",
+        "docs/engineering/fixtures/M12GroupedQuantileCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11673,7 +11678,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-baseline",
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-numerical-kernels",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-numerical-baseline",
-        "dotnet run --file docs/engineering/ProbeM12KernelExperiment.cs -- --check-quantile-selection"
+        "dotnet run --file docs/engineering/ProbeM12KernelExperiment.cs -- --check-quantile-selection",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-quantile-selection-experiment",
+        "dotnet run --file docs/engineering/ProbeM12GroupedQuantiles.cs -- --check-grouped-quantiles"
       ],
       "evidence": [],
       "tasks": [
@@ -11711,8 +11718,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS502 targets the isolated finite quantile selection experiment using the existing full-sort control and verified kernel input graph. No production delta is admitted.",
-      "refinement": "Preserve existing finite validation, exact overloads, interpolation and signed-zero semantics. Compare bounded three-way selection with small-sample/mixed-zero and exhausted-work sort fallbacks against the existing sort on nine workloads; require 1540 independent oracle cases per build, 378 paired samples and predeclared eligibility. Independently verify before integration or rejection."
+      "readiness": "RED done; GREEN in progress. RS503 independently rejected the isolated finite selection candidate; RS504 evaluates grouped finite quantile queries against independent calls without a public API change.",
+      "refinement": "Retain the full-sort production path and predeclared rejection. Compare stable finite sample groups with valid ordered queries, including signed zeros and typed interpolation refusal; measure six distinct group workloads with a single shared binary and 252 paired samples. Independently verify the group-specific disposition; exact quantiles, generic math, moments and numerical alternatives remain open."
     },
     {
       "id": "M12-W02-C03",
