@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-grouped-quantile-experiment"]){CheckGroupedQuantileExperiment();return;}
 if (args is ["--check-quantile-selection-experiment"]){CheckQuantileSelectionExperiment();return;}
 if (args is ["--check-numerical-baseline"]){CheckNumericalBaseline();return;}
 if (args is ["--check-moments-baseline"]){CheckMomentsBaseline();return;}
@@ -572,12 +573,12 @@ static void CheckCrossCancellation()
     Reject(()=>CheckPairs(flipped,ledger,plan),"altered-eligibility","MATH-RS481");
     Console.WriteLine("MATH-RS481-RETAINED-CROSS-CANCEL|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS");
 }
-static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false)
+static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false)
 {
     var samples=Arr(report,"samples");
     var launches=Arr(report,"launches");
-    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)<=1,"One experiment scope.");
-    int expectedWorkloads=quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
+    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)<=1,"One experiment scope.");
+    int expectedWorkloads=groupedQuantileExperiment?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
     Need(plan.Length==expectedWorkloads && samples.Length==expectedWorkloads*42 && launches.Length==6 &&
         L(report,"measurementElapsedMilliseconds") is >0 and <=180000,"Paired report roster.");
     for(int pair=0;pair<3;pair++)
@@ -624,6 +625,22 @@ static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operatio
             ("CandidateMedianNs",Median(candidate.Select(Ns))),("BaselineBytes",Median(baseline.Select(Alloc))),
             ("CandidateBytes",Median(candidate.Select(Alloc)))})
             Need(comparison[key]!.GetValue<double>()==value,"Independent comparison "+workload+"/"+key);
+    }
+    if(groupedQuantileExperiment)
+    {
+        var groupedTarget=Arr(report,"comparisons").Single(x=>S(x,"Workload")=="grouped-shuffled-eight");
+        bool groupedMaterial=(D(groupedTarget,"BaselineBytes")>0 && D(groupedTarget,"CandidateBytes")<=D(groupedTarget,"BaselineBytes")*0.75) ||
+            D(groupedTarget,"MedianPairedRatio")<=0.80;
+        bool groupedTargetSafe=Safe(groupedTarget);
+        var groupedOrdinary=Arr(report,"comparisons").Where(x=>S(x,"Workload")!="grouped-small-single" &&
+            S(x,"Workload")!="grouped-shuffled-eight").ToArray();
+        Need(groupedOrdinary.Length==4,"Multi-query ordinary workload roster.");
+        bool groupedOrdinarySafe=groupedOrdinary.All(Safe);
+        bool groupedEligible=groupedMaterial && groupedTargetSafe && groupedOrdinarySafe;
+        foreach(var (key,value) in new[]{("material",groupedMaterial),("targetSafe",groupedTargetSafe),("ordinarySafe",groupedOrdinarySafe),("eligible",groupedEligible)})
+            Need(B(report,key)==value && B(ledger,key)==value,"Independent group-specific decision "+key);
+        Need(groupedEligible,"Observed group-specific design interest.");
+        return;
     }
     if(quantileSelectionExperiment)
     {
@@ -1168,4 +1185,106 @@ static void CheckQuantileSelectionExperiment()
     flipped["eligible"]=true;
     Reject(()=>CheckPairs(flipped,ledger,plan,quantileSelectionExperiment:true),"altered-eligibility","MATH-RS503");
     Console.WriteLine("MATH-RS503-RETAINED-QUANTILE-SELECTION|workloads=9|pairs=3|samples=378|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=1540|negativeControls=2|material=true|targetSafe=true|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckGroupedQuantileExperiment()
+{
+    var ledger=Read("docs/engineering/m12-grouped-quantile-evidence-rs504.json");
+    Need(S(ledger,"sourceResultCommit")=="ea98ca4161bca01a4fb9edc154b156007e9fb21c" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS504/attempt-002.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs504-grouped-quantile-paired" && I(ledger,"attempt")==2 && !B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-grouped-quantiles-c9ff1b466f3e" &&
+        S(ledger,"reportSha256")=="404598a8871ceea800e6aad3b18715ca90eca24749d25d30f782b94e573081fc" &&
+        I(ledger,"reportBytes")==75480 && I(ledger,"pairs")==3 && I(ledger,"samples")==252 &&
+        I(ledger,"oracleCases")==1540 && I(ledger,"groupCases")==77 && I(ledger,"groupRefusals")==6 &&
+        Arr(ledger,"comparisons").Length==6 && B(ledger,"material") && B(ledger,"targetSafe") &&
+        B(ledger,"ordinarySafe") && B(ledger,"eligible") && B(ledger,"sameBinary") &&
+        !B(ledger,"productionChanged") && !B(ledger,"publication"),"Pinned grouped receipt.");
+    CheckReceipt(ledger,"RS504","MATH-RS504-",2,0,1);
+    var receipt=Read(S(ledger,"reportPath"));
+    var prior=receipt["priorInvocationFailures"]!;
+    Need(B(receipt,"correctionMode") && I(receipt,"correctionSourceAttempt")==1 && I(prior,"count")==1 &&
+        I(prior,"mutationBoundaryFailureCount")==0 && I(prior,"internalErrorCount")==0 &&
+        Arr(receipt["progress"]!,"transitions").Length==0,"Preserved correction lineage.");
+    var failure=Arr(prior,"failures").Single();
+    Need(I(failure,"attempt")==1 && S(failure,"failureClassification")=="attempt-failed" &&
+        S(failure,"failureStage")=="validation math-rs504-grouped-quantile-paired" &&
+        S(failure,"evidencePublicationReference")=="refs/heads/workflow/evidence/rs504/run-next-20261129T235427Z-92ca7c36fb08b5a4",
+        "Exact failure receipt.");
+    const string oracle="MATH-RS504-GROUPED-CORPUS|cases=1540|refusals=10|groups=77|groupRefusals=6|sha256=9606f7b61e6ced853a3339286a778c9d7c6689323044d794c50ebbee3acdb2c6|PASS";
+    Need(S(ledger,"oracleMarker")==oracle && Arr(ledger,"markers").Any(x=>x.GetValue<string>()==oracle),"Corpus receipt.");
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"comparison-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained comparison identity.");
+    var report=Read(reportPath);
+    const string product="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string tool="tools/dw.tools.math.benchmarks";
+    const string fixture="docs/engineering/fixtures/M12GroupedQuantileCorpus.cs";
+    const string driver="docs/engineering/ProbeM12GroupedQuantiles.cs";
+    const string protocol="docs/planning/decisions/m12-grouped-quantile-experiment-rs504.md";
+    const string referenceRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    const string selectionRoot="build/artifacts/m12-quantile-selection-21bb62f5e999";
+    var referencePath=Under(referenceRoot,"measurement-report.json");
+    var selectionPath=Under(selectionRoot,"comparison-report.json");
+    Need(Hash(referencePath)==S(report,"sourceReferenceSha256") &&
+        S(report,"sourceReferenceSha256")=="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf" &&
+        Hash(selectionPath)==S(report,"selectionReferenceSha256") &&
+        S(report,"selectionReferenceSha256")=="7d48c0add2c86448369440ae9566a1598294945f46df516aa51c6a99beacffb1" &&
+        S(report,"sourceCommit")=="f4d71e37a0fda66c3e0da503678fe4cdda6aa3d0","Reference report identities.");
+    var reference=Read(referencePath);
+    var selection=Read(selectionPath);
+    Need(S(reference,"sourceCommit")=="f75812220598c9ec98377414c0e6926ef59bcc44" &&
+        !B(selection,"eligible") && JsonNode.DeepEquals(reference["inputHashes"],selection["inputHashes"]) &&
+        JsonNode.DeepEquals(reference["inputHashes"],report["inputHashes"]) &&
+        S(report,"sdk")=="11.0.100" && S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" &&
+        B(report,"sameBinary") && B(report,"lockedRestore") && B(report,"auditEnabled") &&
+        !B(report,"productionChanged") && !B(report,"publication") &&
+        Hash(driver)==S(report,"driverSha256") && Hash(fixture)==S(report,"fixtureSha256") &&
+        Hash(protocol)==S(report,"protocolSha256") &&
+        I(report,"oracleCases")==1540 && I(report,"groupCases")==77 && S(report,"oracle")==oracle,
+        "Shared build scope and corpus.");
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(inputs.Count==44 && inputs.ContainsKey(product) && inputs.ContainsKey(tool+"/Program.cs"),"Pinned input roster.");
+    foreach(var (path,digest) in inputs)
+    {
+        string expected=digest!.GetValue<string>();
+        Need(Hash(Under(".",path))==expected && Hash(Under(referenceRoot,path))==expected,"Reference input "+path);
+        if(path!=tool+"/Program.cs")Need(Hash(Under(root,path))==expected,"Unchanged isolated input "+path);
+    }
+    static string Normalize(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    var driverText=Normalize(File.ReadAllText(driver));
+    const string modeStart="const string mode= \"\"\"\n";
+    var modeParts=driverText.Split(modeStart,StringSplitOptions.None);
+    Need(modeParts.Length==2,"Benchmark mode anchor.");
+    int modeEnd=modeParts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+    Need(modeEnd>=0,"Benchmark mode terminator.");
+    var originalProgram=Normalize(File.ReadAllText(Under(".",tool+"/Program.cs")));
+    const string startup="if (args is [\"--startup\"])";
+    Need(originalProgram.Split(startup,StringSplitOptions.None).Length==2,"Benchmark startup anchor.");
+    var expectedProgram=originalProgram.Replace(startup,modeParts[1][..modeEnd]+"\n"+startup,StringComparison.Ordinal);
+    Need(Normalize(File.ReadAllText(Under(root,tool+"/Program.cs")))==expectedProgram &&
+        Hash(Under(root,tool+"/Program.cs"))==S(report,"experimentProgramSha256") &&
+        Hash(Under(root,tool+"/M12GroupedQuantileCorpus.cs"))==S(report,"fixtureSha256") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Only declared isolated benchmark additions.");
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"];
+    var binaries=report["binaryHashes"]!.AsObject();
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Shared binary roster.");
+    foreach(var (name,digest) in binaries)
+        Need(Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+            Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),
+            "Shared producer/consumer binary "+name);
+    (string Name,int Operations)[] plan=[("grouped-small-single",128),("grouped-small-eight",64),
+        ("grouped-medium-four",16),("grouped-sorted-eight",4),("grouped-shuffled-eight",1),("grouped-repeated-sixteen",1)];
+    var workloadPlan=report["workloadPlan"]!.AsObject();
+    Need(workloadPlan.Count==plan.Length && plan.All(x=>I(workloadPlan,x.Name)==x.Operations),"Measured workload roster.");
+    CheckPairs(report,ledger,plan,groupedQuantileExperiment:true);
+    var altered=report.DeepClone().AsObject();
+    foreach(var sample in Arr(altered,"samples").Where(x=>S(x,"Variant")=="candidate" && S(x,"Workload")=="grouped-shuffled-eight"))
+        sample["AllocatedBytes"]=long.MaxValue/4;
+    Reject(()=>CheckPairs(altered,ledger,plan,groupedQuantileExperiment:true),"altered-paired-allocation","MATH-RS505");
+    var flipped=report.DeepClone().AsObject();
+    flipped["eligible"]=false;
+    Reject(()=>CheckPairs(flipped,ledger,plan,groupedQuantileExperiment:true),"altered-eligibility","MATH-RS505");
+    Console.WriteLine("MATH-RS505-RETAINED-GROUPED-QUANTILES|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=1540|groups=77|groupRefusals=6|negativeControls=2|sameBinary=true|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS");
 }
