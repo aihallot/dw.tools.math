@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-splitmix64-baseline"]){CheckSplitMix64Baseline();return;}
 if (args is ["--check-codecs-baseline"]){CheckCodecsBaseline();return;}
 if (args is ["--check-ir-canonical-baseline"]){CheckIrCanonicalBaseline();return;}
 if (args is ["--check-integrated-kernels"]){CheckIntegratedKernels();return;}
@@ -3563,4 +3564,224 @@ static void CheckCodecsBaseline()
     wrongBytes[0]^=1;
     Reject(()=>Need(Digest(wrongBytes)==S(ledger,"reportSha256"),"Altered report digest."),"altered-report-digest","MATH-RS533");
     Console.WriteLine("MATH-RS533-RETAINED-CODECS-BASELINE|inputs=52|binaryIdentities=4|focusedPassed=350|classes=16|canonicalRepresentations=8|recomputedDigests=8|typedRefusals=5|historicalNegativeControls=3|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+
+static void CheckSplitMix64Baseline()
+{
+    var ledger=Read("docs/engineering/m12-splitmix64-evidence-rs534.json");
+    Need(S(ledger,"sourceResultCommit")=="bfc380731d42c881d1714777ae860fdbbbf2158e" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS534/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs534-splitmix64-baseline" &&
+        S(ledger,"workspace")=="build/artifacts/m12-splitmix64-red-5040a22ac243" &&
+        S(ledger,"reportSha256")=="7bfbb8e9c48553babc9d0d244316f6e3232faf3add930f0d0e9745ca9aa5a63c" &&
+        I(ledger,"reportBytes")==38061,"Pinned RS534 authority.");
+    CheckReceipt(ledger,"RS534","MATH-RS534-",1,0,0);
+    var markers=Arr(ledger,"markers").Select(x=>x.GetValue<string>()).ToArray();
+    Need(markers.Length==17 && markers.All(x=>x.EndsWith("|PASS",StringComparison.Ordinal)),"Delivered marker roster.");
+    var root=S(ledger,"workspace");
+    var path=Under(root,"baseline-report.json");
+    var bytes=File.ReadAllBytes(path);
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==38061 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report digest.");
+    CheckDigest(bytes);
+    var r=Read(path);
+    const string sourceRoot="build/artifacts/m12-integrated-kernels-verification-b4075c45489d";
+    const string sourceHash="fe31b941567b78b8ba1214d845ba82e71a55dcb3be7315e6be5e0d6752e1c3f5";
+    const string protocolPath="docs/engineering/m12-splitmix64-protocol-rs534.json";
+    const string driverPath="docs/engineering/ProbeM12SplitMix64Baseline.cs";
+    Need(S(r,"sourceCommit")=="7cfb60a139bdd1de7f884584126c113107a42bf2" &&
+        S(r,"sdk")=="11.0.100" && S(r,"tfm")=="net11.0" && S(r,"configuration")=="Release" &&
+        B(r,"lockedRestore") && B(r,"auditEnabled") && !B(r,"newMeasurements") && !B(r,"productionChanged") &&
+        !B(r,"publication") && S(r,"sourceReferenceSha256")==sourceHash &&
+        Hash(protocolPath)==S(r,"protocolSha256") && Hash(driverPath)==S(r,"driverSha256"),"Retained scope.");
+    var referencePath=Under(sourceRoot,"verification-report.json");
+    Need(Hash(referencePath)==sourceHash,"Pinned graph.");
+    var reference=Read(referencePath);
+    Need(B(reference,"lockedRestore") && B(reference,"auditEnabled") && !B(reference,"publication"),"Graph scope.");
+    const string quantities="src/projects/dw.quantities/";
+    const string statistics="src/projects/dw.tools.math.statistics/";
+    const string tests="tests/projects/dw.tools.math.statistics.tests/";
+    string[] roots=["global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"];
+    var inputs=reference["currentInputHashes"]!.AsObject().Where(x=>x.Key.StartsWith(quantities,StringComparison.Ordinal) ||
+        x.Key.StartsWith(statistics,StringComparison.Ordinal) || x.Key.StartsWith(tests,StringComparison.Ordinal) ||
+        roots.Contains(x.Key,StringComparer.Ordinal)).ToDictionary(x=>x.Key,x=>x.Value!.GetValue<string>(),StringComparer.Ordinal);
+    Need(inputs.Count==46 && inputs.Keys.Count(x=>x.StartsWith(quantities,StringComparison.Ordinal))==11 &&
+        inputs.Keys.Count(x=>x.StartsWith(statistics,StringComparison.Ordinal))==11 &&
+        inputs.Keys.Count(x=>x.StartsWith(tests,StringComparison.Ordinal))==20 && roots.All(inputs.ContainsKey),"Input roster.");
+    void CheckInputs(JsonNode candidate)
+    {
+        var recorded=candidate["inputHashes"]!.AsObject();
+        Need(recorded.Count==46 && recorded.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(inputs.Keys),"Recorded inputs.");
+        foreach(var (file,digest) in inputs)
+            Need(S(recorded,file)==digest && Hash(file)==digest && Hash(Under(root,file))==digest &&
+                Hash(Under(sourceRoot,file))==digest,"Source identity "+file);
+    }
+    CheckInputs(r);
+    foreach(var prefix in new[]{quantities,statistics,tests})
+        foreach(var workspace in new[]{".",root})
+        {
+            var files=Directory.EnumerateFiles(Under(workspace,prefix.TrimEnd('/')),"*",SearchOption.AllDirectories)
+                .Where(x=>x.EndsWith(".cs",StringComparison.Ordinal)||x.EndsWith(".csproj",StringComparison.Ordinal)||Path.GetFileName(x)=="packages.lock.json")
+                .Select(x=>Path.GetRelativePath(workspace,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal);
+            Need(files.SetEquals(inputs.Keys.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal))),"Complete source roster.");
+        }
+    Need(File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated override.");
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.statistics.tests"];
+    string Built(string a,string f)=>Under(root,"build/artifacts/bin/"+a+"/Release/net11.0/"+f+".dll");
+    void CheckBinaries(JsonNode candidate)
+    {
+        var recorded=candidate["binaryHashes"]!.AsObject();
+        Need(recorded.Count==3 && recorded.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Binary roster.");
+        foreach(var name in assemblies)Need(Hash(Built(name,name))==S(recorded,name),"Producer "+name);
+        foreach(var name in assemblies.Take(2))Need(Hash(Built(assemblies[2],name))==S(recorded,name),"Consumer "+name);
+    }
+    CheckBinaries(r);
+    var protocol=Read(protocolPath);
+    var trxPath=Under(root,"test-results/focused.trx");
+    Need(Hash(trxPath)==S(r,"trxSha256"),"TRX identity.");
+    var trx=Xml(trxPath);
+    var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+    var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+        x=>(string)x.Attribute("id")!,x=>x.Elements().Single(e=>e.Name.LocalName=="TestMethod"),StringComparer.OrdinalIgnoreCase);
+    var outcomes=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+    var names=outcomes.Select(x=>definitions[(string)x.Attribute("testId")!]).Select(x=>
+        ((string)x.Attribute("className")!).Split('.').Last()+"."+((string)x.Attribute("name")!)).Order(StringComparer.Ordinal).ToArray();
+    var expectedTests=new List<string>();
+    var classes=protocol["classes"]!.AsObject();
+    Need(classes.Count==5 && classes.Sum(x=>x.Value!.GetValue<int>())==73,"Class roster.");
+    foreach(var (name,count) in classes)
+    {
+        var source=File.ReadAllText(Under(sourceRoot,tests+name+".cs"));
+        var methods=Regex.Matches(source,@"\[TestMethod\]\s*public void (\w+)\(").Select(x=>x.Groups[1].Value).ToArray();
+        Need(methods.Length==count!.GetValue<int>() && methods.Distinct(StringComparer.Ordinal).Count()==methods.Length,"Pinned tests.");
+        expectedTests.AddRange(methods.Select(x=>name+"."+x));
+    }
+    Need((int?)counters.Attribute("total")==73 && (int?)counters.Attribute("executed")==73 &&
+        (int?)counters.Attribute("passed")==73 && (int?)counters.Attribute("failed")==0 &&
+        outcomes.Length==73 && outcomes.All(x=>(string?)x.Attribute("outcome")=="Passed") &&
+        names.SequenceEqual(expectedTests.Order(StringComparer.Ordinal),StringComparer.Ordinal),"Exact TRX roster.");
+    void CheckTests(JsonNode candidate)=>Need(names.SequenceEqual(Arr(candidate,"testRoster").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"Recorded tests.");
+    CheckTests(r);
+    static ulong Word(string text)=>ulong.Parse(text,System.Globalization.NumberStyles.AllowHexSpecifier,System.Globalization.CultureInfo.InvariantCulture);
+    static string Hex(ulong value)=>value.ToString("x16",System.Globalization.CultureInfo.InvariantCulture);
+    static string Checkpoint(ulong seed,ulong counter)=>"splitmix64/v1|"+Hex(seed)+"|"+Hex(counter);
+    // Independent unsigned modular arithmetic, not the baseline's BigInteger stream implementation.
+    static ulong Raw(ulong seed,ulong counter)
+    {
+        unchecked
+        {
+            ulong z=seed+(counter+1)*0x9e3779b97f4a7c15UL;
+            z=(z^(z>>30))*0xbf58476d1ce4e5b9UL;
+            z=(z^(z>>27))*0x94d049bb133111ebUL;
+            return z^(z>>31);
+        }
+    }
+    ulong[] seeds=[0,1,42,ulong.MaxValue], starts=[0,100,1UL<<63,ulong.MaxValue-5];
+    ulong[] bounds=[1,10,(1UL<<63)+1,ulong.MaxValue];
+    int[] budgets=[1,4];
+    var modulus=(UInt128)1<<64;
+    (ulong? Value,ulong Consumed) Range(ulong seed,UInt128 width,int budget)
+    {
+        var threshold=modulus%width;
+        for(int i=0;i<budget;i++)
+        {
+            UInt128 raw=Raw(seed,1UL+(ulong)i);
+            if(raw>=threshold)return ((ulong)(raw%width),(ulong)(i+1));
+        }
+        return (null,(ulong)budget);
+    }
+    string RowsDigest(JsonNode candidate,string key)=>Digest(System.Text.Encoding.UTF8.GetBytes(candidate[key]!.ToJsonString()));
+    void CheckVectors(JsonNode candidate)
+    {
+        var rows=Arr(candidate,"vectors");
+        Need(rows.Length==16,"Vector roster.");
+        int index=0;
+        foreach(var seed in seeds)
+        foreach(var start in starts)
+        {
+            var row=rows[index++];
+            Need(S(row,"seed")==Hex(seed) && S(row,"startCounter")==Hex(start) &&
+                S(row,"startCheckpoint")==Checkpoint(seed,start) && S(row,"endCheckpoint")==Checkpoint(seed,start+5),"Checkpoint identity.");
+            var words=Arr(row,"words");var units=Arr(row,"unitBits");
+            Need(words.Length==5 && units.Length==5,"Vector length.");
+            for(ulong i=0;i<5;i++)
+            {
+                ulong raw=Raw(seed,start+i);
+                double unit=(raw>>11)/9007199254740992d;
+                Need(words[(int)i].GetValue<string>()==Hex(raw) &&
+                    units[(int)i].GetValue<string>()==Hex(unchecked((ulong)BitConverter.DoubleToInt64Bits(unit))),"Independent stream and unit bits.");
+            }
+            if(start==0 && protocol["historicalVectors"]!.AsObject().TryGetPropertyValue(Hex(seed),out var prior))
+                Need(JsonNode.DeepEquals(row["words"],prior),"Historical vector.");
+        }
+        Need(markers.Contains("MATH-RS534-RNG-VECTORS|vectors=16|rawWords=80|unitWords=80|historicalVectors=3|sha256="+RowsDigest(candidate,"vectors")+"|PASS",StringComparer.Ordinal),"Vector digest.");
+    }
+    CheckVectors(r);
+    void CheckRanges(JsonNode candidate)
+    {
+        var bounded=Arr(candidate,"boundedCases");var signed=Arr(candidate,"signedCases");
+        Need(bounded.Length==32 && signed.Length==16,"Range roster.");
+        int index=0;
+        foreach(var seed in seeds)
+        foreach(var bound in bounds)
+        foreach(var budget in budgets)
+        {
+            var row=bounded[index++];var expected=Range(seed,bound,budget);
+            Need(S(row,"seed")==Hex(seed) && S(row,"startCounter")==Hex(1) && S(row,"bound")==Hex(bound) &&
+                I(row,"budget")==budget && row["consumed"]!.GetValue<ulong>()==expected.Consumed &&
+                (string?)row["result"]==(expected.Value is ulong value?Hex(value):null) &&
+                S(row,"endCheckpoint")==Checkpoint(seed,1+expected.Consumed),"Independent bounded result.");
+        }
+        index=0;
+        var signedRanges=protocol["signedRanges"]!.AsArray();
+        Need(signedRanges.Count==4,"Signed range protocol.");
+        foreach(var seed in seeds)
+        foreach(var pair in signedRanges)
+        {
+            var lower=long.Parse(pair![0]!.GetValue<string>(),System.Globalization.CultureInfo.InvariantCulture);
+            var upper=long.Parse(pair[1]!.GetValue<string>(),System.Globalization.CultureInfo.InvariantCulture);
+            var row=signed[index++];var expected=Range(seed,(UInt128)((Int128)upper-lower+1),4);
+            var result=expected.Value is ulong value?((long)((Int128)lower+value)).ToString(System.Globalization.CultureInfo.InvariantCulture):null;
+            Need(S(row,"seed")==Hex(seed) && S(row,"startCounter")==Hex(1) &&
+                S(row,"lower")==pair[0]!.GetValue<string>() && S(row,"upper")==pair[1]!.GetValue<string>() &&
+                I(row,"budget")==4 && row["consumed"]!.GetValue<ulong>()==expected.Consumed &&
+                (string?)row["result"]==result && S(row,"endCheckpoint")==Checkpoint(seed,1+expected.Consumed),"Independent signed result.");
+        }
+        Need(markers.Contains("MATH-RS534-RNG-RANGES|boundedCases=32|signedCases=16|boundedSha256="+RowsDigest(candidate,"boundedCases")+
+            "|signedSha256="+RowsDigest(candidate,"signedCases")+"|PASS",StringComparer.Ordinal),"Range digests.");
+    }
+    CheckRanges(r);
+    void CheckRefusals(JsonNode candidate)
+    {
+        var rows=Arr(candidate,"refusals");
+        Need(rows.Length==10 && rows.Select(x=>S(x,"name")).Distinct(StringComparer.Ordinal).Count()==10,"Refusal roster.");
+        foreach(var row in rows)
+        {
+            var name=S(row,"name");
+            Need(markers.Contains("MATH-RS534-RNG-REFUSAL|case="+name+"|type="+S(row,"type")+"|parameter="+((string?)row["parameter"]??"none")+"|PASS",StringComparer.Ordinal),"Refusal marker.");
+            string? expected=name switch
+            {
+                "zero-bound" or "zero-budget" or "reversed-range" or "signed-zero-budget"=>Checkpoint(42,0),
+                "exhausted-word" or "exhausted-unit"=>Checkpoint(42,ulong.MaxValue),
+                _=>null
+            };
+            Need((string?)row["checkpoint"]==expected,"Refusal checkpoint.");
+        }
+        Need(markers.Count(x=>x.StartsWith("MATH-RS534-NEGATIVE|",StringComparison.Ordinal))==4,"Historical corruption controls.");
+    }
+    CheckRefusals(r);
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS535 negative control accepted.");
+    }
+    var wrong=r.DeepClone();wrong["inputHashes"]!["global.json"]=new string('0',64);Reject(()=>CheckInputs(wrong));
+    wrong=r.DeepClone();wrong["binaryHashes"]![assemblies[0]]=new string('0',64);Reject(()=>CheckBinaries(wrong));
+    wrong=r.DeepClone();wrong["testRoster"]![0]="substituted";Reject(()=>CheckTests(wrong));
+    wrong=r.DeepClone();wrong["vectors"]![0]!["words"]![0]="0000000000000000";Reject(()=>CheckVectors(wrong));
+    wrong=r.DeepClone();wrong["vectors"]![0]!["endCheckpoint"]="substituted";Reject(()=>CheckVectors(wrong));
+    wrong=r.DeepClone();wrong["boundedCases"]![0]!["result"]="ffffffffffffffff";Reject(()=>CheckRanges(wrong));
+    wrong=r.DeepClone();wrong["refusals"]![0]!["type"]="FormatException";Reject(()=>CheckRefusals(wrong));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS535-RETAINED-SPLITMIX64-BASELINE|inputs=46|binaryIdentities=3|focusedPassed=73|classes=5|vectors=16|rawWords=80|unitWords=80|boundedCases=32|signedCases=16|typedRefusals=10|historicalNegativeControls=4|negativeControls=8|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
