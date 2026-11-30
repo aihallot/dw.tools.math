@@ -89,17 +89,22 @@ public sealed class FiniteMatrix64
         if (operations > MaximumScalarProducts)
             throw new ArgumentOutOfRangeException(nameof(other), "Matrix multiplication work budget exceeded.");
         var result = new double[checked(Rows * other.Columns)];
+        var left = _values.AsSpan();
+        var right = other._values.AsSpan();
         for (var row = 0; row < Rows; row++)
+        {
+            var leftRow = left.Slice(row * Columns, Columns);
             for (var column = 0; column < other.Columns; column++)
             {
                 var sum = 0d;
                 for (var k = 0; k < Columns; k++)
                 {
-                    var term = RequireFinite(At(row, k) * other.At(k, column));
+                    var term = RequireFinite(leftRow[k] * right[k * other.Columns + column]);
                     sum = RequireFinite(sum + term);
                 }
                 result[row * other.Columns + column] = sum;
             }
+        }
         return Create(Rows, other.Columns, result);
     }
 
@@ -109,11 +114,14 @@ public sealed class FiniteMatrix64
         if (Columns != vector.Length)
             throw new ArgumentException("Matrix-vector multiplication requires a compatible vector length.", nameof(vector));
         var result = new double[Rows];
+        var left = _values.AsSpan();
+        var right = vector.AsReadOnlySpan();
         for (var row = 0; row < Rows; row++)
         {
+            var leftRow = left.Slice(row * Columns, Columns);
             var sum = 0d;
             for (var k = 0; k < Columns; k++)
-                sum = RequireFinite(sum + RequireFinite(At(row, k) * vector.At(k)));
+                sum = RequireFinite(sum + RequireFinite(leftRow[k] * right[k]));
             result[row] = sum;
         }
         return FiniteVector64.Create(result);
@@ -153,6 +161,8 @@ public sealed class FiniteVector64
         return new(copy);
     }
 
+    internal ReadOnlySpan<double> AsReadOnlySpan() => _values.AsSpan();
+
     public double At(int index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -167,9 +177,11 @@ public sealed class FiniteVector64
         if (other.Length != Length)
             throw new ArgumentException("Dot product requires equal lengths.", nameof(other));
         var result = 0d;
-        for (var i = 0; i < Length; i++)
+        var left = _values.AsSpan();
+        var right = other._values.AsSpan();
+        for (var i = 0; i < left.Length; i++)
             result = FiniteMatrix64.RequireFinite(result +
-                FiniteMatrix64.RequireFinite(At(i) * other.At(i)));
+                FiniteMatrix64.RequireFinite(left[i] * right[i]));
         return result;
     }
 }

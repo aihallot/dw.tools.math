@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.267",
+  "plan_version": "0.1.268",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11694,7 +11694,13 @@
         "docs/engineering/m12-moments-merge-evidence-rs512.json",
         "docs/planning/decisions/m12-streaming-moments-merge-verification-rs513.md",
         "docs/planning/decisions/m12-contiguous-numerical-access-experiment-rs514.md",
-        "docs/engineering/ProbeM12ContiguousNumericalAccess.cs"
+        "docs/engineering/ProbeM12ContiguousNumericalAccess.cs",
+        "docs/engineering/m12-contiguous-access-evidence-rs514.json",
+        "docs/planning/decisions/m12-contiguous-numerical-access-verification-rs515.md",
+        "docs/planning/decisions/m12-contiguous-numerical-access-integration-rs516.md",
+        "docs/engineering/ProbeM12IntegratedContiguousAccess.cs",
+        "src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "tests/projects/dw.tools.math.numerics.tests/M12ContiguousNumericalAccessIntegrationTests.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11715,7 +11721,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-generic-math-kernel-experiment",
         "dotnet run --file docs/engineering/ProbeM12MomentsMerge.cs -- --check-moments-merge",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-moments-merge-experiment",
-        "dotnet run --file docs/engineering/ProbeM12ContiguousNumericalAccess.cs -- --check-contiguous-access"
+        "dotnet run --file docs/engineering/ProbeM12ContiguousNumericalAccess.cs -- --check-contiguous-access",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-contiguous-access-experiment",
+        "dotnet run --file docs/engineering/ProbeM12IntegratedContiguousAccess.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11753,8 +11761,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS513 independently verified the bounded streaming moments merge rejection; RS514 evaluates direct contiguous numerical access without production mutation.",
-      "refinement": "Preserve the exact quantile source delta, rejected candidates and scalar order. Isolate read-only span access in dot, matrix-vector and matrix-product kernels, retaining shape/work bounds and per-intermediate finite checks. Reuse 168 independent bit/refusal cases and six numerical workloads with 252 paired observations. Output allocation reduction and elementwise SIMD remain separate hypotheses."
+      "readiness": "RED done; GREEN in progress. RS515 independently verified contiguous numerical access eligibility. RS516 integrates exactly the four qualified patches and qualifies the fresh binary without changing the existing arithmetic or allocation contracts.",
+      "refinement": "Preserve the exact quantile source delta and unchanged scalar operation order, immutable storage, shape/work budgets and finite checks. Qualify 21 focused persistent tests, 168 reused bit/refusal cases and existing numerical and quantile controls on an audited isolated build. Output allocation reduction and elementwise SIMD remain separate hypotheses."
     },
     {
       "id": "M12-W02-C03",
