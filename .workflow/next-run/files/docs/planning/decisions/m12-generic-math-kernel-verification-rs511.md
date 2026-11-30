@@ -1,0 +1,7 @@
+# M12 — Retained ordered Generic Math kernel verification (RS511)
+
+[RS510](https://github.com/aihallot/dw.tools.math/commit/85d7f52e3f67e3f5a8dbe4da80558b0b6fe95d06) succeeded first-pass. Both isolated builds passed 168 bit/refusal cases (39 arithmetic refusals) with identical corpus digests. The target median paired latency ratio is 0.903307392996109, with 16512 bytes allocated in each variant. The four other changed workloads satisfy the median non-regression gates; unchanged matrix addition is diagnostic. No material target gain was observed. The candidate is ineligible under the predeclared thresholds, pending independent verification.
+
+RS511 independently checks the original and integrated reference reports, 44 reconciled source inputs (exactly one previously admitted exact-quantile delta), both isolated numerical source variants and their exact four patches, ten binary identities and consumer copies, corpus and benchmark mode, and 252 retained raw observations. Recompute all comparisons and decision flags, excluding matrix addition only from the predeclared admission gate. Negative controls refuse altered timings and flipped eligibility.
+
+After successful verification, record the bounded Generic Math candidate rejection without claiming Generic Math is universally unsuitable. Preserve scalar order and current production implementation; proceed separately to streaming moments merging, contiguous access and elementwise SIMD. No rebuild, replay, production change, new API or publication.
