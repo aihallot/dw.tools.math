@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-integrated-exact-quantiles"]){CheckIntegratedExactQuantiles();return;}
 if (args is ["--check-exact-quantile-selection-experiment"]){CheckExactQuantileSelectionExperiment();return;}
 if (args is ["--check-grouped-quantile-experiment"]){CheckGroupedQuantileExperiment();return;}
 if (args is ["--check-quantile-selection-experiment"]){CheckQuantileSelectionExperiment();return;}
@@ -1411,4 +1412,155 @@ static void CheckExactQuantileSelectionExperiment()
     flipped["eligible"]=false;
     Reject(()=>CheckPairs(flipped,ledger,plan,exactQuantileExperiment:true),"altered-eligibility","MATH-RS507");
     Console.WriteLine("MATH-RS507-RETAINED-EXACT-QUANTILE-SELECTION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=672|oracleControlsPerBuild=11|negativeControls=2|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckIntegratedExactQuantiles()
+{
+    var ledger=Read("docs/engineering/m12-integrated-exact-quantile-evidence-rs508.json");
+    Need(S(ledger,"sourceResultCommit")=="9a2c9089bfd283a300b08e8227dfe1768e55fed5" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS508/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs508-integrated-exact-quantiles" && I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-exact-quantile-integration-94c2ea5456c4" &&
+        S(ledger,"reportSha256")=="29ae64aa0f8f84f714a35c496b19d4565caec32e6a2dd37bb936f1f4606cb04e" &&
+        I(ledger,"reportBytes")==10342 && I(ledger,"historicalInputs")==44 && I(ledger,"historicalTestInputs")==19 &&
+        I(ledger,"newTestFiles")==1 && I(ledger,"focusedPassed")==12 && I(ledger,"oracleCases")==672 && I(ledger,"oracleControls")==11 &&
+        S(ledger,"sourceSha256")=="d1a728cdcdb874c99f2220af658fa4fe50b0752944bd7223fea8f2bf0016073e" &&
+        S(ledger,"sourceSha256")==S(ledger,"candidateSourceSha256") &&
+        S(ledger,"statisticsSha256")=="d868ce2128415801d25269bf2d0948e112902f0abfa19a5d248e66cb17b2437c" &&
+        S(ledger,"trxSha256")=="1ead50207b52c770f01257517157dfb5ab28ad6ede9400cdfe33caf4de8ec141" &&
+        !B(ledger,"publication"),"Pinned integration receipt.");
+    CheckReceipt(ledger,"RS508","MATH-RS508-",1,0,0);
+    var receipt=Read(S(ledger,"reportPath"));
+    Need(!B(receipt,"correctionMode") && I(receipt["priorInvocationFailures"]!,"count")==0 &&
+        Arr(receipt["progress"]!,"transitions").Length==0,"First-pass integration lineage.");
+    const string product="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string tool="tools/dw.tools.math.benchmarks";
+    const string program=tool+"/Program.cs";
+    const string fixture="docs/engineering/fixtures/M12ExactQuantileCorpus.cs";
+    const string testRoot="tests/projects/dw.tools.math.statistics.tests";
+    const string testPath=testRoot+"/M12ExactQuantileSelectionIntegrationTests.cs";
+    const string originalRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    const string snapshotRoot="build/artifacts/m12-rs440-f592afe88f61";
+    const string experimentRoot="build/artifacts/m12-exact-quantile-selection-cf6625a509cf";
+    const string oracle="MATH-RS506-EXACT-CORPUS|cases=672|controls=11|sha256=1af9a60fda4a99a77bf079ed265ce9a66d2a178784a85d5f0e132305a9878a56|PASS";
+    var root=S(ledger,"workspace");
+    var integrationPath=Under(root,"integration-report.json");
+    var bytes=File.ReadAllBytes(integrationPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained integration report identity.");
+    var integration=Read(integrationPath);
+    var experimentPath=Under(experimentRoot,"comparison-report.json");
+    Need(Hash(experimentPath)=="91da02a87d7309eb72f3437d342ccabfd8bdc2b2d9030d4f2567d7f69562de46" &&
+        Hash(experimentPath)==S(integration,"experimentReportSha256"),"Verified comparison report.");
+    var experiment=Read(experimentPath);
+    var historicalPath=Under(originalRoot,"measurement-report.json");
+    Need(Hash(historicalPath)=="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf" &&
+        Hash(historicalPath)==S(experiment,"sourceReferenceSha256"),"Historical graph report.");
+    Need(S(integration,"sourceCommit")=="8a5eadb55a0786bfa65b4ac8256fa9896b0f4adb" &&
+        S(integration,"sdk")=="11.0.100" && S(integration,"tfm")=="net11.0" && S(integration,"configuration")=="Release" &&
+        B(integration,"lockedRestore") && B(integration,"auditEnabled") && !B(integration,"publication") &&
+        B(experiment,"eligible") && !B(experiment,"productionChanged") && !B(experiment,"publication") &&
+        S(integration,"currentSourceSha256")==S(ledger,"sourceSha256") &&
+        S(integration,"candidateSourceSha256")==S(experiment,"candidateSourceSha256") &&
+        S(integration,"currentSourceSha256")==S(integration,"candidateSourceSha256") &&
+        S(integration,"experimentProgramSha256")==S(experiment,"experimentProgramSha256") &&
+        S(integration,"fixtureSha256")==S(experiment,"fixtureSha256") &&
+        Hash(fixture)==S(integration,"fixtureSha256") &&
+        Hash("docs/engineering/ProbeM12ExactQuantileSelection.cs")==S(experiment,"driverSha256") &&
+        Hash("docs/planning/decisions/m12-exact-quantile-selection-experiment-rs506.md")==S(experiment,"protocolSha256") &&
+        I(integration,"focusedTests")==12 && I(integration,"oracleCases")==672 && I(integration,"oracleControls")==11 &&
+        S(integration,"oracle")==oracle && S(experiment["oracles"]!,"baseline")==oracle && S(experiment["oracles"]!,"candidate")==oracle &&
+        S(integration,"legacyOracle").Contains("MATH-QUANTILE-SELFTEST|workloads=9|signedZeroFixtures=4|refusalControls=11|enumerationControls=3|negativeControls=2|PASS",StringComparison.Ordinal),
+        "Integrated scope and qualified oracle identity.");
+    var historical=Read(historicalPath)["inputHashes"]!.AsObject();
+    Need(JsonNode.DeepEquals(historical,experiment["inputHashes"]) && historical.Count==44 &&
+        historical.ContainsKey(product) && historical.ContainsKey(program),"Exact historical source roster.");
+    var snapshotPath=Under(snapshotRoot,"source-snapshot.json");
+    Need(Hash(snapshotPath)=="6b12fb91c37494d9185ed2074e85ad0b6cf5ab19343de4870b277284d202f40e","Historical test snapshot.");
+    var tests=Read(snapshotPath)["inputs"]!.AsObject().Where(x=>x.Key.StartsWith(testRoot+"/",StringComparison.Ordinal))
+        .ToDictionary(x=>x.Key,x=>x.Value!.GetValue<string>(),StringComparer.Ordinal);
+    Need(tests.Count==19 && !tests.ContainsKey(testPath),"Pinned test roster.");
+    var current=integration["currentInputHashes"]!.AsObject();
+    void CheckRoster(JsonObject candidate)
+    {
+        Need(candidate.Count==64 && candidate.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal)
+            .SetEquals(historical.Select(x=>x.Key).Concat(tests.Keys).Append(testPath)),"Current 64-input roster.");
+        foreach(var (path,digest) in historical)
+            Need(S(candidate,path)==(path==product?S(ledger,"sourceSha256"):digest!.GetValue<string>()),"Exact admitted source delta "+path);
+        foreach(var (path,digest) in tests)
+            Need(S(candidate,path)==digest,"Unchanged historical test input "+path);
+    }
+    CheckRoster(current);
+    foreach(var (path,digest) in historical)
+        Need(Hash(Under(originalRoot,path))==digest!.GetValue<string>(),"Retained original input "+path);
+    foreach(var (path,digest) in tests)
+        Need(Hash(Under(snapshotRoot,path))==digest,"Retained historical test input "+path);
+    foreach(var (path,digest) in current)
+    {
+        var expected=digest!.GetValue<string>();
+        Need(Hash(Under(".",path))==expected,"Current repository input "+path);
+        Need(Hash(Under(root,path))==(path==program?S(integration,"experimentProgramSha256"):expected),"Integrated isolated input "+path);
+    }
+    Need(Hash(Under(experimentRoot,"baseline/"+product))==S(experiment,"baselineSourceSha256") &&
+        Hash(Under(experimentRoot,"candidate/"+product))==S(ledger,"candidateSourceSha256") &&
+        S(experiment,"baselineSourceSha256")==S(historical,product) &&
+        S(experiment,"baselineSourceSha256")!=S(ledger,"sourceSha256"),"Exact qualified method source lineage.");
+    foreach(var workspace in new[]{".",root})
+    {
+        var roster=Directory.EnumerateFiles(Under(workspace,testRoot),"*",SearchOption.AllDirectories)
+            .Where(x=>x.EndsWith(".cs",StringComparison.Ordinal)||x.EndsWith(".csproj",StringComparison.Ordinal)||Path.GetFileName(x)=="packages.lock.json")
+            .Select(x=>Path.GetRelativePath(workspace,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal);
+        Need(roster.SetEquals(tests.Keys.Append(testPath)),"Complete test file roster "+workspace);
+    }
+    Need(Hash(Under(root,tool+"/M12ExactQuantileCorpus.cs"))==S(integration,"fixtureSha256") &&
+        Hash(Under(experimentRoot,"candidate/"+program))==S(integration,"experimentProgramSha256") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated benchmark inputs.");
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"];
+    string Built(string workspace,string name,string file)=>Under(workspace,"build/artifacts/bin/"+name+"/Release/net11.0/"+file+".dll");
+    foreach(var variant in new[]{"baseline","candidate"})
+    {
+        var binary=experiment["binaryHashes"]![variant]!.AsObject();
+        Need(binary.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Retained variant assembly roster.");
+        foreach(var name in assemblies)
+            Need(Hash(Built(Under(experimentRoot,variant),name,name))==S(binary,name) &&
+                Hash(Built(Under(experimentRoot,variant),"dw.tools.math.benchmarks",name))==S(binary,name),"Retained variant assembly "+variant+"/"+name);
+    }
+    var fresh=integration["binaryHashes"]!.AsObject();
+    Need(fresh.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies.Append("dw.tools.math.statistics.tests")) &&
+        S(fresh,"dw.tools.math.statistics")==S(ledger,"statisticsSha256"),"Fresh assembly identity roster.");
+    foreach(var name in assemblies.Append("dw.tools.math.statistics.tests"))
+        Need(Hash(Built(root,name,name))==S(fresh,name),"Fresh producer "+name);
+    foreach(var name in assemblies)
+        Need(Hash(Built(root,"dw.tools.math.benchmarks",name))==S(fresh,name),"Fresh benchmark consumer "+name);
+    foreach(var name in new[]{"dw.quantities","dw.tools.math.statistics"})
+        Need(Hash(Built(root,"dw.tools.math.statistics.tests",name))==S(fresh,name),"Fresh test consumer "+name);
+    var trxPath=Under(root,"test-results/focused.trx");
+    Need(Hash(trxPath)==S(ledger,"trxSha256") && S(integration,"trxSha256")==S(ledger,"trxSha256"),"TRX identity.");
+    var trx=Xml(trxPath);
+    var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+    var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+        x=>(string)x.Attribute("id")!,x=>x.Elements().Single(e=>e.Name.LocalName=="TestMethod"),StringComparer.OrdinalIgnoreCase);
+    var outcomes=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+    var tested=outcomes.Select(x=>definitions[(string)x.Attribute("testId")!]).ToArray();
+    var expectedMethods=new Dictionary<string,string[]>(StringComparer.Ordinal)
+    {
+        ["M11LargerSampleQuantilesTests"]=["FiniteLargeSampleAndLegacyBoundaryUseTheSameConventions","ExactSeparateCeilingAndRationalInterpolationRemainExact",
+            "InvalidBudgetsDoNotEnumerateAndExcessConsumesOnlyOneExtra","TiesEndpointsAndExtremeRefusalsPreserveHistoricalSemantics"],
+        ["M11LargerSampleQuantilesVerificationTests"]=["RepeatedNonuniformSampleAgreesWithHandDerivedQuartiles","ExactNonDyadicProbabilitiesRetainRationalResults",
+            "ExactInterpolationRefusesOversizedDeltaButEndpointsAndRankRemainUsable","EnumerationDisposesAfterSuccessAndBudgetRefusal"],
+        ["M12ExactQuantileSelectionIntegrationTests"]=["ThresholdAndAdjacentRanksMatchExactClosedForm","WideOperandsAndRepeatedRanksRemainCanonical",
+            "LargeSelectionKeepsEndpointAndIntermediateRefusalSemantics","SelectionConsumesAndDisposesOnlyTheDeclaredSample"]
+    };
+    Need((int?)counters.Attribute("total")==12 && (int?)counters.Attribute("executed")==12 &&
+        (int?)counters.Attribute("passed")==12 && (int?)counters.Attribute("failed")==0 &&
+        outcomes.Length==12 && outcomes.All(x=>(string?)x.Attribute("outcome")=="Passed") &&
+        tested.Select(x=>((string)x.Attribute("className")!).Split('.').Last()+"."+((string)x.Attribute("name")!))
+            .ToHashSet(StringComparer.Ordinal).SetEquals(expectedMethods.SelectMany(x=>x.Value.Select(name=>x.Key+"."+name))),
+        "Independent exact twelve-test roster.");
+    var altered=current.DeepClone().AsObject();
+    altered[product]=S(experiment,"baselineSourceSha256");
+    Reject(()=>CheckRoster(altered),"altered-source-delta","MATH-RS509");
+    var changed=bytes.ToArray();
+    changed[0]^=1;
+    Reject(()=>Need(Digest(changed)==S(ledger,"reportSha256"),"Altered integration report digest."),"altered-report-digest","MATH-RS509");
+    Console.WriteLine("MATH-RS509-RETAINED-EXACT-QUANTILE-INTEGRATION|historicalInputs=44|historicalTestInputs=19|currentInputs=64|exactSourceDelta=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=12|oracleCases=672|oracleControls=11|negativeControls=2|rebuild=false|productionChanged=false|publication=false|PASS");
 }
