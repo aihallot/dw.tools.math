@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.274",
+  "plan_version": "0.1.275",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11612,7 +11612,7 @@
       "title": "Numerical and statistical kernels",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W02-C01"
       ],
@@ -11760,15 +11760,19 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-kernels",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-kernel-compatibility"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS528/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W02-C02-T1",
           "title": "Numerical and statistical kernels",
           "behavior": "Measure selection vs sorting for isolated/multiple quantiles, contiguous storage, Span, Generic Math, SIMD/TensorPrimitives, moments merging; choose scalar reference paths and preserve conventions.",
           "test_case": "Test exact/approximate parity, signed zero, NaN/refusal, cancellation and floating order policies across representative sizes; compare throughput and allocation to baseline.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS528/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W02-C02-T1-R",
@@ -11792,13 +11796,15 @@
               "id": "M12-W02-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS528/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS526 and RS527 establish independent combined kernel and scoped API/Discovery verification. RS528 targets native Verification, task and C02 completion. Canonical lifecycle reconciliation follows the durable receipt; C03 IR, codecs and language modernization remains separate.",
+      "readiness": "C02 completed by durable RS528: eight measured hypotheses, three verified integrations, four rejections and one design-only result. The combined 37 focused tests, four corpus identities and 577 scoped surface entries are qualified; all lifecycle levels are reconciled. No global performance or publication claim.",
       "refinement": "Eight measured dispositions, three admitted source deltas, 76 combined inputs, 37 passing focused tests, 2416 corpus cases, seven binary identities, 41 exported types and 577 surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, global performance or publication claim."
     },
     {
@@ -11839,7 +11845,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -11875,7 +11883,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS529 reconciles C02 closure and targets native C03 RED readiness. Begin with a current-source math-ir/1 canonical byte, hash and refusal baseline; canonical C03 lifecycle remains planned until readiness is delivered. No candidate is admitted.",
+      "refinement": "Reuse IrModel, IrCanonicalJsonCodec, IrCanonicalJsonGuard, IrCanonicalHashes and existing IR boundary tests. First pin exact canonical bytes and semantic/presentation digests, signed-zero and finite IEEE bits, exact rational and scope identity, malformed and oversized input refusals. Separately qualify codecs and SplitMix64 vectors/checkpoints, then probe stable SDK11/C#15 language and BCL features in isolated projects; admit only measured or explicitly justified compatible changes."
     },
     {
       "id": "M12-W02-C04",
