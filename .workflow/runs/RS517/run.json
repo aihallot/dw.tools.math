@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS517",
+  "title": "Independently verify retained contiguous numerical access integration",
+  "state": "prepared",
+  "commitMessage": "test: verify retained contiguous numerical access integration",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS516 and independently verify both admitted source deltas and retained focused tests.",
+    "value": "Verify 55 current inputs, ten historical variant and six fresh assembly identities, 21 focused tests and 168 oracle outcomes; three negative controls without replay.",
+    "debtChanges": [
+      "Reconcile the new evidence references and both source deltas in the next controlled experiment.",
+      "Output allocation reduction and elementwise SIMD remain separate hypotheses."
+    ],
+    "nextAction": "Reconcile independently verified contiguous integration and measure isolated output allocation reduction.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-integrated-contiguous-access-evidence-rs516.json",
+    "docs/planning/decisions/m12-contiguous-numerical-access-integration-verification-rs517.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs517-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs517-retained-contiguous-access-integration",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-integrated-contiguous-access"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
