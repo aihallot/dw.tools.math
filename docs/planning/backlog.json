@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.272",
+  "plan_version": "0.1.273",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11718,7 +11718,9 @@
         "docs/engineering/fixtures/M12ElementwiseSimdCorpus.cs",
         "docs/engineering/m12-elementwise-simd-evidence-rs522.json",
         "docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md",
-        "docs/planning/decisions/m12-kernels-green-closure-rs524.md"
+        "docs/planning/decisions/m12-kernels-green-closure-rs524.md",
+        "docs/planning/decisions/m12-integrated-kernels-verification-rs525.md",
+        "docs/engineering/ProbeM12IntegratedKernelsVerification.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11748,7 +11750,8 @@
         "dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-output-allocation",
         "dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment",
+        "dotnet run --file docs/engineering/ProbeM12IntegratedKernelsVerification.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11773,21 +11776,23 @@
               "id": "M12-W02-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS524/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "RS523 independently verified the final elementwise SIMD rejection. RS524 targets native GREEN completion and verification readiness; canonical lifecycle reconciliation follows the durable receipt.",
-      "refinement": "Eight measured hypotheses have bounded dispositions: three independently verified integrations, four rejected candidates and one grouped-query design-only result. Preserve scalar ordered reductions, existing public APIs and all numerical contracts. Reordered SIMD/TensorPrimitives reductions are outside the ordered contract; retain scalar production paths and historical evidence. Final integrated compatibility and Discovery verification remains separate."
+      "readiness": "RED and GREEN done; Verification in progress. RS525 qualifies the combined current Statistics and Numerics graph, focused contracts and existing corpus identities. Scoped API and Discovery verification remains separate.",
+      "refinement": "Preserve the eight measured dispositions, three admitted source deltas and scalar order. Reconcile 76 current input identities, qualify 37 focused tests, four existing corpora, three legacy self-tests and seven fresh binary identities on one isolated locked audited net11 graph. No timing replay or new API."
     },
     {
       "id": "M12-W02-C03",
