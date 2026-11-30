@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.264",
+  "plan_version": "0.1.265",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11680,7 +11680,12 @@
         "docs/planning/decisions/m12-exact-quantile-selection-integration-rs508.md",
         "docs/engineering/ProbeM12IntegratedExactQuantiles.cs",
         "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
-        "tests/projects/dw.tools.math.statistics.tests/M12ExactQuantileSelectionIntegrationTests.cs"
+        "tests/projects/dw.tools.math.statistics.tests/M12ExactQuantileSelectionIntegrationTests.cs",
+        "docs/engineering/m12-integrated-exact-quantile-evidence-rs508.json",
+        "docs/planning/decisions/m12-exact-quantile-selection-integration-verification-rs509.md",
+        "docs/planning/decisions/m12-generic-math-kernel-experiment-rs510.md",
+        "docs/engineering/ProbeM12GenericMathKernel.cs",
+        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11695,7 +11700,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-grouped-quantile-experiment",
         "dotnet run --file docs/engineering/ProbeM12ExactQuantileSelection.cs -- --check-exact-quantile-selection",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-exact-quantile-selection-experiment",
-        "dotnet run --file docs/engineering/ProbeM12IntegratedExactQuantiles.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12IntegratedExactQuantiles.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-exact-quantiles",
+        "dotnet run --file docs/engineering/ProbeM12GenericMathKernel.cs -- --check-generic-math-kernel"
       ],
       "evidence": [],
       "tasks": [
@@ -11733,8 +11740,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS507 independently verified exact rational selection eligibility. RS508 integrates only the qualified exact method and checks the fresh binary; finite selection and grouped API dispositions remain unchanged.",
-      "refinement": "Preserve the exact retained candidate, unchanged finite binary64 method, bit-budget and enumeration semantics. Qualify a fresh isolated audited build with the 672-case corpus, eleven boundary controls, existing quantile self-tests and twelve targeted persistent tests. Historical experiments remain pinned to their prior graph; generic math, moments and numerical alternatives remain open."
+      "readiness": "RED done; GREEN in progress. RS509 independently verified the integrated exact rational quantile method; RS510 evaluates a separate ordered Generic Math binary64 accumulation helper without production mutation.",
+      "refinement": "Preserve the admitted exact quantile source delta and historical graph evidence. Compare one shared static generic multiply-accumulate helper with the existing scalar ordered binary64 kernels on six workloads, with 168 independent bit/refusal cases per build and existing numerical controls. Preserve index access, allocation, finite checks and scalar order; no SIMD, new numeric type or API is admitted."
     },
     {
       "id": "M12-W02-C03",
