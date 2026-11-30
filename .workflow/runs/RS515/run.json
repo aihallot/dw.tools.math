@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS515",
+  "title": "Independently verify retained contiguous numerical access evidence",
+  "state": "prepared",
+  "commitMessage": "test: verify retained contiguous numerical access eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS514 and independently verify the measured contiguous-access candidate eligibility.",
+    "value": "Recompute 252 timing/allocation observations across six workloads; authenticate 44 inputs, ten variant binary identities, four exact source patches, 168 reused oracle outcomes and two negative controls.",
+    "debtChanges": [
+      "Reconcile evidence references in the next controlled scope update.",
+      "Candidate integration requires a separate bounded run; allocation reduction and elementwise SIMD remain distinct hypotheses."
+    ],
+    "nextAction": "Integrate the exact candidate only after independent verification and targeted production qualification.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-contiguous-access-evidence-rs514.json",
+    "docs/planning/decisions/m12-contiguous-numerical-access-verification-rs515.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs515-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs515-retained-contiguous-access",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-contiguous-access-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
