@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS513",
+  "title": "Independently verify retained streaming moments merge evidence",
+  "state": "prepared",
+  "commitMessage": "test: verify retained streaming moments merge eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS512 and independently verify numerical errors, order sensitivity and bounded merge ineligibility.",
+    "value": "Recompute 252 timing/allocation observations and validate 252 numerical outcomes across 84 integer-reference cases; authenticate 44 inputs, five binary identities and three negative controls.",
+    "debtChanges": [
+      "Reconcile evidence references in the next controlled scope update.",
+      "No public merge or checkpoint change; numerical access and elementwise SIMD remain separate hypotheses."
+    ],
+    "nextAction": "Record independently verified merge rejection and prepare a bounded direct contiguous numerical access experiment.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-moments-merge-evidence-rs512.json",
+    "docs/planning/decisions/m12-streaming-moments-merge-verification-rs513.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs513-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs513-retained-moments-merge",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-moments-merge-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
