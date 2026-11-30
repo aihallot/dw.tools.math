@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.273",
+  "plan_version": "0.1.274",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11720,7 +11720,12 @@
         "docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md",
         "docs/planning/decisions/m12-kernels-green-closure-rs524.md",
         "docs/planning/decisions/m12-integrated-kernels-verification-rs525.md",
-        "docs/engineering/ProbeM12IntegratedKernelsVerification.cs"
+        "docs/engineering/ProbeM12IntegratedKernelsVerification.cs",
+        "docs/engineering/m12-integrated-kernels-evidence-rs525.json",
+        "docs/planning/decisions/m12-integrated-kernels-retained-verification-rs526.md",
+        "docs/planning/decisions/m12-kernel-api-discovery-verification-rs527.md",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-kernels-verification-closure-rs528.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11751,7 +11756,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-output-allocation",
         "dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment",
-        "dotnet run --file docs/engineering/ProbeM12IntegratedKernelsVerification.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12IntegratedKernelsVerification.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-kernels",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-kernel-compatibility"
       ],
       "evidence": [],
       "tasks": [
@@ -11791,8 +11798,8 @@
           ]
         }
       ],
-      "readiness": "RED and GREEN done; Verification in progress. RS525 qualifies the combined current Statistics and Numerics graph, focused contracts and existing corpus identities. Scoped API and Discovery verification remains separate.",
-      "refinement": "Preserve the eight measured dispositions, three admitted source deltas and scalar order. Reconcile 76 current input identities, qualify 37 focused tests, four existing corpora, three legacy self-tests and seven fresh binary identities on one isolated locked audited net11 graph. No timing replay or new API."
+      "readiness": "RS526 and RS527 establish independent combined kernel and scoped API/Discovery verification. RS528 targets native Verification, task and C02 completion. Canonical lifecycle reconciliation follows the durable receipt; C03 IR, codecs and language modernization remains separate.",
+      "refinement": "Eight measured dispositions, three admitted source deltas, 76 combined inputs, 37 passing focused tests, 2416 corpus cases, seven binary identities, 41 exported types and 577 surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, global performance or publication claim."
     },
     {
       "id": "M12-W02-C03",
