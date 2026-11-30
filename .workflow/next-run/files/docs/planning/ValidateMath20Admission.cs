@@ -58,6 +58,66 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-integrated-kernels-verification"])
+{
+    const string pin525="29c08e1edec98e2d791bd06a94a92ff6842dce4c";
+    const string receipt525=".aura/workflow/reports/RS524/attempt-001.json";
+    var report525=Read(receipt525);
+    Exact(AtBaseline(pin525,receipt525),report525,"Immutable RS524 receipt.");
+    Need(S(report525,"runId")=="RS524" && S(report525,"outcome")=="succeeded" &&
+        (int?)report525["attempt"]==1 && S(report525["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report525["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report525["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report525["correctionMode"]==false && report525["boundaryViolations"]!.AsArray().Count==0,"RS524 lineage.");
+    var transitions525=Objects(report525["progress"]!,"transitions").ToArray();
+    Need(transitions525.Length==2 &&
+        transitions525.Any(x=>S(x,"id")=="M12-W02-C02-T1-G" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions525.Any(x=>S(x,"id")=="M12-W02-C02-T1-V" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered GREEN closure.");
+    Need(Objects(report525["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs524-m12-kernels-green-closure") &&
+        (bool?)Read(".workflow/runs/RS524/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS524/preparation-proof.json")["rehearsedValidationCount"]==10,"GREEN closure proof.");
+    var expected525=AtBaseline(pin525,"docs/planning/backlog.json");
+    Need(S(expected525,"plan_version")=="0.1.272","Canonical baseline.");
+    var chunk525=Canonical(expected525).Single(x=>S(x,"id")=="M12-W02-C02");
+    var red525=Canonical(expected525).Single(x=>S(x,"id")=="M12-W02-C02-T1-R");
+    var green525=Canonical(expected525).Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    var verify525=Canonical(expected525).Single(x=>S(x,"id")=="M12-W02-C02-T1-V");
+    Need(S(red525,"status")=="done" && S(green525,"status")=="in_progress" && S(verify525,"status")=="planned" &&
+        green525["evidence"]!.AsArray().Count==0 && verify525["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    green525["status"]="done";
+    green525["evidence"]!.AsArray().Add(JsonValue.Create(receipt525));
+    verify525["status"]="in_progress";
+    foreach(var path525 in new[]{"docs/planning/decisions/m12-integrated-kernels-verification-rs525.md","docs/engineering/ProbeM12IntegratedKernelsVerification.cs"})
+    {
+        Need(File.Exists(path525) && !Objects(chunk525,"files").Any(x=>x.GetValue<string>()==path525),"New verification material "+path525);
+        chunk525["files"]!.AsArray().Add(JsonValue.Create(path525));
+    }
+    const string command525="dotnet run --file docs/engineering/ProbeM12IntegratedKernelsVerification.cs -- --check";
+    Need(!Objects(chunk525,"commands").Any(x=>x.GetValue<string>()==command525),"New verification command.");
+    chunk525["commands"]!.AsArray().Add(JsonValue.Create(command525));
+    chunk525["readiness"]="RED and GREEN done; Verification in progress. RS525 qualifies the combined current Statistics and Numerics graph, focused contracts and existing corpus identities. Scoped API and Discovery verification remains separate.";
+    chunk525["refinement"]="Preserve the eight measured dispositions, three admitted source deltas and scalar order. Reconcile 76 current input identities, qualify 37 focused tests, four existing corpora, three legacy self-tests and seven fresh binary identities on one isolated locked audited net11 graph. No timing replay or new API.";
+    expected525["plan_version"]="0.1.273";
+    Exact(expected525,Read("docs/planning/backlog.json"),"Canonical verification activation only.");
+    var native525=AtBaseline(pin525,".aura/workflow/plan/project.json");
+    var nodes525=Objects(native525,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes525.Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"state")=="done" &&
+        S(nodes525.Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"state")=="done","Native RED and GREEN baseline.");
+    var nativeVerify525=nodes525.Single(x=>S(x,"id")=="M12-W02-C02-T1-V");
+    Need(S(nativeVerify525,"state")=="ready","Native verification baseline.");
+    nativeVerify525["state"]="in-progress";
+    Exact(native525,Read(".aura/workflow/plan/project.json"),"Only verification activation admitted.");
+    foreach(var path525 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "src/projects/dw.tools.math.numerics/NumericalMatrices.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tools/dw.tools.math.benchmarks/packages.lock.json",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12IntegratedExactQuantiles.cs","docs/engineering/ProbeM12IntegratedOutputAllocation.cs",
+        "docs/planning/decisions/m12-kernels-green-closure-rs524.md","docs/engineering/fixtures/M12QuantileSelectionCorpus.cs",
+        "docs/engineering/fixtures/M12ExactQuantileCorpus.cs","docs/engineering/fixtures/M12GenericMathKernelCorpus.cs","docs/engineering/fixtures/M12NumericalOutputOwnershipCorpus.cs"})
+        Need(AtBaselineText(pin525,path525).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path525).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path525);
+    Console.WriteLine("MATH-RS525-KERNELS-VERIFICATION-ACTIVATION|nativeRed=done|nativeGreen=done|nativeVerify=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-kernels-green-closure"])
 {
     const string pin524="2ed79284f0943928626fe3a141a992b8f9dbfdc4";

@@ -2,10 +2,12 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS523",1,"test: verify retained elementwise SIMD candidate ineligibility","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS524",1,"chore: close measured kernels GREEN and ready verification","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M12-W02-C02","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W02-C02-T1","in-progress");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.271"),JsonValue.Create("0.1.272"));
+p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-R","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-G","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.272"),JsonValue.Create("0.1.273"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -15,31 +17,44 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-kernels-green-closure-rs524.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12IntegratedKernelsVerification.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-integrated-kernels-verification-rs525.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02")!;
-    string[] additions=["docs/engineering/m12-elementwise-simd-evidence-rs522.json","docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md","docs/planning/decisions/m12-kernels-green-closure-rs524.md"];
-    const string command="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment";
-    const string readiness="RS523 independently verified the final elementwise SIMD rejection. RS524 targets native GREEN completion and verification readiness; canonical lifecycle reconciliation follows the durable receipt.";
-    const string refinement="Eight measured hypotheses have bounded dispositions: three independently verified integrations, four rejected candidates and one grouped-query design-only result. Preserve scalar ordered reductions, existing public APIs and all numerical contracts. Reordered SIMD/TensorPrimitives reductions are outside the ordered contract; retain scalar production paths and historical evidence. Final integrated compatibility and Discovery verification remains separate.";
-    var target=(string?)doc["plan_version"]=="0.1.272";
-    if(!target && (string?)doc["plan_version"]!="0.1.271")throw new InvalidOperationException("RS524 version.");
+    var task=chunk["tasks"]!.AsArray().Single()!;
+    var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02-T1-G")!;
+    var verify=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02-T1-V")!;
+    string[] additions=["docs/planning/decisions/m12-integrated-kernels-verification-rs525.md","docs/engineering/ProbeM12IntegratedKernelsVerification.cs"];
+    const string receipt=".aura/workflow/reports/RS524/attempt-001.json";
+    const string command="dotnet run --file docs/engineering/ProbeM12IntegratedKernelsVerification.cs -- --check";
+    const string readiness="RED and GREEN done; Verification in progress. RS525 qualifies the combined current Statistics and Numerics graph, focused contracts and existing corpus identities. Scoped API and Discovery verification remains separate.";
+    const string refinement="Preserve the eight measured dispositions, three admitted source deltas and scalar order. Reconcile 76 current input identities, qualify 37 focused tests, four existing corpora, three legacy self-tests and seven fresh binary identities on one isolated locked audited net11 graph. No timing replay or new API.";
+    var target=(string?)doc["plan_version"]=="0.1.273";
+    if(!target && (string?)doc["plan_version"]!="0.1.272")throw new InvalidOperationException("RS525 version.");
     var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var evidence=green["evidence"]!.AsArray();
+    if((string?)green["status"]!=(target?"done":"in_progress") ||
+        (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
+        (string?)verify["status"]!=(target?"in_progress":"planned") || verify["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS525 lifecycle.");
     if(!target)
     {
         if(additions.Any(x=>files.Contains(x,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
-            throw new InvalidOperationException("RS524 baseline references.");
+            throw new InvalidOperationException("RS525 baseline references.");
+        green["status"]="done";
+        green["evidence"]=p.Json.StringArray(new[]{receipt});
+        verify["status"]="in_progress";
         chunk["files"]=p.Json.StringArray(files.Concat(additions).ToArray());
         chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.272";
+        doc["plan_version"]="0.1.273";
     }
     else if(additions.Any(x=>files.Count(y=>y==x)!=1) || commands.Count(x=>x==command)!=1 ||
         (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS524 target mismatch.");
+        throw new InvalidOperationException("RS525 target mismatch.");
 });
 using(var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -56,7 +71,5 @@ using(var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-R","done");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C02-T1-G");
-p.ProjectPlan.TransitionNode("M12-W02-C02-T1-V","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C02-T1-V","ready","in-progress");
 return p.Complete();
