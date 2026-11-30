@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-ir-canonical-baseline"]){CheckIrCanonicalBaseline();return;}
 if (args is ["--check-integrated-kernels"]){CheckIntegratedKernels();return;}
 if (args is ["--check-elementwise-simd-experiment"]){CheckElementwiseSimdExperiment();return;}
 if (args is ["--check-integrated-output-allocation"]){CheckIntegratedOutputAllocation();return;}
@@ -3108,4 +3109,232 @@ if (args is ["--self-test-integrated-kernels"])
     wrongDigest[0]^=1;
     Reject(()=>Need(Digest(wrongDigest)==S(ledger,"reportSha256"),"Altered report digest."),"altered-report-digest","MATH-RS526");
     Console.WriteLine("MATH-RS526-RETAINED-INTEGRATED-KERNELS|historicalInputs=44|historicalTestInputs=29|newTestFiles=3|currentInputs=76|admittedSourceDeltas=3|freshBinaryIdentities=7|statisticsPassed=12|numericsPassed=25|finiteCases=1540|exactCases=672|orderedCases=168|ownershipCases=36|legacySelfTests=3|negativeControls=5|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckIrCanonicalBaseline()
+{
+    var ledger=Read("docs/engineering/m12-ir-canonical-evidence-rs530.json");
+    Need(S(ledger,"sourceResultCommit")=="d6e9977115e2f00b25b34ff89421a965a7a36724" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS530/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs530-ir-canonical-baseline" && I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-ir-canonical-red-6fdf158f6990" && S(ledger,"reportSha256")=="e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e" &&
+        I(ledger,"reportBytes")==17206 && I(ledger,"inputs")==32 && I(ledger,"binaryIdentities")==3 &&
+        I(ledger,"focusedPassed")==26 && I(ledger,"historicalFixtures")==5 && I(ledger,"canonicalCases")==13 &&
+        I(ledger,"typedRefusals")==13 && I(ledger,"negativeControls")==3 && B(ledger,"audit") &&
+        !B(ledger,"measurements") && !B(ledger,"productionChanged") && !B(ledger,"publication"),"Pinned IR baseline receipt.");
+    CheckReceipt(ledger,"RS530","MATH-RS530-",1,0,0);
+    var markers=Arr(ledger,"markers").Select(x=>x.GetValue<string>()).ToArray();
+    Need(markers.Length==30 && markers.All(x=>x.EndsWith("|PASS",StringComparison.Ordinal)) &&
+        markers.Where(x=>x.StartsWith("MATH-RS530-NEGATIVE|",StringComparison.Ordinal)).SequenceEqual(new[]{
+            "MATH-RS530-NEGATIVE|altered-canonical-bytes|PASS",
+            "MATH-RS530-NEGATIVE|altered-semantic-hash|PASS",
+            "MATH-RS530-NEGATIVE|altered-refusal-type|PASS"},StringComparer.Ordinal),"Delivered negative controls.");
+    var receipt=Read(S(ledger,"reportPath"));
+    var transitions=Arr(receipt["progress"]!,"transitions");
+    Need(!B(receipt,"correctionMode") && I(receipt["priorInvocationFailures"]!,"count")==0 &&
+        transitions.Length==3 && transitions.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal)
+        .SetEquals(new[]{"M12-W02-C03","M12-W02-C03-T1","M12-W02-C03-T1-R"}) &&
+        transitions.All(x=>S(x,"beforeState")=="ready" && S(x,"afterState")=="in-progress" && !B(x,"completed")),
+        "C03 RED activation lineage.");
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"baseline-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained report identity.");
+    var report=Read(reportPath);
+    const string sourceCommit="db2085b26fcca8f466c9160f89c439c928e18449";
+    const string sourceRoot="build/artifacts/m12-integrated-kernels-verification-b4075c45489d";
+    const string snapshotRoot="build/artifacts/m12-rs440-f592afe88f61";
+    const string sourceSha="fe31b941567b78b8ba1214d845ba82e71a55dcb3be7315e6be5e0d6752e1c3f5";
+    const string snapshotSha="6b12fb91c37494d9185ed2074e85ad0b6cf5ab19343de4870b277284d202f40e";
+    const string protocolPath="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    const string driverPath="docs/engineering/ProbeM12IrCanonicalBaseline.cs";
+    const string priorPath="docs/engineering/m12-ir-replay-evidence-rs460.json";
+    Need(I(report,"schemaVersion")==1 && S(report,"sourceCommit")==sourceCommit && S(report,"sdk")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" && B(report,"lockedRestore") &&
+        B(report,"auditEnabled") && !B(report,"newMeasurements") && !B(report,"productionChanged") && !B(report,"publication") &&
+        I(report,"focusedTests")==26 && I(report,"historicalFixtures")==5 && I(report,"canonicalCases")==13 &&
+        I(report,"typedRefusals")==13 && I(report,"negativeControls")==3 && S(report,"sourceReferenceSha256")==sourceSha &&
+        S(report,"testSnapshotSha256")==snapshotSha && Hash(protocolPath)==S(report,"protocolSha256") &&
+        Hash(driverPath)==S(report,"driverSha256") && Hash(priorPath)==S(report,"historicalLedgerSha256"),"Retained scope.");
+    var protocol=Read(protocolPath);
+    Need(S(protocol,"sourceCommit")==sourceCommit && S(protocol,"sdk")=="11.0.100" && S(protocol,"tfm")=="net11.0" &&
+        S(protocol,"configuration")=="Release" && I(protocol,"inputCount")==32 && I(protocol,"focusedTests")==26 &&
+        I(protocol,"historicalFixtures")==5 && I(protocol,"literalFixtures")==13 && I(protocol,"typedRefusals")==13 &&
+        I(protocol,"negativeControls")==3 && S(protocol["sourceReference"]!,"workspace")==sourceRoot &&
+        S(protocol["sourceReference"]!,"sha256")==sourceSha && S(protocol["testSnapshot"]!,"workspace")==snapshotRoot &&
+        S(protocol["testSnapshot"]!,"sha256")==snapshotSha,"Protocol scope.");
+    var referencePath=Under(sourceRoot,"verification-report.json");
+    var snapshotPath=Under(snapshotRoot,"source-snapshot.json");
+    Need(Hash(referencePath)==sourceSha && Hash(snapshotPath)==snapshotSha,"Pinned input references.");
+    var reference=Read(referencePath);
+    Need(B(reference,"lockedRestore") && B(reference,"auditEnabled") && !B(reference,"publication") &&
+        S(reference,"sdk")=="11.0.100" && S(reference,"tfm")=="net11.0","Verified combined graph scope.");
+    const string quantities="src/projects/dw.quantities/";
+    const string ir="src/projects/dw.tools.math.ir/";
+    const string tests="tests/projects/dw.tools.math.ir.tests/";
+    string[] roots=["global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"];
+    var current=reference["currentInputHashes"]!.AsObject();
+    var snapshot=Read(snapshotPath)["inputs"]!.AsObject();
+    var expectedInputs=new Dictionary<string,string>(StringComparer.Ordinal);
+    foreach(var (path,node) in current)
+        if(path.StartsWith(quantities,StringComparison.Ordinal) || path.StartsWith(ir,StringComparison.Ordinal) ||
+            roots.Contains(path,StringComparer.Ordinal))
+        {
+            string digest=node!.GetValue<string>();
+            Need(Hash(Under(sourceRoot,path))==digest,"Prior combined source "+path);
+            expectedInputs.Add(path,digest);
+        }
+    Need(expectedInputs.Count==23 && expectedInputs.Keys.Count(x=>x.StartsWith(quantities,StringComparison.Ordinal))==11 &&
+        expectedInputs.Keys.Count(x=>x.StartsWith(ir,StringComparison.Ordinal))==8 && roots.All(expectedInputs.ContainsKey),
+        "Current product graph roster.");
+    foreach(var (path,node) in snapshot.Where(x=>x.Key.StartsWith(tests,StringComparison.Ordinal)))
+    {
+        string digest=node!.GetValue<string>();
+        Need(Hash(Under(snapshotRoot,path))==digest,"Historical test input "+path);
+        expectedInputs.Add(path,digest);
+    }
+    Need(expectedInputs.Count==32 && expectedInputs.Keys.Count(x=>x.StartsWith(tests,StringComparison.Ordinal))==9,"32-input graph.");
+    void CheckInputs(JsonNode candidate)
+    {
+        var roster=candidate["inputHashes"]!.AsObject();
+        Need(roster.Count==32 && roster.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedInputs.Keys),"Exact input roster.");
+        foreach(var (path,digest) in expectedInputs)
+            Need(S(roster,path)==digest && Hash(path)==digest && Hash(Under(root,path))==digest,"Current and isolated input "+path);
+    }
+    CheckInputs(report);
+    foreach(var prefix in new[]{quantities,ir,tests})
+        foreach(var workspace in new[]{".",root})
+        {
+            var files=Directory.EnumerateFiles(Under(workspace,prefix.TrimEnd('/')),"*",SearchOption.AllDirectories)
+                .Where(x=>x.EndsWith(".cs",StringComparison.Ordinal)||x.EndsWith(".csproj",StringComparison.Ordinal)||Path.GetFileName(x)=="packages.lock.json")
+                .Select(x=>Path.GetRelativePath(workspace,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal);
+            Need(files.SetEquals(expectedInputs.Keys.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal))),"Complete input roster "+workspace+"/"+prefix);
+        }
+    Need(File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated build override.");
+    string[] assemblyNames=["dw.quantities","dw.tools.math.ir","dw.tools.math.ir.tests"];
+    string Built(string assembly,string file)=>Under(root,"build/artifacts/bin/"+assembly+"/Release/net11.0/"+file+".dll");
+    void CheckBinaries(JsonNode candidate)
+    {
+        var binaries=candidate["binaryHashes"]!.AsObject();
+        Need(binaries.Count==3 && binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblyNames),"Three binary roster.");
+        foreach(var name in assemblyNames)Need(Hash(Built(name,name))==S(binaries,name),"Producer "+name);
+        foreach(var name in assemblyNames.Take(2))Need(Hash(Built("dw.tools.math.ir.tests",name))==S(binaries,name),"Consumer "+name);
+    }
+    CheckBinaries(report);
+    var trxPath=Under(root,"test-results/focused.trx");
+    Need(Hash(trxPath)==S(report,"trxSha256"),"Retained TRX identity.");
+    var trx=Xml(trxPath);
+    var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+    var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+        x=>(string)x.Attribute("id")!,x=>x.Elements().Single(e=>e.Name.LocalName=="TestMethod"),StringComparer.OrdinalIgnoreCase);
+    var outcomes=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+    var names=outcomes.Select(x=>definitions[(string)x.Attribute("testId")!]).Select(x=>
+        ((string)x.Attribute("className")!).Split('.').Last()+"."+((string)x.Attribute("name")!)).Order(StringComparer.Ordinal).ToArray();
+    var expectedTests=new Dictionary<string,string[]>(StringComparer.Ordinal)
+    {
+        ["M2W01C03Tests"]=["HugeCanonicalRationalRoundTripsWithoutDoubleOrDecimalLoss","ApproximateIeeeBitsPreserveNegativeZeroExactly","QuantitiesRoundTripCanonicalUnitEightDimensionsAndTemperature","InformationDimensionUsesEighthExponentAfterRoundTrip","BoundAndFreeSameLabelKeepDifferentStableIdentities","RationalExclusionAndExpressionRemainStructurallyIdentical","RectangularMatrixPreservesExactCellOrderAndValues","RepeatedCanonicalEncodingIsByteIdenticalUnderSamePolicy","UnsupportedVersionAndNonCanonicalRationalsAreNotAccepted","UnknownBindingIdentityDoesNotSilentlyChangeScope"],
+        ["M2W01C03BoundaryTests"]=["UnrecognizedNodePropertyMustFailInsteadOfBeingIgnored","DuplicateKeysMustFailBothInEnvelopeAndNode","DuplicateOrUnknownAssumptionKeysMustFail","UnreferencedAssumptionSymbolMustBeRejected","ReferencedSymbolAssumptionsSurviveTheirIdentityAndDomain","SemanticStructuralHashExcludesPresentationOnlyLabels","SymbolDomainAndExactValuesAffectStructuralHash","HashesAreStableAcrossQualifiedCanonicalRoundTrip","OversizedExactNumeralAndJsonPayloadMustFailEarly","UnknownKindVersionAndNonfiniteBitsMustFail","MalformedJsonAndInvalidBoundSymbolAreNotAccepted"],
+        ["M2W01C03BoundaryRedTests"]=["UnknownNodeFieldMustBeRefusedBeforeMaterialization","UnreferencedRestrictedSymbolMustNotBeAdmitted","DistinctVersionedHashContractsMustExist"],
+        ["M2W01C03RedTests"]=["CanonicalExactIrJsonPublicCodecMustExist","PublicEncodeAndDecodeContractsMustBeInstalled"]
+    };
+    Need((int?)counters.Attribute("total")==26 && (int?)counters.Attribute("executed")==26 &&
+        (int?)counters.Attribute("passed")==26 && (int?)counters.Attribute("failed")==0 && outcomes.Length==26 &&
+        outcomes.All(x=>(string?)x.Attribute("outcome")=="Passed") &&
+        names.SequenceEqual(expectedTests.SelectMany(x=>x.Value.Select(y=>x.Key+"."+y)).Order(StringComparer.Ordinal),StringComparer.Ordinal),
+        "Independent exact 26-test roster.");
+    void CheckTests(JsonNode candidate)=>Need(names.SequenceEqual(Arr(candidate,"testRoster").Select(x=>x.GetValue<string>()),
+        StringComparer.Ordinal),"Recorded TRX roster.");
+    CheckTests(report);
+    var prior=Read(priorPath);
+    Need(S(prior,"sourceResultCommit")=="e0e061327652b5ac457bdcbf9a8f0a414b23fbc0" &&
+        S(prior,"reportPath")==".aura/workflow/reports/RS460/attempt-001.json" &&
+        S(prior,"validationId")=="math-rs460-ir-replay-compatibility-focused" &&
+        I(prior,"irFixtures")==5 && I(prior,"irDigests")==10 &&
+        S(protocol["historicalReceipt"]!,"sourceResultCommit")==S(prior,"sourceResultCommit") &&
+        S(protocol["historicalReceipt"]!,"path")==S(prior,"reportPath") &&
+        S(protocol["historicalReceipt"]!,"validationId")==S(prior,"validationId"),"Historical oracle lineage.");
+    var priorReport=Read(S(prior,"reportPath"));
+    var priorValidation=Arr(priorReport,"validations").Single(x=>S(x,"Id")==S(prior,"validationId"));
+    var oldMarkers=S(priorValidation,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS460-IR-GOLDEN|",StringComparison.Ordinal)).ToArray();
+    Need(S(priorReport,"outcome")=="succeeded" && I(priorValidation,"ExitCode")==0 && oldMarkers.Length==5 &&
+        oldMarkers.SequenceEqual(Arr(prior,"markers").Select(x=>x.GetValue<string>())
+        .Where(x=>x.StartsWith("MATH-RS460-IR-GOLDEN|",StringComparison.Ordinal)),StringComparer.Ordinal),"Historical receipt projection.");
+    string TextDigest(string value)=>Digest(System.Text.Encoding.UTF8.GetBytes(value));
+    var literalGoldens=Arr(protocol,"goldens");
+    string[] goldenNames=["rational","negative-zero","temperature","scope","restriction","positive-zero","min-subnormal",
+        "negative-min-subnormal","max-finite","negative-max-finite","one","exact-zero","large-exact"];
+    Need(literalGoldens.Select(x=>S(x,"name")).SequenceEqual(goldenNames,StringComparer.Ordinal) &&
+        literalGoldens.Count(x=>B(x,"historical"))==5,"Exact literal roster.");
+    void CheckGoldens(JsonNode candidate)
+    {
+        var rows=Arr(candidate,"goldens");
+        Need(rows.Length==13,"Recorded golden roster.");
+        for(int i=0;i<rows.Length;i++)
+        {
+            var literal=literalGoldens[i];
+            var row=rows[i];
+            string name=S(literal,"name"),json=S(literal,"json");
+            Need(S(row,"name")==name && S(row,"json")==json && B(row,"historical")==B(literal,"historical"),
+                "Literal canonical bytes "+name);
+            // The pinned fixtures use only ASCII; independently omit the known passive label tokens.
+            Need(json.All(c=>c<=127),"ASCII literal domain.");
+            string semanticJson=json.Replace(",\"label\":\"x\"","",StringComparison.Ordinal);
+            string semantic=TextDigest("math-ir/1-sha256\nsemantic-structural\n"+semanticJson);
+            string presentation=TextDigest("math-ir/1-sha256\npresentation\n"+json);
+            Need(S(row,"semanticSha256")==semantic && S(row,"presentationSha256")==presentation &&
+                markers.Count(x=>x=="MATH-RS530-IR-GOLDEN|case="+name+"|semantic="+semantic+"|presentation="+presentation+"|PASS")==1,
+                "Recomputed domain-separated digest "+name);
+            if(B(literal,"historical"))
+                Need(S(literal,"semanticSha256")==semantic && S(literal,"presentationSha256")==presentation &&
+                    oldMarkers.Count(x=>x=="MATH-RS460-IR-GOLDEN|case="+name+"|semantic="+semantic+"|presentation="+presentation+"|PASS")==1,
+                    "Historical exact hash parity "+name);
+        }
+    }
+    CheckGoldens(report);
+    var literalRefusals=Arr(protocol,"refusals");
+    string[] refusalNames=["noncanonical-rational","duplicate-numerator","unsupported-version","unknown-field","unknown-kind","uppercase-bits",
+        "short-bits","positive-infinity","quiet-nan","oversized-numeral","oversized-json","malformed-json","unreferenced-restriction"];
+    Need(literalRefusals.Select(x=>S(x,"name")).SequenceEqual(refusalNames,StringComparer.Ordinal),"Exact refusal roster.");
+    void CheckRefusals(JsonNode candidate)
+    {
+        var rows=Arr(candidate,"refusals");
+        Need(rows.Length==13,"Recorded refusal roster.");
+        for(int i=0;i<rows.Length;i++)
+        {
+            var literal=literalRefusals[i];
+            var row=rows[i];
+            string name=S(literal,"name"),exception=S(literal,"exception");
+            string? parameter=literal["parameter"]?.GetValue<string>();
+            string input=name switch
+            {
+                "oversized-numeral"=>"{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\""+new string('9',1025)+"\",\"denominator\":\"1\"}}",
+                "oversized-json"=>new string('x',262145),
+                _=>S(literal,"json")
+            };
+            Need(S(row,"name")==name && S(row,"exception")==exception && row["parameter"]?.GetValue<string>()==parameter &&
+                S(row,"inputSha256")==TextDigest(input) && markers.Count(x=>x=="MATH-RS530-IR-REFUSAL|case="+name+
+                    "|type="+exception+"|parameter="+(parameter??"none")+"|PASS")==1,"Authenticated refusal receipt "+name);
+        }
+    }
+    CheckRefusals(report);
+    var wrongInput=report.DeepClone().AsObject();
+    wrongInput["inputHashes"]![expectedInputs.Keys.First()]=new string('0',64);
+    Reject(()=>CheckInputs(wrongInput),"altered-source-identity","MATH-RS531");
+    var wrongBinary=report.DeepClone().AsObject();
+    wrongBinary["binaryHashes"]!["dw.tools.math.ir"]=new string('0',64);
+    Reject(()=>CheckBinaries(wrongBinary),"altered-binary-identity","MATH-RS531");
+    var wrongTests=report.DeepClone().AsObject();
+    wrongTests["testRoster"]![0]="substituted";
+    Reject(()=>CheckTests(wrongTests),"altered-test-roster","MATH-RS531");
+    var wrongGolden=report.DeepClone().AsObject();
+    wrongGolden["goldens"]![0]!["semanticSha256"]=new string('0',64);
+    Reject(()=>CheckGoldens(wrongGolden),"altered-canonical-digest","MATH-RS531");
+    var wrongRefusal=report.DeepClone().AsObject();
+    wrongRefusal["refusals"]![0]!["exception"]="NotSupportedException";
+    Reject(()=>CheckRefusals(wrongRefusal),"altered-refusal-type","MATH-RS531");
+    var wrongBytes=(byte[])bytes.Clone();
+    wrongBytes[0]^=1;
+    Reject(()=>Need(Digest(wrongBytes)==S(ledger,"reportSha256"),"Altered report digest."),"altered-report-digest","MATH-RS531");
+    Console.WriteLine("MATH-RS531-RETAINED-IR-CANONICAL-BASELINE|inputs=32|binaryIdentities=3|focusedPassed=26|historicalFixtures=5|canonicalCases=13|recomputedDigests=26|typedRefusals=13|historicalNegativeControls=3|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
