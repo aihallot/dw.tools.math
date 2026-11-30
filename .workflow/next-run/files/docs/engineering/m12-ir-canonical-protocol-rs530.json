@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "db2085b26fcca8f466c9160f89c439c928e18449",
+  "sdk": "11.0.100",
+  "tfm": "net11.0",
+  "configuration": "Release",
+  "historicalFixtures": 5,
+  "literalFixtures": 13,
+  "typedRefusals": 13,
+  "focusedTests": 26,
+  "negativeControls": 3,
+  "inputCount": 32,
+  "sourceReference": {
+    "workspace": "build/artifacts/m12-integrated-kernels-verification-b4075c45489d",
+    "sha256": "fe31b941567b78b8ba1214d845ba82e71a55dcb3be7315e6be5e0d6752e1c3f5"
+  },
+  "testSnapshot": {
+    "workspace": "build/artifacts/m12-rs440-f592afe88f61",
+    "sha256": "6b12fb91c37494d9185ed2074e85ad0b6cf5ab19343de4870b277284d202f40e"
+  },
+  "historicalReceipt": {
+    "path": ".aura/workflow/reports/RS460/attempt-001.json",
+    "validationId": "math-rs460-ir-replay-compatibility-focused",
+    "sourceResultCommit": "e0e061327652b5ac457bdcbf9a8f0a414b23fbc0"
+  },
+  "goldens": [
+    {
+      "name": "rational",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"-3\",\"denominator\":\"4\"}}",
+      "semanticSha256": "be764c435511c0a2acc8e842949982564e03442e9dc18ece2e2510d5243c3d08",
+      "presentationSha256": "5724c990b31d9622f771dece45ee7064d15a14489f7d5b270085395096045917",
+      "historical": true
+    },
+    {
+      "name": "negative-zero",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}}",
+      "semanticSha256": "ff88a8b69c39288759253118335ec3f1fb9f79676f0b363cd8ae8c5fa3d4dcce",
+      "presentationSha256": "22d0b8997de0da80e0ee177057c05f2e3bce39e43d9d82a2e097aef74a81d8f4",
+      "historical": true
+    },
+    {
+      "name": "temperature",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"quantity\",\"value\":{\"kind\":\"exact\",\"numerator\":\"5463\",\"denominator\":\"20\"},\"unit\":\"si.kelvin\",\"system\":\"Si\",\"dimensions\":[0,0,0,0,1,0,0,0],\"temperature\":\"Absolute\"}}",
+      "semanticSha256": "a3ef1a9c8f44e6db44ba21126b1c30e5c32ef23b4cfc15c8a6c1909081f34514",
+      "presentationSha256": "5afa0a200632a702e2a5e9a2cc8cde390da122840f23f01d231cd56c0b304480",
+      "historical": true
+    },
+    {
+      "name": "scope",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"apply\",\"operator\":\"Add\",\"arguments\":[{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},{\"kind\":\"symbol\",\"identity\":\"bound:scope-a:0\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":\"scope-a\",\"slot\":0}]}}",
+      "semanticSha256": "a030a795d66af555882fec3308e3f374765dd7cc349e5d09aad52f45d1265664",
+      "presentationSha256": "d025ae2a450b20fcbe0785e75095138143bf539b80c8a3f7258430672042a8b6",
+      "historical": true
+    },
+    {
+      "name": "restriction",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"restricted\",\"expression\":{\"kind\":\"apply\",\"operator\":\"Add\",\"arguments\":[{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"1\"}]},\"assumptions\":[{\"symbol\":{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},\"relation\":\"NotEqual\",\"right\":{\"kind\":\"exact\",\"numerator\":\"0\",\"denominator\":\"1\"}}]}}",
+      "semanticSha256": "fe8403160420193b82899d70d02533e5f226c013709fbe9c474fe10de2f39197",
+      "presentationSha256": "cc2767a756c2fc3e04558658d11af13d8cabb09723a0447c51bb2224d5bd4041",
+      "historical": true
+    },
+    {
+      "name": "positive-zero",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"0000000000000000\"}}",
+      "historical": false
+    },
+    {
+      "name": "min-subnormal",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"0000000000000001\"}}",
+      "historical": false
+    },
+    {
+      "name": "negative-min-subnormal",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"8000000000000001\"}}",
+      "historical": false
+    },
+    {
+      "name": "max-finite",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"7fefffffffffffff\"}}",
+      "historical": false
+    },
+    {
+      "name": "negative-max-finite",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"ffefffffffffffff\"}}",
+      "historical": false
+    },
+    {
+      "name": "one",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"3ff0000000000000\"}}",
+      "historical": false
+    },
+    {
+      "name": "exact-zero",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"0\",\"denominator\":\"1\"}}",
+      "historical": false
+    },
+    {
+      "name": "large-exact",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"denominator\":\"1\"}}",
+      "historical": false
+    }
+  ],
+  "refusals": [
+    {
+      "name": "noncanonical-rational",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"-6\",\"denominator\":\"8\"}}",
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "duplicate-numerator",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"-3\",\"numerator\":\"-3\",\"denominator\":\"4\"}}",
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "unsupported-version",
+      "json": "{\"version\":\"math-ir/2\",\"root\":{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"}}",
+      "exception": "NotSupportedException",
+      "parameter": null
+    },
+    {
+      "name": "unknown-field",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\",\"unknown\":\"x\"}}",
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "unknown-kind",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"unknown\",\"numerator\":\"1\",\"denominator\":\"2\"}}",
+      "exception": "NotSupportedException",
+      "parameter": null
+    },
+    {
+      "name": "uppercase-bits",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"7FEFFFFFFFFFFFFF\"}}",
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "short-bits",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"000000000000001\"}}",
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "positive-infinity",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"7ff0000000000000\"}}",
+      "exception": "ArgumentOutOfRangeException",
+      "parameter": "value"
+    },
+    {
+      "name": "quiet-nan",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"7ff8000000000000\"}}",
+      "exception": "ArgumentOutOfRangeException",
+      "parameter": "value"
+    },
+    {
+      "name": "oversized-numeral",
+      "json": null,
+      "exception": "FormatException",
+      "parameter": null
+    },
+    {
+      "name": "oversized-json",
+      "json": null,
+      "exception": "ArgumentOutOfRangeException",
+      "parameter": "json"
+    },
+    {
+      "name": "malformed-json",
+      "json": "{\"version\":\"math-ir/1\",\"root\":",
+      "exception": "JsonException",
+      "parameter": null
+    },
+    {
+      "name": "unreferenced-restriction",
+      "json": "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"restricted\",\"expression\":{\"kind\":\"apply\",\"operator\":\"Add\",\"arguments\":[{\"kind\":\"symbol\",\"identity\":\"free:x\",\"label\":\"x\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"1\"}]},\"assumptions\":[{\"symbol\":{\"kind\":\"symbol\",\"identity\":\"free:y\",\"label\":\"y\",\"domain\":\"Real\",\"scope\":null,\"slot\":-1},\"relation\":\"NotEqual\",\"right\":{\"kind\":\"exact\",\"numerator\":\"0\",\"denominator\":\"1\"}}]}}",
+      "exception": "FormatException",
+      "parameter": null
+    }
+  ]
+}

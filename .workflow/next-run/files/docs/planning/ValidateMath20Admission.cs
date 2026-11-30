@@ -58,6 +58,78 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-ir-canonical-red-baseline"])
+{
+    const string pin530="db2085b26fcca8f466c9160f89c439c928e18449";
+    const string receipt530=".aura/workflow/reports/RS529/attempt-001.json";
+    var report530=Read(receipt530);
+    Exact(AtBaseline(pin530,receipt530),report530,"Immutable RS529 receipt.");
+    Need(S(report530,"runId")=="RS529" && S(report530,"outcome")=="succeeded" &&
+        (int?)report530["attempt"]==1 && S(report530["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report530["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report530["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report530["correctionMode"]==false && report530["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report530["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs529-m12-ir-codecs-language-red-readiness") &&
+        (bool?)Read(".workflow/runs/RS529/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS529/preparation-proof.json")["rehearsedValidationCount"]==10,"RS529 lineage.");
+    string[] ids530=["M12-W02-C03","M12-W02-C03-T1","M12-W02-C03-T1-R"];
+    var transitions530=Objects(report530["progress"]!,"transitions").ToArray();
+    Need(transitions530.Length==3 && transitions530.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(ids530) &&
+        transitions530.All(x=>S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered C03 RED readiness.");
+    var expected530=AtBaseline(pin530,"docs/planning/backlog.json");
+    Need(S(expected530,"plan_version")=="0.1.275","Canonical baseline.");
+    var nodes530=Canonical(expected530).ToArray();
+    foreach(var id530 in ids530)
+    {
+        var node530=nodes530.Single(x=>S(x,"id")==id530);
+        Need(S(node530,"status")=="planned" && node530["evidence"]!.AsArray().Count==0,"Canonical activation baseline "+id530);
+        node530["status"]="in_progress";
+    }
+    Need(S(nodes530.Single(x=>S(x,"id")=="M12-W02-C02"),"status")=="done","Previous C02 closure.");
+    var chunk530=nodes530.Single(x=>S(x,"id")=="M12-W02-C03");
+    foreach(var path530 in new[]{"docs/planning/decisions/m12-ir-canonical-red-baseline-rs530.md","docs/engineering/m12-ir-canonical-protocol-rs530.json","docs/engineering/ProbeM12IrCanonicalBaseline.cs"})
+    {
+        Need(File.Exists(path530) && !Objects(chunk530,"files").Any(x=>x.GetValue<string>()==path530),"Baseline material "+path530);
+        chunk530["files"]!.AsArray().Add(JsonValue.Create(path530));
+    }
+    Need(chunk530["commands"]!.AsArray().Count==0,"Initial baseline command.");
+    chunk530["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check"));
+    chunk530["readiness"]="C03 RED in progress. RS530 qualifies the current-source math-ir/1 canonical byte, hash and typed refusal baseline. Codec, SplitMix64 and stable SDK feature probes remain separate.";
+    chunk530["refinement"]="Reuse the 23 qualified IR/Quantities/build inputs and nine historical IR test inputs. Require 26 exact focused tests, three binary identities, 13 independent literal cases with five historical fixtures, 13 typed refusals and three negative controls on an isolated locked audited net11 graph. No timing, production change or candidate admission.";
+    expected530["plan_version"]="0.1.276";
+    Exact(expected530,Read("docs/planning/backlog.json"),"Canonical RED activation and baseline only.");
+    var native530=AtBaseline(pin530,".aura/workflow/plan/project.json");
+    var n530=Objects(native530,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id530 in ids530)
+    {
+        var node530=n530.Single(x=>S(x,"id")==id530);
+        Need(S(node530,"state")=="ready","Native RED baseline "+id530);
+        node530["state"]="in-progress";
+    }
+    Exact(native530,Read(".aura/workflow/plan/project.json"),"Only native RED activation.");
+    foreach(var path530 in new[]{"src/projects/dw.tools.math.ir/IrModel.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonGuard.cs","src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+        "src/projects/dw.tools.math.ir/IrGraphLimits.cs","src/projects/dw.tools.math.ir/IrMatrix.cs",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.ir/packages.lock.json",
+        "src/projects/dw.quantities/ExactRational.cs","src/projects/dw.quantities/ExactRationalBudget.cs","src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "tests/projects/dw.tools.math.ir.tests/M2W01C03Tests.cs","tests/projects/dw.tools.math.ir.tests/M2W01C03BoundaryTests.cs",
+        "tests/projects/dw.tools.math.ir.tests/M2W01C03BoundaryRedTests.cs","tests/projects/dw.tools.math.ir.tests/M2W01C03RedTests.cs",
+        "tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj","tests/projects/dw.tools.math.ir.tests/packages.lock.json",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/engineering/m12-ir-replay-evidence-rs460.json",
+        "docs/engineering/m12-integrated-kernels-evidence-rs525.json","docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md",
+        "global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin530,path530).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path530).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged baseline input "+path530);
+    foreach(var path530 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json",
+        "docs/discovery/agent-surface-candidates.json"})
+        Exact(AtBaseline(pin530,path530),Read(path530),"Unchanged Discovery authority "+path530);
+    var recipe530=Read("docs/engineering/m12-ir-canonical-protocol-rs530.json");
+    Need(S(recipe530,"sourceCommit")==pin530 && S(recipe530,"sdk")=="11.0.100" && S(recipe530,"tfm")=="net11.0" &&
+        (int?)recipe530["inputCount"]==32 && (int?)recipe530["focusedTests"]==26 && (int?)recipe530["historicalFixtures"]==5 &&
+        Objects(recipe530,"goldens").Count()==13 && Objects(recipe530,"refusals").Count()==13 && (int?)recipe530["negativeControls"]==3,"Bounded protocol.");
+    Console.WriteLine("MATH-RS530-IR-CANONICAL-RED-ACTIVATION|nativeC03Red=in-progress|inputs=32|focusedTests=26|canonicalCases=13|typedRefusals=13|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-ir-codecs-language-red-readiness"])
 {
     const string pin529="d0e64519b07e7745ce5deb104e605b1768bfc3e6";
