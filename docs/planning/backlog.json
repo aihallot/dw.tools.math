@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.275",
+  "plan_version": "0.1.276",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11815,7 +11815,7 @@
       "title": "IR, codecs and language modernization",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M12-W02-C02"
       ],
@@ -11846,9 +11846,14 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md"
+        "docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md",
+        "docs/planning/decisions/m12-ir-canonical-red-baseline-rs530.md",
+        "docs/engineering/m12-ir-canonical-protocol-rs530.json",
+        "docs/engineering/ProbeM12IrCanonicalBaseline.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -11856,14 +11861,14 @@
           "title": "IR, codecs and language modernization",
           "behavior": "Assess actual SDK11/C#15 availability and maturity of union/closed hierarchies, decimal and complex representations, source-generated JSON, IEEE representation, new random APIs; apply only justified changes or explicit deferrals.",
           "test_case": "Existing math-ir/1 canonical bytes, hashes, SplitMix64 vectors, serialization and public compatibility unchanged; independent version-pinned experiments for unsupported or speculative APIs.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W02-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11883,8 +11888,8 @@
           ]
         }
       ],
-      "readiness": "RS529 reconciles C02 closure and targets native C03 RED readiness. Begin with a current-source math-ir/1 canonical byte, hash and refusal baseline; canonical C03 lifecycle remains planned until readiness is delivered. No candidate is admitted.",
-      "refinement": "Reuse IrModel, IrCanonicalJsonCodec, IrCanonicalJsonGuard, IrCanonicalHashes and existing IR boundary tests. First pin exact canonical bytes and semantic/presentation digests, signed-zero and finite IEEE bits, exact rational and scope identity, malformed and oversized input refusals. Separately qualify codecs and SplitMix64 vectors/checkpoints, then probe stable SDK11/C#15 language and BCL features in isolated projects; admit only measured or explicitly justified compatible changes."
+      "readiness": "C03 RED in progress. RS530 qualifies the current-source math-ir/1 canonical byte, hash and typed refusal baseline. Codec, SplitMix64 and stable SDK feature probes remain separate.",
+      "refinement": "Reuse the 23 qualified IR/Quantities/build inputs and nine historical IR test inputs. Require 26 exact focused tests, three binary identities, 13 independent literal cases with five historical fixtures, 13 typed refusals and three negative controls on an isolated locked audited net11 graph. No timing, production change or candidate admission."
     },
     {
       "id": "M12-W02-C04",
