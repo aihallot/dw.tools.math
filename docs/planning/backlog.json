@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.265",
+  "plan_version": "0.1.266",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11685,7 +11685,12 @@
         "docs/planning/decisions/m12-exact-quantile-selection-integration-verification-rs509.md",
         "docs/planning/decisions/m12-generic-math-kernel-experiment-rs510.md",
         "docs/engineering/ProbeM12GenericMathKernel.cs",
-        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs"
+        "docs/engineering/fixtures/M12GenericMathKernelCorpus.cs",
+        "docs/engineering/m12-generic-math-kernel-evidence-rs510.json",
+        "docs/planning/decisions/m12-generic-math-kernel-verification-rs511.md",
+        "docs/planning/decisions/m12-streaming-moments-merge-experiment-rs512.md",
+        "docs/engineering/ProbeM12MomentsMerge.cs",
+        "docs/engineering/fixtures/M12MomentsMergeCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11702,7 +11707,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-exact-quantile-selection-experiment",
         "dotnet run --file docs/engineering/ProbeM12IntegratedExactQuantiles.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-exact-quantiles",
-        "dotnet run --file docs/engineering/ProbeM12GenericMathKernel.cs -- --check-generic-math-kernel"
+        "dotnet run --file docs/engineering/ProbeM12GenericMathKernel.cs -- --check-generic-math-kernel",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-generic-math-kernel-experiment",
+        "dotnet run --file docs/engineering/ProbeM12MomentsMerge.cs -- --check-moments-merge"
       ],
       "evidence": [],
       "tasks": [
@@ -11740,8 +11747,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS509 independently verified the integrated exact rational quantile method; RS510 evaluates a separate ordered Generic Math binary64 accumulation helper without production mutation.",
-      "refinement": "Preserve the admitted exact quantile source delta and historical graph evidence. Compare one shared static generic multiply-accumulate helper with the existing scalar ordered binary64 kernels on six workloads, with 168 independent bit/refusal cases per build and existing numerical controls. Preserve index access, allocation, finite checks and scalar order; no SIMD, new numeric type or API is admitted."
+      "readiness": "RED done; GREEN in progress. RS511 independently rejected the bounded Generic Math candidate. RS512 evaluates a separate partition-and-merge moments operation without changing the streaming contract.",
+      "refinement": "Preserve the verified exact quantile source delta and existing scalar kernels. Compare sequential independent partial moments and bounded private merges with ordered Add and integer sufficient-statistics references. Retain 84 corpus cases, 252 numerical outcomes, eight boundary controls, order-sensitivity evidence and 252 paired timing/allocation observations. No public merge, checkpoint change or parallelism is admitted."
     },
     {
       "id": "M12-W02-C03",
