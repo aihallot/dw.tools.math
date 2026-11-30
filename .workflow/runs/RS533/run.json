@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS533",
+  "title": "Independently verify retained display and interoperability codec RED baseline",
+  "state": "prepared",
+  "commitMessage": "test: verify retained display and interoperability codec baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS532 and independently verify retained M5 codec compatibility evidence.",
+    "value": "Verify 52 source/build/test inputs, four binary identities, 350 passing tests, eight raw serialization digests, five typed refusal receipts and seven negative controls without replay.",
+    "debtChanges": [
+      "SplitMix64 baseline and stable toolchain feature probes remain required.",
+      "No new API, product mutation, typography inverse or publication."
+    ],
+    "nextAction": "Reconcile verified codec baseline evidence and qualify current-source SplitMix64 vectors, counter and checkpoint contracts.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-codecs-evidence-rs532.json",
+    "docs/planning/decisions/m12-codecs-retained-verification-rs533.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs533-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs533-retained-codecs-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-codecs-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
