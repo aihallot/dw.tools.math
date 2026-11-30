@@ -2,11 +2,12 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS527",1,"test: qualify scoped kernel API and Discovery compatibility","0.1.82",0,0,0,true);
-p.ProjectPlan.RequireNodeState("M12-W02-C01","done");
-p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-R","done");
-p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-G","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.273"),JsonValue.Create("0.1.274"));
+p.Workflow.RequirePriorSuccess("RS528",1,"chore: close bounded numerical and statistical kernel verification","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12-W02","in-progress");
+p.ProjectPlan.RequireNodeState("M12-W02-C02","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C02-T1","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C02-T1-V","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.274"),JsonValue.Create("0.1.275"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -16,32 +17,45 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-kernels-verification-closure-rs528.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
-    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02")!;
-    string[] additions=["docs/engineering/m12-integrated-kernels-evidence-rs525.json","docs/planning/decisions/m12-integrated-kernels-retained-verification-rs526.md","docs/planning/decisions/m12-kernel-api-discovery-verification-rs527.md","docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/planning/decisions/m12-kernels-verification-closure-rs528.md"];
-    string[] commands=["dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-kernels","dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-kernel-compatibility"];
-    const string readiness="RS526 and RS527 establish independent combined kernel and scoped API/Discovery verification. RS528 targets native Verification, task and C02 completion. Canonical lifecycle reconciliation follows the durable receipt; C03 IR, codecs and language modernization remains separate.";
-    const string refinement="Eight measured dispositions, three admitted source deltas, 76 combined inputs, 37 passing focused tests, 2416 corpus cases, seven binary identities, 41 exported types and 577 surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, global performance or publication claim.";
-    var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var oldCommands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
-    if((string?)doc["plan_version"]=="0.1.273")
+    var previous=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02")!;
+    var task=previous["tasks"]!.AsArray().Single()!;
+    var verify=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C02-T1-V")!;
+    var next=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C03")!;
+    const string receipt=".aura/workflow/reports/RS528/attempt-001.json";
+    const string addition="docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md";
+    const string oldReadiness="C02 completed by durable RS528: eight measured hypotheses, three verified integrations, four rejections and one design-only result. The combined 37 focused tests, four corpus identities and 577 scoped surface entries are qualified; all lifecycle levels are reconciled. No global performance or publication claim.";
+    const string readiness="RS529 reconciles C02 closure and targets native C03 RED readiness. Begin with a current-source math-ir/1 canonical byte, hash and refusal baseline; canonical C03 lifecycle remains planned until readiness is delivered. No candidate is admitted.";
+    const string refinement="Reuse IrModel, IrCanonicalJsonCodec, IrCanonicalJsonGuard, IrCanonicalHashes and existing IR boundary tests. First pin exact canonical bytes and semantic/presentation digests, signed-zero and finite IEEE bits, exact rational and scope identity, malformed and oversized input refusals. Separately qualify codecs and SplitMix64 vectors/checkpoints, then probe stable SDK11/C#15 language and BCL features in isolated projects; admit only measured or explicitly justified compatible changes.";
+    var target=(string?)doc["plan_version"]=="0.1.275";
+    if(!target && (string?)doc["plan_version"]!="0.1.274")throw new InvalidOperationException("RS529 version.");
+    foreach(var node in new[]{previous,task,verify})
     {
-        if(additions.Any(x=>paths.Contains(x,StringComparer.Ordinal)) || commands.Any(x=>oldCommands.Contains(x,StringComparer.Ordinal)))
-            throw new InvalidOperationException("RS528 canonical baseline mismatch.");
-        chunk["files"]=p.Json.StringArray(paths.Concat(additions).ToArray());
-        chunk["commands"]=p.Json.StringArray(oldCommands.Concat(commands).ToArray());
-        chunk["readiness"]=readiness;
-        chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.274";
+        var evidence=node["evidence"]!.AsArray();
+        if((string?)node["status"]!=(target?"done":"in_progress") ||
+            (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0))
+            throw new InvalidOperationException("RS529 C02 lifecycle mismatch.");
+        if(!target){node["status"]="done";node["evidence"]=p.Json.StringArray(new[]{receipt});}
     }
-    else if((string?)doc["plan_version"]!="0.1.274" || additions.Any(x=>paths.Count(y=>y==x)!=1) ||
-        commands.Any(x=>oldCommands.Count(y=>y==x)!=1) || (string?)chunk["readiness"]!=readiness ||
-        (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS528 canonical target mismatch.");
+    var files=next["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if((string?)next["status"]!="planned" || next["commands"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS529 C03 baseline.");
+    if(!target)
+    {
+        if(files.Length!=0)throw new InvalidOperationException("RS529 baseline files.");
+        previous["readiness"]=oldReadiness;
+        next["files"]=p.Json.StringArray(new[]{addition});
+        next["readiness"]=readiness;
+        next["refinement"]=refinement;
+        doc["plan_version"]="0.1.275";
+    }
+    else if(files.Length!=1 || files[0]!=addition || (string?)previous["readiness"]!=oldReadiness ||
+        (string?)next["readiness"]!=readiness || (string?)next["refinement"]!=refinement)
+        throw new InvalidOperationException("RS529 target mismatch.");
 });
-using (var process=new Process{StartInfo=new ProcessStartInfo
+using(var process=new Process{StartInfo=new ProcessStartInfo
 {
     FileName="dotnet",WorkingDirectory=p.RepositoryRoot,UseShellExecute=false,
     RedirectStandardOutput=true,RedirectStandardError=true
@@ -56,7 +70,7 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C02-T1-V");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C02-T1");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C02");
+p.ProjectPlan.TransitionNode("M12-W02-C03","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C03-T1","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C03-T1-R","not-ready","ready");
 return p.Complete();

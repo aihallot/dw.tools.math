@@ -58,6 +58,75 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-ir-codecs-language-red-readiness"])
+{
+    const string pin529="d0e64519b07e7745ce5deb104e605b1768bfc3e6";
+    const string receipt529=".aura/workflow/reports/RS528/attempt-001.json";
+    var report529=Read(receipt529);
+    Exact(AtBaseline(pin529,receipt529),report529,"Immutable RS528 receipt.");
+    Need(S(report529,"runId")=="RS528" && S(report529,"outcome")=="succeeded" &&
+        (int?)report529["attempt"]==1 && S(report529["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report529["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report529["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report529["correctionMode"]==false && report529["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report529["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs528-m12-kernels-verification-closure") &&
+        (bool?)Read(".workflow/runs/RS528/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS528/preparation-proof.json")["rehearsedValidationCount"]==10,
+        "RS528 closure lineage.");
+    string[] closed529=["M12-W02-C02","M12-W02-C02-T1","M12-W02-C02-T1-V"];
+    var transitions529=Objects(report529["progress"]!,"transitions").ToArray();
+    Need(transitions529.Length==3 && transitions529.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(closed529) &&
+        transitions529.All(x=>S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true),"Delivered C02 closure.");
+    var expected529=AtBaseline(pin529,"docs/planning/backlog.json");
+    Need(S(expected529,"plan_version")=="0.1.274","Canonical baseline.");
+    var nodes529=Canonical(expected529).ToArray();
+    foreach(var id529 in closed529)
+    {
+        var node529=nodes529.Single(x=>S(x,"id")==id529);
+        Need(S(node529,"status")=="in_progress" && node529["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id529);
+        node529["status"]="done";
+        node529["evidence"]!.AsArray().Add(JsonValue.Create(receipt529));
+    }
+    nodes529.Single(x=>S(x,"id")=="M12-W02-C02")["readiness"]="C02 completed by durable RS528: eight measured hypotheses, three verified integrations, four rejections and one design-only result. The combined 37 focused tests, four corpus identities and 577 scoped surface entries are qualified; all lifecycle levels are reconciled. No global performance or publication claim.";
+    var next529=nodes529.Single(x=>S(x,"id")=="M12-W02-C03");
+    Need(S(next529,"status")=="planned" && next529["files"]!.AsArray().Count==0 &&
+        next529["commands"]!.AsArray().Count==0 && File.Exists("docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md"),"C03 readiness baseline.");
+    next529["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-ir-codecs-language-red-readiness-rs529.md"));
+    next529["readiness"]="RS529 reconciles C02 closure and targets native C03 RED readiness. Begin with a current-source math-ir/1 canonical byte, hash and refusal baseline; canonical C03 lifecycle remains planned until readiness is delivered. No candidate is admitted.";
+    next529["refinement"]="Reuse IrModel, IrCanonicalJsonCodec, IrCanonicalJsonGuard, IrCanonicalHashes and existing IR boundary tests. First pin exact canonical bytes and semantic/presentation digests, signed-zero and finite IEEE bits, exact rational and scope identity, malformed and oversized input refusals. Separately qualify codecs and SplitMix64 vectors/checkpoints, then probe stable SDK11/C#15 language and BCL features in isolated projects; admit only measured or explicitly justified compatible changes.";
+    expected529["plan_version"]="0.1.275";
+    Exact(expected529,Read("docs/planning/backlog.json"),"Canonical C02 reconciliation and C03 readiness only.");
+    var native529=AtBaseline(pin529,".aura/workflow/plan/project.json");
+    var n529=Objects(native529,"milestones").SelectMany(Walk).ToArray();
+    Need(closed529.All(id=>S(n529.Single(x=>S(x,"id")==id),"state")=="done"),"Native C02 closed.");
+    foreach(var id529 in new[]{"M12-W02-C03","M12-W02-C03-T1","M12-W02-C03-T1-R"})
+    {
+        var node529=n529.Single(x=>S(x,"id")==id529);
+        Need(S(node529,"state")=="not-ready","Native readiness baseline "+id529);
+        node529["state"]="ready";
+    }
+    Exact(native529,Read(".aura/workflow/plan/project.json"),"Only C03 RED readiness admitted.");
+    foreach(var path529 in new[]{"src/projects/dw.tools.math.ir/IrModel.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonGuard.cs","src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+        "src/projects/dw.tools.math.ir/IrGraphLimits.cs","src/projects/dw.tools.math.ir/IrMatrix.cs",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.ir/packages.lock.json",
+        "tests/projects/dw.tools.math.ir.tests/M2W01C03Tests.cs","tests/projects/dw.tools.math.ir.tests/M2W01C03BoundaryTests.cs",
+        "tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj","tests/projects/dw.tools.math.ir.tests/packages.lock.json",
+        "src/projects/dw.tools.math.codecs/CanonicalMathNotation.cs","src/projects/dw.tools.math.codecs/ExactMathMlInterop.cs",
+        "src/projects/dw.tools.math.codecs/ExactOfficeOmmlCodec.cs","src/projects/dw.tools.math.codecs/MarkdownUnicodeMathCodec.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64Random.cs","src/projects/dw.tools.math.statistics/SplitMix64PositionCodec.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C03T1Tests.cs","tests/projects/dw.tools.math.statistics.tests/M3W02C03T2Tests.cs",
+        "docs/engineering/ProbeM8Sdk11Compiler.cs","docs/engineering/ProbeM8Net11IrSource.cs","docs/engineering/ProbeM8Net11CodecsSource.cs",
+        "docs/engineering/m12-ir-replay-evidence-rs460.json","docs/planning/decisions/m12-kernels-verification-closure-rs528.md",
+        "global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin529,path529).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path529).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged readiness input "+path529);
+    foreach(var path529 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json",
+        "docs/discovery/agent-surface-candidates.json"})
+        Exact(AtBaseline(pin529,path529),Read(path529),"Unchanged Discovery authority "+path529);
+    Console.WriteLine("MATH-RS529-IR-CODECS-LANGUAGE-RED-READINESS|canonicalC02=done|nativeC03Red=ready|candidateAdmitted=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-kernels-verification-closure"])
 {
     const string pin528="c55e6e3b393ce44ad6f7adfbd72b8b541a5ba3fb";
