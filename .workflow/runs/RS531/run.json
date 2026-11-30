@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS531",
+  "title": "Independently verify retained canonical IR RED baseline",
+  "state": "prepared",
+  "commitMessage": "test: verify retained canonical IR baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS530 and independently verify retained math-ir/1 baseline.",
+    "value": "Verify 32 source/build/test inputs, three binary identities, 26 passing tests, 26 independently recomputed digests, 13 typed refusal receipts and six negative controls without replay.",
+    "debtChanges": [
+      "Codec and SplitMix64 baselines and stable toolchain feature probes remain required.",
+      "No new API, product mutation or publication."
+    ],
+    "nextAction": "Reconcile verified canonical IR baseline evidence and qualify current-source display/interop codec golden and boundary contracts.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-ir-canonical-evidence-rs530.json",
+    "docs/planning/decisions/m12-ir-canonical-retained-verification-rs531.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs531-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs531-retained-ir-canonical-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-ir-canonical-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
