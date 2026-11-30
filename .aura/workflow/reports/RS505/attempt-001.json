@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS505",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-11-30T00:08:19.9978843+00:00",
+  "completedAtUtc": "2026-11-30T00:08:22.2214588+00:00",
+  "durationMilliseconds": 2223,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-grouped-quantile-evidence-rs504.json",
+    "docs/planning/decisions/m12-grouped-quantile-verification-rs505.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-grouped-quantile-evidence-rs504.json",
+    "docs/planning/decisions/m12-grouped-quantile-verification-rs505.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 1,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": true,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261130T000507Z-5e1968b89235ce21"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261130T000507Z-5e1968b89235ce21",
+        "runId": "RS505",
+        "scope": "preselection-rs505",
+        "outcome": "failed",
+        "publicationOutcome": "preparation-failed",
+        "failureStage": "pre-attempt",
+        "failureClassification": "workflow-refusal",
+        "attemptAllocated": false,
+        "attempt": null,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/preselection-rs505/run-next-20261130T000507Z-5e1968b89235ce21"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS505/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-5294d316903a44a5b012eba7fb9356ee\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 425,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS504/attempt-002.json run=RS504 attempt=2 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C02-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=98485\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m12-grouped-quantile-evidence-rs504.json bytes=5405\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-grouped-quantile-verification-rs505.md bytes=2412\r\n[payload] OK operations=7 changed=3 no-change=0 verified=4 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS505/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS504/attempt-002.json",
+        "Status": 0,
+        "Summary": "run=RS504 attempt=2 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a7a0090e3224ffba1baf90756dda5f9dbc6637c4bd7a945620074213c7f210e1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C02-T1-G state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "14ae52fefc8e5b088ba6b023dadac0c5525cc27784eb50736ef00e47c324691c",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "Status": 1,
+        "Summary": "bytes=98485",
+        "Details": null,
+        "BeforeSha256": "c05f38b395f7c2009e9ee8fccee1081d1b7ce969ab136e2fcb53d2343eab95aa",
+        "AfterSha256": "4ba1d09379da6837ccc69ec77f9204b28c2a7b0de56c982dec85919bde6c9e12",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/m12-grouped-quantile-evidence-rs504.json",
+        "Status": 1,
+        "Summary": "bytes=5405",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "89ae06364d0b511665f477e97b8367e6703807629f6ce76cc50fd4d6a7f4fc62",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-grouped-quantile-verification-rs505.md",
+        "Status": 1,
+        "Summary": "bytes=2412",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "20cb48e2dc6e3e90f0050b0ab77db5b64a87d8f7267f5f8828e3d2a90ddca696",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs505-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs505-retained-grouped-quantiles",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-grouped-quantile-experiment"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 1587,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=1587\r\nMATH-RS505-NEGATIVE|altered-paired-allocation|PASS\r\nMATH-RS505-NEGATIVE|altered-eligibility|PASS\r\nMATH-RS505-RETAINED-GROUPED-QUANTILES|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=1540|groups=77|groupRefusals=6|negativeControls=2|sameBinary=true|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261130T000730Z-fd0e4e49879d14d2",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "d7f43880f025852b916700a6da5a9c8bac11b0dd",
+  "invocationStartedAtUtc": "2026-11-30T00:07:30.3056074+00:00",
+  "invocationDurationMilliseconds": 51915,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS505",
+      "title": "Independently verify retained grouped finite quantile measurements",
+      "projectNodes": [
+        "M12-W02-C02-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Authenticate the corrected RS504 grouped quantile experiment and independently verify group-specific design interest.",
+      "value": "Reuse the paired verifier to recompute six workloads and 252 raw observations; verify 44 input and five shared binary identities, oracle scope and two negative controls.",
+      "debtChanges": [
+        "Reconcile the new evidence references in the next controlled scope update.",
+        "No new public API, production delta or publication; grouped-query design remains a separate decision."
+      ],
+      "nextAction": "Record the verified grouped-query disposition and continue bounded exact quantile and generic math experiments.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-grouped-quantile-evidence-rs504.json",
+        "docs/planning/decisions/m12-grouped-quantile-verification-rs505.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs505-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs505-retained-grouped-quantiles",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C02-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M12-W02-C02-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS505",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS505",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "d7f43880f025852b916700a6da5a9c8bac11b0dd",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "bba2e6487416b15b6597ce02823b798f323415b3f6006c76a47f1b6a69914737"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: verify retained grouped finite quantile eligibility",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
