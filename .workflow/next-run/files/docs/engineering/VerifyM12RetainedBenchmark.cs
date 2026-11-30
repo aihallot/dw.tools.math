@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-exact-quantile-selection-experiment"]){CheckExactQuantileSelectionExperiment();return;}
 if (args is ["--check-grouped-quantile-experiment"]){CheckGroupedQuantileExperiment();return;}
 if (args is ["--check-quantile-selection-experiment"]){CheckQuantileSelectionExperiment();return;}
 if (args is ["--check-numerical-baseline"]){CheckNumericalBaseline();return;}
@@ -573,12 +574,12 @@ static void CheckCrossCancellation()
     Reject(()=>CheckPairs(flipped,ledger,plan),"altered-eligibility","MATH-RS481");
     Console.WriteLine("MATH-RS481-RETAINED-CROSS-CANCEL|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS");
 }
-static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false)
+static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false,bool exactQuantileExperiment=false)
 {
     var samples=Arr(report,"samples");
     var launches=Arr(report,"launches");
-    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)<=1,"One experiment scope.");
-    int expectedWorkloads=groupedQuantileExperiment?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
+    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)+(exactQuantileExperiment?1:0)<=1,"One experiment scope.");
+    int expectedWorkloads=(groupedQuantileExperiment||exactQuantileExperiment)?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
     Need(plan.Length==expectedWorkloads && samples.Length==expectedWorkloads*42 && launches.Length==6 &&
         L(report,"measurementElapsedMilliseconds") is >0 and <=180000,"Paired report roster.");
     for(int pair=0;pair<3;pair++)
@@ -625,6 +626,21 @@ static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operatio
             ("CandidateMedianNs",Median(candidate.Select(Ns))),("BaselineBytes",Median(baseline.Select(Alloc))),
             ("CandidateBytes",Median(candidate.Select(Alloc)))})
             Need(comparison[key]!.GetValue<double>()==value,"Independent comparison "+workload+"/"+key);
+    }
+    if(exactQuantileExperiment)
+    {
+        var exactTarget=Arr(report,"comparisons").Single(x=>S(x,"Workload")=="exact-long-bits-rank");
+        bool exactMaterial=(D(exactTarget,"BaselineBytes")>0 && D(exactTarget,"CandidateBytes")<=D(exactTarget,"BaselineBytes")*0.75) ||
+            D(exactTarget,"MedianPairedRatio")<=0.80;
+        bool exactTargetSafe=Safe(exactTarget);
+        var exactOrdinary=Arr(report,"comparisons").Where(x=>S(x,"Workload")!="exact-long-bits-rank").ToArray();
+        Need(exactOrdinary.Length==5,"Exact ordinary workload roster.");
+        bool exactOrdinarySafe=exactOrdinary.All(Safe);
+        bool exactEligible=exactMaterial && exactTargetSafe && exactOrdinarySafe;
+        foreach(var (key,value) in new[]{("material",exactMaterial),("targetSafe",exactTargetSafe),("ordinarySafe",exactOrdinarySafe),("eligible",exactEligible)})
+            Need(B(report,key)==value && B(ledger,key)==value,"Independent exact selection decision "+key);
+        Need(exactEligible,"Observed exact candidate eligibility.");
+        return;
     }
     if(groupedQuantileExperiment)
     {
@@ -1287,4 +1303,112 @@ static void CheckGroupedQuantileExperiment()
     flipped["eligible"]=false;
     Reject(()=>CheckPairs(flipped,ledger,plan,groupedQuantileExperiment:true),"altered-eligibility","MATH-RS505");
     Console.WriteLine("MATH-RS505-RETAINED-GROUPED-QUANTILES|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=1540|groups=77|groupRefusals=6|negativeControls=2|sameBinary=true|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckExactQuantileSelectionExperiment()
+{
+    var ledger=Read("docs/engineering/m12-exact-quantile-selection-evidence-rs506.json");
+    Need(S(ledger,"sourceResultCommit")=="629afd31b887acc23bc4110c53c1074ed0e1133d" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS506/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs506-exact-quantile-selection-paired" && I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-exact-quantile-selection-cf6625a509cf" &&
+        S(ledger,"reportSha256")=="91da02a87d7309eb72f3437d342ccabfd8bdc2b2d9030d4f2567d7f69562de46" &&
+        I(ledger,"reportBytes")==75697 && I(ledger,"pairs")==3 && I(ledger,"samples")==252 &&
+        I(ledger,"oracleCasesPerBuild")==672 && I(ledger,"oracleControlsPerBuild")==11 && Arr(ledger,"comparisons").Length==6 &&
+        B(ledger,"material") && B(ledger,"targetSafe") && B(ledger,"ordinarySafe") && B(ledger,"eligible") &&
+        !B(ledger,"productionChanged") && !B(ledger,"publication"),"Pinned quantile selection receipt.");
+    CheckReceipt(ledger,"RS506","MATH-RS506-",1,0,0);
+    const string oracle="MATH-RS506-EXACT-CORPUS|cases=672|controls=11|sha256=1af9a60fda4a99a77bf079ed265ce9a66d2a178784a85d5f0e132305a9878a56|PASS";
+    Need(S(ledger,"oracleMarker")==oracle && new[]{"baseline","candidate"}.All(variant=>Arr(ledger,"markers").Any(x=>
+        x.GetValue<string>()=="MATH-RS506-ORACLE|variant="+variant+"|"+oracle)),"Independent corpus receipt parity.");
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"comparison-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained comparison identity.");
+    var report=Read(reportPath);
+    const string product="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string tool="tools/dw.tools.math.benchmarks";
+    const string fixture="docs/engineering/fixtures/M12ExactQuantileCorpus.cs";
+    const string driver="docs/engineering/ProbeM12ExactQuantileSelection.cs";
+    const string protocolPath="docs/planning/decisions/m12-exact-quantile-selection-experiment-rs506.md";
+    const string referenceRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    var referencePath=Under(referenceRoot,"measurement-report.json");
+    Need(Hash(referencePath)==S(report,"sourceReferenceSha256") &&
+        S(report,"sourceReferenceSha256")=="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf" &&
+        S(report,"sourceCommit")=="24c3b9783aab2d845c1bca3dfff75a85d626e43c","Pinned experiment source.");
+    var reference=Read(referencePath);
+    Need(S(reference,"sourceCommit")=="f75812220598c9ec98377414c0e6926ef59bcc44" &&
+        JsonNode.DeepEquals(reference["inputHashes"],report["inputHashes"]) &&
+        S(report["sdk"]!,"baseline")=="11.0.100" && S(report["sdk"]!,"candidate")=="11.0.100" &&
+        S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" &&
+        B(report,"lockedRestore") && B(report,"auditEnabled") && !B(report,"productionChanged") && !B(report,"publication") &&
+        Hash(driver)==S(report,"driverSha256") && Hash(fixture)==S(report,"fixtureSha256") && Hash(protocolPath)==S(report,"protocolSha256") &&
+        I(report,"oracleCasesPerBuild")==672 && I(report,"oracleControlsPerBuild")==11 && S(report["oracles"]!,"baseline")==oracle && S(report["oracles"]!,"candidate")==oracle,
+        "Experiment scope and corpus identity.");
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(inputs.Count==44 && inputs.ContainsKey(product) && inputs.ContainsKey(tool+"/Program.cs"),"Input roster.");
+    foreach(var (path,digest) in inputs)
+    {
+        string expected=digest!.GetValue<string>();
+        Need(Hash(Under(".",path))==expected && Hash(Under(referenceRoot,path))==expected,"Original input "+path);
+        if(path!=tool+"/Program.cs")Need(Hash(Under(root,"baseline/"+path))==expected,"Baseline input "+path);
+        if(path!=tool+"/Program.cs" && path!=product)Need(Hash(Under(root,"candidate/"+path))==expected,"Candidate unrelated input "+path);
+    }
+    Need(Hash(Under(root,"baseline/"+product))==S(report,"baselineSourceSha256") &&
+        Hash(Under(root,"candidate/"+product))==S(report,"candidateSourceSha256") &&
+        S(report,"baselineSourceSha256")!=S(report,"candidateSourceSha256"),"Product delta identity.");
+    static string Normalize(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    static string MethodText(string text,string name)
+    {
+        string start="const string "+name+"=\"\"\"\n";
+        var parts=text.Split(start,StringSplitOptions.None);
+        Need(parts.Length==2,"Method declaration "+name);
+        int end=parts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+        Need(end>=0,"Method terminator "+name);
+        return parts[1][..end];
+    }
+    var baseSource=Normalize(File.ReadAllText(Under(root,"baseline/"+product)));
+    var candidateSource=Normalize(File.ReadAllText(Under(root,"candidate/"+product)));
+    var experimentDriver=Normalize(File.ReadAllText(driver));
+    var oldMethod=MethodText(experimentDriver,"originalMethod");
+    var newMethod=MethodText(experimentDriver,"candidateMethod");
+    Need(baseSource.Split(oldMethod,StringSplitOptions.None).Length==2 &&
+        baseSource.Replace(oldMethod,newMethod,StringComparison.Ordinal)==candidateSource,"Only isolated exact rational quantile method delta.");
+    var originalProgram=Normalize(File.ReadAllText(Under(".",tool+"/Program.cs")));
+    const string startup="if (args is [\"--startup\"])";
+    const string modeStart="const string corpusMode= \"\"\"\n";
+    var modeParts=experimentDriver.Split(modeStart,StringSplitOptions.None);
+    Need(modeParts.Length==2,"Benchmark mode anchor.");
+    int modeEnd=modeParts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+    Need(modeEnd>=0,"Benchmark mode terminator.");
+    Need(originalProgram.Split(startup,StringSplitOptions.None).Length==2,"Benchmark startup anchor.");
+    var expectedProgram=originalProgram.Replace(startup,modeParts[1][..modeEnd]+"\n"+startup,StringComparison.Ordinal);
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"];
+    foreach(var variant in new[]{"baseline","candidate"})
+    {
+        Need(Normalize(File.ReadAllText(Under(root,variant+"/"+tool+"/Program.cs")))==expectedProgram &&
+            Hash(Under(root,variant+"/"+tool+"/Program.cs"))==S(report,"experimentProgramSha256") &&
+            Hash(Under(root,variant+"/"+tool+"/M12ExactQuantileCorpus.cs"))==S(report,"fixtureSha256") &&
+            File.ReadAllText(Under(root,variant+"/Directory.Build.targets"))=="<Project />\n","Declared experiment sources "+variant);
+        var binaries=report["binaryHashes"]![variant]!.AsObject();
+        Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Binary roster "+variant);
+        foreach(var (name,digest) in binaries)
+            Need(Hash(Under(root,variant+"/build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+                Hash(Under(root,variant+"/build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),
+                "Producer/consumer binary "+variant+"/"+name);
+    }
+    Need(S(report["binaryHashes"]!["baseline"]!,"dw.tools.math.statistics")!=S(report["binaryHashes"]!["candidate"]!,"dw.tools.math.statistics"),
+        "Candidate binary delta.");
+    (string Name,int Operations)[] plan=[("exact-small-type7",32),("exact-small-rank",32),("exact-shuffled-rank",2),("exact-shuffled-type7",2),("exact-repeated-type7",2),("exact-long-bits-rank",1)];
+    var workloadPlan=report["workloadPlan"]!.AsObject();
+    Need(workloadPlan.Count==plan.Length && plan.All(x=>I(workloadPlan,x.Name)==x.Operations),"Measured workload roster.");
+    CheckPairs(report,ledger,plan,exactQuantileExperiment:true);
+    var altered=report.DeepClone().AsObject();
+    foreach(var sample in Arr(altered,"samples").Where(x=>S(x,"Variant")=="candidate" && S(x,"Workload")=="exact-long-bits-rank"))
+        sample["ElapsedTicks"]=long.MaxValue/4;
+    Reject(()=>CheckPairs(altered,ledger,plan,exactQuantileExperiment:true),"altered-paired-ticks","MATH-RS507");
+    var flipped=report.DeepClone().AsObject();
+    flipped["eligible"]=false;
+    Reject(()=>CheckPairs(flipped,ledger,plan,exactQuantileExperiment:true),"altered-eligibility","MATH-RS507");
+    Console.WriteLine("MATH-RS507-RETAINED-EXACT-QUANTILE-SELECTION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=672|oracleControlsPerBuild=11|negativeControls=2|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS");
 }
