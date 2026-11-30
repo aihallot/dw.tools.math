@@ -101,16 +101,18 @@ public static class QuantileStatistics64
         RequireCount(sorted.Length, maxObservations);
         foreach (var value in sorted)
             RequireExactBudget(value);
-        Array.Sort(sorted);
+        bool fullSort = sorted.Length < 256;
+        if (fullSort) Array.Sort(sorted);
+        ExactRational AtRank(int rank) => fullSort ? sorted[rank] : Select(sorted, rank);
 
         if (convention == QuantileConvention64.NearestRank)
         {
             if (probability == ExactRational.Zero)
-                return sorted[0];
+                return AtRank(0);
             var scaled = probability.Numerator * sorted.Length;
             var rank = BigInteger.DivRem(scaled, probability.Denominator, out var rem);
             if (!rem.IsZero) rank++;
-            return sorted[(int)rank - 1];
+            return AtRank((int)rank - 1);
         }
 
         var scaledPosition = probability.Numerator * (sorted.Length - 1);
@@ -118,15 +120,55 @@ public static class QuantileStatistics64
             out var remainder);
         var lower = (int)integer;
         if (remainder.IsZero || lower == sorted.Length - 1)
-            return sorted[lower];
+            return AtRank(lower);
         var fraction = new ExactRational(remainder, probability.Denominator);
-        var delta = sorted[lower + 1] - sorted[lower];
+        var left = AtRank(lower);
+        var right = AtRank(lower + 1);
+        var delta = right - left;
         RequireExactBudget(delta);
         var scaledDelta = fraction * delta;
         RequireExactBudget(scaledDelta);
-        var result = sorted[lower] + scaledDelta;
+        var result = left + scaledDelta;
         RequireExactBudget(result);
         return result;
+
+        static ExactRational Select(ExactRational[] values, int rank)
+        {
+            int lo = 0, hi = values.Length - 1;
+            long remaining = 8L * values.Length;
+            while (lo < hi)
+            {
+                int length = hi - lo + 1;
+                if (length > remaining)
+                {
+                    Array.Sort(values, lo, length);
+                    return values[rank];
+                }
+                remaining -= length;
+                ExactRational pivot = values[lo + ((hi - lo) >> 1)];
+                int lt = lo, i = lo, gt = hi;
+                while (i <= gt)
+                {
+                    int comparison = values[i].CompareTo(pivot);
+                    if (comparison < 0)
+                    {
+                        (values[lt], values[i]) = (values[i], values[lt]);
+                        lt++;
+                        i++;
+                    }
+                    else if (comparison > 0)
+                    {
+                        (values[i], values[gt]) = (values[gt], values[i]);
+                        gt--;
+                    }
+                    else i++;
+                }
+                if (rank < lt) hi = lt - 1;
+                else if (rank > gt) lo = gt + 1;
+                else return values[rank];
+            }
+            return values[rank];
+        }
     }
 
     private static void RequireConvention(QuantileConvention64 convention)

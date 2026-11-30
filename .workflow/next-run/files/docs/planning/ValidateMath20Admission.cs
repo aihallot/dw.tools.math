@@ -58,6 +58,67 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-exact-quantile-selection-integration"])
+{
+    const string pin508="8a5eadb55a0786bfa65b4ac8256fa9896b0f4adb";
+    const string receipt508=".aura/workflow/reports/RS507/attempt-001.json";
+    var delivered508=Read(receipt508);
+    Exact(AtBaseline(pin508,receipt508),delivered508,"Immutable RS507 receipt.");
+    Need(S(delivered508,"runId")=="RS507" && S(delivered508,"outcome")=="succeeded" && (int?)delivered508["attempt"]==1 &&
+        S(delivered508["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered508["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)delivered508["priorInvocationFailures"]!["firstPassSucceeded"]==true && (bool?)delivered508["correctionMode"]==false &&
+        delivered508["boundaryViolations"]!.AsArray().Count==0 && delivered508["progress"]!["transitions"]!.AsArray().Count==0,"RS507 lineage.");
+    var focused508=Objects(delivered508,"validations").Single(x=>S(x,"Id")=="math-rs507-retained-exact-quantile-selection");
+    Need((int?)focused508["ExitCode"]==0 && S(focused508,"StandardOutput").Contains("MATH-RS507-RETAINED-EXACT-QUANTILE-SELECTION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=672|oracleControlsPerBuild=11|negativeControls=2|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS507/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS507/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent exact eligibility evidence.");
+    var expected508=AtBaseline(pin508,"docs/planning/backlog.json");
+    Need(S(expected508,"plan_version")=="0.1.263","Canonical baseline.");
+    var chunk508=Canonical(expected508).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected508).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected508).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    foreach(var path508 in new[]{"docs/engineering/m12-exact-quantile-selection-evidence-rs506.json","docs/planning/decisions/m12-exact-quantile-selection-verification-rs507.md","docs/planning/decisions/m12-exact-quantile-selection-integration-rs508.md","docs/engineering/ProbeM12IntegratedExactQuantiles.cs","src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M12ExactQuantileSelectionIntegrationTests.cs"})
+    {
+        Need(File.Exists(path508) && !Objects(chunk508,"files").Any(x=>x.GetValue<string>()==path508),"New evidence or integration material "+path508);
+        chunk508["files"]!.AsArray().Add(JsonValue.Create(path508));
+    }
+    foreach(var cmd508 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-exact-quantile-selection-experiment","dotnet run --file docs/engineering/ProbeM12IntegratedExactQuantiles.cs -- --check"})
+    {
+        Need(!Objects(chunk508,"commands").Any(x=>x.GetValue<string>()==cmd508),"New command.");
+        chunk508["commands"]!.AsArray().Add(JsonValue.Create(cmd508));
+    }
+    chunk508["readiness"]="RED done; GREEN in progress. RS507 independently verified exact rational selection eligibility. RS508 integrates only the qualified exact method and checks the fresh binary; finite selection and grouped API dispositions remain unchanged.";
+    chunk508["refinement"]="Preserve the exact retained candidate, unchanged finite binary64 method, bit-budget and enumeration semantics. Qualify a fresh isolated audited build with the 672-case corpus, eleven boundary controls, existing quantile self-tests and twelve targeted persistent tests. Historical experiments remain pinned to their prior graph; generic math, moments and numerical alternatives remain open.";
+    expected508["plan_version"]="0.1.264";
+    Exact(expected508,Read("docs/planning/backlog.json"),"Only bounded exact integration refinement.");
+    Exact(AtBaseline(pin508,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    static string Normalize508(string s)=>s.Replace("\r\n","\n",StringComparison.Ordinal);
+    const string product508="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string driver508="docs/engineering/ProbeM12ExactQuantileSelection.cs";
+    var oldSource508=Normalize508(AtBaselineText(pin508,product508));
+    var driverText508=Normalize508(AtBaselineText(pin508,driver508));
+    string Method508(string name)
+    {
+        var parts=driverText508.Split("const string "+name+"=\"\"\"\n",StringSplitOptions.None);
+        Need(parts.Length==2,"Exact candidate method anchor "+name);
+        int end=parts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+        Need(end>=0,"Exact method terminator.");
+        return parts[1][..end];
+    }
+    var before508=Method508("originalMethod");
+    var after508=Method508("candidateMethod");
+    Need(oldSource508.Split(before508,StringSplitOptions.None).Length==2 &&
+        oldSource508.Replace(before508,after508,StringComparison.Ordinal)==Normalize508(File.ReadAllText(product508)),"Only qualified exact method integrated.");
+    foreach(var path508 in new[]{"src/projects/dw.quantities/ExactRational.cs","tools/dw.tools.math.benchmarks/Program.cs",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj","tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "tests/projects/dw.tools.math.statistics.tests/packages.lock.json","docs/engineering/ProbeM12KernelExperiment.cs",
+        "docs/engineering/ProbeM12GroupedQuantiles.cs",driver508,"docs/engineering/fixtures/M12ExactQuantileCorpus.cs",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-exact-quantile-selection-evidence-rs506.json",
+        "docs/planning/decisions/m12-exact-quantile-selection-verification-rs507.md"})
+        Need(Normalize508(AtBaselineText(pin508,path508))==Normalize508(File.ReadAllText(path508)),"Unchanged retained authority "+path508);
+    Console.WriteLine("MATH-RS508-EXACT-INTEGRATION-SCOPE|verifiedCandidate=true|exactMethodOnly=true|nativeGreen=in-progress|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-exact-quantile-selection-experiment"])
 {
     const string pin506="24c3b9783aab2d845c1bca3dfff75a85d626e43c";
