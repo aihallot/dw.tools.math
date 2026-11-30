@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-moments-merge-experiment"]){CheckMomentsMergeExperiment();return;}
 if (args is ["--check-generic-math-kernel-experiment"]){CheckGenericMathKernelExperiment();return;}
 if (args is ["--check-integrated-exact-quantiles"]){CheckIntegratedExactQuantiles();return;}
 if (args is ["--check-exact-quantile-selection-experiment"]){CheckExactQuantileSelectionExperiment();return;}
@@ -576,12 +577,12 @@ static void CheckCrossCancellation()
     Reject(()=>CheckPairs(flipped,ledger,plan),"altered-eligibility","MATH-RS481");
     Console.WriteLine("MATH-RS481-RETAINED-CROSS-CANCEL|workloads=8|pairs=3|samples=336|inputIdentities=31|binaryIdentities=6|negativeControls=2|material=true|smallSafe=false|ordinarySafe=false|eligible=false|productionChanged=false|publication=false|PASS");
 }
-static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false,bool exactQuantileExperiment=false,bool genericMathExperiment=false)
+static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operations)[] plan,bool comparisonExperiment=false,bool decodeExperiment=false,bool quantileSelectionExperiment=false,bool groupedQuantileExperiment=false,bool exactQuantileExperiment=false,bool genericMathExperiment=false,bool momentsMergeExperiment=false)
 {
     var samples=Arr(report,"samples");
     var launches=Arr(report,"launches");
-    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)+(exactQuantileExperiment?1:0)+(genericMathExperiment?1:0)<=1,"One experiment scope.");
-    int expectedWorkloads=(groupedQuantileExperiment||exactQuantileExperiment||genericMathExperiment)?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
+    Need((comparisonExperiment?1:0)+(decodeExperiment?1:0)+(quantileSelectionExperiment?1:0)+(groupedQuantileExperiment?1:0)+(exactQuantileExperiment?1:0)+(genericMathExperiment?1:0)+(momentsMergeExperiment?1:0)<=1,"One experiment scope.");
+    int expectedWorkloads=(groupedQuantileExperiment||exactQuantileExperiment||genericMathExperiment||momentsMergeExperiment)?6:quantileSelectionExperiment?9:decodeExperiment?12:comparisonExperiment?10:8;
     Need(plan.Length==expectedWorkloads && samples.Length==expectedWorkloads*42 && launches.Length==6 &&
         L(report,"measurementElapsedMilliseconds") is >0 and <=180000,"Paired report roster.");
     for(int pair=0;pair<3;pair++)
@@ -628,6 +629,21 @@ static void CheckPairs(JsonNode report,JsonNode ledger,(string Name,int Operatio
             ("CandidateMedianNs",Median(candidate.Select(Ns))),("BaselineBytes",Median(baseline.Select(Alloc))),
             ("CandidateBytes",Median(candidate.Select(Alloc)))})
             Need(comparison[key]!.GetValue<double>()==value,"Independent comparison "+workload+"/"+key);
+    }
+    if(momentsMergeExperiment)
+    {
+        var mergeTarget=Arr(report,"comparisons").Single(x=>S(x,"Workload")=="merge-long-eight");
+        bool mergeMaterial=(D(mergeTarget,"BaselineBytes")>0 && D(mergeTarget,"CandidateBytes")<=D(mergeTarget,"BaselineBytes")*0.75) ||
+            D(mergeTarget,"MedianPairedRatio")<=0.80;
+        bool mergeTargetSafe=Safe(mergeTarget);
+        var mergeOrdinary=Arr(report,"comparisons").Where(x=>S(x,"Workload")!="merge-long-eight").ToArray();
+        Need(mergeOrdinary.Length==5,"Merge ordinary workload roster.");
+        bool mergeOrdinarySafe=mergeOrdinary.All(Safe);
+        bool mergeEligible=mergeMaterial && mergeTargetSafe && mergeOrdinarySafe;
+        foreach(var (key,value) in new[]{("material",mergeMaterial),( "targetSafe",mergeTargetSafe),("ordinarySafe",mergeOrdinarySafe),("eligible",mergeEligible)})
+            Need(B(report,key)==value && B(ledger,key)==value,"Independent merge design decision "+key);
+        Need(!mergeMaterial && !mergeTargetSafe && !mergeOrdinarySafe && !mergeEligible,"Observed merge ineligibility.");
+        return;
     }
     if(genericMathExperiment)
     {
@@ -1724,4 +1740,178 @@ static void CheckGenericMathKernelExperiment()
     flipped["eligible"]=true;
     Reject(()=>CheckPairs(flipped,ledger,plan,genericMathExperiment:true),"altered-eligibility","MATH-RS511");
     Console.WriteLine("MATH-RS511-RETAINED-GENERIC-MATH-KERNEL|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|admittedExactSourceDelta=1|negativeControls=2|material=false|targetSafe=true|ordinarySafe=true|eligible=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckMomentsMergeExperiment()
+{
+    var ledger=Read("docs/engineering/m12-moments-merge-evidence-rs512.json");
+    Need(S(ledger,"sourceResultCommit")=="f240aee66b215ccef98f74335f970d6f36e4b232" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS512/attempt-001.json" && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")=="math-rs512-moments-merge-paired" && I(ledger,"attempt")==1 && B(ledger,"firstPass") &&
+        S(ledger,"workspace")=="build/artifacts/m12-moments-merge-891f6548a0dd" &&
+        S(ledger,"reportSha256")=="172de0f125419b147864d6c4d706bfe4454861a269176b511fdb3d8aecad5c3e" &&
+        I(ledger,"reportBytes")==200693 && I(ledger,"pairs")==3 && I(ledger,"samples")==252 &&
+        I(ledger,"oracleCases")==84 && I(ledger,"oracleOutcomes")==252 && I(ledger,"oracleControls")==8 &&
+        I(ledger,"orderDifferences")==18 && I(ledger,"orderedDifferences")==29 &&
+        Arr(ledger,"comparisons").Length==6 && !B(ledger,"material") && !B(ledger,"targetSafe") &&
+        !B(ledger,"ordinarySafe") && !B(ledger,"eligible") && B(ledger,"sameBinary") &&
+        !B(ledger,"productionChanged") && !B(ledger,"publication"),"Pinned moments merge receipt.");
+    CheckReceipt(ledger,"RS512","MATH-RS512-",1,0,0);
+    var receipt=Read(S(ledger,"reportPath"));
+    Need(!B(receipt,"correctionMode") && I(receipt["priorInvocationFailures"]!,"count")==0 &&
+        Arr(receipt["progress"]!,"transitions").Length==0,"First-pass merge lineage.");
+    const string oracle="MATH-RS512-MERGE-CORPUS|cases=84|outcomes=252|controls=8|orderDifferences=18|orderedDifferences=29|sha256=bb3af837373e84fd0d7c7d14482cd62533181f9e065148763f5f61a1d1bfe575|PASS";
+    Need(S(ledger,"oracleMarker")==oracle && Arr(ledger,"markers").Any(x=>x.GetValue<string>()==oracle),"Corpus receipt.");
+    var root=S(ledger,"workspace");
+    var reportPath=Under(root,"comparison-report.json");
+    var bytes=File.ReadAllBytes(reportPath);
+    Need(bytes.Length==I(ledger,"reportBytes") && Digest(bytes)==S(ledger,"reportSha256"),"Retained comparison identity.");
+    var report=Read(reportPath);
+    const string product="src/projects/dw.tools.math.statistics/StreamingMoments64.cs";
+    const string tool="tools/dw.tools.math.benchmarks";
+    const string fixture="docs/engineering/fixtures/M12MomentsMergeCorpus.cs";
+    const string driver="docs/engineering/ProbeM12MomentsMerge.cs";
+    const string protocol="docs/planning/decisions/m12-streaming-moments-merge-experiment-rs512.md";
+    const string referenceRoot="build/artifacts/m12-numerical-red-1deae41b2dfb";
+    const string integratedRoot="build/artifacts/m12-exact-quantile-integration-94c2ea5456c4";
+    const string exactProduct="src/projects/dw.tools.math.statistics/QuantileStatistics64.cs";
+    const string exactSourceSha="d1a728cdcdb874c99f2220af658fa4fe50b0752944bd7223fea8f2bf0016073e";
+    var referencePath=Under(referenceRoot,"measurement-report.json");
+    var integratedPath=Under(integratedRoot,"integration-report.json");
+    Need(Hash(referencePath)=="ba8d13bee162c19d82ce018fe0bcc0478df61ee33b827370c33dfdd81916cbaf" &&
+        Hash(referencePath)==S(report,"sourceReferenceSha256") &&
+        Hash(integratedPath)=="29ae64aa0f8f84f714a35c496b19d4565caec32e6a2dd37bb936f1f4606cb04e" &&
+        Hash(integratedPath)==S(report,"integrationReferenceSha256") &&
+        S(report,"admittedExactSourceSha256")==exactSourceSha &&
+        S(report,"sourceCommit")=="88c014adac62eac7082a66a7b8c9b33dcd1b1386","Reference and admitted delta identities.");
+    var reference=Read(referencePath);
+    var integrated=Read(integratedPath);
+    Need(S(reference,"sourceCommit")=="f75812220598c9ec98377414c0e6926ef59bcc44" &&
+        S(integrated,"currentSourceSha256")==exactSourceSha && S(integrated,"candidateSourceSha256")==exactSourceSha &&
+        Hash(Under(integratedRoot,exactProduct))==exactSourceSha &&
+        S(report,"sdk")=="11.0.100" && S(report,"tfm")=="net11.0" && S(report,"configuration")=="Release" &&
+        B(report,"sameBinary") && B(report,"lockedRestore") && B(report,"auditEnabled") &&
+        !B(report,"productionChanged") && !B(report,"publication") &&
+        Hash(driver)==S(report,"driverSha256") && Hash(fixture)==S(report,"fixtureSha256") &&
+        Hash(protocol)==S(report,"protocolSha256") &&
+        I(report,"oracleCases")==84 && I(report,"oracleOutcomes")==252 && I(report,"oracleControls")==8 && S(report,"oracle")==oracle,
+        "Shared build scope and corpus.");
+    var historical=reference["inputHashes"]!.AsObject();
+    var admitted=integrated["currentInputHashes"]!.AsObject();
+    var inputs=report["inputHashes"]!.AsObject();
+    Need(inputs.Count==44 && historical.Count==44 && admitted.Count==64 &&
+        inputs.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(historical.Select(x=>x.Key)) &&
+        inputs.ContainsKey(product) && inputs.ContainsKey(tool+"/Program.cs") &&
+        S(historical,exactProduct)!=exactSourceSha,"Reconciled graph roster.");
+    foreach(var (path,digest) in historical)
+    {
+        string previous=digest!.GetValue<string>();
+        string expected=path==exactProduct?exactSourceSha:previous;
+        Need(S(inputs,path)==expected && S(admitted,path)==expected &&
+            Hash(Under(".",path))==expected && Hash(Under(referenceRoot,path))==previous,"Current/historical source "+path);
+        if(path!=tool+"/Program.cs")Need(Hash(Under(root,path))==expected,"Unchanged isolated input "+path);
+    }
+    static string Normalize(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    var driverText=Normalize(File.ReadAllText(driver));
+    const string modeStart="const string mode= \"\"\"\n";
+    var modeParts=driverText.Split(modeStart,StringSplitOptions.None);
+    Need(modeParts.Length==2,"Benchmark mode anchor.");
+    int modeEnd=modeParts[1].IndexOf("\n\"\"\";",StringComparison.Ordinal);
+    Need(modeEnd>=0,"Benchmark mode terminator.");
+    var originalProgram=Normalize(File.ReadAllText(Under(".",tool+"/Program.cs")));
+    const string startup="if (args is [\"--startup\"])";
+    Need(originalProgram.Split(startup,StringSplitOptions.None).Length==2,"Benchmark startup anchor.");
+    var expectedProgram=originalProgram.Replace(startup,modeParts[1][..modeEnd]+"\n"+startup,StringComparison.Ordinal);
+    Need(Normalize(File.ReadAllText(Under(root,tool+"/Program.cs")))==expectedProgram &&
+        Hash(Under(root,tool+"/Program.cs"))==S(report,"experimentProgramSha256") &&
+        Hash(Under(root,tool+"/M12MomentsMergeCorpus.cs"))==S(report,"fixtureSha256") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Only declared isolated benchmark additions.");
+    string[] assemblies=["dw.quantities","dw.tools.math.statistics","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.benchmarks"];
+    var binaries=report["binaryHashes"]!.AsObject();
+    Need(binaries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(assemblies),"Shared binary roster.");
+    foreach(var (name,digest) in binaries)
+        Need(Hash(Under(root,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==digest!.GetValue<string>() &&
+            Hash(Under(root,"build/artifacts/bin/dw.tools.math.benchmarks/Release/net11.0/"+name+".dll"))==digest.GetValue<string>(),
+            "Shared producer/consumer binary "+name);
+    (string Name,int Operations)[] plan=[("merge-small-four",128),("merge-pattern-four",16),("merge-long-eight",2),("merge-shifted-four",16),("merge-shifted-reverse-four",16),("merge-uneven-four",32)];
+    var workloadPlan=report["workloadPlan"]!.AsObject();
+    Need(workloadPlan.Count==plan.Length && plan.All(x=>I(workloadPlan,x.Name)==x.Operations),"Measured workload roster.");
+    var raw=Arr(report,"rawCorpus").Select(x=>x.GetValue<string>()).ToArray();
+    var corpus=Arr(report,"corpusRows");
+    const string casePrefix="MATH-RS512-MERGE-CASE|";
+    Need(raw.Length==84 && corpus.Length==84 &&
+        raw.All(x=>x.StartsWith(casePrefix,StringComparison.Ordinal)) &&
+        Digest(System.Text.Encoding.UTF8.GetBytes(string.Join("\n",raw)))=="bb3af837373e84fd0d7c7d14482cd62533181f9e065148763f5f61a1d1bfe575" &&
+        raw.Select(x=>JsonNode.Parse(x[casePrefix.Length..])).Zip(corpus).All(x=>JsonNode.DeepEquals(x.First,x.Second)),
+        "Raw corpus projection and digest.");
+    CheckCorpus(corpus);
+    void CheckCorpus(JsonNode[] rows)
+    {
+        Need(rows.Length==84,"Merge corpus case count.");
+        static (long? Mean,long? Population,long? Sample) Bits(JsonNode outcome)
+        {
+            static long? Bit(JsonNode? value)=>value is null?null:BitConverter.DoubleToInt64Bits(value.GetValue<double>());
+            return (Bit(outcome["Mean"]),Bit(outcome["PopulationVariance"]),Bit(outcome["SampleVariance"]));
+        }
+        static void Close(JsonNode? actual,double? expected,double absolute,double relative,string label)
+        {
+            if(expected is null){Need(actual is null,label);return;}
+            Need(actual is not null,label);
+            double value=actual!.GetValue<double>();
+            Need(double.IsFinite(value) && global::System.Math.Abs(value-expected.Value)<=absolute+relative*global::System.Math.Abs(expected.Value),label);
+        }
+        int index=0,orderDifferences=0,orderedDifferences=0;
+        foreach(int size in new[]{1,2,7,32,257,4096,65536})
+        for(int pattern=0;pattern<4;pattern++)
+        {
+            long sum=0,squares=0;
+            for(int i=0;i<size;i++)
+            {
+                long offset=pattern==3?3:((long)i*37)%19-9;
+                sum+=offset;squares+=offset*offset;
+            }
+            double origin=pattern is 1 or 2?1099511627776d:0d;
+            double scale=pattern is 1 or 2?1d/1024d:1d;
+            long n=size,numerator=checked(n*squares-sum*sum);
+            double mean=origin+(double)sum/n*scale;
+            double population=(double)numerator/(n*n)*scale*scale;
+            double? sample=size==1?null:(double)numerator/(n*(n-1))*scale*scale;
+            foreach(int partitions in new[]{1,4,8})
+            {
+                var row=rows[index++];
+                Need(I(row,"size")==size && I(row,"pattern")==pattern && I(row,"partitions")==partitions &&
+                    L(row,"sum")==sum && L(row,"squares")==squares &&
+                    row["origin"]!.GetValue<double>()==origin && row["scale"]!.GetValue<double>()==scale,
+                    "Independent integer sufficient-statistics roster.");
+                foreach(var name in new[]{"ordered","forward","reverse"})
+                {
+                    var outcome=row[name]!;
+                    Need(I(outcome,"Count")==size && I(outcome,"Precision")==0 &&
+                        outcome["PopulationVariance"]!.GetValue<double>()>=0d &&
+                        (outcome["SampleVariance"] is null || outcome["SampleVariance"]!.GetValue<double>()>=0d),"Result shape and nonnegative variance.");
+                    Close(outcome["Mean"],mean,origin==0d?1e-10d:0.00025d,0d,"Independent mean reference.");
+                    Close(outcome["PopulationVariance"],population,1e-15d,1e-11d,"Independent population variance.");
+                    Close(outcome["SampleVariance"],sample,1e-15d,1e-11d,"Independent sample variance.");
+                }
+                var ordered=Bits(row["ordered"]!);var forward=Bits(row["forward"]!);var reverse=Bits(row["reverse"]!);
+                if(forward!=reverse)orderDifferences++;
+                if(ordered!=forward)orderedDifferences++;
+                if(partitions==1)Need(ordered==forward && forward==reverse,"Single-partition bit identity.");
+            }
+        }
+        Need(index==84 && orderDifferences==I(ledger,"orderDifferences") &&
+            orderedDifferences==I(ledger,"orderedDifferences"),"Independent order sensitivity.");
+    }
+    CheckPairs(report,ledger,plan,momentsMergeExperiment:true);
+    var alteredCorpus=corpus.Select(x=>x.DeepClone()).ToArray();
+    alteredCorpus[0]["forward"]!["Mean"]=123456d;
+    Reject(()=>CheckCorpus(alteredCorpus),"altered-merge-mean","MATH-RS513");
+    var altered=report.DeepClone().AsObject();
+    foreach(var sample in Arr(altered,"samples").Where(x=>S(x,"Variant")=="candidate" && S(x,"Workload")=="merge-long-eight"))
+        sample["AllocatedBytes"]=long.MaxValue/4;
+    Reject(()=>CheckPairs(altered,ledger,plan,momentsMergeExperiment:true),"altered-paired-allocation","MATH-RS513");
+    var flipped=report.DeepClone().AsObject();
+    flipped["eligible"]=true;
+    Reject(()=>CheckPairs(flipped,ledger,plan,momentsMergeExperiment:true),"altered-eligibility","MATH-RS513");
+    Console.WriteLine("MATH-RS513-RETAINED-MOMENTS-MERGE|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=84|oracleOutcomes=252|oracleControls=8|orderDifferences=18|orderedDifferences=29|admittedExactSourceDelta=1|negativeControls=3|sameBinary=true|material=false|targetSafe=false|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS");
 }
