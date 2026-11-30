@@ -58,6 +58,51 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-exact-quantile-selection-experiment"])
+{
+    const string pin506="24c3b9783aab2d845c1bca3dfff75a85d626e43c";
+    const string receipt506=".aura/workflow/reports/RS505/attempt-001.json";
+    var delivered506=Read(receipt506);
+    Exact(AtBaseline(pin506,receipt506),delivered506,"Immutable RS505 receipt.");
+    Need(S(delivered506,"runId")=="RS505" && S(delivered506,"outcome")=="succeeded" && (int?)delivered506["attempt"]==1 &&
+        S(delivered506["executor"]!,"toolVersion")=="0.1.82" && (int?)delivered506["priorInvocationFailures"]!["count"]==1 &&
+        (int?)delivered506["priorInvocationFailures"]!["preparationFailureCount"]==1 &&
+        (int?)delivered506["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)delivered506["priorInvocationFailures"]!["firstPassSucceeded"]==false && (bool?)delivered506["correctionMode"]==false &&
+        delivered506["boundaryViolations"]!.AsArray().Count==0 && delivered506["progress"]!["transitions"]!.AsArray().Count==0,"RS505 lineage.");
+    var focused506=Objects(delivered506,"validations").Single(x=>S(x,"Id")=="math-rs505-retained-grouped-quantiles");
+    Need((int?)focused506["ExitCode"]==0 && S(focused506,"StandardOutput").Contains("MATH-RS505-RETAINED-GROUPED-QUANTILES|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=1540|groups=77|groupRefusals=6|negativeControls=2|sameBinary=true|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",StringComparison.Ordinal) &&
+        (bool?)Read(".workflow/runs/RS505/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS505/preparation-proof.json")["rehearsedValidationCount"]==2,"Independent grouped design evidence.");
+    var expected506=AtBaseline(pin506,"docs/planning/backlog.json");
+    Need(S(expected506,"plan_version")=="0.1.262","Canonical baseline.");
+    var chunk506=Canonical(expected506).Single(x=>S(x,"id")=="M12-W02-C02");
+    Need(S(Canonical(expected506).Single(x=>S(x,"id")=="M12-W02-C02-T1-R"),"status")=="done" &&
+        S(Canonical(expected506).Single(x=>S(x,"id")=="M12-W02-C02-T1-G"),"status")=="in_progress","Unchanged lifecycle.");
+    foreach(var path506 in new[]{"docs/engineering/m12-grouped-quantile-evidence-rs504.json","docs/planning/decisions/m12-grouped-quantile-verification-rs505.md","docs/planning/decisions/m12-exact-quantile-selection-experiment-rs506.md","docs/engineering/ProbeM12ExactQuantileSelection.cs","docs/engineering/fixtures/M12ExactQuantileCorpus.cs"})
+    {
+        Need(File.Exists(path506) && !Objects(chunk506,"files").Any(x=>x.GetValue<string>()==path506),"New evidence or experiment material "+path506);
+        chunk506["files"]!.AsArray().Add(JsonValue.Create(path506));
+    }
+    foreach(var cmd506 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-grouped-quantile-experiment","dotnet run --file docs/engineering/ProbeM12ExactQuantileSelection.cs -- --check-exact-quantile-selection"})
+    {
+        Need(!Objects(chunk506,"commands").Any(x=>x.GetValue<string>()==cmd506),"New command.");
+        chunk506["commands"]!.AsArray().Add(JsonValue.Create(cmd506));
+    }
+    chunk506["readiness"]="RED done; GREEN in progress. RS505 independently verified grouped finite quantile design interest; no API is admitted. RS506 isolates bounded exact rational selection against the existing full sort.";
+    chunk506["refinement"]="Keep finite selection rejected and grouped-query API design separate. Preserve exact rational validation and intermediate bit budgets, compare six exact workloads with 672 independent reference cases and eleven boundary controls per build, and independently verify retained measurements. Generic math, moments and numerical candidates remain open.";
+    expected506["plan_version"]="0.1.263";
+    Exact(expected506,Read("docs/planning/backlog.json"),"Only bounded exact experiment refinement.");
+    Exact(AtBaseline(pin506,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"Native plan unchanged.");
+    foreach(var path506 in new[]{"src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","src/projects/dw.quantities/ExactRational.cs",
+        "tools/dw.tools.math.benchmarks/Program.cs","tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "docs/engineering/ProbeM12KernelExperiment.cs","docs/engineering/ProbeM12GroupedQuantiles.cs","docs/engineering/fixtures/M12GroupedQuantileCorpus.cs",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-grouped-quantile-evidence-rs504.json","docs/planning/decisions/m12-grouped-quantile-verification-rs505.md"})
+        Need(AtBaselineText(pin506,path506).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path506).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path506);
+    Console.WriteLine("MATH-RS506-EXACT-SCOPE|groupedDesignInterest=true|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-grouped-quantile-experiment"])
 {
     const string pin504="f4d71e37a0fda66c3e0da503678fe4cdda6aa3d0";
