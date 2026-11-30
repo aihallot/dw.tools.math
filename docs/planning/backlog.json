@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.270",
+  "plan_version": "0.1.271",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11710,7 +11710,12 @@
         "docs/planning/decisions/m12-numerical-output-allocation-experiment-verification-rs519.md",
         "docs/planning/decisions/m12-numerical-output-allocation-integration-rs520.md",
         "docs/engineering/ProbeM12IntegratedOutputAllocation.cs",
-        "tests/projects/dw.tools.math.numerics.tests/M12NumericalOutputAllocationIntegrationTests.cs"
+        "tests/projects/dw.tools.math.numerics.tests/M12NumericalOutputAllocationIntegrationTests.cs",
+        "docs/engineering/m12-integrated-output-allocation-evidence-rs520.json",
+        "docs/planning/decisions/m12-numerical-output-allocation-integration-verification-rs521.md",
+        "docs/planning/decisions/m12-elementwise-simd-experiment-rs522.md",
+        "docs/engineering/ProbeM12ElementwiseSimd.cs",
+        "docs/engineering/fixtures/M12ElementwiseSimdCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11737,7 +11742,9 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-contiguous-access",
         "dotnet run --file docs/engineering/ProbeM12NumericalOutputAllocation.cs -- --check-output-allocation",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-output-allocation-experiment",
-        "dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-output-allocation",
+        "dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd"
       ],
       "evidence": [],
       "tasks": [
@@ -11775,8 +11782,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS519 independently verified output allocation eligibility. RS520 integrates exactly the seven qualified patches and qualifies the fresh binary without changing ordered arithmetic or public ownership.",
-      "refinement": "Preserve the two previously admitted source deltas, scalar order, immutable storage, shape/work budgets and finite checks. Qualify 25 focused persistent tests, 168 reused bit/refusal cases, 36 ownership/addition cases with eight controls and existing numerical and quantile controls on an audited isolated build. Elementwise SIMD remains a separate hypothesis."
+      "readiness": "RED done; GREEN in progress. RS521 independently verified immutable numerical output allocation integration; RS522 evaluates hardware-guarded elementwise SIMD addition in isolation.",
+      "refinement": "Preserve the three admitted source deltas, ordered reductions, immutable builders and finite checks. Reuse 168 ordered cases and 36 ownership cases with eight controls; add 105 SIMD boundary cases and forced scalar parity. Measure eight workloads with 336 paired observations and observed acceleration; correctness without material improvement remains ineligible."
     },
     {
       "id": "M12-W02-C03",
