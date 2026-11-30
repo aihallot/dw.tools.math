@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.271",
+  "plan_version": "0.1.272",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11715,7 +11715,10 @@
         "docs/planning/decisions/m12-numerical-output-allocation-integration-verification-rs521.md",
         "docs/planning/decisions/m12-elementwise-simd-experiment-rs522.md",
         "docs/engineering/ProbeM12ElementwiseSimd.cs",
-        "docs/engineering/fixtures/M12ElementwiseSimdCorpus.cs"
+        "docs/engineering/fixtures/M12ElementwiseSimdCorpus.cs",
+        "docs/engineering/m12-elementwise-simd-evidence-rs522.json",
+        "docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md",
+        "docs/planning/decisions/m12-kernels-green-closure-rs524.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12BenchmarkMeasurements.cs -- --check-quantiles",
@@ -11744,7 +11747,8 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-output-allocation-experiment",
         "dotnet run --file docs/engineering/ProbeM12IntegratedOutputAllocation.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-output-allocation",
-        "dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd"
+        "dotnet run --file docs/engineering/ProbeM12ElementwiseSimd.cs -- --check-elementwise-simd",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment"
       ],
       "evidence": [],
       "tasks": [
@@ -11782,8 +11786,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS521 independently verified immutable numerical output allocation integration; RS522 evaluates hardware-guarded elementwise SIMD addition in isolation.",
-      "refinement": "Preserve the three admitted source deltas, ordered reductions, immutable builders and finite checks. Reuse 168 ordered cases and 36 ownership cases with eight controls; add 105 SIMD boundary cases and forced scalar parity. Measure eight workloads with 336 paired observations and observed acceleration; correctness without material improvement remains ineligible."
+      "readiness": "RS523 independently verified the final elementwise SIMD rejection. RS524 targets native GREEN completion and verification readiness; canonical lifecycle reconciliation follows the durable receipt.",
+      "refinement": "Eight measured hypotheses have bounded dispositions: three independently verified integrations, four rejected candidates and one grouped-query design-only result. Preserve scalar ordered reductions, existing public APIs and all numerical contracts. Reordered SIMD/TensorPrimitives reductions are outside the ordered contract; retain scalar production paths and historical evidence. Final integrated compatibility and Discovery verification remains separate."
     },
     {
       "id": "M12-W02-C03",

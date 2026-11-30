@@ -58,6 +58,92 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+if (args is ["--m12-kernels-green-closure"])
+{
+    const string pin524="2ed79284f0943928626fe3a141a992b8f9dbfdc4";
+    foreach(var (run524,id524,marker524,prepFailures524) in new[]{
+        ("RS503","math-rs503-retained-quantile-selection","MATH-RS503-RETAINED-QUANTILE-SELECTION|workloads=9|pairs=3|samples=378|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=1540|negativeControls=2|material=true|targetSafe=true|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS505","math-rs505-retained-grouped-quantiles","MATH-RS505-RETAINED-GROUPED-QUANTILES|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=1540|groups=77|groupRefusals=6|negativeControls=2|sameBinary=true|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",1),
+        ("RS507","math-rs507-retained-exact-quantile-selection","MATH-RS507-RETAINED-EXACT-QUANTILE-SELECTION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=672|oracleControlsPerBuild=11|negativeControls=2|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS509","math-rs509-retained-exact-quantile-integration","MATH-RS509-RETAINED-EXACT-QUANTILE-INTEGRATION|historicalInputs=44|historicalTestInputs=19|currentInputs=64|exactSourceDelta=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=12|oracleCases=672|oracleControls=11|negativeControls=2|rebuild=false|productionChanged=false|publication=false|PASS",0),
+        ("RS511","math-rs511-retained-generic-math-kernel","MATH-RS511-RETAINED-GENERIC-MATH-KERNEL|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|admittedExactSourceDelta=1|negativeControls=2|material=false|targetSafe=true|ordinarySafe=true|eligible=false|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS513","math-rs513-retained-moments-merge","MATH-RS513-RETAINED-MOMENTS-MERGE|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=5|oracleCases=84|oracleOutcomes=252|oracleControls=8|orderDifferences=18|orderedDifferences=29|admittedExactSourceDelta=1|negativeControls=3|sameBinary=true|material=false|targetSafe=false|ordinarySafe=false|eligible=false|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS515","math-rs515-retained-contiguous-access","MATH-RS515-RETAINED-CONTIGUOUS-ACCESS|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|admittedExactSourceDelta=1|negativeControls=2|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS517","math-rs517-retained-contiguous-access-integration","MATH-RS517-RETAINED-CONTIGUOUS-ACCESS-INTEGRATION|historicalInputs=44|historicalTestInputs=10|currentInputs=55|admittedExactSourceDelta=1|contiguousSourceDelta=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=21|oracleCases=168|oracleRefusals=39|negativeControls=3|rebuild=false|productionChanged=false|publication=false|PASS",0),
+        ("RS519","math-rs519-retained-output-allocation","MATH-RS519-RETAINED-OUTPUT-ALLOCATION|workloads=6|pairs=3|samples=252|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|ownershipCasesPerBuild=36|ownershipRefusalsPerBuild=6|ownershipControlsPerBuild=8|admittedSourceDeltas=2|negativeControls=4|material=true|targetSafe=true|ordinarySafe=true|eligible=true|replay=false|productionChanged=false|publication=false|PASS",0),
+        ("RS521","math-rs521-retained-integrated-output-allocation","MATH-RS521-RETAINED-OUTPUT-ALLOCATION-INTEGRATION|historicalInputs=44|historicalTestInputs=10|currentInputs=56|admittedSourceDeltas=3|priorTestFiles=1|newTestFiles=1|variantBinaryIdentities=10|freshBinaryIdentities=6|focusedPassed=25|oracleCases=168|oracleRefusals=39|ownershipCases=36|ownershipRefusals=6|ownershipControls=8|negativeControls=4|rebuild=false|productionChanged=false|publication=false|PASS",0),
+        ("RS523","math-rs523-retained-elementwise-simd","MATH-RS523-RETAINED-ELEMENTWISE-SIMD|workloads=8|pairs=3|samples=336|inputIdentities=44|binaryIdentities=10|oracleCasesPerBuild=168|oracleRefusalsPerBuild=39|ownershipCasesPerBuild=36|ownershipRefusalsPerBuild=6|ownershipControlsPerBuild=8|simdCasesPerBuild=105|simdRefusalsPerBuild=45|admittedSourceDeltas=3|negativeControls=6|forcedScalar=true|hardwareAccelerated=true|material=false|targetSafe=true|ordinarySafe=true|eligible=false|replay=false|productionChanged=false|publication=false|PASS",0)
+    })
+    {
+        var path524=".aura/workflow/reports/"+run524+"/attempt-001.json";
+        var report524=Read(path524);
+        Exact(AtBaseline(pin524,path524),report524,"Immutable receipt "+run524);
+        Need(S(report524,"runId")==run524 && S(report524,"outcome")=="succeeded" &&
+            (int?)report524["attempt"]==1 && S(report524["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report524["priorInvocationFailures"]!["count"]==prepFailures524 &&
+            (int?)report524["priorInvocationFailures"]!["preparationFailureCount"]==prepFailures524 &&
+            (int?)report524["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+            (bool?)report524["priorInvocationFailures"]!["firstPassSucceeded"]==(prepFailures524==0) &&
+            (bool?)report524["correctionMode"]==false &&
+            report524["boundaryViolations"]!.AsArray().Count==0 &&
+            Objects(report524["progress"]!,"transitions").Count()==0,"Verification lineage "+run524);
+        var result524=Objects(report524,"validations").Single(x=>S(x,"Id")==id524);
+        Need((int?)result524["ExitCode"]==0 && (bool?)result524["TimedOut"]==false &&
+            (bool?)result524["Cancelled"]==false &&
+            S(result524,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+                .Count(x=>x.TrimEnd('\r')==marker524)==1,"Verification marker "+run524);
+        var proof524=Read(".workflow/runs/"+run524+"/preparation-proof.json");
+        Need((bool?)proof524["payloadCompiled"]==true && (int?)proof524["rehearsedValidationCount"]==2,"Verification preparation "+run524);
+    }
+    var expected524=AtBaseline(pin524,"docs/planning/backlog.json");
+    Need(S(expected524,"plan_version")=="0.1.271","Canonical GREEN baseline.");
+    var chunk524=Canonical(expected524).Single(x=>S(x,"id")=="M12-W02-C02");
+    var red524=Canonical(expected524).Single(x=>S(x,"id")=="M12-W02-C02-T1-R");
+    var green524=Canonical(expected524).Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    var verify524=Canonical(expected524).Single(x=>S(x,"id")=="M12-W02-C02-T1-V");
+    Need(S(chunk524,"status")=="in_progress" && S(red524,"status")=="done" &&
+        S(green524,"status")=="in_progress" && S(verify524,"status")=="planned" &&
+        green524["evidence"]!.AsArray().Count==0 && verify524["evidence"]!.AsArray().Count==0,"Canonical GREEN lifecycle.");
+    foreach(var path524 in new[]{"docs/engineering/m12-elementwise-simd-evidence-rs522.json","docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md","docs/planning/decisions/m12-kernels-green-closure-rs524.md"})
+    {
+        Need(File.Exists(path524) && !Objects(chunk524,"files").Any(x=>x.GetValue<string>()==path524),"New closure material "+path524);
+        chunk524["files"]!.AsArray().Add(JsonValue.Create(path524));
+    }
+    const string command524="dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-elementwise-simd-experiment";
+    Need(!Objects(chunk524,"commands").Any(x=>x.GetValue<string>()==command524),"New verification command.");
+    chunk524["commands"]!.AsArray().Add(JsonValue.Create(command524));
+    chunk524["readiness"]="RS523 independently verified the final elementwise SIMD rejection. RS524 targets native GREEN completion and verification readiness; canonical lifecycle reconciliation follows the durable receipt.";
+    chunk524["refinement"]="Eight measured hypotheses have bounded dispositions: three independently verified integrations, four rejected candidates and one grouped-query design-only result. Preserve scalar ordered reductions, existing public APIs and all numerical contracts. Reordered SIMD/TensorPrimitives reductions are outside the ordered contract; retain scalar production paths and historical evidence. Final integrated compatibility and Discovery verification remains separate.";
+    expected524["plan_version"]="0.1.272";
+    Exact(expected524,Read("docs/planning/backlog.json"),"Canonical GREEN closure material only.");
+    var native524=AtBaseline(pin524,".aura/workflow/plan/project.json");
+    var nodes524=Objects(native524,"milestones").SelectMany(Walk).ToArray();
+    var nativeGreen524=nodes524.Single(x=>S(x,"id")=="M12-W02-C02-T1-G");
+    var nativeVerify524=nodes524.Single(x=>S(x,"id")=="M12-W02-C02-T1-V");
+    Need(S(nativeGreen524,"state")=="in-progress" && S(nativeVerify524,"state")=="not-ready","Native GREEN baseline.");
+    nativeGreen524["state"]="done";
+    nativeVerify524["state"]="ready";
+    Exact(native524,Read(".aura/workflow/plan/project.json"),"Only GREEN closure and verification readiness admitted.");
+    static string Normalize524(string value)=>value.Replace("\r\n","\n",StringComparison.Ordinal);
+    foreach(var (path524,commit524) in new[]{
+        ("src/projects/dw.tools.math.statistics/QuantileStatistics64.cs","9a2c9089bfd283a300b08e8227dfe1768e55fed5"),
+        ("src/projects/dw.tools.math.numerics/NumericalMatrices.cs","c821dac71d8e8bb8c947bbbc9a9a8afb6a6fdc8a"),
+        ("src/projects/dw.tools.math.statistics/StreamingMoments64.cs","588544a335975d7a223e65fe165eca479f036469"),
+        ("tools/dw.tools.math.benchmarks/Program.cs",pin524),
+        ("tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",pin524),
+        ("tools/dw.tools.math.benchmarks/packages.lock.json",pin524),
+        ("docs/engineering/VerifyM12RetainedBenchmark.cs",pin524),
+        ("docs/engineering/ProbeM12IntegratedExactQuantiles.cs",pin524),
+        ("docs/engineering/ProbeM12IntegratedContiguousAccess.cs",pin524),
+        ("docs/engineering/ProbeM12IntegratedOutputAllocation.cs",pin524),
+        ("docs/engineering/ProbeM12ElementwiseSimd.cs",pin524),
+        ("docs/engineering/m12-elementwise-simd-evidence-rs522.json",pin524),
+        ("docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md",pin524)
+    })
+        Need(Normalize524(AtBaselineText(commit524,path524))==Normalize524(File.ReadAllText(path524)),"Unchanged or qualified source authority "+path524);
+    Console.WriteLine("MATH-RS524-KERNELS-GREEN-CLOSURE|experiments=8|workloads=53|samples=2226|verifiedIntegrations=3|rejected=4|designOnly=1|verificationReceipts=11|firstPassVerifications=10|preparationRefusals=1|nativeGreen=done|nativeVerify=ready|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-elementwise-simd-experiment"])
 {
     const string pin522="b5a33079b4ad88900203ded56543a25f54829076";
