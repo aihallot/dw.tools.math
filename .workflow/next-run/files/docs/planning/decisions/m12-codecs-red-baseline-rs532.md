@@ -1,0 +1,9 @@
+# M12 — Current-source display and interoperability codecs RED baseline (RS532)
+
+[RS531](https://github.com/aihallot/dw.tools.math/commit/9fbe1f334022ec5198c65a4b071e34647722f09c) independently verified the RS530 canonical IR baseline. Reconcile its evidence in C03 without advancing RED. Reuse the entire existing M5 codec test project rather than introduce duplicate contract tests.
+
+Pin 23 current IR/Quantities/build inputs from RS530, 11 historical codec source/build inputs and 18 historical codec test inputs from RS440 (52 total). Require exact current and retained copy identities. Restore locked with audit enabled and build the isolated codec test project on SDK 11.0.100/net11 Release. Compare the full passing TRX roster to the 350 pinned test-method declarations in 16 classes (342 contract/boundary tests and eight historical RED API checks). Authenticate four producer identities and required consumer copies.
+
+Use the independent exact half IR literal and domain-separated hash, with eight pinned representation literals: canonical text, LaTeX, Content/Presentation/annotated MathML, OMML and inline/block Markdown. Check text exactly and XML tree identity against independent literals; retain observed serialized strings and their UTF-8 digests for later lexical compatibility. Qualify import only under the existing annotation/original-IR contracts. Five existing typed refusal examples must remain proof-free: noncanonical rational, ambiguous LaTeX, presentation-only MathML, altered OMML and invalid Markdown placement. Three negative controls substitute a LaTeX representation, XML tree and refusal status. No general typography inverse, whole-document conversion or new API claim.
+
+Retain the bounded report, exact TRX roster and raw serialized strings. Independently verify before any candidate admission. SplitMix64 and stable SDK feature probes remain separate. No timing, production mutation or publication.
