@@ -4449,7 +4449,7 @@ static void CheckDirectGeneratedJsonMeasurement()
     wrong=report.DeepClone();wrong["observation"]!["refusals"]![13]!["type"]="JsonException";Reject(()=>CheckObservations(wrong));
     wrong=report.DeepClone();wrong["directProjection"]=false;Reject(()=>CheckScope(wrong));
     wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["operations"]=1;Reject(()=>CheckPairs(wrong));
-    wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["candidateTicks"]=0;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["candidateTicks"]=0L;Reject(()=>CheckPairs(wrong));
     wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["baselineFirst"]=false;Reject(()=>CheckPairs(wrong));
     wrong=report.DeepClone();wrong["observation"]!["encodeRefusals"]=0;Reject(()=>CheckPairs(wrong));
     foreach(var summary in summaries)
