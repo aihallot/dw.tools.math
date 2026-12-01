@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "RS545",
+  "title": "Probe direct generated canonical IR JSON projection",
+  "commitMessage": "test: probe direct source-generated canonical IR JSON projection",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Probe isolated direct typed wire projection with generated JSON metadata.",
+    "value": "Compare canonical encoding against exact qualified binaries and historical fixtures without reusing the existing encoding in the candidate.",
+    "debtChanges": [
+      "No performance, production admission or AOT claim."
+    ],
+    "nextAction": "Independently verify retained direct projection evidence.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12DirectGeneratedJson.cs",
+    "docs/engineering/fixtures/M12DirectGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-direct-generated-json-experiment-rs545.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "docs/engineering/ProbeM12DirectGeneratedJson.cs",
+      "sourcePath": "files/docs/engineering/ProbeM12DirectGeneratedJson.cs"
+    },
+    {
+      "path": "docs/engineering/fixtures/M12DirectGeneratedJsonCorpus.cs",
+      "sourcePath": "files/docs/engineering/fixtures/M12DirectGeneratedJsonCorpus.cs"
+    },
+    {
+      "path": "docs/planning/decisions/m12-direct-generated-json-experiment-rs545.md",
+      "sourcePath": "files/docs/planning/decisions/m12-direct-generated-json-experiment-rs545.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": "M12-W02-C03-T1-G"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.280"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/workflow/manifest.json",
+      "jsonPointer": "/guidanceVersion",
+      "expectedValue": "0.32"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/version",
+      "expectedValue": "11.0.100"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/allocatedAttemptFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/preparationFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/correctionMode",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS544/attempt-001.json",
+      "jsonPointer": "/correctionSourceAttempt",
+      "expectedValue": null
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs545-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs545-direct-generated-json",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12DirectGeneratedJson.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
