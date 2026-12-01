@@ -74,10 +74,10 @@ if (args is ["--m12-ir-codecs-language-green-closure"])
     {
         if(!array.Any(x=>x!.GetValue<string>()==value)) array.Add(JsonValue.Create(value));
     }
-    for(int n=540;n<=555;n++)
+    for(int runNumber556=540;runNumber556<=555;runNumber556++)
     {
-        var id="RS"+n;
-        int attempt=n==543?3:n==542||n==548?2:1;
+        var id="RS"+runNumber556;
+        int attempt=runNumber556==543?3:runNumber556==542||runNumber556==548?2:1;
         string path=$".aura/workflow/reports/{id}/attempt-{attempt:000}.json";
         var receipt=Read(path);
         Exact(AtBaseline(pin556,path),receipt,"Immutable receipt "+id);
@@ -109,7 +109,7 @@ if (args is ["--m12-ir-codecs-language-green-closure"])
         {
             Need((int?)v["ExitCode"]==0 && (bool?)v["TimedOut"]==false && (bool?)v["Cancelled"]==false,"Successful validation "+id);
             var output=S(v,"StandardOutput");
-            Need(n==551?output.Contains("Passed:    53",StringComparison.Ordinal) && output.Contains("Failed:     0",StringComparison.Ordinal):output.Split('\n').Any(line=>line.StartsWith("MATH-"+id+"-",StringComparison.Ordinal)&&line.TrimEnd().EndsWith("|PASS",StringComparison.Ordinal)),"Retained marker "+id);
+            Need(runNumber556==551?output.Contains("Passed:    53",StringComparison.Ordinal) && output.Contains("Failed:     0",StringComparison.Ordinal):output.Split('\n').Any(line=>line.StartsWith("MATH-"+id+"-",StringComparison.Ordinal)&&line.TrimEnd().EndsWith("|PASS",StringComparison.Ordinal)),"Retained marker "+id);
             Add556(commands556,S(v,"FileName")+" "+string.Join(" ",Objects(v,"Arguments").Select(x=>x.GetValue<string>())));
         }
         Add556(files556,path);

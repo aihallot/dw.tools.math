@@ -19,7 +19,7 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisi
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C03")!;
-    string[] additions=[ 
+    string[] additions=[
         "docs/engineering/VerifyM12RetainedBenchmark.cs",
         "docs/engineering/m12-union-evidence-rs539.json",
         "docs/planning/decisions/m12-union-retained-verification-rs540.md",
@@ -78,7 +78,7 @@ p.Json.EditObject("docs/planning/backlog.json",doc =>
         ".aura/workflow/reports/RS555/attempt-001.json",
         "docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md"
     ];
-    string[] commandAdditions=[ 
+    string[] commandAdditions=[
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-union-representation",
         "dotnet run --file docs/engineering/ProbeM12UnionComparison.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-union-comparison",
