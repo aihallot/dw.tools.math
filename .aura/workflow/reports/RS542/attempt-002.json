@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS542",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-01T11:07:40.7930973+00:00",
+  "completedAtUtc": "2026-12-01T11:07:46.6475536+00:00",
+  "durationMilliseconds": 5854,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-union-comparison-evidence-rs541.json",
+    "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-union-comparison-evidence-rs541.json",
+    "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261201T110405Z-aa470e7d628be07d"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261201T110405Z-aa470e7d628be07d",
+        "runId": "RS542",
+        "scope": "rs542",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs542-retained-union-comparison",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs542/run-next-20261201T110405Z-aa470e7d628be07d"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS542/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-acdf0fbd7dff4cec8104ef7f6b0466a2\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 629,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS541/attempt-001.json run=RS541 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=320550\r\n[files.replace-from-staged] NOCHANGE path=docs/engineering/m12-union-comparison-evidence-rs541.json staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md bytes=1573\r\n[payload] OK operations=7 changed=2 no-change=1 verified=4 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS542/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS541/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS541 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a24b1369d4b376bc9a2b0443ad42102b23d5208092e7133db8357077c61ee882",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C03-T1-G state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "0b6c73e93350b149d6fb294eb3b09dea357a630c801abfe095a4ad8c71eeeb6f",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "Status": 1,
+        "Summary": "bytes=320550",
+        "Details": null,
+        "BeforeSha256": "c6b991c12208a0c2edea3eca4c01af82ff7d0e92d3aee98c51d79f5fc67faa43",
+        "AfterSha256": "e575cd70208ccc527ac02569df1449156b4fc525a3d4a5fd1fd79da96436106f",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/m12-union-comparison-evidence-rs541.json",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "ad1c9be5bd76cdee284c8eaab696155cfa325ffd44e2b4ea61ef9eefecf4371d",
+        "AfterSha256": "ad1c9be5bd76cdee284c8eaab696155cfa325ffd44e2b4ea61ef9eefecf4371d",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md",
+        "Status": 1,
+        "Summary": "bytes=1573",
+        "Details": null,
+        "BeforeSha256": "67407db8daa98b9ef7723d6d7d4d0346a38c1e5262d281849aa0c0e3747a0680",
+        "AfterSha256": "37d0061c6966392f4e6ac058755a138436f8490014d38208f4204f708d5d5b91",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 36538,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/VerifyM12RetainedBenchmark.cs",
+      "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+    ],
+    "validations": [
+      {
+        "id": "math-rs542-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs542-retained-union-comparison",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-union-comparison"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 4913,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=4913\r\nMATH-RS542-UNION-MEASURE|workload=construct|recordMedianNs=39.85|unionMedianNs=31.15|recordMedianBytes=31.2|unionMedianBytes=31.2|pairedMedianRatio=0.846264367816092|diagnosticOnly=false|PASS\r\nMATH-RS542-UNION-MEASURE|workload=dispatch|recordMedianNs=17|unionMedianNs=19.4|recordMedianBytes=0|unionMedianBytes=0|pairedMedianRatio=1.1356932153392332|diagnosticOnly=false|PASS\r\nMATH-RS542-UNION-MEASURE|workload=encode|recordMedianNs=1548.8|unionMedianNs=1363|recordMedianBytes=1114.4|unionMedianBytes=994.4|pairedMedianRatio=0.8880908332426452|diagnosticOnly=true|PASS\r\nMATH-RS542-RETAINED-UNION-COMPARISON|launches=3|scalarCasesPerLaunch=10|samples=126|negativeControls=6|diagnosticEligibility=ineligible|rebuild=false|replay=false|productionChanged=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261201T110640Z-d51e3d9391448745",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "3507415d8bc8e6fe6216ee2cb90d6ed808175f69",
+  "invocationStartedAtUtc": "2026-12-01T11:06:40.3956729+00:00",
+  "invocationDurationMilliseconds": 66251,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS542",
+      "title": "Independently verify retained union scalar comparison",
+      "projectNodes": [
+        "M12-W02-C03-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Authenticate RS541 and independently recompute paired union scalar measurements.",
+      "value": "Verify 126 observations, exact binary identity, scalar hashes, independent checksums, medians and six corruption controls.",
+      "debtChanges": [
+        "Encoding is diagnostic only; no full graph or API compatibility claim.",
+        "No production admission."
+      ],
+      "nextAction": "Record union disposition and proceed with separate source-generated JSON experiment.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-union-comparison-evidence-rs541.json",
+        "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs542-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs542-retained-union-comparison",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C03-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M12-W02-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS542",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS542",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "3507415d8bc8e6fe6216ee2cb90d6ed808175f69",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "44248d13fb394706baffdd7e1235c29903cc22bd74dcf4d57462317b090db968"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: verify retained union scalar measurements and diagnostic eligibility",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

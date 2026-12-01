@@ -1,0 +1,7 @@
+# M12 — Retained union scalar comparison (RS542)
+
+Authenticate [RS541](https://github.com/aihallot/dw.tools.math/commit/56be66b17d99fa57c52aab11737cf044c75f2196), its report, exact fixture and corpus, and qualified producer/consumer identities. Independently reconstruct scalar hashes and workload checksums, verify all 126 observations and recompute median allocation, latency and paired latency ratios. Apply the predeclared 25% allocation or 20% paired latency gain and non-regression criteria to construction and dispatch only. Encoding remains diagnostic because the candidate omits general IR graph validation. Six corruption controls. No rebuild or replay, no full graph/API compatibility claim and no production admission, even if diagnostic eligibility is achieved. A subsequent planning decision will record disposition and proceed with the separate JSON source-generation candidate.
+
+## Attempt 001 correction — numeric negative-control types
+
+[Durable failure evidence](https://github.com/aihallot/dw.tools.math/commit/261778b9c409ed0724117adb253ecfa4a86d7cd2) shows all three workload summaries were calculated before a corruption control threw InvalidOperationException: assigning an Int32 to a JsonValue subsequently read as Int64 is not a valid simulation of a corrupted Int64 measurement. Assign explicit Int64 literals for both checksum and ticks controls. Preserve the exact retained data, checksum oracle, eligibility gates, six negative controls, exception expectation and mutation scope. The failed attempt does not establish a final disposition.

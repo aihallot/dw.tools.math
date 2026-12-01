@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-union-comparison"]){CheckUnionComparison();return;}
 if (args is ["--check-union-representation"]){CheckUnionRepresentation();return;}
 if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
 if (args is ["--check-splitmix64-baseline"]){CheckSplitMix64Baseline();return;}
@@ -3944,4 +3945,140 @@ static void CheckUnionRepresentation()
     wrong=report.DeepClone();wrong["runtimeOutput"]="";Reject(()=>CheckReport(wrong));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS540-RETAINED-UNION|scalarCases=10|historicalNegativeControls=3|negativeControls=4|disposition=feasible-subset|rebuild=false|replay=false|measurements=false|productionChanged=false|publication=false|PASS");
+}
+
+
+static void CheckUnionComparison()
+{
+    var ledger=Read("docs/engineering/m12-union-comparison-evidence-rs541.json");
+    Need(S(ledger,"sourceResultCommit")=="56be66b17d99fa57c52aab11737cf044c75f2196" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS541/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs541-union-comparison" &&
+        S(ledger,"workspace")=="build/artifacts/m12-union-comparison-b7e20f2abae7" &&
+        S(ledger,"reportSha256")=="cf1356245a22d519451434c02c08a4123f5fd5f327b2625e95c19290fe5f7461" &&
+        I(ledger,"reportBytes")==44154,"Pinned comparison ledger.");
+    CheckReceipt(ledger,"RS541","MATH-RS541-",1,0,0);
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"comparison-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==44154 && Digest(candidate)==S(ledger,"reportSha256"),"Comparison report digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"comparison-report.json"));
+    const string fixture="docs/engineering/fixtures/M12UnionComparisonCorpus.cs";
+    const string corpus="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    const string referenceRoot="build/artifacts/m12-ir-canonical-red-6fdf158f6990";
+    const string referenceHash="e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e";
+    var referencePath=Under(referenceRoot,"baseline-report.json");
+    Need(Hash(referencePath)==referenceHash,"Qualified IR report.");
+    var reference=Read(referencePath);
+    string[] binaries=["dw.quantities","dw.tools.math.ir"];
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"language")=="15.0" && S(candidate,"fixtureSha256")==Hash(fixture) &&
+            S(candidate,"corpusSha256")==Hash(corpus) && S(candidate,"sourceReferenceSha256")==referenceHash &&
+            B(candidate,"lockedRestore") && B(candidate,"auditEnabled") && !B(candidate,"productionChanged") &&
+            !B(candidate,"publication"),"Comparison scope.");
+        var identities=candidate["binaryHashes"]!.AsObject();
+        Need(identities.Count==2,"Binary roster.");
+        foreach(var name in binaries)
+        {
+            string expected=S(reference["binaryHashes"]!,name);
+            Need(S(identities,name)==expected &&
+                Hash(Under(referenceRoot,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==expected &&
+                Hash(Under(root,"qualified/"+name+".dll"))==expected &&
+                Hash(Under(root,"build/artifacts/bin/probe/Release/net11.0/"+name+".dll"))==expected,"Binary identity "+name);
+        }
+    }
+    CheckScope(report);
+    Need(Hash(Under(root,"Program.cs"))==Hash(fixture) && Hash(Under(root,"corpus.json"))==Hash(corpus) &&
+        Hash(Under(root,"global.json"))==Hash("global.json") &&
+        Hash(Under(root,"Directory.Build.props"))==Hash("Directory.Build.props") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated inputs.");
+    Need(Read(Under(root,"packages.lock.json"))["dependencies"]!["net11.0"]!.AsObject().Count==0,"Empty external dependency lock.");
+    var goldens=Arr(Read(corpus),"goldens").Select(x=>(Name:S(x,"name"),Json:S(x,"json"),Node:JsonNode.Parse(S(x,"json"))!["root"]!))
+        .Where(x=>S(x.Node,"kind") is "exact" or "binary64").ToArray();
+    Need(goldens.Length==10 && goldens.Count(x=>S(x.Node,"kind")=="exact")==3,"Canonical roster.");
+    string DomainDigest(string domain,string json)=>Digest(System.Text.Encoding.UTF8.GetBytes("math-ir/1-sha256\n"+domain+"\n"+json));
+    long expectedWord=0,expectedLength=0;
+    foreach(var item in goldens)
+    {
+        long word=S(item.Node,"kind")=="exact"
+            ?System.Numerics.BigInteger.Parse(S(item.Node,"numerator"),System.Globalization.CultureInfo.InvariantCulture).Sign
+            :unchecked((long)ulong.Parse(S(item.Node,"bits"),System.Globalization.NumberStyles.AllowHexSpecifier,System.Globalization.CultureInfo.InvariantCulture));
+        expectedWord=unchecked(expectedWord+word*200);
+        expectedLength+=item.Json.Length*200L;
+    }
+    string[] workloads=["construct","dispatch","encode"];
+    var measures=new List<(int Launch,string Workload,int Batch,string Variant,double Ns,double Bytes)>();
+    void CheckObservations(JsonNode candidate,bool retain)
+    {
+        var launches=Arr(candidate,"launches");
+        Need(launches.Length==3,"Launch roster.");
+        for(int launch=0;launch<3;launch++)
+        {
+            var row=launches[launch];long frequency=row["frequency"]!.GetValue<long>();
+            Need(I(row,"launch")==launch && I(row,"scalarCases")==10 && I(row,"refusals")==4 && frequency>0,"Launch identity.");
+            var cases=Arr(row,"cases");
+            Need(cases.Length==10,"Case roster.");
+            for(int i=0;i<10;i++)
+            {
+                var item=goldens[i];var observed=cases[i];
+                Need(S(observed,"name")==item.Name && S(observed,"json")==item.Json &&
+                    S(observed,"semantic")==DomainDigest("semantic-structural",item.Json) &&
+                    S(observed,"presentation")==DomainDigest("presentation",item.Json),"Scalar bytes and hashes.");
+            }
+            var samples=Arr(row,"samples");
+            Need(samples.Length==42,"Sample roster.");
+            int index=0;
+            foreach(var workload in workloads)
+            for(int batch=0;batch<7;batch++)
+            foreach(var variant in (launch+batch)%2==0?new[]{"record","union"}:new[]{"union","record"})
+            {
+                var sample=samples[index++];
+                long ticks=sample["ticks"]!.GetValue<long>(),allocated=sample["allocated"]!.GetValue<long>();
+                long checksum=sample["checksum"]!.GetValue<long>();
+                Need(S(sample,"workload")==workload && I(sample,"batch")==batch && S(sample,"variant")==variant &&
+                    I(sample,"operations")==2000 && ticks>0 && allocated>=0 &&
+                    checksum==(workload=="encode"?expectedLength:expectedWord),"Exact sample identity and independent checksum.");
+                if(retain)measures.Add((launch,workload,batch,variant,ticks*1e9/frequency/2000,allocated/2000d));
+            }
+        }
+    }
+    CheckObservations(report,true);
+    Need(measures.Count==126,"Complete measurement roster.");
+    static double Median(IEnumerable<double> values)
+    {
+        var sorted=values.Order().ToArray();
+        if(sorted.Length==0)throw new InvalidDataException("Empty median.");
+        return sorted.Length%2==1?sorted[sorted.Length/2]:(sorted[sorted.Length/2-1]+sorted[sorted.Length/2])/2;
+    }
+    bool gain=false,nonRegression=true;
+    foreach(var workload in workloads)
+    {
+        var record=measures.Where(x=>x.Workload==workload && x.Variant=="record").ToArray();
+        var union=measures.Where(x=>x.Workload==workload && x.Variant=="union").ToArray();
+        Need(record.Length==21 && union.Length==21,"Paired roster.");
+        double recordBytes=Median(record.Select(x=>x.Bytes)),unionBytes=Median(union.Select(x=>x.Bytes));
+        double recordNs=Median(record.Select(x=>x.Ns)),unionNs=Median(union.Select(x=>x.Ns));
+        double ratio=Median(record.Select(x=>union.Single(y=>y.Launch==x.Launch && y.Batch==x.Batch).Ns/x.Ns));
+        Need(double.IsFinite(ratio) && ratio>0,"Finite paired ratio.");
+        if(workload!="encode")
+        {
+            gain|=(recordBytes>0 && unionBytes<=recordBytes*0.75) || ratio<=0.8;
+            nonRegression&=unionBytes<=recordBytes && ratio<=1.15;
+        }
+        Console.WriteLine(FormattableString.Invariant($"MATH-RS542-UNION-MEASURE|workload={workload}|recordMedianNs={recordNs:R}|unionMedianNs={unionNs:R}|recordMedianBytes={recordBytes:R}|unionMedianBytes={unionBytes:R}|pairedMedianRatio={ratio:R}|diagnosticOnly={(workload=="encode"?"true":"false")}|PASS"));
+    }
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS542 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["binaryHashes"]!["dw.tools.math.ir"]=new string('0',64);Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["launches"]![0]!["cases"]![0]!["semantic"]=new string('0',64);Reject(()=>CheckObservations(wrong,false));
+    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["checksum"]=123L;Reject(()=>CheckObservations(wrong,false));
+    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["ticks"]=0L;Reject(()=>CheckObservations(wrong,false));
+    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["variant"]="invalid";Reject(()=>CheckObservations(wrong,false));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS542-RETAINED-UNION-COMPARISON|launches=3|scalarCasesPerLaunch=10|samples=126|negativeControls=6|diagnosticEligibility="+(gain&&nonRegression?"eligible":"ineligible")+"|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
