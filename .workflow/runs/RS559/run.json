@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "RS559",
+  "title": "Qualify scoped IR codecs and random public API and Discovery compatibility",
+  "state": "prepared",
+  "commitMessage": "test: qualify scoped IR codecs and random API Discovery compatibility",
+  "timeoutSeconds": 3600,
+  "projectNodes": [
+    "M12-W02-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Verify scoped visible public surface parity and existing Discovery metadata after integrated contract qualification.",
+    "value": "Reuse the qualified surface comparator for IR, codecs and Statistics; authenticate retained binary evidence and observe current codec and Statistics producer/consumer identities, preserve four admitted Discovery bindings and zero BrokerReady entries.",
+    "debtChanges": [
+      "Scoped reflection and metadata parity only; full API accounting and ABI certification are not claimed.",
+      "No new timings, build, production change or Discovery expansion."
+    ],
+    "nextAction": "Review retained compatibility evidence and close C03 against durable results.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+    "docs/planning/decisions/m12-ir-codecs-random-api-discovery-verification-rs559.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs559-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs559-manifest-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/GenerateM8DiscoveryManifest.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs559-bundled-manifest",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ValidateM8BundledManifest.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs559-strict-binding",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ValidateM8StrictBindingMetadata.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs559-bundle-consistency",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ValidateM8SkillBundleConsistency.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs559-navigation",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ValidateM8SkillNavigationChain.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs559-retained-c03-compatibility",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "--",
+        "--check-retained-c03-compatibility"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
