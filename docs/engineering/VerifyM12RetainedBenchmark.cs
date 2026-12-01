@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-source-generated-json"]){CheckSourceGeneratedJson();return;}
 if (args is ["--check-union-comparison"]){CheckUnionComparison();return;}
 if (args is ["--check-union-representation"]){CheckUnionRepresentation();return;}
 if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
@@ -4081,4 +4082,110 @@ static void CheckUnionComparison()
     wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["variant"]="invalid";Reject(()=>CheckObservations(wrong,false));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS542-RETAINED-UNION-COMPARISON|launches=3|scalarCasesPerLaunch=10|samples=126|negativeControls=6|diagnosticEligibility="+(gain&&nonRegression?"eligible":"ineligible")+"|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+
+static void CheckSourceGeneratedJson()
+{
+    var ledger=Read("docs/engineering/m12-source-generated-json-evidence-rs543.json");
+    Need(S(ledger,"sourceResultCommit")=="409f73c41c98c314aaa4f86523c870174ffcab05" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS543/attempt-003.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs543-source-generated-json" &&
+        S(ledger,"workspace")=="build/artifacts/m12-source-generated-json-4ae68e1b59e0" &&
+        S(ledger,"reportSha256")=="c68c8d809739a9a71c1a905dcf80416eebe969f8f1eadd6325ec7933efe76e5e" &&
+        I(ledger,"reportBytes")==10571,"Pinned generated JSON ledger.");
+    CheckReceipt(ledger,"RS543","MATH-RS543-",3,0,2);
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"json-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==10571 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"json-report.json"));
+    const string fixture="docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs";
+    const string corpus="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    const string referenceRoot="build/artifacts/m12-ir-canonical-red-6fdf158f6990";
+    const string referenceHash="e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e";
+    var referencePath=Under(referenceRoot,"baseline-report.json");
+    Need(Hash(referencePath)==referenceHash,"Qualified IR report.");
+    var reference=Read(referencePath);
+    string[] binaries=["dw.quantities","dw.tools.math.ir"];
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"language")=="15.0" && S(candidate,"fixtureSha256")==Hash(fixture) &&
+            S(candidate,"corpusSha256")==Hash(corpus) && S(candidate,"sourceReferenceSha256")==referenceHash &&
+            B(candidate,"lockedRestore") && B(candidate,"auditEnabled") && !B(candidate,"productionChanged") &&
+            !B(candidate,"measurements") && !B(candidate,"publication"),"Generated JSON scope.");
+        var identities=candidate["binaryHashes"]!.AsObject();
+        Need(identities.Count==2,"Binary roster.");
+        foreach(var name in binaries)
+        {
+            string expected=S(reference["binaryHashes"]!,name);
+            Need(S(identities,name)==expected &&
+                Hash(Under(referenceRoot,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==expected &&
+                Hash(Under(root,"qualified/"+name+".dll"))==expected &&
+                Hash(Under(root,"build/artifacts/bin/probe/Release/net11.0/"+name+".dll"))==expected,"Binary identity "+name);
+        }
+    }
+    CheckScope(report);
+    Need(Hash(Under(root,"Program.cs"))==Hash(fixture) && Hash(Under(root,"corpus.json"))==Hash(corpus) &&
+        Hash(Under(root,"global.json"))==Hash("global.json") &&
+        Hash(Under(root,"Directory.Build.props"))==Hash("Directory.Build.props") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated input identities.");
+    Need(Read(Under(root,"packages.lock.json"))["dependencies"]!["net11.0"]!.AsObject().Count==0,"Empty external dependency lock.");
+    var protocol=Read(corpus);
+    var expectedGoldens=Arr(protocol,"goldens").Select(x=>(Name:S(x,"name"),Json:S(x,"json"))).ToList();
+    expectedGoldens.Add(("matrix-exact","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"},{\"kind\":\"exact\",\"numerator\":\"-3\",\"denominator\":\"4\"}]}}"));
+    expectedGoldens.Add(("matrix-binary64","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"binary64\",\"bits\":\"0000000000000000\"},{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}]}}"));
+    var expectedRefusals=Arr(protocol,"refusals").Select(x=>(Name:S(x,"name"),Type:S(x,"exception"),Parameter:(string?)x["parameter"])).ToList();
+    expectedRefusals.Add(("mixed-matrix","ArgumentException","elements"));
+    Need(expectedGoldens.Count==15 && expectedRefusals.Count==14,"Independent corpus roster.");
+    string DomainDigest(string domain,string json)=>Digest(System.Text.Encoding.UTF8.GetBytes("math-ir/1-sha256\n"+domain+"\n"+json));
+    static void RemoveLabels(JsonNode? node)
+    {
+        if(node is JsonObject obj)
+        {
+            if((string?)obj["kind"]=="symbol")obj.Remove("label");
+            foreach(var pair in obj.ToArray())RemoveLabels(pair.Value);
+        }
+        else if(node is JsonArray array)foreach(var child in array)RemoveLabels(child);
+    }
+    void CheckObservations(JsonNode candidate)
+    {
+        var observation=candidate["observation"]!;
+        var goldens=Arr(observation,"goldens");var refusals=Arr(observation,"refusals");
+        Need(goldens.Length==15 && refusals.Length==14 && I(observation,"negativeControls")==3,"Observation roster.");
+        for(int i=0;i<15;i++)
+        {
+            var expected=expectedGoldens[i];var observed=goldens[i];
+            var semantic=JsonNode.Parse(expected.Json)!;RemoveLabels(semantic);
+            Need(S(observed,"name")==expected.Name && S(observed,"json")==expected.Json &&
+                S(observed,"semantic")==DomainDigest("semantic-structural",semantic.ToJsonString()) &&
+                S(observed,"presentation")==DomainDigest("presentation",expected.Json),"Canonical bytes and domain hashes "+expected.Name);
+        }
+        for(int i=0;i<14;i++)
+        {
+            var expected=expectedRefusals[i];var observed=refusals[i];
+            Need(S(observed,"name")==expected.Name && S(observed,"type")==expected.Type &&
+                observed.AsObject().ContainsKey("parameter") && (string?)observed["parameter"]==expected.Parameter,"Typed refusal "+expected.Name);
+        }
+    }
+    CheckObservations(report);
+    var source=File.ReadAllText(fixture);
+    Need(source.Contains("[JsonSerializable(typeof(WireEnvelope))]",StringComparison.Ordinal) &&
+        source.Contains("JsonSerializer.Serialize(envelope,ProbeContext.Default.WireEnvelope)",StringComparison.Ordinal) &&
+        source.Contains("JsonSerializer.Deserialize(json,ProbeContext.Default.WireEnvelope)",StringComparison.Ordinal) &&
+        source.Contains("var admitted=IrCanonicalJsonCodec.Decode(json);",StringComparison.Ordinal) &&
+        source.Contains("expected==\"JsonException\"?error is JsonException",StringComparison.Ordinal),"Generated envelope and historical guard scope.");
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS544 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["binaryHashes"]!["dw.tools.math.ir"]=new string('0',64);Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["json"]="{}";Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["semantic"]=new string('0',64);Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["presentation"]=new string('0',64);Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["refusals"]![13]!["type"]="JsonException";Reject(()=>CheckObservations(wrong));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS544-RETAINED-SOURCE-GENERATED-JSON|goldens=15|recomputedDigests=30|refusals=14|historicalNegativeControls=3|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
