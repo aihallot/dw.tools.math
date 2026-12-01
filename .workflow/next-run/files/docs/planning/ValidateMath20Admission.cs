@@ -59,6 +59,59 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-union-representation-experiment"])
+{
+    const string pin539="79548ef3b36f9304aed7579381e78fd7c8f133f1";
+    const string receipt539=".aura/workflow/reports/RS538/attempt-001.json";
+    var report539=Read(receipt539);
+    Exact(AtBaseline(pin539,receipt539),report539,"Immutable RS538 receipt.");
+    Need(S(report539,"runId")=="RS538" && S(report539,"outcome")=="succeeded" &&
+        (int?)report539["attempt"]==1 && S(report539["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report539["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report539["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report539["boundaryViolations"]!.AsArray().Count==0,"RS538 lineage.");
+    var transitions539=Objects(report539["progress"]!,"transitions").ToArray();
+    Need(transitions539.Length==2 &&
+        transitions539.Any(x=>S(x,"id")=="M12-W02-C03-T1-R" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions539.Any(x=>S(x,"id")=="M12-W02-C03-T1-G" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered RED closure.");
+    Need(Objects(report539["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs538-m12-ir-codecs-language-red-closure") &&
+        (bool?)Read(".workflow/runs/RS538/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS538/preparation-proof.json")["rehearsedValidationCount"]==10,"RED closure proof.");
+    var expected539=AtBaseline(pin539,"docs/planning/backlog.json");
+    Need(S(expected539,"plan_version")=="0.1.279","Canonical baseline.");
+    var chunk539=Canonical(expected539).Single(x=>S(x,"id")=="M12-W02-C03");
+    var red539=Canonical(expected539).Single(x=>S(x,"id")=="M12-W02-C03-T1-R");
+    var green539=Canonical(expected539).Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    Need(S(red539,"status")=="in_progress" && S(green539,"status")=="planned" &&
+        red539["evidence"]!.AsArray().Count==0 && green539["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    red539["status"]="done";
+    red539["evidence"]!.AsArray().Add(JsonValue.Create(receipt539));
+    green539["status"]="in_progress";
+    foreach(var path539 in new[]{"docs/planning/decisions/m12-union-representation-experiment-rs539.md","docs/engineering/ProbeM12UnionRepresentation.cs","docs/engineering/fixtures/M12UnionRepresentationCorpus.cs"})
+    {
+        Need(File.Exists(path539) && !Objects(chunk539,"files").Any(x=>x.GetValue<string>()==path539),"New experiment material "+path539);
+        chunk539["files"]!.AsArray().Add(JsonValue.Create(path539));
+    }
+    const string command539="dotnet run --file docs/engineering/ProbeM12UnionRepresentation.cs -- --check";
+    Need(!Objects(chunk539,"commands").Any(x=>x.GetValue<string>()==command539),"New experiment command.");
+    chunk539["commands"]!.AsArray().Add(JsonValue.Create(command539));
+    chunk539["readiness"]="RED done; GREEN in progress. RS539 reconciles delivered closure and probes isolated union scalar representation feasibility. No production delta is admitted.";
+    chunk539["refinement"]="Compare typed exact rational and finite binary64 scalar alternatives with the existing record model using canonical literal fixtures, typed finite/default refusal checks and actual union construction and matching. Preserve the public IR; measure and qualify only in a subsequent bounded experiment if feasibility succeeds. JSON source generation remains separate.";
+    expected539["plan_version"]="0.1.280";
+    Exact(expected539,Read("docs/planning/backlog.json"),"Canonical GREEN activation only.");
+    var native539=AtBaseline(pin539,".aura/workflow/plan/project.json");
+    var nodes539=Objects(native539,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes539.Single(x=>S(x,"id")=="M12-W02-C03-T1-R"),"state")=="done","Native RED baseline.");
+    var nativeGreen539=nodes539.Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    Need(S(nativeGreen539,"state")=="ready","Native GREEN baseline.");
+    nativeGreen539["state"]="in-progress";
+    Exact(native539,Read(".aura/workflow/plan/project.json"),"Only GREEN activation admitted.");
+    foreach(var path539 in new[]{"src/projects/dw.tools.math.ir/IrModel.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs","docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-ir-canonical-protocol-rs530.json","docs/engineering/m12-sdk-feature-evidence-rs536.json","global.json","Directory.Build.props"})
+        Need(AtBaselineText(pin539,path539).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path539).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path539);
+    Console.WriteLine("MATH-RS539-UNION-GREEN-ACTIVATION|nativeRed=done|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-ir-codecs-language-red-closure"])
 {
     const string pin538="6326f588fe3b88fe210f2f47da55155a391cba06";
