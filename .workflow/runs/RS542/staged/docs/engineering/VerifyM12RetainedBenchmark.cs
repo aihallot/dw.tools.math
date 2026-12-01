@@ -4076,8 +4076,8 @@ static void CheckUnionComparison()
     }
     var wrong=report.DeepClone();wrong["binaryHashes"]!["dw.tools.math.ir"]=new string('0',64);Reject(()=>CheckScope(wrong));
     wrong=report.DeepClone();wrong["launches"]![0]!["cases"]![0]!["semantic"]=new string('0',64);Reject(()=>CheckObservations(wrong,false));
-    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["checksum"]=123;Reject(()=>CheckObservations(wrong,false));
-    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["ticks"]=0;Reject(()=>CheckObservations(wrong,false));
+    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["checksum"]=123L;Reject(()=>CheckObservations(wrong,false));
+    wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["ticks"]=0L;Reject(()=>CheckObservations(wrong,false));
     wrong=report.DeepClone();wrong["launches"]![0]!["samples"]![0]!["variant"]="invalid";Reject(()=>CheckObservations(wrong,false));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS542-RETAINED-UNION-COMPARISON|launches=3|scalarCasesPerLaunch=10|samples=126|negativeControls=6|diagnosticEligibility="+(gain&&nonRegression?"eligible":"ineligible")+"|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
