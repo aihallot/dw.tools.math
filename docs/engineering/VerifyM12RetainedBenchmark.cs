@@ -10,6 +10,7 @@ if (args is ["--check-direct-generated-json"]){CheckDirectGeneratedJson();return
 if (args is ["--check-direct-generated-json-measurement"]){CheckDirectGeneratedJsonMeasurement();return;}
 if (args is ["--check-direct-generated-json-boundaries"]){CheckDirectGeneratedJsonBoundaries();return;}
 if (args is ["--check-integrated-generated-json"]){CheckIntegratedGeneratedJson();return;}
+if (args is ["--check-integrated-generated-json-measurement"]){CheckIntegratedGeneratedJsonMeasurement();return;}
 if (args is ["--check-union-comparison"]){CheckUnionComparison();return;}
 if (args is ["--check-union-representation"]){CheckUnionRepresentation();return;}
 if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
@@ -4826,4 +4827,99 @@ static void CheckIntegratedGeneratedJson()
     Console.WriteLine($"MATH-RS553-BOUNDARY-SUMMARY|accepted={counts.Accepted}|refused={counts.Refused}|equivalent=15|PASS");
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS553-RETAINED-INTEGRATED-GENERATED-JSON|goldens=15|recomputedDigests=30|refusals=14|historicalNegativeControls=3|negativeControls=14|boundaryCases=15|boundaryEquivalent=true|rebuild=false|replay=false|productionChanged=true|publication=false|PASS");
+}
+
+static void CheckIntegratedGeneratedJsonMeasurement()
+{
+    var ledger=Read("docs/engineering/m12-integrated-generated-json-measurement-evidence-rs554.json");
+    Need(S(ledger,"sourceResultCommit")=="351a6e947a16329651994201ae02a2e621822d23" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS554/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs554-integrated-generated-json-measurement" &&
+        S(ledger,"workspace")=="build/artifacts/m12-integrated-generated-json-measurement-c5ad86ada267" &&
+        S(ledger,"reportSha256")=="70cc24c0358b0f80fe350ab37b939c47df3f6ad9a900389ce7c2732cb6e35952" && I(ledger,"reportBytes")==5489,"Pinned measurement ledger.");
+    CheckReceipt(ledger,"RS554","MATH-RS554-",1,0,0);
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"measurement-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==5489 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"measurement-report.json"));
+    const string baselineRoot="build/artifacts/m12-ir-canonical-red-6fdf158f6990";
+    const string integratedRoot="build/artifacts/m12-integrated-generated-json-9c2734522601";
+    const string baselineHash="e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e";
+    const string integratedHash="a2a29e8dbb06c025d0cf0d86480354127b0416903c9ca0f004535ccfa0dea0f0";
+    const string corpus="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    var baselinePath=Under(baselineRoot,"baseline-report.json");
+    var integratedPath=Under(integratedRoot,"json-report.json");
+    Need(Hash(baselinePath)==baselineHash && Hash(integratedPath)==integratedHash,"Reference report identities.");
+    var baselineReport=Read(baselinePath);
+    var integratedReport=Read(integratedPath);
+    var literals=Arr(integratedReport["observation"]!,"goldens").Select(x=>S(x,"json")).ToArray();
+    const string scalar="{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"1\"}}";
+    Need(literals.Length==15,"Historical corpus roster.");
+    long expectedSink=2L*(256+9*128)*(scalar.Length+literals.Sum(x=>x.Length));
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"baselineHash")==baselineHash && S(candidate,"integratedHash")==integratedHash &&
+            S(candidate,"corpusSha256")==Hash(corpus) && S(integratedReport,"corpusSha256")==Hash(corpus) &&
+            I(candidate,"goldens")==15 && !B(candidate,"productionChanged") && !B(candidate,"publication") &&
+            B(candidate,"diagnosticOnly"),"Measurement scope.");
+        var identities=candidate["binaryHashes"]!.AsObject();
+        Need(identities.Count==2,"Role roster.");
+        foreach(var (role,reference) in new[]{("baseline",baselineReport),("integrated",integratedReport)})
+        {
+            var hashes=identities[role]!.AsObject();
+            Need(hashes.Count==2,"Binary roster "+role);
+            foreach(var name in new[]{"dw.quantities","dw.tools.math.ir"})
+            {
+                string expected=S(reference["binaryHashes"]!,name);
+                string original=role=="baseline"?Under(baselineRoot,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"):
+                    Under(integratedRoot,"qualified/"+name+".dll");
+                Need(S(hashes,name)==expected && Hash(original)==expected && Hash(Under(root,role+"/"+name+".dll"))==expected,"Binary identity "+role+"/"+name);
+            }
+        }
+        Need(S(identities["baseline"]!,"dw.tools.math.ir")!=S(identities["integrated"]!,"dw.tools.math.ir"),"Distinct IR implementations.");
+    }
+    (string Name,double Timing,double Allocation,double BaselineNs,double CandidateNs,double BaselineBytes,double CandidateBytes)[] CheckPairs(JsonNode candidate)
+    {
+        long frequency=L(candidate,"frequency");
+        var pairs=Arr(candidate,"samples");
+        Need(frequency>0 && L(candidate,"sink")==expectedSink && pairs.Length==18,"Measurement roster and complete encode sink.");
+        var summaries=new List<(string,double,double,double,double,double,double)>();
+        double Median(IEnumerable<double> values)=>values.Order().ElementAt(4);
+        foreach(var (name,operations) in new[]{("scalar",128),("historical-corpus",1920)})
+        {
+            var rows=pairs.Where(x=>S(x,"workload")==name).OrderBy(x=>I(x,"batch")).ToArray();
+            Need(rows.Length==9 && rows.Select(x=>I(x,"batch")).SequenceEqual(Enumerable.Range(0,9)),"Pair roster "+name);
+            foreach(var row in rows)
+                Need(I(row,"operations")==operations && B(row,"baselineFirst")== (I(row,"batch")%2==0) &&
+                    L(row,"baselineTicks")>0 && L(row,"candidateTicks")>0 && L(row,"baselineBytes")>0 && L(row,"candidateBytes")>=0,"Pair scope "+name);
+            summaries.Add((name,
+                Median(rows.Select(x=>(double)L(x,"candidateTicks")/L(x,"baselineTicks"))),
+                Median(rows.Select(x=>(double)L(x,"candidateBytes")/L(x,"baselineBytes"))),
+                Median(rows.Select(x=>(double)L(x,"baselineTicks")*1e9/frequency/operations)),
+                Median(rows.Select(x=>(double)L(x,"candidateTicks")*1e9/frequency/operations)),
+                Median(rows.Select(x=>(double)L(x,"baselineBytes")/operations)),
+                Median(rows.Select(x=>(double)L(x,"candidateBytes")/operations))));
+        }
+        return summaries.ToArray();
+    }
+    CheckScope(report);
+    var summaries=CheckPairs(report);
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS555 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["binaryHashes"]!["integrated"]!["dw.tools.math.ir"]=new string('0',64);Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["baselineHash"]=new string('0',64);Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["samples"]![0]!["operations"]=1;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["samples"]![0]!["candidateTicks"]=0L;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["samples"]![0]!["baselineFirst"]=false;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["sink"]=expectedSink+1L;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["samples"]![0]!["candidateBytes"]=-1L;Reject(()=>CheckPairs(wrong));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    foreach(var summary in summaries)
+        Console.WriteLine(FormattableString.Invariant($"MATH-RS555-PAIR-SUMMARY|workload={summary.Name}|timingRatio={summary.Timing:R}|allocationRatio={summary.Allocation:R}|baselineNs={summary.BaselineNs:R}|candidateNs={summary.CandidateNs:R}|baselineBytes={summary.BaselineBytes:R}|candidateBytes={summary.CandidateBytes:R}|PASS"));
+    Console.WriteLine("MATH-RS555-RETAINED-INTEGRATED-JSON-MEASUREMENT|pairs=18|goldens=15|negativeControls=8|sinkVerified=true|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
