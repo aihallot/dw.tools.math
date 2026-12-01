@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS550",
+  "title": "Independently verify retained direct JSON encoding boundaries",
+  "state": "prepared",
+  "commitMessage": "test: verify retained direct JSON encoding boundaries",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS549 and independently check retained boundary equivalence.",
+    "value": "15 boundary observations, historical canonical evidence and eleven corruption controls.",
+    "debtChanges": [
+      "Boundary hashes compared from authenticated retained data; no production admission yet."
+    ],
+    "nextAction": "Decide bounded production admission and reconcile GREEN planning.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-direct-generated-json-boundaries-evidence-rs549.json",
+    "docs/planning/decisions/m12-direct-generated-json-boundaries-verification-rs550.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs550-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs550-retained-direct-generated-json-boundaries",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-direct-generated-json-boundaries"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
