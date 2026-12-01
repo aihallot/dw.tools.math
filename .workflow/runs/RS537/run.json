@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS537",
+  "title": "Independently verify retained stable SDK feature feasibility",
+  "state": "prepared",
+  "commitMessage": "test: verify retained stable SDK feature evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS536 and independently verify retained stable SDK observations.",
+    "value": "Eight exact candidate sources, isolated toolchain, six compile/runtime successes, two refusals and six corruption controls without replay.",
+    "debtChanges": [
+      "Reconcile RS535\u2013RS537 evidence into canonical backlog before RED closure.",
+      "No candidate admission or general compatibility claim."
+    ],
+    "nextAction": "Reconcile C03 RED evidence and decide bounded candidate admission or deferral.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-sdk-feature-evidence-rs536.json",
+    "docs/planning/decisions/m12-stable-sdk-retained-verification-rs537.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs537-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs537-retained-sdk-features",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-stable-sdk-features"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
