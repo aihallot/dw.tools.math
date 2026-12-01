@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.279",
+  "plan_version": "0.1.280",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11866,7 +11866,10 @@
         "docs/planning/decisions/m12-stable-sdk-feature-red-rs536.md",
         "docs/engineering/m12-sdk-feature-evidence-rs536.json",
         "docs/planning/decisions/m12-stable-sdk-retained-verification-rs537.md",
-        "docs/planning/decisions/m12-ir-codecs-language-red-closure-rs538.md"
+        "docs/planning/decisions/m12-ir-codecs-language-red-closure-rs538.md",
+        "docs/planning/decisions/m12-union-representation-experiment-rs539.md",
+        "docs/engineering/ProbeM12UnionRepresentation.cs",
+        "docs/engineering/fixtures/M12UnionRepresentationCorpus.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check",
@@ -11876,7 +11879,8 @@
         "dotnet run --file docs/engineering/ProbeM12SplitMix64Baseline.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-splitmix64-baseline",
         "dotnet run --file docs/engineering/ProbeM12StableSdkFeatures.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-stable-sdk-features"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-stable-sdk-features",
+        "dotnet run --file docs/engineering/ProbeM12UnionRepresentation.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -11892,14 +11896,16 @@
               "id": "M12-W02-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS538/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -11912,8 +11918,8 @@
           ]
         }
       ],
-      "readiness": "RS531, RS533, RS535 and RS537 independently verified canonical IR, codecs, SplitMix64 and stable SDK feature baselines. RS538 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery. No candidate is admitted.",
-      "refinement": "Investigate C# 15 union representation first in isolation with exact canonical IR bytes and hashes, scope and restrictions, typed refusals, public API and Discovery compatibility, and measured allocations and latency. Investigate source-generated JSON separately with strict guards, graph limits and canonical order unchanged. Defer closed hierarchy syntax pending precise feasibility; decimal and complex are distinct domains, IEEE bits remain unchanged, and Random inventory does not authorize replacing splitmix64/v1. Require independent evidence before integration."
+      "readiness": "RED done; GREEN in progress. RS539 reconciles delivered closure and probes isolated union scalar representation feasibility. No production delta is admitted.",
+      "refinement": "Compare typed exact rational and finite binary64 scalar alternatives with the existing record model using canonical literal fixtures, typed finite/default refusal checks and actual union construction and matching. Preserve the public IR; measure and qualify only in a subsequent bounded experiment if feasibility succeeds. JSON source generation remains separate."
     },
     {
       "id": "M12-W02-C04",
