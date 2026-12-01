@@ -59,6 +59,61 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-ir-codecs-language-verification-activation"])
+{
+    const string pin557="69d672a9fe9ce09f54f03bbd479eb74a0e0d0cfc";
+    const string receipt557=".aura/workflow/reports/RS556/attempt-001.json";
+    var report557=Read(receipt557);
+    Exact(AtBaseline(pin557,receipt557),report557,"Immutable RS556 receipt.");
+    Need(S(report557,"runId")=="RS556" && S(report557,"outcome")=="succeeded" &&
+        (int?)report557["attempt"]==1 && S(report557["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report557["priorInvocationFailures"]!["count"]==2 &&
+        (bool?)report557["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        (int?)report557["priorInvocationFailures"]!["preparationFailureCount"]==2 && (int?)report557["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)report557["correctionMode"]==false && report557["boundaryViolations"]!.AsArray().Count==0,"RS556 lineage.");
+    var transitions557=Objects(report557["progress"]!,"transitions").ToArray();
+    Need(transitions557.Length==2 &&
+        transitions557.Any(x=>S(x,"id")=="M12-W02-C03-T1-G" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions557.Any(x=>S(x,"id")=="M12-W02-C03-T1-V" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered GREEN closure.");
+    Need(Objects(report557["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs556-m12-ir-codecs-language-green-closure") &&
+        (bool?)Read(".workflow/runs/RS556/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS556/preparation-proof.json")["rehearsedValidationCount"]==10,"GREEN closure proof.");
+    var expected557=AtBaseline(pin557,"docs/planning/backlog.json");
+    Need(S(expected557,"plan_version")=="0.1.281","Canonical baseline.");
+    var chunk557=Canonical(expected557).Single(x=>S(x,"id")=="M12-W02-C03");
+    var red557=Canonical(expected557).Single(x=>S(x,"id")=="M12-W02-C03-T1-R");
+    var green557=Canonical(expected557).Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    var verify557=Canonical(expected557).Single(x=>S(x,"id")=="M12-W02-C03-T1-V");
+    Need(S(red557,"status")=="done" && S(green557,"status")=="in_progress" && S(verify557,"status")=="planned" &&
+        green557["evidence"]!.AsArray().Count==0 && verify557["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    green557["status"]="done";
+    green557["evidence"]!.AsArray().Add(JsonValue.Create(receipt557));
+    verify557["status"]="in_progress";
+    const string decision557="docs/planning/decisions/m12-ir-codecs-language-verification-activation-rs557.md";
+    Need(File.Exists(decision557) && !Objects(chunk557,"files").Any(x=>x.GetValue<string>()==decision557),"New verification material.");
+    chunk557["files"]!.AsArray().Add(JsonValue.Create(decision557));
+    const string command557="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-ir-codecs-language-verification-activation";
+    Need(!Objects(chunk557,"commands").Any(x=>x.GetValue<string>()==command557),"New verification command.");
+    chunk557["commands"]!.AsArray().Add(JsonValue.Create(command557));
+    chunk557["readiness"]="RED and GREEN done; Verification in progress. RS557 reconciles delivered GREEN closure. Final integrated compatibility, random contracts and scoped API/Discovery verification remain pending.";
+    chunk557["refinement"]="Retain the record IR and integrated source-generated canonical JSON encoder; preserve exact bytes, hashes, refusal semantics, IEEE representations and splitmix64/v1. Verify the integrated graph and public compatibility without repeating qualified timing experiments. Native AOT/trimming remains C04.";
+    expected557["plan_version"]="0.1.282";
+    Exact(expected557,Read("docs/planning/backlog.json"),"Canonical verification activation only.");
+    var native557=AtBaseline(pin557,".aura/workflow/plan/project.json");
+    var nodes557=Objects(native557,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes557.Single(x=>S(x,"id")=="M12-W02-C03-T1-R"),"state")=="done" &&
+        S(nodes557.Single(x=>S(x,"id")=="M12-W02-C03-T1-G"),"state")=="done","Native RED and GREEN baseline.");
+    var nativeVerify557=nodes557.Single(x=>S(x,"id")=="M12-W02-C03-T1-V");
+    Need(S(nativeVerify557,"state")=="ready","Native verification baseline.");
+    nativeVerify557["state"]="in-progress";
+    Exact(native557,Read(".aura/workflow/plan/project.json"),"Only verification activation admitted.");
+    foreach(var path557 in new[]{"src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs","tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs","docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-integrated-generated-json-evidence-rs552.json","docs/engineering/m12-integrated-generated-json-measurement-evidence-rs554.json","docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md"})
+        Need(AtBaselineText(pin557,path557).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path557).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path557);
+    Console.WriteLine("MATH-RS557-C03-VERIFICATION-ACTIVATION|nativeRed=done|nativeGreen=done|nativeVerify=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-ir-codecs-language-green-closure"])
 {
     const string pin556="f5d00f4fea0f7e2c2209175d157f039da0c1ac10";
