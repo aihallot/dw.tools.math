@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
 if (args is ["--check-splitmix64-baseline"]){CheckSplitMix64Baseline();return;}
 if (args is ["--check-codecs-baseline"]){CheckCodecsBaseline();return;}
 if (args is ["--check-ir-canonical-baseline"]){CheckIrCanonicalBaseline();return;}
@@ -3783,4 +3784,90 @@ static void CheckSplitMix64Baseline()
     wrong=r.DeepClone();wrong["refusals"]![0]!["type"]="FormatException";Reject(()=>CheckRefusals(wrong));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS535-RETAINED-SPLITMIX64-BASELINE|inputs=46|binaryIdentities=3|focusedPassed=73|classes=5|vectors=16|rawWords=80|unitWords=80|boundedCases=32|signedCases=16|typedRefusals=10|historicalNegativeControls=4|negativeControls=8|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+
+static void CheckStableSdkFeatures()
+{
+    var ledger=Read("docs/engineering/m12-sdk-feature-evidence-rs536.json");
+    Need(S(ledger,"sourceResultCommit")=="078f375ddab548b48b0504637959543e01b92c56" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS536/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs536-stable-sdk-features" &&
+        S(ledger,"workspace")=="build/artifacts/m12-sdk-feature-red-25dfff2b2736" &&
+        S(ledger,"reportSha256")=="cc84a51657847dd2b60f980ea5385f0c60756603b413baf015df0d75d6a9a4b8" &&
+        I(ledger,"reportBytes")==7869,"Pinned SDK evidence.");
+    CheckReceipt(ledger,"RS536","MATH-RS536-",1,0,0);
+    var markers=Arr(ledger,"markers").Select(x=>x.GetValue<string>()).ToArray();
+    Need(markers.Length==9,"Delivered marker roster.");
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"feature-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==7869 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report identity.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"feature-report.json"));
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"language")=="15.0" && B(candidate,"lockedRestore") && B(candidate,"auditEnabled") &&
+            S(candidate,"packageSources")=="empty-no-external-dependencies" &&
+            !B(candidate,"productionChanged") && !B(candidate,"publication"),"Stable SDK scope.");
+    }
+    CheckScope(report);
+    Need(Hash(Under(root,"global.json"))==Hash("global.json") &&
+        Hash(Under(root,"Directory.Build.props"))==Hash("Directory.Build.props") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated toolchain identity.");
+    var global=Read(Under(root,"global.json"))["sdk"]!;
+    Need(S(global,"version")=="11.0.100" && S(global,"rollForward")=="disable" && !B(global,"allowPrerelease"),"Stable SDK pin.");
+    var lockFile=Read(Under(root,"packages.lock.json"));
+    Need(lockFile["dependencies"]!["net11.0"]!.AsObject().Count==0,"No external packages.");
+    string[] ids=["control","union-syntax-candidate","closed-hierarchy-candidate","decimal-complex","source-generated-json","ieee-representation","random-api-inventory","negative-control"];
+    string[] statuses=["compiled-and-ran","compiled-and-ran","candidate-syntax-rejected","compiled-and-ran","compiled-and-ran","compiled-and-ran","compiled-and-ran","negative-rejected"];
+    string[] expectedCodes=["","","CS9384","","","","","CS1029"];
+    bool[] required=[true,false,false,true,true,true,true,false];
+    var source=File.ReadAllText("docs/engineering/ProbeM12StableSdkFeatures.cs");
+    // Match the exact single-line C# literals in the admitted driver, decoding their JSON-compatible escapes.
+    var declarations=Regex.Matches(source,@"(?m)^\s*\(""([^""]+)"",(true|false),(""(?:\\.|[^""\\])*"")\)[,]?\s*$");
+    Need(declarations.Count==8,"Pinned candidate source roster.");
+    void CheckCases(JsonNode candidate)
+    {
+        var rows=Arr(candidate,"cases");
+        Need(rows.Length==8,"Case roster.");
+        for(int i=0;i<ids.Length;i++)
+        {
+            var row=rows[i];var declaration=declarations[i];
+            Need(S(row,"Id")==ids[i] && declaration.Groups[1].Value==ids[i] &&
+                B(row,"Required")==required[i] && declaration.Groups[2].Value==(required[i]?"true":"false") &&
+                S(row,"Source")==System.Text.Json.JsonSerializer.Deserialize<string>(declaration.Groups[3].Value) &&
+                S(row,"status")==statuses[i],"Case identity "+ids[i]);
+            var codes=Arr(row,"codes").Select(x=>x.GetValue<string>()).ToArray();
+            var build=S(row,"buildOutput");var runtime=S(row,"runtimeOutput");
+            var observed=Regex.Matches(build,@"\berror (CS\d{4})\b").Select(m=>m.Groups[1].Value).Distinct().Order(StringComparer.Ordinal).ToArray();
+            Need(codes.SequenceEqual(observed,StringComparer.Ordinal) && string.Join(",",codes)==expectedCodes[i] &&
+                markers.Contains("MATH-RS536-SDK-FEATURE|case="+ids[i]+"|status="+statuses[i]+"|diagnostics="+expectedCodes[i]+"|PASS",StringComparer.Ordinal),
+                "Compiler observation "+ids[i]);
+            if(statuses[i]=="compiled-and-ran")
+                Need(runtime.Split('\n').Count(x=>x.Trim()=="FEATURE-PASS")==1,"Runtime marker "+ids[i]);
+            else
+                Need(runtime.Length==0,"Rejected candidate was not run.");
+            if(ids[i]=="random-api-inventory")
+            {
+                var api=runtime.Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("RANDOM-API|",StringComparison.Ordinal)).ToArray();
+                Need(api.Length>0 && api.SequenceEqual(api.Order(StringComparer.Ordinal),StringComparer.Ordinal) &&
+                    api.Any(x=>x.Contains("Next(",StringComparison.Ordinal)) &&
+                    api.Any(x=>x.Contains("Shuffle",StringComparison.Ordinal)),"Random API inventory.");
+            }
+        }
+    }
+    CheckCases(report);
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS537 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["sdk"]="11.0.101";Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["cases"]![1]!["Source"]="substituted";Reject(()=>CheckCases(wrong));
+    wrong=report.DeepClone();wrong["cases"]![2]!["status"]="compiled-and-ran";Reject(()=>CheckCases(wrong));
+    wrong=report.DeepClone();wrong["cases"]![7]!["codes"]![0]="CS0000";Reject(()=>CheckCases(wrong));
+    wrong=report.DeepClone();wrong["cases"]![0]!["runtimeOutput"]="";Reject(()=>CheckCases(wrong));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS537-RETAINED-SDK-FEATURES|cases=8|compiledAndRan=6|candidateRejected=1|historicalNegativeControls=1|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
