@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "RS551",
+  "title": "Integrate qualified direct generated canonical JSON encoding",
+  "commitMessage": "perf: integrate qualified source-generated canonical IR JSON encoding",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Replace the private canonical encode DOM with the qualified direct generated wire projection.",
+    "value": "Preserve canonical bytes, graph guards, typed refusals and public IR API; add integrated regression coverage.",
+    "debtChanges": [
+      "Integrated performance and Native AOT remain unqualified."
+    ],
+    "nextAction": "Verify integrated canonical encoding against retained baseline evidence and reconcile GREEN.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+    "src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs",
+    "tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs",
+    "docs/planning/decisions/m12-direct-generated-json-admission-rs551.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs"
+    },
+    {
+      "path": "docs/planning/decisions/m12-direct-generated-json-admission-rs551.md",
+      "sourcePath": "files/docs/planning/decisions/m12-direct-generated-json-admission-rs551.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": "M12-W02-C03-T1-G"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.280"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/workflow/manifest.json",
+      "jsonPointer": "/guidanceVersion",
+      "expectedValue": "0.32"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/version",
+      "expectedValue": "11.0.100"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/allocatedAttemptFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/preparationFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/correctionMode",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS550/attempt-001.json",
+      "jsonPointer": "/correctionSourceAttempt",
+      "expectedValue": null
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs551-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs551-ir-integrated",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
