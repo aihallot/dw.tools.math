@@ -59,6 +59,83 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-ir-codecs-language-green-closure"])
+{
+    const string pin556="f5d00f4fea0f7e2c2209175d157f039da0c1ac10";
+    const string decision556="docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md";
+    const string readiness556="RS540 through RS555 independently qualify the union rejection and integrated source-generated canonical JSON encoding. RS556 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery.";
+    const string refinement556="Retain record IR; admit the qualified integrated source-generated canonical JSON encoder only. Preserve canonical bytes, hashes, refusal semantics, exact IEEE representations and splitmix64/v1 transformations and checkpoints. Closed hierarchy syntax remains rejected; Decimal and Complex remain distinct complementary domains. Integrated performance measurements are single-process diagnostics, not universal guarantees. Native AOT and trimming remain C04.";
+    var expected556=AtBaseline(pin556,"docs/planning/backlog.json");
+    Need(S(expected556,"plan_version")=="0.1.280","Canonical baseline.");
+    var chunk556=Canonical(expected556).Single(x=>S(x,"id")=="M12-W02-C03");
+    var files556=chunk556["files"]!.AsArray();
+    var commands556=chunk556["commands"]!.AsArray();
+    void Add556(JsonArray array,string value)
+    {
+        if(!array.Any(x=>x!.GetValue<string>()==value)) array.Add(JsonValue.Create(value));
+    }
+    for(int runNumber556=540;runNumber556<=555;runNumber556++)
+    {
+        var id="RS"+runNumber556;
+        int attempt=runNumber556==543?3:runNumber556==542||runNumber556==548?2:1;
+        string path=$".aura/workflow/reports/{id}/attempt-{attempt:000}.json";
+        var receipt=Read(path);
+        Exact(AtBaseline(pin556,path),receipt,"Immutable receipt "+id);
+        Need(S(receipt,"runId")==id && S(receipt,"outcome")=="succeeded" &&
+            (int?)receipt["attempt"]==attempt && S(receipt["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)receipt["priorInvocationFailures"]!["count"]==attempt-1 &&
+            (int?)receipt["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==attempt-1 &&
+            (bool?)receipt["priorInvocationFailures"]!["firstPassSucceeded"]==(attempt==1) &&
+            receipt["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage "+id);
+        var failures=Objects(receipt["priorInvocationFailures"]!,"failures").ToArray();
+        Need(failures.Length==attempt-1,"Failure count "+id);
+        for(int a=1;a<attempt;a++)
+        {
+            var failure=failures.Single(x=>(int?)x["attempt"]==a);
+            Need(S(failure,"runId")==id && S(failure,"outcome")=="failed" &&
+                (bool?)failure["attemptAllocated"]==true &&
+                S(failure,"evidencePublicationReference").StartsWith("refs/heads/workflow/evidence/"+id.ToLowerInvariant()+"/",StringComparison.Ordinal),"Failure lineage "+id);
+        }
+        foreach(var file in Objects(receipt,"changedPaths"))
+        {
+            string p=file.GetValue<string>();
+            Need(File.Exists(p),"Retained file "+p);
+            Add556(files556,p);
+            Need(AtBaselineText(pin556,p).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(p).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained file "+p);
+        }
+        var checks=Objects(receipt,"validations").ToArray();
+        Need(checks.Length>0,"Validation evidence "+id);
+        foreach(var v in checks)
+        {
+            Need((int?)v["ExitCode"]==0 && (bool?)v["TimedOut"]==false && (bool?)v["Cancelled"]==false,"Successful validation "+id);
+            var output=S(v,"StandardOutput");
+            Need(runNumber556==551?output.Contains("Passed:    53",StringComparison.Ordinal) && output.Contains("Failed:     0",StringComparison.Ordinal):output.Split('\n').Any(line=>line.StartsWith("MATH-"+id+"-",StringComparison.Ordinal)&&line.TrimEnd().EndsWith("|PASS",StringComparison.Ordinal)),"Retained marker "+id);
+            Add556(commands556,S(v,"FileName")+" "+string.Join(" ",Objects(v,"Arguments").Select(x=>x.GetValue<string>())));
+        }
+        Add556(files556,path);
+    }
+    Need(File.Exists(decision556),"Closure decision.");
+    Add556(files556,decision556);
+    chunk556["readiness"]=readiness556;
+    chunk556["refinement"]=refinement556;
+    expected556["plan_version"]="0.1.281";
+    Exact(expected556,Read("docs/planning/backlog.json"),"Canonical C03 closure evidence only.");
+    var native556=AtBaseline(pin556,".aura/workflow/plan/project.json");
+    var nodes556=Objects(native556,"milestones").SelectMany(Walk).ToArray();
+    var green556=nodes556.Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    var verify556=nodes556.Single(x=>S(x,"id")=="M12-W02-C03-T1-V");
+    Need(S(green556,"state")=="in-progress" && S(verify556,"state")=="not-ready","Native baseline.");
+    green556["state"]="done";
+    verify556["state"]="ready";
+    Exact(native556,Read(".aura/workflow/plan/project.json"),"Native GREEN closure only.");
+    var last556=Read(".aura/workflow/reports/RS555/attempt-001.json");
+    string measurements556=S(Objects(last556,"validations").Single(),"StandardOutput");
+    foreach(string marker in new[]{"timingRatio=0.6449051610057345|allocationRatio=0.6417910447761194","timingRatio=0.6555902537539503|allocationRatio=0.5612302483069977","pairs=18|goldens=15|negativeControls=8|sinkVerified=true"})
+        Need(measurements556.Contains(marker,StringComparison.Ordinal),"Integrated measurement "+marker);
+    Console.WriteLine("MATH-RS556-C03-GREEN-CLOSURE|receipts=16|failedAttempts=4|nativeGreen=done|nativeVerify=ready|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-union-representation-experiment"])
 {
     const string pin539="79548ef3b36f9304aed7579381e78fd7c8f133f1";
