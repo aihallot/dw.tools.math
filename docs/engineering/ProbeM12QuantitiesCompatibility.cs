@@ -10,6 +10,11 @@ using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
 
+if(args is ["--check-retained-c03-compatibility"])
+{
+    CheckRetainedC03Compatibility();
+    return;
+}
 if(args is ["--check-retained-kernel-compatibility"])
 {
     CheckRetainedKernelCompatibility();
@@ -1441,4 +1446,149 @@ static void CheckRetainedKernelCompatibility()
     Reject(()=>CheckDiscovery(substituted.RootElement),"substituted-discovery-id");
     Need(pins.All(x=>Hash(x.Key)==x.Value),"Retained artifact drift.");
     Console.WriteLine("MATH-RS527-KERNEL-COMPATIBILITY|contexts=3|scopedAssemblies=2|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckRetainedC03Compatibility()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture=CultureInfo.InvariantCulture;
+    var pins=new Dictionary<string,string>(StringComparer.Ordinal);
+    string Pin(string path,string digest)
+    {
+        path=Path.GetFullPath(path);
+        Need(digest.Length==64 && Hash(path)==digest,"Retained artifact identity "+path);
+        if(pins.TryGetValue(path,out var prior))Need(prior==digest,"Conflicting artifact identity.");
+        else pins.Add(path,digest);
+        return path;
+    }
+    const string irOld="build/artifacts/m12-ir-canonical-red-6fdf158f6990";
+    const string irNew="build/artifacts/m12-integrated-generated-json-9c2734522601";
+    const string codecsOld="build/artifacts/m12-codecs-red-585714a508a3";
+    const string randomOld="build/artifacts/m12-splitmix64-red-5040a22ac243";
+    using var historicalIr=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(irOld,"baseline-report.json"),"e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e")));
+    using var integratedIr=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(irNew,"json-report.json"),"a2a29e8dbb06c025d0cf0d86480354127b0416903c9ca0f004535ccfa0dea0f0")));
+    using var historicalCodecs=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(codecsOld,"baseline-report.json"),"20f868e96e3b1bd9b90767e4646cff478d4f18af34c8704ab230a6a495419025")));
+    using var historicalRandom=JsonDocument.Parse(File.ReadAllText(Pin(Path.Combine(randomOld,"baseline-report.json"),"7bfbb8e9c48553babc9d0d244316f6e3232faf3add930f0d0e9745ca9aa5a63c")));
+    foreach(var doc in new[]{historicalIr,integratedIr,historicalCodecs,historicalRandom})
+    {
+        var report=doc.RootElement;
+        Need(Text(report,"sdk")=="11.0.100" && Text(report,"tfm")=="net11.0" &&
+            report.GetProperty("lockedRestore").GetBoolean() && report.GetProperty("auditEnabled").GetBoolean() &&
+            !report.GetProperty("publication").GetBoolean(),"Retained graph scope.");
+    }
+    foreach(var row in integratedIr.RootElement.GetProperty("sourceHashes").EnumerateObject())
+        Pin(row.Name,row.Value.GetString()!);
+    string Built(string root,string assembly,string file)=>Path.Combine(root,"build/artifacts/bin",assembly,"Release/net11.0",file+".dll");
+    string Digest(string[] rows)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",rows))));
+    void CheckSurface(string[] expected,string[] actual,string label)
+    {
+        Need(expected.Length>0 && expected.SequenceEqual(actual,StringComparer.Ordinal),"Scoped surface mismatch "+label);
+    }
+    void Reject(Action action,string label)
+    {
+        try{action();}catch(InvalidDataException){Console.WriteLine("MATH-RS559-NEGATIVE|"+label+"|PASS");return;}
+        throw new InvalidDataException("Negative control accepted: "+label);
+    }
+    string[]? control=null;
+    foreach(var scope in new[]{"ir","codecs","statistics"})
+    {
+        string target="dw.tools.math."+scope;
+        string[] names=scope=="codecs"?["dw.quantities","dw.tools.math.ir",target]:["dw.quantities",target];
+        var oldReport=scope=="ir"?historicalIr.RootElement:scope=="codecs"?historicalCodecs.RootElement:historicalRandom.RootElement;
+        var oldRoot=scope=="ir"?irOld:scope=="codecs"?codecsOld:randomOld;
+        var oldPaths=new Dictionary<string,string>(StringComparer.Ordinal);
+        var currentPaths=new Dictionary<string,string>(StringComparer.Ordinal);
+        foreach(var name in names)
+        {
+            var oldDigest=Text(oldReport.GetProperty("binaryHashes"),name);
+            oldPaths.Add(name,Pin(Built(oldRoot,name,name),oldDigest));
+            if(scope=="ir")
+            {
+                var digest=Text(integratedIr.RootElement.GetProperty("binaryHashes"),name);
+                currentPaths.Add(name,Pin(Path.Combine(irNew,"qualified",name+".dll"),digest));
+                Pin(Built(irNew,"probe",name),digest);
+                if(name==target)Need(digest!=oldDigest,"Integrated IR binary differs.");
+            }
+            else
+            {
+                var path=Built(".",name,name);
+                var digest=Hash(path);
+                currentPaths.Add(name,Pin(path,digest));
+                Pin(Built(".",target+".tests",name),digest);
+            }
+        }
+        var oldContext=new AssemblyLoadContext("rs559-old-"+scope,isCollectible:true);
+        var currentContext=new AssemblyLoadContext("rs559-current-"+scope,isCollectible:true);
+        try
+        {
+            Assembly Load(AssemblyLoadContext context,Dictionary<string,string> paths)
+            {
+                Assembly? result=null;
+                foreach(var name in names)
+                {
+                    var assembly=context.LoadFromAssemblyPath(paths[name]);
+                    Need(assembly.GetName().Name==name && AssemblyLoadContext.GetLoadContext(assembly)==context &&
+                        Path.GetFullPath(assembly.Location)==paths[name] && Hash(assembly.Location)==pins[paths[name]],"Loaded identity "+name);
+                    result=assembly;
+                }
+                return result!;
+            }
+            var before=Load(oldContext,oldPaths);
+            var after=Load(currentContext,currentPaths);
+            Need(before.FullName==after.FullName,"Scoped assembly identity "+target);
+            var expected=Surface(before);
+            var actual=Surface(after);
+            CheckSurface(expected,actual,target);
+            int types=before.GetExportedTypes().Length;
+            Need(types>0 && after.GetExportedTypes().Length==types,"Exported type roster.");
+            control??=actual;
+            Console.WriteLine("MATH-RS559-SURFACE|assembly="+target+"|types="+types+"|entries="+expected.Length+
+                "|sha256="+Digest(expected)+"|differences=0|PASS");
+        }
+        finally{oldContext.Unload();currentContext.Unload();}
+    }
+    Need(control is {Length:>0},"Negative control roster.");
+    Reject(()=>CheckSurface(control!,control![..^1],"missing member"),"altered-surface");
+    Reject(()=>Pin(Path.Combine(irNew,"qualified/dw.tools.math.ir.dll"),Text(historicalIr.RootElement.GetProperty("binaryHashes"),"dw.tools.math.ir")),"substituted-binary");
+    string[] ids=["math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"];
+    string[] fingerprints=["2d0a6e50c25ec8a6fe0fd66c57480c62af20ebeb8552a7c8f52579de2e228fff",
+        "8aa8781f285cb4b36bdd7eda6bedada37ee9bba5095de72f564e95b99e50e5ce",
+        "ec4026982c019292a25cf8a683210890ce30d6cd3da8bc0c58c069a324345676",
+        "bee43baf778153e5d26959e8c803de9fc25df0026c65aa40f55f16dd189a621c"];
+    void CheckDiscovery(JsonElement manifest)
+    {
+        var capabilities=manifest.GetProperty("capabilities").EnumerateArray().ToArray();
+        Need(capabilities.Length==4 && capabilities.Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+            manifest.GetProperty("brokerCandidateIds").GetArrayLength()==0,"Admitted Discovery roster.");
+        for(int i=0;i<ids.Length;i++)
+        {
+            var capability=capabilities.Single(x=>Text(x,"capabilityId")==ids[i]);
+            var binding=capability.GetProperty("binding");
+            var signature=Text(binding,"canonicalSignature");
+            Need(Text(capability,"exposure")=="AgentCallable" && capability.GetProperty("legacyIds").GetArrayLength()==0 &&
+                Text(binding,"assembly")==(i<2?"dw.tools.math.composition":"dw.tools.math.ir") &&
+                Text(binding,"fingerprint")==fingerprints[i] &&
+                Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(signature)))==fingerprints[i],
+                "Admitted binding fingerprint "+ids[i]);
+        }
+    }
+    const string canonicalPath="docs/discovery/qualification/m8-discovery-manifest.json";
+    const string bundlePath=".agents/skills/dw-tools-math/references/manifest.json";
+    var canonicalText=File.ReadAllText(canonicalPath);
+    using var canonical=JsonDocument.Parse(canonicalText);
+    using var bundle=JsonDocument.Parse(File.ReadAllText(bundlePath));
+    CheckDiscovery(canonical.RootElement);
+    CheckDiscovery(bundle.RootElement);
+    Need(JsonElement.DeepEquals(canonical.RootElement,bundle.RootElement),"Canonical and bundled Discovery parity.");
+    using var candidates=JsonDocument.Parse(File.ReadAllText("docs/discovery/agent-surface-candidates.json"));
+    var policy=candidates.RootElement;
+    Need(policy.GetProperty("proposed_agent_callable_seed").EnumerateArray().Select(x=>Text(x,"capabilityId"))
+        .ToHashSet(StringComparer.Ordinal).SetEquals(ids),"Existing selected seed.");
+    var deferred=policy.GetProperty("deferred_agent_operations").EnumerateArray().Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal);
+    Need(deferred.SetEquals(new[]{"math.numerics.matrix.multiply","math.numerics.vector.dot","math.numerics.matrix.solve"}),
+        "Existing deferred numerical operations.");
+    using var substituted=JsonDocument.Parse(canonicalText.Replace(ids[0],"math.numerics.matrix.multiply",StringComparison.Ordinal));
+    Reject(()=>CheckDiscovery(substituted.RootElement),"substituted-discovery-id");
+    Need(pins.All(x=>Hash(x.Key)==x.Value),"Retained artifact drift.");
+    Console.WriteLine("MATH-RS559-C03-COMPATIBILITY|contexts=6|scopedAssemblies=3|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|productionChanged=false|publication=false|PASS");
 }
