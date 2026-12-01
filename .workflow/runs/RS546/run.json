@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS546",
+  "title": "Independently verify retained direct generated JSON projection",
+  "state": "prepared",
+  "commitMessage": "test: verify retained direct generated canonical JSON evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS545 and independently verify retained direct projection evidence.",
+    "value": "15 canonical fixtures, 30 independent domain digests, 14 retained decoder refusals and seven corruption controls.",
+    "debtChanges": [
+      "Encoding feasibility only; no measured performance or AOT claim."
+    ],
+    "nextAction": "Decide paired encoding measurement eligibility.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-direct-generated-json-evidence-rs545.json",
+    "docs/planning/decisions/m12-direct-generated-json-retained-verification-rs546.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs546-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs546-retained-direct-generated-json",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-direct-generated-json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
