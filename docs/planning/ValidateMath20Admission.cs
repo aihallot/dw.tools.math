@@ -58,6 +58,68 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
             foreach(var x in children)
                 foreach(var d in Walk(x!)) yield return d;
 }
+
+if (args is ["--m12-ir-codecs-language-red-closure"])
+{
+    const string pin538="6326f588fe3b88fe210f2f47da55155a391cba06";
+    foreach(var (run538,attempt538,path538,id538,marker538) in new[]{
+        ("RS531",1,".aura/workflow/reports/RS531/attempt-001.json","math-rs531-retained-ir-canonical-baseline","MATH-RS531-RETAINED-IR-CANONICAL-BASELINE|inputs=32|binaryIdentities=3|focusedPassed=26|historicalFixtures=5|canonicalCases=13|recomputedDigests=26|typedRefusals=13|historicalNegativeControls=3|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"),
+        ("RS533",1,".aura/workflow/reports/RS533/attempt-001.json","math-rs533-retained-codecs-baseline","MATH-RS533-RETAINED-CODECS-BASELINE|inputs=52|binaryIdentities=4|focusedPassed=350|classes=16|canonicalRepresentations=8|recomputedDigests=8|typedRefusals=5|historicalNegativeControls=3|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"),
+        ("RS535",2,".aura/workflow/reports/RS535/attempt-002.json","math-rs535-retained-splitmix64-baseline","MATH-RS535-RETAINED-SPLITMIX64-BASELINE|inputs=46|binaryIdentities=3|focusedPassed=73|classes=5|vectors=16|rawWords=80|unitWords=80|boundedCases=32|signedCases=16|typedRefusals=10|historicalNegativeControls=4|negativeControls=8|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"),
+        ("RS537",1,".aura/workflow/reports/RS537/attempt-001.json","math-rs537-retained-sdk-features","MATH-RS537-RETAINED-SDK-FEATURES|cases=8|compiledAndRan=6|candidateRejected=1|historicalNegativeControls=1|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS")
+    })
+    {
+        var report538=Read(path538);
+        Exact(AtBaseline(pin538,path538),report538,"Immutable receipt "+run538);
+        int failures538=attempt538-1;
+        Need(S(report538,"runId")==run538 && S(report538,"outcome")=="succeeded" &&
+            (int?)report538["attempt"]==attempt538 && S(report538["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report538["priorInvocationFailures"]!["count"]==failures538 &&
+            (int?)report538["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==failures538 &&
+            (int?)report538["priorInvocationFailures"]!["preparationFailureCount"]==0 &&
+            (bool?)report538["priorInvocationFailures"]!["firstPassSucceeded"]==(failures538==0) &&
+            (bool?)report538["correctionMode"]==(failures538!=0) &&
+            (int?)report538["correctionSourceAttempt"]==(failures538==0?(int?)null:1) &&
+            report538["boundaryViolations"]!.AsArray().Count==0 &&
+            Objects(report538["progress"]!,"transitions").Count()==0,"Verification lineage "+run538);
+        var validation538=Objects(report538,"validations").Single(x=>S(x,"Id")==id538);
+        Need((int?)validation538["ExitCode"]==0 && (bool?)validation538["TimedOut"]==false &&
+            (bool?)validation538["Cancelled"]==false &&
+            S(validation538,"StandardOutput").Split('\n').Count(x=>x.TrimEnd('\r')==marker538)==1,"Verification marker "+run538);
+    }
+    var expected538=AtBaseline(pin538,"docs/planning/backlog.json");
+    Need(S(expected538,"plan_version")=="0.1.278","Canonical baseline.");
+    var chunk538=Canonical(expected538).Single(x=>S(x,"id")=="M12-W02-C03");
+    foreach(var path538 in new[]{"docs/engineering/m12-splitmix64-evidence-rs534.json","docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md","docs/engineering/ProbeM12StableSdkFeatures.cs","docs/planning/decisions/m12-stable-sdk-feature-red-rs536.md","docs/engineering/m12-sdk-feature-evidence-rs536.json","docs/planning/decisions/m12-stable-sdk-retained-verification-rs537.md","docs/planning/decisions/m12-ir-codecs-language-red-closure-rs538.md"})
+    {
+        Need(File.Exists(path538) && !Objects(chunk538,"files").Any(x=>x.GetValue<string>()==path538),"Closure material "+path538);
+        chunk538["files"]!.AsArray().Add(JsonValue.Create(path538));
+    }
+    foreach(var command538 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-splitmix64-baseline","dotnet run --file docs/engineering/ProbeM12StableSdkFeatures.cs -- --check","dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-stable-sdk-features"})
+    {
+        Need(!Objects(chunk538,"commands").Any(x=>x.GetValue<string>()==command538),"New command.");
+        chunk538["commands"]!.AsArray().Add(JsonValue.Create(command538));
+    }
+    chunk538["readiness"]="RS531, RS533, RS535 and RS537 independently verified canonical IR, codecs, SplitMix64 and stable SDK feature baselines. RS538 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery. No candidate is admitted.";
+    chunk538["refinement"]="Investigate C# 15 union representation first in isolation with exact canonical IR bytes and hashes, scope and restrictions, typed refusals, public API and Discovery compatibility, and measured allocations and latency. Investigate source-generated JSON separately with strict guards, graph limits and canonical order unchanged. Defer closed hierarchy syntax pending precise feasibility; decimal and complex are distinct domains, IEEE bits remain unchanged, and Random inventory does not authorize replacing splitmix64/v1. Require independent evidence before integration.";
+    expected538["plan_version"]="0.1.279";
+    Exact(expected538,Read("docs/planning/backlog.json"),"Canonical RED closure material only.");
+    var native538=AtBaseline(pin538,".aura/workflow/plan/project.json");
+    var nodes538=Objects(native538,"milestones").SelectMany(Walk).ToArray();
+    var red538=nodes538.Single(x=>S(x,"id")=="M12-W02-C03-T1-R");
+    var green538=nodes538.Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    Need(S(red538,"state")=="in-progress" && S(green538,"state")=="not-ready","Native RED baseline.");
+    red538["state"]="done";green538["state"]="ready";
+    Exact(native538,Read(".aura/workflow/plan/project.json"),"Only RED closure and GREEN readiness.");
+    foreach(var path538 in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12StableSdkFeatures.cs",
+        "docs/engineering/m12-splitmix64-evidence-rs534.json","docs/engineering/m12-sdk-feature-evidence-rs536.json",
+        "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md","docs/planning/decisions/m12-stable-sdk-retained-verification-rs537.md",
+        "global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin538,path538).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path538).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path538);
+    Console.WriteLine("MATH-RS538-C03-RED-CLOSURE|verifiedBaselines=4|nativeRed=done|nativeGreen=ready|candidateAdmitted=false|productionChanged=false|publication=false|PASS");
+    return;
+}
 if (args is ["--m12-splitmix64-red-baseline"])
 {
     const string pin534="7cfb60a139bdd1de7f884584126c113107a42bf2";
