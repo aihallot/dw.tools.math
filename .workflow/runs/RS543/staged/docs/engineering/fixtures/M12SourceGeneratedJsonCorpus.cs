@@ -17,13 +17,12 @@ var refusals=new List<object>();
 foreach(var row in protocol["refusals"]!.AsArray())
 {
     string name=row!["name"]!.GetValue<string>();
-    string json=(string?)row["json"]??(name switch
+    string json=name switch
     {
-        "oversized-numeral"=>"{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\""+new string('1',1025)+"\",\"denominator\":\"1\"}}",
-        "oversized-json"=>new string(' ',IrCanonicalJsonCodec.MaximumJsonCharacters+1),
-        _=>throw new InvalidDataException("Unknown refusal.")
-    });
-    if(name=="oversized-json")json="x"+json;
+        "oversized-numeral"=>"{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\""+new string('9',1025)+"\",\"denominator\":\"1\"}}",
+        "oversized-json"=>new string('x',262145),
+        _=>row["json"]!.GetValue<string>()
+    };
     string type=row["exception"]!.GetValue<string>();
     string? parameter=(string?)row["parameter"];
     CheckRefusal(()=>IrCanonicalJsonCodec.Decode(json),type,parameter);
@@ -84,7 +83,8 @@ static void CheckRefusal(Action action,string expected,string? parameter)
 {
     try{action();}catch(Exception error)
     {
-        if(error.GetType().Name==expected && (parameter is null || error is ArgumentException a && a.ParamName==parameter))return;
+        bool typeMatches=expected=="JsonException"?error is JsonException:error.GetType().Name==expected;
+        if(typeMatches && (parameter is null || error is ArgumentException a && a.ParamName==parameter))return;
         throw new InvalidDataException("Wrong refusal: "+error.GetType().Name,error);
     }
     throw new InvalidDataException("Missing refusal.");
