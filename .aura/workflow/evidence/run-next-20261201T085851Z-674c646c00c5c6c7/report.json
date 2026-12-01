@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS535",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS535.json",
+  "startedAtUtc": "2026-12-01T08:59:37.4314806\u002B00:00",
+  "completedAtUtc": "2026-12-01T08:59:40.7449875\u002B00:00",
+  "durationMilliseconds": 3313,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-splitmix64-evidence-rs534.json",
+    "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-splitmix64-evidence-rs534.json",
+    "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS535/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-ccdd828d4a91489096659e5b8f876aee\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 521,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS534/attempt-001.json run=RS534 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-R state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=299833\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m12-splitmix64-evidence-rs534.json bytes=2593\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md bytes=790\r\n[payload] OK operations=7 changed=3 no-change=0 verified=4 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 839,
+      "StandardOutputSha256": "0ec3899dc734b999ba092e56a2f4110d03ad880ccf5f7ea7cbd8a1863fcddd6c",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS535/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS535/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs535-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs535-retained-splitmix64-baseline",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-splitmix64-baseline"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 1,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 2513,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=true Process status: timedOut=false cancelled=false exitCode=1 workflowExitCode=1 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=2513\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\VerifyM12RetainedBenchmark.cs(3665,18): error CS8321: The local function \u0027Word\u0027 is declared but never used\r\n",
+      "StandardError": "\r\nThe build failed. Fix the build errors and run again.\r\n",
+      "StandardOutputOriginalBytes": 514,
+      "StandardOutputSha256": "64044af856cdb3fc0103f8c60298ef307a5a0ead467920aeada24b85f11bd136",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 57,
+      "StandardErrorSha256": "1f308d4592758031aa9106e320cd289909bffd621726394cfc804a599e3f92ee",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261201T085851Z-674c646c00c5c6c7",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "b5e3d7919b1b05416bbe6c7f0744ede8295e102b",
+  "invocationStartedAtUtc": "2026-12-01T08:58:51.4210331\u002B00:00",
+  "invocationDurationMilliseconds": 49323,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs535-retained-splitmix64-baseline",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS535/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs535/run-next-20261201T085851Z-674c646c00c5c6c7"
+}
