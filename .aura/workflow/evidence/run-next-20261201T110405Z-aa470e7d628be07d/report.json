@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS542",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS542.json",
+  "startedAtUtc": "2026-12-01T11:04:46.8162924\u002B00:00",
+  "completedAtUtc": "2026-12-01T11:04:56.5291899\u002B00:00",
+  "durationMilliseconds": 9712,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-union-comparison-evidence-rs541.json",
+    "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-union-comparison-evidence-rs541.json",
+    "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS542/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-8c02a00e355b4e83a3dc1d7dfeb8b135\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 481,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS541/attempt-001.json run=RS541 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=320548\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m12-union-comparison-evidence-rs541.json bytes=733\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md bytes=896\r\n[payload] OK operations=7 changed=3 no-change=0 verified=4 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 850,
+      "StandardOutputSha256": "d6fc9a693aa5bd9457e214aa006a2ba0be7dd71c1133d3e627a4f15c404fd5df",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS542/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS542/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs542-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs542-retained-union-comparison",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-union-comparison"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": -532462766,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 8947,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=-532462766 workflowExitCode=-532462766 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=8947\r\nMATH-RS542-UNION-MEASURE|workload=construct|recordMedianNs=39.85|unionMedianNs=31.15|recordMedianBytes=31.2|unionMedianBytes=31.2|pairedMedianRatio=0.846264367816092|diagnosticOnly=false|PASS\r\nMATH-RS542-UNION-MEASURE|workload=dispatch|recordMedianNs=17|unionMedianNs=19.4|recordMedianBytes=0|unionMedianBytes=0|pairedMedianRatio=1.1356932153392332|diagnosticOnly=false|PASS\r\nMATH-RS542-UNION-MEASURE|workload=encode|recordMedianNs=1548.8|unionMedianNs=1363|recordMedianBytes=1114.4|unionMedianBytes=994.4|pairedMedianRatio=0.8880908332426452|diagnosticOnly=true|PASS\r\n",
+      "StandardError": "Unhandled exception. System.InvalidOperationException: A value of type \u0027System.Int32\u0027 cannot be converted to a \u0027System.Int64\u0027.\r\n   at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_NodeUnableToConvert(Type sourceType, Type destinationType)\r\n   at System.Text.Json.Nodes.JsonValue\u00601.GetValue[T]()\r\n   at Program.\u003C\u003Ec__DisplayClass0_78.\u003C\u003CMain\u003E$\u003Eg__CheckObservations|642(JsonNode candidate, Boolean retain)\r\n   at Program.\u003C\u003Ec__DisplayClass0_78.\u003C\u003CMain\u003E$\u003Eb__647()\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Reject|0_644(Action action)\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__CheckUnionComparison|0_57()\r\n   at Program.\u003CMain\u003E$(String[] args)\r\n",
+      "StandardOutputOriginalBytes": 930,
+      "StandardOutputSha256": "2090c4dcf52baf68799ea90772019e449ed2e2611c886da5f78fb4b7f33c44f6",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 620,
+      "StandardErrorSha256": "fedc160f3dd967a187c6f649d9580e259951f7d61ad7278302c55cf35ad6f0a7",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261201T110405Z-aa470e7d628be07d",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "87badca68300fecbe8c48b5e0b0a68e0578389d6",
+  "invocationStartedAtUtc": "2026-12-01T11:04:05.9543586\u002B00:00",
+  "invocationDurationMilliseconds": 50574,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs542-retained-union-comparison",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS542/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs542/run-next-20261201T110405Z-aa470e7d628be07d"
+}
