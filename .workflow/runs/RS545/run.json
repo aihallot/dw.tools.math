@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS545",
+  "title": "Probe direct generated canonical IR JSON projection",
+  "state": "prepared",
+  "commitMessage": "test: probe direct source-generated canonical IR JSON projection",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Probe isolated direct typed wire projection with generated JSON metadata.",
+    "value": "Compare canonical encoding against exact qualified binaries and historical fixtures without reusing the existing encoding in the candidate.",
+    "debtChanges": [
+      "No performance, production admission or AOT claim."
+    ],
+    "nextAction": "Independently verify retained direct projection evidence.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12DirectGeneratedJson.cs",
+    "docs/engineering/fixtures/M12DirectGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-direct-generated-json-experiment-rs545.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs545-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs545-direct-generated-json",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12DirectGeneratedJson.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
