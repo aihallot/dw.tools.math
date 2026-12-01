@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-union-representation"]){CheckUnionRepresentation();return;}
 if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
 if (args is ["--check-splitmix64-baseline"]){CheckSplitMix64Baseline();return;}
 if (args is ["--check-codecs-baseline"]){CheckCodecsBaseline();return;}
@@ -3870,4 +3871,77 @@ static void CheckStableSdkFeatures()
     wrong=report.DeepClone();wrong["cases"]![0]!["runtimeOutput"]="";Reject(()=>CheckCases(wrong));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS537-RETAINED-SDK-FEATURES|cases=8|compiledAndRan=6|candidateRejected=1|historicalNegativeControls=1|negativeControls=6|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+
+static void CheckUnionRepresentation()
+{
+    var ledger=Read("docs/engineering/m12-union-evidence-rs539.json");
+    Need(S(ledger,"sourceResultCommit")=="edba4fef331d5c1a002adaf469d871b8cd8e3b23" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS539/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs539-union-scalar-feasibility" &&
+        S(ledger,"workspace")=="build/artifacts/m12-union-green-4b4018a8fd0f" &&
+        S(ledger,"reportSha256")=="0027148f27a3d7af528ef0354623fa3e62db3355f861f24a8c09b983f3566c26","Pinned union ledger.");
+    CheckReceipt(ledger,"RS539","MATH-RS539-",1,0,0);
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"union-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length>0 && candidate.Length<=1048576 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"union-report.json"));
+    const string fixture="docs/engineering/fixtures/M12UnionRepresentationCorpus.cs";
+    const string corpus="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    void CheckReport(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"language")=="15.0" && S(candidate,"fixtureSha256")==Hash(fixture) &&
+            S(candidate,"corpusSha256")==Hash(corpus) && S(candidate,"disposition")=="feasible-subset" &&
+            I(candidate,"buildExit")==0 && !B(candidate,"productionChanged") && !B(candidate,"measurements") &&
+            !B(candidate,"publication"),"Union report scope.");
+        Need(S(candidate,"runtimeOutput").Split('\n').Count(x=>x.Trim()=="MATH-RS539-UNION-CORPUS|scalarCases=10|negativeControls=3|PASS")==1,
+            "Retained runtime observation.");
+        Need(!Regex.IsMatch(S(candidate,"buildOutput"),@"\berror (?:CS|MSB|NETSDK|NU)\d+"),"Unexpected build error.");
+    }
+    CheckReport(report);
+    Need(Hash(Under(root,"Program.cs"))==Hash(fixture) && Hash(Under(root,"corpus.json"))==Hash(corpus) &&
+        Hash(Under(root,"global.json"))==Hash("global.json") &&
+        Hash(Under(root,"Directory.Build.props"))==Hash("Directory.Build.props") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated input identities.");
+    Need(Read(Under(root,"packages.lock.json"))["dependencies"]!["net11.0"]!.AsObject().Count==0,"Empty dependency lock.");
+    var source=File.ReadAllText(fixture);
+    Need(source.Contains("internal union Scalar(Exact, Binary);",StringComparison.Ordinal) &&
+        source.Contains("Exact e=>",StringComparison.Ordinal) && source.Contains("Binary b=>",StringComparison.Ordinal) &&
+        source.Contains("Reject(()=>Encode(default));",StringComparison.Ordinal) &&
+        source.Contains("double.NaN",StringComparison.Ordinal) && source.Contains("double.PositiveInfinity",StringComparison.Ordinal),
+        "Bounded union fixture shape.");
+    var rows=Arr(Read(corpus),"goldens").Select(x=>ReadScalar(S(x,"json"))).Where(x=>S(x,"kind") is "exact" or "binary64").ToArray();
+    static JsonNode ReadScalar(string json)=>JsonNode.Parse(json)!["root"]!;
+    Need(rows.Length==10 && rows.Count(x=>S(x,"kind")=="exact")==3 &&
+        rows.Count(x=>S(x,"kind")=="binary64")==7,"Exact scalar roster.");
+    foreach(var row in rows)
+    {
+        if(S(row,"kind")=="exact")
+        {
+            var n=System.Numerics.BigInteger.Parse(S(row,"numerator"),System.Globalization.CultureInfo.InvariantCulture);
+            var d=System.Numerics.BigInteger.Parse(S(row,"denominator"),System.Globalization.CultureInfo.InvariantCulture);
+            Need(d>0 && System.Numerics.BigInteger.GreatestCommonDivisor(System.Numerics.BigInteger.Abs(n),d)==1,"Canonical rational.");
+        }
+        else
+        {
+            string bits=S(row,"bits");
+            Need(bits.Length==16 && Regex.IsMatch(bits,@"\A[0-9a-f]{16}\z") &&
+                double.IsFinite(BitConverter.Int64BitsToDouble(unchecked((long)ulong.Parse(bits,System.Globalization.NumberStyles.AllowHexSpecifier,System.Globalization.CultureInfo.InvariantCulture)))),"Finite binary64 fixture.");
+        }
+    }
+    Need(rows.Any(x=>(string?)x["bits"]=="8000000000000000") &&
+        rows.Any(x=>(string?)x["bits"]=="0000000000000001"),"Signed zero and subnormal.");
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS540 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["fixtureSha256"]=new string('0',64);Reject(()=>CheckReport(wrong));
+    wrong=report.DeepClone();wrong["disposition"]="candidate-compile-rejected";Reject(()=>CheckReport(wrong));
+    wrong=report.DeepClone();wrong["runtimeOutput"]="";Reject(()=>CheckReport(wrong));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS540-RETAINED-UNION|scalarCases=10|historicalNegativeControls=3|negativeControls=4|disposition=feasible-subset|rebuild=false|replay=false|measurements=false|productionChanged=false|publication=false|PASS");
 }
