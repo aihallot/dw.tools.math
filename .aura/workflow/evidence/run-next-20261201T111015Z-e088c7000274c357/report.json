@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS543",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS543.json",
+  "startedAtUtc": "2026-12-01T11:11:15.4597402\u002B00:00",
+  "completedAtUtc": "2026-12-01T11:11:44.8140712\u002B00:00",
+  "durationMilliseconds": 29354,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+    "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+    "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS543/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-58d333ccea594488b5ea3fcc19d79c27\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 516,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS542/attempt-002.json run=RS542 attempt=2 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ProbeM12SourceGeneratedJson.cs bytes=5781\r\n[files.replace-from-staged] CHANGED path=docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs bytes=5237\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-source-generated-json-experiment-rs543.md bytes=1423\r\n[payload] OK operations=7 changed=3 no-change=0 verified=4 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 845,
+      "StandardOutputSha256": "152d6d9946c91780b475246918171d159a03eb887c31c88972968ffe4b5c956e",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS543/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS543/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs543-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs543-source-generated-json",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": -532462766,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1200000,
+      "DurationMilliseconds": 28593,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=false stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=-532462766 workflowExitCode=-532462766 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=1200000 durationMilliseconds=28593\r\n",
+      "StandardError": "Unhandled exception. System.IO.InvalidDataException: RS543: run --project probe.csproj -c Release --no-build --no-restore\n\nUnhandled exception. System.ArgumentException: No implicit exact/approximate matrix widening. (Parameter \u0027elements\u0027)\r\n   at Dw.Tools.Math.Ir.IrMatrix.Create(Int32 rows, Int32 columns, IEnumerable\u00601 elements)\r\n   at Dw.Tools.Math.Ir.IrCanonicalJsonCodec.ReadNode(JsonNode raw)\r\n   at Dw.Tools.Math.Ir.IrCanonicalJsonCodec.Decode(String json)\r\n   at Program.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CMain\u003E$\u003Eg__CheckGolden|3(String name, String expected) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m12-source-generated-json-e48f1aac3f35\\Program.cs:line 40\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m12-source-generated-json-e48f1aac3f35\\Program.cs:line 13\r\n\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Need|0_1(Boolean condition, String reason) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\ProbeM12SourceGeneratedJson.cs:line 11\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Require|0_3(String[] arguments, \u003C\u003Ec__DisplayClass0_0\u0026) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\ProbeM12SourceGeneratedJson.cs:line 32\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\ProbeM12SourceGeneratedJson.cs:line 65\r\n",
+      "StandardOutputOriginalBytes": 364,
+      "StandardOutputSha256": "98f7089d0843e22e981cef92b5aae1375bb92fc9b5713b24bb98a286472119e8",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 1353,
+      "StandardErrorSha256": "8acbfaed851901bc671d03635d55780db1485fdce99242c23711372a0e118de5",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261201T111015Z-e088c7000274c357",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "0c03446241289918e0c814a71c8f6691aee0a7b2",
+  "invocationStartedAtUtc": "2026-12-01T11:10:15.3593322\u002B00:00",
+  "invocationDurationMilliseconds": 89454,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs543-source-generated-json",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS543/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs543/run-next-20261201T111015Z-e088c7000274c357"
+}
