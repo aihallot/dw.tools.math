@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS548",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS548.json",
+  "startedAtUtc": "2026-12-01T17:09:36.190723\u002B00:00",
+  "completedAtUtc": "2026-12-01T17:09:50.3148949\u002B00:00",
+  "durationMilliseconds": 14124,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-direct-generated-json-measurement-evidence-rs547.json",
+    "docs/planning/decisions/m12-direct-generated-json-measurement-verification-rs548.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-direct-generated-json-measurement-evidence-rs547.json",
+    "docs/planning/decisions/m12-direct-generated-json-measurement-verification-rs548.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS548/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-c1b261130c024eddb5bb48f96290cd35\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 827,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS547/attempt-001.json run=RS547 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=349425\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m12-direct-generated-json-measurement-evidence-rs547.json bytes=860\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-direct-generated-json-measurement-verification-rs548.md bytes=804\r\n[payload] OK operations=7 changed=3 no-change=0 verified=4 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 875,
+      "StandardOutputSha256": "85d657b5ab2c7df15ba48e1a67c0daab36f09478702282f2d5408fe37a9594fc",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS548/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS548/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs548-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs548-retained-direct-generated-json-measurement",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-direct-generated-json-measurement"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": -532462766,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 12726,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=false stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=-532462766 workflowExitCode=-532462766 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=12726\r\n",
+      "StandardError": "Unhandled exception. System.InvalidOperationException: A value of type \u0027System.Int32\u0027 cannot be converted to a \u0027System.Int64\u0027.\r\n   at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_NodeUnableToConvert(Type sourceType, Type destinationType)\r\n   at System.Text.Json.Nodes.JsonValue\u00601.GetValue[T]()\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__L|0_21(JsonNode n, String key)\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__CheckPairs|0_698(JsonNode candidate)\r\n   at Program.\u003C\u003Ec__DisplayClass0_84.\u003C\u003CMain\u003E$\u003Eb__707()\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Reject|0_699(Action action)\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__CheckDirectGeneratedJsonMeasurement|0_60()\r\n   at Program.\u003CMain\u003E$(String[] args)\r\n",
+      "StandardOutputOriginalBytes": 363,
+      "StandardOutputSha256": "04a825193da4984fae86886b0981efaf8c16fca4e435c29b46fb46cbb6a4c3c5",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 650,
+      "StandardErrorSha256": "f32b92583f50b416dd3832d7ca1a2bbff13cfbaa74951946f50cecda0d2207eb",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261201T170824Z-b8d200ad898cfbd5",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "bec8b2cd479096776a8022a7ceab436e5dd9b613",
+  "invocationStartedAtUtc": "2026-12-01T17:08:24.2233627\u002B00:00",
+  "invocationDurationMilliseconds": 86091,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs548-retained-direct-generated-json-measurement",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS548/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs548/run-next-20261201T170824Z-b8d200ad898cfbd5"
+}
