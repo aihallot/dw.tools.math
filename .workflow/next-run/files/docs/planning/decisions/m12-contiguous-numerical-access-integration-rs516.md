@@ -1,9 +1,0 @@
-# M12 — Contiguous numerical access integration (RS516)
-
-[RS515](https://github.com/aihallot/dw.tools.math/commit/03be85f4c3146dbefa943b7ad83c08ef88e34eef) independently verified the RS514 candidate eligibility. Target paired median latency ratio 0.5583103764921947 with unchanged allocations; all four other changed workloads satisfy the declared gates. These are bounded observations, not a universal performance claim.
-
-Integrate exactly the four qualified source patches: three ordered reduction loops and one internal read-only span accessor. Preserve scalar accumulation order, immutable storage, shape/work guards, finite intermediate checks, output creation and public API. No SIMD, reassociation, FMA, pooling, unsafe code, allocation change or other source delta is admitted.
-
-Retain 44 historical graph identities, the independently admitted exact-quantile delta, and the 10 pinned Numerics test inputs from RS440. Add four persistent tests to the 17 existing dense-matrix contract tests, checking rectangular offsets, cancellation and signed zero, intermediate overflow, bounds and work limits. The isolated locked audited net11 Release build must have exactly the retained candidate source bytes, the original independently verified 168-case corpus (39 arithmetic refusals), existing numerical and quantile self-tests, 21 focused TRX passes and six fresh assembly identities with consumer copies. Preserve previous experiment artifacts and source identity; record the new integration report. No new timing measurements, public API, package or publication.
-
-A subsequent run independently verifies the retained integration evidence. Future experiments must reconcile both admitted source deltas and separately measure output allocation reduction and elementwise SIMD. Historical experiment commands retain their pinned source scope.

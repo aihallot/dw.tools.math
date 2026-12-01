@@ -1,9 +1,0 @@
-# M12 — Additive scientific aggregate entry aliases (RS467)
-
-[RS466 result](https://github.com/aihallot/dw.tools.math/commit/212be84c2e6dc80073bcf256715c2026d345e284) and [ledger](../../engineering/m12-financial-alias-evidence-rs466.json) qualified two financial facades with 160 tests and an unchanged declared public member surface for 59 historical types.
-
-Add BoundedScientificAggregate64 and BoundedScientificBoundaryAggregate64, forwarding only Evaluate to M6W02C03Contract and M6W02C03BoundaryAggregate64 respectively. Retain the legacy request, outcome, enum, RuleId and method identities; no new engine, policy or unit interpretation. The two names describe only the existing all-or-nothing aggregate and boundary audits, not arbitrary scientific computation. Developer-facing only; no Discovery admission.
-
-Extend the existing isolated Scientific alias verifier with an explicit aggregate mode, retaining its original financial mode. Authenticate the RS440/RS458 input lineage and the exact RS466 retained Scientific DLL, test DLL, TRX and both added inputs. The RS466 assembly has 61 exported types; all their declared public members must be preserved, with only two new types and two forwarding methods. Run 134 historical aggregate tests, four retained financial alias tests and four new aggregate alias tests with seven-result, refusal and cancellation comparisons. Require the exact 142-test TRX roster, locked audited restore and isolated build. This is bounded compatibility, not complete API accounting or a package compatibility claim.
-
-The admitted Discovery manifest remains unchanged. Review remaining milestone-coded request/result types as deliberate legacy identities rather than silently renaming them. Operational documentation and scoped Discovery consistency remain pending; no publication.
