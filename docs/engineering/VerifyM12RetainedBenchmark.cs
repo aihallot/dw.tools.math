@@ -7,6 +7,7 @@ using System.Xml.Linq;
 
 if (args is ["--check-source-generated-json"]){CheckSourceGeneratedJson();return;}
 if (args is ["--check-direct-generated-json"]){CheckDirectGeneratedJson();return;}
+if (args is ["--check-direct-generated-json-measurement"]){CheckDirectGeneratedJsonMeasurement();return;}
 if (args is ["--check-union-comparison"]){CheckUnionComparison();return;}
 if (args is ["--check-union-representation"]){CheckUnionRepresentation();return;}
 if (args is ["--check-stable-sdk-features"]){CheckStableSdkFeatures();return;}
@@ -4304,4 +4305,155 @@ static void CheckDirectGeneratedJson()
     wrong=report.DeepClone();wrong["directProjection"]=false;Reject(()=>CheckScope(wrong));
     var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
     Console.WriteLine("MATH-RS546-RETAINED-DIRECT-GENERATED-JSON|goldens=15|recomputedDigests=30|refusals=14|historicalNegativeControls=3|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckDirectGeneratedJsonMeasurement()
+{
+    var ledger=Read("docs/engineering/m12-direct-generated-json-measurement-evidence-rs547.json");
+    Need(S(ledger,"sourceResultCommit")=="79972f11606d2d20de3bc6eb3621282b415c9f08" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS547/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs547-direct-generated-json-measurement" &&
+        S(ledger,"workspace")=="build/artifacts/m12-direct-generated-json-measurement-28c8ce2b4374" &&
+        S(ledger,"reportSha256")=="e383075a8490392a3f6c5015893f496c685dd82491b0f1b87924b24550c84a0b" &&
+        I(ledger,"reportBytes")==15599,"Pinned generated JSON ledger.");
+    CheckReceipt(ledger,"RS547","MATH-RS547-",1,0,0);
+    var root=S(ledger,"workspace");
+    var bytes=File.ReadAllBytes(Under(root,"json-report.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==15599 && Digest(candidate)==S(ledger,"reportSha256"),"Retained report digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"json-report.json"));
+    const string fixture="docs/engineering/fixtures/M12DirectGeneratedJsonMeasurement.cs";
+    const string corpus="docs/engineering/m12-ir-canonical-protocol-rs530.json";
+    const string referenceRoot="build/artifacts/m12-ir-canonical-red-6fdf158f6990";
+    const string referenceHash="e6dee6e4ad5b7b995df16a0903f576dbbbc95137199436c57bb8003f936b6d6e";
+    var referencePath=Under(referenceRoot,"baseline-report.json");
+    Need(Hash(referencePath)==referenceHash,"Qualified IR report.");
+    var reference=Read(referencePath);
+    string[] binaries=["dw.quantities","dw.tools.math.ir"];
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"tfm")=="net11.0" &&
+            S(candidate,"language")=="15.0" && S(candidate,"fixtureSha256")==Hash(fixture) &&
+            S(candidate,"corpusSha256")==Hash(corpus) && S(candidate,"sourceReferenceSha256")==referenceHash &&
+            B(candidate,"lockedRestore") && B(candidate,"auditEnabled") && !B(candidate,"productionChanged") &&
+            B(candidate,"measurements") && !B(candidate,"publication") && B(candidate,"directProjection"),"Generated JSON scope.");
+        var identities=candidate["binaryHashes"]!.AsObject();
+        Need(identities.Count==2,"Binary roster.");
+        foreach(var name in binaries)
+        {
+            string expected=S(reference["binaryHashes"]!,name);
+            Need(S(identities,name)==expected &&
+                Hash(Under(referenceRoot,"build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll"))==expected &&
+                Hash(Under(root,"qualified/"+name+".dll"))==expected &&
+                Hash(Under(root,"build/artifacts/bin/probe/Release/net11.0/"+name+".dll"))==expected,"Binary identity "+name);
+        }
+    }
+    CheckScope(report);
+    Need(Hash(Under(root,"Program.cs"))==Hash(fixture) && Hash(Under(root,"corpus.json"))==Hash(corpus) &&
+        Hash(Under(root,"global.json"))==Hash("global.json") &&
+        Hash(Under(root,"Directory.Build.props"))==Hash("Directory.Build.props") &&
+        File.ReadAllText(Under(root,"Directory.Build.targets"))=="<Project />\n","Isolated input identities.");
+    Need(Read(Under(root,"packages.lock.json"))["dependencies"]!["net11.0"]!.AsObject().Count==0,"Empty external dependency lock.");
+    var protocol=Read(corpus);
+    var expectedGoldens=Arr(protocol,"goldens").Select(x=>(Name:S(x,"name"),Json:S(x,"json"))).ToList();
+    expectedGoldens.Add(("matrix-exact","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"},{\"kind\":\"exact\",\"numerator\":\"-3\",\"denominator\":\"4\"}]}}"));
+    expectedGoldens.Add(("matrix-binary64","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"binary64\",\"bits\":\"0000000000000000\"},{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}]}}"));
+    var expectedRefusals=Arr(protocol,"refusals").Select(x=>(Name:S(x,"name"),Type:S(x,"exception"),Parameter:(string?)x["parameter"])).ToList();
+    expectedRefusals.Add(("mixed-matrix","ArgumentException","elements"));
+    Need(expectedGoldens.Count==15 && expectedRefusals.Count==14,"Independent corpus roster.");
+    string DomainDigest(string domain,string json)=>Digest(System.Text.Encoding.UTF8.GetBytes("math-ir/1-sha256\n"+domain+"\n"+json));
+    static void RemoveLabels(JsonNode? node)
+    {
+        if(node is JsonObject obj)
+        {
+            if((string?)obj["kind"]=="symbol")obj.Remove("label");
+            foreach(var pair in obj.ToArray())RemoveLabels(pair.Value);
+        }
+        else if(node is JsonArray array)foreach(var child in array)RemoveLabels(child);
+    }
+    void CheckObservations(JsonNode candidate)
+    {
+        var observation=candidate["observation"]!;
+        var goldens=Arr(observation,"goldens");var refusals=Arr(observation,"refusals");
+        Need(goldens.Length==15 && refusals.Length==14 && I(observation,"negativeControls")==3,"Observation roster.");
+        for(int i=0;i<15;i++)
+        {
+            var expected=expectedGoldens[i];var observed=goldens[i];
+            var semantic=JsonNode.Parse(expected.Json)!;RemoveLabels(semantic);
+            Need(S(observed,"name")==expected.Name && S(observed,"json")==expected.Json &&
+                S(observed,"semantic")==DomainDigest("semantic-structural",semantic.ToJsonString()) &&
+                S(observed,"presentation")==DomainDigest("presentation",expected.Json),"Canonical bytes and domain hashes "+expected.Name);
+        }
+        for(int i=0;i<14;i++)
+        {
+            var expected=expectedRefusals[i];var observed=refusals[i];
+            Need(S(observed,"name")==expected.Name && S(observed,"type")==expected.Type &&
+                observed.AsObject().ContainsKey("parameter") && (string?)observed["parameter"]==expected.Parameter,"Typed refusal "+expected.Name);
+        }
+    }
+    CheckObservations(report);
+    var source=File.ReadAllText(fixture);
+    var encodeStart=source.IndexOf("static string EncodeCandidate(",StringComparison.Ordinal);
+    var encodeEnd=source.IndexOf("static IrNode DecodeCandidate(",StringComparison.Ordinal);
+    Need(encodeStart>=0 && encodeEnd>encodeStart,"Direct candidate source boundaries.");
+    var encode=source[encodeStart..encodeEnd];
+    Need(encode.Contains("IrGraphLimits.Validate(root)",StringComparison.Ordinal) &&
+        encode.Contains("DirectContext.Default.DirectEnvelope",StringComparison.Ordinal) &&
+        encode.Contains("Project(root)",StringComparison.Ordinal) &&
+        !encode.Contains("IrCanonicalJsonCodec.Encode(",StringComparison.Ordinal) &&
+        !encode.Contains("JsonDocument",StringComparison.Ordinal) &&
+        !encode.Contains("JsonNode",StringComparison.Ordinal) &&
+        source.Contains("static IrNode DecodeCandidate(string json)=>IrCanonicalJsonCodec.Decode(json);",StringComparison.Ordinal),
+        "Direct generated encode; qualified decoder retained.");
+    foreach(var wire in new[]{"DirectEnvelope","ExactWire","BinaryWire","SymbolWire","QuantityWire","ApplyWire","MatrixWire","RelationWire","RestrictedWire"})
+        Need(source.Contains("[JsonSerializable(typeof("+wire+"))]",StringComparison.Ordinal),"Generated wire metadata "+wire);
+    var qualifiedSource=File.ReadAllText("docs/engineering/fixtures/M12DirectGeneratedJsonCorpus.cs");
+    var qualifiedStart=qualifiedSource.IndexOf("static string EncodeCandidate(",StringComparison.Ordinal);
+    Need(qualifiedStart>=0 && source[encodeStart..]==qualifiedSource[qualifiedStart..],"Exact qualified candidate and generated metadata source.");
+    var retained=Under("build/artifacts/m12-direct-generated-json-62485f3cc8e6","json-report.json");
+    Need(Hash(retained)=="09816139b8be4a4a787c91739da23c31f8dd618606988c5099499fe1ceed82c9","Qualified RS545 report identity.");
+    var previous=Read(retained)["observation"]!;
+    foreach(var key in new[]{"goldens","refusals"})
+        Need(JsonNode.DeepEquals(report["observation"]![key],previous[key]),"Historical observation equality "+key);
+    (string Name,double Timing,double Allocation,double BaselineNs,double CandidateNs,double BaselineBytes,double CandidateBytes)[] CheckPairs(JsonNode candidate)
+    {
+        var o=candidate["observation"]!;
+        long frequency=L(o,"frequency");
+        var pairs=Arr(o,"samples");
+        Need(frequency>0 && L(o,"sink")>0 && I(o,"encodeRefusals")==2 && pairs.Length==18,"Measurement roster.");
+        var summaries=new List<(string,double,double,double,double,double,double)>();
+        double Median(IEnumerable<double> values)=>values.Order().ElementAt(4);
+        foreach(var (name,operations) in new[]{("scalar",128),("historical-corpus",1920)})
+        {
+            var rows=pairs.Where(x=>S(x,"workload")==name).OrderBy(x=>I(x,"batch")).ToArray();
+            Need(rows.Length==9 && rows.Select(x=>I(x,"batch")).SequenceEqual(Enumerable.Range(0,9)),"Pair roster "+name);
+            foreach(var row in rows)
+                Need(I(row,"operations")==operations && B(row,"baselineFirst")== (I(row,"batch")%2==0) &&
+                    L(row,"baselineTicks")>0 && L(row,"candidateTicks")>0 && L(row,"baselineBytes")>0 && L(row,"candidateBytes")>=0,"Pair scope "+name);
+            double t=Median(rows.Select(x=>(double)L(x,"candidateTicks")/L(x,"baselineTicks")));
+            double a=Median(rows.Select(x=>(double)L(x,"candidateBytes")/L(x,"baselineBytes")));
+            summaries.Add((name,t,a,Median(rows.Select(x=>(double)L(x,"baselineTicks")*1e9/frequency/operations)),Median(rows.Select(x=>(double)L(x,"candidateTicks")*1e9/frequency/operations)),Median(rows.Select(x=>(double)L(x,"baselineBytes")/operations)),Median(rows.Select(x=>(double)L(x,"candidateBytes")/operations))));
+        }
+        return summaries.ToArray();
+    }
+    var summaries=CheckPairs(report);
+    void Reject(Action action)
+    {
+        try{action();}catch(InvalidDataException){return;}
+        throw new InvalidDataException("RS548 negative control accepted.");
+    }
+    var wrong=report.DeepClone();wrong["binaryHashes"]!["dw.tools.math.ir"]=new string('0',64);Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["json"]="{}";Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["semantic"]=new string('0',64);Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["goldens"]![0]!["presentation"]=new string('0',64);Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["refusals"]![13]!["type"]="JsonException";Reject(()=>CheckObservations(wrong));
+    wrong=report.DeepClone();wrong["directProjection"]=false;Reject(()=>CheckScope(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["operations"]=1;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["candidateTicks"]=0L;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["samples"]![0]!["baselineFirst"]=false;Reject(()=>CheckPairs(wrong));
+    wrong=report.DeepClone();wrong["observation"]!["encodeRefusals"]=0;Reject(()=>CheckPairs(wrong));
+    foreach(var summary in summaries)
+        Console.WriteLine(FormattableString.Invariant($"MATH-RS548-PAIR-SUMMARY|workload={summary.Name}|timingRatio={summary.Timing:R}|allocationRatio={summary.Allocation:R}|baselineNs={summary.BaselineNs:R}|candidateNs={summary.CandidateNs:R}|baselineBytes={summary.BaselineBytes:R}|candidateBytes={summary.CandidateBytes:R}|PASS"));
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered));
+    Console.WriteLine("MATH-RS548-RETAINED-DIRECT-GENERATED-JSON-MEASUREMENT|goldens=15|recomputedDigests=30|refusals=14|historicalNegativeControls=3|negativeControls=11|pairs=18|encodeRefusals=2|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
