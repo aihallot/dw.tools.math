@@ -3662,7 +3662,6 @@ static void CheckSplitMix64Baseline()
         names.SequenceEqual(expectedTests.Order(StringComparer.Ordinal),StringComparer.Ordinal),"Exact TRX roster.");
     void CheckTests(JsonNode candidate)=>Need(names.SequenceEqual(Arr(candidate,"testRoster").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"Recorded tests.");
     CheckTests(r);
-    static ulong Word(string text)=>ulong.Parse(text,System.Globalization.NumberStyles.AllowHexSpecifier,System.Globalization.CultureInfo.InvariantCulture);
     static string Hex(ulong value)=>value.ToString("x16",System.Globalization.CultureInfo.InvariantCulture);
     static string Checkpoint(ulong seed,ulong counter)=>"splitmix64/v1|"+Hex(seed)+"|"+Hex(counter);
     // Independent unsigned modular arithmetic, not the baseline's BigInteger stream implementation.
