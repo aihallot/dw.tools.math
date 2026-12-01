@@ -16,12 +16,8 @@ public static class IrCanonicalJsonCodec
     {
         ArgumentNullException.ThrowIfNull(root);
         IrGraphLimits.Validate(root);
-        var envelope = new JsonObject
-        {
-            ["version"] = Version,
-            ["root"] = WriteNode(root)
-        };
-        var result = envelope.ToJsonString();
+        var result = JsonSerializer.Serialize(
+            new DirectEnvelope(Version, IrCanonicalJsonWire.Project(root)), DirectContext.Default.DirectEnvelope);
         if (result.Length > MaximumJsonCharacters)
             throw new ArgumentOutOfRangeException(nameof(root), "IR JSON output exceeds the bounded codec size.");
         return result;
@@ -52,69 +48,6 @@ public static class IrCanonicalJsonCodec
         IrCanonicalJsonGuard.ValidateRestrictions(node);
         return node;
     }
-
-    private static JsonObject WriteNode(IrNode node) => node switch
-    {
-        IrExactScalar exact => new JsonObject
-        {
-            ["kind"] = "exact",
-            ["numerator"] = exact.Value.Numerator.ToString(CultureInfo.InvariantCulture),
-            ["denominator"] = exact.Value.Denominator.ToString(CultureInfo.InvariantCulture)
-        },
-        IrFiniteBinary64Scalar approximate => new JsonObject
-        {
-            ["kind"] = "binary64",
-            ["bits"] = unchecked((ulong)approximate.Ieee754Bits).ToString("x16", CultureInfo.InvariantCulture)
-        },
-        IrSymbol symbol => new JsonObject
-        {
-            ["kind"] = "symbol",
-            ["identity"] = symbol.Identity,
-            ["label"] = symbol.DisplayName,
-            ["domain"] = symbol.Domain.ToString(),
-            ["scope"] = symbol.ScopeId,
-            ["slot"] = symbol.Slot
-        },
-        IrQuantityLiteral quantity => new JsonObject
-        {
-            ["kind"] = "quantity",
-            ["value"] = WriteNode(quantity.Value),
-            ["unit"] = quantity.CanonicalUnitId,
-            ["system"] = quantity.System.ToString(),
-            ["dimensions"] = new JsonArray(
-                JsonValue.Create(quantity.Dimension.Length), JsonValue.Create(quantity.Dimension.Mass),
-                JsonValue.Create(quantity.Dimension.Time), JsonValue.Create(quantity.Dimension.ElectricCurrent),
-                JsonValue.Create(quantity.Dimension.Temperature), JsonValue.Create(quantity.Dimension.AmountOfSubstance),
-                JsonValue.Create(quantity.Dimension.LuminousIntensity), JsonValue.Create(quantity.Dimension.Information)),
-            ["temperature"] = quantity.Temperature.ToString()
-        },
-        IrApply apply => new JsonObject
-        {
-            ["kind"] = "apply",
-            ["operator"] = apply.Operation.ToString(),
-            ["arguments"] = new JsonArray(apply.Arguments.Select(x => (JsonNode?)WriteNode(x)).ToArray())
-        },
-        IrMatrix matrix => new JsonObject
-        {
-            ["kind"] = "matrix",
-            ["rows"] = matrix.Rows,
-            ["columns"] = matrix.Columns,
-            ["elements"] = new JsonArray(matrix.Elements.Select(x => (JsonNode?)WriteNode(x)).ToArray())
-        },
-        IrRestrictedExpression restricted => new JsonObject
-        {
-            ["kind"] = "restricted",
-            ["expression"] = WriteNode(restricted.Expression),
-            ["assumptions"] = new JsonArray(restricted.Assumptions.Conditions.Select(x => (JsonNode?)
-                new JsonObject
-                {
-                    ["symbol"] = WriteNode(x.Symbol),
-                    ["relation"] = x.Kind.ToString(),
-                    ["right"] = WriteNode(x.Right)
-                }).ToArray())
-        },
-        _ => throw new NotSupportedException("Unknown or unsupported IR node.")
-    };
 
     private static IrNode ReadNode(JsonNode? raw)
     {
