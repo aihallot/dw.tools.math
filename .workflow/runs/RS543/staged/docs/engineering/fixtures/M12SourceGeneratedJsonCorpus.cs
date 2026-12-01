@@ -10,8 +10,9 @@ var protocol=JsonNode.Parse(File.ReadAllText("corpus.json"))!;
 var goldens=new List<object>();
 foreach(var row in protocol["goldens"]!.AsArray())
     CheckGolden(row!["name"]!.GetValue<string>(),row["json"]!.GetValue<string>());
-CheckGolden("matrix-literal","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"},{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}]}}");
-if(goldens.Count!=14)throw new InvalidDataException("Golden roster.");
+CheckGolden("matrix-exact","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"},{\"kind\":\"exact\",\"numerator\":\"-3\",\"denominator\":\"4\"}]}}");
+CheckGolden("matrix-binary64","{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"binary64\",\"bits\":\"0000000000000000\"},{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}]}}");
+if(goldens.Count!=15)throw new InvalidDataException("Golden roster.");
 var refusals=new List<object>();
 foreach(var row in protocol["refusals"]!.AsArray())
 {
@@ -29,7 +30,11 @@ foreach(var row in protocol["refusals"]!.AsArray())
     CheckRefusal(()=>DecodeCandidate(json),type,parameter);
     refusals.Add(new{name,type,parameter});
 }
-if(refusals.Count!=13)throw new InvalidDataException("Refusal roster.");
+const string mixedMatrix="{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"matrix\",\"rows\":1,\"columns\":2,\"elements\":[{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"},{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}]}}";
+CheckRefusal(()=>IrCanonicalJsonCodec.Decode(mixedMatrix),"ArgumentException","elements");
+CheckRefusal(()=>DecodeCandidate(mixedMatrix),"ArgumentException","elements");
+refusals.Add(new{name="mixed-matrix",type="ArgumentException",parameter="elements"});
+if(refusals.Count!=14)throw new InvalidDataException("Refusal roster.");
 Reject(()=>NeedEqual("{}",goldens.Count.ToString(CultureInfo.InvariantCulture)));
 Reject(()=>NeedEqual(EncodeCandidate(IrCanonicalJsonCodec.Decode("{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"8000000000000000\"}}")),
     "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"binary64\",\"bits\":\"0000000000000000\"}}"));

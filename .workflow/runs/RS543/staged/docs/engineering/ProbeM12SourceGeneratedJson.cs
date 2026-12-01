@@ -66,8 +66,8 @@ var output=Require("run","--project","probe.csproj","-c","Release","--no-build",
 var marker=output.Split('\n').Select(x=>x.TrimEnd('\r')).Single(x=>x.StartsWith("MATH-RS543-OBSERVATION|",StringComparison.Ordinal));
 using var parsed=JsonDocument.Parse(marker["MATH-RS543-OBSERVATION|".Length..]);
 var observed=parsed.RootElement;
-Need(observed.GetProperty("goldens").GetArrayLength()==14 &&
-    observed.GetProperty("refusals").GetArrayLength()==13 &&
+Need(observed.GetProperty("goldens").GetArrayLength()==15 &&
+    observed.GetProperty("refusals").GetArrayLength()==14 &&
     observed.GetProperty("negativeControls").GetInt32()==3,"Observation roster.");
 var report=JsonSerializer.SerializeToUtf8Bytes(new{schemaVersion=1,sdk,tfm="net11.0",language="15.0",sourceReferenceSha256=reportHash,
     fixtureSha256=Hash(fixture),corpusSha256=Hash(corpus),binaryHashes=identities,observation=observed,
@@ -76,4 +76,4 @@ Need(report.Length<=1048576,"Report bound.");
 File.WriteAllBytes(Path.Combine(root,"json-report.json"),report);
 Console.WriteLine("MATH-RS543-JSON-EXPERIMENT|workspace="+Path.GetRelativePath(".",root).Replace('\\','/')+
     "|reportSha256="+Convert.ToHexStringLower(SHA256.HashData(report))+"|reportBytes="+report.Length+
-    "|goldens=14|refusals=13|negativeControls=3|candidateUsesGeneratedMetadata=true|measurements=false|productionChanged=false|publication=false|PASS");
+    "|goldens=15|refusals=14|negativeControls=3|candidateUsesGeneratedMetadata=true|measurements=false|productionChanged=false|publication=false|PASS");
