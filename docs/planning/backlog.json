@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.281",
+  "plan_version": "0.1.282",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11926,7 +11926,8 @@
         "docs/engineering/m12-integrated-generated-json-measurement-evidence-rs554.json",
         "docs/planning/decisions/m12-integrated-generated-json-measurement-verification-rs555.md",
         ".aura/workflow/reports/RS555/attempt-001.json",
-        "docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md"
+        "docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md",
+        "docs/planning/decisions/m12-ir-codecs-language-verification-activation-rs557.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check",
@@ -11953,7 +11954,8 @@
         "dotnet run --file docs/engineering/ProbeM12IntegratedGeneratedJson.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-generated-json",
         "dotnet run --file docs/engineering/ProbeM12IntegratedGeneratedJsonMeasurement.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-generated-json-measurement"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-generated-json-measurement",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-ir-codecs-language-verification-activation"
       ],
       "evidence": [],
       "tasks": [
@@ -11978,21 +11980,23 @@
               "id": "M12-W02-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS556/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "RS540 through RS555 independently qualify the union rejection and integrated source-generated canonical JSON encoding. RS556 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery.",
-      "refinement": "Retain record IR; admit the qualified integrated source-generated canonical JSON encoder only. Preserve canonical bytes, hashes, refusal semantics, exact IEEE representations and splitmix64/v1 transformations and checkpoints. Closed hierarchy syntax remains rejected; Decimal and Complex remain distinct complementary domains. Integrated performance measurements are single-process diagnostics, not universal guarantees. Native AOT and trimming remain C04."
+      "readiness": "RED and GREEN done; Verification in progress. RS557 reconciles delivered GREEN closure. Final integrated compatibility, random contracts and scoped API/Discovery verification remain pending.",
+      "refinement": "Retain the record IR and integrated source-generated canonical JSON encoder; preserve exact bytes, hashes, refusal semantics, IEEE representations and splitmix64/v1. Verify the integrated graph and public compatibility without repeating qualified timing experiments. Native AOT/trimming remains C04."
     },
     {
       "id": "M12-W02-C04",
