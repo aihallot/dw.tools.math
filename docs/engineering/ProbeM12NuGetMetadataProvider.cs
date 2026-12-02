@@ -5,9 +5,10 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Xml.Linq;
 
+var signatures = args is ["--m13-signature-provider"];
 var extended = args is ["--m13-extended-provider"];
-var current = extended || args is ["--m13-current-provider"];
-if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider or --m13-extended-provider.");
+var current = signatures || extended || args is ["--m13-current-provider"];
+if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider or --m13-signature-provider.");
 const string id = "dw.tools.nuget";
 var version = current ? "20260.20261202.1001" : "20260.20261026.1010";
 var archiveSha = current ? "a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" : "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf";
@@ -51,8 +52,8 @@ using (var zip = ZipFile.OpenRead(original))
     dllSha = Convert.ToHexStringLower(SHA256.HashData(input));
 }
 if (current) Need(dllSha == currentDllSha, "Current owner provider DLL identity differs.");
-var prefix = extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
-var root = Path.Combine(repo, "build", "artifacts", (extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
+var prefix = signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
+var root = Path.Combine(repo, "build", "artifacts", (signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
 var feed = current ? Path.GetDirectoryName(original)! : Path.Combine(root, "feed");
 var cache = Path.Combine(root, "cache");
 var fixtureDir = Path.Combine(root, "fixture");
@@ -92,13 +93,25 @@ new XDocument(new XElement("configuration",
     new XElement("auditSources", new XElement("clear"),
         new XElement("add", new XAttribute("key", "nuget.org"), new XAttribute("value", official), new XAttribute("protocolVersion", "3"))))).Save(config);
 var fixtureProject = Path.Combine(fixtureDir, "fixture.csproj");
-File.WriteAllText(fixtureProject, "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><IsPackable>false</IsPackable></PropertyGroup></Project>");
-File.Copy(extended ? "docs/engineering/fixtures/M13MetadataAccountingFixture.cs" : "docs/engineering/fixtures/M12MetadataProviderFixture.cs", Path.Combine(fixtureDir, "Fixture.cs"));
+if (signatures)
+{
+    var targetDir = Path.Combine(root, "forwardtarget");
+    Directory.CreateDirectory(targetDir);
+    var targetProject = Path.Combine(targetDir, "forwardtarget.csproj");
+    File.WriteAllText(targetProject, "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><IsPackable>false</IsPackable></PropertyGroup></Project>");
+    File.Copy("docs/engineering/fixtures/M13MetadataForwardTarget.cs", Path.Combine(targetDir, "Target.cs"));
+    new XDocument(new XElement("Project", new XAttribute("Sdk", "Microsoft.NET.Sdk"),
+        new XElement("PropertyGroup", new XElement("IsPackable", "false")),
+        new XElement("ItemGroup", new XElement("ProjectReference", new XAttribute("Include", targetProject))))).Save(fixtureProject);
+}
+else
+    File.WriteAllText(fixtureProject, "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><IsPackable>false</IsPackable></PropertyGroup></Project>");
+File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureFixture.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingFixture.cs" : "docs/engineering/fixtures/M12MetadataProviderFixture.cs", Path.Combine(fixtureDir, "Fixture.cs"));
 var consumerProject = Path.Combine(consumerDir, "consumer.csproj");
 new XDocument(new XElement("Project", new XAttribute("Sdk", "Microsoft.NET.Sdk"),
     new XElement("PropertyGroup", new XElement("OutputType", "Exe"), new XElement("IsPackable", "false")),
     new XElement("ItemGroup", new XElement("PackageReference", new XAttribute("Include", id), new XAttribute("Version", "[" + version + "]"))))).Save(consumerProject);
-File.Copy(extended ? "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs" : "docs/engineering/fixtures/M12MetadataProviderConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
+File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureConsumer.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs" : "docs/engineering/fixtures/M12MetadataProviderConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
 var stopwatch = Stopwatch.StartNew();
 string[] Restore(string project) => ["restore", project, "--configfile", config, "--packages", cache, "--use-lock-file", "--no-http-cache", "-p:NuGetAudit=true", "-p:NuGetAuditMode=all"];
 void BoundedRun(string directory, params string[] arguments)
@@ -151,8 +164,22 @@ if (current)
     }
 }
 BoundedRun(consumerDir, "build", consumerProject, "-c", "Release", "--no-restore", "-warnaserror");
-var result = Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha);
-if (extended)
+var targetDll = Path.Combine(root, "out", "bin", "forwardtarget", "Release", "net11.0", "forwardtarget.dll");
+if (signatures) Need(File.Exists(targetDll), "Forward target assembly absent.");
+var result = signatures
+    ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha, targetDll)
+    : Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha);
+if (signatures)
+{
+    foreach (var marker in new[]
+    {
+        "MATH-RS592-SIGNATURES|methods=10|rawSignatureParity=true|generic=true|vector=true|matrix=true|byref=true|PASS",
+        "MATH-RS592-SEMANTIC-GAPS|optionalDefault=absent|nullableAnnotations=absent|outDirection=absent|PASS",
+        "MATH-RS592-FORWARDER|exported=1|targetIdentity=match|providerReference=present|providerForwarder=absent|PASS",
+        "MATH-RS592-FIXTURE|dllSha256=" + dllSha
+    }) Need(result.Contains(marker, StringComparison.Ordinal), "Signature and forwarder evidence missing: " + marker);
+}
+else if (extended)
 {
     foreach (var marker in new[]
     {
@@ -176,7 +203,7 @@ Need(Hash(original) == archiveSha && Hash(copy) == archiveSha && Hash(lockPath) 
     "Original archive, acquisition archive or lock changed.");
 Console.WriteLine(prefix + "-PROVIDER|id=" + id + "|version=" + version + "|archiveSha256=" + archiveSha +
     "|dllSha256=" + dllSha + "|sdk=11.0.100|tfm=net11.0|audit=true|publication=false|completeInventory=false" +
-    (extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
+    (signatures ? "|acquisition=physical-version-directory|fixture=RS592|gap=signature-forwarder-oracle|PASS" : extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
 
 static string Hash(string path)
 {
