@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.299",
+  "plan_version": "0.1.300",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12182,7 +12182,7 @@
       "title": "M8 reuse and protocol authority",
       "kind": "spike",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -12220,7 +12220,8 @@
         ".aura/workflow/reports/RS586/attempt-001.json",
         "docs/planning/decisions/m13-discovery-observation-closure-rs587.md",
         "docs/planning/decisions/m13-discovery-decision-activation-rs588.md",
-        "docs/planning/decisions/m13-discovery-authority-closure-rs589.md"
+        "docs/planning/decisions/m13-discovery-authority-closure-rs589.md",
+        "docs/planning/decisions/m13-api-introspection-red-provider-rs590.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-question",
@@ -12231,15 +12232,19 @@
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-decision-activation",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-closure"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS589/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M13-W01-C01-T1",
           "title": "M8 reuse and protocol authority",
           "behavior": "Inventory current M8 generator, protocol, four capability IDs, binder/catalog/exporter and existing upstream discovery components; request owning AURA/dw.discovery contract alignment; pin schema and conformance fixtures.",
           "test_case": "Compare actual sources and immutable package metadata, prove existing IDs and historical bundles unchanged; record owner boundary, version decision and unresolved downstream facts.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS589/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M13-W01-C01-T1-A",
@@ -12263,13 +12268,15 @@
               "id": "M13-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS589/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS588 delivered Decision activation. RS589 targets native Decision, task and C01 closure and C02 RED readiness. Canonical closure awaits durable delivery; current package migration and host alignment remain unqualified.",
+      "readiness": "RS589 durable closure reconciled: Question, Observation, Decision, task and C01 are done. Frozen protocol and bounded source-only disposition preserved; current neutral package migration and host alignment remain unqualified.",
       "refinement": "Retain frozen dw.discovery/1.0.0-draft.1 schema 2, M8 producer generators, four capability identities, legacy fingerprints and historical bundles unchanged. Defer a Math-specific adapter until a concrete Math-owned gap is established. Shared protocol and inspection gaps belong to neutral Discovery and generic metadata accounting to the NuGet owner. No current consumer migration, host authorization or publication."
     },
     {
@@ -12280,7 +12287,7 @@
       "title": "Safe full API introspection",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M13-W01-C01"
       ],
@@ -12311,9 +12318,18 @@
       ],
       "files": [
         "docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md",
-        "docs/planning/decisions/m13-discovery-authority-closure-rs589.md"
+        "docs/planning/decisions/m13-discovery-authority-closure-rs589.md",
+        "docs/planning/decisions/m13-api-introspection-red-provider-rs590.md",
+        "docs/engineering/ProbeM12NuGetMetadataProvider.cs",
+        "docs/engineering/fixtures/M12MetadataProviderFixture.cs",
+        "docs/engineering/fixtures/M12MetadataProviderConsumer.cs",
+        "docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json",
+        "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-provider"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -12321,14 +12337,14 @@
           "title": "Safe full API introspection",
           "behavior": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading. Carry the owner-approved deferred M12 API accounting and remaining MATH-XR-008 requirements into this existing gate, before downstream Discovery admission.",
           "test_case": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M13-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12348,8 +12364,8 @@
           ]
         }
       ],
-      "readiness": "C02 remains canonically planned until durable C01 closure is reconciled. Native RED readiness targets the bounded provider and fixture gap observation defined in RS589; no full inventory, package compatibility or Discovery admission is claimed.",
-      "refinement": "Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open."
+      "readiness": "RS589 C02/T1/RED readiness reconciled. RS590 activates native and canonical RED and targets independent re-observation of the exact 20260.20261202.1001 private provider with the retained RS438 fixture and oracle. Expanded metadata accounting remains pending; no GREEN or Discovery admission.",
+      "refinement": "Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open. First RED slice: independently acquire the exact physical version directory for 20260.20261202.1001, check owner archive/DLL and all five dependency archive identities, and reobserve the retained RS438 fixture/oracle. Extend independent fixture coverage only after this measured provider baseline."
     },
     {
       "id": "M13-W01-C03",
