@@ -59,6 +59,112 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-modernized-green-closure"])
+{
+    const string pin576="38dbfecd57adcce648868d0befe95544e6ff31f4";
+    string[] additions576=[
+        ".aura/workflow/reports/RS567/attempt-001.json",
+        "docs/engineering/m12-aot-analyzer-evidence-rs567.json",
+        "docs/planning/decisions/m12-aot-analyzer-retained-verification-rs568.md",
+        ".aura/workflow/reports/RS568/attempt-001.json",
+        "docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md",
+        ".aura/workflow/reports/RS569/attempt-001.json",
+        "docs/engineering/ProbeM12ModernizedFragileRegression.cs",
+        "docs/planning/decisions/m12-modernized-fragile-regression-rs570.md",
+        ".aura/workflow/reports/RS570/attempt-001.json",
+        "docs/engineering/ProbeM12ModernizedFullRegression.cs",
+        "docs/planning/decisions/m12-modernized-full-regression-rs571.md",
+        ".aura/workflow/reports/RS571/attempt-001.json",
+        "docs/planning/decisions/m12-modernized-performance-comparison-rs572.md",
+        ".aura/workflow/reports/RS572/attempt-001.json",
+        "docs/engineering/ProbeM12ModernizedPackageCandidates.cs",
+        "docs/planning/decisions/m12-modernized-package-candidates-rs573.md",
+        ".aura/workflow/reports/RS573/attempt-001.json",
+        "docs/engineering/m12-modernized-package-evidence-rs573.json",
+        "docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md",
+        ".aura/workflow/reports/RS574/attempt-002.json",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md",
+        ".aura/workflow/reports/RS575/attempt-002.json",
+        "docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md"
+    ];
+    string[] commands576=[
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-analyzer-observation",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-support-disposition",
+        "dotnet run --file docs/engineering/ProbeM12ModernizedFragileRegression.cs -- --check",
+        "dotnet run --file docs/engineering/ProbeM12ModernizedFullRegression.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-performance-comparison",
+        "dotnet run --file docs/engineering/ProbeM12ModernizedPackageCandidates.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-package-candidates",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-modernized-candidate-compatibility"
+    ];
+    string[] markers576=["MATH-RS567-AOT-ANALYZER-OBSERVATION|","MATH-RS568-RETAINED-AOT-ANALYZERS|",
+        "MATH-RS569-AOT-SUPPORT-DISPOSITION|","MATH-RS570-FRAGILE-REGRESSION|","MATH-RS571-REGRESSION|",
+        "MATH-RS572-PERFORMANCE-COMPARISON|","MATH-RS573-CANDIDATES|","MATH-RS574-RETAINED-PACKAGES|",
+        "MATH-RS575-CANDIDATE-COMPATIBILITY|"];
+    for(int number576=567;number576<=575;number576++)
+    {
+        string run576="RS"+number576;
+        int attempt576=number576>=574?2:1;
+        int failures576=number576==575?2:number576==574?1:0;
+        string path576=$".aura/workflow/reports/{run576}/attempt-{attempt576:000}.json";
+        var receipt576=Read(path576);
+        Exact(AtBaseline(pin576,path576),receipt576,"Immutable receipt "+run576);
+        Need(S(receipt576,"runId")==run576&&S(receipt576,"outcome")=="succeeded"&&
+            (int?)receipt576["attempt"]==attempt576&&S(receipt576["executor"]!,"toolVersion")=="0.1.82"&&
+            (int?)receipt576["priorInvocationFailures"]!["count"]==failures576&&
+            (int?)receipt576["priorInvocationFailures"]!["preparationFailureCount"]==(number576==575?1:0)&&
+            (int?)receipt576["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==(number576>=574?1:0)&&
+            (bool?)receipt576["priorInvocationFailures"]!["firstPassSucceeded"]==(failures576==0)&&
+            (bool?)receipt576["correctionMode"]==(attempt576==2)&&
+            (int?)receipt576["correctionSourceAttempt"]==(attempt576==2?(int?)1:null)&&
+            receipt576["boundaryViolations"]!.AsArray().Count==0,"Exact lineage "+run576);
+        var lineage576=Objects(receipt576["priorInvocationFailures"]!,"failures").ToArray();
+        Need(lineage576.Length==failures576&&lineage576.All(x=>S(x,"runId")==run576&&S(x,"outcome")=="failed"),"Preserved failure lineage "+run576);
+        var validations576=Objects(receipt576,"validations").ToArray();
+        Need(validations576.Length>0&&validations576.All(x=>(int?)x["ExitCode"]==0&&
+            (bool?)x["TimedOut"]==false&&(bool?)x["Cancelled"]==false),"Successful validations "+run576);
+        Need(validations576.SelectMany(x=>S(x,"StandardOutput").Split('\n'))
+            .Any(x=>x.StartsWith(markers576[number576-567],StringComparison.Ordinal)&&x.TrimEnd().EndsWith("|PASS",StringComparison.Ordinal)),
+            "Qualified marker "+run576);
+    }
+    var prior575576=Read(".aura/workflow/reports/RS575/attempt-002.json");
+    var surfaceRows576=Objects(prior575576,"validations").SelectMany(x=>S(x,"StandardOutput").Split('\n'))
+        .Where(x=>x.StartsWith("MATH-RS575-SURFACE|",StringComparison.Ordinal)).ToArray();
+    int Field576(string line,string key)=>int.Parse(line.Split('|').Single(x=>x.StartsWith(key+"=",StringComparison.Ordinal))[(key.Length+1)..],System.Globalization.CultureInfo.InvariantCulture);
+    Need(surfaceRows576.Length==13&&surfaceRows576.Sum(x=>Field576(x,"types"))==302&&
+        surfaceRows576.Sum(x=>Field576(x,"entries"))==4406&&surfaceRows576.Count(x=>x.Contains("|historical=true|",StringComparison.Ordinal))==5&&
+        surfaceRows576.All(x=>x.Contains("|differences=0|PASS",StringComparison.Ordinal)),"Scoped surface totals.");
+    var expected576=AtBaseline(pin576,"docs/planning/backlog.json");
+    Need(S(expected576,"plan_version")=="0.1.287","Canonical baseline.");
+    var chunk576=Canonical(expected576).Single(x=>S(x,"id")=="M12-W02-C04");
+    void Add576(JsonArray array,string value)
+    {
+        if(!array.Any(x=>x!.GetValue<string>()==value))array.Add(JsonValue.Create(value));
+    }
+    foreach(var path576 in additions576)
+    {
+        Need(File.Exists(path576),"Retained file "+path576);
+        if(path576!="docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md")
+            Need(AtBaselineText(pin576,path576).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path576).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained file "+path576);
+        Add576(chunk576["files"]!.AsArray(),path576);
+    }
+    foreach(var command576 in commands576)Add576(chunk576["commands"]!.AsArray(),command576);
+    chunk576["readiness"]="RS567 through RS575 qualify the bounded AOT and trimming disposition, modernized net11 baseline, retained performance, isolated package identities and scoped API/Discovery parity. RS576 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery.";
+    chunk576["refinement"]="Preserve the five admitted improvements and rejected candidates, 2755 passing regression tests, thirteen diagnostic package identities and scoped reflection parity. Keep AOT/trimming support bounded to selected win-x64 source consumers; no package-consumer or blanket annotation claim. No new measurements, production changes, publication or broader compatibility guarantee.";
+    expected576["plan_version"]="0.1.288";
+    Exact(expected576,Read("docs/planning/backlog.json"),"Canonical C04 closure evidence only.");
+    var native576=AtBaseline(pin576,".aura/workflow/plan/project.json");
+    var nodes576=Objects(native576,"milestones").SelectMany(Walk).ToArray();
+    var green576=nodes576.Single(x=>S(x,"id")=="M12-W02-C04-T1-G");
+    var verify576=nodes576.Single(x=>S(x,"id")=="M12-W02-C04-T1-V");
+    Need(S(green576,"state")=="in-progress"&&S(verify576,"state")=="not-ready","Native baseline.");
+    green576["state"]="done";verify576["state"]="ready";
+    Exact(native576,Read(".aura/workflow/plan/project.json"),"Native GREEN closure only.");
+    Console.WriteLine("MATH-RS576-C04-GREEN-CLOSURE|receipts=9|priorFailures=3|fullPassed=2755|packages=13|types=302|surfaceEntries=4406|nativeGreen=done|nativeVerify=ready|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-analyzer-observation"])
 {
     const string pin567="e22a305c39506ac041e45bf920566d58492aa83c";
