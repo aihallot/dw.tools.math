@@ -59,6 +59,91 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-ir-codecs-language-verification-closure"])
+{
+    const string pin560="cc586eb38eaa3ad45ca179037cd32494143290b9";
+    foreach(var run560 in new[]{"RS538","RS556","RS557","RS558","RS559"})
+    {
+        var path560=".aura/workflow/reports/"+run560+"/attempt-001.json";
+        var report560=Read(path560);
+        Exact(AtBaseline(pin560,path560),report560,"Immutable receipt "+run560);
+        Need(S(report560,"runId")==run560 && S(report560,"outcome")=="succeeded" &&
+            (int?)report560["attempt"]==1 && S(report560["executor"]!,"toolVersion")=="0.1.82" &&
+            report560["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage "+run560);
+    }
+    const string greenPath560=".aura/workflow/reports/RS556/attempt-001.json";
+    var greenReceipt560=Read(greenPath560);
+    Need((int?)greenReceipt560["priorInvocationFailures"]!["count"]==2 &&
+        (int?)greenReceipt560["priorInvocationFailures"]!["preparationFailureCount"]==2 &&
+        (int?)greenReceipt560["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)greenReceipt560["priorInvocationFailures"]!["firstPassSucceeded"]==false &&
+        Objects(greenReceipt560["progress"]!,"completions").Count(x=>S(x,"id")=="M12-W02-C03-T1-G")==1,"Delivered GREEN proof.");
+    var activation560=Read(".aura/workflow/reports/RS557/attempt-001.json");
+    Need(Objects(activation560["progress"]!,"transitions").Count(x=>S(x,"id")=="M12-W02-C03-T1-V" && S(x,"afterState")=="in-progress")==1,"VERIFY activation proof.");
+    var tests560=Read(".aura/workflow/reports/RS558/attempt-001.json");
+    var api560=Read(".aura/workflow/reports/RS559/attempt-001.json");
+    foreach(var report560 in new[]{tests560,api560})
+        Need((int?)report560["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report560["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            (bool?)report560["correctionMode"]==false &&
+            Objects(report560["progress"]!,"transitions").Count()==0,"Verification lineage.");
+    Need(Objects(tests560,"validations").Count()==3,"Integrated test roster.");
+    foreach(var (id560,passed560) in new[]{("math-rs558-ir-integrated",53),("math-rs558-codecs-integrated",350),("math-rs558-random-contracts",73)})
+    {
+        var result560=Objects(tests560,"validations").Single(x=>S(x,"Id")==id560);
+        Need((int?)result560["ExitCode"]==0 && (bool?)result560["TimedOut"]==false &&
+            (bool?)result560["Cancelled"]==false &&
+            System.Text.RegularExpressions.Regex.IsMatch(S(result560,"StandardOutput"),$@"Passed!\s+- Failed:\s+0, Passed:\s+{passed560}, Skipped:\s+0, Total:\s+{passed560},"),
+            "Integrated test count "+id560);
+    }
+    var compatibility560=Objects(api560,"validations").Single(x=>S(x,"Id")=="math-rs559-retained-c03-compatibility");
+    Need((int?)compatibility560["ExitCode"]==0 && (bool?)compatibility560["TimedOut"]==false &&
+        (bool?)compatibility560["Cancelled"]==false,"Compatibility result.");
+    var actual560=S(compatibility560,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS559-",StringComparison.Ordinal)).ToArray();
+    Need(actual560.SequenceEqual(new[]{"MATH-RS559-SURFACE|assembly=dw.tools.math.ir|types=19|entries=235|sha256=8f08070488cba206dc1c241de71b15e625c77d645a4a805311062262401c1cf3|differences=0|PASS","MATH-RS559-SURFACE|assembly=dw.tools.math.codecs|types=31|entries=509|sha256=63e08e114d32203dee1df842e9debea7c7dc8f616916674e88549558e705085d|differences=0|PASS","MATH-RS559-SURFACE|assembly=dw.tools.math.statistics|types=23|entries=333|sha256=dd0692b03eef7298940529d41a05fea784b1443c7d3670296e28e8202f54c02e|differences=0|PASS","MATH-RS559-NEGATIVE|altered-surface|PASS","MATH-RS559-NEGATIVE|substituted-binary|PASS","MATH-RS559-NEGATIVE|substituted-discovery-id|PASS","MATH-RS559-C03-COMPATIBILITY|contexts=6|scopedAssemblies=3|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|productionChanged=false|publication=false|PASS"},StringComparer.Ordinal),"Exact compatibility markers.");
+    Need(new[]{"manifest-check","bundled-manifest","strict-binding","bundle-consistency","navigation"}.All(id=>Objects(api560["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs559-"+id && S(x,"classification")=="structural")==1),"Discovery proof.");
+    foreach(var (run560,count560) in new[]{("RS556",10),("RS557",10),("RS558",2),("RS559",7)})
+    {
+        var proof560=Read(".workflow/runs/"+run560+"/preparation-proof.json");
+        Need((bool?)proof560["payloadCompiled"]==true && (int?)proof560["rehearsedValidationCount"]==count560,"Preparation proof "+run560);
+    }
+    var expected560=AtBaseline(pin560,"docs/planning/backlog.json");
+    Need(S(expected560,"plan_version")=="0.1.282","Canonical baseline.");
+    var chunk560=Canonical(expected560).Single(x=>S(x,"id")=="M12-W02-C03");
+    var green560=Canonical(expected560).Single(x=>S(x,"id")=="M12-W02-C03-T1-G");
+    var verify560=Canonical(expected560).Single(x=>S(x,"id")=="M12-W02-C03-T1-V");
+    Need(S(chunk560,"status")=="in_progress" && S(green560,"status")=="done" && S(verify560,"status")=="in_progress" &&
+        Objects(green560,"evidence").Select(x=>x.GetValue<string>()).SequenceEqual(new[]{greenPath560},StringComparer.Ordinal) &&
+        verify560["evidence"]!.AsArray().Count==0,"Canonical lifecycle.");
+    foreach(var path560 in new[]{"docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md","docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/planning/decisions/m12-ir-codecs-random-api-discovery-verification-rs559.md",".aura/workflow/reports/RS558/attempt-001.json",".aura/workflow/reports/RS559/attempt-001.json","docs/planning/decisions/m12-ir-codecs-language-verification-closure-rs560.md"})
+    {
+        Need(File.Exists(path560) && !Objects(chunk560,"files").Any(x=>x.GetValue<string>()==path560),"Closure material "+path560);
+        chunk560["files"]!.AsArray().Add(JsonValue.Create(path560));
+    }
+    foreach(var cmd560 in new[]{"dotnet test tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj -c Release -p:RestoreLockedMode=true -p:NuGetAudit=true","dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj -c Release -p:RestoreLockedMode=true -p:NuGetAudit=true --filter FullyQualifiedName~M3W02C03T1Tests.|FullyQualifiedName~M3W02C03T1RedTests.|FullyQualifiedName~M3W02C03T2Tests.|FullyQualifiedName~M3W02C03T2RedTests.|FullyQualifiedName~M9W01C01BoundedSamplingTests.","dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-c03-compatibility"})
+    {
+        Need(!Objects(chunk560,"commands").Any(x=>x.GetValue<string>()==cmd560),"New verification command.");
+        chunk560["commands"]!.AsArray().Add(JsonValue.Create(cmd560));
+    }
+    chunk560["readiness"]="RS558 and RS559 establish integrated contract and scoped API/Discovery verification. RS560 targets native Verification, task and C03 completion. Canonical lifecycle reconciliation follows the durable receipt; C04 Native AOT/trimming remains separate.";
+    chunk560["refinement"]="Preserve the record IR and integrated source-generated canonical JSON encoder. 476 passing tests, 73 exported types and 1077 visible surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, universal performance or publication claim.";
+    expected560["plan_version"]="0.1.283";
+    Exact(expected560,Read("docs/planning/backlog.json"),"Canonical closure evidence delta.");
+    var native560=AtBaseline(pin560,".aura/workflow/plan/project.json");
+    var nodes560=Objects(native560,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id560 in new[]{"M12-W02-C03-T1-V","M12-W02-C03-T1","M12-W02-C03"})
+    {
+        var node560=nodes560.Single(x=>S(x,"id")==id560);
+        Need(S(node560,"state")=="in-progress","Native closure baseline "+id560);
+        node560["state"]="done";
+    }
+    Exact(native560,Read(".aura/workflow/plan/project.json"),"Only bounded C03 closure.");
+    foreach(var path560 in new[]{"src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs","tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs","src/projects/dw.tools.math.statistics/SplitMix64Random.cs","src/projects/dw.tools.math.statistics/SplitMix64PositionCodec.cs","docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json"})
+        Need(AtBaselineText(pin560,path560).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path560).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path560);
+    Console.WriteLine("MATH-RS560-C03-CLOSURE|tests=476|scopedTypes=73|surfaceEntries=1077|differences=0|admittedCapabilities=4|brokerReady=0|nativeVerification=done|nativeTask=done|nativePhase=done|canonicalReconciliation=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-ir-codecs-language-verification-activation"])
 {
     const string pin557="69d672a9fe9ce09f54f03bbd479eb74a0e0d0cfc";

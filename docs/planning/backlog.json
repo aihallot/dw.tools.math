@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.282",
+  "plan_version": "0.1.283",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11927,7 +11927,13 @@
         "docs/planning/decisions/m12-integrated-generated-json-measurement-verification-rs555.md",
         ".aura/workflow/reports/RS555/attempt-001.json",
         "docs/planning/decisions/m12-ir-codecs-language-green-closure-rs556.md",
-        "docs/planning/decisions/m12-ir-codecs-language-verification-activation-rs557.md"
+        "docs/planning/decisions/m12-ir-codecs-language-verification-activation-rs557.md",
+        "docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-ir-codecs-random-api-discovery-verification-rs559.md",
+        ".aura/workflow/reports/RS558/attempt-001.json",
+        ".aura/workflow/reports/RS559/attempt-001.json",
+        "docs/planning/decisions/m12-ir-codecs-language-verification-closure-rs560.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12IrCanonicalBaseline.cs -- --check",
@@ -11955,7 +11961,10 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-generated-json",
         "dotnet run --file docs/engineering/ProbeM12IntegratedGeneratedJsonMeasurement.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-integrated-generated-json-measurement",
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-ir-codecs-language-verification-activation"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-ir-codecs-language-verification-activation",
+        "dotnet test tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj -c Release -p:RestoreLockedMode=true -p:NuGetAudit=true",
+        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj -c Release -p:RestoreLockedMode=true -p:NuGetAudit=true --filter FullyQualifiedName~M3W02C03T1Tests.|FullyQualifiedName~M3W02C03T1RedTests.|FullyQualifiedName~M3W02C03T2Tests.|FullyQualifiedName~M3W02C03T2RedTests.|FullyQualifiedName~M9W01C01BoundedSamplingTests.",
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-c03-compatibility"
       ],
       "evidence": [],
       "tasks": [
@@ -11995,8 +12004,8 @@
           ]
         }
       ],
-      "readiness": "RED and GREEN done; Verification in progress. RS557 reconciles delivered GREEN closure. Final integrated compatibility, random contracts and scoped API/Discovery verification remain pending.",
-      "refinement": "Retain the record IR and integrated source-generated canonical JSON encoder; preserve exact bytes, hashes, refusal semantics, IEEE representations and splitmix64/v1. Verify the integrated graph and public compatibility without repeating qualified timing experiments. Native AOT/trimming remains C04."
+      "readiness": "RS558 and RS559 establish integrated contract and scoped API/Discovery verification. RS560 targets native Verification, task and C03 completion. Canonical lifecycle reconciliation follows the durable receipt; C04 Native AOT/trimming remains separate.",
+      "refinement": "Preserve the record IR and integrated source-generated canonical JSON encoder. 476 passing tests, 73 exported types and 1077 visible surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, universal performance or publication claim."
     },
     {
       "id": "M12-W02-C04",
