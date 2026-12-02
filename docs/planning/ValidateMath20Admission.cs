@@ -59,6 +59,56 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-authority-question"])
+{
+    const string pin583="9a4a8e38747897e2de6f31cbb29b40c61f96d193";
+    const string receipt583=".aura/workflow/reports/RS582/attempt-001.json";
+    var report583=Read(receipt583);
+    Exact(AtBaseline(pin583,receipt583),report583,"Immutable readiness receipt.");
+    Need(S(report583,"runId")=="RS582" && S(report583,"outcome")=="succeeded" &&
+        (int?)report583["attempt"]==1 && S(report583["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report583["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report583["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report583["correctionMode"]==false && report583["boundaryViolations"]!.AsArray().Count==0,"Readiness lineage.");
+    string[] ids583=["M13","M13-W01","M13-W01-C01","M13-W01-C01-T1","M13-W01-C01-T1-A"];
+    var transitions583=Objects(report583["progress"]!,"transitions").ToArray();
+    Need(transitions583.Length==ids583.Length && ids583.All(id=>transitions583.Count(x=>S(x,"id")==id && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false)==1),"Delivered readiness.");
+    Need(Objects(report583["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs582-m13-discovery-authority-readiness")==1 &&
+        (bool?)Read(".workflow/runs/RS582/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS582/preparation-proof.json")["rehearsedValidationCount"]==10,"Readiness proof.");
+    var expected583=AtBaseline(pin583,"docs/planning/backlog.json");
+    Need(S(expected583,"plan_version")=="0.1.293","Canonical baseline.");
+    var canonical583=Canonical(expected583).ToArray();
+    Need(S(canonical583.Single(x=>S(x,"id")=="M12"),"status")=="done","M12 canonical completion.");
+    foreach(var id583 in ids583)
+    {
+        var node583=canonical583.Single(x=>S(x,"id")==id583);
+        Need(S(node583,"status")=="planned","Canonical activation baseline "+id583);
+        node583["status"]="in_progress";
+    }
+    var chunk583=canonical583.Single(x=>S(x,"id")=="M13-W01-C01");
+    chunk583["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-discovery-authority-question-rs583.md"));
+    chunk583["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-question"));
+    chunk583["readiness"]="RS582 delivered native M13 Question readiness and canonical M12 completion. RS583 activates the M13/W01/C01 Question scope and records the finite inventory question and authority boundaries. Observation and Decision remain not-ready.";
+    chunk583["refinement"]="Compare pinned M8 sources, protocol schema and conformance fixtures, four capability and CLR fingerprint identities, historical portable bundle/package identities and current owning dw.discovery/AURA contract evidence. Evaluate reuse unchanged, a compatible adapter, or a separately owned upstream proposal; no silent upgrade or sibling mutation. Use source and metadata-only observation, independent identity and refusal checks, and explicit unknown dispositions. Complete safe API introspection remains C02.";
+    expected583["plan_version"]="0.1.294";
+    Exact(expected583,Read("docs/planning/backlog.json"),"Only canonical Question activation and refinement.");
+    var native583=AtBaseline(pin583,".aura/workflow/plan/project.json");
+    var nodes583=Objects(native583,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id583 in ids583)
+    {
+        var node583=nodes583.Single(x=>S(x,"id")==id583);
+        Need(S(node583,"state")=="ready","Native activation baseline "+id583);
+        node583["state"]="in-progress";
+    }
+    Exact(native583,Read(".aura/workflow/plan/project.json"),"Only native Question activation.");
+    foreach(var path583 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/interop/decision-1.0.0-draft.1/source.json","docs/discovery/interop/decision-1.0.0-draft.1/manifest.schema.json","docs/discovery/interop/decision-1.0.0-draft.1/conformance.json","docs/discovery/qualification/GenerateM8DiscoveryManifest.cs","docs/discovery/qualification/GenerateM8MathSkill.cs","docs/discovery/qualification/ExportM8PortableDiscoverySkill.cs","tools/dw.tools.math.discovery-bindings/Program.cs","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs","docs/discovery/qualification/m8-portable-discovery-bundle.md"})
+        Need(AtBaselineText(pin583,path583).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path583).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path583);
+    Need(File.Exists("docs/planning/decisions/m13-discovery-authority-question-rs583.md"),"Question document.");
+    Console.WriteLine("MATH-RS583-M13-QUESTION|nativeQuestion=in-progress|canonicalQuestion=in_progress|observation=not-ready|decision=not-ready|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-authority-readiness"])
 {
     const string pin582="9d09417d415aa9afcb52bcfcc912e1e67f787b62";

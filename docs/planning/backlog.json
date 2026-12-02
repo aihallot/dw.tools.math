@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.293",
+  "plan_version": "0.1.294",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -334,7 +334,7 @@
       "version": "1.8.0-preview",
       "title": "Agent-native hierarchical Discovery",
       "outcome": "Generate a complete admitted, compact, deterministic hierarchical Math skill from safe introspection, explicit semantics and resources; qualify invocation surfaces independently.",
-      "status": "planned",
+      "status": "in_progress",
       "gate": "G-M13",
       "required_chunks": [
         "M13-W01-C01",
@@ -951,7 +951,7 @@
       "id": "M13-W01",
       "release": "M13",
       "title": "Discovery contracts and inventory",
-      "status": "planned",
+      "status": "in_progress",
       "paths": [
         "docs/discovery",
         "src/projects",
@@ -12182,7 +12182,7 @@
       "title": "M8 reuse and protocol authority",
       "kind": "spike",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -12209,9 +12209,12 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m13-discovery-authority-readiness-rs582.md"
+        "docs/planning/decisions/m13-discovery-authority-readiness-rs582.md",
+        "docs/planning/decisions/m13-discovery-authority-question-rs583.md"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-question"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -12219,14 +12222,14 @@
           "title": "M8 reuse and protocol authority",
           "behavior": "Inventory current M8 generator, protocol, four capability IDs, binder/catalog/exporter and existing upstream discovery components; request owning AURA/dw.discovery contract alignment; pin schema and conformance fixtures.",
           "test_case": "Compare actual sources and immutable package metadata, prove existing IDs and historical bundles unchanged; record owner boundary, version decision and unresolved downstream facts.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M13-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12246,8 +12249,8 @@
           ]
         }
       ],
-      "readiness": "M12 is durably closed by RS581. RS582 reconciles canonical M12 and targets native M13/W01/C01 Question readiness; canonical M13 remains planned until delivered readiness is reconciled. Begin with a bounded inventory and protocol authority question, not a generator rewrite or new capability admission.",
-      "refinement": "Reuse the M8 source-qualified generator, manifest, selected CLR bindings, catalog, portable exporter and existing C# validators. Pin the Decision-derived dw.discovery/1.0.0-draft.1 schema 2 and thirteen conformance fixtures, four admitted IDs and historical bundles. Compare current owning dw.discovery/AURA contract evidence by pinned repository revisions; record unresolved facts and request owner alignment without sibling mutations or inferred adoption. Complete safe API introspection remains C02, with no arbitrary execution, automatic exposure or BrokerReady escalation."
+      "readiness": "RS582 delivered native M13 Question readiness and canonical M12 completion. RS583 activates the M13/W01/C01 Question scope and records the finite inventory question and authority boundaries. Observation and Decision remain not-ready.",
+      "refinement": "Compare pinned M8 sources, protocol schema and conformance fixtures, four capability and CLR fingerprint identities, historical portable bundle/package identities and current owning dw.discovery/AURA contract evidence. Evaluate reuse unchanged, a compatible adapter, or a separately owned upstream proposal; no silent upgrade or sibling mutation. Use source and metadata-only observation, independent identity and refusal checks, and explicit unknown dispositions. Complete safe API introspection remains C02."
     },
     {
       "id": "M13-W01-C02",
