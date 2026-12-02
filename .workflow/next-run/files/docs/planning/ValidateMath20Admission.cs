@@ -59,6 +59,60 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-authority-readiness"])
+{
+    const string pin582="9d09417d415aa9afcb52bcfcc912e1e67f787b62";
+    const string receipt582=".aura/workflow/reports/RS581/attempt-001.json";
+    var report582=Read(receipt582);
+    Exact(AtBaseline(pin582,receipt582),report582,"Immutable M12 receipt.");
+    Need(S(report582,"runId")=="RS581" && S(report582,"outcome")=="succeeded" &&
+        (int?)report582["attempt"]==1 && S(report582["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report582["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report582["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report582["correctionMode"]==false && report582["boundaryViolations"]!.AsArray().Count==0,
+        "M12 closure lineage.");
+    Need(Objects(report582["progress"]!,"completions").Count(x=>S(x,"id")=="M12" && S(x,"afterState")=="done" && (bool?)x["completed"]==true)==1,"Delivered native M12 closure.");
+    Need(Objects(report582["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs581-m12-milestone-closure")==1 &&
+        (bool?)Read(".workflow/runs/RS581/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS581/preparation-proof.json")["rehearsedValidationCount"]==10,"M12 closure proof.");
+    var expected582=AtBaseline(pin582,"docs/planning/backlog.json");
+    Need(S(expected582,"plan_version")=="0.1.292","Canonical baseline.");
+    var canonical582=Canonical(expected582).ToArray();
+    var release582=canonical582.Single(x=>S(x,"id")=="M12");
+    Need(S(release582,"status")=="in_progress" && release582["evidence"]!.AsArray().Count==0,"M12 canonical baseline.");
+    release582["status"]="done";
+    release582["evidence"]!.AsArray().Add(JsonValue.Create(receipt582));
+    var chunk582=canonical582.Single(x=>S(x,"id")=="M13-W01-C01");
+    Need(S(chunk582,"status")=="planned" && chunk582["files"]!.AsArray().Count==0,"C01 planned baseline.");
+    chunk582["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-discovery-authority-readiness-rs582.md"));
+    chunk582["readiness"]="M12 is durably closed by RS581. RS582 reconciles canonical M12 and targets native M13/W01/C01 Question readiness; canonical M13 remains planned until delivered readiness is reconciled. Begin with a bounded inventory and protocol authority question, not a generator rewrite or new capability admission.";
+    chunk582["refinement"]="Reuse the M8 source-qualified generator, manifest, selected CLR bindings, catalog, portable exporter and existing C# validators. Pin the Decision-derived dw.discovery/1.0.0-draft.1 schema 2 and thirteen conformance fixtures, four admitted IDs and historical bundles. Compare current owning dw.discovery/AURA contract evidence by pinned repository revisions; record unresolved facts and request owner alignment without sibling mutations or inferred adoption. Complete safe API introspection remains C02, with no arbitrary execution, automatic exposure or BrokerReady escalation.";
+    expected582["plan_version"]="0.1.293";
+    Exact(expected582,Read("docs/planning/backlog.json"),"Only canonical M12 reconciliation and C01 refinement.");
+    var native582=AtBaseline(pin582,".aura/workflow/plan/project.json");
+    var nodes582=Objects(native582,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes582.Single(x=>S(x,"id")=="M12"),"state")=="done","Native M12 done.");
+    foreach(var id582 in new[]{"M13","M13-W01","M13-W01-C01","M13-W01-C01-T1","M13-W01-C01-T1-A"})
+    {
+        var node582=nodes582.Single(x=>S(x,"id")==id582);
+        Need(S(node582,"state")=="not-ready","Native readiness baseline "+id582);
+        node582["state"]="ready";
+    }
+    Exact(native582,Read(".aura/workflow/plan/project.json"),"Only bounded M13 Question readiness.");
+    foreach(var path582 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/interop/decision-1.0.0-draft.1/source.json","docs/discovery/interop/decision-1.0.0-draft.1/manifest.schema.json","docs/discovery/interop/decision-1.0.0-draft.1/conformance.json","docs/discovery/qualification/GenerateM8DiscoveryManifest.cs","docs/discovery/qualification/GenerateM8MathSkill.cs","docs/discovery/qualification/ExportM8PortableDiscoverySkill.cs","tools/dw.tools.math.discovery-bindings/Program.cs","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs"})
+        Need(AtBaselineText(pin582,path582).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path582).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged M8 authority "+path582);
+    var manifest582=Read("docs/discovery/qualification/m8-discovery-manifest.json");
+    Need(S(manifest582,"protocolId")=="dw.discovery" && S(manifest582,"protocolVersion")=="1.0.0-draft.1" &&
+        (int?)manifest582["schemaVersion"]==2 &&
+        Objects(manifest582,"capabilities").Select(x=>S(x,"capabilityId")).Order(StringComparer.Ordinal).SequenceEqual(
+            new[]{"math.ir.canonical.encode","math.ir.hash.semantic","math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate"},StringComparer.Ordinal) &&
+        manifest582["brokerCandidateIds"]!.AsArray().Count==0,"Preserved selected Discovery authority.");
+    Exact(manifest582,Read(".agents/skills/dw-tools-math/references/manifest.json"),"Canonical and bundled manifest parity.");
+    Need(File.Exists("docs/planning/decisions/m13-discovery-authority-readiness-rs582.md"),"Readiness document.");
+    Console.WriteLine("MATH-RS582-M13-READINESS|canonicalM12=done|question=ready|capabilities=4|brokerReady=0|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-milestone-closure"])
 {
     const string pin581="caec219b54c14f82d1f629f90b81c627809de08d";
