@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.283",
+  "plan_version": "0.1.284",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -11815,7 +11815,7 @@
       "title": "IR, codecs and language modernization",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W02-C02"
       ],
@@ -11966,15 +11966,19 @@
         "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj -c Release -p:RestoreLockedMode=true -p:NuGetAudit=true --filter FullyQualifiedName~M3W02C03T1Tests.|FullyQualifiedName~M3W02C03T1RedTests.|FullyQualifiedName~M3W02C03T2Tests.|FullyQualifiedName~M3W02C03T2RedTests.|FullyQualifiedName~M9W01C01BoundedSamplingTests.",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-retained-c03-compatibility"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS560/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W02-C03-T1",
           "title": "IR, codecs and language modernization",
           "behavior": "Assess actual SDK11/C#15 availability and maturity of union/closed hierarchies, decimal and complex representations, source-generated JSON, IEEE representation, new random APIs; apply only justified changes or explicit deferrals.",
           "test_case": "Existing math-ir/1 canonical bytes, hashes, SplitMix64 vectors, serialization and public compatibility unchanged; independent version-pinned experiments for unsupported or speculative APIs.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS560/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W02-C03-T1-R",
@@ -11998,13 +12002,15 @@
               "id": "M12-W02-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS560/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS558 and RS559 establish integrated contract and scoped API/Discovery verification. RS560 targets native Verification, task and C03 completion. Canonical lifecycle reconciliation follows the durable receipt; C04 Native AOT/trimming remains separate.",
+      "readiness": "C03 completed by durable RS560: 476 passing integrated tests, 73 exported types and 1077 matching visible surface entries, four unchanged Discovery capabilities and zero BrokerReady entries. All lifecycle levels are reconciled. Preserve record IR and integrated source-generated canonical JSON; no complete API, ABI, universal performance or publication claim.",
       "refinement": "Preserve the record IR and integrated source-generated canonical JSON encoder. 476 passing tests, 73 exported types and 1077 visible surface entries with zero differences are accounted for. Preserve four existing Discovery capabilities and zero BrokerReady entries. No complete API, ABI, universal performance or publication claim."
     },
     {
@@ -12046,7 +12052,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -12082,7 +12090,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS561 reconciles C03 closure and targets native C04 RED readiness. Begin with a bounded source-consumer trimming and Native AOT toolchain observation on the actual local platform; canonical C04 lifecycle remains planned until readiness is delivered. No support claim is admitted.",
+      "refinement": "Reuse stable net11 project graph, retained C03 canonical-byte/hash/refusal and random oracles, and existing isolated SDK probes. First qualify the actual SDK, host RID, toolchain prerequisites, locked audited restore and small managed versus trimmed versus Native AOT consumer outputs; distinguish unavailable prerequisites, analyzer diagnostics and execution mismatches. Pin inputs and outputs, preserve negative evidence and only admit justified scoped changes. Historical fragile tests precede broader modernization verification; no cross-platform, package or blanket AOT compatibility claim."
     },
     {
       "id": "M13-W01-C01",
