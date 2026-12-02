@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-modernized-package-candidates"]){CheckModernizedPackageCandidates();return;}
 if (args is ["--check-modernized-performance-comparison"]){CheckModernizedPerformanceComparison();return;}
 if (args is ["--check-aot-support-disposition"]){CheckAotSupportDisposition();return;}
 if (args is ["--check-aot-analyzer-observation"]){CheckAotAnalyzerObservation();return;}
@@ -5560,4 +5561,292 @@ static void CheckModernizedPerformanceComparison()
     Need(ReadMarkers(571).Any(x=>x.Contains("|fullPassed=2755|failed=0|skipped=0|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal)),
         "Modernized full baseline prerequisite.");
     Console.WriteLine("MATH-RS572-PERFORMANCE-COMPARISON|rows=13|admittedImprovements=5|fullPassed=2755|historicalFullPassed=2722|pooled=false|newMeasurements=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckModernizedPackageCandidates()
+{
+    const string root="build/artifacts/m12-rs573-f5991b07b064";
+    const string version="20260.20261202.1001-rs573";
+    const string reportHash="e28eb1d536056a75450715b02d18ec298f709bd8fb8c7845731298a06b5bbb10";
+    var ledger=Read("docs/engineering/m12-modernized-package-evidence-rs573.json");
+    Need(I(ledger,"schemaVersion")==1&&S(ledger,"sourceResultCommit")=="3d2879fd7233dfe1af46df75b6e6dfc5e61de121"&&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS573/attempt-001.json"&&S(ledger,"executor")=="0.1.82"&&
+        S(ledger,"validationId")=="math-rs573-package-candidates"&&S(ledger,"workspace")==root&&
+        S(ledger,"reportSha256")==reportHash&&I(ledger,"reportBytes")==23533,"Pinned package evidence.");
+    CheckReceipt(ledger,"RS573","MATH-RS573-",1,0,0);
+    var receipt=Read(S(ledger,"reportPath"));
+    Need(!B(receipt,"correctionMode")&&I(receipt["priorInvocationFailures"]!,"count")==0&&
+        S(receipt["git"]!,"commitMessage")=="test: qualify isolated modernized package candidates","Receipt lineage.");
+    var bytes=File.ReadAllBytes(Under(root,"candidate-identities.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==23533&&Digest(candidate)==reportHash,"Candidate report identity.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"candidate-identities.json"));
+    string[] expectedInputs=[
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/distribution/m5-package-notices.md",
+        "docs/distribution/m5-package-readme.md",
+        "global.json",
+        "src/projects/dw.quantities.expression/ExactSelection.cs",
+        "src/projects/dw.quantities.expression/ExpressionDiagnostics.cs",
+        "src/projects/dw.quantities.expression/ExpressionParser.cs",
+        "src/projects/dw.quantities.expression/dw.quantities.expression.csproj",
+        "src/projects/dw.quantities.expression/packages.lock.json",
+        "src/projects/dw.quantities.standard/ElectrochemicalUnitProfile.cs",
+        "src/projects/dw.quantities.standard/ExplicitProfileExpressionUnitResolver.cs",
+        "src/projects/dw.quantities.standard/InheritedStandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/PureUnitConverter.cs",
+        "src/projects/dw.quantities.standard/StandardExpressionUnitResolver.cs",
+        "src/projects/dw.quantities.standard/StandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/dw.quantities.standard.csproj",
+        "src/projects/dw.quantities.standard/packages.lock.json",
+        "src/projects/dw.quantities/ApproximateEquivalence.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "src/projects/dw.quantities/ExactComparisonPolicy.cs",
+        "src/projects/dw.quantities/ExactDecimalFormatter.cs",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "src/projects/dw.quantities/Quantity.cs",
+        "src/projects/dw.quantities/UnitDefinition.cs",
+        "src/projects/dw.quantities/dw.quantities.csproj",
+        "src/projects/dw.quantities/packages.lock.json",
+        "src/projects/dw.tools.math.analysis/BoundedDifferentialAnalysis64.cs",
+        "src/projects/dw.tools.math.analysis/BoundedUnivariateAnalysis64.cs",
+        "src/projects/dw.tools.math.analysis/CurveBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.analysis/CurvePoint64.cs",
+        "src/projects/dw.tools.math.analysis/DifferentialBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.analysis/M6W01C01Contract.cs",
+        "src/projects/dw.tools.math.analysis/UnivariateBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj",
+        "src/projects/dw.tools.math.analysis/packages.lock.json",
+        "src/projects/dw.tools.math.codecs/BoundedLatexImporter.cs",
+        "src/projects/dw.tools.math.codecs/CanonicalDisplayBoundaryAudit.cs",
+        "src/projects/dw.tools.math.codecs/CanonicalMathNotation.cs",
+        "src/projects/dw.tools.math.codecs/ExactMathMlInterop.cs",
+        "src/projects/dw.tools.math.codecs/ExactOfficeOmmlCodec.cs",
+        "src/projects/dw.tools.math.codecs/LatexImportBoundaryAudit.cs",
+        "src/projects/dw.tools.math.codecs/MarkdownUnicodeMathCodec.cs",
+        "src/projects/dw.tools.math.codecs/MathDisplayBoundaryAudit.cs",
+        "src/projects/dw.tools.math.codecs/MathMlBoundaryAudit.cs",
+        "src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj",
+        "src/projects/dw.tools.math.codecs/packages.lock.json",
+        "src/projects/dw.tools.math.composition/ExactQuantityPipeline.cs",
+        "src/projects/dw.tools.math.composition/ExactReplayContracts.cs",
+        "src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs",
+        "src/projects/dw.tools.math.composition/OperationContracts.cs",
+        "src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj",
+        "src/projects/dw.tools.math.composition/packages.lock.json",
+        "src/projects/dw.tools.math.distribution/ExactMathVerticalRunner.cs",
+        "src/projects/dw.tools.math.distribution/ExactVerticalBoundaryAudit.cs",
+        "src/projects/dw.tools.math.distribution/ExactVerticalContracts.cs",
+        "src/projects/dw.tools.math.distribution/MathLocalReleaseQualification.cs",
+        "src/projects/dw.tools.math.distribution/MathPackageRuntimeSurfaceAudit.cs",
+        "src/projects/dw.tools.math.distribution/dw.tools.math.distribution.csproj",
+        "src/projects/dw.tools.math.distribution/packages.lock.json",
+        "src/projects/dw.tools.math.foundation/FoundationContract.cs",
+        "src/projects/dw.tools.math.foundation/dw.tools.math.foundation.csproj",
+        "src/projects/dw.tools.math.foundation/packages.lock.json",
+        "src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonGuard.cs",
+        "src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs",
+        "src/projects/dw.tools.math.ir/IrGraphLimits.cs",
+        "src/projects/dw.tools.math.ir/IrMatrix.cs",
+        "src/projects/dw.tools.math.ir/IrModel.cs",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj",
+        "src/projects/dw.tools.math.ir/packages.lock.json",
+        "src/projects/dw.tools.math.numerics/BoundedLinearAlgebra64.cs",
+        "src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "src/projects/dw.tools.math.numerics/RationalBinary64Conversion.cs",
+        "src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj",
+        "src/projects/dw.tools.math.numerics/packages.lock.json",
+        "src/projects/dw.tools.math.scientific/BoundedExactScientific.cs",
+        "src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs",
+        "src/projects/dw.tools.math.scientific/BoundedScientificAggregate64.cs",
+        "src/projects/dw.tools.math.scientific/ExactScientificBoundaryAudit.cs",
+        "src/projects/dw.tools.math.scientific/ExactScientificContracts.cs",
+        "src/projects/dw.tools.math.scientific/FiniteGeometry64.cs",
+        "src/projects/dw.tools.math.scientific/FiniteGeometryBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.scientific/FiniteSignal64.cs",
+        "src/projects/dw.tools.math.scientific/FiniteSignalBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.scientific/FiniteUniformSeries64.cs",
+        "src/projects/dw.tools.math.scientific/FiniteUniformSeriesBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C03BoundaryAggregate64.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C03Contract.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C04Contract.cs",
+        "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+        "src/projects/dw.tools.math.scientific/SpecialFunctionBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.scientific/packages.lock.json",
+        "src/projects/dw.tools.math.statistics/BernoulliDistribution64.cs",
+        "src/projects/dw.tools.math.statistics/ContinuousUniformDistribution64.cs",
+        "src/projects/dw.tools.math.statistics/CorrelationStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/FrequencyWeightedStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64PositionCodec.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64Random.cs",
+        "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj",
+        "src/projects/dw.tools.math.statistics/packages.lock.json",
+        "src/projects/dw.tools.math.symbolics/SymbolicBoundedExecution.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicDerivativePointAnalysis.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicExactDifferentiation.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicExactPolynomialCalculus.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicExactRealSolving.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicExactTransformations.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicProviderResultAdmission.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicRationalCancellationBridge.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicRealCalculusBoundaries.cs",
+        "src/projects/dw.tools.math.symbolics/SymbolicRootAudit.cs",
+        "src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj",
+        "src/projects/dw.tools.math.symbolics/packages.lock.json"
+    ];
+    var projects=expectedInputs.Where(x=>x.EndsWith(".csproj",StringComparison.Ordinal)).ToDictionary(
+        x=>Path.GetFileNameWithoutExtension(x),x=>x,StringComparer.Ordinal);
+    Need(projects.Count==13,"Exact producer roster.");
+    string[] Names(JsonNode candidate,string key)=>candidate[key]!.AsObject().Select(x=>x.Key).ToArray();
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1&&S(candidate,"sdk")=="11.0.100"&&S(candidate,"tfm")=="net11.0"&&
+            S(candidate,"version")==version&&B(candidate,"audit")&&!B(candidate,"publication")&&!B(candidate,"reservation"),
+            "Candidate scope.");
+        var inputs=candidate["sourceIdentities"]!.AsObject();
+        Need(inputs.Count==123&&inputs.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedInputs),
+            "Exact source roster.");
+        foreach(var (path,digest) in inputs)
+        {
+            Need(Hash(Under(".",path))==digest!.GetValue<string>(),"Current source identity "+path);
+            if(!path.EndsWith(".csproj",StringComparison.Ordinal)&&!path.EndsWith("/packages.lock.json",StringComparison.Ordinal)&&
+                path!="Directory.Packages.props"&&path!="NuGet.config")
+                Need(Hash(Under(root,"producer/"+path))==digest.GetValue<string>(),"Copied source identity "+path);
+        }
+    }
+    CheckScope(report);
+    var graph=new Dictionary<string,string[]>(StringComparer.Ordinal);
+    foreach(var (id,path) in projects)
+    {
+        var original=Xml(path);
+        Need(original.Descendants("PackageId").Single().Value==id&&original.Descendants("AssemblyName").Single().Value==id,
+            "Source project identity "+id);
+        graph.Add(id,original.Descendants("ProjectReference").Select(x=>Path.GetFileNameWithoutExtension((string)x.Attribute("Include")!))
+            .Order(StringComparer.Ordinal).ToArray());
+    }
+    Need(graph.Values.Sum(x=>x.Length)==16&&graph.Values.SelectMany(x=>x).All(projects.ContainsKey),"Source package graph.");
+    var ordered=new List<string>();
+    var visiting=new HashSet<string>(StringComparer.Ordinal);
+    void Visit(string id)
+    {
+        if(ordered.Contains(id,StringComparer.Ordinal))return;
+        Need(visiting.Add(id),"Cyclic graph.");
+        foreach(var dependency in graph[id])Visit(dependency);
+        visiting.Remove(id);ordered.Add(id);
+    }
+    foreach(var id in graph.Keys.Order(StringComparer.Ordinal))Visit(id);
+    var config=Xml(Under(root,"producer/NuGet.config"));
+    Need(config.Descendants("packageSources").Single().Elements().Select(x=>x.Name.LocalName).SequenceEqual(new[]{"clear"})&&
+        config.Descendants("auditSources").Single().Elements("add").Single().Attribute("value")?.Value=="https://api.nuget.org/v3/index.json",
+        "Isolated resolution and audit source.");
+    Need(Xml(Under(root,"producer/Directory.Packages.props")).Descendants("ManagePackageVersionsCentrally").Single().Value=="false"&&
+        !Xml(Under(root,"producer/Directory.Build.targets")).Root!.Elements().Any(),"Isolated producer settings.");
+    void CheckGraph(JsonNode candidate)
+    {
+        foreach(var key in new[]{"graph","archiveHashes","dllHashes","lockHashes","projectHashes"})
+            Need(Names(candidate,key).ToHashSet(StringComparer.Ordinal).SetEquals(projects.Keys),"Package identity roster "+key);
+        Need(Arr(candidate,"ordered").Select(x=>x.GetValue<string>()).SequenceEqual(ordered,StringComparer.Ordinal),"Topological order.");
+        foreach(var id in ordered)
+            Need(candidate["graph"]![id]!.AsArray().Select(x=>x!.GetValue<string>()).SequenceEqual(graph[id],StringComparer.Ordinal),
+                "Exact dependency graph "+id);
+    }
+    CheckGraph(report);
+    string Value(JsonNode candidate,string key,string id)=>S(candidate[key]!,id);
+    string ProjectDir(string id)=>projects[id][..projects[id].LastIndexOf('/')];
+    void CheckProjectsAndLocks(JsonNode candidate)
+    {
+        foreach(var id in ordered)
+        {
+            var path=projects[id];
+            var transformed=Under(root,"producer/"+path);
+            Need(Hash(transformed)==Value(candidate,"projectHashes",id),"Transformed project hash "+id);
+            var expected=Xml(path);
+            expected.Descendants("Version").Single().AddAfterSelf(new XElement("PackageVersion",version));
+            foreach(var reference in expected.Descendants("ProjectReference").ToArray())
+                reference.ReplaceWith(new XElement("PackageReference",new XAttribute("Include",
+                    Path.GetFileNameWithoutExtension((string)reference.Attribute("Include")!)),new XAttribute("Version","["+version+"]")));
+            Need(XNode.DeepEquals(expected.Root,Xml(transformed).Root),"Exact isolated project transformation "+id);
+            var lockPath=Under(root,"producer/"+ProjectDir(id)+"/packages.lock.json");
+            Need(Hash(lockPath)==Value(candidate,"lockHashes",id),"Lock identity "+id);
+            var dependencies=Read(lockPath)["dependencies"]!.AsObject();
+            Need(dependencies.Count==1&&dependencies.ContainsKey("net11.0"),"Locked target "+id);
+            var locked=dependencies["net11.0"]!.AsObject();
+            var closure=new HashSet<string>(StringComparer.Ordinal);
+            void Add(string node){foreach(var dependency in graph[node])if(closure.Add(dependency))Add(dependency);}
+            Add(id);
+            Need(locked.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(closure),"Locked closure "+id);
+            foreach(var (dependency,entry) in locked)
+            {
+                Need(S(entry!,"resolved")==version&&S(entry!,"type")==
+                    (graph[id].Contains(dependency,StringComparer.Ordinal)?"Direct":"Transitive"),"Exact dependency resolution "+id+"/"+dependency);
+                Need(Hash(Under(root,"cache/"+id+"/"+dependency+"/"+version+"/lib/net11.0/"+dependency+".dll"))==
+                    Value(candidate,"dllHashes",dependency),"Restored dependency DLL "+id+"/"+dependency);
+            }
+        }
+    }
+    CheckProjectsAndLocks(report);
+    void CheckArchives(JsonNode candidate)
+    {
+        var feed=Under(root,"feed");
+        Need(Directory.GetFiles(feed,"*.nupkg").Select(x=>Path.GetFileName(x)).ToHashSet(StringComparer.Ordinal)
+            .SetEquals(ordered.Select(id=>id+"."+version+".nupkg")),"Exact candidate archive roster.");
+        var projected=new List<string>();
+        foreach(var id in ordered)
+        {
+            var archive=Under(feed,id+"."+version+".nupkg");
+            var archiveHash=Value(candidate,"archiveHashes",id);
+            var dllHash=Value(candidate,"dllHashes",id);
+            Need(Hash(archive)==archiveHash,"Archive identity "+id);
+            using var zip=System.IO.Compression.ZipFile.OpenRead(archive);
+            using var manifest=zip.Entries.Single(x=>x.FullName==id+".nuspec").Open();
+            using var reader=XmlReader.Create(manifest,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1048576});
+            var xml=XDocument.Load(reader).Root!;
+            var ns=xml.Name.Namespace;
+            var metadata=xml.Element(ns+"metadata")!;
+            Need(metadata.Element(ns+"id")?.Value==id&&metadata.Element(ns+"version")?.Value==version,"Archive identity metadata "+id);
+            var dependencies=metadata.Descendants(ns+"dependency").ToArray();
+            Need(dependencies.Select(x=>(string)x.Attribute("id")!).Order(StringComparer.Ordinal).SequenceEqual(graph[id],StringComparer.Ordinal)&&
+                dependencies.All(x=>(string?)x.Attribute("version")=="["+version+"]"),"Archive exact dependency metadata "+id);
+            var binaries=zip.Entries.Where(x=>x.FullName.StartsWith("lib/",StringComparison.Ordinal)&&x.FullName.EndsWith(".dll",StringComparison.Ordinal)).ToArray();
+            Need(binaries.Length==1&&binaries[0].FullName=="lib/net11.0/"+id+".dll","Archive TFM "+id);
+            using var dll=binaries[0].Open();
+            Need(Convert.ToHexStringLower(SHA256.HashData(dll))==dllHash&&
+                Hash(Under(root,"producer/build/artifacts/bin/"+id+"/Release/net11.0/"+id+".dll"))==dllHash,
+                "Packed and producer DLL identity "+id);
+            projected.Add("MATH-RS573-ARCHIVE|id="+id+"|version="+version+"|tfm=net11.0|archiveSha256="+archiveHash+
+                "|dllSha256="+dllHash+"|lockSha256="+Value(candidate,"lockHashes",id)+"|deps="+string.Join(",",graph[id])+"|PASS");
+        }
+        Need(projected.SequenceEqual(Arr(ledger,"markers").Select(x=>x.GetValue<string>()).Where(x=>x.StartsWith("MATH-RS573-ARCHIVE|",StringComparison.Ordinal)),StringComparer.Ordinal),
+            "Reconstructed archive marker projection.");
+    }
+    CheckArchives(report);
+    var altered=(byte[])bytes.Clone();altered[0]^=1;
+    Reject(()=>CheckDigest(altered),"altered-report-digest","MATH-RS574");
+    var wrong=report.DeepClone();wrong["version"]="0.0.1";
+    Reject(()=>CheckScope(wrong),"substituted-version","MATH-RS574");
+    wrong=report.DeepClone();wrong["sourceIdentities"]!.AsObject().Remove("global.json");
+    Reject(()=>CheckScope(wrong),"missing-source-input","MATH-RS574");
+    wrong=report.DeepClone();wrong["graph"]!["dw.tools.math.ir"]!.AsArray().Clear();
+    Reject(()=>CheckGraph(wrong),"altered-dependency-graph","MATH-RS574");
+    wrong=report.DeepClone();wrong["projectHashes"]!["dw.quantities"]=new string('0',64);
+    Reject(()=>CheckProjectsAndLocks(wrong),"altered-project-digest","MATH-RS574");
+    wrong=report.DeepClone();wrong["lockHashes"]!["dw.quantities"]=new string('0',64);
+    Reject(()=>CheckProjectsAndLocks(wrong),"altered-lock-digest","MATH-RS574");
+    wrong=report.DeepClone();wrong["archiveHashes"]!["dw.quantities"]=new string('0',64);
+    Reject(()=>CheckArchives(wrong),"altered-archive-digest","MATH-RS574");
+    wrong=report.DeepClone();wrong["dllHashes"]!["dw.quantities"]=new string('0',64);
+    Reject(()=>CheckArchives(wrong),"altered-dll-digest","MATH-RS574");
+    Console.WriteLine("MATH-RS574-RETAINED-PACKAGES|packages=13|edges=16|sourceInputs=123|negativeControls=8|rebuild=false|restore=false|publication=false|reservation=false|PASS");
 }
