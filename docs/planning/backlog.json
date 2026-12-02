@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.284",
+  "plan_version": "0.1.285",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12021,7 +12021,7 @@
       "title": "AOT, trimming and modernized baseline gate",
       "kind": "aggregate",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M12-W02-C03"
       ],
@@ -12053,9 +12053,14 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md"
+        "docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md",
+        "docs/planning/decisions/m12-aot-ir-red-baseline-rs562.md",
+        "docs/engineering/fixtures/M12AotIrConsumer.cs",
+        "docs/engineering/ProbeM12AotIrConsumer.cs"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -12063,14 +12068,14 @@
           "title": "AOT, trimming and modernized baseline gate",
           "behavior": "Qualify selected trimming/Native AOT consumers and actual supported .NET 11 build, record performance changes, compatibility, remaining research and package implications.",
           "test_case": "Focused and historical fragile regressions precede broad boundary validation; compare benchmark evidence and source/package identity; no untested-platform or unsupported-feature claim.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M12-W02-C04-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12090,8 +12095,8 @@
           ]
         }
       ],
-      "readiness": "RS561 reconciles C03 closure and targets native C04 RED readiness. Begin with a bounded source-consumer trimming and Native AOT toolchain observation on the actual local platform; canonical C04 lifecycle remains planned until readiness is delivered. No support claim is admitted.",
-      "refinement": "Reuse stable net11 project graph, retained C03 canonical-byte/hash/refusal and random oracles, and existing isolated SDK probes. First qualify the actual SDK, host RID, toolchain prerequisites, locked audited restore and small managed versus trimmed versus Native AOT consumer outputs; distinguish unavailable prerequisites, analyzer diagnostics and execution mismatches. Pin inputs and outputs, preserve negative evidence and only admit justified scoped changes. Historical fragile tests precede broader modernization verification; no cross-platform, package or blanket AOT compatibility claim."
+      "readiness": "C04 RED in progress. RS562 observes the actual host toolchain and a bounded Quantities/IR source consumer in managed, trimmed and Native AOT modes. Independent evidence review and further Codecs/random coverage remain separate.",
+      "refinement": "Reuse five historical canonical byte/hash goldens and one typed refusal with exact rational normalization. Require managed success, retain distinct restore, publish and execution failures for trimmed and Native AOT modes, pin command logs and output identities, and maintain locked audited restore. No production annotations, timing, cross-platform or package-wide compatibility claim."
     },
     {
       "id": "M13-W01-C01",
