@@ -59,6 +59,77 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-milestone-closure"])
+{
+    const string pin581="caec219b54c14f82d1f629f90b81c627809de08d";
+    const string receipt581=".aura/workflow/reports/RS580/attempt-001.json";
+    foreach(var (run581,wp581,validation581,failures581) in new[]{
+        ("RS476","M12-W01","math-rs476-m12-engineering-baseline-work-package-closure",1),
+        ("RS580","M12-W02","math-rs580-m12-modernization-work-package-closure",0)})
+    {
+        var path581=".aura/workflow/reports/"+run581+"/attempt-001.json";
+        var report581=Read(path581);
+        Exact(AtBaseline(pin581,path581),report581,"Immutable work package receipt "+run581);
+        var lineage581=report581["priorInvocationFailures"]!;
+        Need(S(report581,"runId")==run581 && S(report581,"outcome")=="succeeded" &&
+            (int?)report581["attempt"]==1 && S(report581["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)lineage581["count"]==failures581 && (int?)lineage581["preparationFailureCount"]==failures581 &&
+            (int?)lineage581["allocatedAttemptFailureCount"]==0 &&
+            (bool?)lineage581["firstPassSucceeded"]==(failures581==0) &&
+            (bool?)report581["correctionMode"]==false && report581["boundaryViolations"]!.AsArray().Count==0 &&
+            S(report581["preparationValidationEvidence"]!,"mode")=="reused" &&
+            Objects(report581["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")==validation581)==1,
+            "Work package closure lineage "+run581);
+        var transition581=Objects(report581["progress"]!,"completions").Single(x=>S(x,"id")==wp581);
+        Need(S(transition581,"afterState")=="done" && (bool?)transition581["completed"]==true,"Completed work package "+wp581);
+        var proof581=Read(".workflow/runs/"+run581+"/preparation-proof.json");
+        Need((bool?)proof581["payloadCompiled"]==true && (int?)proof581["rehearsedValidationCount"]==10,"Preparation proof "+run581);
+    }
+    var expected581=AtBaseline(pin581,"docs/planning/backlog.json");
+    Need(S(expected581,"plan_version")=="0.1.291","Canonical baseline.");
+    var canonical581=Canonical(expected581).ToArray();
+    var release581=canonical581.Single(x=>S(x,"id")=="M12");
+    Need(S(release581,"status")=="in_progress" && S(release581,"gate")=="G-M12","Milestone baseline.");
+    Need(Objects(release581,"depends_on").Select(x=>x.GetValue<string>()).SequenceEqual(new[]{"M10","M11"},StringComparer.Ordinal),"Gate prerequisites.");
+    foreach(var id581 in new[]{"M10","M11","M12-W01"})
+        Need(S(canonical581.Single(x=>S(x,"id")==id581),"status")=="done","Completed prerequisite "+id581);
+    var required581=Objects(release581,"required_chunks").Select(x=>x.GetValue<string>()).ToArray();
+    string[] phases581=["M12-W01-C01","M12-W01-C02","M12-W01-C03","M12-W02-C01","M12-W02-C02","M12-W02-C03","M12-W02-C04"];
+    string[] runs581=["RS446","RS453","RS475","RS493","RS528","RS560","RS579"];
+    Need(required581.SequenceEqual(phases581,StringComparer.Ordinal),"Exact G-M12 phase roster.");
+    for(int i581=0;i581<phases581.Length;i581++)
+    {
+        var phase581=canonical581.Single(x=>S(x,"id")==phases581[i581]);
+        var path581=".aura/workflow/reports/"+runs581[i581]+"/attempt-001.json";
+        Need(S(phase581,"status")=="done" && Objects(phase581,"evidence").Select(x=>x.GetValue<string>()).SequenceEqual(new[]{path581},StringComparer.Ordinal),"Phase evidence "+phases581[i581]);
+        var report581=Read(path581);
+        Exact(AtBaseline(pin581,path581),report581,"Immutable phase receipt "+runs581[i581]);
+        Need(S(report581,"runId")==runs581[i581] && S(report581,"outcome")=="succeeded" &&
+            Objects(report581["progress"]!,"completions").Count(x=>S(x,"id")==phases581[i581] && S(x,"afterState")=="done" && (bool?)x["completed"]==true)==1,"Delivered phase closure "+phases581[i581]);
+    }
+    var work581=canonical581.Single(x=>S(x,"id")=="M12-W02");
+    Need(S(work581,"status")=="in_progress" && work581["evidence"]!.AsArray().Count==0,"Canonical work package baseline.");
+    work581["status"]="done";
+    work581["evidence"]!.AsArray().Add(JsonValue.Create(receipt581));
+    var chunk581=canonical581.Single(x=>S(x,"id")=="M12-W02-C04");
+    chunk581["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-milestone-closure-rs581.md"));
+    chunk581["readiness"]="RS580 durably completed native M12-W02; canonical work package completion is reconciled. RS581 targets native G-M12 milestone closure from both work package receipts and all seven qualified phases. Canonical release reconciliation follows durable delivery.";
+    expected581["plan_version"]="0.1.292";
+    Exact(expected581,Read("docs/planning/backlog.json"),"Only canonical work package reconciliation.");
+    var native581=AtBaseline(pin581,".aura/workflow/plan/project.json");
+    var nodes581=Objects(native581,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id581 in new[]{"M10","M11","M12-W01","M12-W02"}.Concat(phases581))
+        Need(S(nodes581.Single(x=>S(x,"id")==id581),"state")=="done","Native gate prerequisite "+id581);
+    Need(nodes581.Where(x=>S(x,"id").StartsWith("M12-",StringComparison.Ordinal)).All(x=>S(x,"state")=="done"),"All native M12 descendants complete.");
+    var milestone581=nodes581.Single(x=>S(x,"id")=="M12");
+    Need(S(milestone581,"state")=="in-progress" && S(nodes581.Single(x=>S(x,"id")=="M13"),"state")=="not-ready","Native milestone baseline.");
+    milestone581["state"]="done";
+    Exact(native581,Read(".aura/workflow/plan/project.json"),"Only native M12 closure.");
+    Need(File.Exists("docs/planning/decisions/m12-milestone-closure-rs581.md"),"Closure document.");
+    Console.WriteLine("MATH-RS581-M12-CLOSURE|phaseReceipts=7|workPackageReceipts=2|canonicalWorkPackage=done|nativeMilestone=done|canonicalReconciliation=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-modernization-work-package-closure"])
 {
     const string pin580="ece9d5cb7b697e5b1d1e3159d1992e61fb75f514";
