@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-aot-codecs-random-observation"]){CheckAotCodecsRandomObservation();return;}
 if (args is ["--check-aot-ir-observation"]){CheckAotIrObservation();return;}
 if (args is ["--check-source-generated-json"]){CheckSourceGeneratedJson();return;}
 if (args is ["--check-direct-generated-json"]){CheckDirectGeneratedJson();return;}
@@ -5070,4 +5071,179 @@ static void CheckAotIrObservation()
     foreach(var item in summaries)
         Console.WriteLine("MATH-RS563-MODE|mode="+item.Mode+"|stage="+item.Stage+"|outcome="+item.Outcome+"|diagnostics="+item.Codes+"|PASS");
     Console.WriteLine("MATH-RS563-RETAINED-AOT-IR|rid=win-x64|modes=3|managedOracle=true|negativeControls=5|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckAotCodecsRandomObservation()
+{
+    const string fixture="docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs";
+    const string root="build/artifacts/m12-aot-codecs-random-red-cc39fd90906c";
+    const string reportHash="8bda6fc50f92f73888fe6c16b426ac8373550ea2e677fe00f7567d9ff1b0d097";
+    var ledger=Read("docs/engineering/m12-aot-codecs-random-evidence-rs564.json");
+    Need(S(ledger,"sourceResultCommit")=="86b5ac75ad1ef158279ed6ae089e09a72c0dc57b" &&
+        S(ledger,"reportPath")==".aura/workflow/reports/RS564/attempt-001.json" &&
+        S(ledger,"executor")=="0.1.82" && S(ledger,"validationId")=="math-rs564-aot-codecs-random-observation" &&
+        S(ledger,"workspace")==root && S(ledger,"reportSha256")==reportHash && I(ledger,"reportBytes")==23997,"Pinned observation ledger.");
+    CheckReceipt(ledger,"RS564","MATH-RS564-",1,0,0);
+    var bytes=File.ReadAllBytes(Under(root,"observation.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==23997 && Digest(candidate)==reportHash,"Observation digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"observation.json"));
+    var expectedInputs=new[]{"global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"}
+        .Concat(new[]{"src/projects/dw.quantities","src/projects/dw.tools.math.ir","src/projects/dw.tools.math.codecs","src/projects/dw.tools.math.statistics"}.SelectMany(dir=>
+            Directory.GetFiles(dir,"*",SearchOption.TopDirectoryOnly).Where(path=>
+            path.EndsWith(".cs",StringComparison.Ordinal)||path.EndsWith(".csproj",StringComparison.Ordinal)||Path.GetFileName(path)=="packages.lock.json")
+            .Select(path=>path.Replace('\\','/')))).ToHashSet(StringComparer.Ordinal);
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"rid")=="win-x64" &&
+            S(candidate,"architecture")=="X64" && !string.IsNullOrWhiteSpace(S(candidate,"os")) &&
+            !B(candidate,"productionChanged") && !B(candidate,"publication"),"Host and observation scope.");
+        var inputs=candidate["inputs"]!.AsObject();
+        Need(inputs.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedInputs),"Complete source input roster.");
+        foreach(var (path,digest) in inputs)
+        {
+            Need(Hash(Under(".",path))==digest!.GetValue<string>(),"Current source identity "+path);
+            var copy=Under(root,path);
+            Need(File.Exists(copy),"Retained source input "+path);
+            if(!path.EndsWith("/packages.lock.json",StringComparison.Ordinal))
+                Need(Hash(copy)==digest.GetValue<string>(),"Retained source identity "+path);
+        }
+        Need(Hash(fixture)==S(candidate,"fixtureSha256"),"Fixture identity.");
+        foreach(var mode in new[]{"managed","trimmed","aot"})
+            Need(Hash(Under(root,"consumers/"+mode+"/Program.cs"))==S(candidate,"fixtureSha256"),"Consumer fixture "+mode);
+    }
+    CheckScope(report);
+    var modes=new[]{"managed","trimmed","aot"};
+    string[] Args(JsonNode command)=>Arr(command,"arguments").Select(x=>x.GetValue<string>()).ToArray();
+    string Full(string path)=>Path.GetFullPath(path);
+    bool SamePath(string a,string b)=>string.Equals(Full(a),Full(b),StringComparison.OrdinalIgnoreCase);
+    (string Mode,string Stage,string Outcome,string Codes)[] CheckResults(JsonNode candidate)
+    {
+        var commands=Arr(candidate,"commands");
+        Need(commands.Length is >=8 and <=14,"Bounded command roster.");
+        for(int index=0;index<commands.Length;index++)
+        {
+            var command=commands[index];
+            var logName="command-"+(index+1).ToString("000",System.Globalization.CultureInfo.InvariantCulture)+".txt";
+            Need(S(command,"log")==logName && Hash(Under(root,logName))==S(command,"sha256"),"Command log identity "+logName);
+        }
+        string Log(JsonNode command)=>File.ReadAllText(Under(root,S(command,"log")));
+        Need(S(commands[0],"executable")=="dotnet" && Args(commands[0]).SequenceEqual(new[]{"--version"}) &&
+            I(commands[0],"exit")==0 && Log(commands[0]).Trim()=="11.0.100","SDK observation.");
+        Need(S(commands[1],"executable")=="dotnet" && Args(commands[1]).SequenceEqual(new[]{"--info"}) &&
+            I(commands[1],"exit")==0 && Log(commands[1]).Contains("win-x64",StringComparison.OrdinalIgnoreCase),"Host RID observation.");
+        var results=Arr(candidate,"results");
+        Need(results.Select(x=>S(x,"mode")).SequenceEqual(modes,StringComparer.Ordinal),"Mode roster.");
+        var summaries=new List<(string Mode,string Stage,string Outcome,string Codes)>();
+        int cursor=2;
+        foreach(var mode in modes)
+        {
+            var result=results.Single(x=>S(x,"mode")==mode);
+            var project="consumers/"+mode+"/"+mode+".csproj";
+            var output=Under(root,"published/"+mode);
+            var entry=Under(output,mode+(mode=="managed"?".dll":".exe"));
+            var projectXml=XDocument.Load(Under(root,project));
+            string Property(string key)=>projectXml.Descendants(key).Single().Value;
+            Need(Property("OutputType")=="Exe" && Property("RestorePackagesWithLockFile")=="true" &&
+                Property("NuGetAudit")=="true" && Property("NuGetAuditMode")=="all" &&
+                Property("SelfContained")== (mode=="managed"?"false":"true") &&
+                (mode!="trimmed"||Property("PublishTrimmed")=="true") &&
+                (mode!="aot"||Property("PublishAot")=="true") &&
+                projectXml.Descendants("ProjectReference").Select(x=>x.Attribute("Include")?.Value).SequenceEqual(new[]{"../../src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj","../../src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj"},StringComparer.Ordinal),"Consumer project scope "+mode);
+            var stage=S(result,"stage");
+            Need(new[]{"restore","locked-restore","publish","execution"}.Contains(stage,StringComparer.Ordinal),"Terminal stage "+mode);
+            string[] common=["-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror"];
+            string[] ridArgs=mode=="managed"?[]:["-r","win-x64"];
+            JsonNode Take(string expectedExecutable,string[] expectedArgs,bool absoluteExecutable=false)
+            {
+                Need(cursor<commands.Length,"Missing command "+mode);
+                var command=commands[cursor++];
+                Need((absoluteExecutable?SamePath(S(command,"executable"),expectedExecutable):S(command,"executable")==expectedExecutable) &&
+                    Args(command).SequenceEqual(expectedArgs,StringComparer.Ordinal),"Command identity "+mode);
+                return command;
+            }
+            JsonNode terminal=Take("dotnet",new[]{"restore",project,"--configfile","NuGet.config","--use-lock-file"}.Concat(ridArgs).Concat(common).ToArray());
+            if(stage!="restore")
+            {
+                Need(I(terminal,"exit")==0,"Initial restore "+mode);
+                terminal=Take("dotnet",new[]{"restore",project,"--configfile","NuGet.config","--locked-mode"}.Concat(ridArgs).Concat(common).ToArray());
+                if(stage!="locked-restore")
+                {
+                    Need(I(terminal,"exit")==0,"Locked restore "+mode);
+                    Need(File.Exists(Under(root,"consumers/"+mode+"/packages.lock.json")),"Retained consumer lock "+mode);
+                    Need(cursor<commands.Length,"Missing publish "+mode);
+                    var publishArgs=Args(commands[cursor]);
+                    Need(publishArgs.Length>=8 && SamePath(publishArgs[6],output),"Publish output path "+mode);
+                    terminal=Take("dotnet",new[]{"publish",project,"-c","Release","--no-restore","-o",publishArgs[6]}.Concat(ridArgs).Concat(common).ToArray());
+                    if(stage=="execution")
+                    {
+                        Need(I(terminal,"exit")==0,"Publish success "+mode);
+                        if(mode=="managed")
+                        {
+                            Need(cursor<commands.Length,"Managed execution command.");
+                            var executionArgs=Args(commands[cursor]);
+                            Need(executionArgs.Length==1 && SamePath(executionArgs[0],entry),"Managed entry path.");
+                            terminal=Take("dotnet",executionArgs);
+                        }
+                        else terminal=Take(entry,Array.Empty<string>(),true);
+                        var outputHashes=result["outputHashes"]!.AsObject();
+                        Need(outputHashes.Count>0 && Directory.GetFiles(output,"*",SearchOption.AllDirectories)
+                            .Select(x=>Path.GetRelativePath(output,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal)
+                            .SetEquals(outputHashes.Select(x=>x.Key)),"Published output roster "+mode);
+                        foreach(var (path,digest) in outputHashes)
+                            Need(Hash(Under(output,path))==digest!.GetValue<string>(),"Output identity "+mode+"/"+path);
+                        Need(Hash(entry)==S(result,"entrySha256"),"Published entry identity "+mode);
+                    }
+                }
+            }
+            var log=Log(terminal);
+            var passed=stage=="execution" && I(terminal,"exit")==0 &&
+                log.Split('\n').Any(x=>x.TrimEnd('\r')=="MATH-RS564-CONSUMER|codecGoldens=8|codecRefusals=5|rawWords=15|checkpoints=3|boundedResidues=5|rejectionBudget=true|signedRange=true|PASS") &&
+                log.Split('\n').Any(x=>x.TrimEnd('\r')=="MATH-RS564-RUNTIME|dynamicCode="+(mode=="aot"?"false":"true"));
+            Need(I(result,"exit")==I(terminal,"exit") &&
+                S(result,"outcome")==(passed?"qualified-observation":"not-qualified") &&
+                (stage=="execution"||I(terminal,"exit")!=0) && (mode!="managed"||passed),"Independent terminal disposition "+mode);
+            string codes=string.Join(",",Regex.Matches(log,@"\b(?:IL|NU|MSB|NETSDK|CS|LNK)\d{4,5}\b").Select(x=>x.Value).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal));
+            summaries.Add((mode,stage,S(result,"outcome"),codes.Length==0?"none":codes));
+        }
+        Need(cursor==commands.Length,"Unexpected command evidence.");
+        return summaries.ToArray();
+    }
+    int CheckLocks(JsonNode candidate)
+    {
+        var lockModes=candidate["lockHashesAfterLockedRestore"]!.AsObject();
+        var expectedModes=Arr(candidate,"results").Where(x=>S(x,"stage") is "publish" or "execution").Select(x=>S(x,"mode")).ToHashSet(StringComparer.Ordinal);
+        Need(lockModes.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedModes),"Locked restore mode roster.");
+        int count=0;
+        foreach(var (mode,node) in lockModes)
+        {
+            var hashes=node!.AsObject();
+            var expected=expectedInputs.Where(x=>x.EndsWith("/packages.lock.json",StringComparison.Ordinal)).Append("consumers/"+mode+"/packages.lock.json").ToHashSet(StringComparer.Ordinal);
+            Need(expected.Count==5 && hashes.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expected),"Exact lock roster "+mode);
+            var retained=Under(root,"retained-locks/"+mode);
+            Need(Directory.GetFiles(retained,"*",SearchOption.AllDirectories).Select(x=>Path.GetRelativePath(retained,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal).SetEquals(expected),"Retained lock file roster "+mode);
+            foreach(var (path,digest) in hashes)
+            {
+                var file=Under(retained,path);
+                Need(Hash(file)==digest!.GetValue<string>(),"Retained lock identity "+mode+"/"+path);
+                var lockfile=Read(file);
+                Need(lockfile["version"] is not null && lockfile["dependencies"] is JsonObject,"Lock structure "+mode+"/"+path);
+                count++;
+            }
+        }
+        return count;
+    }
+    var lockCount=CheckLocks(report);
+    var summaries=CheckResults(report);
+    var altered=(byte[])bytes.Clone();altered[0]^=1;Reject(()=>CheckDigest(altered),"altered-report-digest","MATH-RS565");
+    var wrong=report.DeepClone();wrong["rid"]="linux-x64";Reject(()=>CheckScope(wrong),"substituted-rid","MATH-RS565");
+    wrong=report.DeepClone();wrong["commands"]![0]!["sha256"]=new string('0',64);Reject(()=>CheckResults(wrong),"altered-log-digest","MATH-RS565");
+    wrong=report.DeepClone();wrong["results"]![0]!["outcome"]="not-qualified";Reject(()=>CheckResults(wrong),"altered-managed-disposition","MATH-RS565");
+    wrong=report.DeepClone();wrong["results"]![0]!["entrySha256"]=new string('0',64);Reject(()=>CheckResults(wrong),"altered-entry-digest","MATH-RS565");
+    wrong=report.DeepClone();wrong["lockHashesAfterLockedRestore"]!["managed"]!["consumers/managed/packages.lock.json"]=new string('0',64);Reject(()=>CheckLocks(wrong),"altered-lock-digest","MATH-RS565");
+    wrong=report.DeepClone();wrong["lockHashesAfterLockedRestore"]!["managed"]!.AsObject().Remove("consumers/managed/packages.lock.json");Reject(()=>CheckLocks(wrong),"missing-lock-entry","MATH-RS565");
+    Console.WriteLine("MATH-RS565-LOCKS|files="+lockCount+"|perMode=true|PASS");
+    foreach(var item in summaries)
+        Console.WriteLine("MATH-RS565-MODE|mode="+item.Mode+"|stage="+item.Stage+"|outcome="+item.Outcome+"|diagnostics="+item.Codes+"|PASS");
+    Console.WriteLine("MATH-RS565-RETAINED-AOT-CODECS-RANDOM|rid=win-x64|modes=3|managedOracle=true|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
