@@ -1647,7 +1647,7 @@ static void CheckModernizedCandidateCompatibility()
     var solutionContext=new AssemblyLoadContext("rs575-solution",isCollectible:true);
     var candidateContext=new AssemblyLoadContext("rs575-candidate",isCollectible:true);
     var solution=new Dictionary<string,Assembly>(StringComparer.Ordinal);
-    var candidates=new Dictionary<string,Assembly>(StringComparer.Ordinal);
+    var candidateAssemblies575=new Dictionary<string,Assembly>(StringComparer.Ordinal);
     string[]? control=null;
     try
     {
@@ -1661,11 +1661,11 @@ static void CheckModernizedCandidateCompatibility()
             Need(before.GetName().Name==row.Id&&after.GetName().Name==row.Id&&
                 AssemblyLoadContext.GetLoadContext(before)==solutionContext&&AssemblyLoadContext.GetLoadContext(after)==candidateContext&&
                 before.Location==solutionPath&&after.Location==candidatePath,"Loaded assembly identity "+row.Id);
-            solution.Add(row.Id,before);candidates.Add(row.Id,after);
+            solution.Add(row.Id,before);candidateAssemblies575.Add(row.Id,after);
         }
         foreach(var row in expected)
         {
-            var before=solution[row.Id];var after=candidates[row.Id];
+            var before=solution[row.Id];var after=candidateAssemblies575[row.Id];
             var left=Surface(before);var right=Surface(after);
             CheckSurface(left,right,row.Id);
             int types=before.GetExportedTypes().Length;
@@ -1713,8 +1713,8 @@ static void CheckModernizedCandidateCompatibility()
     CheckDiscovery(canonical.RootElement);
     CheckDiscovery(bundle.RootElement);
     Need(JsonElement.DeepEquals(canonical.RootElement,bundle.RootElement),"Canonical and bundled Discovery parity.");
-    using var candidates=JsonDocument.Parse(File.ReadAllText("docs/discovery/agent-surface-candidates.json"));
-    var policy=candidates.RootElement;
+    using var discoveryCandidates575=JsonDocument.Parse(File.ReadAllText("docs/discovery/agent-surface-candidates.json"));
+    var policy=discoveryCandidates575.RootElement;
     Need(policy.GetProperty("proposed_agent_callable_seed").EnumerateArray().Select(x=>Text(x,"capabilityId"))
         .ToHashSet(StringComparer.Ordinal).SetEquals(ids),"Existing selected seed.");
     var deferred=policy.GetProperty("deferred_agent_operations").EnumerateArray().Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal);
