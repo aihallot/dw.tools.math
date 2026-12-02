@@ -59,6 +59,72 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-question-closure"])
+{
+    const string pin584="df6564b53c845e3f108f8fd2efacb3be0d6e0afc";
+    const string receipt584=".aura/workflow/reports/RS583/attempt-001.json";
+    var report584=Read(receipt584);
+    Exact(AtBaseline(pin584,receipt584),report584,"Immutable Question activation receipt.");
+    Need(S(report584,"runId")=="RS583" && S(report584,"outcome")=="succeeded" &&
+        (int?)report584["attempt"]==1 && S(report584["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report584["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report584["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report584["boundaryViolations"]!.AsArray().Count==0,"Question activation lineage.");
+    Need(Objects(report584["progress"]!,"transitions").Count(x=>S(x,"id")=="M13-W01-C01-T1-A" && S(x,"afterState")=="in-progress")==1 &&
+        Objects(report584["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs583-m13-discovery-authority-question")==1 &&
+        (bool?)Read(".workflow/runs/RS583/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS583/preparation-proof.json")["rehearsedValidationCount"]==10,"Delivered Question activation.");
+    var protocol584=Read("docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json");
+    Need((int?)protocol584["schemaVersion"]==1 && S(protocol584,"baselineCommit")==pin584 &&
+        S(protocol584,"upstreamDisposition")=="pending-observation","Protocol identity.");
+    string[] paths584=["docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/interop/decision-1.0.0-draft.1/source.json","docs/discovery/interop/decision-1.0.0-draft.1/manifest.schema.json","docs/discovery/interop/decision-1.0.0-draft.1/conformance.json","docs/discovery/qualification/m8-portable-discovery-bundle.md","docs/discovery/qualification/GenerateM8DiscoveryManifest.cs","docs/discovery/qualification/GenerateM8MathSkill.cs","docs/discovery/qualification/GenerateM8SkillReference.cs","docs/discovery/qualification/GenerateM8SkillVersion.cs","docs/discovery/qualification/ExportM8PortableDiscoverySkill.cs","docs/discovery/qualification/ValidatePortableProtocol.cs","tools/dw.tools.math.discovery-bindings/Program.cs","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs","docs/discovery/README.md","docs/discovery/agent-surface-candidates.json"];
+    var files584=Objects(protocol584,"sourceFiles").ToArray();
+    Need(files584.Select(x=>S(x,"path")).SequenceEqual(paths584,StringComparer.Ordinal),"Exact source roster.");
+    string[] blobs584=["065d492925b67b327b28f9a8dc22620351b46bfb","c4a1b2b55a7f67c644efd314ff76c1ab24a8d717","37d3010858063d3b236f46ca48f5ec84dbe203f7","1337e7bbca97c6eeb6de688b98a391101b9ef6d5","1a64ff5bf3d11862b6f575b9aeeef0e3a905cc14","4623cc9fd34208b4ef78779ef20f306ee6e5f2a3","162d837a0f2b0199032f74c1d54ad9c5df357252","1097b04529c4d0412114e15fbeeb767a6d997a34","2f3df0582f404b386b466d32b6bcc3e933522575","444079690bf0e57a766eb7ed7625b028aeef9143","6d8bc1162811f894dcfb65ab94e57b71042d052d","5c4ec6a7c97c9c5671c0f682db125756efed0b36","cd589183991774d1560129139f903dc8112c74b3","a55ba62a4c44c02356c02bba8b3201e3274d0224","23a7b4ea85f3b234bee92b51d854515e9be2dd89","480e7e222b36e2b390706b1f13d7e4016fda0f12","e6f1a0744b50db96c49a4d0bb5ebf588acd2ba93"];
+    Need(files584.Select(x=>S(x,"gitBlobSha")).SequenceEqual(blobs584,StringComparer.Ordinal),"Pinned blob roster.");
+    foreach(var path584 in paths584)
+        Need(AtBaselineText(pin584,path584).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path584).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged source "+path584);
+    var bindings584=Objects(Read(paths584[2]),"bindings").ToArray();
+    var pins584=Objects(protocol584,"bindings").ToArray();
+    Need(pins584.Length==4 && bindings584.Length==4,"Binding roster.");
+    for(int i584=0;i584<4;i584++)
+    {
+        foreach(var key584 in new[]{"capabilityId","fingerprint","exposure","brokerReady"})
+            Exact(bindings584[i584][key584],pins584[i584][key584],"Binding pin "+key584);
+        Need(S(pins584[i584],"exposure")=="AgentCallable" && (bool?)pins584[i584]["brokerReady"]==false,"Permission boundary.");
+    }
+    var fixtures584=Objects(Read(paths584[5]),"cases").ToArray();
+    var cases584=Objects(protocol584,"fixtures").ToArray();
+    Need(fixtures584.Length==13 && cases584.Length==13 && cases584.Count(x=>(bool?)x["accept"]==true)==2,"Fixture roster.");
+    for(int i584=0;i584<13;i584++)
+        foreach(var key584 in new[]{"name","accept"})Exact(fixtures584[i584][key584],cases584[i584][key584],"Fixture pin "+key584);
+    var packages584=Objects(protocol584,"packages").ToArray();
+    Need(packages584.Length==3 && packages584.All(x=>File.ReadAllText(paths584[6]).Contains("| `"+S(x,"id")+"` | `"+S(x,"version")+"` | `"+S(x,"sha256")+"` |",StringComparison.Ordinal)),"Historical package roster.");
+    var pinProtocol584=protocol584["protocol"]!;
+    Need(S(pinProtocol584,"id")=="dw.discovery" && S(pinProtocol584,"version")=="1.0.0-draft.1" &&
+        (int?)pinProtocol584["manifestSchema"]==2 && S(pinProtocol584,"sourceCommit")=="5d3af8580ea984425b314d589def18e031172c2c","Protocol pin.");
+    Need(Objects(protocol584,"negativeControls").Select(x=>x.GetValue<string>()).SequenceEqual(new[]{"substituted-capability-id","changed-protocol-pin","escalated-permission"},StringComparer.Ordinal),"Required Observation controls.");
+    var expected584=AtBaseline(pin584,"docs/planning/backlog.json");
+    Need(S(expected584,"plan_version")=="0.1.294","Canonical baseline.");
+    var chunk584=Canonical(expected584).Single(x=>S(x,"id")=="M13-W01-C01");
+    foreach(var path584 in new[]{"docs/planning/decisions/m13-discovery-observation-protocol-rs584.md","docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json"})chunk584["files"]!.AsArray().Add(JsonValue.Create(path584));
+    chunk584["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-question-closure"));
+    chunk584["readiness"]="RS583 delivered Question activation and scoped authority criteria. RS584 targets native Question completion and Observation readiness using a pinned finite protocol. Canonical Question closure and Observation activation follow durable delivery; upstream compatibility is not yet established.";
+    chunk584["refinement"]="Observe the 17 pinned Math source identities, four selected CLR fingerprints, 13 fixture expected outcomes, three historical private archive identities and current upstream owner evidence. Validate exact identities and three negative controls without replay, arbitrary execution or publication. Record unresolved upstream facts and compare reuse, compatible adaptation and owner-owned alternatives only after observation.";
+    expected584["plan_version"]="0.1.295";
+    Exact(expected584,Read("docs/planning/backlog.json"),"Canonical Question evidence delta.");
+    var native584=AtBaseline(pin584,".aura/workflow/plan/project.json");
+    var nodes584=Objects(native584,"milestones").SelectMany(Walk).ToArray();
+    var question584=nodes584.Single(x=>S(x,"id")=="M13-W01-C01-T1-A");
+    var observation584=nodes584.Single(x=>S(x,"id")=="M13-W01-C01-T1-B");
+    Need(S(question584,"state")=="in-progress" && S(observation584,"state")=="not-ready","Native Question baseline.");
+    question584["state"]="done";observation584["state"]="ready";
+    Exact(native584,Read(".aura/workflow/plan/project.json"),"Only Question closure and Observation readiness.");
+    Need(File.Exists("docs/planning/decisions/m13-discovery-observation-protocol-rs584.md"),"Observation protocol document.");
+    Console.WriteLine("MATH-RS584-QUESTION-CLOSURE|sourcePins=17|bindings=4|fixtures=13|historicalPackages=3|question=done|observation=ready|upstream=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-authority-question"])
 {
     const string pin583="9a4a8e38747897e2de6f31cbb29b40c61f96d193";
