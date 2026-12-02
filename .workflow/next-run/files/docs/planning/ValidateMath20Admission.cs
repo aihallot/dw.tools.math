@@ -59,6 +59,71 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-trimming-red-readiness"])
+{
+    const string pin561="41f746577f0e36477f6f31f3c6f2f752d15121de";
+    const string receipt561=".aura/workflow/reports/RS560/attempt-001.json";
+    var report561=Read(receipt561);
+    Exact(AtBaseline(pin561,receipt561),report561,"Immutable RS560 receipt.");
+    Need(S(report561,"runId")=="RS560" && S(report561,"outcome")=="succeeded" &&
+        (int?)report561["attempt"]==1 && S(report561["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report561["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report561["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report561["correctionMode"]==false && report561["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report561["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs560-m12-ir-codecs-language-verification-closure") &&
+        (bool?)Read(".workflow/runs/RS560/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS560/preparation-proof.json")["rehearsedValidationCount"]==10,
+        "RS560 closure lineage.");
+    string[] closed561=["M12-W02-C03","M12-W02-C03-T1","M12-W02-C03-T1-V"];
+    var transitions561=Objects(report561["progress"]!,"transitions").ToArray();
+    Need(transitions561.Length==3 && transitions561.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(closed561) &&
+        transitions561.All(x=>S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true),"Delivered C03 closure.");
+    var expected561=AtBaseline(pin561,"docs/planning/backlog.json");
+    Need(S(expected561,"plan_version")=="0.1.283","Canonical baseline.");
+    var nodes561=Canonical(expected561).ToArray();
+    foreach(var id561 in closed561)
+    {
+        var node561=nodes561.Single(x=>S(x,"id")==id561);
+        Need(S(node561,"status")=="in_progress" && node561["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id561);
+        node561["status"]="done";
+        node561["evidence"]!.AsArray().Add(JsonValue.Create(receipt561));
+    }
+    nodes561.Single(x=>S(x,"id")=="M12-W02-C03")["readiness"]="C03 completed by durable RS560: 476 passing integrated tests, 73 exported types and 1077 matching visible surface entries, four unchanged Discovery capabilities and zero BrokerReady entries. All lifecycle levels are reconciled. Preserve record IR and integrated source-generated canonical JSON; no complete API, ABI, universal performance or publication claim.";
+    var next561=nodes561.Single(x=>S(x,"id")=="M12-W02-C04");
+    Need(S(next561,"status")=="planned" && next561["files"]!.AsArray().Count==0 &&
+        next561["commands"]!.AsArray().Count==0 && File.Exists("docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md"),"C04 readiness baseline.");
+    next561["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md"));
+    next561["readiness"]="RS561 reconciles C03 closure and targets native C04 RED readiness. Begin with a bounded source-consumer trimming and Native AOT toolchain observation on the actual local platform; canonical C04 lifecycle remains planned until readiness is delivered. No support claim is admitted.";
+    next561["refinement"]="Reuse stable net11 project graph, retained C03 canonical-byte/hash/refusal and random oracles, and existing isolated SDK probes. First qualify the actual SDK, host RID, toolchain prerequisites, locked audited restore and small managed versus trimmed versus Native AOT consumer outputs; distinguish unavailable prerequisites, analyzer diagnostics and execution mismatches. Pin inputs and outputs, preserve negative evidence and only admit justified scoped changes. Historical fragile tests precede broader modernization verification; no cross-platform, package or blanket AOT compatibility claim.";
+    expected561["plan_version"]="0.1.284";
+    Exact(expected561,Read("docs/planning/backlog.json"),"Canonical C03 reconciliation and C04 readiness only.");
+    var native561=AtBaseline(pin561,".aura/workflow/plan/project.json");
+    var n561=Objects(native561,"milestones").SelectMany(Walk).ToArray();
+    Need(closed561.All(id=>S(n561.Single(x=>S(x,"id")==id),"state")=="done"),"Native C03 closed.");
+    foreach(var id561 in new[]{"M12-W02-C04","M12-W02-C04-T1","M12-W02-C04-T1-R"})
+    {
+        var node561=n561.Single(x=>S(x,"id")==id561);
+        Need(S(node561,"state")=="not-ready","Native readiness baseline "+id561);
+        node561["state"]="ready";
+    }
+    Exact(native561,Read(".aura/workflow/plan/project.json"),"Only C04 RED readiness admitted.");
+    foreach(var path561 in new[]{"src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj",
+        "src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj","src/projects/dw.quantities/dw.quantities.csproj",
+        "tests/projects/dw.tools.math.ir.tests/M12DirectGeneratedJsonTests.cs","src/projects/dw.tools.math.statistics/SplitMix64Random.cs",
+        "docs/engineering/ProbeM8Net11IrSource.cs","docs/engineering/ProbeM8Net11CodecsSource.cs",
+        "docs/engineering/ProbeM12StableSdkFeatures.cs","docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-ir-codecs-language-verification-closure-rs560.md",
+        "global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin561,path561).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path561).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged readiness input "+path561);
+    foreach(var path561 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json",
+        "docs/discovery/agent-surface-candidates.json"})
+        Exact(AtBaseline(pin561,path561),Read(path561),"Unchanged Discovery authority "+path561);
+    Console.WriteLine("MATH-RS561-AOT-TRIMMING-RED-READINESS|canonicalC03=done|nativeC04Red=ready|candidateAdmitted=false|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-ir-codecs-language-verification-closure"])
 {
     const string pin560="cc586eb38eaa3ad45ca179037cd32494143290b9";
