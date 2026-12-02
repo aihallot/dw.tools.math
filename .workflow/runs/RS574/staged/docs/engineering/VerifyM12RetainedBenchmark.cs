@@ -5772,12 +5772,23 @@ static void CheckModernizedPackageCandidates()
             var path=projects[id];
             var transformed=Under(root,"producer/"+path);
             Need(Hash(transformed)==Value(candidate,"projectHashes",id),"Transformed project hash "+id);
-            var expected=Xml(path);
+            // Use the producer's XML load semantics and compare after its save/read round trip.
+            // Ignore formatting whitespace, not property values, attributes, or element order.
+            var expected=XDocument.Load(path);
             expected.Descendants("Version").Single().AddAfterSelf(new XElement("PackageVersion",version));
             foreach(var reference in expected.Descendants("ProjectReference").ToArray())
                 reference.ReplaceWith(new XElement("PackageReference",new XAttribute("Include",
                     Path.GetFileNameWithoutExtension((string)reference.Attribute("Include")!)),new XAttribute("Version","["+version+"]")));
-            Need(XNode.DeepEquals(expected.Root,Xml(transformed).Root),"Exact isolated project transformation "+id);
+            using var expectedStream=new MemoryStream();
+            expected.Save(expectedStream);
+            expectedStream.Position=0;
+            using var expectedReader=XmlReader.Create(expectedStream,new XmlReaderSettings
+                {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,IgnoreWhitespace=true,MaxCharactersInDocument=1048576});
+            using var actualReader=XmlReader.Create(transformed,new XmlReaderSettings
+                {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,IgnoreWhitespace=true,MaxCharactersInDocument=1048576});
+            var expectedTree=XDocument.Load(expectedReader);
+            var actualTree=XDocument.Load(actualReader);
+            Need(XNode.DeepEquals(expectedTree.Root,actualTree.Root),"Exact isolated project transformation "+id);
             var lockPath=Under(root,"producer/"+ProjectDir(id)+"/packages.lock.json");
             Need(Hash(lockPath)==Value(candidate,"lockHashes",id),"Lock identity "+id);
             var dependencies=Read(lockPath)["dependencies"]!.AsObject();
