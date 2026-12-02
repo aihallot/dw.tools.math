@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS574",
+  "title": "Independently authenticate retained modernized package candidate identities",
+  "state": "prepared",
+  "commitMessage": "test: verify retained modernized package identities",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate exact retained RS573 package, source and dependency identities without rebuilding.",
+    "value": "Verify source and transformed projects, lock closure, restored dependency DLLs, archive metadata and producer identity with eight negative controls.",
+    "debtChanges": [
+      "Historical shared-feed preservation is a receipt observation; no serialized per-archive shared snapshot. Candidate-only scope, not publication or package-consumer AOT qualification."
+    ],
+    "nextAction": "Qualify scoped public compatibility and Discovery against current and candidate identities.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-package-evidence-rs573.json",
+    "docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs574-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs574-retained-package-identities",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-modernized-package-candidates"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
