@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-aot-analyzer-observation"]){CheckAotAnalyzerObservation();return;}
 if (args is ["--check-aot-codecs-random-observation"]){CheckAotCodecsRandomObservation();return;}
 if (args is ["--check-aot-ir-observation"]){CheckAotIrObservation();return;}
 if (args is ["--check-source-generated-json"]){CheckSourceGeneratedJson();return;}
@@ -5246,4 +5247,165 @@ static void CheckAotCodecsRandomObservation()
     foreach(var item in summaries)
         Console.WriteLine("MATH-RS565-MODE|mode="+item.Mode+"|stage="+item.Stage+"|outcome="+item.Outcome+"|diagnostics="+item.Codes+"|PASS");
     Console.WriteLine("MATH-RS565-RETAINED-AOT-CODECS-RANDOM|rid=win-x64|modes=3|managedOracle=true|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckAotAnalyzerObservation()
+{
+    const string root="build/artifacts/m12-aot-analyzers-b32b18f1d2a6";
+    const string reportHash="6b49079b1b7f27f6a125952c597762bda9bed37993d3530c82d5c8069e5947a1";
+    const string receiptPath=".aura/workflow/reports/RS567/attempt-001.json";
+    const string validationId="math-rs567-aot-analyzers";
+    var ledger=Read("docs/engineering/m12-aot-analyzer-evidence-rs567.json");
+    Need(I(ledger,"schemaVersion")==1 &&
+        S(ledger,"sourceResultCommit")=="26c2a7c6f36a72190b384e1ba680a5f9e38dc7a4" &&
+        S(ledger,"reportPath")==receiptPath && S(ledger,"executor")=="0.1.82" &&
+        S(ledger,"validationId")==validationId && S(ledger,"workspace")==root &&
+        S(ledger,"reportSha256")==reportHash && I(ledger,"reportBytes")==16403,"Pinned observation ledger.");
+    CheckReceipt(ledger,"RS567","MATH-RS567-",1,0,0);
+    var receipt=Read(receiptPath);
+    Need(!B(receipt,"correctionMode") && receipt["correctionSourceAttempt"] is null &&
+        I(receipt["priorInvocationFailures"]!,"count")==0 &&
+        S(receipt["git"]!,"commitMessage")=="test: observe isolated AOT trimming analyzer diagnostics",
+        "Exact receipt disposition.");
+    var validation=Arr(receipt,"validations").Single(x=>S(x,"Id")==validationId);
+    Need(S(validation,"FileName")=="dotnet" &&
+        Arr(validation,"Arguments").Select(x=>x.GetValue<string>()).SequenceEqual(
+            new[]{"run","--file","docs/engineering/ProbeM12AotAnalyzers.cs","--","--check"},StringComparer.Ordinal),
+        "Durable probe command.");
+    var proof=Read(".workflow/runs/RS567/preparation-proof.json");
+    Need(S(proof,"runId")=="RS567" && B(proof,"payloadCompiled") &&
+        I(proof,"rehearsedValidationCount")==10,"Preparation proof.");
+    var bytes=File.ReadAllBytes(Under(root,"observation.json"));
+    void CheckDigest(byte[] candidate)=>Need(candidate.Length==16403 && Digest(candidate)==reportHash,"Observation digest.");
+    CheckDigest(bytes);
+    var report=Read(Under(root,"observation.json"));
+    string[] names=["dw.quantities","dw.tools.math.ir","dw.tools.math.codecs","dw.tools.math.statistics"];
+    var expectedInputs=new[]{"global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"}
+        .Concat(names.SelectMany(name=>Directory.GetFiles("src/projects/"+name,"*",SearchOption.TopDirectoryOnly)
+            .Where(path=>path.EndsWith(".cs",StringComparison.Ordinal)||path.EndsWith(".csproj",StringComparison.Ordinal)||
+                Path.GetFileName(path)=="packages.lock.json").Select(path=>path.Replace('\\','/'))))
+        .ToHashSet(StringComparer.Ordinal);
+    var expectedLocks=names.Select(name=>"src/projects/"+name+"/packages.lock.json").ToHashSet(StringComparer.Ordinal);
+    Need(expectedInputs.Count==46 && expectedInputs.Where(x=>x.EndsWith("/packages.lock.json",StringComparison.Ordinal))
+        .ToHashSet(StringComparer.Ordinal).SetEquals(expectedLocks),"Pinned input count and lock roster.");
+    void CheckScope(JsonNode candidate)
+    {
+        Need(I(candidate,"schemaVersion")==1 && S(candidate,"sdk")=="11.0.100" && S(candidate,"rid")=="win-x64" &&
+            !B(candidate,"productionChanged") && !B(candidate,"publication"),"SDK, host and observation scope.");
+        var inputs=candidate["inputs"]!.AsObject();
+        Need(inputs.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedInputs),"Complete source input roster.");
+        foreach(var (path,digest) in inputs)
+        {
+            Need(Hash(Under(".",path))==digest!.GetValue<string>(),"Current source identity "+path);
+            var copy=Under(root,path);
+            Need(File.Exists(copy),"Retained source input "+path);
+            if(!expectedLocks.Contains(path))
+                Need(Hash(copy)==digest.GetValue<string>(),"Retained source identity "+path);
+        }
+    }
+    CheckScope(report);
+    string[] flags=["-p:EnableTrimAnalyzer=true","-p:EnableAotAnalyzer=true","-p:EnableSingleFileAnalyzer=true",
+        "-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror"];
+    string[] Expected(string name,string stage)
+    {
+        var path="src/projects/"+name+"/"+name+".csproj";
+        string[] command=stage switch
+        {
+            "restore"=>["restore",path,"--configfile","NuGet.config","--use-lock-file"],
+            "locked"=>["restore",path,"--configfile","NuGet.config","--locked-mode"],
+            "build"=>["build",path,"-c","Release","--no-restore","--no-incremental"],
+            _=>throw new InvalidDataException("Unknown analyzer stage.")
+        };
+        return command.Concat(flags).ToArray();
+    }
+    string[] CheckResults(JsonNode candidate)
+    {
+        var commands=Arr(candidate,"commands");
+        Need(commands.Length==14,"Exact command count.");
+        string CheckCommand(int index,string[] expected)
+        {
+            var command=commands[index];
+            var logName="command-"+(index+1).ToString("000",System.Globalization.CultureInfo.InvariantCulture)+".txt";
+            Need(S(command,"executable")=="dotnet" &&
+                Arr(command,"arguments").Select(x=>x.GetValue<string>()).SequenceEqual(expected,StringComparer.Ordinal) &&
+                I(command,"exit")==0 && S(command,"log")==logName,"Exact command and successful exit "+index);
+            var log=Under(root,logName);
+            Need(new FileInfo(log).Length is >0 and <=8388608 && Hash(log)==S(command,"sha256"),"Command log identity "+logName);
+            return File.ReadAllText(log);
+        }
+        Need(CheckCommand(0,["--version"]).Trim()=="11.0.100","SDK log.");
+        Need(!string.IsNullOrWhiteSpace(CheckCommand(1,["--info"])),"Host log.");
+        var results=Arr(candidate,"results");
+        Need(results.Length==names.Length,"Exact result roster.");
+        var projected=new List<string>();
+        for(int i=0;i<names.Length;i++)
+        {
+            var name=names[i];
+            var result=results[i];
+            Need(S(result,"name")==name && S(result,"stage")=="build" && I(result,"exit")==0,"Completed build "+name);
+            CheckCommand(2+3*i,Expected(name,"restore"));
+            CheckCommand(3+3*i,Expected(name,"locked"));
+            var output=CheckCommand(4+3*i,Expected(name,"build"));
+            var codes=Regex.Matches(output,@"\b(?:IL|NU|MSB|NETSDK|CS)\d{4,5}\b")
+                .Select(x=>x.Value).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+            Need(codes.SequenceEqual(Arr(result,"diagnostics").Select(x=>x.GetValue<string>()),StringComparer.Ordinal) &&
+                codes.Length==0,"Independently reconstructed diagnostic codes "+name);
+            projected.Add("MATH-RS567-ANALYZER|assembly="+name+"|exit=0|codes=none|OBSERVED");
+        }
+        projected.Add("MATH-RS567-AOT-ANALYZER-OBSERVATION|workspace="+root+"|reportSha256="+reportHash+
+            "|reportBytes=16403|rid=win-x64|projects=4|productionChanged=false|publication=false|PASS");
+        Need(projected.SequenceEqual(Arr(ledger,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),
+            "Reconstructed durable marker projection.");
+        return projected.ToArray();
+    }
+    int CheckLocks(JsonNode candidate)
+    {
+        var results=Arr(candidate,"results");
+        Need(results.Length==names.Length,"Lock result roster.");
+        int count=0;
+        for(int i=0;i<names.Length;i++)
+        {
+            var result=results[i];
+            Need(S(result,"name")==names[i],"Lock result identity.");
+            var locks=result["lockHashes"]!.AsObject();
+            Need(locks.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(expectedLocks),"Exact lock digest roster.");
+            var retained=Under(root,"retained-locks/"+names[i]);
+            Need(Directory.GetFiles(retained,"*",SearchOption.AllDirectories)
+                .Select(x=>Path.GetRelativePath(retained,x).Replace('\\','/')).ToHashSet(StringComparer.Ordinal)
+                .SetEquals(expectedLocks),"Exact retained lock file roster "+names[i]);
+            foreach(var (path,digest) in locks)
+            {
+                Need(Hash(Under(retained,path))==digest!.GetValue<string>(),"Retained lock identity "+names[i]+"/"+path);
+                count++;
+            }
+        }
+        Need(count==16,"Retained lock count.");
+        return count;
+    }
+    var projected=CheckResults(report);
+    int lockCount=CheckLocks(report);
+    var altered=(byte[])bytes.Clone();altered[0]^=1;
+    Reject(()=>CheckDigest(altered),"altered-report-digest","MATH-RS568");
+    var wrong=report.DeepClone();wrong["rid"]="linux-x64";
+    Reject(()=>CheckScope(wrong),"substituted-rid","MATH-RS568");
+    wrong=report.DeepClone();wrong["inputs"]!.AsObject().Remove("global.json");
+    Reject(()=>CheckScope(wrong),"missing-source-input","MATH-RS568");
+    wrong=report.DeepClone();wrong["commands"]![4]!["arguments"]!.AsArray().RemoveAt(6);
+    Reject(()=>CheckResults(wrong),"missing-analyzer-flag","MATH-RS568");
+    wrong=report.DeepClone();wrong["commands"]![3]!["arguments"]![4]="--use-lock-file";
+    Reject(()=>CheckResults(wrong),"unlocked-restore","MATH-RS568");
+    wrong=report.DeepClone();wrong["commands"]![4]!["sha256"]=new string('0',64);
+    Reject(()=>CheckResults(wrong),"altered-log-digest","MATH-RS568");
+    wrong=report.DeepClone();wrong["results"]![0]!["diagnostics"]!.AsArray().Add("IL2026");
+    Reject(()=>CheckResults(wrong),"altered-diagnostic-projection","MATH-RS568");
+    wrong=report.DeepClone();wrong["results"]![0]!["exit"]=1;
+    Reject(()=>CheckResults(wrong),"altered-build-disposition","MATH-RS568");
+    wrong=report.DeepClone();wrong["results"]![0]!["lockHashes"]![expectedLocks.Order(StringComparer.Ordinal).First()]=new string('0',64);
+    Reject(()=>CheckLocks(wrong),"altered-lock-digest","MATH-RS568");
+    wrong=report.DeepClone();wrong["results"]![0]!["lockHashes"]!.AsObject().Remove(expectedLocks.Order(StringComparer.Ordinal).First());
+    Reject(()=>CheckLocks(wrong),"missing-lock-entry","MATH-RS568");
+    foreach(var marker in projected.Take(names.Length))
+        Console.WriteLine(marker.Replace("MATH-RS567-","MATH-RS568-",StringComparison.Ordinal).Replace("|OBSERVED","|PASS",StringComparison.Ordinal));
+    Console.WriteLine("MATH-RS568-LOCKS|files="+lockCount+"|perProject=true|PASS");
+    Console.WriteLine("MATH-RS568-RETAINED-AOT-ANALYZERS|rid=win-x64|projects=4|inputs=46|commands=14|negativeControls=10|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
 }
