@@ -59,6 +59,71 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-api-introspection-red-reconciliation"])
+{
+    const string pin594="51edbadbd2f024e7c6d47e74171e084d1e28c8b0";
+    const string receipt594=".aura/workflow/reports/RS593/attempt-001.json";
+    var report594=Read(receipt594);
+    Exact(AtBaseline(pin594,receipt594),report594,"Immutable RED closure receipt.");
+    Need(S(report594,"runId")=="RS593" && S(report594,"outcome")=="succeeded" &&
+        (int?)report594["attempt"]==1 && S(report594["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report594["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report594["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report594["boundaryViolations"]!.AsArray().Count==0,"RED closure lineage.");
+    var transition594=Objects(report594["progress"]!,"transitions").Single();
+    Need(S(transition594,"id")=="M13-W01-C02-T1-R" && S(transition594,"beforeState")=="in-progress" &&
+        S(transition594,"afterState")=="done" && (bool?)transition594["completed"]==true,"Only delivered native RED closure.");
+    Need(Objects(report594["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs593-m13-api-introspection-red-closure")==1 &&
+        (bool?)Read(".workflow/runs/RS593/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS593/preparation-proof.json")["rehearsedValidationCount"]==10,"RED closure preparation proof.");
+    var ledger594=Read("docs/engineering/m13-metadata-red-frontier-rs593.json");
+    Exact(AtBaseline(pin594,"docs/engineering/m13-metadata-red-frontier-rs593.json"),ledger594,"Immutable RED ledger.");
+    Need(Objects(ledger594,"receipts").Count()==3 && Objects(ledger594,"gaps").Count()==9 &&
+        (bool?)ledger594["completeInventory"]==false && (bool?)ledger594["sourceBinaryRosterRefreshed"]==false &&
+        S(ledger594["package"]!,"ownerCommit")=="e29a024f31aa273d0f15daa656f801ccbc5b6ecb" &&
+        S(ledger594,"greenDisposition")=="not-ready-until-admissible-shared-route" &&
+        S(ledger594,"requestDisposition")=="ready-for-owner-after-durable-rs593; not-transmitted" &&
+        (bool?)ledger594["publication"]==false,"Retained bounded disposition.");
+    var expected594=AtBaseline(pin594,"docs/planning/backlog.json");
+    Need(S(expected594,"plan_version")=="0.1.301","Canonical baseline.");
+    var canonical594=Canonical(expected594).ToArray();
+    var c2594=canonical594.Single(x=>S(x,"id")=="M13-W01-C02");
+    var red594=canonical594.Single(x=>S(x,"id")=="M13-W01-C02-T1-R");
+    Need(S(c2594,"status")=="in_progress" && S(red594,"status")=="in_progress" &&
+        red594["evidence"]!.AsArray().Count==0 &&
+        S(canonical594.Single(x=>S(x,"id")=="M13-W01-C02-T1-G"),"status")=="planned" &&
+        S(canonical594.Single(x=>S(x,"id")=="M13-W01-C02-T1-V"),"status")=="planned","Canonical RED frontier.");
+    red594["status"]="done";
+    red594["evidence"]!.AsArray().Add(JsonValue.Create(receipt594));
+    foreach(var path594 in new[]{"docs/planning/decisions/m13-api-introspection-red-reconciliation-rs594.md",receipt594})
+    {
+        Need(File.Exists(path594) && !Objects(c2594,"files").Any(x=>x.GetValue<string>()==path594),"New reconciliation material "+path594);
+        c2594["files"]!.AsArray().Add(JsonValue.Create(path594));
+    }
+    const string command594="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-reconciliation";
+    Need(!Objects(c2594,"commands").Any(x=>x.GetValue<string>()==command594),"New reconciliation command.");
+    c2594["commands"]!.AsArray().Add(JsonValue.Create(command594));
+    c2594["readiness"]="RS593 durably completed native bounded RED; RS594 reconciles canonical RED and the ready_for_owner MATH-XR-008 handoff. GREEN and VERIFY remain not-ready pending an owner-attested or independently qualified equivalent shared metadata-only route. No external acceptance, full inventory or downstream Discovery admission.";
+    expected594["plan_version"]="0.1.302";
+    Exact(expected594,Read("docs/planning/backlog.json"),"Only canonical delivered RED reconciliation.");
+    var native594=AtBaseline(pin594,".aura/workflow/plan/project.json");
+    Exact(native594,Read(".aura/workflow/plan/project.json"),"No native lifecycle changes.");
+    var nodes594=Objects(native594,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes594.Single(x=>S(x,"id")=="M13-W01-C02-T1-R"),"state")=="done" &&
+        S(nodes594.Single(x=>S(x,"id")=="M13-W01-C02-T1-G"),"state")=="not-ready" &&
+        S(nodes594.Single(x=>S(x,"id")=="M13-W01-C02-T1-V"),"state")=="not-ready","Native external gate remains.");
+    foreach(var path594 in new[]{"docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md","docs/coordination/requests/MATH-XR-008-current-provider-red-evidence-rs593.md","docs/planning/decisions/m13-api-introspection-red-closure-rs593.md","docs/engineering/m13-metadata-red-frontier-rs593.json","docs/engineering/ProbeM12NuGetMetadataProvider.cs","docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/engineering/m12-inventory-frontier-rs443.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json"})
+        Need(AtBaselineText(pin594,path594).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path594).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path594);
+    var indexBefore594=AtBaselineText(pin594,"docs/coordination/requests/README.md").Replace("\r\n","\n",StringComparison.Ordinal);
+    var indexExpected594=indexBefore594.Replace("  - [Current-provider RED evidence and owner handoff](MATH-XR-008-current-provider-red-evidence-rs593.md) (ready for owner after durable RS593; not transmitted)","  - [Current-provider RED evidence and owner handoff](MATH-XR-008-current-provider-red-evidence-rs593.md) (ready_for_owner; RS593 delivered; not transmitted; [receipt](../../../.aura/workflow/reports/RS593/attempt-001.json))",StringComparison.Ordinal);
+    Need(indexBefore594!=indexExpected594 && indexExpected594==File.ReadAllText("docs/coordination/requests/README.md").Replace("\r\n","\n",StringComparison.Ordinal),"Only delivered owner readiness in handoff index.");
+    var doc594=File.ReadAllText("docs/planning/decisions/m13-api-introspection-red-reconciliation-rs594.md");
+    foreach(var marker594 in new[]{"51edbadbd2f024e7c6d47e74171e084d1e28c8b0","e29a024f31aa273d0f15daa656f801ccbc5b6ecb","ready_for_owner","No transmission, acknowledgement, acceptance, implementation or release is inferred.","native GREEN and VERIFY remain not-ready"})
+        Need(doc594.Contains(marker594,StringComparison.Ordinal),"Explicit external gate "+marker594);
+    Console.WriteLine("MATH-RS594-RED-RECONCILIATION|nativeRed=done|canonicalRed=done|green=not-ready|ownerRequest=ready-for-owner|transmitted=false|fullInventory=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-introspection-red-closure"])
 {
     const string pin593="deaa9c6acd2850db4add6f36136e5e37b99f0d28";

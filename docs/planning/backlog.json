@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.301",
+  "plan_version": "0.1.302",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12337,14 +12337,17 @@
         "docs/planning/decisions/m13-api-introspection-red-signature-forwarder-rs592.md",
         ".aura/workflow/reports/RS590/attempt-001.json",
         ".aura/workflow/reports/RS591/attempt-001.json",
-        ".aura/workflow/reports/RS592/attempt-001.json"
+        ".aura/workflow/reports/RS592/attempt-001.json",
+        "docs/planning/decisions/m13-api-introspection-red-reconciliation-rs594.md",
+        ".aura/workflow/reports/RS593/attempt-001.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
         "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-provider",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-closure",
         "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-extended-provider",
-        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-signature-provider"
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-signature-provider",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-reconciliation"
       ],
       "evidence": [],
       "tasks": [
@@ -12360,8 +12363,10 @@
               "id": "M13-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS593/attempt-001.json"
+              ]
             },
             {
               "id": "M13-W01-C02-T1-G",
@@ -12380,7 +12385,7 @@
           ]
         }
       ],
-      "readiness": "RS590-RS592 delivered independent bounded RED observations on the exact current private provider. RS593 targets native RED completion and a ready-for-owner MATH-XR-008 evidence supplement; GREEN and VERIFY remain not-ready pending an admissible shared metadata-only route. Canonical RED closure awaits durable delivery.",
+      "readiness": "RS593 durably completed native bounded RED; RS594 reconciles canonical RED and the ready_for_owner MATH-XR-008 handoff. GREEN and VERIFY remain not-ready pending an owner-attested or independently qualified equivalent shared metadata-only route. No external acceptance, full inventory or downstream Discovery admission.",
       "refinement": "Preserve the accepted C02 full-accounting contract and historical RS438-RS443 evidence. The exact current provider exposes bounded public-only declaration and signature data but lacks event declarations, generic constraints, protected surface, unambiguous nested type identity, base/interface/override relationships, optional defaults, nullable annotations, out direction and forwarders. Reuse shared metadata inspection; no competing parser. Seek an owner-attested additive or equivalent qualified metadata-only route before GREEN; independently qualify the exact binary and refresh the full source/assembly roster before downstream Discovery admission. No transmission, migration or publication inferred."
     },
     {
