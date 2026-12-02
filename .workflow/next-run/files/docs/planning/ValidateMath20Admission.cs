@@ -59,6 +59,59 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-decision-activation"])
+{
+    const string pin588="9a97bfc1d692f24136fd238bb5d90cc454cc8297";
+    const string receipt588=".aura/workflow/reports/RS587/attempt-001.json";
+    var report588=Read(receipt588);
+    Exact(AtBaseline(pin588,receipt588),report588,"Immutable Observation closure receipt.");
+    Need(S(report588,"runId")=="RS587" && S(report588,"outcome")=="succeeded" &&
+        (int?)report588["attempt"]==1 && S(report588["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report588["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report588["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report588["boundaryViolations"]!.AsArray().Count==0,"Observation closure lineage.");
+    var transitions588=Objects(report588["progress"]!,"transitions").ToArray();
+    Need(transitions588.Length==2 &&
+        transitions588.Count(x=>S(x,"id")=="M13-W01-C01-T1-B" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true)==1 &&
+        transitions588.Count(x=>S(x,"id")=="M13-W01-C01-T1-C" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false)==1,"Delivered Observation closure and Decision readiness.");
+    Need(Objects(report588["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs587-m13-discovery-observation-closure")==1 &&
+        (bool?)Read(".workflow/runs/RS587/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS587/preparation-proof.json")["rehearsedValidationCount"]==10,"Observation closure proof.");
+    var expected588=AtBaseline(pin588,"docs/planning/backlog.json");
+    Need(S(expected588,"plan_version")=="0.1.297","Canonical baseline.");
+    var canonical588=Canonical(expected588).ToArray();
+    var observation588=canonical588.Single(x=>S(x,"id")=="M13-W01-C01-T1-B");
+    var decision588=canonical588.Single(x=>S(x,"id")=="M13-W01-C01-T1-C");
+    Need(S(observation588,"status")=="in_progress" && observation588["evidence"]!.AsArray().Count==0 && S(decision588,"status")=="planned","Canonical baseline.");
+    observation588["status"]="done";
+    observation588["evidence"]!.AsArray().Add(JsonValue.Create(receipt588));
+    decision588["status"]="in_progress";
+    var chunk588=canonical588.Single(x=>S(x,"id")=="M13-W01-C01");
+    chunk588["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-discovery-decision-activation-rs588.md"));
+    chunk588["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-decision-activation"));
+    chunk588["readiness"]="RS587 durably completed native Observation and readied Decision. RS588 reconciles canonical Observation and activates Decision. Preserve frozen protocol and bounded source evidence; current package migration and host alignment remain unqualified.";
+    expected588["plan_version"]="0.1.298";
+    Exact(expected588,Read("docs/planning/backlog.json"),"Only canonical Observation reconciliation and Decision activation.");
+    var native588=AtBaseline(pin588,".aura/workflow/plan/project.json");
+    var nodes588=Objects(native588,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes588.Single(x=>S(x,"id")=="M13-W01-C01-T1-A"),"state")=="done" &&
+        S(nodes588.Single(x=>S(x,"id")=="M13-W01-C01-T1-B"),"state")=="done","Native Question and Observation complete.");
+    var nativeDecision588=nodes588.Single(x=>S(x,"id")=="M13-W01-C01-T1-C");
+    Need(S(nativeDecision588,"state")=="ready","Decision baseline.");
+    nativeDecision588["state"]="in-progress";
+    Exact(native588,Read(".aura/workflow/plan/project.json"),"Only native Decision activation.");
+    foreach(var source588 in Objects(Read("docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json"),"sourceFiles"))
+    {
+        var path588=S(source588,"path");
+        Need(AtBaselineText(pin588,path588).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path588).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged source "+path588);
+    }
+    foreach(var path588 in new[]{"docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs","docs/discovery/qualification/m13-discovery-authority-observation-rs586.json","docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json","docs/planning/decisions/m13-discovery-observation-closure-rs587.md"})
+        Need(AtBaselineText(pin588,path588).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path588).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged observation authority "+path588);
+    Need(File.Exists("docs/planning/decisions/m13-discovery-decision-activation-rs588.md"),"Decision activation document.");
+    Console.WriteLine("MATH-RS588-DECISION-ACTIVATION|observation=done|decision=in-progress|host=unknown|migration=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-observation-closure"])
 {
     const string pin587="3701f77c6a7abeed75fde0994c6e3a689b7d5267";
