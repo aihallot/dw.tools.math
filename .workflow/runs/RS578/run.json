@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS578",
+  "title": "Independently verify retained modernized full and fragile regression evidence",
+  "state": "prepared",
+  "commitMessage": "test: verify retained modernized regression evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-V"
+  ],
+  "contribution": {
+    "summary": "Authenticate retained full and fragile regression evidence against durable receipts.",
+    "value": "Verify 24 assembly identities, 15 TRX files, historical floors and five negative controls without replay.",
+    "debtChanges": [
+      "RS571 logs and protected-input hashes were not individually serialized; retain that limitation.",
+      "Final bounded acceptance synthesis remains pending."
+    ],
+    "nextAction": "Consolidate final C04 acceptance and close VERIFY.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+    "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs578-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs578-retained-regression",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-modernized-final-regression"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
