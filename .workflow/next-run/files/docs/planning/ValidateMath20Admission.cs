@@ -59,6 +59,71 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-ir-red-baseline"])
+{
+    const string pin562="e929627b0b8af9d1ef8a1a96b10ccdfa9e948594";
+    const string receipt562=".aura/workflow/reports/RS561/attempt-001.json";
+    var report562=Read(receipt562);
+    Exact(AtBaseline(pin562,receipt562),report562,"Immutable RS561 receipt.");
+    Need(S(report562,"runId")=="RS561" && S(report562,"outcome")=="succeeded" &&
+        (int?)report562["attempt"]==1 && S(report562["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report562["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report562["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (bool?)report562["correctionMode"]==false && report562["boundaryViolations"]!.AsArray().Count==0 &&
+        Objects(report562["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs561-m12-aot-trimming-red-readiness") &&
+        (bool?)Read(".workflow/runs/RS561/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS561/preparation-proof.json")["rehearsedValidationCount"]==10,"RS561 lineage.");
+    string[] ids562=["M12-W02-C04","M12-W02-C04-T1","M12-W02-C04-T1-R"];
+    var transitions562=Objects(report562["progress"]!,"transitions").ToArray();
+    Need(transitions562.Length==3 && transitions562.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(ids562) &&
+        transitions562.All(x=>S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered C04 RED readiness.");
+    var expected562=AtBaseline(pin562,"docs/planning/backlog.json");
+    Need(S(expected562,"plan_version")=="0.1.284","Canonical baseline.");
+    var nodes562=Canonical(expected562).ToArray();
+    foreach(var id562 in ids562)
+    {
+        var node562=nodes562.Single(x=>S(x,"id")==id562);
+        Need(S(node562,"status")=="planned" && node562["evidence"]!.AsArray().Count==0,"Canonical activation baseline "+id562);
+        node562["status"]="in_progress";
+    }
+    Need(S(nodes562.Single(x=>S(x,"id")=="M12-W02-C03"),"status")=="done","Previous C03 closure.");
+    var chunk562=nodes562.Single(x=>S(x,"id")=="M12-W02-C04");
+    foreach(var path562 in new[]{"docs/planning/decisions/m12-aot-ir-red-baseline-rs562.md","docs/engineering/fixtures/M12AotIrConsumer.cs","docs/engineering/ProbeM12AotIrConsumer.cs"})
+    {
+        Need(File.Exists(path562) && !Objects(chunk562,"files").Any(x=>x.GetValue<string>()==path562),"Baseline material "+path562);
+        chunk562["files"]!.AsArray().Add(JsonValue.Create(path562));
+    }
+    Need(chunk562["commands"]!.AsArray().Count==0,"Initial baseline command.");
+    chunk562["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check"));
+    chunk562["readiness"]="C04 RED in progress. RS562 observes the actual host toolchain and a bounded Quantities/IR source consumer in managed, trimmed and Native AOT modes. Independent evidence review and further Codecs/random coverage remain separate.";
+    chunk562["refinement"]="Reuse five historical canonical byte/hash goldens and one typed refusal with exact rational normalization. Require managed success, retain distinct restore, publish and execution failures for trimmed and Native AOT modes, pin command logs and output identities, and maintain locked audited restore. No production annotations, timing, cross-platform or package-wide compatibility claim.";
+    expected562["plan_version"]="0.1.285";
+    Exact(expected562,Read("docs/planning/backlog.json"),"Canonical RED activation and baseline only.");
+    var native562=AtBaseline(pin562,".aura/workflow/plan/project.json");
+    var n562=Objects(native562,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id562 in ids562)
+    {
+        var node562=n562.Single(x=>S(x,"id")==id562);
+        Need(S(node562,"state")=="ready","Native RED baseline "+id562);
+        node562["state"]="in-progress";
+    }
+    Exact(native562,Read(".aura/workflow/plan/project.json"),"Only native RED activation.");
+    foreach(var path562 in new[]{"src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs","src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs","src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.ir/packages.lock.json",
+        "src/projects/dw.quantities/ExactRational.cs","src/projects/dw.quantities/dw.quantities.csproj","src/projects/dw.quantities/packages.lock.json",
+        "docs/engineering/m12-ir-canonical-protocol-rs530.json","docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md",
+        "global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin562,path562).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path562).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged baseline input "+path562);
+    foreach(var path562 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json",
+        "docs/discovery/agent-surface-candidates.json"})
+        Exact(AtBaseline(pin562,path562),Read(path562),"Unchanged Discovery authority "+path562);
+    var recipe562=Read("docs/engineering/m12-ir-canonical-protocol-rs530.json");
+    Need(Objects(recipe562,"goldens").Count(x=>(bool?)x["historical"]==true)==5,"Historical oracle roster.");
+    Console.WriteLine("MATH-RS562-AOT-IR-RED-ACTIVATION|nativeC04Red=in-progress|goldens=5|modes=3|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-trimming-red-readiness"])
 {
     const string pin561="41f746577f0e36477f6f31f3c6f2f752d15121de";
