@@ -1,0 +1,9 @@
+# M12 C04 GREEN — retained solution and candidate compatibility (RS575)
+
+RS574 succeeded on allocated attempt 002, after one failed attempt (XML comparison); preserve the correction history. Verify the retained RS571 solution DLLs and RS573 candidate producer DLLs against their durable identities, with the candidate archive hashes and RS574 packed-DLL equivalence. Compare all 13 assemblies in separate collectible load contexts using the existing Surface reflection convention. Require exact surface equality and the historical five scoped fingerprints from RS492, RS527 and RS559 (Quantities, Statistics, Numerics, IR and Codecs). Record current solution/candidate parity for the other eight; do not infer historical parity where no such historical fingerprint is admitted.
+
+Reuse the four admitted Discovery capability fingerprints, canonical/bundled parity, deferred numerical roster and zero BrokerReady policy. Run the five established Discovery structural validators and three in-memory negative controls. This is scoped reflection comparison, not complete public API or ABI accounting, package-consumer AOT qualification or all-platform support. No rebuild or package publication; the retained solution outputs must still match RS571. GREEN remains in progress.
+
+## Preselection correction
+
+[Durable refusal evidence](https://github.com/aihallot/dw.tools.math/commit/74c821c4679c6834ba837ecaba0604a878a9a3d1) records that the typed prior-success operation defaulted expectedCorrectionSourceAttempt to null. RS574 attempt 002 explicitly derives from attempt 001; the committed request already pinned that value. Align the payload with the exact receipt and request by passing expectedCorrectionSourceAttempt: 1. No attempt was allocated and no product mutation occurred. All compatibility checks, lineage requirements and mutation boundaries remain unchanged.
