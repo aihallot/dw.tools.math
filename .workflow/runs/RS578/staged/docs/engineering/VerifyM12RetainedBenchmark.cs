@@ -5940,7 +5940,10 @@ static void CheckModernizedFinalRegression()
         ["tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj"]=370
     };
     var old=Read(".aura/workflow/reports/RS419/attempt-001.json");
-    Need(S(old,"outcome")=="succeeded"&&S(old["executor"]!,"toolVersion")=="0.1.82","Historical regression receipt.");
+    Need(S(old,"runId")=="RS419"&&I(old,"attempt")==1&&S(old,"outcome")=="succeeded"&&
+        S(old["executor"]!,"toolVersion")=="0.1.81"&&S(old["git"]!,"commitMessage")=="test: qualify M10 post-cutover solution regression"&&
+        Arr(old,"validations").Count(x=>S(x,"Id")=="math-rs419-full-regression-after-fragile"&&I(x,"ExitCode")==0)==1,
+        "Historical regression receipt.");
     var oldRows=Arr(old,"validations").SelectMany(x=>S(x,"StandardOutput").Split('\n'))
         .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS419-FULL-PROJECT|",StringComparison.Ordinal)).Select(Fields).ToArray();
     Need(oldRows.Length==11&&oldRows.All(x=>expectedFloors.TryGetValue(x["project"],out var n)&&
