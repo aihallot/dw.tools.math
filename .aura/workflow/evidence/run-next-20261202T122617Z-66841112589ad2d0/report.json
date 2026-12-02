@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS574",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS574.json",
+  "startedAtUtc": "2026-12-02T12:26:58.9907819\u002B00:00",
+  "completedAtUtc": "2026-12-02T12:27:06.8824563\u002B00:00",
+  "durationMilliseconds": 7891,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-package-evidence-rs573.json",
+    "docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-package-evidence-rs573.json",
+    "docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS574/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-0ca04515c766441aa95afb78f4d1c75f\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 463,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS573/attempt-001.json run=RS573 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-G state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-V state=not-ready\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=453926\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m12-modernized-package-evidence-rs573.json bytes=5547\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md bytes=1161\r\n[payload] OK operations=9 changed=3 no-change=0 verified=6 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 1091,
+      "StandardOutputSha256": "9d4ffdbe719096237f47f226ebb7cb1ca70a74237a5871cd846593c9dc32ec19",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS574/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS574/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs574-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs574-retained-package-identities",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-modernized-package-candidates"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": -532462766,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 7158,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=false stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=-532462766 workflowExitCode=-532462766 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=7158\r\n",
+      "StandardError": "Unhandled exception. System.IO.InvalidDataException: M12 retained verification: Exact isolated project transformation dw.quantities\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Need|0_25(Boolean condition, String label)\r\n   at Program.\u003C\u003Ec__DisplayClass0_112.\u003C\u003CMain\u003E$\u003Eg__CheckProjectsAndLocks|941(JsonNode candidate)\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__CheckModernizedPackageCandidates|0_69()\r\n   at Program.\u003CMain\u003E$(String[] args)\r\n",
+      "StandardOutputOriginalBytes": 362,
+      "StandardOutputSha256": "f2fd7b2ccecd1c87f63fb2a92520cd126170a059c8da9d46bb79a351196cb2fd",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 404,
+      "StandardErrorSha256": "86ffb99d6d2c1960d1a6ae1bd66a9f16f13d090ebff31191e84aeaa4774b537f",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261202T122617Z-66841112589ad2d0",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "4ee37da7a141ca4328b79606a7db21ea86151985",
+  "invocationStartedAtUtc": "2026-12-02T12:26:17.7021432\u002B00:00",
+  "invocationDurationMilliseconds": 49180,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs574-retained-package-identities",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS574/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs574/run-next-20261202T122617Z-66841112589ad2d0"
+}
