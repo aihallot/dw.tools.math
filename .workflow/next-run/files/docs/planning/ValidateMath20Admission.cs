@@ -59,6 +59,57 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-observation-activation"])
+{
+    const string pin585="5277eb0c75a22892a8181c995db2a8dd900396c0";
+    const string receipt585=".aura/workflow/reports/RS584/attempt-001.json";
+    var report585=Read(receipt585);
+    Exact(AtBaseline(pin585,receipt585),report585,"Immutable Question closure receipt.");
+    Need(S(report585,"runId")=="RS584" && S(report585,"outcome")=="succeeded" &&
+        (int?)report585["attempt"]==1 && S(report585["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report585["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report585["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report585["boundaryViolations"]!.AsArray().Count==0,"Question closure lineage.");
+    var transitions585=Objects(report585["progress"]!,"transitions").ToArray();
+    Need(transitions585.Length==2 &&
+        transitions585.Count(x=>S(x,"id")=="M13-W01-C01-T1-A" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true)==1 &&
+        transitions585.Count(x=>S(x,"id")=="M13-W01-C01-T1-B" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false)==1,"Delivered closure and readiness.");
+    Need(Objects(report585["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs584-m13-discovery-question-closure")==1 &&
+        (bool?)Read(".workflow/runs/RS584/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS584/preparation-proof.json")["rehearsedValidationCount"]==10,"Question closure proof.");
+    Exact(AtBaseline(pin585,"docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json"),Read("docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json"),"Immutable observation protocol.");
+    var expected585=AtBaseline(pin585,"docs/planning/backlog.json");
+    Need(S(expected585,"plan_version")=="0.1.295","Canonical baseline.");
+    var canonical585=Canonical(expected585).ToArray();
+    var question585=canonical585.Single(x=>S(x,"id")=="M13-W01-C01-T1-A");
+    var observation585=canonical585.Single(x=>S(x,"id")=="M13-W01-C01-T1-B");
+    Need(S(question585,"status")=="in_progress" && question585["evidence"]!.AsArray().Count==0 && S(observation585,"status")=="planned","Canonical baseline.");
+    question585["status"]="done";
+    question585["evidence"]!.AsArray().Add(JsonValue.Create(receipt585));
+    observation585["status"]="in_progress";
+    var chunk585=canonical585.Single(x=>S(x,"id")=="M13-W01-C01");
+    chunk585["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-discovery-observation-activation-rs585.md"));
+    chunk585["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-observation-activation"));
+    chunk585["readiness"]="RS584 durably completed native Question and readied Observation. RS585 reconciles Question and activates Observation using the pinned finite protocol. Decision remains not-ready; current upstream authority and compatibility remain to be observed.";
+    expected585["plan_version"]="0.1.296";
+    Exact(expected585,Read("docs/planning/backlog.json"),"Only Question reconciliation and Observation activation.");
+    var native585=AtBaseline(pin585,".aura/workflow/plan/project.json");
+    var nodes585=Objects(native585,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes585.Single(x=>S(x,"id")=="M13-W01-C01-T1-A"),"state")=="done","Native Question complete.");
+    var nativeObservation585=nodes585.Single(x=>S(x,"id")=="M13-W01-C01-T1-B");
+    Need(S(nativeObservation585,"state")=="ready","Observation baseline.");
+    nativeObservation585["state"]="in-progress";
+    Exact(native585,Read(".aura/workflow/plan/project.json"),"Only native Observation activation.");
+    foreach(var source585 in Objects(Read("docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json"),"sourceFiles"))
+    {
+        var path585=S(source585,"path");
+        Need(AtBaselineText(pin585,path585).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path585).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged source "+path585);
+    }
+    Need(File.Exists("docs/planning/decisions/m13-discovery-observation-activation-rs585.md"),"Activation document.");
+    Console.WriteLine("MATH-RS585-OBSERVATION-ACTIVATION|question=done|observation=in-progress|decision=not-ready|upstream=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-question-closure"])
 {
     const string pin584="df6564b53c845e3f108f8fd2efacb3be0d6e0afc";
