@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS586",
+  "title": "Independently verify bounded Discovery authority and historical compatibility evidence",
+  "state": "prepared",
+  "commitMessage": "test: observe pinned Discovery authority and compatibility evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Observe current neutral owner, frozen protocol identity and source-only bridge while verifying retained Math evidence.",
+    "value": "Reuse existing M8 identities; distinguish RS133 package refusals from current source and unresolved host alignment.",
+    "debtChanges": [
+      "No current package-consumer migration or host qualification; source bridge is not published-binary evidence.",
+      "Observation remains in progress pending delivered verification and bounded decision."
+    ],
+    "nextAction": "Consolidate verified observation, close Observation and ready Decision.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+    "docs/discovery/qualification/m13-discovery-authority-observation-rs586.json",
+    "docs/planning/decisions/m13-discovery-authority-observation-rs586.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs586-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs586-discovery-authority",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

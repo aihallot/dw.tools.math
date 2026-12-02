@@ -1,0 +1,13 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS585",1,"chore: reconcile Discovery question and activate observation","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-A","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-B","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-C","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.296"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/m13-discovery-authority-observation-rs586.json"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-discovery-authority-observation-rs586.md"));
+return p.Complete();

@@ -1,0 +1,13 @@
+# M13 C01 — source-pinned Discovery authority observation (RS586)
+
+## Observed ownership and contract
+
+At `e29a024f31aa273d0f15daa656f801ccbc5b6ecb`, `aihallot/dw.tools/dw.discovery` owns the neutral contract, bounded validation and read-only inspection. The owner boundary, project metadata, producer interoperability review and two relevant CLR comparison/inspection sources are captured as exact Git blob snapshots in [the observation ledger](../../discovery/qualification/m13-discovery-authority-observation-rs586.json). The current neutral and Decision (`26812981356d784ac6b2dbc1f1d68bd42079b540`) tree schema/fixture blob identities equal Math's original Decision pins (schema 2, protocol 1.0.0-draft.1). This is a source identity comparison, not a new binary consumer qualification.
+
+Neutral owns the shared contract and generic inspection; Math owns numerical semantics, selection, independent bindings and Math-generated outputs; Decision owns its producer semantics and legacy compatibility; the host owns runtime authorization, routing and effects. The accessible AURA repository at `39b49cd7bc8951eb7b254bd281337f749643fc55` contains legacy AURA projects, but the applicable current host contract was not established. Separate owner alignment remains unknown; no messages or sibling writes were made.
+
+## Package and source distinction
+
+The recorded published neutral archive is dw.discovery 20260.20261027.1001 (SHA-256 fff0cd1aa9cf81528030f52de012e1aac1fa7a1b98da11b764096bf926f433ec), CLR 1.0.0.0. RS133 had four successful direct calls, four neutral refusals (one sidecar-method-unresolved and three unsupported-signature), and preserved direct fallback. The upstream review preserves that result. The current source contains a public read-only DiscoveryLegacyComparison bridge with documentary-only outcomes and an inspector restricted to supplied loaded Type metadata. The newer source is not proof that the published archive contains the bridge, or that Math's current net11 consumer or full metadata introspection is qualified. Do not equate historical and technical fingerprint domains.
+
+RS586 locally verifies the 17 Math pins, semantic manifest parity, four legacy fingerprints recomputed from canonical signatures, 13 historical fixture outcomes, three historical Math package identities, five captured upstream blobs and three in-memory refusal controls. No archive bytes, providers, test replay, builds of product projects, external communication or publication. The remaining observation limitations and alternatives feed the separate Decision; Observation stays in progress.
