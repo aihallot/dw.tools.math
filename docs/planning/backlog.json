@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.288",
+  "plan_version": "0.1.289",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12095,7 +12095,8 @@
         "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
         "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md",
         ".aura/workflow/reports/RS575/attempt-002.json",
-        "docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md"
+        "docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md",
+        "docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check",
@@ -12110,7 +12111,8 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-performance-comparison",
         "dotnet run --file docs/engineering/ProbeM12ModernizedPackageCandidates.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-package-candidates",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-modernized-candidate-compatibility"
+        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-modernized-candidate-compatibility",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-activation"
       ],
       "evidence": [],
       "tasks": [
@@ -12135,21 +12137,23 @@
               "id": "M12-W02-C04-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS576/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C04-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "RS567 through RS575 qualify the bounded AOT and trimming disposition, modernized net11 baseline, retained performance, isolated package identities and scoped API/Discovery parity. RS576 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery.",
-      "refinement": "Preserve the five admitted improvements and rejected candidates, 2755 passing regression tests, thirteen diagnostic package identities and scoped reflection parity. Keep AOT/trimming support bounded to selected win-x64 source consumers; no package-consumer or blanket annotation claim. No new measurements, production changes, publication or broader compatibility guarantee."
+      "readiness": "RED and GREEN done; Verification in progress. RS577 reconciles delivered GREEN closure. Independent final acceptance and retained baseline evidence review remain pending.",
+      "refinement": "Preserve the bounded AOT/trimming disposition, modernized net11 regression, selected historical performance comparisons, diagnostic package identities and scoped API/Discovery parity. Independently verify the retained final regression and acceptance evidence without rebuilding or replaying qualified experiments. No publication or broader compatibility claim."
     },
     {
       "id": "M13-W01-C01",

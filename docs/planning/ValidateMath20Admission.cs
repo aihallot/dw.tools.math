@@ -59,6 +59,61 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-modernized-verification-activation"])
+{
+    const string pin577="eeee54912d8506bb272fd27988f77f17d36f62a6";
+    const string receipt577=".aura/workflow/reports/RS576/attempt-001.json";
+    var report577=Read(receipt577);
+    Exact(AtBaseline(pin577,receipt577),report577,"Immutable RS576 receipt.");
+    Need(S(report577,"runId")=="RS576" && S(report577,"outcome")=="succeeded" &&
+        (int?)report577["attempt"]==1 && S(report577["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report577["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report577["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)report577["priorInvocationFailures"]!["preparationFailureCount"]==0 && (int?)report577["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0 &&
+        (bool?)report577["correctionMode"]==false && report577["boundaryViolations"]!.AsArray().Count==0,"RS576 lineage.");
+    var transitions577=Objects(report577["progress"]!,"transitions").ToArray();
+    Need(transitions577.Length==2 &&
+        transitions577.Any(x=>S(x,"id")=="M12-W02-C04-T1-G" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions577.Any(x=>S(x,"id")=="M12-W02-C04-T1-V" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered GREEN closure.");
+    Need(Objects(report577["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs576-m12-aot-modernized-green-closure") &&
+        (bool?)Read(".workflow/runs/RS576/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS576/preparation-proof.json")["rehearsedValidationCount"]==10,"GREEN closure proof.");
+    var expected577=AtBaseline(pin577,"docs/planning/backlog.json");
+    Need(S(expected577,"plan_version")=="0.1.288","Canonical baseline.");
+    var chunk577=Canonical(expected577).Single(x=>S(x,"id")=="M12-W02-C04");
+    var red577=Canonical(expected577).Single(x=>S(x,"id")=="M12-W02-C04-T1-R");
+    var green577=Canonical(expected577).Single(x=>S(x,"id")=="M12-W02-C04-T1-G");
+    var verify577=Canonical(expected577).Single(x=>S(x,"id")=="M12-W02-C04-T1-V");
+    Need(S(red577,"status")=="done" && S(green577,"status")=="in_progress" && S(verify577,"status")=="planned" &&
+        green577["evidence"]!.AsArray().Count==0 && verify577["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    green577["status"]="done";
+    green577["evidence"]!.AsArray().Add(JsonValue.Create(receipt577));
+    verify577["status"]="in_progress";
+    const string decision577="docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md";
+    Need(File.Exists(decision577) && !Objects(chunk577,"files").Any(x=>x.GetValue<string>()==decision577),"New verification material.");
+    chunk577["files"]!.AsArray().Add(JsonValue.Create(decision577));
+    const string command577="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-activation";
+    Need(!Objects(chunk577,"commands").Any(x=>x.GetValue<string>()==command577),"New verification command.");
+    chunk577["commands"]!.AsArray().Add(JsonValue.Create(command577));
+    chunk577["readiness"]="RED and GREEN done; Verification in progress. RS577 reconciles delivered GREEN closure. Independent final acceptance and retained baseline evidence review remain pending.";
+    chunk577["refinement"]="Preserve the bounded AOT/trimming disposition, modernized net11 regression, selected historical performance comparisons, diagnostic package identities and scoped API/Discovery parity. Independently verify the retained final regression and acceptance evidence without rebuilding or replaying qualified experiments. No publication or broader compatibility claim.";
+    expected577["plan_version"]="0.1.289";
+    Exact(expected577,Read("docs/planning/backlog.json"),"Canonical verification activation only.");
+    var native577=AtBaseline(pin577,".aura/workflow/plan/project.json");
+    var nodes577=Objects(native577,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes577.Single(x=>S(x,"id")=="M12-W02-C04-T1-R"),"state")=="done" &&
+        S(nodes577.Single(x=>S(x,"id")=="M12-W02-C04-T1-G"),"state")=="done","Native RED and GREEN baseline.");
+    var nativeVerify577=nodes577.Single(x=>S(x,"id")=="M12-W02-C04-T1-V");
+    Need(S(nativeVerify577,"state")=="ready","Native verification baseline.");
+    nativeVerify577["state"]="in-progress";
+    Exact(native577,Read(".aura/workflow/plan/project.json"),"Only verification activation admitted.");
+    foreach(var path577 in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/engineering/ProbeM12ModernizedFullRegression.cs","docs/engineering/ProbeM12ModernizedPackageCandidates.cs","docs/engineering/m12-modernized-package-evidence-rs573.json","docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json"})
+        Need(AtBaselineText(pin577,path577).Replace("\r\n","\n",StringComparison.Ordinal)==
+            File.ReadAllText(path577).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path577);
+    Console.WriteLine("MATH-RS577-C04-VERIFICATION-ACTIVATION|nativeRed=done|nativeGreen=done|nativeVerify=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-modernized-green-closure"])
 {
     const string pin576="38dbfecd57adcce648868d0befe95544e6ff31f4";
