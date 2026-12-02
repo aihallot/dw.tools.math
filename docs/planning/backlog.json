@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.292",
+  "plan_version": "0.1.293",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -310,7 +310,7 @@
       "version": "1.7.0-preview",
       "title": "Measured modernization and technical consolidation",
       "outcome": "Establish a measured net11/C# 15 baseline and deliver evidence-driven additive modernization without semantic regressions.",
-      "status": "in_progress",
+      "status": "done",
       "gate": "G-M12",
       "required_chunks": [
         "M12-W01-C01",
@@ -325,7 +325,9 @@
         "M10",
         "M11"
       ],
-      "evidence": []
+      "evidence": [
+        ".aura/workflow/reports/RS581/attempt-001.json"
+      ]
     },
     {
       "id": "M13",
@@ -12206,7 +12208,9 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m13-discovery-authority-readiness-rs582.md"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -12242,7 +12246,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "M12 is durably closed by RS581. RS582 reconciles canonical M12 and targets native M13/W01/C01 Question readiness; canonical M13 remains planned until delivered readiness is reconciled. Begin with a bounded inventory and protocol authority question, not a generator rewrite or new capability admission.",
+      "refinement": "Reuse the M8 source-qualified generator, manifest, selected CLR bindings, catalog, portable exporter and existing C# validators. Pin the Decision-derived dw.discovery/1.0.0-draft.1 schema 2 and thirteen conformance fixtures, four admitted IDs and historical bundles. Compare current owning dw.discovery/AURA contract evidence by pinned repository revisions; record unresolved facts and request owner alignment without sibling mutations or inferred adoption. Complete safe API introspection remains C02, with no arbitrary execution, automatic exposure or BrokerReady escalation."
     },
     {
       "id": "M13-W01-C02",
