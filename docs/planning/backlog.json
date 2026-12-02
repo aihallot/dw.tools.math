@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.286",
+  "plan_version": "0.1.287",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12069,13 +12069,16 @@
         ".aura/workflow/reports/RS563/attempt-001.json",
         ".aura/workflow/reports/RS564/attempt-001.json",
         ".aura/workflow/reports/RS565/attempt-001.json",
-        "docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md"
+        "docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md",
+        "docs/planning/decisions/m12-aot-analyzer-observation-rs567.md",
+        "docs/engineering/ProbeM12AotAnalyzers.cs"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-ir-observation",
         "dotnet run --file docs/engineering/ProbeM12AotCodecsRandomConsumer.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-codecs-random-observation"
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-codecs-random-observation",
+        "dotnet run --file docs/engineering/ProbeM12AotAnalyzers.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -12091,14 +12094,16 @@
               "id": "M12-W02-C04-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS566/attempt-001.json"
+              ]
             },
             {
               "id": "M12-W02-C04-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12111,8 +12116,8 @@
           ]
         }
       ],
-      "readiness": "RS563 and RS565 independently verified two bounded win-x64 source consumers across managed, trimmed and Native AOT modes. RS566 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery.",
-      "refinement": "Six deployment observations succeeded, with twelve negative controls and fifteen retained lockfile identities for RS564. Preserve the RS562 final lock provenance limitation. Qualify only selected consumer scopes; GREEN should assess explicit support disposition and package/analyzer implications before any production annotation. No blanket compatibility, fresh timing or publication claim."
+      "readiness": "RED done; GREEN in progress. RS567 reconciles delivered closure and observes explicit trimming, AOT and single-file analyzer diagnostics in an isolated copy of the four qualified library projects. No production annotation is admitted.",
+      "refinement": "Preserve qualified win-x64 direct-call consumer evidence. Enable analyzers explicitly on isolated library builds with audited locked restore, record complete diagnostic logs and outcomes, and distinguish analyzer findings from prerequisites or restore failures. Do not equate clean diagnostics with all-API or package compatibility. No production change, new timing or publication."
     },
     {
       "id": "M13-W01-C01",
