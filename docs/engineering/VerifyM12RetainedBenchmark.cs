@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-modernized-final-regression"]){CheckModernizedFinalRegression();return;}
 if (args is ["--check-modernized-package-candidates"]){CheckModernizedPackageCandidates();return;}
 if (args is ["--check-modernized-performance-comparison"]){CheckModernizedPerformanceComparison();return;}
 if (args is ["--check-aot-support-disposition"]){CheckAotSupportDisposition();return;}
@@ -5860,4 +5861,161 @@ static void CheckModernizedPackageCandidates()
     wrong=report.DeepClone();wrong["dllHashes"]!["dw.quantities"]=new string('0',64);
     Reject(()=>CheckArchives(wrong),"altered-dll-digest","MATH-RS574");
     Console.WriteLine("MATH-RS574-RETAINED-PACKAGES|packages=13|edges=16|sourceInputs=123|negativeControls=8|rebuild=false|restore=false|publication=false|reservation=false|PASS");
+}
+
+static void CheckModernizedFinalRegression()
+{
+    var ledger=Read("docs/engineering/m12-modernized-regression-evidence-rs571.json");
+    Need(I(ledger,"schemaVersion")==1&&S(ledger,"sourceResultCommit")=="ca9a48afeda60877b5a64462e0df246f99a50198","Pinned full regression result.");
+    var full=ledger["full"]!;var fragile=ledger["fragile"]!;
+    Need(S(full,"reportPath")==".aura/workflow/reports/RS571/attempt-001.json"&&S(full,"executor")=="0.1.82"&&
+        S(full,"validationId")=="math-rs571-full-regression"&&
+        S(full,"workspace")=="build/artifacts/m12-rs571-regression/36f215c448a54dd1999637971ba663f0","Full evidence identity.");
+    Need(S(fragile,"reportPath")==".aura/workflow/reports/RS570/attempt-001.json"&&S(fragile,"executor")=="0.1.82"&&
+        S(fragile,"validationId")=="math-rs570-fragile-regressions"&&
+        S(fragile,"workspace")=="build/artifacts/m12-rs570-fragile-d6510419be14","Fragile evidence identity.");
+    CheckReceipt(full,"RS571","MATH-RS571-",1,0,0);
+    CheckReceipt(fragile,"RS570","MATH-RS570-",1,0,0);
+    var fullReceipt=Read(S(full,"reportPath"));var fragileReceipt=Read(S(fragile,"reportPath"));
+    Need(S(fragileReceipt,"completedAtUtc").Length>0&&DateTimeOffset.Parse(S(fragileReceipt,"completedAtUtc"),System.Globalization.CultureInfo.InvariantCulture)<=
+        DateTimeOffset.Parse(S(fullReceipt,"startedAtUtc"),System.Globalization.CultureInfo.InvariantCulture),"Focused regression preceded broad regression.");
+    string[] Marks(JsonNode node,string prefix)=>Arr(node,"markers").Select(x=>x.GetValue<string>())
+        .Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+    Dictionary<string,string> Fields(string line)=>line.Split('|').Skip(1).SkipLast(1)
+        .Select(x=>x.Split('=',2)).ToDictionary(x=>x[0],x=>x[1],StringComparer.Ordinal);
+    int Number(string value)=>int.Parse(value,System.Globalization.CultureInfo.InvariantCulture);
+    var expectedProjects=new string[]{
+        "src/projects/dw.quantities.expression/dw.quantities.expression.csproj",
+        "src/projects/dw.quantities.standard/dw.quantities.standard.csproj",
+        "src/projects/dw.quantities/dw.quantities.csproj",
+        "src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj",
+        "src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj",
+        "src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj",
+        "src/projects/dw.tools.math.distribution/dw.tools.math.distribution.csproj",
+        "src/projects/dw.tools.math.foundation/dw.tools.math.foundation.csproj",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj",
+        "src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj",
+        "src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj",
+        "tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj",
+        "tests/projects/dw.tools.math.composition.tests/dw.tools.math.composition.tests.csproj",
+        "tests/projects/dw.tools.math.distribution.tests/dw.tools.math.distribution.tests.csproj",
+        "tests/projects/dw.tools.math.foundation.tests/dw.tools.math.foundation.tests.csproj",
+        "tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj",
+        "tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj"
+    };
+    var solution=Xml("dw.tools.math.slnx").Descendants("Project").Select(x=>((string)x.Attribute("Path")!).Replace('\\','/'))
+        .Order(StringComparer.Ordinal).ToArray();
+    Need(solution.SequenceEqual(expectedProjects,StringComparer.Ordinal),"Exact solution roster.");
+    var projectRows=Marks(full,"MATH-RS571-PROJECT|").Select(Fields).ToArray();
+    void CheckProjects(Dictionary<string,string>[] rows)
+    {
+        Need(rows.Length==24&&rows.Select(x=>x["path"]).SequenceEqual(expectedProjects,StringComparer.Ordinal),"Exact assembly roster.");
+        foreach(var row in rows)
+        {
+            var id=Path.GetFileNameWithoutExtension(row["path"]);
+            Need(row["tfm"]=="net11.0"&&Hash("build/artifacts/bin/"+id+"/Release/net11.0/"+id+".dll")==row["dllSha256"],
+                "Retained solution assembly "+id);
+        }
+    }
+    CheckProjects(projectRows);
+    var expectedFloors=new Dictionary<string,int>(StringComparer.Ordinal)
+    {
+        ["tests/projects/dw.quantities.tests/dw.quantities.tests.csproj"]=127,
+        ["tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj"]=328,
+        ["tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj"]=350,
+        ["tests/projects/dw.tools.math.composition.tests/dw.tools.math.composition.tests.csproj"]=74,
+        ["tests/projects/dw.tools.math.distribution.tests/dw.tools.math.distribution.tests.csproj"]=155,
+        ["tests/projects/dw.tools.math.foundation.tests/dw.tools.math.foundation.tests.csproj"]=1,
+        ["tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj"]=49,
+        ["tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj"]=81,
+        ["tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj"]=995,
+        ["tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj"]=192,
+        ["tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj"]=370
+    };
+    var old=Read(".aura/workflow/reports/RS419/attempt-001.json");
+    Need(S(old,"runId")=="RS419"&&I(old,"attempt")==1&&S(old,"outcome")=="succeeded"&&
+        S(old["executor"]!,"toolVersion")=="0.1.81"&&S(old["git"]!,"commitMessage")=="test: qualify M10 post-cutover solution regression"&&
+        Arr(old,"validations").Count(x=>S(x,"Id")=="math-rs419-full-regression-after-fragile"&&I(x,"ExitCode")==0)==1,
+        "Historical regression receipt.");
+    var oldRows=Arr(old,"validations").SelectMany(x=>S(x,"StandardOutput").Split('\n'))
+        .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS419-FULL-PROJECT|",StringComparison.Ordinal)).Select(Fields).ToArray();
+    Need(oldRows.Length==11&&oldRows.All(x=>expectedFloors.TryGetValue(x["project"],out var n)&&
+        n==Number(x["total"])&&x["total"]==x["passed"]&&x["failed"]=="0")&&expectedFloors.Values.Sum()==2722,"Historical floors.");
+    (int Count,string[] Classes) CheckTrx(string path,string digest,int expected)
+    {
+        Need(Hash(path)==digest,"TRX identity "+path);
+        var trx=Xml(path);
+        var counters=trx.Descendants().Single(x=>x.Name.LocalName=="Counters");
+        var results=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTestResult").ToArray();
+        Need((int?)counters.Attribute("total")==expected&&(int?)counters.Attribute("executed")==expected&&
+            (int?)counters.Attribute("passed")==expected&&(int?)counters.Attribute("failed")==0&&results.Length==expected&&
+            results.All(x=>(string?)x.Attribute("outcome")=="Passed"),"Exact TRX outcomes "+path);
+        var definitions=trx.Descendants().Where(x=>x.Name.LocalName=="UnitTest").ToDictionary(
+            x=>(string)x.Attribute("id")!,x=>(string)x.Elements().Single(e=>e.Name.LocalName=="TestMethod").Attribute("className")!,StringComparer.OrdinalIgnoreCase);
+        var classes=results.Select(x=>definitions[(string)x.Attribute("testId")!].Split('.').Last()).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+        return(expected,classes);
+    }
+    var fullRows=Marks(full,"MATH-RS571-FULL-PROJECT|").Select(Fields).ToArray();
+    void CheckFull(Dictionary<string,string>[] rows)
+    {
+        Need(rows.Length==11&&rows.Select(x=>x["project"]).SequenceEqual(expectedProjects.Where(x=>x.StartsWith("tests/projects/",StringComparison.Ordinal)),StringComparer.Ordinal),
+            "Exact full test project roster.");
+        int total=0;
+        foreach(var row in rows)
+        {
+            var count=Number(row["total"]);
+            Need(count>=expectedFloors[row["project"]]&&row["total"]==row["passed"]&&row["failed"]=="0","Full marker outcome.");
+            var id=Path.GetFileNameWithoutExtension(row["project"]);
+            var result=CheckTrx(Under(S(full,"workspace"),"full-tests/"+id+"/full.trx"),row["trxSha256"],count);
+            total+=result.Count;
+        }
+        Need(total==2755,"Full test total.");
+    }
+    CheckFull(fullRows);
+    var expectedClasses=new Dictionary<string,string[]>(StringComparer.Ordinal)
+    {
+        ["dw.quantities.tests"]=["M11ExactInt64ScalingTests","M11ExactInt64ScalingVerificationTests","M1W01C01BudgetTests","M12Binary64DecodeIntegrationTests"],
+        ["dw.tools.math.statistics.tests"]=["M11StreamingMomentsTests","M11StreamingMomentsVerificationTests","M11LargerSampleQuantilesTests","M11LargerSampleQuantilesVerificationTests",
+            "M9W01C01BoundedSamplingTests","M12ExactQuantileSelectionIntegrationTests","M3W02C03T1Tests","M3W02C03T1RedTests","M3W02C03T2Tests","M3W02C03T2RedTests"],
+        ["dw.tools.math.numerics.tests"]=["M3W01C02Tests","M12ContiguousNumericalAccessIntegrationTests","M12NumericalOutputAllocationIntegrationTests"],
+        ["dw.tools.math.ir.tests"]=["M12DirectGeneratedJsonTests"]
+    };
+    var fragileRows=Marks(fragile,"MATH-RS570-FRAGILE|").Select(Fields).ToArray();
+    Need(fragileRows.Length==4&&fragileRows.Select(x=>x["project"]).ToHashSet(StringComparer.Ordinal).SetEquals(expectedClasses.Keys),"Fragile project roster.");
+    int focused=0;
+    foreach(var row in fragileRows)
+    {
+        var id=row["project"];
+        var result=CheckTrx(Under(S(fragile,"workspace"),id+"/focused.trx"),row["trxSha256"],Number(row["passed"]));
+        Need(result.Classes.SequenceEqual(expectedClasses[id].Order(StringComparer.Ordinal),StringComparer.Ordinal)&&
+            result.Classes.Length==Number(row["classes"])&&row["failed"]=="0","Fragile class roster "+id);
+        focused+=result.Count;
+    }
+    Need(focused==140&&expectedClasses.Values.Sum(x=>x.Length)==18,"Focused totals.");
+    Need(Marks(full,"MATH-RS571-REGRESSION|").Single().Contains("|fullPassed=2755|failed=0|skipped=0|lockedRestore=PASS|audit=true|build=PASS|publication=false|",StringComparison.Ordinal)&&
+        Marks(fragile,"MATH-RS570-FRAGILE-REGRESSION|").Single().Contains("|passed=140|failed=0|skipped=0|lockedRestore=true|audit=true|fullSuite=false|publication=false|",StringComparison.Ordinal),
+        "Regression disposition.");
+    // Command logs were retained but not hashed by RS571; check their roster only.
+    Need(Directory.GetFiles(S(full,"workspace"),"command-*.txt").Select(Path.GetFileName).ToHashSet(StringComparer.Ordinal)
+        .SetEquals(Enumerable.Range(1,13).Select(i=>"command-"+i.ToString("000",System.Globalization.CultureInfo.InvariantCulture)+".txt")),
+        "Retained command log roster.");
+    var alteredProjects=projectRows.Select(x=>new Dictionary<string,string>(x,StringComparer.Ordinal)).ToArray();
+    alteredProjects[0]["dllSha256"]=new string('0',64);
+    Reject(()=>CheckProjects(alteredProjects),"altered-assembly-digest","MATH-RS578");
+    Reject(()=>CheckProjects(projectRows[..^1]),"missing-project","MATH-RS578");
+    var alteredFull=fullRows.Select(x=>new Dictionary<string,string>(x,StringComparer.Ordinal)).ToArray();
+    alteredFull[0]["trxSha256"]=new string('0',64);
+    Reject(()=>CheckFull(alteredFull),"altered-trx-digest","MATH-RS578");
+    alteredFull=fullRows.Select(x=>new Dictionary<string,string>(x,StringComparer.Ordinal)).ToArray();
+    alteredFull[0]["failed"]="1";
+    Reject(()=>CheckFull(alteredFull),"altered-test-outcome","MATH-RS578");
+    Reject(()=>CheckFull(fullRows[..^1]),"missing-test-project","MATH-RS578");
+    Console.WriteLine("MATH-RS578-RETAINED-REGRESSION|projects=24|testProjects=11|focusedProjects=4|focusedClasses=18|focusedPassed=140|fullPassed=2755|historicalPassed=2722|trxFiles=15|negativeControls=5|rebuild=false|replay=false|publication=false|PASS");
 }
