@@ -2,42 +2,60 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS578",2,"test: verify retained modernized regression evidence","0.1.82",priorInvocationFailureCount:1,preparationFailureCount:0,allocatedAttemptFailureCount:1,firstPassSucceeded:false,expectedCorrectionMode:true,expectedCorrectionSourceAttempt:1);
+p.Workflow.RequirePriorSuccess("RS579",1,"chore: close bounded modernized baseline verification","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12-W02-C01","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C02","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C03","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C04","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1","done");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-G","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.289"),JsonValue.Create("0.1.290"));
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-V","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.290"),JsonValue.Create("0.1.291"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9RequestDeliveryReconciliation.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateAssessaM9Admission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-modernization-work-package-closure-rs580.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04")!;
-    string[] additions=[".aura/workflow/reports/RS577/attempt-001.json",".aura/workflow/reports/RS578/attempt-002.json","docs/engineering/m12-modernized-regression-evidence-rs571.json","docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md","docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md"];
-    string[] commands=["dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-final-regression","dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-closure"];
-    const string readiness="RS578 independently verified retained regression evidence after one allocated failure. RS579 targets native VERIFY, task and C04 completion; canonical lifecycle reconciliation follows durable delivery.";
-    const string refinement="Preserve 24 assembly identities, 15 TRX identities, 140 focused and 2755 full passing tests, five admitted improvements, thirteen diagnostic package candidates, scoped API and Discovery parity, and bounded win-x64 source-consumer AOT/trimming observations. Preserve four failure events from RS574, RS575 and RS578, retained evidence limitations and all rejected or deferred candidates. No new measurement, replay, production change, publication or broader compatibility claim.";
-    var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var oldCommands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
-    if((string?)doc["plan_version"]=="0.1.289")
+    var task=chunk["tasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1")!;
+    var verification=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1-V")!;
+    const string receipt=".aura/workflow/reports/RS579/attempt-001.json";
+    const string addition="docs/planning/decisions/m12-modernization-work-package-closure-rs580.md";
+    const string readiness="RS579 durably completed native C04; canonical C04 lifecycle is reconciled. RS580 targets native M12-W02 closure from all four phase receipts. Canonical work package reconciliation follows durable delivery; M12 milestone gate remains separate.";
+    const string refinement="Preserve the measured and bounded modernization acceptance from RS493, RS528, RS560 and RS579, including five admitted improvements, retained evidence limitations, rejected and deferred candidates, scoped API/Discovery parity and selected source-consumer AOT/trimming. No publication, complete API/ABI coverage or broader compatibility guarantee.";
+    var target=(string?)doc["plan_version"]=="0.1.291";
+    if(!target && (string?)doc["plan_version"]!="0.1.290")throw new InvalidOperationException("RS580 version.");
+    foreach(var node in new[]{chunk,task,verification})
     {
-        if(additions.Any(x=>paths.Contains(x,StringComparer.Ordinal)) || commands.Any(x=>oldCommands.Contains(x,StringComparer.Ordinal)))
-            throw new InvalidOperationException("RS579 canonical baseline mismatch.");
-        chunk["files"]=p.Json.StringArray(paths.Concat(additions).ToArray());
-        chunk["commands"]=p.Json.StringArray(oldCommands.Concat(commands).ToArray());
+        var evidence=node["evidence"]!.AsArray();
+        if((string?)node["status"]!=(target?"done":"in_progress") ||
+            (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0))
+            throw new InvalidOperationException("RS580 lifecycle reconciliation.");
+        if(!target)
+        {
+            node["status"]="done";
+            node["evidence"]=p.Json.StringArray(new[]{receipt});
+        }
+    }
+    var paths=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(!target)
+    {
+        if(paths.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS580 baseline path.");
+        chunk["files"]=p.Json.StringArray(paths.Append(addition).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.290";
+        doc["plan_version"]="0.1.291";
     }
-    else if((string?)doc["plan_version"]!="0.1.290" || additions.Any(x=>paths.Count(y=>y==x)!=1) ||
-        commands.Any(x=>oldCommands.Count(y=>y==x)!=1) || (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS579 canonical target mismatch.");
+    else if(paths.Count(x=>x==addition)!=1 || (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
+        throw new InvalidOperationException("RS580 canonical target mismatch.");
 });
 using (var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -54,7 +72,5 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C04-T1-V");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C04-T1");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C04");
+p.ProjectPlan.ConvergeNodeToDone("M12-W02");
 return p.Complete();
