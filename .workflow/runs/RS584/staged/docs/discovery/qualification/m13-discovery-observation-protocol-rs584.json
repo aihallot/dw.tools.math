@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "df6564b53c845e3f108f8fd2efacb3be0d6e0afc",
+  "sourceFiles": [
+    {
+      "path": "docs/discovery/qualification/m8-discovery-manifest.json",
+      "gitBlobSha": "065d492925b67b327b28f9a8dc22620351b46bfb"
+    },
+    {
+      "path": ".agents/skills/dw-tools-math/references/manifest.json",
+      "gitBlobSha": "c4a1b2b55a7f67c644efd314ff76c1ab24a8d717"
+    },
+    {
+      "path": "docs/discovery/qualification/m8-selected-clr-bindings.json",
+      "gitBlobSha": "37d3010858063d3b236f46ca48f5ec84dbe203f7"
+    },
+    {
+      "path": "docs/discovery/interop/decision-1.0.0-draft.1/source.json",
+      "gitBlobSha": "1337e7bbca97c6eeb6de688b98a391101b9ef6d5"
+    },
+    {
+      "path": "docs/discovery/interop/decision-1.0.0-draft.1/manifest.schema.json",
+      "gitBlobSha": "1a64ff5bf3d11862b6f575b9aeeef0e3a905cc14"
+    },
+    {
+      "path": "docs/discovery/interop/decision-1.0.0-draft.1/conformance.json",
+      "gitBlobSha": "4623cc9fd34208b4ef78779ef20f306ee6e5f2a3"
+    },
+    {
+      "path": "docs/discovery/qualification/m8-portable-discovery-bundle.md",
+      "gitBlobSha": "162d837a0f2b0199032f74c1d54ad9c5df357252"
+    },
+    {
+      "path": "docs/discovery/qualification/GenerateM8DiscoveryManifest.cs",
+      "gitBlobSha": "1097b04529c4d0412114e15fbeeb767a6d997a34"
+    },
+    {
+      "path": "docs/discovery/qualification/GenerateM8MathSkill.cs",
+      "gitBlobSha": "2f3df0582f404b386b466d32b6bcc3e933522575"
+    },
+    {
+      "path": "docs/discovery/qualification/GenerateM8SkillReference.cs",
+      "gitBlobSha": "444079690bf0e57a766eb7ed7625b028aeef9143"
+    },
+    {
+      "path": "docs/discovery/qualification/GenerateM8SkillVersion.cs",
+      "gitBlobSha": "6d8bc1162811f894dcfb65ab94e57b71042d052d"
+    },
+    {
+      "path": "docs/discovery/qualification/ExportM8PortableDiscoverySkill.cs",
+      "gitBlobSha": "5c4ec6a7c97c9c5671c0f682db125756efed0b36"
+    },
+    {
+      "path": "docs/discovery/qualification/ValidatePortableProtocol.cs",
+      "gitBlobSha": "cd589183991774d1560129139f903dc8112c74b3"
+    },
+    {
+      "path": "tools/dw.tools.math.discovery-bindings/Program.cs",
+      "gitBlobSha": "a55ba62a4c44c02356c02bba8b3201e3274d0224"
+    },
+    {
+      "path": "src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs",
+      "gitBlobSha": "23a7b4ea85f3b234bee92b51d854515e9be2dd89"
+    },
+    {
+      "path": "docs/discovery/README.md",
+      "gitBlobSha": "480e7e222b36e2b390706b1f13d7e4016fda0f12"
+    },
+    {
+      "path": "docs/discovery/agent-surface-candidates.json",
+      "gitBlobSha": "e6f1a0744b50db96c49a4d0bb5ebf588acd2ba93"
+    }
+  ],
+  "protocol": {
+    "id": "dw.discovery",
+    "version": "1.0.0-draft.1",
+    "manifestSchema": 2,
+    "sourceRepository": "aihallot/dw.tools.decision",
+    "sourceCommit": "5d3af8580ea984425b314d589def18e031172c2c"
+  },
+  "bindings": [
+    {
+      "capabilityId": "math.quantity.exact-pipeline.evaluate",
+      "fingerprint": "2d0a6e50c25ec8a6fe0fd66c57480c62af20ebeb8552a7c8f52579de2e228fff",
+      "exposure": "AgentCallable",
+      "brokerReady": false
+    },
+    {
+      "capabilityId": "math.replay.try-evaluate",
+      "fingerprint": "8aa8781f285cb4b36bdd7eda6bedada37ee9bba5095de72f564e95b99e50e5ce",
+      "exposure": "AgentCallable",
+      "brokerReady": false
+    },
+    {
+      "capabilityId": "math.ir.canonical.encode",
+      "fingerprint": "ec4026982c019292a25cf8a683210890ce30d6cd3da8bc0c58c069a324345676",
+      "exposure": "AgentCallable",
+      "brokerReady": false
+    },
+    {
+      "capabilityId": "math.ir.hash.semantic",
+      "fingerprint": "bee43baf778153e5d26959e8c803de9fc25df0026c65aa40f55f16dd189a621c",
+      "exposure": "AgentCallable",
+      "brokerReady": false
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "valid-math-envelope",
+      "accept": true
+    },
+    {
+      "name": "valid-decision-envelope",
+      "accept": true
+    },
+    {
+      "name": "unknown-schema",
+      "accept": false
+    },
+    {
+      "name": "unknown-protocol",
+      "accept": false
+    },
+    {
+      "name": "documented-leak",
+      "accept": false
+    },
+    {
+      "name": "wrong-owner",
+      "accept": false
+    },
+    {
+      "name": "stale-signature",
+      "accept": false
+    },
+    {
+      "name": "missing-limits",
+      "accept": false
+    },
+    {
+      "name": "premature-broker-ready",
+      "accept": false
+    },
+    {
+      "name": "metadata-authorization",
+      "accept": false
+    },
+    {
+      "name": "bogus-version",
+      "accept": false
+    },
+    {
+      "name": "duplicate-capability",
+      "accept": false
+    },
+    {
+      "name": "catalogue-leak",
+      "accept": false
+    }
+  ],
+  "packages": [
+    {
+      "id": "dw.tools.math.composition",
+      "version": "20260.20261107.1001",
+      "sha256": "b0624cb1835f66fef41ff763da065a400f1709f65808315e28e3247aa2a4228f"
+    },
+    {
+      "id": "dw.tools.math.ir",
+      "version": "20260.20261104.1001",
+      "sha256": "d2f9d5bc185b5260cdf2e01e295ebe3bf39e2c73c8ca9296fddd07b72586e480"
+    },
+    {
+      "id": "dw.quantities",
+      "version": "20260.20261102.1001",
+      "sha256": "e8ab26619c72e0f683088ca5e3af1b5c02a01e5ad0793b0bde620ec6eafcf81d"
+    }
+  ],
+  "negativeControls": [
+    "substituted-capability-id",
+    "changed-protocol-pin",
+    "escalated-permission"
+  ],
+  "upstreamDisposition": "pending-observation",
+  "limits": {
+    "maxSourceFiles": 17,
+    "maxFixtures": 13,
+    "maxPackages": 3,
+    "observationTimeoutSeconds": 240,
+    "packageReplay": false,
+    "arbitraryExecution": false,
+    "publication": false,
+    "externalCommunication": false
+  }
+}
