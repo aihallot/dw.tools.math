@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS564",
+  "title": "Observe bounded Codecs and random deployment compatibility",
+  "state": "prepared",
+  "commitMessage": "test: observe Native AOT and trimming codecs random baseline",
+  "timeoutSeconds": 3600,
+  "projectNodes": [
+    "M12-W02-C04-T1-R"
+  ],
+  "contribution": {
+    "summary": "Extend actual-host deployment observation to Codecs and random contracts.",
+    "value": "Eight literal representations, five typed refusals, fifteen raw words, three checkpoints and bounded sampling across three modes; retain per-mode locked restore identities.",
+    "debtChanges": [
+      "Independent verification remains pending; no blanket AOT support claim."
+    ],
+    "nextAction": "Independently verify retained Codecs/random deployment outcomes and lock identities.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12AotCodecsRandomConsumer.cs",
+    "docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs",
+    "docs/planning/decisions/m12-aot-codecs-random-red-baseline-rs564.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs564-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs564-aot-codecs-random-observation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12AotCodecsRandomConsumer.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 3300,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
