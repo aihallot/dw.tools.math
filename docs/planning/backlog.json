@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.296",
+  "plan_version": "0.1.297",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12213,12 +12213,19 @@
         "docs/planning/decisions/m13-discovery-authority-question-rs583.md",
         "docs/planning/decisions/m13-discovery-observation-protocol-rs584.md",
         "docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json",
-        "docs/planning/decisions/m13-discovery-observation-activation-rs585.md"
+        "docs/planning/decisions/m13-discovery-observation-activation-rs585.md",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "docs/discovery/qualification/m13-discovery-authority-observation-rs586.json",
+        "docs/planning/decisions/m13-discovery-authority-observation-rs586.md",
+        ".aura/workflow/reports/RS586/attempt-001.json",
+        "docs/planning/decisions/m13-discovery-observation-closure-rs587.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-question",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-question-closure",
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-observation-activation"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-observation-activation",
+        "dotnet run --file docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs -- --check",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-observation-closure"
       ],
       "evidence": [],
       "tasks": [
@@ -12256,8 +12263,8 @@
           ]
         }
       ],
-      "readiness": "RS584 durably completed native Question and readied Observation. RS585 reconciles Question and activates Observation using the pinned finite protocol. Decision remains not-ready; current upstream authority and compatibility remain to be observed.",
-      "refinement": "Observe the 17 pinned Math source identities, four selected CLR fingerprints, 13 fixture expected outcomes, three historical private archive identities and current upstream owner evidence. Validate exact identities and three negative controls without replay, arbitrary execution or publication. Record unresolved upstream facts and compare reuse, compatible adaptation and owner-owned alternatives only after observation."
+      "readiness": "RS586 independently verified the bounded Discovery authority observation first-pass. RS587 targets native Observation completion and Decision readiness; canonical Observation closure follows durable delivery. Current package migration and host alignment remain unqualified.",
+      "refinement": "Preserve the frozen schema and fixture identity across Math, Decision and neutral Discovery, four legacy binding identities, historical package identities and all three refusal controls. Distinguish the published neutral RS133 incompatibility from the current source-only bridge; compare unchanged reuse, a compatible Math adapter and an owner-owned proposal at Decision. Do not infer host authorization or migrate packages."
     },
     {
       "id": "M13-W01-C02",
