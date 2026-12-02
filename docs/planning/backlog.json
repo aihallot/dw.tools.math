@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.285",
+  "plan_version": "0.1.286",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12056,10 +12056,26 @@
         "docs/planning/decisions/m12-aot-trimming-red-readiness-rs561.md",
         "docs/planning/decisions/m12-aot-ir-red-baseline-rs562.md",
         "docs/engineering/fixtures/M12AotIrConsumer.cs",
-        "docs/engineering/ProbeM12AotIrConsumer.cs"
+        "docs/engineering/ProbeM12AotIrConsumer.cs",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-aot-ir-evidence-rs562.json",
+        "docs/planning/decisions/m12-aot-ir-retained-verification-rs563.md",
+        "docs/engineering/ProbeM12AotCodecsRandomConsumer.cs",
+        "docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs",
+        "docs/planning/decisions/m12-aot-codecs-random-red-baseline-rs564.md",
+        "docs/engineering/m12-aot-codecs-random-evidence-rs564.json",
+        "docs/planning/decisions/m12-aot-codecs-random-retained-verification-rs565.md",
+        ".aura/workflow/reports/RS562/attempt-001.json",
+        ".aura/workflow/reports/RS563/attempt-001.json",
+        ".aura/workflow/reports/RS564/attempt-001.json",
+        ".aura/workflow/reports/RS565/attempt-001.json",
+        "docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md"
       ],
       "commands": [
-        "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check"
+        "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-ir-observation",
+        "dotnet run --file docs/engineering/ProbeM12AotCodecsRandomConsumer.cs -- --check",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-codecs-random-observation"
       ],
       "evidence": [],
       "tasks": [
@@ -12095,8 +12111,8 @@
           ]
         }
       ],
-      "readiness": "C04 RED in progress. RS562 observes the actual host toolchain and a bounded Quantities/IR source consumer in managed, trimmed and Native AOT modes. Independent evidence review and further Codecs/random coverage remain separate.",
-      "refinement": "Reuse five historical canonical byte/hash goldens and one typed refusal with exact rational normalization. Require managed success, retain distinct restore, publish and execution failures for trimmed and Native AOT modes, pin command logs and output identities, and maintain locked audited restore. No production annotations, timing, cross-platform or package-wide compatibility claim."
+      "readiness": "RS563 and RS565 independently verified two bounded win-x64 source consumers across managed, trimmed and Native AOT modes. RS566 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery.",
+      "refinement": "Six deployment observations succeeded, with twelve negative controls and fifteen retained lockfile identities for RS564. Preserve the RS562 final lock provenance limitation. Qualify only selected consumer scopes; GREEN should assess explicit support disposition and package/analyzer implications before any production annotation. No blanket compatibility, fresh timing or publication claim."
     },
     {
       "id": "M13-W01-C01",
