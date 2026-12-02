@@ -59,6 +59,59 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-trimming-red-closure"])
+{
+    const string pin566="649ab0fe5e6fdc1ff75ca875f48496cc98dd0921";
+    foreach(var (run566,id566,markers566) in new[]{("RS562","math-rs562-aot-ir-observation",new[]{"MATH-RS562-AOT-IR-OBSERVATION|workspace=build/artifacts/m12-aot-ir-red-b7e4de25fba1|reportSha256=31c3cdb8175ebc8f36fd7e4c69aa6e16f85ae6c6d1844dfcaa8c91b44db7186a|reportBytes=15326|rid=win-x64|modes=3|managedOracle=true|productionChanged=false|publication=false|PASS"}),
+        ("RS563","math-rs563-retained-aot-ir",new[]{"MATH-RS563-NEGATIVE|altered-report-digest|PASS","MATH-RS563-NEGATIVE|substituted-rid|PASS","MATH-RS563-NEGATIVE|altered-log-digest|PASS","MATH-RS563-NEGATIVE|altered-managed-disposition|PASS","MATH-RS563-NEGATIVE|altered-entry-digest|PASS","MATH-RS563-MODE|mode=managed|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS563-MODE|mode=trimmed|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS563-MODE|mode=aot|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS563-RETAINED-AOT-IR|rid=win-x64|modes=3|managedOracle=true|negativeControls=5|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"}),
+        ("RS564","math-rs564-aot-codecs-random-observation",new[]{"MATH-RS564-AOT-CODECS-RANDOM-OBSERVATION|workspace=build/artifacts/m12-aot-codecs-random-red-cc39fd90906c|reportSha256=8bda6fc50f92f73888fe6c16b426ac8373550ea2e677fe00f7567d9ff1b0d097|reportBytes=23997|rid=win-x64|modes=3|managedOracle=true|productionChanged=false|publication=false|PASS"}),
+        ("RS565","math-rs565-retained-aot-codecs-random",new[]{"MATH-RS565-NEGATIVE|altered-report-digest|PASS","MATH-RS565-NEGATIVE|substituted-rid|PASS","MATH-RS565-NEGATIVE|altered-log-digest|PASS","MATH-RS565-NEGATIVE|altered-managed-disposition|PASS","MATH-RS565-NEGATIVE|altered-entry-digest|PASS","MATH-RS565-NEGATIVE|altered-lock-digest|PASS","MATH-RS565-NEGATIVE|missing-lock-entry|PASS","MATH-RS565-LOCKS|files=15|perMode=true|PASS","MATH-RS565-MODE|mode=managed|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS565-MODE|mode=trimmed|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS565-MODE|mode=aot|stage=execution|outcome=qualified-observation|diagnostics=none|PASS","MATH-RS565-RETAINED-AOT-CODECS-RANDOM|rid=win-x64|modes=3|managedOracle=true|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"})})
+    {
+        var path566=".aura/workflow/reports/"+run566+"/attempt-001.json";
+        var report566=Read(path566);
+        Exact(AtBaseline(pin566,path566),report566,"Immutable receipt "+run566);
+        Need(S(report566,"runId")==run566 && S(report566,"outcome")=="succeeded" &&
+            (int?)report566["attempt"]==1 && S(report566["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report566["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report566["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            (bool?)report566["correctionMode"]==false && report566["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage "+run566);
+        var validation566=Objects(report566,"validations").Single(x=>S(x,"Id")==id566);
+        Need((int?)validation566["ExitCode"]==0 && (bool?)validation566["TimedOut"]==false &&
+            (bool?)validation566["Cancelled"]==false &&
+            S(validation566,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-"+run566+"-",StringComparison.Ordinal)).SequenceEqual(markers566,StringComparer.Ordinal),"Exact observation markers "+run566);
+        var proof566=Read(".workflow/runs/"+run566+"/preparation-proof.json");
+        Need((bool?)proof566["payloadCompiled"]==true && (int?)proof566["rehearsedValidationCount"]==(run566=="RS562"?10:2),"Preparation proof "+run566);
+    }
+    var expected566=AtBaseline(pin566,"docs/planning/backlog.json");
+    Need(S(expected566,"plan_version")=="0.1.285","Canonical baseline.");
+    var chunk566=Canonical(expected566).Single(x=>S(x,"id")=="M12-W02-C04");
+    foreach(var path566 in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-aot-ir-evidence-rs562.json","docs/planning/decisions/m12-aot-ir-retained-verification-rs563.md","docs/engineering/ProbeM12AotCodecsRandomConsumer.cs","docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs","docs/planning/decisions/m12-aot-codecs-random-red-baseline-rs564.md","docs/engineering/m12-aot-codecs-random-evidence-rs564.json","docs/planning/decisions/m12-aot-codecs-random-retained-verification-rs565.md",".aura/workflow/reports/RS562/attempt-001.json",".aura/workflow/reports/RS563/attempt-001.json",".aura/workflow/reports/RS564/attempt-001.json",".aura/workflow/reports/RS565/attempt-001.json","docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md"})
+    {
+        Need(File.Exists(path566) && !Objects(chunk566,"files").Any(x=>x.GetValue<string>()==path566),"Closure material "+path566);
+        chunk566["files"]!.AsArray().Add(JsonValue.Create(path566));
+    }
+    foreach(var command566 in new[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-ir-observation","dotnet run --file docs/engineering/ProbeM12AotCodecsRandomConsumer.cs -- --check","dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-codecs-random-observation"})
+    {
+        Need(!Objects(chunk566,"commands").Any(x=>x.GetValue<string>()==command566),"New command.");
+        chunk566["commands"]!.AsArray().Add(JsonValue.Create(command566));
+    }
+    chunk566["readiness"]="RS563 and RS565 independently verified two bounded win-x64 source consumers across managed, trimmed and Native AOT modes. RS566 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery.";
+    chunk566["refinement"]="Six deployment observations succeeded, with twelve negative controls and fifteen retained lockfile identities for RS564. Preserve the RS562 final lock provenance limitation. Qualify only selected consumer scopes; GREEN should assess explicit support disposition and package/analyzer implications before any production annotation. No blanket compatibility, fresh timing or publication claim.";
+    expected566["plan_version"]="0.1.286";
+    Exact(expected566,Read("docs/planning/backlog.json"),"Canonical RED closure material only.");
+    var native566=AtBaseline(pin566,".aura/workflow/plan/project.json");
+    var nodes566=Objects(native566,"milestones").SelectMany(Walk).ToArray();
+    var red566=nodes566.Single(x=>S(x,"id")=="M12-W02-C04-T1-R");
+    var green566=nodes566.Single(x=>S(x,"id")=="M12-W02-C04-T1-G");
+    Need(S(red566,"state")=="in-progress" && S(green566,"state")=="not-ready","Native RED baseline.");
+    red566["state"]="done";green566["state"]="ready";
+    Exact(native566,Read(".aura/workflow/plan/project.json"),"Only RED closure and GREEN readiness.");
+    foreach(var path566 in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/ProbeM12AotIrConsumer.cs","docs/engineering/ProbeM12AotCodecsRandomConsumer.cs","docs/engineering/fixtures/M12AotIrConsumer.cs","docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs","docs/engineering/m12-aot-ir-evidence-rs562.json","docs/engineering/m12-aot-codecs-random-evidence-rs564.json","src/projects/dw.tools.math.ir/IrCanonicalJsonWire.cs","global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin566,path566).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path566).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path566);
+    Console.WriteLine("MATH-RS566-C04-RED-CLOSURE|consumers=2|qualifiedModes=6|lockIdentities=15|negativeControls=12|nativeRed=done|nativeGreen=ready|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-ir-red-baseline"])
 {
     const string pin562="e929627b0b8af9d1ef8a1a96b10ccdfa9e948594";
