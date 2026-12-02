@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.290",
+  "plan_version": "0.1.291",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12021,7 +12021,7 @@
       "title": "AOT, trimming and modernized baseline gate",
       "kind": "aggregate",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M12-W02-C03"
       ],
@@ -12101,7 +12101,8 @@
         ".aura/workflow/reports/RS578/attempt-002.json",
         "docs/engineering/m12-modernized-regression-evidence-rs571.json",
         "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md",
-        "docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md"
+        "docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md",
+        "docs/planning/decisions/m12-modernization-work-package-closure-rs580.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check",
@@ -12121,15 +12122,19 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-final-regression",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-closure"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS579/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M12-W02-C04-T1",
           "title": "AOT, trimming and modernized baseline gate",
           "behavior": "Qualify selected trimming/Native AOT consumers and actual supported .NET 11 build, record performance changes, compatibility, remaining research and package implications.",
           "test_case": "Focused and historical fragile regressions precede broad boundary validation; compare benchmark evidence and source/package identity; no untested-platform or unsupported-feature claim.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS579/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M12-W02-C04-T1-R",
@@ -12153,14 +12158,16 @@
               "id": "M12-W02-C04-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS579/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS578 independently verified retained regression evidence after one allocated failure. RS579 targets native VERIFY, task and C04 completion; canonical lifecycle reconciliation follows durable delivery.",
-      "refinement": "Preserve 24 assembly identities, 15 TRX identities, 140 focused and 2755 full passing tests, five admitted improvements, thirteen diagnostic package candidates, scoped API and Discovery parity, and bounded win-x64 source-consumer AOT/trimming observations. Preserve four failure events from RS574, RS575 and RS578, retained evidence limitations and all rejected or deferred candidates. No new measurement, replay, production change, publication or broader compatibility claim."
+      "readiness": "RS579 durably completed native C04; canonical C04 lifecycle is reconciled. RS580 targets native M12-W02 closure from all four phase receipts. Canonical work package reconciliation follows durable delivery; M12 milestone gate remains separate.",
+      "refinement": "Preserve the measured and bounded modernization acceptance from RS493, RS528, RS560 and RS579, including five admitted improvements, retained evidence limitations, rejected and deferred candidates, scoped API/Discovery parity and selected source-consumer AOT/trimming. No publication, complete API/ABI coverage or broader compatibility guarantee."
     },
     {
       "id": "M13-W01-C01",

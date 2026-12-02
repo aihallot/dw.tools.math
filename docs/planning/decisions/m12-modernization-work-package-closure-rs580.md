@@ -1,0 +1,7 @@
+# M12 modernization work package closure — RS580
+
+RS493, RS528, RS560 and RS579 durably completed C01 rational and parsing hot paths, C02 measured numerical kernels, C03 IR/codecs and language modernization, and C04 bounded AOT/trimming and modernized baseline respectively. Each closure succeeded on its first allocated attempt with no prior invocation failures and ten structural preparation validations. Preserve the underlying failed experiments, corrections, rejected candidates and deferred work; the successful closure receipts do not erase their lineage.
+
+Reconcile canonical C04, its task and VERIFY to done using the durable RS579 receipt, then close native M12-W02. RS579 authenticates the final bounded acceptance synthesis; RS578 verified 24 assembly and 15 TRX identities, 140 focused and 2755 full passing outcomes, and five negative controls. Preserve the five admitted improvements, record IR, exact and ordered semantics, thirteen diagnostic package candidates, scoped reflection parity, four unchanged Discovery capabilities and zero BrokerReady entries. Preserve the RS562, RS571 and RS573 evidence limitations and all source-consumer/platform boundaries. No new measurement, replay, package version reservation, publication or production modification.
+
+Canonical work package reconciliation and the M12 milestone gate remain separate until durable delivery. M13 complete API accounting and hierarchical Discovery, MATH-XR-008 and the M11 distribution disposition remain separate.

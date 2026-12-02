@@ -59,6 +59,64 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-modernization-work-package-closure"])
+{
+    const string pin580="ece9d5cb7b697e5b1d1e3159d1992e61fb75f514";
+    const string receipt580=".aura/workflow/reports/RS579/attempt-001.json";
+    foreach(var (run580,phase580,validation580) in new[]{
+        ("RS493","M12-W02-C01","math-rs493-m12-rational-hot-path-verification-closure"),
+        ("RS528","M12-W02-C02","math-rs528-m12-kernels-verification-closure"),
+        ("RS560","M12-W02-C03","math-rs560-m12-ir-codecs-language-verification-closure"),
+        ("RS579","M12-W02-C04","math-rs579-m12-aot-modernized-verification-closure")})
+    {
+        var path580=".aura/workflow/reports/"+run580+"/attempt-001.json";
+        var report580=Read(path580);
+        Exact(AtBaseline(pin580,path580),report580,"Immutable closure receipt "+run580);
+        Need(S(report580,"runId")==run580 && S(report580,"outcome")=="succeeded" &&
+            (int?)report580["attempt"]==1 && S(report580["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report580["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report580["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report580["boundaryViolations"]!.AsArray().Count==0 &&
+            S(report580["preparationValidationEvidence"]!,"mode")=="reused" &&
+            Objects(report580["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")==validation580)==1,
+            "Closure lineage "+run580);
+        foreach(var id580 in new[]{phase580,phase580+"-T1",phase580+"-T1-V"})
+        {
+            var transition580=Objects(report580["progress"]!,"transitions").Single(x=>S(x,"id")==id580);
+            Need(S(transition580,"afterState")=="done" && (bool?)transition580["completed"]==true,"Completed node "+id580);
+        }
+        var proof580=Read(".workflow/runs/"+run580+"/preparation-proof.json");
+        Need((bool?)proof580["payloadCompiled"]==true && (int?)proof580["rehearsedValidationCount"]==10,"Preparation proof "+run580);
+    }
+    var expected580=AtBaseline(pin580,"docs/planning/backlog.json");
+    Need(S(expected580,"plan_version")=="0.1.290","Canonical baseline.");
+    var canonical580=Canonical(expected580).ToArray();
+    var chunk580=canonical580.Single(x=>S(x,"id")=="M12-W02-C04");
+    foreach(var id580 in new[]{"M12-W02-C04","M12-W02-C04-T1","M12-W02-C04-T1-V"})
+    {
+        var node580=canonical580.Single(x=>S(x,"id")==id580);
+        Need(S(node580,"status")=="in_progress" && node580["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id580);
+        node580["status"]="done";
+        node580["evidence"]!.AsArray().Add(JsonValue.Create(receipt580));
+    }
+    chunk580["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m12-modernization-work-package-closure-rs580.md"));
+    chunk580["readiness"]="RS579 durably completed native C04; canonical C04 lifecycle is reconciled. RS580 targets native M12-W02 closure from all four phase receipts. Canonical work package reconciliation follows durable delivery; M12 milestone gate remains separate.";
+    chunk580["refinement"]="Preserve the measured and bounded modernization acceptance from RS493, RS528, RS560 and RS579, including five admitted improvements, retained evidence limitations, rejected and deferred candidates, scoped API/Discovery parity and selected source-consumer AOT/trimming. No publication, complete API/ABI coverage or broader compatibility guarantee.";
+    expected580["plan_version"]="0.1.291";
+    Exact(expected580,Read("docs/planning/backlog.json"),"Only canonical C04 reconciliation and evidence.");
+    var native580=AtBaseline(pin580,".aura/workflow/plan/project.json");
+    var nodes580=Objects(native580,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id580 in new[]{"M12-W02-C01","M12-W02-C02","M12-W02-C03","M12-W02-C04"})
+        Need(S(nodes580.Single(x=>S(x,"id")==id580),"state")=="done","Native phase completion "+id580);
+    var work580=nodes580.Single(x=>S(x,"id")=="M12-W02");
+    Need(S(work580,"state")=="in-progress","Native work package baseline.");
+    work580["state"]="done";
+    Exact(native580,Read(".aura/workflow/plan/project.json"),"Only native M12-W02 closure.");
+    Need(File.Exists("docs/planning/decisions/m12-modernization-work-package-closure-rs580.md"),"Closure document.");
+    Console.WriteLine("MATH-RS580-MODERNIZATION-CLOSURE|phaseReceipts=4|canonicalC04=done|nativeWorkPackage=done|milestoneGate=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-modernized-verification-closure"])
 {
     const string pin579="dfbcd6a308f717923e523b0ca4115e694ef0b8d1";
