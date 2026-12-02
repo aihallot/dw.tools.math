@@ -1,11 +1,11 @@
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS562",1,"test: observe Native AOT and trimming IR baseline","0.1.82",priorInvocationFailureCount:0,preparationFailureCount:0,allocatedAttemptFailureCount:0,firstPassSucceeded:true,expectedCorrectionMode:false);
+p.Workflow.RequirePriorSuccess("RS563",1,"test: verify retained Native AOT and trimming IR evidence","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","in-progress");
 p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.285"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedBenchmark.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/m12-aot-ir-evidence-rs562.json"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-ir-retained-verification-rs563.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12AotCodecsRandomConsumer.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-codecs-random-red-baseline-rs564.md"));
 return p.Complete();
