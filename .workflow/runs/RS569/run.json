@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "RS569",
+  "title": "Record bounded source-consumer AOT trimming support and package disposition",
+  "state": "prepared",
+  "commitMessage": "docs: classify bounded AOT trimming support and package implications",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "contribution": {
+    "summary": "Classify independently verified AOT, trimming and analyzer observations and retain existing production metadata.",
+    "value": "Verify package dependency boundaries and durable qualification receipts without replay or broad support claims.",
+    "debtChanges": [
+      "Package-consumer, evaluated analyzer property and broader target/API coverage remain unqualified; RS562 final lock hashes remain unrecorded."
+    ],
+    "nextAction": "Prepare differential modernized baseline certification, historical fragile regressions first, followed by broad compatibility and Discovery verification.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs569-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs569-aot-support-disposition",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-aot-support-disposition"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
