@@ -1,12 +1,12 @@
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS568",1,"test: verify retained AOT trimming analyzer evidence","0.1.82",priorInvocationFailureCount:0,preparationFailureCount:0,allocatedAttemptFailureCount:0,firstPassSucceeded:true,expectedCorrectionMode:false);
+p.Workflow.RequirePriorSuccess("RS569",1,"docs: classify bounded AOT trimming support and package implications","0.1.82",priorInvocationFailureCount:0,preparationFailureCount:0,allocatedAttemptFailureCount:0,firstPassSucceeded:true,expectedCorrectionMode:false);
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-G","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-V","not-ready");
 p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.287"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedBenchmark.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12ModernizedFragileRegression.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-modernized-fragile-regression-rs570.md"));
 return p.Complete();
