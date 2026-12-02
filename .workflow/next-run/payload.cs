@@ -2,10 +2,12 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS575",2,"test: qualify modernized package API and Discovery parity","0.1.82",priorInvocationFailureCount:2,preparationFailureCount:1,allocatedAttemptFailureCount:1,firstPassSucceeded:false,expectedCorrectionMode:true,expectedCorrectionSourceAttempt:1);
+p.Workflow.RequirePriorSuccess("RS576",1,"chore: close modernized baseline GREEN and ready verification","0.1.82",priorInvocationFailureCount:0,preparationFailureCount:0,allocatedAttemptFailureCount:0,firstPassSucceeded:true,expectedCorrectionMode:false,expectedCorrectionSourceAttempt:null);
 p.ProjectPlan.RequireNodeState("M12-W02-C04","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1","in-progress");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.287"),JsonValue.Create("0.1.288"));
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-G","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.288"),JsonValue.Create("0.1.289"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -15,67 +17,43 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
-    var chunk576=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04")!;
-    string[] additions576=[
-        ".aura/workflow/reports/RS567/attempt-001.json",
-        "docs/engineering/m12-aot-analyzer-evidence-rs567.json",
-        "docs/planning/decisions/m12-aot-analyzer-retained-verification-rs568.md",
-        ".aura/workflow/reports/RS568/attempt-001.json",
-        "docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md",
-        ".aura/workflow/reports/RS569/attempt-001.json",
-        "docs/engineering/ProbeM12ModernizedFragileRegression.cs",
-        "docs/planning/decisions/m12-modernized-fragile-regression-rs570.md",
-        ".aura/workflow/reports/RS570/attempt-001.json",
-        "docs/engineering/ProbeM12ModernizedFullRegression.cs",
-        "docs/planning/decisions/m12-modernized-full-regression-rs571.md",
-        ".aura/workflow/reports/RS571/attempt-001.json",
-        "docs/planning/decisions/m12-modernized-performance-comparison-rs572.md",
-        ".aura/workflow/reports/RS572/attempt-001.json",
-        "docs/engineering/ProbeM12ModernizedPackageCandidates.cs",
-        "docs/planning/decisions/m12-modernized-package-candidates-rs573.md",
-        ".aura/workflow/reports/RS573/attempt-001.json",
-        "docs/engineering/m12-modernized-package-evidence-rs573.json",
-        "docs/planning/decisions/m12-modernized-package-retained-verification-rs574.md",
-        ".aura/workflow/reports/RS574/attempt-002.json",
-        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
-        "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md",
-        ".aura/workflow/reports/RS575/attempt-002.json",
-        "docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md"
-    ];
-    string[] commandAdditions576=[
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-analyzer-observation",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-support-disposition",
-        "dotnet run --file docs/engineering/ProbeM12ModernizedFragileRegression.cs -- --check",
-        "dotnet run --file docs/engineering/ProbeM12ModernizedFullRegression.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-performance-comparison",
-        "dotnet run --file docs/engineering/ProbeM12ModernizedPackageCandidates.cs -- --check",
-        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-package-candidates",
-        "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-modernized-candidate-compatibility"
-    ];
-    var target576=(string?)doc["plan_version"]=="0.1.288";
-    if(!target576&&(string?)doc["plan_version"]!="0.1.287")throw new InvalidOperationException("RS576 version.");
-    var files576=chunk576["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var commands576=chunk576["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
-    if(target576)
+    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04")!;
+    var task=chunk["tasks"]!.AsArray().Single()!;
+    var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1-G")!;
+    var verify=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1-V")!;
+    string[] additions=["docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md"];
+    const string receipt=".aura/workflow/reports/RS576/attempt-001.json";
+    const string command="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-activation";
+    const string readiness="RED and GREEN done; Verification in progress. RS577 reconciles delivered GREEN closure. Independent final acceptance and retained baseline evidence review remain pending.";
+    const string refinement="Preserve the bounded AOT/trimming disposition, modernized net11 regression, selected historical performance comparisons, diagnostic package identities and scoped API/Discovery parity. Independently verify the retained final regression and acceptance evidence without rebuilding or replaying qualified experiments. No publication or broader compatibility claim.";
+    var target=(string?)doc["plan_version"]=="0.1.289";
+    if(!target && (string?)doc["plan_version"]!="0.1.288")throw new InvalidOperationException("RS577 version.");
+    var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var evidence=green["evidence"]!.AsArray();
+    if((string?)green["status"]!=(target?"done":"in_progress") ||
+        (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
+        (string?)verify["status"]!=(target?"in_progress":"planned") || verify["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS577 lifecycle.");
+    if(!target)
     {
-        if(additions576.Any(x=>files576.Count(y=>y==x)!=1)||commandAdditions576.Any(x=>commands576.Count(y=>y==x)!=1))
-            throw new InvalidOperationException("RS576 target references mismatch.");
+        if(additions.Any(x=>files.Contains(x,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
+            throw new InvalidOperationException("RS577 baseline references.");
+        green["status"]="done";
+        green["evidence"]=p.Json.StringArray(new[]{receipt});
+        verify["status"]="in_progress";
+        chunk["files"]=p.Json.StringArray(files.Concat(additions).ToArray());
+        chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
+        chunk["readiness"]=readiness;
+        chunk["refinement"]=refinement;
+        doc["plan_version"]="0.1.289";
     }
-    else
-    {
-        chunk576["files"]=p.Json.StringArray(files576.Concat(additions576).Distinct(StringComparer.Ordinal).ToArray());
-        chunk576["commands"]=p.Json.StringArray(commands576.Concat(commandAdditions576).Distinct(StringComparer.Ordinal).ToArray());
-    }
-    const string readiness576="RS567 through RS575 qualify the bounded AOT and trimming disposition, modernized net11 baseline, retained performance, isolated package identities and scoped API/Discovery parity. RS576 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery.";
-    const string refinement576="Preserve the five admitted improvements and rejected candidates, 2755 passing regression tests, thirteen diagnostic package identities and scoped reflection parity. Keep AOT/trimming support bounded to selected win-x64 source consumers; no package-consumer or blanket annotation claim. No new measurements, production changes, publication or broader compatibility guarantee.";
-    if(target576&&((string?)chunk576["readiness"]!=readiness576||(string?)chunk576["refinement"]!=refinement576))
-        throw new InvalidOperationException("RS576 target mismatch.");
-    chunk576["readiness"]=readiness576;
-    chunk576["refinement"]=refinement576;
-    doc["plan_version"]="0.1.288";
+    else if(additions.Any(x=>files.Count(y=>y==x)!=1) || commands.Count(x=>x==command)!=1 ||
+        (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
+        throw new InvalidOperationException("RS577 target mismatch.");
 });
 using(var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -92,7 +70,5 @@ using(var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C04-T1-G");
-p.ProjectPlan.TransitionNode("M12-W02-C04-T1-V","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C04-T1-V","ready","in-progress");
 return p.Complete();
