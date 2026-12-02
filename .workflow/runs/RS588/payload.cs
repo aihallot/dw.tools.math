@@ -1,0 +1,68 @@
+using System.Diagnostics;
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS587",1,"docs: consolidate Discovery observation and ready decision","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-A","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-B","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.297"),JsonValue.Create("0.1.298"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9AssessaPublishedHandoff.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ValidateM9RequestDeliveryReconciliation.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateAssessaM9Admission.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-discovery-decision-activation-rs588.md"));
+p.Json.EditObject("docs/planning/backlog.json",doc =>
+{
+    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01")!;
+    var task=chunk["tasks"]!.AsArray().Single()!;
+    var observation=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01-T1-B")!;
+    var decision=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01-T1-C")!;
+    const string receipt=".aura/workflow/reports/RS587/attempt-001.json";
+    const string addition="docs/planning/decisions/m13-discovery-decision-activation-rs588.md";
+    const string command="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-decision-activation";
+    const string readiness="RS587 durably completed native Observation and readied Decision. RS588 reconciles canonical Observation and activates Decision. Preserve frozen protocol and bounded source evidence; current package migration and host alignment remain unqualified.";
+    var target=(string?)doc["plan_version"]=="0.1.298";
+    if(!target&&(string?)doc["plan_version"]!="0.1.297")throw new InvalidOperationException("RS588 version.");
+    var evidence=observation["evidence"]!.AsArray();
+    if((string?)observation["status"]!=(target?"done":"in_progress") ||
+        (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
+        (string?)decision["status"]!=(target?"in_progress":"planned"))
+        throw new InvalidOperationException("RS588 lifecycle baseline.");
+    var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    if(!target)
+    {
+        if(files.Contains(addition,StringComparer.Ordinal)||commands.Contains(command,StringComparer.Ordinal))throw new InvalidOperationException("RS588 baseline paths.");
+        observation["status"]="done";
+        observation["evidence"]=p.Json.StringArray(new[]{receipt});
+        decision["status"]="in_progress";
+        chunk["files"]=p.Json.StringArray(files.Append(addition).ToArray());
+        chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
+        chunk["readiness"]=readiness;
+        doc["plan_version"]="0.1.298";
+    }
+    else if(files.Count(x=>x==addition)!=1 || commands.Count(x=>x==command)!=1 || (string?)chunk["readiness"]!=readiness)
+        throw new InvalidOperationException("RS588 canonical target mismatch.");
+});
+using (var process=new Process{StartInfo=new ProcessStartInfo
+{
+    FileName="dotnet",WorkingDirectory=p.RepositoryRoot,UseShellExecute=false,
+    RedirectStandardOutput=true,RedirectStandardError=true
+}})
+{
+    foreach(var arg in new[]{"run","--file","docs/planning/ValidatePlan.cs","--","--write"}) process.StartInfo.ArgumentList.Add(arg);
+    if(!process.Start()) throw new InvalidOperationException("Renderer unavailable.");
+    var stdout=process.StandardOutput.ReadToEndAsync();
+    var stderr=process.StandardError.ReadToEndAsync();
+    if(!process.WaitForExit(240000)){process.Kill(entireProcessTree:true);throw new TimeoutException("Renderer timed out.");}
+    var output=stdout.GetAwaiter().GetResult()+"\n"+stderr.GetAwaiter().GetResult();
+    Console.WriteLine(output);
+    if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
+}
+p.ProjectPlan.TransitionNode("M13-W01-C01-T1-C","ready","in-progress");
+return p.Complete();
