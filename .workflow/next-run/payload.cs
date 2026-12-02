@@ -2,10 +2,10 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS587",1,"docs: consolidate Discovery observation and ready decision","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS588",1,"chore: reconcile Discovery observation and activate decision","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-A","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C01-T1-B","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.297"),JsonValue.Create("0.1.298"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.298"),JsonValue.Create("0.1.299"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -15,39 +15,47 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-discovery-decision-activation-rs588.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-discovery-authority-closure-rs589.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
-    var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01")!;
-    var task=chunk["tasks"]!.AsArray().Single()!;
+    var c1=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01")!;
+    var c2=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C02")!;
+    var task=c1["tasks"]!.AsArray().Single()!;
     var observation=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01-T1-B")!;
     var decision=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C01-T1-C")!;
-    const string receipt=".aura/workflow/reports/RS587/attempt-001.json";
-    const string addition="docs/planning/decisions/m13-discovery-decision-activation-rs588.md";
-    const string command="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-decision-activation";
-    const string readiness="RS587 durably completed native Observation and readied Decision. RS588 reconciles canonical Observation and activates Decision. Preserve frozen protocol and bounded source evidence; current package migration and host alignment remain unqualified.";
-    var target=(string?)doc["plan_version"]=="0.1.298";
-    if(!target&&(string?)doc["plan_version"]!="0.1.297")throw new InvalidOperationException("RS588 version.");
-    var evidence=observation["evidence"]!.AsArray();
-    if((string?)observation["status"]!=(target?"done":"in_progress") ||
-        (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
-        (string?)decision["status"]!=(target?"in_progress":"planned"))
-        throw new InvalidOperationException("RS588 lifecycle baseline.");
-    var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
-    var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    const string addition="docs/planning/decisions/m13-discovery-authority-closure-rs589.md";
+    const string command="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-closure";
+    const string c1read="RS588 delivered Decision activation. RS589 targets native Decision, task and C01 closure and C02 RED readiness. Canonical closure awaits durable delivery; current package migration and host alignment remain unqualified.";
+    const string c1ref="Retain frozen dw.discovery/1.0.0-draft.1 schema 2, M8 producer generators, four capability identities, legacy fingerprints and historical bundles unchanged. Defer a Math-specific adapter until a concrete Math-owned gap is established. Shared protocol and inspection gaps belong to neutral Discovery and generic metadata accounting to the NuGet owner. No current consumer migration, host authorization or publication.";
+    const string c2read="C02 remains canonically planned until durable C01 closure is reconciled. Native RED readiness targets the bounded provider and fixture gap observation defined in RS589; no full inventory, package compatibility or Discovery admission is claimed.";
+    const string c2ref="Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open.";
+    bool target=(string?)doc["plan_version"]=="0.1.299";
+    if(!target&&(string?)doc["plan_version"]!="0.1.298")throw new InvalidOperationException("RS589 version.");
+    if((string?)c1["status"]!="in_progress"||(string?)c2["status"]!="planned"||
+        (string?)observation["status"]!="done"||(string?)decision["status"]!="in_progress"||
+        decision["evidence"]!.AsArray().Count!=0)throw new InvalidOperationException("RS589 lifecycle baseline.");
+    foreach(var chunk in new[]{c1,c2})
+    {
+        var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
+        if(!target)
+        {
+            if(files.Contains(addition,StringComparer.Ordinal))throw new InvalidOperationException("RS589 duplicate file.");
+            chunk["files"]=p.Json.StringArray(files.Append(addition).ToArray());
+        }
+        else if(files.Count(x=>x==addition)!=1)throw new InvalidOperationException("RS589 target file.");
+    }
+    var commands=c1["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
     if(!target)
     {
-        if(files.Contains(addition,StringComparer.Ordinal)||commands.Contains(command,StringComparer.Ordinal))throw new InvalidOperationException("RS588 baseline paths.");
-        observation["status"]="done";
-        observation["evidence"]=p.Json.StringArray(new[]{receipt});
-        decision["status"]="in_progress";
-        chunk["files"]=p.Json.StringArray(files.Append(addition).ToArray());
-        chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
-        chunk["readiness"]=readiness;
-        doc["plan_version"]="0.1.298";
+        if(commands.Contains(command,StringComparer.Ordinal))throw new InvalidOperationException("RS589 duplicate command.");
+        c1["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
+        c1["readiness"]=c1read;c1["refinement"]=c1ref;
+        c2["readiness"]=c2read;c2["refinement"]=c2ref;
+        doc["plan_version"]="0.1.299";
     }
-    else if(files.Count(x=>x==addition)!=1 || commands.Count(x=>x==command)!=1 || (string?)chunk["readiness"]!=readiness)
-        throw new InvalidOperationException("RS588 canonical target mismatch.");
+    else if(commands.Count(x=>x==command)!=1 || (string?)c1["readiness"]!=c1read || (string?)c1["refinement"]!=c1ref ||
+        (string?)c2["readiness"]!=c2read || (string?)c2["refinement"]!=c2ref)
+        throw new InvalidOperationException("RS589 canonical target mismatch.");
 });
 using (var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -64,5 +72,10 @@ using (var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.TransitionNode("M13-W01-C01-T1-C","ready","in-progress");
+p.ProjectPlan.ConvergeNodeToDone("M13-W01-C01-T1-C");
+p.ProjectPlan.ConvergeNodeToDone("M13-W01-C01-T1");
+p.ProjectPlan.ConvergeNodeToDone("M13-W01-C01");
+p.ProjectPlan.TransitionNode("M13-W01-C02","not-ready","ready");
+p.ProjectPlan.TransitionNode("M13-W01-C02-T1","not-ready","ready");
+p.ProjectPlan.TransitionNode("M13-W01-C02-T1-R","not-ready","ready");
 return p.Complete();
