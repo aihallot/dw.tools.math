@@ -59,6 +59,84 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-discovery-authority-closure"])
+{
+    const string pin589="67d5792dafd4ce1ab29acecaa6e228596b13427e";
+    const string receipt589=".aura/workflow/reports/RS588/attempt-001.json";
+    var report589=Read(receipt589);
+    Exact(AtBaseline(pin589,receipt589),report589,"Immutable Decision activation receipt.");
+    Need(S(report589,"runId")=="RS588" && S(report589,"outcome")=="succeeded" &&
+        (int?)report589["attempt"]==1 && S(report589["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report589["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report589["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report589["boundaryViolations"]!.AsArray().Count==0,"Decision activation lineage.");
+    var transition589=Objects(report589["progress"]!,"transitions").Single();
+    Need(S(transition589,"id")=="M13-W01-C01-T1-C" && S(transition589,"beforeState")=="ready" && S(transition589,"afterState")=="in-progress" && (bool?)transition589["completed"]==false,"Delivered Decision activation.");
+    Need(Objects(report589["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs588-m13-discovery-decision-activation")==1 &&
+        (bool?)Read(".workflow/runs/RS588/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS588/preparation-proof.json")["rehearsedValidationCount"]==10,"Activation proof.");
+    var observation589=Read("docs/discovery/qualification/m13-discovery-authority-observation-rs586.json");
+    Exact(AtBaseline(pin589,"docs/discovery/qualification/m13-discovery-authority-observation-rs586.json"),observation589,"Immutable Observation evidence.");
+    var neutral589=observation589["upstream"]!["neutral"]!;
+    var decisionOwner589=observation589["upstream"]!["decision"]!;
+    Need(S(neutral589,"repository")=="aihallot/dw.tools" && S(neutral589,"project")=="dw.discovery" &&
+        S(neutral589,"schemaBlob")==S(decisionOwner589,"schemaBlob") && S(neutral589,"fixtureBlob")==S(decisionOwner589,"fixtureBlob"),"Shared frozen authority.");
+    Need(S(observation589["upstream"]!["aura"]!,"disposition")=="host-contract-not-established" &&
+        S(observation589,"sourceBridgeDisposition")=="source-only-not-qualified-in-published-package" &&
+        (int?)observation589["historicalNeutral"]!["neutralRefusals"]==4 &&
+        (bool?)observation589["migrationAuthorized"]==false && (bool?)observation589["hostAuthorization"]==false &&
+        (bool?)observation589["publication"]==false,"Bounded owner and compatibility disposition.");
+    var protocol589=Read("docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json");
+    Need(Objects(protocol589,"sourceFiles").Count()==17 && Objects(protocol589,"bindings").Count()==4 &&
+        Objects(protocol589,"fixtures").Count()==13 && Objects(protocol589,"packages").Count()==3,"Bounded protocol roster.");
+    foreach(var source589 in Objects(protocol589,"sourceFiles"))
+    {
+        var path589=S(source589,"path");
+        Need(AtBaselineText(pin589,path589).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path589).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged source "+path589);
+    }
+    foreach(var path589 in new[]{"docs/discovery/qualification/m13-discovery-observation-protocol-rs584.json","docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs","docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md","docs/planning/decisions/m12-bounded-inventory-owner-deferral-rs444.md"})
+        Need(AtBaselineText(pin589,path589).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path589).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path589);
+    var manifest589=Read("docs/discovery/qualification/m8-discovery-manifest.json");
+    Need(manifest589["brokerCandidateIds"]!.AsArray().Count==0,"No broker admission.");
+    var expected589=AtBaseline(pin589,"docs/planning/backlog.json");
+    Need(S(expected589,"plan_version")=="0.1.298","Canonical baseline.");
+    var canonical589=Canonical(expected589).ToArray();
+    var c1589=canonical589.Single(x=>S(x,"id")=="M13-W01-C01");
+    var c2589=canonical589.Single(x=>S(x,"id")=="M13-W01-C02");
+    Need(S(c1589,"status")=="in_progress" && S(c2589,"status")=="planned" &&
+        S(canonical589.Single(x=>S(x,"id")=="M13-W01-C01-T1-B"),"status")=="done" &&
+        S(canonical589.Single(x=>S(x,"id")=="M13-W01-C01-T1-C"),"status")=="in_progress","Canonical closure baseline.");
+    foreach(var chunk589 in new[]{c1589,c2589})
+        chunk589["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-discovery-authority-closure-rs589.md"));
+    c1589["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-discovery-authority-closure"));
+    c1589["readiness"]="RS588 delivered Decision activation. RS589 targets native Decision, task and C01 closure and C02 RED readiness. Canonical closure awaits durable delivery; current package migration and host alignment remain unqualified.";
+    c1589["refinement"]="Retain frozen dw.discovery/1.0.0-draft.1 schema 2, M8 producer generators, four capability identities, legacy fingerprints and historical bundles unchanged. Defer a Math-specific adapter until a concrete Math-owned gap is established. Shared protocol and inspection gaps belong to neutral Discovery and generic metadata accounting to the NuGet owner. No current consumer migration, host authorization or publication.";
+    c2589["readiness"]="C02 remains canonically planned until durable C01 closure is reconciled. Native RED readiness targets the bounded provider and fixture gap observation defined in RS589; no full inventory, package compatibility or Discovery admission is claimed.";
+    c2589["refinement"]="Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open.";
+    expected589["plan_version"]="0.1.299";
+    Exact(expected589,Read("docs/planning/backlog.json"),"Only canonical decision and RED refinement.");
+    var native589=AtBaseline(pin589,".aura/workflow/plan/project.json");
+    var nodes589=Objects(native589,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id589 in new[]{"M13-W01-C01-T1-C","M13-W01-C01-T1","M13-W01-C01"})
+    {
+        var n589=nodes589.Single(x=>S(x,"id")==id589);
+        Need(S(n589,"state")=="in-progress","Closure baseline "+id589);
+        n589["state"]="done";
+    }
+    foreach(var id589 in new[]{"M13-W01-C02","M13-W01-C02-T1","M13-W01-C02-T1-R"})
+    {
+        var n589=nodes589.Single(x=>S(x,"id")==id589);
+        Need(S(n589,"state")=="not-ready","RED baseline "+id589);
+        n589["state"]="ready";
+    }
+    Exact(native589,Read(".aura/workflow/plan/project.json"),"Only C01 closure and C02 RED readiness.");
+    var record589=File.ReadAllText("docs/planning/decisions/m13-discovery-authority-closure-rs589.md");
+    foreach(var marker589 in new[]{"Unchanged producer reuse: selected","Math adapter: deferred","Owner-owned proposal: retain","MATH-XR-008 remains open","Current host alignment remains unknown","No new capability, migration, host authorization","e29a024f31aa273d0f15daa656f801ccbc5b6ecb"})
+        Need(record589.Contains(marker589,StringComparison.Ordinal),"Decision disposition "+marker589);
+    Console.WriteLine("MATH-RS589-DISCOVERY-DECISION|reuse=unchanged|adapter=deferred|sharedGaps=owner-owned|host=unknown|c01=done|c02Red=ready|migration=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-decision-activation"])
 {
     const string pin588="9a97bfc1d692f24136fd238bb5d90cc454cc8297";
