@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS563",
+  "title": "Independently verify retained Native AOT and trimming IR observation",
+  "state": "prepared",
+  "commitMessage": "test: verify retained Native AOT and trimming IR evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS562 and independently reconstruct all three deployment-mode dispositions from retained evidence.",
+    "value": "Verify the report and command-log identities, complete source roster, audited locked restore commands, fixture and published output hashes, and independently classify terminal results with five negative controls.",
+    "debtChanges": [
+      "Copied project lockfiles can reflect RID-specific restores; no final lockfile hash was recorded by RS562. This verification does not claim independent compiler provenance or fresh execution.",
+      "Further Codecs/random coverage and justified GREEN work remain separate."
+    ],
+    "nextAction": "Classify actual trimmed and Native AOT observations and prepare bounded follow-up coverage or prerequisite diagnosis.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-aot-ir-evidence-rs562.json",
+    "docs/planning/decisions/m12-aot-ir-retained-verification-rs563.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs563-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs563-retained-aot-ir",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-aot-ir-observation"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
