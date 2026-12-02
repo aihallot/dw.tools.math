@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.300",
+  "plan_version": "0.1.301",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12324,11 +12324,27 @@
         "docs/engineering/fixtures/M12MetadataProviderFixture.cs",
         "docs/engineering/fixtures/M12MetadataProviderConsumer.cs",
         "docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json",
-        "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md"
+        "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md",
+        "docs/engineering/m13-metadata-red-frontier-rs593.json",
+        "docs/planning/decisions/m13-api-introspection-red-closure-rs593.md",
+        "docs/coordination/requests/MATH-XR-008-current-provider-red-evidence-rs593.md",
+        "docs/engineering/fixtures/M13MetadataAccountingFixture.cs",
+        "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs",
+        "docs/engineering/fixtures/M13MetadataSignatureFixture.cs",
+        "docs/engineering/fixtures/M13MetadataForwardTarget.cs",
+        "docs/engineering/fixtures/M13MetadataSignatureConsumer.cs",
+        "docs/planning/decisions/m13-api-introspection-red-extended-fixture-rs591.md",
+        "docs/planning/decisions/m13-api-introspection-red-signature-forwarder-rs592.md",
+        ".aura/workflow/reports/RS590/attempt-001.json",
+        ".aura/workflow/reports/RS591/attempt-001.json",
+        ".aura/workflow/reports/RS592/attempt-001.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
-        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-provider"
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-provider",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-closure",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-extended-provider",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-signature-provider"
       ],
       "evidence": [],
       "tasks": [
@@ -12364,8 +12380,8 @@
           ]
         }
       ],
-      "readiness": "RS589 C02/T1/RED readiness reconciled. RS590 activates native and canonical RED and targets independent re-observation of the exact 20260.20261202.1001 private provider with the retained RS438 fixture and oracle. Expanded metadata accounting remains pending; no GREEN or Discovery admission.",
-      "refinement": "Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open. First RED slice: independently acquire the exact physical version directory for 20260.20261202.1001, check owner archive/DLL and all five dependency archive identities, and reobserve the retained RS438 fixture/oracle. Extend independent fixture coverage only after this measured provider baseline."
+      "readiness": "RS590-RS592 delivered independent bounded RED observations on the exact current private provider. RS593 targets native RED completion and a ready-for-owner MATH-XR-008 evidence supplement; GREEN and VERIFY remain not-ready pending an admissible shared metadata-only route. Canonical RED closure awaits durable delivery.",
+      "refinement": "Preserve the accepted C02 full-accounting contract and historical RS438-RS443 evidence. The exact current provider exposes bounded public-only declaration and signature data but lacks event declarations, generic constraints, protected surface, unambiguous nested type identity, base/interface/override relationships, optional defaults, nullable annotations, out direction and forwarders. Reuse shared metadata inspection; no competing parser. Seek an owner-attested additive or equivalent qualified metadata-only route before GREEN; independently qualify the exact binary and refresh the full source/assembly roster before downstream Discovery admission. No transmission, migration or publication inferred."
     },
     {
       "id": "M13-W01-C03",

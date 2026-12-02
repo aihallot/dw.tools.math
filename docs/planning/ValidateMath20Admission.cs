@@ -59,6 +59,122 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-api-introspection-red-closure"])
+{
+    const string pin593="deaa9c6acd2850db4add6f36136e5e37b99f0d28";
+    var evidence593=Read("docs/engineering/m13-metadata-red-frontier-rs593.json");
+    Need(S(evidence593,"kind")=="bounded-m13-red-frontier" &&
+        (bool?)evidence593["completeInventory"]==false && (bool?)evidence593["sourceBinaryRosterRefreshed"]==false &&
+        S(evidence593,"request")=="MATH-XR-008" && S(evidence593,"requestDisposition")=="ready-for-owner-after-durable-rs593; not-transmitted" &&
+        S(evidence593,"greenDisposition")=="not-ready-until-admissible-shared-route" &&
+        (bool?)evidence593["publication"]==false,"Bounded RED disposition.");
+    var package593=evidence593["package"]!;
+    Need(S(package593,"id")=="dw.tools.nuget" && S(package593,"version")=="20260.20261202.1001" &&
+        S(package593,"archiveSha256")=="a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" && S(package593,"dllSha256")=="9d88ba82326dc891e5fb51d577b4bc45b33f044e6795392f26b6b4493aa4cbef" &&
+        S(package593,"lockSha256")=="237d3484a5e2fb698ef0c3fed9dfbbab2feb0a350e5546c2bc005b8565a55022" && S(package593,"ownerCommit")=="e29a024f31aa273d0f15daa656f801ccbc5b6ecb" &&
+        S(package593,"asBuiltCommit")=="3dfecb5abe927cf54dcafeb11622a53016baa451","Exact current provider identity.");
+    var pins593=new[]{
+        ("RS590","ac9434de63ebc71dc03f63eb4437c07bb3769543","math-rs590-current-metadata-provider",10,"4e5e1ea838df98d4f03c25c6b7e1eb693a02d6cb"),
+        ("RS591","43bedec5cee0aa0581ddfabec8015a876351ba4c","math-rs591-expanded-metadata-accounting",2,"4d63c0270fb0f2d94cbd5fbab23178e174ebe95c"),
+        ("RS592","deaa9c6acd2850db4add6f36136e5e37b99f0d28","math-rs592-signature-forwarder-accounting",2,"e6d5298f08ed95968cdedaba6fe8c58a6c2ea255")
+    };
+    var receipts593=Objects(evidence593,"receipts").ToArray();
+    Need(receipts593.Length==pins593.Length,"Exact RED receipt roster.");
+    for(var i593=0;i593<pins593.Length;i593++)
+    {
+        var (run593,commit593,validation593,proofCount593,blob593)=pins593[i593];
+        var row593=receipts593[i593];
+        var path593=".aura/workflow/reports/"+run593+"/attempt-001.json";
+        Need(S(row593,"run")==run593 && S(row593,"commit")==commit593 && S(row593,"reportPath")==path593 &&
+            S(row593,"validation")==validation593 && S(row593,"reportGitBlobSha")==blob593 &&
+            (int?)row593["proofCount"]==proofCount593 && (int?)row593["attempt"]==1 &&
+            S(row593,"executor")=="0.1.82" && (bool?)row593["firstPass"]==true,"Pinned receipt identity "+run593);
+        var report593=Read(path593);
+        Exact(AtBaseline(commit593,path593),report593,"Immutable RED report "+run593);
+        Need(S(report593,"runId")==run593 && S(report593,"outcome")=="succeeded" && (int?)report593["attempt"]==1 &&
+            S(report593["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report593["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report593["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report593["boundaryViolations"]!.AsArray().Count==0,"First-pass lineage "+run593);
+        var proofPath593=".workflow/runs/"+run593+"/preparation-proof.json";
+        var proof593=Read(proofPath593);
+        Exact(AtBaseline(commit593,proofPath593),proof593,"Immutable preparation proof "+run593);
+        Need((bool?)proof593["payloadCompiled"]==true && (int?)proof593["rehearsedValidationCount"]==proofCount593,"Preparation proof "+run593);
+        var v593=Objects(report593,"validations").Single(x=>S(x,"Id")==validation593);
+        Need((int?)v593["ExitCode"]==0 && (bool?)v593["TimedOut"]==false && (bool?)v593["Cancelled"]==false,"Focused result "+run593);
+        var markers593=S(v593,"StandardOutput").Split('\n').Select(x=>x.TrimEnd()).Where(x=>x.StartsWith("MATH-RS",StringComparison.Ordinal)).ToArray();
+        Need(markers593.SequenceEqual(Objects(row593,"markers").Select(x=>x.GetValue<string>()),StringComparer.Ordinal),"Exact markers "+run593);
+        Need(markers593.Count(x=>x=="MATH-"+run593+"-PROVIDER-LOCK|packages=6|lockSha256=237d3484a5e2fb698ef0c3fed9dfbbab2feb0a350e5546c2bc005b8565a55022|PASS")==1 &&
+            markers593.Count(x=>x.StartsWith("MATH-"+run593+"-PROVIDER-ARCHIVE|",StringComparison.Ordinal))==5 &&
+            markers593.Count(x=>x.StartsWith("MATH-"+run593+"-PROVIDER|",StringComparison.Ordinal) &&
+                x.Contains("archiveSha256=a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6|dllSha256=9d88ba82326dc891e5fb51d577b4bc45b33f044e6795392f26b6b4493aa4cbef",StringComparison.Ordinal) &&
+                x.Contains("|audit=true|publication=false|completeInventory=false|",StringComparison.Ordinal) && x.EndsWith("|PASS",StringComparison.Ordinal))==1,
+            "Exact bounded provider acquisition "+run593);
+    }
+    var markersAll593=receipts593.SelectMany(x=>Objects(x,"markers")).Select(x=>x.GetValue<string>()).ToArray();
+    foreach(var expectedMarker593 in new[]{
+        "MATH-RS438-PROVIDER-GAPS|eventDeclaration=not-represented|eventAccessors=2|genericConstraints=not-exposed-by-reviewed-contract|protectedMembers=excluded|forwarders=not-tested|completeInventory=false",
+        "MATH-RS591-ROSTER|methods=23|properties=1|missing=refused|duplicate=refused|drift=refused|repeat=identical|PASS",
+        "MATH-RS591-GAPS|event=absent|accessors=2|constraints=absent|protected=excluded|nestedTypeIdentity=ambiguous|baseInterfaceOverride=absent|forwarders=not-tested|PASS",
+        "MATH-RS591-REFUSALS|malformed=PASS|sourceBudget=PASS|methodBudget=PASS|outputBudget=PASS|cancellation=PASS",
+        "MATH-RS592-SIGNATURES|methods=10|rawSignatureParity=true|generic=true|vector=true|matrix=true|byref=true|PASS",
+        "MATH-RS592-SEMANTIC-GAPS|optionalDefault=absent|nullableAnnotations=absent|outDirection=absent|PASS",
+        "MATH-RS592-FORWARDER|exported=1|targetIdentity=match|providerReference=present|providerForwarder=absent|PASS"
+    }) Need(markersAll593.Count(x=>x==expectedMarker593)==1,"Measured RED marker "+expectedMarker593);
+    var gaps593=Objects(evidence593,"gaps").ToArray();
+    var expectedGaps593=new[]{
+        ("eventDeclaration","absent; two event accessors present","RS590,RS591"),
+        ("genericConstraints","absent from reviewed output; generic arity and positions represented","RS590,RS591,RS592"),
+        ("protectedVisibility","excluded by the public-only declaration route","RS590,RS591"),
+        ("nestedTypeIdentity","ambiguous in type projection; method declaring identities distinguish nested owners","RS591"),
+        ("baseInterfaceOverride","relationship data absent; declared ownership observed","RS591"),
+        ("optionalDefault","absent despite independently observed optional flags/default","RS592"),
+        ("nullableAnnotations","absent despite independently observed attributes/context","RS592"),
+        ("outDirection","absent despite independent ref/out flag evidence","RS592"),
+        ("forwarders","forwarder absent; assembly reference present","RS592")
+    };
+    Need(gaps593.Length==expectedGaps593.Length &&
+        gaps593.Select(x=>(S(x,"category"),S(x,"disposition"),S(x,"evidence"))).SequenceEqual(expectedGaps593),"Exact bounded gap roster.");
+    var expected593=AtBaseline(pin593,"docs/planning/backlog.json");
+    Need(S(expected593,"plan_version")=="0.1.300","Canonical baseline.");
+    var chunk593=Canonical(expected593).Single(x=>S(x,"id")=="M13-W01-C02");
+    var canonical593=Canonical(expected593).ToArray();
+    Need(S(chunk593,"status")=="in_progress" && S(canonical593.Single(x=>S(x,"id")=="M13-W01-C02-T1-R"),"status")=="in_progress" &&
+        S(canonical593.Single(x=>S(x,"id")=="M13-W01-C02-T1-G"),"status")=="planned","Canonical RED frontier.");
+    foreach(var path593 in new[]{"docs/engineering/m13-metadata-red-frontier-rs593.json","docs/planning/decisions/m13-api-introspection-red-closure-rs593.md","docs/coordination/requests/MATH-XR-008-current-provider-red-evidence-rs593.md","docs/engineering/fixtures/M13MetadataAccountingFixture.cs","docs/engineering/fixtures/M13MetadataAccountingConsumer.cs","docs/engineering/fixtures/M13MetadataSignatureFixture.cs","docs/engineering/fixtures/M13MetadataForwardTarget.cs","docs/engineering/fixtures/M13MetadataSignatureConsumer.cs","docs/planning/decisions/m13-api-introspection-red-extended-fixture-rs591.md","docs/planning/decisions/m13-api-introspection-red-signature-forwarder-rs592.md",".aura/workflow/reports/RS590/attempt-001.json",".aura/workflow/reports/RS591/attempt-001.json",".aura/workflow/reports/RS592/attempt-001.json"})
+    {
+        Need(File.Exists(path593) && !Objects(chunk593,"files").Any(x=>x.GetValue<string>()==path593),"New RED closure material "+path593);
+        chunk593["files"]!.AsArray().Add(JsonValue.Create(path593));
+    }
+    foreach(var command593 in new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-closure","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-extended-provider","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-signature-provider"})
+    {
+        Need(!Objects(chunk593,"commands").Any(x=>x.GetValue<string>()==command593),"New RED closure command.");
+        chunk593["commands"]!.AsArray().Add(JsonValue.Create(command593));
+    }
+    chunk593["readiness"]="RS590-RS592 delivered independent bounded RED observations on the exact current private provider. RS593 targets native RED completion and a ready-for-owner MATH-XR-008 evidence supplement; GREEN and VERIFY remain not-ready pending an admissible shared metadata-only route. Canonical RED closure awaits durable delivery.";
+    chunk593["refinement"]="Preserve the accepted C02 full-accounting contract and historical RS438-RS443 evidence. The exact current provider exposes bounded public-only declaration and signature data but lacks event declarations, generic constraints, protected surface, unambiguous nested type identity, base/interface/override relationships, optional defaults, nullable annotations, out direction and forwarders. Reuse shared metadata inspection; no competing parser. Seek an owner-attested additive or equivalent qualified metadata-only route before GREEN; independently qualify the exact binary and refresh the full source/assembly roster before downstream Discovery admission. No transmission, migration or publication inferred.";
+    expected593["plan_version"]="0.1.301";
+    Exact(expected593,Read("docs/planning/backlog.json"),"Only canonical RED evidence consolidation.");
+    var native593=AtBaseline(pin593,".aura/workflow/plan/project.json");
+    var nativeNodes593=Objects(native593,"milestones").SelectMany(Walk).ToArray();
+    var red593=nativeNodes593.Single(x=>S(x,"id")=="M13-W01-C02-T1-R");
+    Need(S(red593,"state")=="in-progress" &&
+        S(nativeNodes593.Single(x=>S(x,"id")=="M13-W01-C02-T1-G"),"state")=="not-ready" &&
+        S(nativeNodes593.Single(x=>S(x,"id")=="M13-W01-C02-T1-V"),"state")=="not-ready","Native RED frontier.");
+    red593["state"]="done";
+    Exact(native593,Read(".aura/workflow/plan/project.json"),"Only native RED closure; GREEN stays not-ready.");
+    foreach(var path593 in new[]{"docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md","docs/engineering/ProbeM12NuGetMetadataProvider.cs","docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/engineering/m12-inventory-frontier-rs443.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json"})
+        Need(AtBaselineText(pin593,path593).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path593).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path593);
+    var beforeIndex593=AtBaselineText(pin593,"docs/coordination/requests/README.md").Replace("\r\n","\n",StringComparison.Ordinal);
+    var expectedIndex593=beforeIndex593.Replace("- [MATH-XR-008 — NuGet public API metadata accounting](MATH-XR-008-nuget-public-api-metadata-accounting.md) (draft; not transmitted)","- [MATH-XR-008 — NuGet public API metadata accounting](MATH-XR-008-nuget-public-api-metadata-accounting.md) (draft; not transmitted)\n  - [Current-provider RED evidence and owner handoff](MATH-XR-008-current-provider-red-evidence-rs593.md) (ready for owner after durable RS593; not transmitted)",StringComparison.Ordinal);
+    Need(expectedIndex593!=beforeIndex593 && expectedIndex593==File.ReadAllText("docs/coordination/requests/README.md").Replace("\r\n","\n",StringComparison.Ordinal),"Only supplemental handoff index entry.");
+    var handoff593=File.ReadAllText("docs/coordination/requests/MATH-XR-008-current-provider-red-evidence-rs593.md");
+    foreach(var marker593 in new[]{"Status: ready_for_owner after durable RS593.","Transmission: none from Math.","a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6","9d88ba82326dc891e5fb51d577b4bc45b33f044e6795392f26b6b4493aa4cbef","ACCEPTED / REJECTED / NEEDS_CHANGE"})
+        Need(handoff593.Contains(marker593,StringComparison.Ordinal),"Handoff boundary "+marker593);
+    Console.WriteLine("MATH-RS593-RED-CLOSURE|receipts=3|gapCategories=9|red=done|green=not-ready|ownerRequest=ready-for-owner-after-delivery|transmitted=false|fullInventory=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-introspection-red-activation"])
 {
     const string pin590="60ef59e058ad0d2ee9b11fe8c59327c87e79fd8b";

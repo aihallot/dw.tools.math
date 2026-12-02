@@ -8,6 +8,7 @@ The following files are request drafts or retained request records. Their existe
 - [MATH-XR-006 — AURA electrochemical unit-profile reception](MATH-XR-006-aura-electrochemical-unit-profile.md)
 - [MATH-XR-007 — DWF / NuGet exact immutable candidate promotion](MATH-XR-007-dwf-nuget-exact-candidate-promotion.md)
 - [MATH-XR-008 — NuGet public API metadata accounting](MATH-XR-008-nuget-public-api-metadata-accounting.md) (draft; not transmitted)
+  - [Current-provider RED evidence and owner handoff](MATH-XR-008-current-provider-red-evidence-rs593.md) (ready for owner after durable RS593; not transmitted)
 - [Template and expected response](request-template.md)
 
 Fields marked TO PROVIDE are transmission preconditions, not implicit authorization.
