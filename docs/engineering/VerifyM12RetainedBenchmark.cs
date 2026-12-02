@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-modernized-performance-comparison"]){CheckModernizedPerformanceComparison();return;}
 if (args is ["--check-aot-support-disposition"]){CheckAotSupportDisposition();return;}
 if (args is ["--check-aot-analyzer-observation"]){CheckAotAnalyzerObservation();return;}
 if (args is ["--check-aot-codecs-random-observation"]){CheckAotCodecsRandomObservation();return;}
@@ -5485,4 +5486,78 @@ static void CheckAotSupportDisposition()
         "package-consumer trimming/AOT remain unqualified","not a trace of evaluated MSBuild properties","GREEN remains in progress"})
         Need(decision.Contains(token,StringComparison.Ordinal),"Decision limitation "+token);
     Console.WriteLine("MATH-RS569-AOT-SUPPORT-DISPOSITION|rid=win-x64|sourceConsumers=2|deployments=6|analyzerProjects=4|packageConsumers=unqualified|annotations=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckModernizedPerformanceComparison()
+{
+    var expected=new (int Measurement,int Verification,int Integration,string Workload,double Timing,double Baseline,double Candidate)[]
+    {
+        (486,487,490,"binary64-decode-dyadic-long",0.6821728691476591,528,456),
+        (506,507,509,"exact-shuffled-rank",0.12736027190332327,131168,131168),
+        (506,507,509,"exact-shuffled-type7",0.11139342285116989,131168,131168),
+        (506,507,509,"exact-repeated-type7",0.098515672947969,131168,131168),
+        (506,507,509,"exact-long-bits-rank",0.26969864528614873,12250864,1993440),
+        (514,515,517,"numerical-dot-long",0.4266174554928354,0,0),
+        (514,515,517,"numerical-matrix-vector",0.5468364831552999,1144,1144),
+        (514,515,517,"numerical-matrix-product-budget",0.5583103764921947,16512,16512),
+        (518,519,521,"numerical-matrix-add",0.3807935545352161,65664,32856),
+        (518,519,521,"numerical-matrix-vector",0.875801282051282,1144,592),
+        (518,519,521,"numerical-matrix-product-budget",0.6704096485755875,16512,8280),
+        (554,555,553,"scalar",0.6449051610057345,1072,688),
+        (554,555,553,"historical-corpus",0.6555902537539503,1890.1333333333334,1060.8)
+    };
+    var cache=new Dictionary<int,string[]>();
+    string[] ReadMarkers(int id)
+    {
+        if(cache.TryGetValue(id,out var cached))return cached;
+        var run="RS"+id;
+        var receipt=Read(".aura/workflow/reports/"+run+"/attempt-001.json");
+        Need(S(receipt,"runId")==run&&S(receipt,"outcome")=="succeeded"&&I(receipt,"attempt")==1&&
+            S(receipt["executor"]!,"toolVersion")=="0.1.82"&&Arr(receipt,"boundaryViolations").Length==0,
+            "Delivered comparison receipt "+run);
+        var validations=Arr(receipt,"validations");
+        Need(validations.Length>0&&validations.All(v=>I(v,"ExitCode")==0&&!B(v,"TimedOut")&&!B(v,"Cancelled")),
+            "Successful comparison validations "+run);
+        var markers=validations.SelectMany(v=>S(v,"StandardOutput").Split('\n'))
+            .Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-"+run+"-",StringComparison.Ordinal)).ToArray();
+        cache.Add(id,markers);
+        return markers;
+    }
+    var document=File.ReadAllText("docs/planning/decisions/m12-modernized-performance-comparison-rs572.md");
+    var culture=System.Globalization.CultureInfo.InvariantCulture;
+    foreach(var row in expected)
+    {
+        double timing,baseline,candidate;
+        if(row.Measurement==554)
+        {
+            var marker=ReadMarkers(555).Single(x=>x.StartsWith("MATH-RS555-PAIR-SUMMARY|workload="+row.Workload+"|",StringComparison.Ordinal));
+            var fields=marker.Split('|').Skip(1).SkipLast(1).Select(x=>x.Split('=',2)).ToDictionary(x=>x[0],x=>x[1],StringComparer.Ordinal);
+            double Number(string key)=>double.Parse(fields[key],culture);
+            timing=Number("timingRatio");baseline=Number("baselineBytes");candidate=Number("candidateBytes");
+            Need(ReadMarkers(555).Any(x=>x.StartsWith("MATH-RS555-RETAINED-INTEGRATED-JSON-MEASUREMENT|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal)),
+                "Independent integrated measurement evidence.");
+            _=ReadMarkers(553);
+        }
+        else
+        {
+            var prefix="MATH-RS"+row.Measurement+"-WORKLOAD|";
+            var observation=ReadMarkers(row.Measurement).Where(x=>x.StartsWith(prefix,StringComparison.Ordinal))
+                .Select(x=>JsonNode.Parse(x[prefix.Length..])!).Single(x=>S(x,"Workload")==row.Workload);
+            var ratios=Arr(observation,"PairedRatios").Select(x=>x.GetValue<double>()).Order().ToArray();
+            Need(ratios.Length==3&&ratios.All(x=>double.IsFinite(x)&&x>0),"Paired ratio roster.");
+            timing=ratios[1];baseline=observation["BaselineBytes"]!.GetValue<double>();candidate=observation["CandidateBytes"]!.GetValue<double>();
+            Need(timing==observation["MedianPairedRatio"]!.GetValue<double>()&&
+                ReadMarkers(row.Verification).Any(x=>x.Contains("|eligible=true|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal)),
+                "Independent eligibility evidence.");
+            _=ReadMarkers(row.Integration);
+        }
+        Need(timing==row.Timing&&baseline==row.Baseline&&candidate==row.Candidate,
+            "Exact comparison projection "+row.Workload);
+        var line="| "+row.Workload+" | RS"+row.Measurement+" / RS"+row.Verification+" | "+
+            timing.ToString("F6",culture)+" | "+baseline.ToString("R",culture)+" | "+candidate.ToString("R",culture)+" |";
+        Need(document.Contains(line,StringComparison.Ordinal),"Document projection "+row.Workload);
+    }
+    Need(ReadMarkers(571).Any(x=>x.Contains("|fullPassed=2755|failed=0|skipped=0|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal)),
+        "Modernized full baseline prerequisite.");
+    Console.WriteLine("MATH-RS572-PERFORMANCE-COMPARISON|rows=13|admittedImprovements=5|fullPassed=2755|historicalFullPassed=2722|pooled=false|newMeasurements=false|productionChanged=false|publication=false|PASS");
 }
