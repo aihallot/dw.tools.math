@@ -10,6 +10,11 @@ using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
 
+if(args is ["--check-modernized-candidate-compatibility"])
+{
+    CheckModernizedCandidateCompatibility();
+    return;
+}
 if(args is ["--check-retained-c03-compatibility"])
 {
     CheckRetainedC03Compatibility();
@@ -1591,4 +1596,137 @@ static void CheckRetainedC03Compatibility()
     Reject(()=>CheckDiscovery(substituted.RootElement),"substituted-discovery-id");
     Need(pins.All(x=>Hash(x.Key)==x.Value),"Retained artifact drift.");
     Console.WriteLine("MATH-RS559-C03-COMPATIBILITY|contexts=6|scopedAssemblies=3|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckModernizedCandidateCompatibility()
+{
+    CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture=CultureInfo.InvariantCulture;
+    const string candidateRoot="build/artifacts/m12-rs573-f5991b07b064";
+    const string version="20260.20261202.1001-rs573";
+    var expected=new (string Id,string SolutionHash,string CandidateHash,string ArchiveHash)[]
+    {
+        ("dw.quantities","a4ac110dd1cb39901ca463dfc69592de39c99835437c509a5377f74e1d652891","fd7b8266638fc71132e7f3b9cc6846f2a40bd69d838e0ace556fb65798a19be2","4fcef1c3519f66af63be245e52d2dabc6993026a9a804d86aeddf8e22654f9b7"),
+        ("dw.quantities.expression","dfd58bfb154223ce6a4873a23448a9c5c95b161a16d73e9ddc43f05cdb5bd8c1","c685ffb414aa432604b262347615fcab1faecaf54370e0d70b9b8b0bdff581ba","f4f63e0d227734a7eb71b6959a8a3f15cd5bfbbf3079cd5e829da400302820fd"),
+        ("dw.quantities.standard","29227a3a999d3a254a2bcf4d7692d695649d40f847031db196c454c0137d9b19","a4e86180f07557751ff3fc6db448d4881f84fe7b439018d4fa6974a376b6b825","afeec005891050d12076163887397442a8d78f8a31c9882104cb4b24b8f2cf48"),
+        ("dw.tools.math.analysis","8c6f5bd9c9076d0162914296e063f6a07022310eaa20e3a57cf377644d962b76","6b78fbaf3f9c083417be04316820d980db3a74cd56b8dc10eeb65a87fd91f3a6","f735bd721810b1a1515a495382f882e85da783f385400ee920a64b07e0686057"),
+        ("dw.tools.math.ir","cef01f5be10978bfc6ba3908e33d7c299689e8061ef89c94ff12d35c94779d8c","52699c6d320ae1e39e3127e5be14d1b43af34c6e34e323f467a70629c5946cc6","eedb75c3d8bba107772fb297719aa5941ac7f7a5def44fa03f84333bc489eb32"),
+        ("dw.tools.math.codecs","6ebdf8553faecc02dc4b8f86d0527e29c8d3d3b21f7ba409a70a39e0dfd033bc","6896061f6bf2cdd9c6f8b0d400f0a9ace07bed675028f57a50a6c8d38ef3b86b","f2f2e751c40f254b9d8e80b8784e2322d7f3a0c83605952b685651a680958935"),
+        ("dw.tools.math.composition","8f8dda2fce0ac2e0b766e87a113eec3048cefd024f08a69e2fdfc7da6fe6e0de","e81e22321d18baf8a227ca6bef80909593e74c47c403b7a8b305cfbd4c052ce4","39221ec04092f25daea2510f086696713e2257a460aa385eb75d3d3e88b3f711"),
+        ("dw.tools.math.numerics","06616a9142b679a2f5d8f427e8ca2678a23620b27f84251665021bbbad441a0b","d4e2a813038e37332e55e6539666cdca491c0b81a5cb6bf4548477abaed60ce8","b25a004ea61f0d1ecaff109f050822bb4966411f49d237bf02481ead87efdc98"),
+        ("dw.tools.math.symbolics","9a2666e0d5e6e6f43e2d04aa5b4ed95e4c30b9cd4d78cf1bd957ef3de44cbc5b","132b6a01a0b052c1408f3677db496fb10f8eb8f937149de258880c0a16517e9e","9023038620c834065130003983ca0fc92db66e13978068e9b052caee9b25ef86"),
+        ("dw.tools.math.distribution","00aabadc579e5382bda682102150d700770c6f351fcb2bad368bf9fd65c9d30b","1644e236b10481cd35ac75b0756ade72dd500d842a7214ae65bfccdcb8761d29","b46ddead4d9e6679e7c1c23427b8964a64eb5a896e21561a5865055973c1bea0"),
+        ("dw.tools.math.foundation","0cb3cba035be2f356ffea38dfff5c4e5f8625c17ae279470b31ed2d8ac04ff5a","6e014b70916e242cf125467eec17b72e81514c3a6828e03e7b9fc01fdb366079","55398acc892de5b9d20682b4c751f0aae0c08bb135f2074bf1a4d8eb436760f7"),
+        ("dw.tools.math.scientific","ccd639113754cc1f671742b65a3d5d6e01261d9d2d56dfd857d5b2b05e0c51c6","9f3e0d68530d043614d55f1fe6e6cf10dd9fc30eae7b840d97ed3c2aa1a110d3","d6b9176c38663636b4073997bc9158b36bc04ec7c16c0a8c3aa3961191b96b70"),
+        ("dw.tools.math.statistics","688a0590195a2e5fba2682b11305698c5115f6eec07c890d1c65d8bad7e696a0","f04ef802fdc197a8ad2f30be14331e38aca49071e808f40568e8f288543de8d9","3f5dc4888447324bcee21e7dacd646ac9755e5f7b106b76af7d692568f6d884f")
+    };
+    var historical=new Dictionary<string,(int Types,int Entries,string Hash)>(StringComparer.Ordinal)
+    {
+        ["dw.quantities"]=(19,225,"45f237b95101a51db076224d8c75daecada0774165e74a2e8cfac9efc120a778"),
+        ["dw.tools.math.statistics"]=(23,333,"dd0692b03eef7298940529d41a05fea784b1443c7d3670296e28e8202f54c02e"),
+        ["dw.tools.math.numerics"]=(18,244,"645a1eed87f279a22e5c1321061d7786b6085fb58a90b24777ae9ee3f6eea03e"),
+        ["dw.tools.math.ir"]=(19,235,"8f08070488cba206dc1c241de71b15e625c77d645a4a805311062262401c1cf3"),
+        ["dw.tools.math.codecs"]=(31,509,"63e08e114d32203dee1df842e9debea7c7dc8f616916674e88549558e705085d")
+    };
+    string Digest(string[] rows)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n",rows))));
+    string Built(string root,string id)=>Path.GetFullPath(Path.Combine(root,"build/artifacts/bin",id,"Release/net11.0",id+".dll"));
+    string Pin(string path,string digest)
+    {
+        Need(Hash(path)==digest,"Retained binary/archive identity "+path);
+        return path;
+    }
+    void Reject(Action action,string label)
+    {
+        try{action();}catch(InvalidDataException){Console.WriteLine("MATH-RS575-NEGATIVE|"+label+"|PASS");return;}
+        throw new InvalidDataException("Negative control accepted: "+label);
+    }
+    void CheckSurface(string[] left,string[] right,string label)
+    {
+        Need(left.SequenceEqual(right,StringComparer.Ordinal),"Surface mismatch "+label);
+    }
+    var solutionContext=new AssemblyLoadContext("rs575-solution",isCollectible:true);
+    var candidateContext=new AssemblyLoadContext("rs575-candidate",isCollectible:true);
+    var solution=new Dictionary<string,Assembly>(StringComparer.Ordinal);
+    var candidateAssemblies575=new Dictionary<string,Assembly>(StringComparer.Ordinal);
+    string[]? control=null;
+    try
+    {
+        foreach(var row in expected)
+        {
+            var solutionPath=Pin(Built(".",row.Id),row.SolutionHash);
+            var candidatePath=Pin(Built(Path.Combine(candidateRoot,"producer"),row.Id),row.CandidateHash);
+            Pin(Path.Combine(candidateRoot,"feed",row.Id+"."+version+".nupkg"),row.ArchiveHash);
+            var before=solutionContext.LoadFromAssemblyPath(solutionPath);
+            var after=candidateContext.LoadFromAssemblyPath(candidatePath);
+            Need(before.GetName().Name==row.Id&&after.GetName().Name==row.Id&&
+                AssemblyLoadContext.GetLoadContext(before)==solutionContext&&AssemblyLoadContext.GetLoadContext(after)==candidateContext&&
+                before.Location==solutionPath&&after.Location==candidatePath,"Loaded assembly identity "+row.Id);
+            solution.Add(row.Id,before);candidateAssemblies575.Add(row.Id,after);
+        }
+        foreach(var row in expected)
+        {
+            var before=solution[row.Id];var after=candidateAssemblies575[row.Id];
+            var left=Surface(before);var right=Surface(after);
+            CheckSurface(left,right,row.Id);
+            int types=before.GetExportedTypes().Length;
+            Need(types==after.GetExportedTypes().Length,"Exported type roster "+row.Id);
+            var digest=Digest(left);
+            if(historical.TryGetValue(row.Id,out var prior))
+                Need(types==prior.Types&&left.Length==prior.Entries&&digest==prior.Hash,"Historical scoped surface "+row.Id);
+            if(left.Length>0)control??=left;
+            Console.WriteLine("MATH-RS575-SURFACE|assembly="+row.Id+"|types="+types+"|entries="+left.Length+
+                "|sha256="+digest+"|historical="+(historical.ContainsKey(row.Id)?"true":"false")+"|differences=0|PASS");
+        }
+        Need(control is {Length:>0},"Negative control roster.");
+        Reject(()=>CheckSurface(control!,control![..^1],"missing member"),"altered-surface");
+        var first=expected[0];
+        Reject(()=>Pin(Built(".",first.Id),new string('0',64)),"substituted-binary");
+    }
+    finally{solutionContext.Unload();candidateContext.Unload();}
+    string[] ids=["math.quantity.exact-pipeline.evaluate","math.replay.try-evaluate","math.ir.canonical.encode","math.ir.hash.semantic"];
+    string[] fingerprints=["2d0a6e50c25ec8a6fe0fd66c57480c62af20ebeb8552a7c8f52579de2e228fff",
+        "8aa8781f285cb4b36bdd7eda6bedada37ee9bba5095de72f564e95b99e50e5ce",
+        "ec4026982c019292a25cf8a683210890ce30d6cd3da8bc0c58c069a324345676",
+        "bee43baf778153e5d26959e8c803de9fc25df0026c65aa40f55f16dd189a621c"];
+    void CheckDiscovery(JsonElement manifest)
+    {
+        var capabilities=manifest.GetProperty("capabilities").EnumerateArray().ToArray();
+        Need(capabilities.Length==4 && capabilities.Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+            manifest.GetProperty("brokerCandidateIds").GetArrayLength()==0,"Admitted Discovery roster.");
+        for(int i=0;i<ids.Length;i++)
+        {
+            var capability=capabilities.Single(x=>Text(x,"capabilityId")==ids[i]);
+            var binding=capability.GetProperty("binding");
+            var signature=Text(binding,"canonicalSignature");
+            Need(Text(capability,"exposure")=="AgentCallable" && capability.GetProperty("legacyIds").GetArrayLength()==0 &&
+                Text(binding,"assembly")==(i<2?"dw.tools.math.composition":"dw.tools.math.ir") &&
+                Text(binding,"fingerprint")==fingerprints[i] &&
+                Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(signature)))==fingerprints[i],
+                "Admitted binding fingerprint "+ids[i]);
+        }
+    }
+    const string canonicalPath="docs/discovery/qualification/m8-discovery-manifest.json";
+    const string bundlePath=".agents/skills/dw-tools-math/references/manifest.json";
+    var canonicalText=File.ReadAllText(canonicalPath);
+    using var canonical=JsonDocument.Parse(canonicalText);
+    using var bundle=JsonDocument.Parse(File.ReadAllText(bundlePath));
+    CheckDiscovery(canonical.RootElement);
+    CheckDiscovery(bundle.RootElement);
+    Need(JsonElement.DeepEquals(canonical.RootElement,bundle.RootElement),"Canonical and bundled Discovery parity.");
+    using var discoveryCandidates575=JsonDocument.Parse(File.ReadAllText("docs/discovery/agent-surface-candidates.json"));
+    var policy=discoveryCandidates575.RootElement;
+    Need(policy.GetProperty("proposed_agent_callable_seed").EnumerateArray().Select(x=>Text(x,"capabilityId"))
+        .ToHashSet(StringComparer.Ordinal).SetEquals(ids),"Existing selected seed.");
+    var deferred=policy.GetProperty("deferred_agent_operations").EnumerateArray().Select(x=>Text(x,"capabilityId")).ToHashSet(StringComparer.Ordinal);
+    Need(deferred.SetEquals(new[]{"math.numerics.matrix.multiply","math.numerics.vector.dot","math.numerics.matrix.solve"}),
+        "Existing deferred numerical operations.");
+    using var substituted=JsonDocument.Parse(canonicalText.Replace(ids[0],"math.numerics.matrix.multiply",StringComparison.Ordinal));
+    Reject(()=>CheckDiscovery(substituted.RootElement),"substituted-discovery-id");
+
+    foreach(var row in expected)
+    {
+        Pin(Built(".",row.Id),row.SolutionHash);
+        Pin(Built(Path.Combine(candidateRoot,"producer"),row.Id),row.CandidateHash);
+    }
+    Console.WriteLine("MATH-RS575-CANDIDATE-COMPATIBILITY|contexts=2|assemblies=13|historicalAssemblies=5|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|publication=false|PASS");
 }
