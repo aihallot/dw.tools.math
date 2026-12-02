@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.289",
+  "plan_version": "0.1.290",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12096,7 +12096,12 @@
         "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md",
         ".aura/workflow/reports/RS575/attempt-002.json",
         "docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md",
-        "docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md"
+        "docs/planning/decisions/m12-aot-modernized-verification-activation-rs577.md",
+        ".aura/workflow/reports/RS577/attempt-001.json",
+        ".aura/workflow/reports/RS578/attempt-002.json",
+        "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+        "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md",
+        "docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md"
       ],
       "commands": [
         "dotnet run --file docs/engineering/ProbeM12AotIrConsumer.cs -- --check",
@@ -12112,7 +12117,9 @@
         "dotnet run --file docs/engineering/ProbeM12ModernizedPackageCandidates.cs -- --check",
         "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-package-candidates",
         "dotnet run --file docs/engineering/ProbeM12QuantitiesCompatibility.cs -- --check-modernized-candidate-compatibility",
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-activation"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-activation",
+        "dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-final-regression",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-closure"
       ],
       "evidence": [],
       "tasks": [
@@ -12152,8 +12159,8 @@
           ]
         }
       ],
-      "readiness": "RED and GREEN done; Verification in progress. RS577 reconciles delivered GREEN closure. Independent final acceptance and retained baseline evidence review remain pending.",
-      "refinement": "Preserve the bounded AOT/trimming disposition, modernized net11 regression, selected historical performance comparisons, diagnostic package identities and scoped API/Discovery parity. Independently verify the retained final regression and acceptance evidence without rebuilding or replaying qualified experiments. No publication or broader compatibility claim."
+      "readiness": "RS578 independently verified retained regression evidence after one allocated failure. RS579 targets native VERIFY, task and C04 completion; canonical lifecycle reconciliation follows durable delivery.",
+      "refinement": "Preserve 24 assembly identities, 15 TRX identities, 140 focused and 2755 full passing tests, five admitted improvements, thirteen diagnostic package candidates, scoped API and Discovery parity, and bounded win-x64 source-consumer AOT/trimming observations. Preserve four failure events from RS574, RS575 and RS578, retained evidence limitations and all rejected or deferred candidates. No new measurement, replay, production change, publication or broader compatibility claim."
     },
     {
       "id": "M13-W01-C01",

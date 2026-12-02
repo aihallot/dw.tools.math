@@ -59,6 +59,61 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-modernized-verification-closure"])
+{
+    const string pin579="dfbcd6a308f717923e523b0ca4115e694ef0b8d1";
+    foreach(var (run579,attempt579,failures579,prep579,allocated579) in new[]{("RS563",1,0,0,0),("RS565",1,0,0,0),("RS568",1,0,0,0),("RS569",1,0,0,0),("RS570",1,0,0,0),("RS571",1,0,0,0),("RS572",1,0,0,0),("RS573",1,0,0,0),("RS574",2,1,0,1),("RS575",2,2,1,1),("RS576",1,0,0,0),("RS577",1,0,0,0),("RS578",2,1,0,1)})
+    {
+        var path579=$".aura/workflow/reports/{run579}/attempt-{attempt579:000}.json";
+        var report579=Read(path579);
+        Exact(AtBaseline(pin579,path579),report579,"Immutable receipt "+run579);
+        var lineage579=report579["priorInvocationFailures"]!;
+        Need(S(report579,"runId")==run579 && S(report579,"outcome")=="succeeded" &&
+            (int?)report579["attempt"]==attempt579 && S(report579["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)lineage579["count"]==failures579 && (int?)lineage579["preparationFailureCount"]==prep579 &&
+            (int?)lineage579["allocatedAttemptFailureCount"]==allocated579 && (bool?)lineage579["firstPassSucceeded"]==(failures579==0) &&
+            (bool?)report579["correctionMode"]==(attempt579==2) && (int?)report579["correctionSourceAttempt"]==(attempt579==2?(int?)1:null) &&
+            report579["boundaryViolations"]!.AsArray().Count==0,"Receipt lineage "+run579);
+    }
+    var retained579=Read(".aura/workflow/reports/RS578/attempt-002.json");
+    var result579=Objects(retained579,"validations").Single(x=>S(x,"Id")=="math-rs578-retained-regression");
+    Need((int?)result579["ExitCode"]==0 && (bool?)result579["TimedOut"]==false && (bool?)result579["Cancelled"]==false,"Retained regression result.");
+    var markers579=S(result579,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith("MATH-RS578-",StringComparison.Ordinal)).ToArray();
+    Need(markers579.SequenceEqual(new[]{"MATH-RS578-NEGATIVE|altered-assembly-digest|PASS","MATH-RS578-NEGATIVE|missing-project|PASS","MATH-RS578-NEGATIVE|altered-trx-digest|PASS","MATH-RS578-NEGATIVE|altered-test-outcome|PASS","MATH-RS578-NEGATIVE|missing-test-project|PASS","MATH-RS578-RETAINED-REGRESSION|projects=24|testProjects=11|focusedProjects=4|focusedClasses=18|focusedPassed=140|fullPassed=2755|historicalPassed=2722|trxFiles=15|negativeControls=5|rebuild=false|replay=false|publication=false|PASS"},StringComparer.Ordinal),"Exact final regression markers.");
+    Need(Objects(Read(".aura/workflow/reports/RS576/attempt-001.json")["progress"]!,"completions").Count(x=>S(x,"id")=="M12-W02-C04-T1-G")==1,"GREEN closure.");
+    Need(Objects(Read(".aura/workflow/reports/RS577/attempt-001.json")["progress"]!,"transitions").Count(x=>S(x,"id")=="M12-W02-C04-T1-V" && S(x,"afterState")=="in-progress")==1,"VERIFY activation.");
+    var expected579=AtBaseline(pin579,"docs/planning/backlog.json");
+    Need(S(expected579,"plan_version")=="0.1.289","Canonical baseline.");
+    var chunk579=Canonical(expected579).Single(x=>S(x,"id")=="M12-W02-C04");
+    foreach(var path579 in new string[]{".aura/workflow/reports/RS577/attempt-001.json",".aura/workflow/reports/RS578/attempt-002.json","docs/engineering/m12-modernized-regression-evidence-rs571.json","docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md","docs/planning/decisions/m12-aot-modernized-verification-closure-rs579.md"})
+    {
+        Need(File.Exists(path579) && !Objects(chunk579,"files").Any(x=>x.GetValue<string>()==path579),"New closure material "+path579);
+        chunk579["files"]!.AsArray().Add(JsonValue.Create(path579));
+    }
+    foreach(var command579 in new string[]{"dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-modernized-final-regression","dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m12-aot-modernized-verification-closure"})
+    {
+        Need(!Objects(chunk579,"commands").Any(x=>x.GetValue<string>()==command579),"New closure command.");
+        chunk579["commands"]!.AsArray().Add(JsonValue.Create(command579));
+    }
+    chunk579["readiness"]="RS578 independently verified retained regression evidence after one allocated failure. RS579 targets native VERIFY, task and C04 completion; canonical lifecycle reconciliation follows durable delivery.";
+    chunk579["refinement"]="Preserve 24 assembly identities, 15 TRX identities, 140 focused and 2755 full passing tests, five admitted improvements, thirteen diagnostic package candidates, scoped API and Discovery parity, and bounded win-x64 source-consumer AOT/trimming observations. Preserve four failure events from RS574, RS575 and RS578, retained evidence limitations and all rejected or deferred candidates. No new measurement, replay, production change, publication or broader compatibility claim.";
+    expected579["plan_version"]="0.1.290";
+    Exact(expected579,Read("docs/planning/backlog.json"),"Canonical closure evidence delta.");
+    var native579=AtBaseline(pin579,".aura/workflow/plan/project.json");
+    var nodes579=Objects(native579,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id579 in new string[]{"M12-W02-C04-T1-V","M12-W02-C04-T1","M12-W02-C04"})
+    {
+        var node579=nodes579.Single(x=>S(x,"id")==id579);
+        Need(S(node579,"state")=="in-progress","Native closure baseline "+id579);
+        node579["state"]="done";
+    }
+    Exact(native579,Read(".aura/workflow/plan/project.json"),"Only bounded C04 closure.");
+    foreach(var path579 in new[]{"docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-modernized-regression-evidence-rs571.json","docs/engineering/ProbeM12QuantitiesCompatibility.cs","docs/engineering/m12-modernized-package-evidence-rs573.json","docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md","docs/planning/decisions/m12-modernized-performance-comparison-rs572.md","docs/planning/decisions/m12-aot-modernized-green-closure-rs576.md","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json"})
+        Need(AtBaselineText(pin579,path579).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path579).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path579);
+    Console.WriteLine("MATH-RS579-C04-CLOSURE|focusedPassed=140|fullPassed=2755|assemblies=24|trxFiles=15|negativeControls=5|nativeVerification=done|nativeTask=done|nativePhase=done|canonicalReconciliation=pending|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-modernized-verification-activation"])
 {
     const string pin577="eeee54912d8506bb272fd27988f77f17d36f62a6";
