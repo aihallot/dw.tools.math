@@ -2,10 +2,11 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS565",1,"test: verify retained Native AOT and trimming codecs random evidence","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS566",1,"chore: close verified AOT trimming RED and ready GREEN","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M12-W02-C04","in-progress");
 p.ProjectPlan.RequireNodeState("M12-W02-C04-T1","in-progress");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.285"),JsonValue.Create("0.1.286"));
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.286"),JsonValue.Create("0.1.287"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -15,31 +16,44 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/Valida
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12AotAnalyzers.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-aot-analyzer-observation-rs567.md"));
 p.Json.EditObject("docs/planning/backlog.json",doc =>
 {
     var chunk=doc["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04")!;
-    string[] additions=["docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-aot-ir-evidence-rs562.json","docs/planning/decisions/m12-aot-ir-retained-verification-rs563.md","docs/engineering/ProbeM12AotCodecsRandomConsumer.cs","docs/engineering/fixtures/M12AotCodecsRandomConsumer.cs","docs/planning/decisions/m12-aot-codecs-random-red-baseline-rs564.md","docs/engineering/m12-aot-codecs-random-evidence-rs564.json","docs/planning/decisions/m12-aot-codecs-random-retained-verification-rs565.md",".aura/workflow/reports/RS562/attempt-001.json",".aura/workflow/reports/RS563/attempt-001.json",".aura/workflow/reports/RS564/attempt-001.json",".aura/workflow/reports/RS565/attempt-001.json","docs/planning/decisions/m12-aot-trimming-red-closure-rs566.md"];
-    string[] newCommands=["dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-ir-observation","dotnet run --file docs/engineering/ProbeM12AotCodecsRandomConsumer.cs -- --check","dotnet run --file docs/engineering/VerifyM12RetainedBenchmark.cs -- --check-aot-codecs-random-observation"];
-    const string readiness="RS563 and RS565 independently verified two bounded win-x64 source consumers across managed, trimmed and Native AOT modes. RS566 targets native RED completion and GREEN readiness; canonical lifecycle reconciliation follows durable delivery.";
-    const string refinement="Six deployment observations succeeded, with twelve negative controls and fifteen retained lockfile identities for RS564. Preserve the RS562 final lock provenance limitation. Qualify only selected consumer scopes; GREEN should assess explicit support disposition and package/analyzer implications before any production annotation. No blanket compatibility, fresh timing or publication claim.";
-    var target=(string?)doc["plan_version"]=="0.1.286";
-    if(!target && (string?)doc["plan_version"]!="0.1.285")throw new InvalidOperationException("RS566 version.");
+    var task=chunk["tasks"]!.AsArray().Single()!;
+    var red=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1-R")!;
+    var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M12-W02-C04-T1-G")!;
+    string[] additions=["docs/planning/decisions/m12-aot-analyzer-observation-rs567.md","docs/engineering/ProbeM12AotAnalyzers.cs"];
+    const string receipt=".aura/workflow/reports/RS566/attempt-001.json";
+    const string command="dotnet run --file docs/engineering/ProbeM12AotAnalyzers.cs -- --check";
+    const string readiness="RED done; GREEN in progress. RS567 reconciles delivered closure and observes explicit trimming, AOT and single-file analyzer diagnostics in an isolated copy of the four qualified library projects. No production annotation is admitted.";
+    const string refinement="Preserve qualified win-x64 direct-call consumer evidence. Enable analyzers explicitly on isolated library builds with audited locked restore, record complete diagnostic logs and outcomes, and distinguish analyzer findings from prerequisites or restore failures. Do not equate clean diagnostics with all-API or package compatibility. No production change, new timing or publication.";
+    var target=(string?)doc["plan_version"]=="0.1.287";
+    if(!target && (string?)doc["plan_version"]!="0.1.286")throw new InvalidOperationException("RS567 version.");
     var files=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     var commands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
+    var evidence=red["evidence"]!.AsArray();
+    if((string?)red["status"]!=(target?"done":"in_progress") ||
+        (target?evidence.Count!=1 || (string?)evidence[0]!=receipt:evidence.Count!=0) ||
+        (string?)green["status"]!=(target?"in_progress":"planned") || green["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS567 lifecycle.");
     if(!target)
     {
-        if(additions.Any(x=>files.Contains(x,StringComparer.Ordinal)) || newCommands.Any(x=>commands.Contains(x,StringComparer.Ordinal)))
-            throw new InvalidOperationException("RS566 baseline references.");
+        if(additions.Any(x=>files.Contains(x,StringComparer.Ordinal)) || commands.Contains(command,StringComparer.Ordinal))
+            throw new InvalidOperationException("RS567 baseline references.");
+        red["status"]="done";
+        red["evidence"]=p.Json.StringArray(new[]{receipt});
+        green["status"]="in_progress";
         chunk["files"]=p.Json.StringArray(files.Concat(additions).ToArray());
-        chunk["commands"]=p.Json.StringArray(commands.Concat(newCommands).ToArray());
+        chunk["commands"]=p.Json.StringArray(commands.Append(command).ToArray());
         chunk["readiness"]=readiness;
         chunk["refinement"]=refinement;
-        doc["plan_version"]="0.1.286";
+        doc["plan_version"]="0.1.287";
     }
-    else if(additions.Any(x=>files.Count(y=>y==x)!=1) || newCommands.Any(x=>commands.Count(y=>y==x)!=1) ||
+    else if(additions.Any(x=>files.Count(y=>y==x)!=1) || commands.Count(x=>x==command)!=1 ||
         (string?)chunk["readiness"]!=readiness || (string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS566 target mismatch.");
+        throw new InvalidOperationException("RS567 target mismatch.");
 });
 using(var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -56,6 +70,5 @@ using(var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M12-W02-C04-T1-R");
-p.ProjectPlan.TransitionNode("M12-W02-C04-T1-G","not-ready","ready");
+p.ProjectPlan.TransitionNode("M12-W02-C04-T1-G","ready","in-progress");
 return p.Complete();

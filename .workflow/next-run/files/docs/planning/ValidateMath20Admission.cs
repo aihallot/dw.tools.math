@@ -59,6 +59,59 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m12-aot-analyzer-observation"])
+{
+    const string pin567="e22a305c39506ac041e45bf920566d58492aa83c";
+    const string receipt567=".aura/workflow/reports/RS566/attempt-001.json";
+    var report567=Read(receipt567);
+    Exact(AtBaseline(pin567,receipt567),report567,"Immutable RS566 receipt.");
+    Need(S(report567,"runId")=="RS566" && S(report567,"outcome")=="succeeded" &&
+        (int?)report567["attempt"]==1 && S(report567["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report567["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report567["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report567["boundaryViolations"]!.AsArray().Count==0,"RS566 lineage.");
+    var transitions567=Objects(report567["progress"]!,"transitions").ToArray();
+    Need(transitions567.Length==2 &&
+        transitions567.Any(x=>S(x,"id")=="M12-W02-C04-T1-R" && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true) &&
+        transitions567.Any(x=>S(x,"id")=="M12-W02-C04-T1-G" && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false),"Delivered RED closure.");
+    Need(Objects(report567["preparationValidationEvidence"]!,"validations").Any(x=>S(x,"id")=="math-rs566-m12-aot-trimming-red-closure") &&
+        (bool?)Read(".workflow/runs/RS566/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS566/preparation-proof.json")["rehearsedValidationCount"]==10,"RED closure proof.");
+    var expected567=AtBaseline(pin567,"docs/planning/backlog.json");
+    Need(S(expected567,"plan_version")=="0.1.286","Canonical baseline.");
+    var chunk567=Canonical(expected567).Single(x=>S(x,"id")=="M12-W02-C04");
+    var red567=Canonical(expected567).Single(x=>S(x,"id")=="M12-W02-C04-T1-R");
+    var green567=Canonical(expected567).Single(x=>S(x,"id")=="M12-W02-C04-T1-G");
+    Need(S(red567,"status")=="in_progress" && S(green567,"status")=="planned" &&
+        red567["evidence"]!.AsArray().Count==0 && green567["evidence"]!.AsArray().Count==0,"Canonical lifecycle baseline.");
+    red567["status"]="done";
+    red567["evidence"]!.AsArray().Add(JsonValue.Create(receipt567));
+    green567["status"]="in_progress";
+    foreach(var path567 in new[]{"docs/planning/decisions/m12-aot-analyzer-observation-rs567.md","docs/engineering/ProbeM12AotAnalyzers.cs"})
+    {
+        Need(File.Exists(path567) && !Objects(chunk567,"files").Any(x=>x.GetValue<string>()==path567),"New experiment material "+path567);
+        chunk567["files"]!.AsArray().Add(JsonValue.Create(path567));
+    }
+    const string command567="dotnet run --file docs/engineering/ProbeM12AotAnalyzers.cs -- --check";
+    Need(!Objects(chunk567,"commands").Any(x=>x.GetValue<string>()==command567),"New experiment command.");
+    chunk567["commands"]!.AsArray().Add(JsonValue.Create(command567));
+    chunk567["readiness"]="RED done; GREEN in progress. RS567 reconciles delivered closure and observes explicit trimming, AOT and single-file analyzer diagnostics in an isolated copy of the four qualified library projects. No production annotation is admitted.";
+    chunk567["refinement"]="Preserve qualified win-x64 direct-call consumer evidence. Enable analyzers explicitly on isolated library builds with audited locked restore, record complete diagnostic logs and outcomes, and distinguish analyzer findings from prerequisites or restore failures. Do not equate clean diagnostics with all-API or package compatibility. No production change, new timing or publication.";
+    expected567["plan_version"]="0.1.287";
+    Exact(expected567,Read("docs/planning/backlog.json"),"Canonical GREEN activation only.");
+    var native567=AtBaseline(pin567,".aura/workflow/plan/project.json");
+    var nodes567=Objects(native567,"milestones").SelectMany(Walk).ToArray();
+    Need(S(nodes567.Single(x=>S(x,"id")=="M12-W02-C04-T1-R"),"state")=="done","Native RED baseline.");
+    var nativeGreen567=nodes567.Single(x=>S(x,"id")=="M12-W02-C04-T1-G");
+    Need(S(nativeGreen567,"state")=="ready","Native GREEN baseline.");
+    nativeGreen567["state"]="in-progress";
+    Exact(native567,Read(".aura/workflow/plan/project.json"),"Only GREEN activation admitted.");
+    foreach(var path567 in new[]{"src/projects/dw.quantities/dw.quantities.csproj","src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj","src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj","src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj","docs/engineering/VerifyM12RetainedBenchmark.cs","docs/engineering/m12-aot-ir-evidence-rs562.json","docs/engineering/m12-aot-codecs-random-evidence-rs564.json","global.json","Directory.Build.props","Directory.Packages.props","NuGet.config"})
+        Need(AtBaselineText(pin567,path567).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path567).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged authority "+path567);
+    Console.WriteLine("MATH-RS567-AOT-ANALYZER-GREEN-ACTIVATION|nativeRed=done|nativeGreen=in-progress|productionChanged=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m12-aot-trimming-red-closure"])
 {
     const string pin566="649ab0fe5e6fdc1ff75ca875f48496cc98dd0921";
