@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
+if (args is ["--check-aot-support-disposition"]){CheckAotSupportDisposition();return;}
 if (args is ["--check-aot-analyzer-observation"]){CheckAotAnalyzerObservation();return;}
 if (args is ["--check-aot-codecs-random-observation"]){CheckAotCodecsRandomObservation();return;}
 if (args is ["--check-aot-ir-observation"]){CheckAotIrObservation();return;}
@@ -5408,4 +5409,80 @@ static void CheckAotAnalyzerObservation()
         Console.WriteLine(marker.Replace("MATH-RS567-","MATH-RS568-",StringComparison.Ordinal).Replace("|OBSERVED","|PASS",StringComparison.Ordinal));
     Console.WriteLine("MATH-RS568-LOCKS|files="+lockCount+"|perProject=true|PASS");
     Console.WriteLine("MATH-RS568-RETAINED-AOT-ANALYZERS|rid=win-x64|projects=4|inputs=46|commands=14|negativeControls=10|rebuild=false|replay=false|productionChanged=false|publication=false|PASS");
+}
+
+static void CheckAotSupportDisposition()
+{
+    string[] names=["dw.quantities","dw.tools.math.ir","dw.tools.math.codecs","dw.tools.math.statistics"];
+    string[][] direct=[[],["dw.quantities"],["dw.tools.math.ir"],["dw.quantities"]];
+    string[][] transitive=[[],["dw.quantities"],["dw.quantities","dw.tools.math.ir"],["dw.quantities"]];
+    void NoCompatibilityClaim(XDocument project)
+    {
+        Need(!project.Descendants().Any(x=>x.Name.LocalName is "IsAotCompatible" or "IsTrimmable" or
+            "IsAotCompatibleAttribute" or "IsTrimmableAttribute"),"No blanket compatibility metadata.");
+    }
+    NoCompatibilityClaim(Xml("Directory.Build.props"));
+    NoCompatibilityClaim(Xml("Directory.Packages.props"));
+    var props=Xml("Directory.Build.props");
+    Need(props.Descendants("TargetFramework").Single().Value=="net11.0" &&
+        props.Descendants("LangVersion").Single().Value=="15.0","Stable framework and language.");
+    for(int i=0;i<names.Length;i++)
+    {
+        var name=names[i];
+        var dir="src/projects/"+name;
+        var project=Xml(dir+"/"+name+".csproj");
+        NoCompatibilityClaim(project);
+        Need(project.Descendants("PackageId").Single().Value==name &&
+            project.Descendants("IsPackable").Single().Value=="true" &&
+            project.Descendants("RestorePackagesWithLockFile").Single().Value=="true" &&
+            !project.Descendants("PackageReference").Any(),"Packable project identity "+name);
+        var refs=project.Descendants("ProjectReference").Select(x=>(string?)x.Attribute("Include")).ToArray();
+        Need(refs.SequenceEqual(direct[i].Select(n=>"../"+n+"/"+n+".csproj"),StringComparer.Ordinal),
+            "Direct project dependency "+name);
+        var dependencies=Read(dir+"/packages.lock.json")["dependencies"]!.AsObject();
+        Need(dependencies.Count==1 && dependencies.ContainsKey("net11.0"),"Locked target "+name);
+        var entries=dependencies["net11.0"]!.AsObject();
+        Need(entries.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(transitive[i]) &&
+            entries.All(x=>S(x.Value!,"type")=="Project"),"Locked project graph "+name);
+        Console.WriteLine("MATH-RS569-PACKAGE|id="+name+"|sourceGraph=qualified-scope|packageConsumer=unqualified|annotations=false|PASS");
+    }
+    string[] ReceiptMarkers(string run,string subject,string validationId)
+    {
+        var r=Read(".aura/workflow/reports/"+run+"/attempt-001.json");
+        Need(S(r,"runId")==run && S(r,"outcome")=="succeeded" && I(r,"attempt")==1 &&
+            S(r["executor"]!,"toolVersion")=="0.1.82" && S(r["git"]!,"commitMessage")==subject &&
+            !B(r,"correctionMode") && I(r["priorInvocationFailures"]!,"count")==0 &&
+            B(r["priorInvocationFailures"]!,"firstPassSucceeded") && Arr(r,"boundaryViolations").Length==0,
+            "Delivered receipt "+run);
+        var v=Arr(r,"validations").Single(x=>S(x,"Id")==validationId);
+        Need(I(v,"ExitCode")==0 && !B(v,"TimedOut") && !B(v,"Cancelled"),"Validation receipt "+run);
+        return S(v,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith("MATH-"+run+"-",StringComparison.Ordinal)).ToArray();
+    }
+    var ir=ReceiptMarkers("RS563","test: verify retained Native AOT and trimming IR evidence","math-rs563-retained-aot-ir");
+    var codecs=ReceiptMarkers("RS565","test: verify retained Native AOT and trimming codecs random evidence","math-rs565-retained-aot-codecs-random");
+    var analyzers=ReceiptMarkers("RS568","test: verify retained AOT trimming analyzer evidence","math-rs568-retained-aot-analyzers");
+    foreach(var (run,markers,negativeCount) in new[]{("RS563",ir,5),("RS565",codecs,7)})
+    {
+        Need(markers.Count(x=>x.StartsWith("MATH-"+run+"-NEGATIVE|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal))==negativeCount,
+            "Deployment negative controls "+run);
+        foreach(var mode in new[]{"managed","trimmed","aot"})
+            Need(markers.Contains("MATH-"+run+"-MODE|mode="+mode+"|stage=execution|outcome=qualified-observation|diagnostics=none|PASS",StringComparer.Ordinal),
+                "Deployment scope "+run+"/"+mode);
+    }
+    Need(ir.Contains("MATH-RS563-RETAINED-AOT-IR|rid=win-x64|modes=3|managedOracle=true|negativeControls=5|rebuild=false|replay=false|productionChanged=false|publication=false|PASS") &&
+        codecs.Contains("MATH-RS565-LOCKS|files=15|perMode=true|PASS") &&
+        codecs.Contains("MATH-RS565-RETAINED-AOT-CODECS-RANDOM|rid=win-x64|modes=3|managedOracle=true|negativeControls=7|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"),
+        "Deployment observation boundary.");
+    Need(analyzers.Count(x=>x.StartsWith("MATH-RS568-NEGATIVE|",StringComparison.Ordinal)&&x.EndsWith("|PASS",StringComparison.Ordinal))==10 &&
+        analyzers.Contains("MATH-RS568-LOCKS|files=16|perProject=true|PASS") &&
+        analyzers.Contains("MATH-RS568-RETAINED-AOT-ANALYZERS|rid=win-x64|projects=4|inputs=46|commands=14|negativeControls=10|rebuild=false|replay=false|productionChanged=false|publication=false|PASS"),
+        "Analyzer observation boundary.");
+    foreach(var name in names)
+        Need(analyzers.Contains("MATH-RS568-ANALYZER|assembly="+name+"|exit=0|codes=none|PASS"),"Analyzer scope "+name);
+    var decision=File.ReadAllText("docs/planning/decisions/m12-aot-trimming-support-disposition-rs569.md");
+    foreach(var token in new[]{"RS562 final lock hashes remain unrecorded","not a single-file deployment qualification",
+        "package-consumer trimming/AOT remain unqualified","not a trace of evaluated MSBuild properties","GREEN remains in progress"})
+        Need(decision.Contains(token,StringComparison.Ordinal),"Decision limitation "+token);
+    Console.WriteLine("MATH-RS569-AOT-SUPPORT-DISPOSITION|rid=win-x64|sourceConsumers=2|deployments=6|analyzerProjects=4|packageConsumers=unqualified|annotations=false|replay=false|productionChanged=false|publication=false|PASS");
 }
