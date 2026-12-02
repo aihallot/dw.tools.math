@@ -59,6 +59,80 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-api-introspection-red-activation"])
+{
+    const string pin590="60ef59e058ad0d2ee9b11fe8c59327c87e79fd8b";
+    const string receipt590=".aura/workflow/reports/RS589/attempt-001.json";
+    var report590=Read(receipt590);
+    Exact(AtBaseline(pin590,receipt590),report590,"Immutable C01 closure receipt.");
+    Need(S(report590,"runId")=="RS589" && S(report590,"outcome")=="succeeded" &&
+        (int?)report590["attempt"]==1 && S(report590["executor"]!,"toolVersion")=="0.1.82" &&
+        (int?)report590["priorInvocationFailures"]!["count"]==0 &&
+        (bool?)report590["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        report590["boundaryViolations"]!.AsArray().Count==0,"C01 closure lineage.");
+    var transitions590=Objects(report590["progress"]!,"transitions").ToArray();
+    var closed590=new[]{"M13-W01-C01","M13-W01-C01-T1","M13-W01-C01-T1-C"};
+    var ready590=new[]{"M13-W01-C02","M13-W01-C02-T1","M13-W01-C02-T1-R"};
+    Need(transitions590.Length==6 && closed590.All(id=>transitions590.Count(x=>S(x,"id")==id && S(x,"beforeState")=="in-progress" && S(x,"afterState")=="done" && (bool?)x["completed"]==true)==1) &&
+        ready590.All(id=>transitions590.Count(x=>S(x,"id")==id && S(x,"beforeState")=="not-ready" && S(x,"afterState")=="ready" && (bool?)x["completed"]==false)==1),"Delivered C01 closure and RED readiness.");
+    Need(Objects(report590["preparationValidationEvidence"]!,"validations").Count(x=>S(x,"id")=="math-rs589-m13-discovery-authority-closure")==1 &&
+        (bool?)Read(".workflow/runs/RS589/preparation-proof.json")["payloadCompiled"]==true &&
+        (int?)Read(".workflow/runs/RS589/preparation-proof.json")["rehearsedValidationCount"]==10,"C01 closure proof.");
+    var expected590=AtBaseline(pin590,"docs/planning/backlog.json");
+    Need(S(expected590,"plan_version")=="0.1.299","Canonical baseline.");
+    var canonical590=Canonical(expected590).ToArray();
+    foreach(var id590 in closed590)
+    {
+        var n590=canonical590.Single(x=>S(x,"id")==id590);
+        Need(S(n590,"status")=="in_progress" && n590["evidence"]!.AsArray().Count==0,"Canonical closure baseline "+id590);
+        n590["status"]="done";
+        n590["evidence"]!.AsArray().Add(JsonValue.Create(receipt590));
+    }
+    foreach(var id590 in ready590)
+    {
+        var n590=canonical590.Single(x=>S(x,"id")==id590);
+        Need(S(n590,"status")=="planned" && n590["evidence"]!.AsArray().Count==0,"Canonical RED baseline "+id590);
+        n590["status"]="in_progress";
+    }
+    var c1590=canonical590.Single(x=>S(x,"id")=="M13-W01-C01");
+    var c2590=canonical590.Single(x=>S(x,"id")=="M13-W01-C02");
+    c1590["files"]!.AsArray().Add(JsonValue.Create("docs/planning/decisions/m13-api-introspection-red-provider-rs590.md"));
+    foreach(var path590 in new[]{"docs/planning/decisions/m13-api-introspection-red-provider-rs590.md","docs/engineering/ProbeM12NuGetMetadataProvider.cs","docs/engineering/fixtures/M12MetadataProviderFixture.cs","docs/engineering/fixtures/M12MetadataProviderConsumer.cs","docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md"})
+    {
+        Need(File.Exists(path590) && !Objects(c2590,"files").Any(x=>x.GetValue<string>()==path590),"New C02 material "+path590);
+        c2590["files"]!.AsArray().Add(JsonValue.Create(path590));
+    }
+    foreach(var command590 in new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-provider"})
+    {
+        Need(!Objects(c2590,"commands").Any(x=>x.GetValue<string>()==command590),"New C02 command.");
+        c2590["commands"]!.AsArray().Add(JsonValue.Create(command590));
+    }
+    c1590["readiness"]="RS589 durable closure reconciled: Question, Observation, Decision, task and C01 are done. Frozen protocol and bounded source-only disposition preserved; current neutral package migration and host alignment remain unqualified.";
+    c2590["readiness"]="RS589 C02/T1/RED readiness reconciled. RS590 activates native and canonical RED and targets independent re-observation of the exact 20260.20261202.1001 private provider with the retained RS438 fixture and oracle. Expanded metadata accounting remains pending; no GREEN or Discovery admission.";
+    c2590["refinement"]="Reuse the existing NuGet PEReader/MetadataReader route first. Reobserve current owner source and exact available package identity; preserve RS438-RS443 evidence. Start with an isolated net11 consumer and independent fixtures for event declarations/accessors, generic constraints, protected/nested visibility, inheritance/overrides, forwarders, overloads and explicit unsupported/refusal accounting. Establish missing/duplicate/drift controls, bounded input/output and cancellation before GREEN. No inspected-code loading, sibling reference, competing general parser or production dependency. MATH-XR-008 remains open. First RED slice: independently acquire the exact physical version directory for 20260.20261202.1001, check owner archive/DLL and all five dependency archive identities, and reobserve the retained RS438 fixture/oracle. Extend independent fixture coverage only after this measured provider baseline.";
+    expected590["plan_version"]="0.1.300";
+    Exact(expected590,Read("docs/planning/backlog.json"),"Only C01 reconciliation and RED activation.");
+    var native590=AtBaseline(pin590,".aura/workflow/plan/project.json");
+    var nodes590=Objects(native590,"milestones").SelectMany(Walk).ToArray();
+    foreach(var id590 in ready590)
+    {
+        var n590=nodes590.Single(x=>S(x,"id")==id590);
+        Need(S(n590,"state")=="ready","Native RED baseline "+id590);
+        n590["state"]="in-progress";
+    }
+    Exact(native590,Read(".aura/workflow/plan/project.json"),"Only native RED activation.");
+    foreach(var path590 in new[]{"docs/engineering/fixtures/M12MetadataProviderFixture.cs","docs/engineering/fixtures/M12MetadataProviderConsumer.cs","docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md","docs/discovery/qualification/m13-discovery-authority-observation-rs586.json","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json"})
+        Need(AtBaselineText(pin590,path590).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path590).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged retained authority "+path590);
+    var runner590=File.ReadAllText("docs/engineering/ProbeM12NuGetMetadataProvider.cs");
+    foreach(var marker590 in new[]{"--check","--m13-current-provider","20260.20261202.1001","a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6","9d88ba82326dc891e5fb51d577b4bc45b33f044e6795392f26b6b4493aa4cbef","acquisition=physical-version-directory","--locked-mode","NuGetAudit=true","MATH-RS438-PROVIDER-GAPS|eventDeclaration=not-represented"})
+        Need(runner590.Contains(marker590,StringComparison.Ordinal),"Current provider probe contract "+marker590);
+    var record590=File.ReadAllText("docs/planning/decisions/m13-api-introspection-red-provider-rs590.md");
+    foreach(var marker590 in new[]{"e29a024f31aa273d0f15daa656f801ccbc5b6ecb","f9073a97942abb48f81a5eda75bd8e21137371c1","3dfecb5abe927cf54dcafeb11622a53016baa451","MATH-XR-008","forwarders remain untested","only the first RED slice"})
+        Need(record590.Contains(marker590,StringComparison.Ordinal),"Provider activation record "+marker590);
+    Console.WriteLine("MATH-RS590-RED-ACTIVATION|c01=done|c02Red=in-progress|provider=20260.20261202.1001|fixture=RS438|fullInventory=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-discovery-authority-closure"])
 {
     const string pin589="67d5792dafd4ce1ab29acecaa6e228596b13427e";
