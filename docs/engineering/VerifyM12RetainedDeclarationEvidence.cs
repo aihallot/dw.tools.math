@@ -1,4 +1,5 @@
 #:property PublishAot=false
+using System.Collections.Immutable;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
@@ -6,12 +7,17 @@ using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--m13-selected-binding-impact"])
+{
+    VerifyM13SelectedBindingImpact();
+    return;
+}
 if (args is ["--m13-accounting-gaps"])
 {
     VerifyM13AccountingGaps();
     return;
 }
-if (args is not ["--check"]) throw new ArgumentException("Expected --check or --m13-accounting-gaps.");
+if (args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-accounting-gaps or --m13-selected-binding-impact.");
 const string observationPath = "docs/engineering/m12-bounded-declaration-evidence-rs441.json";
 const string assemblyPath = "docs/engineering/m12-pinned-assembly-evidence-rs440.json";
 using var observed = JsonDocument.Parse(File.ReadAllText(observationPath));
@@ -458,6 +464,300 @@ static void VerifyM13AccountingGaps()
 
     static int Count(JsonElement value,string key)=>value.TryGetProperty(key,out var found)?found.GetInt32():0;
 }
+
+
+static void VerifyM13SelectedBindingImpact()
+{
+    const string workspace="build/artifacts/m13-rs596-c1f26b4a0bf0";
+    const string observation="build/artifacts/m13-rs597-provider-33751ac39687/observation";
+    const string gapPath="build/artifacts/m13-rs598-gap-review-7d71215dea18/gap-witnesses.jsonl";
+    const string gapSha="9f145a14e75828b5f803350e64326997fb41aab9f10c731ee221fd4259a92625";
+    const string summarySha="f47a66679f4bbffd609046f7d0752aa2f37d48a3e45c8ba16d4866489c372a01";
+    const string identitySha="b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
+    const string snapshotSha="2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
+    var pins=new Dictionary<string,string>(StringComparer.Ordinal);
+    byte[] Pin(string path,string digest,int max)
+    {
+        var bytes=ReadBounded(path,max);
+        Need(Sha(bytes)==digest&&pins.TryAdd(path,digest),"pinned-impact-input");
+        return bytes;
+    }
+    var gapBytes=Pin(gapPath,gapSha,4194304);
+    var gaps=System.Text.Encoding.UTF8.GetString(gapBytes).Split('\n')
+        .Select(x=>JsonSerializer.Deserialize<M13GapWitness>(x)??throw new InvalidDataException("gap-row")).ToArray();
+    Need(gaps.Length==2332&&gaps.Distinct().Count()==2332,"gap-witness-roster");
+    using var gapReceipt=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/RS598/attempt-001.json",1048576));
+    var gr=gapReceipt.RootElement;
+    Need(Text(gr,"runId")=="RS598"&&Text(gr,"outcome")=="succeeded"&&gr.GetProperty("attempt").GetInt32()==1&&
+        gr.GetProperty("boundaryViolations").GetArrayLength()==0&&
+        gr.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"gap-receipt");
+    var gv=gr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs598-retained-accounting-gap-review");
+    Need(gv.GetProperty("ExitCode").GetInt32()==0&&Text(gv,"StandardOutput").Contains(
+        "witnesses=2332|groups=18|witnessSha256="+gapSha+"|workspace=build/artifacts/m13-rs598-gap-review-7d71215dea18",StringComparison.Ordinal),
+        "gap-receipt-digest");
+
+    using var snapshot=JsonDocument.Parse(Pin(Path.Combine(workspace,"source-snapshot.json"),snapshotSha,262144));
+    Need(Text(snapshot.RootElement,"sourceCommit")=="38636fae61098a32e1862995615dc3b8b4aca561","source-pin");
+    using var identities=JsonDocument.Parse(Pin(Path.Combine(workspace,"assembly-identities.json"),identitySha,131072));
+    var assemblies=identities.RootElement.GetProperty("assemblies").EnumerateArray().ToDictionary(x=>Text(x,"assemblyName"),StringComparer.Ordinal);
+    Need(assemblies.Count==13&&!identities.RootElement.GetProperty("apiComplete").GetBoolean(),"identity-roster");
+    var summary=System.Text.Encoding.UTF8.GetString(Pin(Path.Combine(observation,"math-accounting-summary.jsonl"),summarySha,131072));
+    var summaries=summary.Split('\n').Select(x=>JsonSerializer.Deserialize<JsonElement>(x)).ToArray();
+    Need(summaries.Length==26&&summaries.Select(x=>(Text(x,"assemblyName"),Text(x,"policy"))).Distinct().Count()==26,"summary-roster");
+
+    using var manifest=JsonDocument.Parse(ReadBounded("docs/discovery/qualification/m8-discovery-manifest.json",131072));
+    using var selection=JsonDocument.Parse(ReadBounded("docs/discovery/qualification/m8-selected-clr-bindings.json",131072));
+    var caps=manifest.RootElement.GetProperty("capabilities").EnumerateArray().ToArray();
+    var selections=selection.RootElement.GetProperty("bindings").EnumerateArray().ToArray();
+    Need(caps.Length==4&&selections.Length==4&&manifest.RootElement.GetProperty("brokerCandidateIds").GetArrayLength()==0&&
+        selection.RootElement.GetProperty("brokerReadyCount").GetInt32()==0,"frozen-capability-roster");
+    var expected=new[]
+    {
+        new M13DirectBinding("math.quantity.exact-pipeline.evaluate","src/projects/dw.tools.math.composition/ExactQuantityPipeline.cs",
+            "Dw.Tools.Math.Composition.ExactQuantityPipeline","Evaluate",["steps"],
+            ["Dw.Tools.Math.Composition.ExactPipelineStep","Dw.Tools.Math.Composition.ExactPipelineResult"]),
+        new M13DirectBinding("math.replay.try-evaluate","src/projects/dw.tools.math.composition/ExactReplayContracts.cs",
+            "Dw.Tools.Math.Composition.ExactReplayRunner","TryRun",["steps","context","cache","cancellationToken"],
+            ["Dw.Tools.Math.Composition.ExactPipelineStep","Dw.Tools.Math.Composition.ExactReplayContext","Dw.Tools.Math.Composition.ExactReplayCache","Dw.Tools.Math.Composition.ExactReplayAttempt"]),
+        new M13DirectBinding("math.ir.canonical.encode","src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+            "Dw.Tools.Math.Ir.IrCanonicalJsonCodec","Encode",["root"],["Dw.Tools.Math.Ir.IrNode"]),
+        new M13DirectBinding("math.ir.hash.semantic","src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+            "Dw.Tools.Math.Ir.IrCanonicalHashes","SemanticStructuralSha256",["node"],["Dw.Tools.Math.Ir.IrNode"])
+    };
+    Need(caps.Select(x=>Text(x,"capabilityId")).SequenceEqual(expected.Select(x=>x.Id),StringComparer.Ordinal),"capability-id-order");
+    foreach(var item in expected)
+    {
+        var digest=Text(snapshot.RootElement.GetProperty("inputs"),item.Source);
+        _=Pin(item.Source,digest,1048576);
+        _=Pin(Path.Combine(workspace,item.Source),digest,1048576);
+    }
+
+    var results=new List<string>();
+    var directKeys=new Dictionary<string,string>(StringComparer.Ordinal);
+    var observedGaps=new HashSet<M13GapWitness>();
+    var directGaps=new HashSet<M13GapWitness>();
+    var rootGaps=new HashSet<M13GapWitness>();
+    int nameDrifts=0, controls=0;
+    foreach(var group in expected.GroupBy(x=>Text(caps.Single(c=>Text(c,"capabilityId")==x.Id).GetProperty("binding"),"assembly")))
+    {
+        var assemblyName=group.Key;
+        var witness=assemblies[assemblyName];
+        var relative=Text(witness,"targetPath");
+        Need(relative=="build/artifacts/bin/"+assemblyName+"/Release/net11.0/"+assemblyName+".dll","target-path");
+        var dll=Pin(Path.Combine(workspace,relative),Text(witness,"sha256"),67108864);
+        _=Pin(Path.Combine(workspace,"build/artifacts/obj",assemblyName,"project.assets.json"),Text(witness,"assetsSha256"),16777216);
+        using var pe=new PEReader(new MemoryStream(dll,writable:false));
+        var md=pe.GetMetadataReader();
+        var definition=md.GetAssemblyDefinition();
+        Need(md.IsAssembly&&md.GetString(definition.Name)==assemblyName&&
+            definition.Version.ToString()==Text(witness,"assemblyVersion")&&
+            md.GetGuid(md.GetModuleDefinition().Mvid)==Guid.Parse(Text(witness,"mvid")),"retained-binary-identity");
+        foreach(var policy in new[]{"PublicOnly","PublicAndProtected"})
+        {
+            var row=summaries.Single(x=>Text(x,"assemblyName")==assemblyName&&Text(x,"policy")==policy);
+            var retained=Pin(Path.Combine(observation,assemblyName+"."+policy+".json"),Text(row,"reportSha256"),4300000);
+            VerifyReportBytes(retained,row);
+            using var report=JsonDocument.Parse(retained);
+            var raw=report.RootElement;
+            var inv=raw.GetProperty("inventory");
+            Need(Text(raw,"assemblyName")==assemblyName&&Text(raw,"assemblySha256")==Sha(dll)&&
+                Text(raw,"policy")==policy&&Text(raw,"status")=="bounded-success"&&
+                !inv.GetProperty("IsComplete").GetBoolean(),"retained-inventory-identity");
+            var ledger=inv.GetProperty("Rows").EnumerateArray().Where(x=>x.GetProperty("MetadataToken").ValueKind==JsonValueKind.Number)
+                .ToDictionary(x=>x.GetProperty("MetadataToken").GetInt32());
+            var projectedTypes=inv.GetProperty("Types").EnumerateArray().ToDictionary(x=>x.GetProperty("MetadataToken").GetInt32());
+            var projectedMethods=inv.GetProperty("Methods").EnumerateArray().ToArray();
+            var slots=inv.GetProperty("ParameterSlots").EnumerateArray().ToArray();
+            var policyGaps=gaps.Where(x=>x.Assembly==assemblyName&&x.Policy==policy).ToArray();
+            foreach(var gap in policyGaps) Need(observedGaps.Add(gap),"duplicate-gap-witness");
+            int[] OwnerChain(int token)
+            {
+                var chain=new List<int>();
+                while(token!=0)
+                {
+                    Need(chain.Count<16&&!chain.Contains(token),"owner-chain");
+                    chain.Add(token);
+                    if(!ledger.TryGetValue(token,out var entry))break;
+                    var parent=entry.GetProperty("OwnerToken");
+                    if(parent.ValueKind!=JsonValueKind.Number)break;
+                    token=parent.GetInt32();
+                }
+                return chain.ToArray();
+            }
+            int FindType(string fullName)
+            {
+                var handles=md.TypeDefinitions.Where(h=>
+                {
+                    var t=md.GetTypeDefinition(h);
+                    return t.GetDeclaringType().IsNil&&md.GetString(t.Namespace)+"."+md.GetString(t.Name)==fullName;
+                }).ToArray();
+                Need(handles.Length==1,"selected-root-type");
+                var token=MetadataTokens.GetToken(handles[0]);
+                Need(projectedTypes.ContainsKey(token)&&ledger[token].GetProperty("Disposition").GetInt32()==0,"selected-root-projection");
+                return token;
+            }
+            foreach(var spec in group)
+            {
+                var cap=caps.Single(x=>Text(x,"capabilityId")==spec.Id);
+                var binding=cap.GetProperty("binding");
+                var chosen=selections.Single(x=>Text(x,"capabilityId")==spec.Id);
+                var fingerprint=Text(binding,"fingerprint");
+                Need(Text(cap,"exposure")=="AgentCallable"&&Text(cap.GetProperty("execution"),"authorization")=="runtime-only"&&
+                    Text(chosen,"source")==spec.Source&&!chosen.GetProperty("brokerReady").GetBoolean()&&
+                    Text(binding,"type")==spec.Type&&Text(binding,"member")==spec.Member&&
+                    Text(binding,"assemblyVersion")==definition.Version.ToString()&&
+                    Text(chosen,"canonicalSignature")==Text(binding,"canonicalSignature")&&
+                    Text(chosen,"fingerprint")==fingerprint&&
+                    Sha(System.Text.Encoding.UTF8.GetBytes(Text(binding,"canonicalSignature")))==fingerprint,"frozen-binding-identity");
+                var parameters=cap.GetProperty("parameters").EnumerateArray().ToArray();
+                var expectedTypes=parameters.Select(x=>Text(x,"type")).ToArray();
+                var resultType=Text(cap.GetProperty("result"),"type");
+                int declaring=FindType(spec.Type);
+                var roots=spec.RootTypes.Select(FindType).ToHashSet();
+                var type=md.GetTypeDefinition(MetadataTokens.TypeDefinitionHandle(declaring&0x00ffffff));
+                var candidates=type.GetMethods().Where(h=>
+                {
+                    var d=md.GetMethodDefinition(h);
+                    return md.GetString(d.Name)==spec.Member&&
+                        (d.Attributes&MethodAttributes.MemberAccessMask)==MethodAttributes.Public&&d.Attributes.HasFlag(MethodAttributes.Static)&&
+                        d.GetParameters().Count(p=>md.GetParameter(p).SequenceNumber>0)==parameters.Length;
+                }).Select(h=>
+                {
+                    var sig=md.GetMethodDefinition(h).DecodeSignature(new M13SelectedSignatureOracle(),0);
+                    Need(!sig.Header.IsInstance&&sig.GenericParameterCount==0,"selected-signature-form");
+                    return new M13SelectedSignature(MetadataTokens.GetToken(h),sig.ReturnType,sig.ParameterTypes.ToArray());
+                }).ToArray();
+                M13SelectedSignature Select(IEnumerable<M13SelectedSignature> options,string[] types)
+                {
+                    var found=options.Where(x=>x.ReturnType==resultType&&x.Parameters.SequenceEqual(types,StringComparer.Ordinal)).ToArray();
+                    Need(found.Length==1,"exact-binding-selection");
+                    return found[0];
+                }
+                var matched=Select(candidates,expectedTypes);
+                if(controls==0)
+                {
+                    Expect("exact-binding-selection",()=>Select(candidates,expectedTypes.Append("not-a-type").ToArray()));
+                    Expect("exact-binding-selection",()=>Select(candidates.Append(matched),expectedTypes));
+                    controls=2;
+                }
+                var legacy=assemblyName+"|"+definition.Version+"|"+spec.Type+"|"+spec.Member+"|"+matched.ReturnType+"("+string.Join(",",matched.Parameters)+")";
+                Need(legacy==Text(binding,"canonicalSignature"),"actual-legacy-signature");
+                var method=projectedMethods.Single(x=>x.GetProperty("MetadataToken").GetInt32()==matched.Token);
+                var actual=md.GetMethodDefinition(MetadataTokens.MethodDefinitionHandle(matched.Token&0x00ffffff));
+                var rawHex=Convert.ToHexString(md.GetBlobBytes(actual.Signature));
+                Need(method.GetProperty("OwnerToken").GetInt32()==declaring&&
+                    Text(method,"DeclaringTypeKey")==Text(projectedTypes[declaring],"CanonicalKey")&&
+                    Text(method,"Name")==spec.Member&&method.GetProperty("RawAttributes").GetInt32()==(int)actual.Attributes&&
+                    string.Equals(Text(method,"SignatureHex"),rawHex,StringComparison.OrdinalIgnoreCase)&&
+                    ledger[matched.Token].GetProperty("Disposition").GetInt32()==0,"provider-selected-projection");
+                string canonical=Text(method,"CanonicalKey");
+                if(policy=="PublicOnly") Need(directKeys.TryAdd(spec.Id,canonical),"duplicate-public-key");
+                else Need(directKeys[spec.Id]==canonical,"selected-cross-policy-key");
+                var owned=slots.Where(x=>x.GetProperty("OwnerToken").GetInt32()==matched.Token)
+                    .OrderBy(x=>x.GetProperty("Sequence").GetInt32()).ToArray();
+                Need(owned.Select(x=>x.GetProperty("Sequence").GetInt32()).SequenceEqual(Enumerable.Range(0,parameters.Length+1)),"selected-slot-roster");
+                var physical=actual.GetParameters().Select(h=>(h,p:md.GetParameter(h)))
+                    .Where(x=>x.p.SequenceNumber>0).OrderBy(x=>x.p.SequenceNumber).ToArray();
+                Need(physical.Length==parameters.Length&&physical.Select(x=>md.GetString(x.p.Name)).SequenceEqual(spec.SourceParameterNames,StringComparer.Ordinal),
+                    "reviewed-source-parameter-name");
+                var parameterFacts=new List<object>();
+                for(int i=0;i<parameters.Length;i++)
+                {
+                    var p=physical[i].p;
+                    var slot=owned[i+1];
+                    var declaredName=md.GetString(p.Name);
+                    var descriptorName=Text(parameters[i],"name");
+                    bool optional=p.Attributes.HasFlag(ParameterAttributes.Optional);
+                    Need(slot.GetProperty("MetadataToken").GetInt32()==MetadataTokens.GetToken(physical[i].h)&&
+                        slot.GetProperty("RawAttributes").GetInt32()==(int)p.Attributes&&Text(slot,"Name")==declaredName&&
+                        optional==parameters[i].GetProperty("optional").GetBoolean()&&
+                        slot.GetProperty("HasOptionalFlag").GetBoolean()==optional,"selected-parameter-facts");
+                    bool drift=descriptorName!=declaredName;
+                    if(drift)nameDrifts++;
+                    string? constantType=p.GetDefaultValue().IsNil?null:md.GetConstant(p.GetDefaultValue()).TypeCode.ToString();
+                    // A raw Constant (including null for a value-type default)
+                    // is not a synthesized language-level default expression.
+                    parameterFacts.Add(new { sequence=i+1,descriptorName,declaredName,nameDrift=drift,optional,
+                        descriptorDefault=parameters[i].GetProperty("defaultValue"),constantType,
+                        declaredDefault=slot.GetProperty("DeclaredDefault"),nullable=slot.GetProperty("NullableApplication"),
+                        direction=slot.GetProperty("DeclaredDirection") });
+                }
+                var direct=policyGaps.Where(x=>OwnerChain(x.OwnerToken).Contains(matched.Token)).ToArray();
+                var immediate=policyGaps.Where(x=>
+                {
+                    var chain=OwnerChain(x.OwnerToken);
+                    return !chain.Contains(matched.Token)&&chain.Any(roots.Contains);
+                }).ToArray();
+                foreach(var gap in direct)directGaps.Add(gap);
+                foreach(var gap in immediate)rootGaps.Add(gap);
+                results.Add(JsonSerializer.Serialize(new { capabilityId=spec.Id,assembly=assemblyName,policy,
+                    methodToken=matched.Token,canonicalKey=canonical,legacyFingerprint=fingerprint,signatureHex=rawHex,
+                    parameterFacts,returnNullable=owned[0].GetProperty("NullableApplication"),
+                    directGapCount=direct.Length,immediateDtoRootGapCount=immediate.Length,
+                    directGapCategories=direct.GroupBy(x=>x.Category).ToDictionary(x=>x.Key,x=>x.Count()),
+                    immediateDtoRootGapCategories=immediate.GroupBy(x=>x.Category).ToDictionary(x=>x.Key,x=>x.Count()),
+                    rootTypes=spec.RootTypes,transitiveDtoGraphQualified=false,runtimeBindingQualified=false }));
+            }
+        }
+    }
+    Need(results.Count==8&&directKeys.Count==4&&controls==2&&nameDrifts==2,"selected-impact-roster");
+    Need(pins.All(x=>Hash(x.Key)==x.Value),"post-impact-input-drift");
+    var impactBytes=System.Text.Encoding.UTF8.GetBytes(string.Join("\n",results));
+    Need(impactBytes.Length<=131072,"impact-report-budget");
+    var outDir=Path.Combine("build","artifacts","m13-rs599-binding-impact-"+Guid.NewGuid().ToString("N")[..12]);
+    Directory.CreateDirectory(outDir);
+    var output=Path.Combine(outDir,"selected-binding-impact.jsonl");
+    File.WriteAllBytes(output,impactBytes);
+    Need(Hash(output)==Sha(impactBytes),"impact-report-digest");
+    foreach(var line in results) Console.WriteLine("MATH-RS599-BINDING|"+line);
+    Console.WriteLine("MATH-RS599-SELECTED-IMPACT|capabilities=4|policies=2|bindings=8|nameDrifts=2|wrongShape=refused|duplicate=refused|directGapWitnesses="+directGaps.Count+
+        "|immediateDtoRootGapWitnesses="+rootGaps.Count+"|examinedAssemblyGapWitnesses="+observedGaps.Count+
+        "|allGapWitnesses="+gaps.Length+"|reportSha256="+Hash(output)+"|workspace="+outDir.Replace('\\','/')+
+        "|transitiveDtoGraphQualified=false|runtimeBindingQualified=false|completeInventory=false|publication=false|PASS");
+}
+
+// Independent BCL signature oracle restricted to the four reviewed direct
+// signatures. It is not a general metadata parser or a production decoder.
+// All other shapes fail closed, and no referenced assembly is resolved/loaded.
+sealed class M13SelectedSignatureOracle : ISignatureTypeProvider<string,int>
+{
+    public string GetPrimitiveType(PrimitiveTypeCode code)=>code==PrimitiveTypeCode.String?"System.String":throw Unsupported();
+    public string GetTypeFromDefinition(MetadataReader reader,TypeDefinitionHandle handle,byte rawTypeKind)
+    {
+        var type=reader.GetTypeDefinition(handle);
+        if(!type.GetDeclaringType().IsNil)throw Unsupported();
+        var name=reader.GetString(type.Namespace)+"."+reader.GetString(type.Name);
+        return name is "Dw.Tools.Math.Composition.ExactPipelineStep" or "Dw.Tools.Math.Composition.ExactPipelineResult" or
+            "Dw.Tools.Math.Composition.ExactReplayContext" or "Dw.Tools.Math.Composition.ExactReplayCache" or
+            "Dw.Tools.Math.Composition.ExactReplayAttempt" or "Dw.Tools.Math.Ir.IrNode" ? name : throw Unsupported();
+    }
+    public string GetTypeFromReference(MetadataReader reader,TypeReferenceHandle handle,byte rawTypeKind)
+    {
+        var type=reader.GetTypeReference(handle);
+        if(type.ResolutionScope.Kind!=HandleKind.AssemblyReference)throw Unsupported();
+        var scope=reader.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope);
+        if(reader.GetString(scope.Name) is not ("System.Runtime" or "System.Collections" or "System.Threading"))throw Unsupported();
+        var name=reader.GetString(type.Namespace)+"."+reader.GetString(type.Name);
+        return name=="System.Collections.Generic.IEnumerable"+(char)96+"1"||name=="System.Threading.CancellationToken" ? name : throw Unsupported();
+    }
+    public string GetGenericInstantiation(string genericType,ImmutableArray<string> typeArguments)=>
+        genericType=="System.Collections.Generic.IEnumerable"+(char)96+"1"&&typeArguments.Length==1&&
+        typeArguments[0]=="Dw.Tools.Math.Composition.ExactPipelineStep"
+            ? "System.Collections.Generic.IEnumerable<"+typeArguments[0]+">" : throw Unsupported();
+    public string GetArrayType(string elementType,ArrayShape shape)=>throw Unsupported();
+    public string GetByReferenceType(string elementType)=>throw Unsupported();
+    public string GetFunctionPointerType(MethodSignature<string> signature)=>throw Unsupported();
+    public string GetGenericMethodParameter(int genericContext,int index)=>throw Unsupported();
+    public string GetGenericTypeParameter(int genericContext,int index)=>throw Unsupported();
+    public string GetModifiedType(string modifier,string unmodifiedType,bool isRequired)=>throw Unsupported();
+    public string GetPinnedType(string elementType)=>throw Unsupported();
+    public string GetPointerType(string elementType)=>throw Unsupported();
+    public string GetSZArrayType(string elementType)=>throw Unsupported();
+    public string GetTypeFromSpecification(MetadataReader reader,int genericContext,TypeSpecificationHandle handle,byte rawTypeKind)=>throw Unsupported();
+    private static InvalidDataException Unsupported()=>new("unsupported-selected-signature-shape");
+}
+sealed record M13DirectBinding(string Id,string Source,string Type,string Member,string[] SourceParameterNames,string[] RootTypes);
+sealed record M13SelectedSignature(int Token,string ReturnType,string[] Parameters);
 
 sealed record M13GapWitness(string Assembly,string Policy,string Category,string Reason,string Subject,string Scope,int OwnerToken,int PhysicalRow,int? Sequence);
 
