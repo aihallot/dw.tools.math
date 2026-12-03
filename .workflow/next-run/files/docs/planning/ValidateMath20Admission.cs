@@ -59,6 +59,124 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+if (args is ["--m13-api-introspection-green-readiness"])
+{
+    const string pin600="f1236d610630136dfebe06ddde0e4e1b36cc8426";
+    var ledger600=Read("docs/engineering/m13-metadata-green-frontier-rs600.json");
+    Need(S(ledger600,"kind")=="m13-bounded-metadata-green-readiness" &&
+        S(ledger600,"sourcePin")=="38636fae61098a32e1862995615dc3b8b4aca561" &&
+        (bool?)ledger600["admission"]!["completeInventory"]==false &&
+        (bool?)ledger600["admission"]!["downstreamDiscoveryAdmitted"]==false &&
+        (int?)ledger600["admission"]!["brokerReady"]==0 &&
+        (bool?)ledger600["admission"]!["publication"]==false,"Bounded admission.");
+    var receipts600=Objects(ledger600,"receipts").ToArray();
+    Need(receipts600.Select(x=>S(x,"run")).SequenceEqual(new[]{"RS595","RS596","RS597","RS598","RS599"},StringComparer.Ordinal),"Delivered receipt roster.");
+    foreach(var item600 in receipts600)
+    {
+        var path600=S(item600,"path");
+        var report600=Read(path600);
+        Exact(AtBaseline(pin600,path600),report600,"Immutable receipt "+path600);
+        Exact(AtBaseline(S(item600,"resultCommit"),path600),report600,"Exact result receipt "+path600);
+        Need(S(report600,"runId")==S(item600,"run") && S(report600,"outcome")=="succeeded" &&
+            (int?)report600["attempt"]==1 && S(report600["executor"]!,"toolVersion")=="0.1.82" &&
+            (int?)report600["priorInvocationFailures"]!["count"]==0 &&
+            (bool?)report600["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+            report600["boundaryViolations"]!.AsArray().Count==0,"First-pass lineage.");
+        foreach(var validation600 in Objects(item600,"validations"))
+        {
+            var actual600=Objects(report600,"validations").Single(x=>S(x,"Id")==S(validation600,"id"));
+            Need((int?)actual600["ExitCode"]==0,"Focused validation.");
+            var lines600=S(actual600,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
+            foreach(var marker600 in Objects(validation600,"markers"))
+            {
+                var line600=marker600.GetValue<string>();
+                Need(line600.EndsWith("PASS",StringComparison.Ordinal) && lines600.Count(x=>x==line600)==1,"Exact durable marker.");
+            }
+        }
+    }
+    var provider600=ledger600["producer"]!;
+    Need(S(provider600,"request")=="MATH-XR-008" && S(provider600,"version")=="20260.20261203.1001" &&
+        S(provider600,"archiveSha256")=="fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7" &&
+        S(provider600,"dllSha256")=="4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe" &&
+        S(provider600,"lockSha256")=="84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81","Exact provider.");
+    var roster600=ledger600["roster"]!;
+    Need((int?)roster600["projects"]==24 && (int?)roster600["compileInputs"]==249 && (int?)roster600["selectedBuildInputs"]==304 &&
+        (int?)roster600["productionAssemblies"]==13 && (int?)roster600["observations"]==26 && (int?)roster600["hardRefusals"]==0,"Actual roster.");
+    var totals600=Objects(roster600,"totals").ToArray();
+    Need(totals600.Length==2 && totals600.All(x=>(int?)x["types"]==302 && (int?)x["fields"]==777 &&
+        (int?)x["physicalRows"]==20405 && (int?)x["events"]==0) &&
+        (int?)totals600.Single(x=>S(x,"policy")=="PublicOnly")["methods"]==2537 &&
+        (int?)totals600.Single(x=>S(x,"policy")=="PublicOnly")["properties"]==749 &&
+        (int?)totals600.Single(x=>S(x,"policy")=="PublicAndProtected")["methods"]==2566 &&
+        (int?)totals600.Single(x=>S(x,"policy")=="PublicAndProtected")["properties"]==761,"Declaration totals.");
+    var gap600=ledger600["gapReview"]!;
+    var groups600=Objects(gap600,"groups").ToArray();
+    Need(groups600.Length==18 && groups600.Sum(x=>(int)x["count"]!)==2332 && (int?)gap600["witnesses"]==2332,"Gap witnesses.");
+    var gapLines600=S(Objects(Read(".aura/workflow/reports/RS598/attempt-001.json"),"validations").Single(),"StandardOutput").Split('\n')
+        .Where(x=>x.StartsWith("MATH-RS598-GAP-GROUP|",StringComparison.Ordinal)).ToArray();
+    Need(gapLines600.Length==18,"Group source.");
+    for(var i=0;i<groups600.Length;i++)
+    {
+        var actual600=JsonNode.Parse(gapLines600[i]["MATH-RS598-GAP-GROUP|".Length..])!;
+        foreach(var k in new[]{"policy","category","reason","subject","scope","count"}) Exact(actual600[k],groups600[i][k],"Exact gap group "+k);
+    }
+    var policies600=Objects(gap600,"semanticPolicies").ToArray();
+    Need(policies600.Select(x=>S(x,"category")).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"accessor-compatibility","nullable-slot","nullable-member","physical-attribute","nullable-slot-no-source"}) &&
+        policies600.Length==5 && policies600.All(x=>!string.IsNullOrWhiteSpace(S(x,"restriction")) && !string.IsNullOrWhiteSpace(S(x,"disposition"))),"Conservative policy roster.");
+    foreach(var policy600 in policies600)
+    foreach(var visibility600 in new[]{"PublicOnly","PublicAndProtected"})
+        Need(groups600.Where(x=>S(x,"policy")==visibility600 && S(x,"category")==S(policy600,"category")).All(x=>S(x,"reason")==S(policy600,"reason")) &&
+            groups600.Where(x=>S(x,"policy")==visibility600 && S(x,"category")==S(policy600,"category")).Sum(x=>(int)x["count"]!)==(int)policy600["perPolicy"]!,"Explicit limitation accounting.");
+    var selected600=ledger600["selectedBindingImpact"]!;
+    var rows600=Objects(selected600,"rows").ToArray();
+    Need(rows600.Length==8 && rows600.Select(x=>S(x,"capabilityId")).Distinct(StringComparer.Ordinal).Count()==4 &&
+        rows600.All(x=>(int?)x["directGapCount"]==0) && rows600.Sum(x=>Objects(x,"parameterNameDrifts").Count())==2 &&
+        (int?)selected600["immediateDtoRootGapWitnesses"]==18 && (bool?)selected600["transitiveDtoGraphQualified"]==false &&
+        (bool?)selected600["runtimeBindingQualified"]==false,"Bounded selected impact.");
+    var bindingLines600=S(Objects(Read(".aura/workflow/reports/RS599/attempt-001.json"),"validations").Single(),"StandardOutput").Split('\n')
+        .Where(x=>x.StartsWith("MATH-RS599-BINDING|",StringComparison.Ordinal)).ToArray();
+    Need(bindingLines600.Length==8,"Selected source.");
+    for(var i=0;i<rows600.Length;i++)
+    {
+        var observed600=JsonNode.Parse(bindingLines600[i]["MATH-RS599-BINDING|".Length..])!;
+        foreach(var k in new[]{"capabilityId","assembly","policy","methodToken","canonicalKey","legacyFingerprint","signatureHex","directGapCount","immediateDtoRootGapCount"})
+            Exact(observed600[k],rows600[i][k],"Selected receipt "+k);
+        var drift600=Objects(observed600,"parameterFacts").Where(x=>(bool?)x["nameDrift"]==true).ToArray();
+        var projected600=Objects(rows600[i],"parameterNameDrifts").ToArray();
+        Need(drift600.Length==projected600.Length,"Name drift count.");
+        for(var j=0;j<drift600.Length;j++)
+            foreach(var k in new[]{"sequence","descriptorName","declaredName"}) Exact(drift600[j][k],projected600[j][k],"Name drift "+k);
+    }
+    var expected600=AtBaseline(pin600,"docs/planning/backlog.json");
+    Need(S(expected600,"plan_version")=="0.1.302","Canonical baseline.");
+    var chunk600=Canonical(expected600).Single(x=>S(x,"id")=="M13-W01-C02");
+    foreach(var a600 in new[]{"docs/planning/decisions/m13-shared-metadata-provider-intake-rs595.md","docs/engineering/fixtures/M13DeliveredMetadataOracle.cs","docs/planning/decisions/m13-delivered-provider-fixture-evidence-and-roster-rs596.md","docs/engineering/InspectM12EvaluatedProjects.cs","docs/engineering/ProbeM12PinnedAssemblies.cs","docs/engineering/fixtures/M13RetainedMathAccountingConsumer.cs","docs/planning/decisions/m13-retained-math-accounting-observation-rs597.md","docs/engineering/VerifyM12RetainedDeclarationEvidence.cs","docs/planning/decisions/m13-retained-accounting-gap-disposition-rs598.md","docs/planning/decisions/m13-selected-discovery-binding-impact-rs599.md",".aura/workflow/reports/RS595/attempt-001.json",".aura/workflow/reports/RS596/attempt-001.json",".aura/workflow/reports/RS597/attempt-001.json",".aura/workflow/reports/RS598/attempt-001.json",".aura/workflow/reports/RS599/attempt-001.json","docs/engineering/m13-metadata-green-frontier-rs600.json","docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md"})
+    {
+        Need(File.Exists(a600) && !Objects(chunk600,"files").Any(x=>x.GetValue<string>()==a600),"New evidence path.");
+        chunk600["files"]!.AsArray().Add(JsonValue.Create(a600));
+    }
+    foreach(var c600 in new[]{"dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-delivered-accounting","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-delivered-signatures","dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --m13-refresh","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-delivered-math","dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-accounting-gaps","dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-selected-binding-impact","dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-green-readiness"})
+    {
+        Need(!Objects(chunk600,"commands").Any(x=>x.GetValue<string>()==c600),"New command.");
+        chunk600["commands"]!.AsArray().Add(JsonValue.Create(c600));
+    }
+    chunk600["readiness"]="RS595–RS599 durably qualify the exact shared metadata-only route at fixture and current retained Math declaration scope, classify remaining semantic facts and verify the four direct historical bindings. RS600 targets native GREEN readiness for bounded build-time integration; canonical GREEN activation awaits durable delivery. VERIFY remains not-ready; no full inventory, schema, runtime or downstream Discovery admission.";
+    chunk600["refinement"]="Preserve full C02 acceptance and historical RS438–RS443/RS590–RS594 evidence. Reuse exact shared ReadApiAccounting, qualified in RS595 on nine RED categories and RS597 on 13 current Math assemblies under two visibility policies. Preserve independent physical/declaration census, source/binary identity and all unsupported/refusal dispositions. GREEN must implement or qualify reusable bounded Math-owned build-time inventory projection with deterministic ordering, exact provenance and fail-closed unsupported semantics; all selected entries accounted for, no automatic capability admission. Keep IsComplete=false; unsupported setters, nullable transforms, owner attributes and absent nullable sources are explicitly retained and cannot supply typed schema or invocation evidence. Preserve four historical IDs/fingerprints and record Encode node/root name drift; transitive DTO/schema qualification belongs to C04 and cannot be inferred. No competing general parser, Math production dependency, sibling writes or package publication.";
+    expected600["plan_version"]="0.1.303";
+    Exact(expected600,Read("docs/planning/backlog.json"),"Only canonical evidence and readiness delta; full C02 acceptance preserved.");
+    var native600=AtBaseline(pin600,".aura/workflow/plan/project.json");
+    var nodes600=Objects(native600,"milestones").SelectMany(Walk).ToArray();
+    var green600=nodes600.Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    Need(S(green600,"state")=="not-ready" && S(nodes600.Single(x=>S(x,"id")=="M13-W01-C02-T1-R"),"state")=="done" &&
+        S(nodes600.Single(x=>S(x,"id")=="M13-W01-C02-T1-V"),"state")=="not-ready","Native baseline.");
+    green600["state"]="ready";
+    Exact(native600,Read(".aura/workflow/plan/project.json"),"Only native GREEN readiness.");
+    foreach(var path600 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/agent-surface-candidates.json","docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md","docs/coordination/requests/MATH-XR-008-current-provider-red-evidence-rs593.md","docs/engineering/m13-metadata-red-frontier-rs593.json"})
+        Need(AtBaselineText(pin600,path600).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path600).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved authority "+path600);
+    Console.WriteLine("MATH-RS600-GREEN-READINESS|receipts=5|assemblies=13|observations=26|gapWitnesses=2332|selectedBindings=4|nativeGreen=ready|canonicalGreen=planned|verify=not-ready|fullInventory=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-introspection-red-reconciliation"])
 {
     const string pin594="51edbadbd2f024e7c6d47e74171e084d1e28c8b0";

@@ -10,6 +10,7 @@ The following files are request drafts or retained request records. Their existe
 - [MATH-XR-008 — NuGet public API metadata accounting](MATH-XR-008-nuget-public-api-metadata-accounting.md) (draft; not transmitted)
   - [Current-provider RED evidence and owner handoff](MATH-XR-008-current-provider-red-evidence-rs593.md) (ready_for_owner; RS593 delivered; not transmitted; [receipt](../../../.aura/workflow/reports/RS593/attempt-001.json))
   - [Delivered producer response](https://github.com/aihallot/dw.tools/blob/cd1e8dc7d889e706bada63c870cc028cdd2283c2/docs/planning/data-transition/coordination/responses/math-xr-008/SHARED-METADATA-ACCOUNTING-QUALIFIED-HANDOFF.md) (owner-mediated receipt 2026-12-03; producer ACCEPTED; independent Math fixture qualification succeeded in [RS595](../../../.aura/workflow/reports/RS595/attempt-001.json); bounded, full C02 not admitted; [disposition and roster refresh](../../planning/decisions/m13-delivered-provider-fixture-evidence-and-roster-rs596.md)). Historical draft and RED supplement retain their original transmission states.
+  - [Math bounded provider disposition and GREEN readiness](../../planning/decisions/m13-api-introspection-green-readiness-rs600.md) (RS595–RS599 delivered; exact shared route qualified for bounded use; unsupported semantics and full C02 acceptance remain open; no new publication).
 - [Template and expected response](request-template.md)
 
 Fields marked TO PROVIDE are transmission preconditions, not implicit authorization.
