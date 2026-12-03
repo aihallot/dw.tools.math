@@ -1,0 +1,15 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS598",1,"test: classify retained Math metadata accounting gaps","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C01","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-R","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-G","not-ready");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-V","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.302"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedDeclarationEvidence.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-selected-discovery-binding-impact-rs599.md"));
+return p.Complete();
