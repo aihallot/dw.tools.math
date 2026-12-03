@@ -92,7 +92,7 @@ internal static class DeliveredMetadataOracle
             _ => throw new InvalidDataException("Unknown accounting outcome.")
         };
 
-    private static void CheckRoster(MetadataReader md, byte[] bytes, DotNetApiAccountingInventory inv, bool protect)
+    internal static void CheckPhysicalRoster(MetadataReader md, byte[] bytes, DotNetApiAccountingInventory inv, bool protect)
     {
         var scope = md.GetAssemblyDefinition();
         var module = md.GetModuleDefinition();
@@ -128,6 +128,11 @@ internal static class DeliveredMetadataOracle
                 x.MetadataToken == (((int)Enum.Parse<TableIndex>(x.Table) << 24) | x.Row))),
             "Explicit dispositions and physical row/token distinction.");
 
+    }
+
+    private static void CheckRoster(MetadataReader md, byte[] bytes, DotNetApiAccountingInventory inv, bool protect)
+    {
+        CheckPhysicalRoster(md, bytes, inv, protect);
         // Independent selection is limited to the known source fixtures.
         bool Visible(TypeDefinitionHandle h)
         {

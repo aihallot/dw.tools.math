@@ -7,11 +7,12 @@ using System.Xml.Linq;
 
 var deliveredAccounting = args is ["--m13-delivered-accounting"];
 var deliveredSignatures = args is ["--m13-delivered-signatures"];
-var delivered = deliveredAccounting || deliveredSignatures;
+var deliveredMath = args is ["--m13-delivered-math"];
+var delivered = deliveredAccounting || deliveredSignatures || deliveredMath;
 var signatures = deliveredSignatures || args is ["--m13-signature-provider"];
 var extended = deliveredAccounting || args is ["--m13-extended-provider"];
-var current = signatures || extended || args is ["--m13-current-provider"];
-if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting or --m13-delivered-signatures.");
+var current = deliveredMath || signatures || extended || args is ["--m13-current-provider"];
+if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math.");
 const string id = "dw.tools.nuget";
 var version = delivered ? "20260.20261203.1001" : current ? "20260.20261202.1001" : "20260.20261026.1010";
 var archiveSha = delivered ? "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7" : current ? "a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" : "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf";
@@ -56,8 +57,8 @@ using (var zip = ZipFile.OpenRead(original))
     dllSha = Convert.ToHexStringLower(SHA256.HashData(input));
 }
 if (current) Need(dllSha == currentDllSha, "Current owner provider DLL identity differs.");
-var prefix = delivered ? "MATH-RS595" : signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
-var root = Path.Combine(repo, "build", "artifacts", (delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
+var prefix = deliveredMath ? "MATH-RS597" : delivered ? "MATH-RS595" : signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
+var root = Path.Combine(repo, "build", "artifacts", (deliveredMath ? "m13-rs597-provider-" : delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
 var feed = current ? Path.GetDirectoryName(original)! : Path.Combine(root, "feed");
 var cache = Path.Combine(root, "cache");
 var fixtureDir = Path.Combine(root, "fixture");
@@ -97,6 +98,8 @@ new XDocument(new XElement("configuration",
     new XElement("auditSources", new XElement("clear"),
         new XElement("add", new XAttribute("key", "nuget.org"), new XAttribute("value", official), new XAttribute("protocolVersion", "3"))))).Save(config);
 var fixtureProject = Path.Combine(fixtureDir, "fixture.csproj");
+if (!deliveredMath)
+{
 if (signatures)
 {
     var targetDir = Path.Combine(root, "forwardtarget");
@@ -111,16 +114,20 @@ if (signatures)
 else
     File.WriteAllText(fixtureProject, "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><IsPackable>false</IsPackable></PropertyGroup></Project>");
 File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureFixture.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingFixture.cs" : "docs/engineering/fixtures/M12MetadataProviderFixture.cs", Path.Combine(fixtureDir, "Fixture.cs"));
+}
 var consumerProject = Path.Combine(consumerDir, "consumer.csproj");
 new XDocument(new XElement("Project", new XAttribute("Sdk", "Microsoft.NET.Sdk"),
     new XElement("PropertyGroup", new XElement("OutputType", "Exe"), new XElement("IsPackable", "false")),
     new XElement("ItemGroup", new XElement("PackageReference", new XAttribute("Include", id), new XAttribute("Version", "[" + version + "]"))))).Save(consumerProject);
-File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureConsumer.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs" : "docs/engineering/fixtures/M12MetadataProviderConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
+if (deliveredMath)
+    File.Copy("docs/engineering/fixtures/M13RetainedMathAccountingConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
+else
+    File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureConsumer.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs" : "docs/engineering/fixtures/M12MetadataProviderConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
 if (delivered)
 {
     // Run the unchanged historical oracle against the legacy entry point first.
     // Only the disposable project for the new version compiles the additive oracle.
-    File.AppendAllText(Path.Combine(consumerDir, "Program.cs"), "\nDeliveredMetadataOracle.Verify(args);\n");
+    if (!deliveredMath) File.AppendAllText(Path.Combine(consumerDir, "Program.cs"), "\nDeliveredMetadataOracle.Verify(args);\n");
     File.Copy("docs/engineering/fixtures/M13DeliveredMetadataOracle.cs", Path.Combine(consumerDir, "DeliveredMetadataOracle.cs"));
 }
 var stopwatch = Stopwatch.StartNew();
@@ -130,13 +137,17 @@ void BoundedRun(string directory, params string[] arguments)
     Need(stopwatch.Elapsed < TimeSpan.FromSeconds(900), "Provider qualification total budget exhausted.");
     _ = Run(directory, root, arguments);
 }
-BoundedRun(fixtureDir, Restore(fixtureProject));
-BoundedRun(fixtureDir, "build", fixtureProject, "-c", "Release", "--no-restore", "-warnaserror");
 var fixtureDll = Path.Combine(root, "out", "bin", "fixture", "Release", "net11.0", "fixture.dll");
-Need(File.Exists(fixtureDll), "Independent fixture assembly absent.");
+if (!deliveredMath)
+{
+    BoundedRun(fixtureDir, Restore(fixtureProject));
+    BoundedRun(fixtureDir, "build", fixtureProject, "-c", "Release", "--no-restore", "-warnaserror");
+    Need(File.Exists(fixtureDll), "Independent fixture assembly absent.");
+}
 BoundedRun(consumerDir, Restore(consumerProject));
 var lockPath = Path.Combine(consumerDir, "packages.lock.json");
 var lockHash = Hash(lockPath);
+if (deliveredMath) Need(lockHash == "84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81", "Exact RS595 consumer lock differs.");
 using (var locked = JsonDocument.Parse(File.ReadAllText(lockPath)))
 {
     var entries = locked.RootElement.GetProperty("dependencies").GetProperty("net11.0");
@@ -185,10 +196,20 @@ if (current)
 BoundedRun(consumerDir, "build", consumerProject, "-c", "Release", "--no-restore", "-warnaserror");
 var targetDll = Path.Combine(root, "out", "bin", "forwardtarget", "Release", "net11.0", "forwardtarget.dll");
 if (signatures) Need(File.Exists(targetDll), "Forward target assembly absent.");
-var result = signatures
+var result = deliveredMath
+    ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", repo, dllSha, Path.Combine(root,"observation"))
+    : signatures
     ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha, targetDll)
     : Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha);
-if (signatures)
+if (deliveredMath)
+{
+    Need(result.Split('\n').Count(l=>l.StartsWith("MATH-RS597-ASSEMBLY|",StringComparison.Ordinal)) == 26 &&
+        result.Contains("MATH-RS597-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS",StringComparison.Ordinal) &&
+        result.Contains("MATH-RS597-MATH-ACCOUNTING|assemblies=13|policies=2|",StringComparison.Ordinal) &&
+        result.Contains("|mathRebuilt=false|completeInventory=false|publication=false|PASS",StringComparison.Ordinal),
+        "Retained Math accounting evidence missing.");
+}
+else if (signatures)
 {
     foreach (var marker in new[]
     {
@@ -218,7 +239,7 @@ else
         Need(result.Contains("MATH-RS438-PROVIDER-GAPS|eventDeclaration=not-represented|eventAccessors=2|genericConstraints=not-exposed-by-reviewed-contract|protectedMembers=excluded|forwarders=not-tested|completeInventory=false", StringComparison.Ordinal),
             "Current provider disposition differs from the retained oracle; review rather than silently relabeling.");
 }
-if (delivered)
+if (delivered && !deliveredMath)
 {
     var marker = signatures ? "MATH-RS595-SIGNATURE-CATEGORIES|optionalDefault=PASS|nullableAnnotations=PASS|outDirection=PASS|forwarders=PASS" : "MATH-RS595-ACCOUNTING-CATEGORIES|eventDeclaration=PASS|genericConstraints=PASS|protectedVisibility=PASS|nestedTypeIdentity=PASS|baseInterfaceOverride=PASS";
     foreach (var expected in new[] { marker, "MATH-RS595-ROWS|public=PASS|protected=PASS|missing=refused|duplicate=refused|drift=refused|repeat=identical|isComplete=false", "MATH-RS595-REFUSALS|malformed=PASS|limits=PASS|cancellation=PASS", "MATH-RS595-EXACT-DLL|sha256=" + dllSha })
@@ -228,7 +249,7 @@ Need(Hash(original) == archiveSha && Hash(copy) == archiveSha && Hash(lockPath) 
     "Original archive, acquisition archive or lock changed.");
 Console.WriteLine(prefix + "-PROVIDER|id=" + id + "|version=" + version + "|archiveSha256=" + archiveSha +
     "|dllSha256=" + dllSha + "|sdk=11.0.100|tfm=net11.0|audit=true|publication=false|completeInventory=false" +
-    (delivered ? "|acquisition=physical-version-directory|fixture=" + (signatures ? "RS592" : "RS591") + "|legacyAndAdditive=true|freshLockedCache=true|PASS" : signatures ? "|acquisition=physical-version-directory|fixture=RS592|gap=signature-forwarder-oracle|PASS" : extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
+    (deliveredMath ? "|acquisition=physical-version-directory|roster=RS596|freshLockedCache=true|PASS" : delivered ? "|acquisition=physical-version-directory|fixture=" + (signatures ? "RS592" : "RS591") + "|legacyAndAdditive=true|freshLockedCache=true|PASS" : signatures ? "|acquisition=physical-version-directory|fixture=RS592|gap=signature-forwarder-oracle|PASS" : extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
 
 static string Hash(string path)
 {
