@@ -1,0 +1,16 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS594",1,"docs: reconcile API introspection RED and record external gate","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C01","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-R","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-G","not-ready");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-V","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.302"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12NuGetMetadataProvider.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/fixtures/M13DeliveredMetadataOracle.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-shared-metadata-provider-intake-rs595.md"));
+return p.Complete();
