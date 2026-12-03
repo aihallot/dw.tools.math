@@ -5,14 +5,34 @@ using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
 
-if (args is not ["--check"]) throw new ArgumentException("Expected --check.");
+var refresh = args is ["--m13-refresh"];
+if (!refresh && args is not ["--check"]) throw new ArgumentException("Expected --check or --m13-refresh.");
 var repo = Path.GetFullPath(".");
-const string pin = "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+var pin = refresh ? "38636fae61098a32e1862995615dc3b8b4aca561" : "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
 using var roster = JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-tracked-source-inventory-rs437.json"));
-Need(roster.RootElement.GetProperty("sourceCommit").GetString() == pin, "Tracked source pin differs.");
-var paths = roster.RootElement.GetProperty("entries").EnumerateArray()
-    .Select(x => x.GetProperty("path").GetString()!).ToHashSet(StringComparer.Ordinal);
-Need(paths.Count == 391, "Tracked source roster differs.");
+HashSet<string> paths;
+if (refresh)
+{
+    paths = new HashSet<string>(StringComparer.Ordinal);
+    foreach (var line in Run("git", ["ls-tree","-rz","--full-tree",pin]).Split('\0', StringSplitOptions.RemoveEmptyEntries))
+    {
+        var separator = line.IndexOf('\t');
+        Need(separator > 0, "Malformed pinned Git tree.");
+        var header = line[..separator].Split(' ');
+        Need(header.Length == 3 && header[1] == "blob" && header[0] is "100644" or "100755" &&
+            paths.Add(line[(separator+1)..]), "Unsupported or duplicate pinned tree entry.");
+    }
+    Need(paths.Count(x => x.StartsWith("src/projects/", StringComparison.Ordinal) && x.EndsWith(".cs", StringComparison.Ordinal)) == 91 &&
+        paths.Count(x => x.StartsWith("tests/projects/", StringComparison.Ordinal) && x.EndsWith(".cs", StringComparison.Ordinal)) == 158,
+        "Pinned M13 tracked C# roster differs.");
+}
+else
+{
+    Need(roster.RootElement.GetProperty("sourceCommit").GetString() == pin, "Tracked source pin differs.");
+    paths = roster.RootElement.GetProperty("entries").EnumerateArray()
+        .Select(x => x.GetProperty("path").GetString()!).ToHashSet(StringComparer.Ordinal);
+    Need(paths.Count == 391, "Tracked source roster differs.");
+}
 bool Selected(string path)
 {
     if (path.StartsWith(".workflow/", StringComparison.Ordinal) || path.StartsWith(".aura/", StringComparison.Ordinal)) return false;
@@ -124,12 +144,15 @@ foreach (var project in projects)
     };
     lines.Add(JsonSerializer.Serialize(record));
 }
-Need(production == 13 && tests == 11 && compileCount == 239 && productionEdges == 16 && testEdges == 23 && packageCount == 33,
+Need(production == 13 && tests == 11 && compileCount == (refresh ? 249 : 239) && productionEdges == 16 && testEdges == 23 && packageCount == 33,
     "Evaluated graph cardinalities differ.");
 var body = string.Join("\n",lines);
 Need(Encoding.UTF8.GetByteCount(body) <= 65536, "Durable evaluated report budget exceeded.");
-foreach (var line in lines) Console.WriteLine("MATH-RS439-PROJECT|" + line);
-Console.WriteLine("MATH-RS439-EVALUATED|sdk=11.0.100|tfm=net11.0|configuration=Release|projects=24|production=13|tests=11|compile=239|productionEdges=16|testEdges=23|directPackageReferences=33|locks=24|sha256=" +
+var prefix = refresh ? "MATH-RS596" : "MATH-RS439";
+foreach (var line in lines) Console.WriteLine(prefix + "-PROJECT|" + line);
+Console.WriteLine(prefix + "-EVALUATED|" + (refresh ? "sourceCommit=" + pin + "|" : "") +
+    "sdk=11.0.100|tfm=net11.0|configuration=Release|projects=24|production=13|tests=11|compile=" + compileCount +
+    "|productionEdges=16|testEdges=23|directPackageReferences=33|locks=24|sha256=" +
     Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(body))) + "|restore=false|build=false|apiComplete=false|PASS");
 
 static void Need(bool condition,string reason)
