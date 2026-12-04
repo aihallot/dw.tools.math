@@ -61,6 +61,68 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
 
 
 
+
+if (args is ["--m13-api-inventory-verification-activation"])
+{
+    const string pin608="82041cb1e30fc14ef9f3db94118648359d7fe656";
+    const string receiptPath608=".aura/workflow/reports/RS607/attempt-001.json";
+    var receipt608=Read(receiptPath608);
+    Exact(AtBaseline(pin608,receiptPath608),receipt608,"Unchanged RS607 receipt.");
+    Need(S(receipt608,"runId")=="RS607"&&S(receipt608,"outcome")=="succeeded"&&(int?)receipt608["attempt"]==1&&
+        S(receipt608["executor"]!,"toolVersion")=="0.1.82"&&
+        (bool?)receipt608["priorInvocationFailures"]!["firstPassSucceeded"]==true&&
+        (int?)receipt608["priorInvocationFailures"]!["count"]==0&&Objects(receipt608,"boundaryViolations").Count()==0,"Exact GREEN closure receipt.");
+    var moves608=Objects(receipt608["progress"]!,"transitions").ToArray();
+    Need(moves608.Length==2,"RS607 transition roster.");
+    var gmove608=moves608.Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    var vmove608=moves608.Single(x=>S(x,"id")=="M13-W01-C02-T1-V");
+    Need(S(gmove608,"beforeState")=="in-progress"&&S(gmove608,"afterState")=="done"&&(bool?)gmove608["completed"]==true&&
+        S(vmove608,"beforeState")=="not-ready"&&S(vmove608,"afterState")=="ready"&&(bool?)vmove608["completed"]==false,"Delivered GREEN and VERIFY states.");
+    var receiptChecks608=Objects(receipt608["preparationValidationEvidence"]!,"validations").ToArray();
+    Need(receiptChecks608.Length==10&&receiptChecks608.Count(x=>S(x,"id")=="math-rs607-m13-api-inventory-green-closure")==1,"RS607 structural validation roster.");
+    var ledger608=Read("docs/engineering/m13-metadata-green-qualified-rs607.json");
+    var frontier608=Read("docs/engineering/m13-metadata-green-frontier-rs600.json");
+    Exact(frontier608["producer"],ledger608["provider"],"Exact owner provider.");
+    Exact(frontier608["gapReview"]!["semanticPolicies"],ledger608["semanticPolicies"],"Five explicit semantic restrictions.");
+    var limits608=ledger608["limits"]!;
+    Need((int?)limits608["gapWitnesses"]==2332&&(int?)limits608["gapGroups"]==18&&(int?)limits608["brokerReady"]==0&&
+        new[]{"completeInventory","semanticUseAuthorized","runtimeAdmission","downstreamDiscoveryAdmitted","publication"}.All(x=>(bool?)limits608[x]==false),"No escalation.");
+    foreach(var path608 in new[]{"docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/engineering/m12-evaluated-project-evidence-rs439.json","docs/engineering/m12-pinned-assembly-evidence-rs440.json","docs/engineering/m12-bounded-declaration-evidence-rs441.json","docs/engineering/m12-inventory-frontier-rs443.json"})
+        Need(AtBaselineText("2cbd12d09ec2c3c0f8c540b884662f2ac560b83d",path608).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path608).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved M12 authority "+path608);
+    foreach(var path608 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/agent-surface-candidates.json","docs/engineering/m13-metadata-green-frontier-rs600.json","docs/engineering/m13-metadata-green-qualified-rs607.json","docs/engineering/m13-metadata-red-frontier-rs593.json"})
+        Need(AtBaselineText(pin608,path608).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path608).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved authority "+path608);
+    var b608=AtBaseline(pin608,"docs/planning/backlog.json");
+    Need(S(b608,"plan_version")=="0.1.305","Canonical baseline.");
+    var c608=Canonical(b608).Single(x=>S(x,"id")=="M13-W01-C02");
+    var g608=Canonical(b608).Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    var v608=Canonical(b608).Single(x=>S(x,"id")=="M13-W01-C02-T1-V");
+    Need(S(g608,"status")=="in_progress"&&S(v608,"status")=="planned"&&Objects(g608,"evidence").Count()==0&&Objects(v608,"evidence").Count()==0,"Canonical lifecycle baseline.");
+    g608["status"]="done";g608["evidence"]!.AsArray().Add(JsonValue.Create(receiptPath608));v608["status"]="in_progress";
+    foreach(var a608 in new[]{"docs/planning/decisions/m13-api-inventory-verification-activation-rs608.md",".aura/workflow/reports/RS607/attempt-001.json"})
+    {
+        Need(File.Exists(a608)&&!Objects(c608,"files").Any(x=>x.GetValue<string>()==a608),"New evidence.");
+        c608["files"]!.AsArray().Add(JsonValue.Create(a608));
+    }
+    foreach(var cmd608 in new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-verification-activation","dotnet run --file docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs -- --check"})
+    {
+        Need(!Objects(c608,"commands").Any(x=>x.GetValue<string>()==cmd608),"New command.");
+        c608["commands"]!.AsArray().Add(JsonValue.Create(cmd608));
+    }
+    c608["readiness"]="RED and GREEN done; VERIFY in progress. RS608 reconciles delivered RS607 and targets final bounded C02 acceptance using the existing independent current projection and selected-binding verifiers, retained fixture and owner evidence, and frozen Discovery authority. C02 completion awaits durable verification; no semantic/runtime admission.";
+    c608["refinement"]="Preserve the unchanged C02 deliverable and classification acceptance, exact shared package-only reader, bounded build-time aggregate, all RS438–RS607 evidence and separate physical identities. VERIFY must account for the two visibility policies, selected declaration roster, event/accessor, generic, nested, inheritance/override/interface, forwarder, signature, default and nullable fixture categories, refusal and drift controls, fresh production roster and all 2,332 explicit gap/no-source witnesses. Preserve four historical IDs/fingerprints and Encode node/root drift; no typed DTO or new capability admission, IsComplete=false, semanticUseAuthorized=false, runtimeAdmission=false. C03 owns explicit opt-in semantic registry, C04 owns independent typed DTO and invocation qualification. No production dependency, competing parser, sibling mutation or publication.";
+    b608["plan_version"]="0.1.306";
+    Exact(b608,Read("docs/planning/backlog.json"),"Canonical lifecycle and evidence delta; C02 acceptance unchanged.");
+    var p608=AtBaseline(pin608,".aura/workflow/plan/project.json");
+    var n608=Objects(p608,"milestones").SelectMany(Walk).ToArray();
+    var gn608=n608.Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    var vn608=n608.Single(x=>S(x,"id")=="M13-W01-C02-T1-V");
+    Need(S(gn608,"state")=="done"&&S(vn608,"state")=="ready","Native activation baseline.");
+    vn608["state"]="in-progress";
+    Exact(p608,Read(".aura/workflow/plan/project.json"),"Only native VERIFY activation.");
+    Console.WriteLine("MATH-RS608-VERIFY-ACTIVATION|green=done|verify=in-progress|historicalEvidence=5|provider=exact|semanticPolicies=5|fullInventory=false|runtimeAdmission=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-inventory-green-closure"])
 {
     const string pin607="2ca735c054744660ecd14d13330b3e5df527c064";

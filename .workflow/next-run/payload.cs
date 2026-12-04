@@ -2,12 +2,13 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS606",1,"test: verify current Math inventory and semantic restrictions","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS607",1,"docs: close bounded Math inventory GREEN and ready VERIFY","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M13-W01-C01","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C02","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C02-T1","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-R","done");
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.304"),JsonValue.Create("0.1.305"));
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-G","done");
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.305"),JsonValue.Create("0.1.306"));
 p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("README.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs"));
@@ -16,8 +17,7 @@ p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/Val
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateAssessaM9Admission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM10MigrationAdmission.cs"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateM11NumericSubsidiarityAdmission.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/m13-metadata-green-qualified-rs607.json"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-api-inventory-green-closure-rs607.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-api-inventory-verification-activation-rs608.md"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/ValidateMath20Admission.cs"));
 p.Json.EditObject("docs/planning/backlog.json",doc=>
 {
@@ -25,28 +25,34 @@ p.Json.EditObject("docs/planning/backlog.json",doc=>
     var task=chunk["tasks"]!.AsArray().Single()!;
     var green=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C02-T1-G")!;
     var verify=task["subtasks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C02-T1-V")!;
-    bool target=(string?)doc["plan_version"]=="0.1.305";
-    if(!target&&(string?)doc["plan_version"]!="0.1.304")throw new InvalidOperationException("RS607 version.");
+    bool target=(string?)doc["plan_version"]=="0.1.306";
+    if(!target&&(string?)doc["plan_version"]!="0.1.305")throw new InvalidOperationException("RS608 version.");
+    const string receipt=".aura/workflow/reports/RS607/attempt-001.json";
+    var evidence=green["evidence"]!.AsArray();
     if((string?)chunk["status"]!="in_progress"||(string?)task["status"]!="in_progress"||
-        (string?)green["status"]!="in_progress"||(string?)verify["status"]!="planned"||green["evidence"]!.AsArray().Count!=0)
-        throw new InvalidOperationException("RS607 canonical baseline.");
-    var additions=new[]{".aura/workflow/reports/RS601/attempt-001.json",".aura/workflow/reports/RS602/attempt-001.json",".aura/workflow/reports/RS603/attempt-001.json",".aura/workflow/reports/RS604/attempt-001.json",".aura/workflow/reports/RS605/attempt-001.json",".aura/workflow/reports/RS606/attempt-001.json","docs/engineering/fixtures/M13FixtureInventoryProjection.cs","docs/planning/decisions/m13-api-inventory-retained-verification-rs602.md","docs/planning/decisions/m13-api-inventory-fixture-qualification-rs603.md","docs/planning/decisions/m13-api-inventory-current-roster-rs604.md","docs/planning/decisions/m13-api-inventory-current-projection-rs605.md","docs/planning/decisions/m13-api-inventory-current-verification-rs606.md","docs/engineering/m13-metadata-green-qualified-rs607.json","docs/planning/decisions/m13-api-inventory-green-closure-rs607.md"};
-    var commands=new[]{"dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-retained-projection","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-fixture-accounting","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-fixture-signatures","dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --m13-current-green","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-green-projection","dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-current-projection-verification","dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-closure"};
-    const string readiness="RS601–RS606 durably qualify the reusable bounded inventory projection, both fixture scopes, refreshed current production roster and independent current and historical accounting verification with five explicit restrictions. RS607 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery. Full C02 acceptance, semantic/runtime and downstream admission remain pending.";
-    const string refinement="Preserve full C02 acceptance and historical RS438–RS443/RS590–RS606 evidence. Retain the exact shared package-only reader and Math-owned bounded aggregate with deterministic order and full selected declaration and physical-row accounting; current source/binary/dependency witnesses and both fixture scopes are independently qualified. The 2,332 gap/no-source witnesses across 18 groups and five explicit semantic restrictions remain unknown or unsupported for relevant use; IsComplete=false, no automatic capability exposure or typed schema/runtime admission. VERIFY must independently establish the full stated classification acceptance and preserve the four frozen historical IDs/fingerprints, Encode node/root drift, and C03/C04 semantic/DTO boundaries. No competing parser, production dependency, sibling writes or package publication.";
+        (string?)green["status"]!=(target?"done":"in_progress")||
+        (target?evidence.Count!=1||(string?)evidence[0]!=receipt:evidence.Count!=0)||
+        (string?)verify["status"]!=(target?"in_progress":"planned")||verify["evidence"]!.AsArray().Count!=0)
+        throw new InvalidOperationException("RS608 canonical lifecycle.");
+    var additions=new[]{"docs/planning/decisions/m13-api-inventory-verification-activation-rs608.md",".aura/workflow/reports/RS607/attempt-001.json"};
+    var commands=new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-verification-activation","dotnet run --file docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs -- --check"};
+    const string readiness="RED and GREEN done; VERIFY in progress. RS608 reconciles delivered RS607 and targets final bounded C02 acceptance using the existing independent current projection and selected-binding verifiers, retained fixture and owner evidence, and frozen Discovery authority. C02 completion awaits durable verification; no semantic/runtime admission.";
+    const string refinement="Preserve the unchanged C02 deliverable and classification acceptance, exact shared package-only reader, bounded build-time aggregate, all RS438–RS607 evidence and separate physical identities. VERIFY must account for the two visibility policies, selected declaration roster, event/accessor, generic, nested, inheritance/override/interface, forwarder, signature, default and nullable fixture categories, refusal and drift controls, fresh production roster and all 2,332 explicit gap/no-source witnesses. Preserve four historical IDs/fingerprints and Encode node/root drift; no typed DTO or new capability admission, IsComplete=false, semanticUseAuthorized=false, runtimeAdmission=false. C03 owns explicit opt-in semantic registry, C04 owns independent typed DTO and invocation qualification. No production dependency, competing parser, sibling mutation or publication.";
     var oldFiles=chunk["files"]!.AsArray().Select(x=>(string)x!).ToArray();
     var oldCommands=chunk["commands"]!.AsArray().Select(x=>(string)x!).ToArray();
     if(!target)
     {
         if(additions.Any(x=>oldFiles.Contains(x,StringComparer.Ordinal))||commands.Any(x=>oldCommands.Contains(x,StringComparer.Ordinal)))
-            throw new InvalidOperationException("RS607 duplicate material.");
+            throw new InvalidOperationException("RS608 duplicate material.");
+        green["status"]="done";green["evidence"]=p.Json.StringArray(new[]{receipt});
+        verify["status"]="in_progress";
         chunk["files"]=p.Json.StringArray(oldFiles.Concat(additions).ToArray());
         chunk["commands"]=p.Json.StringArray(oldCommands.Concat(commands).ToArray());
-        chunk["readiness"]=readiness;chunk["refinement"]=refinement;doc["plan_version"]="0.1.305";
+        chunk["readiness"]=readiness;chunk["refinement"]=refinement;doc["plan_version"]="0.1.306";
     }
     else if(additions.Any(x=>oldFiles.Count(y=>y==x)!=1)||commands.Any(x=>oldCommands.Count(y=>y==x)!=1)||
         (string?)chunk["readiness"]!=readiness||(string?)chunk["refinement"]!=refinement)
-        throw new InvalidOperationException("RS607 target mismatch.");
+        throw new InvalidOperationException("RS608 target mismatch.");
 });
 using(var process=new Process{StartInfo=new ProcessStartInfo
 {
@@ -63,6 +69,5 @@ using(var process=new Process{StartInfo=new ProcessStartInfo
     Console.WriteLine(output);
     if(process.ExitCode!=0) throw new InvalidOperationException("Renderer failed: "+output);
 }
-p.ProjectPlan.ConvergeNodeToDone("M13-W01-C02-T1-G");
-p.ProjectPlan.TransitionNode("M13-W01-C02-T1-V","not-ready","ready");
+p.ProjectPlan.TransitionNode("M13-W01-C02-T1-V","ready","in-progress");
 return p.Complete();
