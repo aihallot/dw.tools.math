@@ -8,7 +8,8 @@ using Dw.Tools.NuGet;
 
 // Independent Math roster observer: BCL metadata is the oracle, not a second
 // reusable signature decoder. Inspect only the retained RS596 primary outputs.
-if (args.Length != 3) throw new ArgumentException("Expected repository root, exact DLL digest and output directory.");
+if (args.Length!=3 && !(args.Length==4 && args[3]=="--project-inventory")) throw new ArgumentException("Expected repository root, exact DLL digest and output directory; optional --project-inventory.");
+var projectInventory=args.Length==4;
 static void Need(bool condition, string reason)
 {
     if (!condition) throw new InvalidDataException("M13 retained Math: " + reason);
@@ -100,6 +101,7 @@ foreach (var w in witnesses)
 Console.WriteLine("MATH-RS597-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS");
 var ceiling = DotNetApiAccountingPolicy.Ceiling;
 var summaries = new List<string>();
+var projectionObservations=new List<MathInventoryObservation>();
 var results = new Dictionary<string,string>(StringComparer.Ordinal);
 int succeeded = 0, refused = 0;
 long aggregate = 0;
@@ -120,6 +122,7 @@ foreach (var w in witnesses)
         // This is an observation at the documented hard ceiling, not an
         // unbounded retry or a promise of general completeness.
         var outcome = DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,limits,CancellationToken.None);
+        if(projectInventory) projectionObservations.Add(new MathInventoryObservation(name,policy,outcome));
         object evidence;
         object details;
         string status;
@@ -182,6 +185,22 @@ foreach (var w in witnesses)
 }
 Need(succeeded+refused==26 && results.Count==26 && results.All(x=>Hash(x.Key)==x.Value) &&
     expected.All(x=>Hash(x.Key)==x.Value),"Post-observation roster or digest drift.");
+if(projectInventory)
+{
+    var provenance=new MathInventoryProvenance(pin,snapshotSha,identitySha,projectSha,dependencySha,
+        "dw.tools.nuget","20260.20261203.1001",
+        "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7",args[1],
+        "84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81",
+        "11.0.100","net11.0","Release");
+    var projectionWitnesses=witnesses.Select(w=>new MathInventoryWitness(Text(w,"assemblyName"),Text(w,"assemblyVersion"),
+        Guid.Parse(Text(w,"mvid")),Text(w,"sha256"),checked((int)w.GetProperty("byteCount").GetInt64()),Text(w,"assetsSha256"))).ToArray();
+    var projection=M13BuildTimeInventoryProjection.VerifyAndBuild(provenance,projectionWitnesses,projectionObservations.ToArray());
+    Need(expected.All(x=>Hash(x.Key)==x.Value),"Source or binary drift before projection publication.");
+    var projectionPath=Path.Combine(output,"math-inventory-projection.json");
+    using(var stream=new FileStream(projectionPath,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+        stream.Write(projection);
+    Need(Hash(projectionPath)==Sha(projection),"Projection digest differs.");
+}
 var summaryBytes = System.Text.Encoding.UTF8.GetBytes(string.Join("\n",summaries));
 Need(summaryBytes.Length<=131_072,"Durable summary budget.");
 var summaryPath = Path.Combine(output,"math-accounting-summary.jsonl");
