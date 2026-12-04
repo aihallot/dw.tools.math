@@ -87,7 +87,12 @@ internal static class Program
 
     private static void Main(string[] args)
     {
-        Need(args is ["--verify"],"Expected --verify.");
+        if(args is ["--descriptive-proposals"])
+        {
+            DescriptiveProposalChecks.Run();
+            return;
+        }
+        Need(args is ["--verify"],"Expected --verify or --descriptive-proposals.");
         using var receiptDoc=JsonDocument.Parse(Read(Receipt,1048576));
         var receiptRoot=receiptDoc.RootElement;
         Need(S(receiptRoot,"runId")=="RS625"&&S(receiptRoot,"outcome")=="succeeded"&&I(receiptRoot,"attempt")==1&&
