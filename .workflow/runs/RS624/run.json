@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "RS624",
+  "title": "Observe exact source-backed seed declaration dispositions",
+  "state": "prepared",
+  "commitMessage": "test: qualify exact seed declaration dispositions",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Bind the seven existing nonselected seed entries to ten exact retained declarations and verify a conservative overlay of the current frontier.",
+    "value": "Resolve existing documentary and exclusion decisions with exact source and physical identity, retaining unresolved declarations without inferred opt-in.",
+    "debtChanges": [
+      "Three deferred operations, wider source-backed classification and shared method attribute extraction remain open."
+    ],
+    "nextAction": "Review the exact seed overlay and qualify deferred operation identity and non-admission boundaries.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/discovery/qualification/ObserveM13SeedDeclarationDispositions.cs",
+    "docs/planning/decisions/m13-exact-seed-dispositions-rs624.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs624-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs624-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs624-seed-declaration-dispositions",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ObserveM13SeedDeclarationDispositions.cs",
+        "--",
+        "--observe"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
