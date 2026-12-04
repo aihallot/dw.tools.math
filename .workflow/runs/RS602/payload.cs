@@ -1,0 +1,15 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS601",1,"feat: activate GREEN and project bounded Math API inventory","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C01","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-R","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-G","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C02-T1-V","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.304"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedDeclarationEvidence.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-api-inventory-retained-verification-rs602.md"));
+return p.Complete();
