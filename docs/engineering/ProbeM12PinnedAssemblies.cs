@@ -8,10 +8,11 @@ using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
 
-var refresh = args is ["--m13-refresh"];
-if (!refresh && args is not ["--check"]) throw new ArgumentException("Expected --check or --m13-refresh.");
-var pin = refresh ? "38636fae61098a32e1862995615dc3b8b4aca561" : "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
-var prefix = refresh ? "MATH-RS596" : "MATH-RS440";
+var currentGreen = args is ["--m13-current-green"];
+var refresh = currentGreen || args is ["--m13-refresh"];
+if (!refresh && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-refresh or --m13-current-green.");
+var pin = currentGreen ? "6a7b3251e3b22eee00008ff6f633daab5cca6c31" : refresh ? "38636fae61098a32e1862995615dc3b8b4aca561" : "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+var prefix = currentGreen ? "MATH-RS604" : refresh ? "MATH-RS596" : "MATH-RS440";
 var inputCount = refresh ? 304 : 294;
 var repo = Path.GetFullPath(".");
 using var evidence = JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-evaluated-project-evidence-rs439.json"));
@@ -22,13 +23,13 @@ string? projectRows = null;
 string? projectRowsSha = null;
 if (refresh)
 {
-    var output = Run(repo,"dotnet",900000,null,"run","--file","docs/engineering/InspectM12EvaluatedProjects.cs","--","--m13-refresh");
+    var output = Run(repo,"dotnet",900000,null,"run","--file","docs/engineering/InspectM12EvaluatedProjects.cs","--",currentGreen?"--m13-current-green":"--m13-refresh");
     var lines = output.Split('\n').Select(x => x.TrimEnd('\r')).ToArray();
-    const string rowPrefix = "MATH-RS596-PROJECT|";
+    var rowPrefix = prefix + "-PROJECT|";
     var rows = lines.Where(x => x.StartsWith(rowPrefix,StringComparison.Ordinal)).Select(x => x[rowPrefix.Length..]).ToArray();
     projectRows = string.Join("\n",rows);
     projectRowsSha = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(projectRows)));
-    var summary = "MATH-RS596-EVALUATED|sourceCommit=" + pin +
+    var summary = prefix + "-EVALUATED|sourceCommit=" + pin +
         "|sdk=11.0.100|tfm=net11.0|configuration=Release|projects=24|production=13|tests=11|compile=249|productionEdges=16|testEdges=23|directPackageReferences=33|locks=24|sha256=" +
         projectRowsSha + "|restore=false|build=false|apiComplete=false|PASS";
     Need(lines.Count(x => x == summary) == 1, "Fresh independent evaluated project evidence differs.");
@@ -72,7 +73,7 @@ Need(!Run(repo,"git",30000,null,"ls-files","--others","--exclude-standard","-z")
 var solution = XDocument.Load("dw.tools.math.slnx").Descendants("Project").Select(x => (string)x.Attribute("Path")!).ToArray();
 Need(solution.Length == 24 && solution.ToHashSet(StringComparer.Ordinal).SetEquals(projects.Select(x => Text(x,"path"))),
     "Actual solution differs from evaluated roster.");
-var workRelative = (refresh ? "build/artifacts/m13-rs596-" : "build/artifacts/m12-rs440-") + Guid.NewGuid().ToString("N")[..12];
+var workRelative = (currentGreen ? "build/artifacts/m13-rs604-" : refresh ? "build/artifacts/m13-rs596-" : "build/artifacts/m12-rs440-") + Guid.NewGuid().ToString("N")[..12];
 var work = Path.Combine(repo,workRelative);
 Directory.CreateDirectory(work);
 var evaluatedRowsPath = Path.Combine(work,"evaluated-project-rows.jsonl");
@@ -102,6 +103,39 @@ foreach (var project in projects)
     var path = Text(project,"path");
     var lockRelative = path[..path.LastIndexOf('/')] + "/packages.lock.json";
     Need(sourceHashes[lockRelative] == Text(project,"lockSha256"), "Lock differs from RS439: " + path);
+}
+// Compare the current selected scope to the exact retained RS596 witness;
+// a change requires a new roster decision rather than hidden pin substitution.
+const string retainedWork="build/artifacts/m13-rs596-c1f26b4a0bf0";
+const string retainedSnapshotSha="2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
+const string retainedIdentitySha="b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
+const string retainedProjectSha="6f51ea9d28fe073d6ce4ae7429c6176881584f006e53a40fad25d6746feb4da0";
+const string retainedDependencySha="a4c8554dc2022c119a8c9ce52cc89068c83d2fd39ba63aadf468b250a9183de0";
+var retainedHashes=new Dictionary<string,string>(StringComparer.Ordinal);
+void PinRetained(string relative,string digest)
+{
+    var path=Path.Combine(repo,retainedWork,relative);
+    Need(File.Exists(path)&&Hash(path)==digest&&retainedHashes.TryAdd(path,digest),"Retained RS596 identity: "+relative);
+}
+if(currentGreen)
+{
+    Need(!Run(repo,"git",30000,null,"diff","--name-only","-z","38636fae61098a32e1862995615dc3b8b4aca561",pin,"--")
+        .Split('\0',StringSplitOptions.RemoveEmptyEntries).Any(Selected),"Selected source changed since retained RS596 pin.");
+    PinRetained("source-snapshot.json",retainedSnapshotSha);
+    PinRetained("assembly-identities.json",retainedIdentitySha);
+    PinRetained("evaluated-project-rows.jsonl",retainedProjectSha);
+    PinRetained("resolved-production-dependencies.jsonl",retainedDependencySha);
+    using var priorSnapshot=JsonDocument.Parse(File.ReadAllText(Path.Combine(retainedWork,"source-snapshot.json")));
+    var priorInputs=priorSnapshot.RootElement.GetProperty("inputs").EnumerateObject().ToDictionary(x=>x.Name,x=>x.Value.GetString()!,StringComparer.Ordinal);
+    Need(Text(priorSnapshot.RootElement,"sourceCommit")=="38636fae61098a32e1862995615dc3b8b4aca561"&&
+        priorInputs.Count==inputCount&&sourceHashes.Count==inputCount&&
+        priorInputs.All(x=>sourceHashes.TryGetValue(x.Key,out var actual)&&actual==x.Value&&
+            Hash(Path.Combine(retainedWork,x.Key))==x.Value)&&
+        Text(priorSnapshot.RootElement,"isolationTargetsSha256")==isolationTargetsSha&&projectRowsSha==retainedProjectSha,
+        "Current selected inputs or evaluated project rows differ from retained RS596.");
+    PinRetained("Directory.Build.targets",isolationTargetsSha);
+    Console.WriteLine(prefix+"-CURRENT-SOURCE-PARITY|retainedPin=38636fae61098a32e1862995615dc3b8b4aca561|currentPin="+pin+
+        "|selectedInputs=304|evaluatedProjects=24|compileInputs=249|evaluatedSha256="+projectRowsSha+"|selectedDrift=false|PASS");
 }
 var snapshotPath = Path.Combine(work,"source-snapshot.json");
 File.WriteAllText(snapshotPath,JsonSerializer.Serialize(new { sourceCommit = pin, inputs = sourceHashes, isolationTargetsSha256 = isolationTargetsSha }) + "\n");
@@ -168,6 +202,53 @@ if (refresh)
     Need(Hash(evaluatedRowsPath) == projectRowsSha && dependencyEvidence.Count == 13 &&
         assemblies.All(x => Hash(Path.Combine(work,"build","artifacts","obj",x.assemblyName,"project.assets.json")) == x.assetsSha256),
         "Refreshed evaluated rows, dependency roster or assets drift.");
+if(currentGreen)
+{
+    using var prior=JsonDocument.Parse(File.ReadAllText(Path.Combine(retainedWork,"assembly-identities.json")));
+    var old=prior.RootElement;
+    Need(Text(old,"sourceCommit")=="38636fae61098a32e1862995615dc3b8b4aca561"&&
+        Text(old,"sourceSnapshotSha256")==retainedSnapshotSha&&Text(old,"evaluatedProjectRowsSha256")==retainedProjectSha&&
+        Text(old,"resolvedDependencyRowsSha256")==retainedDependencySha&&Text(old,"sdk")==sdk&&Text(old,"rid")==rid&&
+        Text(old,"configuration")=="Release"&&old.GetProperty("auditEnabled").GetBoolean()&&old.GetProperty("build").GetBoolean()&&
+        !old.GetProperty("apiComplete").GetBoolean()&&!old.GetProperty("publication").GetBoolean(),"Retained RS596 identity boundary.");
+    var oldAssemblies=old.GetProperty("assemblies").EnumerateArray().ToDictionary(x=>Text(x,"assemblyName"),StringComparer.Ordinal);
+    var oldDependencyRows=File.ReadAllLines(Path.Combine(retainedWork,"resolved-production-dependencies.jsonl"))
+        .Select(x=>JsonSerializer.Deserialize<JsonElement>(x)).ToDictionary(x=>Text(x,"assemblyName"),StringComparer.Ordinal);
+    var currentDependencyRows=dependencyEvidence.Select(x=>JsonSerializer.Deserialize<JsonElement>(x))
+        .ToDictionary(x=>Text(x,"assemblyName"),StringComparer.Ordinal);
+    Need(oldAssemblies.Count==13&&oldDependencyRows.Count==13&&currentDependencyRows.Count==13&&
+        oldAssemblies.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(assemblies.Select(x=>x.assemblyName))&&
+        oldAssemblies.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(oldDependencyRows.Keys)&&
+        oldAssemblies.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(currentDependencyRows.Keys),"Current dependency/assembly roster differs.");
+    int exactBytes=0,exactMvids=0,exactAssets=0,exactSizes=0;
+    foreach(var item in assemblies.OrderBy(x=>x.assemblyName,StringComparer.Ordinal))
+    {
+        var name=item.assemblyName;var former=oldAssemblies[name];
+        Need(Text(former,"projectPath")==item.projectPath&&Text(former,"assemblyVersion")==item.assemblyVersion&&
+            Text(former,"targetFramework")==item.targetFramework&&Text(former,"targetPath")==item.targetPath,"Primary identity drift: "+name);
+        PinRetained(Text(former,"targetPath"),Text(former,"sha256"));
+        PinRetained("build/artifacts/obj/"+name+"/project.assets.json",Text(former,"assetsSha256"));
+        var oldDependency=oldDependencyRows[name];var newDependency=currentDependencyRows[name];
+        Need(Text(oldDependency,"assetsSha256")==Text(former,"assetsSha256")&&Text(newDependency,"assetsSha256")==item.assetsSha256&&
+            Text(oldDependency,"projectPath")==item.projectPath&&Text(newDependency,"projectPath")==item.projectPath&&
+            oldDependency.GetProperty("targets").GetRawText()==newDependency.GetProperty("targets").GetRawText()&&
+            oldDependency.GetProperty("libraries").GetRawText()==newDependency.GetProperty("libraries").GetRawText(),
+            "Normalized resolved dependency identity drift: "+name);
+        bool sameBytes=Text(former,"sha256")==item.sha256;
+        bool sameMvid=Text(former,"mvid")==item.mvid;
+        bool sameAssets=Text(former,"assetsSha256")==item.assetsSha256;
+        bool sameSize=former.GetProperty("byteCount").GetInt64()==item.byteCount;
+        if(sameBytes)exactBytes++;if(sameMvid)exactMvids++;if(sameAssets)exactAssets++;if(sameSize)exactSizes++;
+        Console.WriteLine(prefix+"-CURRENT-BINARY-COMPARISON|"+JsonSerializer.Serialize(new{assemblyName=name,
+            retainedSha256=Text(former,"sha256"),currentSha256=item.sha256,retainedMvid=Text(former,"mvid"),currentMvid=item.mvid,
+            retainedAssetsSha256=Text(former,"assetsSha256"),currentAssetsSha256=item.assetsSha256,
+            sameBytes,sameMvid,sameAssets,sameSize,normalizedDependenciesMatch=true}));
+    }
+    Need(retainedHashes.All(x=>Hash(x.Key)==x.Value),"Retained RS596 evidence changed during current observation.");
+    Console.WriteLine(prefix+"-CURRENT-ROSTER-PARITY|assemblies=13|normalizedDependenciesExact=13|sameBinaryBytes="+exactBytes+
+        "|sameMvid="+exactMvids+"|sameAssetsBytes="+exactAssets+"|sameSize="+exactSizes+
+        "|apiReobserved=false|apiComplete=false|publication=false|PASS");
+}
 var observationPath = Path.Combine(work,"assembly-identities.json");
 object observation;
 if (refresh)

@@ -5,10 +5,11 @@ using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
 
-var refresh = args is ["--m13-refresh"];
-if (!refresh && args is not ["--check"]) throw new ArgumentException("Expected --check or --m13-refresh.");
+var currentGreen = args is ["--m13-current-green"];
+var refresh = currentGreen || args is ["--m13-refresh"];
+if (!refresh && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-refresh or --m13-current-green.");
 var repo = Path.GetFullPath(".");
-var pin = refresh ? "38636fae61098a32e1862995615dc3b8b4aca561" : "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+var pin = currentGreen ? "6a7b3251e3b22eee00008ff6f633daab5cca6c31" : refresh ? "38636fae61098a32e1862995615dc3b8b4aca561" : "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
 using var roster = JsonDocument.Parse(File.ReadAllText("docs/engineering/m12-tracked-source-inventory-rs437.json"));
 HashSet<string> paths;
 if (refresh)
@@ -148,7 +149,7 @@ Need(production == 13 && tests == 11 && compileCount == (refresh ? 249 : 239) &&
     "Evaluated graph cardinalities differ.");
 var body = string.Join("\n",lines);
 Need(Encoding.UTF8.GetByteCount(body) <= 65536, "Durable evaluated report budget exceeded.");
-var prefix = refresh ? "MATH-RS596" : "MATH-RS439";
+var prefix = currentGreen ? "MATH-RS604" : refresh ? "MATH-RS596" : "MATH-RS439";
 foreach (var line in lines) Console.WriteLine(prefix + "-PROJECT|" + line);
 Console.WriteLine(prefix + "-EVALUATED|" + (refresh ? "sourceCommit=" + pin + "|" : "") +
     "sdk=11.0.100|tfm=net11.0|configuration=Release|projects=24|production=13|tests=11|compile=" + compileCount +
