@@ -32,6 +32,12 @@ static void NoPermission(RegistryResult result)
         result.Rows.All(x=>!x.IsExposed&&!x.IsRuntimeAuthorized&&!x.IsBrokerReady),"Metadata must grant no permission.");
 }
 
+if (args is ["--legacy"])
+{
+    LegacyFixtureChecks.Run(Directory.GetCurrentDirectory());
+    return;
+}
+
 Need(args is ["--verify"],"Expected --verify.");
 var repo = Directory.GetCurrentDirectory();
 var workspace = Path.Combine(repo,"build","artifacts","m13-rs614-registry-"+Guid.NewGuid().ToString("N"));
