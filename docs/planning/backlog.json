@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.307",
+  "plan_version": "0.1.308",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12287,7 +12287,7 @@
       "title": "Safe full API introspection",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M13-W01-C01"
       ],
@@ -12377,7 +12377,9 @@
         "docs/planning/decisions/m13-api-inventory-verification-activation-rs608.md",
         ".aura/workflow/reports/RS607/attempt-001.json",
         "docs/planning/decisions/m13-api-inventory-closure-rs609.md",
-        ".aura/workflow/reports/RS608/attempt-001.json"
+        ".aura/workflow/reports/RS608/attempt-001.json",
+        ".aura/workflow/reports/RS609/attempt-001.json",
+        "docs/planning/decisions/m13-semantic-registry-red-activation-rs610.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
@@ -12406,15 +12408,19 @@
         "dotnet run --file docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs -- --check",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-closure"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS609/attempt-001.json"
+      ],
       "tasks": [
         {
           "id": "M13-W01-C02-T1",
           "title": "Safe full API introspection",
           "behavior": "Implement reusable build-time metadata inspection across selected source/assembly/package API surfaces; include overloads, instances, generics, nullability and signatures; no arbitrary assembly execution or ambient loading. Carry the owner-approved deferred M12 API accounting and remaining MATH-XR-008 requirements into this existing gate, before downstream Discovery admission.",
           "test_case": "Independent assembly roster and synthetic fixture with overloaded, inherited, unsupported and malformed cases; exact classification completeness, deterministic order and source/binary drift refusals. Resolve MATH-XR-008 or independently qualify an equivalent shared metadata-only route; explicitly account for externally visible types/members, event declarations/accessors, generic identities and constraints, protected visibility, declaring/nested identity, inheritance/base/interface and override relationships, forwarders, unsupported shapes and missing/duplicate/drift controls before Discovery admission. Reobserve the then-current source and binary roster; preserve the RS438-RS443 bounded historical evidence.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS609/attempt-001.json"
+          ],
           "subtasks": [
             {
               "id": "M13-W01-C02-T1-R",
@@ -12438,13 +12444,15 @@
               "id": "M13-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS609/attempt-001.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS608 durably passed final independent C02 classification verification, preserving the four historical bindings, all 2,332 explicit gap/no-source witnesses and five restrictions. RS609 targets native VERIFY, task and C02 closure with C03 RED readiness. Canonical C02 closure awaits durable delivery. Full semantic completeness, new capability exposure and runtime admission remain false.",
+      "readiness": "RS609 durable C02 closure reconciled: RED, GREEN, VERIFY, task and phase done. Attempt 001 succeeded after one pre-attempt correction; all 2,332 explicit gap/no-source witnesses and five semantic restrictions remain. IsComplete=false, semanticUseAuthorized=false and runtimeAdmission=false.",
       "refinement": "Retain the qualified exact shared metadata-only reader and Math build-time bounded projection on the selected 13 assemblies and both fixture scopes. The independent classification acceptance includes every selected declaration and ledger row, exact source/package/dependency/binary provenance, deterministic ordering, negative and drift controls, explicit unsupported facts and preserved historical evidence. IsComplete=false, semanticUseAuthorized=false and runtimeAdmission=false; 2,332 gap/no-source witnesses remain explicit, with no inferred setter compatibility, nullability, attribute semantics, DTO reconstruction or runtime override binding. Preserve four historical IDs/fingerprints and Encode node/root drift; C03 owns explicit opt-in semantic registry, C04 owns independent typed schema/binding. Further generic provider gaps belong to the shared owner. No competing parser, production dependency, sibling writes or publication."
     },
     {
@@ -12455,7 +12463,7 @@
       "title": "Semantic attributes and normalized registry",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M13-W01-C02"
       ],
@@ -12485,9 +12493,12 @@
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
       "files": [
-        "docs/planning/decisions/m13-api-inventory-closure-rs609.md"
+        "docs/planning/decisions/m13-api-inventory-closure-rs609.md",
+        "docs/planning/decisions/m13-semantic-registry-red-activation-rs610.md"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -12495,14 +12506,14 @@
           "title": "Semantic attributes and normalized registry",
           "behavior": "Define explicit opt-in capability IDs, stable taxonomy, types/units/domains, assumptions, precision, effects, budgets, error/cancellation, version/evidence and resource links. Reuse common attributes where qualified.",
           "test_case": "Positive and negative descriptor fixtures, duplicate ID/ambiguity/refusal tests, explicit documented-only/excluded/pending categories and stable IDs; no inferred permissions.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M13-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12522,8 +12533,8 @@
           ]
         }
       ],
-      "readiness": "C03 remains canonically planned until durable C02 closure is reconciled. Native C03/task/RED readiness targets a reuse-first observation of existing semantic authorities and an independent negative contract for explicit opt-in registry classification; no new exposure or runtime permission.",
-      "refinement": "First RED slice: inspect MathCapabilityCatalog and its operation descriptor types, the existing M8 candidate classification seed, selected CLR bindings, manifest generator, frozen protocol/schema and retained neutral Discovery owner contracts before selecting any new attributes. Map existing fields, stable IDs, units/domains, numerical assumptions, precision, effects, budgets, refusal/cancellation, versions, evidence and resource references to the C03 obligations; distinguish reusable owner contracts from Math-owned semantic gaps. Establish independent positive and negative descriptor fixtures for duplicate/conflicting IDs, ambiguous overloads, missing required facts, dangling resources, documented-only/excluded/pending dispositions and permission escalation. Use the qualified C02 inventory only as declaration evidence, never automatic capability admission. Preserve the four historical IDs/fingerprints and their historical-only admission; no generated schemas, arbitrary invocation or BrokerReady in C03. Refine exact source/test paths and local command before RED execution; no sibling mutation, production dependency or publication."
+      "readiness": "RS610 activates native and canonical C03 RED with a source-pinned initial authority map. Independent descriptor fixtures and negative controls remain pending; no GREEN, new capability exposure, schema generation or runtime permission.",
+      "refinement": "First RED slice: inspect MathCapabilityCatalog and its operation descriptor types, the existing M8 candidate classification seed, selected CLR bindings, manifest generator, frozen protocol/schema and retained neutral Discovery owner contracts before selecting any new attributes. Map existing fields, stable IDs, units/domains, numerical assumptions, precision, effects, budgets, refusal/cancellation, versions, evidence and resource references to the C03 obligations; distinguish reusable owner contracts from Math-owned semantic gaps. Establish independent positive and negative descriptor fixtures for duplicate/conflicting IDs, ambiguous overloads, missing required facts, dangling resources, documented-only/excluded/pending dispositions and permission escalation. Use the qualified C02 inventory only as declaration evidence, never automatic capability admission. Preserve the four historical IDs/fingerprints and their historical-only admission; no generated schemas, arbitrary invocation or BrokerReady in C03. Refine exact source/test paths and local command before RED execution; no sibling mutation, production dependency or publication. RS610 locates and pins existing composition descriptors, historical candidates, bindings, manifest, generator, frozen protocol and retained owner evidence. Next establish independent descriptor fixtures and observe missing Math-owned facts before selecting an additive implementation."
     },
     {
       "id": "M13-W01-C04",

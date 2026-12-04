@@ -63,6 +63,88 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
 
 
 
+if (args is ["--m13-semantic-registry-red-activation"])
+{
+    const string pin610="3a255de5d1ff0ddf019d02fc36ff2e526c54525c";
+
+    var closed610=new[]{"M13-W01-C02","M13-W01-C02-T1","M13-W01-C02-T1-V"};
+    var active610=new[]{"M13-W01-C03","M13-W01-C03-T1","M13-W01-C03-T1-R"};
+    const string receipt610=".aura/workflow/reports/RS609/attempt-001.json";
+    const string decision610="docs/planning/decisions/m13-semantic-registry-red-activation-rs610.md";
+    const string command610="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation";
+    const string c2read610="RS609 durable C02 closure reconciled: RED, GREEN, VERIFY, task and phase done. Attempt 001 succeeded after one pre-attempt correction; all 2,332 explicit gap/no-source witnesses and five semantic restrictions remain. IsComplete=false, semanticUseAuthorized=false and runtimeAdmission=false.";
+    const string c3read610="RS610 activates native and canonical C03 RED with a source-pinned initial authority map. Independent descriptor fixtures and negative controls remain pending; no GREEN, new capability exposure, schema generation or runtime permission.";
+    const string suffix610=" RS610 locates and pins existing composition descriptors, historical candidates, bindings, manifest, generator, frozen protocol and retained owner evidence. Next establish independent descriptor fixtures and observe missing Math-owned facts before selecting an additive implementation.";
+
+    var report610=Read(receipt610);
+    Exact(AtBaseline(pin610,receipt610),report610,"Immutable RS609 closure report.");
+    Need(S(report610,"runId")=="RS609"&&S(report610,"outcome")=="succeeded"&&(int?)report610["attempt"]==1&&
+        S(report610["executor"]!,"toolVersion")=="0.1.82"&&Objects(report610,"boundaryViolations").Count()==0&&
+        (bool?)report610["correctionMode"]==false&&(int?)report610["priorInvocationFailures"]!["count"]==1&&
+        (int?)report610["priorInvocationFailures"]!["preparationFailureCount"]==1&&
+        (int?)report610["priorInvocationFailures"]!["allocatedAttemptFailureCount"]==0&&
+        (bool?)report610["priorInvocationFailures"]!["firstPassSucceeded"]==false,"Exact RS609 success and pre-attempt correction.");
+    var moves610=Objects(report610["progress"]!,"transitions").ToArray();
+    Need(moves610.Length==6&&closed610.All(id=>moves610.Count(x=>S(x,"id")==id&&S(x,"beforeState")=="in-progress"&&S(x,"afterState")=="done"&&(bool?)x["completed"]==true)==1)&&
+        active610.All(id=>moves610.Count(x=>S(x,"id")==id&&S(x,"beforeState")=="not-ready"&&S(x,"afterState")=="ready"&&(bool?)x["completed"]==false)==1),"Delivered C02 closure and C03 RED readiness.");
+    var priorRequest610=AtBaseline(pin610,".workflow/runs/RS609/preparation-request.json");
+    var declared610=Objects(priorRequest610,"validations").Select(x=>new JsonObject{["id"]=x["id"]!.DeepClone(),["classification"]=x["classification"]!.DeepClone(),["packs"]=x["packs"]!.DeepClone()}).ToArray();
+    var rehearsed610=Objects(report610["preparationValidationEvidence"]!,"validations").ToArray();
+    var observed610=Objects(report610["contribution"]!["observed"]!,"validations").ToArray();
+    var proof610=Read(".workflow/runs/RS609/preparation-proof.json");
+    Exact(AtBaseline(pin610,".workflow/runs/RS609/preparation-proof.json"),proof610,"Unchanged RS609 proof.");
+    Need(declared610.Length==10&&declared610.All(x=>S(x,"classification")=="structural")&&
+        rehearsed610.Length==10&&observed610.Length==10&&rehearsed610.Zip(declared610).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
+        observed610.Zip(declared610).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&Objects(report610,"validations").Count()==0&&
+        (bool?)proof610["payloadCompiled"]==true&&(int?)proof610["rehearsedValidationCount"]==10,"Exact structural closure evidence.");
+    var canonical610=AtBaseline(pin610,"docs/planning/backlog.json");
+    Need(S(canonical610,"plan_version")=="0.1.307","Canonical baseline.");
+    var nodes610=Canonical(canonical610).ToDictionary(x=>S(x,"id"),StringComparer.Ordinal);
+    foreach(var id610 in closed610)
+    {
+        var node610=nodes610[id610];
+        Need(S(node610,"status")=="in_progress"&&Objects(node610,"evidence").Count()==0,"Canonical closure baseline "+id610);
+        node610["status"]="done";node610["evidence"]!.AsArray().Add(JsonValue.Create(receipt610));
+    }
+    foreach(var id610 in active610)
+    {
+        var node610=nodes610[id610];
+        Need(S(node610,"status")=="planned"&&Objects(node610,"evidence").Count()==0,"Canonical RED baseline "+id610);
+        node610["status"]="in_progress";
+    }
+    var c2610=nodes610[closed610[0]];var c3610=nodes610[active610[0]];
+    foreach(var item610 in new[]{receipt610,decision610})
+    {
+        Need(File.Exists(item610)&&!Objects(c2610,"files").Any(x=>x.GetValue<string>()==item610),"New C02 evidence.");
+        c2610["files"]!.AsArray().Add(JsonValue.Create(item610));
+    }
+    Need(!Objects(c3610,"files").Any(x=>x.GetValue<string>()==decision610)&&!Objects(c3610,"commands").Any(x=>x.GetValue<string>()==command610),"New RED authority.");
+    c3610["files"]!.AsArray().Add(JsonValue.Create(decision610));c3610["commands"]!.AsArray().Add(JsonValue.Create(command610));
+    c2610["readiness"]=c2read610;c3610["readiness"]=c3read610;c3610["refinement"]=S(c3610,"refinement")+suffix610;
+    canonical610["plan_version"]="0.1.308";
+    Exact(canonical610,Read("docs/planning/backlog.json"),"Exact C02 reconciliation and C03 RED activation.");
+    var native610=AtBaseline(pin610,".aura/workflow/plan/project.json");
+    var n610=Objects(native610,"milestones").SelectMany(Walk).ToDictionary(x=>S(x,"id"),StringComparer.Ordinal);
+    foreach(var id610 in closed610)Need(S(n610[id610],"state")=="done","Native C02 closure.");
+    foreach(var id610 in active610){Need(S(n610[id610],"state")=="ready","Native RED readiness.");n610[id610]["state"]="in-progress";}
+    Need(S(n610["M13-W01-C04"],"state")=="not-ready","C04 remains not-ready.");
+    Exact(native610,Read(".aura/workflow/plan/project.json"),"Only native C03 RED activation.");
+    var authority610=File.ReadAllText(decision610);
+    foreach(var path610 in new[]{".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/agent-surface-candidates.json","docs/discovery/interop/decision-1.0.0-draft.1/conformance.json","docs/discovery/interop/decision-1.0.0-draft.1/manifest.schema.json","docs/discovery/qualification/GenerateM8DiscoveryManifest.cs","docs/discovery/qualification/m13-discovery-authority-observation-rs586.json","docs/discovery/qualification/m8-discovery-manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/engineering/m13-metadata-green-qualified-rs607.json","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs","src/projects/dw.tools.math.composition/OperationContracts.cs"})
+    {
+        Need(AtBaselineText(pin610,path610).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path610).Replace("\r\n","\n",StringComparison.Ordinal),"Unchanged semantic authority "+path610);
+        Need(authority610.Contains(path610,StringComparison.Ordinal),"Initial authority map "+path610);
+    }
+    var manifest610=Read("docs/discovery/qualification/m8-discovery-manifest.json");
+    Need(Objects(manifest610,"capabilities").Count()==4&&Objects(manifest610,"brokerCandidateIds").Count()==0&&
+        Objects(manifest610,"capabilities").All(x=>S(x["execution"]!,"authorization")=="runtime-only"),"Historical admission unchanged.");
+    var limits610=Read("docs/engineering/m13-metadata-green-qualified-rs607.json")["limits"]!;
+    Need((int?)limits610["gapWitnesses"]==2332&&(int?)limits610["gapGroups"]==18&&(int?)limits610["brokerReady"]==0&&
+        new[]{"completeInventory","semanticUseAuthorized","runtimeAdmission","downstreamDiscoveryAdmitted","publication"}.All(x=>(bool?)limits610[x]==false),"C02 restrictions unchanged.");
+    Console.WriteLine("MATH-RS610-C03-RED-ACTIVATION|c02=done|c03Red=in-progress|sourceAuthorities=11|historicalBindings=4|brokerReady=0|descriptorFixtures=pending|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-inventory-closure"])
 {
     const string pin609="f28e353937a8f5c275ac32ef68ec8868410c63a1";
