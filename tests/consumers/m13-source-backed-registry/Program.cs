@@ -92,7 +92,12 @@ internal static class Program
             DescriptiveProposalChecks.Run();
             return;
         }
-        Need(args is ["--verify"],"Expected --verify or --descriptive-proposals.");
+        if(args is ["--combined-proposals"])
+        {
+            VerifyCombinedProposals();
+            return;
+        }
+        Need(args is ["--verify"],"Expected --verify, --descriptive-proposals or --combined-proposals.");
         using var receiptDoc=JsonDocument.Parse(Read(Receipt,1048576));
         var receiptRoot=receiptDoc.RootElement;
         Need(S(receiptRoot,"runId")=="RS625"&&S(receiptRoot,"outcome")=="succeeded"&&I(receiptRoot,"attempt")==1&&
@@ -243,5 +248,147 @@ internal static class Program
         Console.WriteLine("MATH-RS626-NORMALIZATION|realOperations=3|realDeclarations=4|effectivePending=3|isolatedUnresolvedTrials=3|knownFacts=21|unresolvedUnits=3|noToken=3|sourceMarkers="+(matrixMarkers.Length+solveMarkers.Length)+
             "|negativeControls=11|deterministic=true|sha256="+Sha(evidenceBytes)+"|artifact="+outputArtifact.Replace('\\','/')+
             "|noNewSelection=true|fullRegistry=false|attributeExtractionQualified=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
+    }
+
+    private static void VerifyCombinedProposals()
+    {
+        const string numericArtifact="build/artifacts/m13-rs626-source-backed-registry-c3b221e6220e4ce9ad00728440454add/normalization-trials.json";
+        const string numericDigest="28cbe534d8d9b51991f8b2a23f5378bd32ea0d17f34248e54a0511a79b939c97";
+        const string statisticsArtifact="build/artifacts/m13-rs629-descriptive-proposals-4a9b632b9e9448e2bccd63f083559020/descriptor-proposals.json";
+        const string statisticsDigest="7c8db3df8bf5bc506122b07c82a8f7ed37d2924d9fb662c37708964e25773a7c";
+        const string currentFrontier="build/artifacts/m13-rs627-structural-dispositions-e24f3aa56a244942b6529608e7320aba/declaration-classification.json";
+        const string currentFrontierDigest="efbea4eae075dfedd250a5ec5b2b86d2b2624b33e060a20c668b217aece40d81";
+        const string historicalPath="docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json";
+        static JsonElement[] Rows(JsonElement root,string name)=>root.GetProperty(name).EnumerateArray().ToArray();
+        JsonElement Retained(string run,string validationId,string marker,string path,string digest,string kind)
+        {
+            using var report=JsonDocument.Parse(Read(".aura/workflow/reports/"+run+"/attempt-001.json",1048576));
+            var receipt=report.RootElement;
+            Need(S(receipt,"runId")==run&&S(receipt,"outcome")=="succeeded"&&I(receipt,"attempt")==1&&
+                S(receipt.GetProperty("executor"),"toolVersion")=="0.1.82"&&
+                B(receipt.GetProperty("priorInvocationFailures"),"firstPassSucceeded")&&
+                Rows(receipt,"boundaryViolations").Length==0,"combined prior lineage "+run);
+            var validation=Rows(receipt,"validations").Single(x=>S(x,"Id")==validationId);
+            var markerLines=S(validation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).Where(x=>x.StartsWith(marker,StringComparison.Ordinal)).ToArray();
+            Need(I(validation,"ExitCode")==0&&markerLines.Length==1&&
+                markerLines[0].Contains("|sha256="+digest+"|artifact="+path+"|",StringComparison.Ordinal)&&
+                markerLines[0].EndsWith("|PASS",StringComparison.Ordinal),"combined artifact receipt "+run);
+            using var document=JsonDocument.Parse(Read(path,131072,digest));
+            var artifact=document.RootElement;
+            Need(I(artifact,"schemaVersion")==1&&S(artifact,"kind")==kind&&B(artifact,"noNewSelection")&&
+                new[]{"fullRegistry","attributeExtractionQualified","semanticUseAuthorized","runtimeAdmission","publication"}.All(x=>!B(artifact,x)),
+                "combined artifact boundary "+run);
+            return artifact.Clone();
+        }
+        var numeric=Retained("RS626","math-rs626-source-backed-registry","MATH-RS626-NORMALIZATION|",
+            numericArtifact,numericDigest,"math-source-backed-numerics-normalization-trials");
+        var statistics=Retained("RS629","math-rs629-descriptive-proposals","MATH-RS629-PROPOSALS|",
+            statisticsArtifact,statisticsDigest,"math-descriptive-statistics-proposal-trials");
+        Need(Rows(numeric,"effectivePending").Length==3&&S(statistics,"effectiveDisposition")=="pending-classification",
+            "retained effective boundary");
+        var numericRows=Rows(numeric,"isolatedTestTrials");
+        var statisticRows=Rows(statistics,"isolatedTestTrials");
+        Need(numericRows.Length==3&&statisticRows.Length==3,"retained trial counts");
+        var trialRows=numericRows.Concat(statisticRows).ToArray();
+
+        static DeclarationShape ReadShape(JsonElement shape)=>new(S(shape,"CanonicalKey"),S(shape,"Assembly"),
+            S(shape,"DeclaringType"),S(shape,"Member"),Strings(shape,"ParameterTypes").ToImmutableArray(),
+            S(shape,"ResultType"),shape.GetProperty("LegacyFingerprint").GetString());
+        var trials=trialRows.Select(row=>
+        {
+            Need(I(row,"Disposition")== (int)Disposition.ExplicitCandidate&&I(row,"Status")== (int)RowStatus.UnresolvedCandidate&&
+                S(row,"ContractVersion")=="0.0.0-test"&&row.GetProperty("HistoricalProvenance").ValueKind==JsonValueKind.Null,
+                "retained trial state");
+            var shape=ReadShape(row.GetProperty("Declaration"));
+            var facts=Rows(row,"Facts").Select(f=>new SemanticFact(S(f,"Name"),(FactState)I(f,"State"),
+                f.GetProperty("Value").GetString(),f.GetProperty("Reason").GetString())).ToImmutableArray();
+            Need(shape.LegacyFingerprint is null&&facts.Length==9&&facts.Count(f=>f.State==FactState.Known)==7&&
+                facts.Single(f=>f.Name=="unit").State==FactState.Unresolved&&facts.Single(f=>f.Name=="cancellation").State==FactState.NotApplicable,
+                "retained fact boundaries");
+            return new DescriptorRequest(S(row,"CapabilityId"),S(row,"Family"),S(row,"ContractVersion"),
+                SelectionMode.ExactDeclaration,Disposition.ExplicitCandidate,shape,S(row,"MemberReference"),facts,
+                Strings(row,"Evidence").ToImmutableArray(),Strings(row,"Resources").ToImmutableArray());
+        }).ToImmutableArray();
+        Need(trials.Select(x=>x.CapabilityId).Distinct(StringComparer.Ordinal).Count()==6&&
+            trials.Take(3).All(x=>x.Family=="numerics")&&trials.Skip(3).All(x=>x.Family=="statistics.descriptive"),
+            "distinct retained families and IDs");
+
+        using var historical=JsonDocument.Parse(Read(historicalPath,1048576));
+        var reserved=Rows(historical.RootElement,"historical").Select(row=>
+            new DeclarationEvidence(new DeclarationShape(S(row,"canonicalKey"),S(row,"assembly"),S(row,"type"),
+                S(row,"member"),Strings(row,"parameterTypes").ToImmutableArray(),S(row,"resultType"),S(row,"legacyFingerprint")),
+                S(row,"id"))).ToImmutableArray();
+        Need(reserved.Length==4&&reserved.Select(x=>x.HistoricalCapabilityId).Distinct(StringComparer.Ordinal).Count()==4,
+            "historical reservation roster");
+        var declarations=trials.Select(t=>new DeclarationEvidence(t.Declaration??throw new InvalidDataException("Missing trial shape."),null))
+            .Concat(reserved).ToImmutableArray();
+        Need(declarations.Select(x=>x.Shape.CanonicalKey).Distinct(StringComparer.Ordinal).Count()==10,
+            "distinct declaration keys including historical reservations");
+
+        using var frontierDoc=JsonDocument.Parse(Read(currentFrontier,16777216,currentFrontierDigest));
+        var frontierRows=Rows(frontierDoc.RootElement,"rows");
+        Need(frontierRows.Length==5103&&frontierRows.Count(x=>S(x,"Disposition")=="pending-classification")==3346,
+            "current frontier roster");
+        foreach(var declaration in declarations)
+        {
+            var matches=frontierRows.Where(x=>
+            {
+                var physical=x.GetProperty("Method");
+                return S(physical,"Assembly")==declaration.Shape.Assembly&&S(physical,"Key")==declaration.Shape.CanonicalKey;
+            }).ToArray();
+            Need(matches.Length==2&&matches.Select(x=>S(x.GetProperty("Method"),"Policy")).ToHashSet(StringComparer.Ordinal)
+                .SetEquals(["PublicOnly","PublicAndProtected"]),"exact policy roster "+declaration.Shape.CanonicalKey);
+            Need(matches.All(x=>!B(x,"SemanticUseAuthorized")&&!B(x,"RuntimeAdmission")&&
+                (declaration.HistoricalCapabilityId is null
+                    ? S(x,"Disposition")=="pending-classification"&&x.GetProperty("CapabilityId").ValueKind==JsonValueKind.Null
+                    : S(x,"Disposition")=="historical-only"&&S(x,"CapabilityId")==declaration.HistoricalCapabilityId)),
+                "unchanged effective disposition "+declaration.Shape.CanonicalKey);
+        }
+        var root=Directory.GetCurrentDirectory();
+        var result=RegistryNormalizer.Normalize(root,declarations,trials);
+        NoPermission(result);
+        Need(result.Accepted&&result.Rows.Length==6&&result.Rows.All(x=>x.Status==RowStatus.UnresolvedCandidate&&!x.IsCompleteInternalCandidate)&&
+            trialRows.All(retained=>JsonElement.DeepEquals(retained,JsonSerializer.SerializeToElement(
+                result.Rows.Single(row=>row.CapabilityId==S(retained,"CapabilityId"))))),
+            "joint normalization preserves every independently qualified trial row");
+        var reverse=RegistryNormalizer.Normalize(root,declarations.Reverse().ToImmutableArray(),trials.Reverse().Select(x=>x with
+            {Facts=x.Facts.Reverse().ToImmutableArray(),Evidence=x.Evidence.Reverse().ToImmutableArray(),
+                Resources=x.Resources.Reverse().ToImmutableArray()}).ToImmutableArray());
+        NoPermission(reverse);
+        var bytes=JsonSerializer.SerializeToUtf8Bytes(result.Rows);
+        Need(reverse.Accepted&&bytes.SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(reverse.Rows)),"combined deterministic ordering");
+
+        var numericTrial=trials[0];
+        var statisticTrial=trials[3];
+        var numericShape=numericTrial.Declaration??throw new InvalidDataException("Missing numeric shape.");
+        var statisticShape=statisticTrial.Declaration??throw new InvalidDataException("Missing statistics shape.");
+        var historicalReservation=reserved[0];
+        int controls=0;
+        void Refuse(string label,ImmutableArray<DescriptorRequest> candidates,string reason)
+        {
+            var refusal=RegistryNormalizer.Normalize(root,declarations,candidates);
+            NoPermission(refusal);
+            Need(!refusal.Accepted&&refusal.Rows.IsEmpty&&refusal.Diagnostic?.Code==reason,
+                label+" expected "+reason+" observed "+refusal.Diagnostic?.Code);
+            controls++;
+            Console.WriteLine("MATH-RS630-CONTROL|id="+label+"|reason="+reason+"|PASS");
+        }
+        Refuse("cross-family-id",[numericTrial,statisticTrial with{CapabilityId=numericTrial.CapabilityId}],"duplicate-id");
+        Refuse("cross-family-key",[numericTrial,statisticTrial with{Declaration=numericShape,MemberReference=numericShape.MemberReference}],
+            "duplicate-declaration-selection");
+        Refuse("reserved-historical-id",[statisticTrial with{CapabilityId=historicalReservation.HistoricalCapabilityId}],"disposition-conflict");
+        Refuse("reserved-historical-key",[statisticTrial with{Declaration=historicalReservation.Shape,
+            MemberReference=historicalReservation.Shape.MemberReference}],"disposition-conflict");
+        Refuse("mixed-effective-and-trial",[Pending(numericShape,numericTrial.CapabilityId??throw new InvalidDataException("Missing ID.")),
+            numericTrial,statisticTrial],"disposition-conflict");
+        Refuse("cross-family-shape",[statisticTrial with{Declaration=statisticShape with
+            {ParameterTypes=numericShape.ParameterTypes,ResultType=numericShape.ResultType}}],"binding-shape-mismatch");
+        Refuse("joint-permission-escalation",[numericTrial,statisticTrial with{RequestsBrokerReady=true}],"permission-escalation");
+        Need(controls==7&&Sha(Read(currentFrontier,16777216))==currentFrontierDigest&&
+            Sha(Read(numericArtifact,131072))==numericDigest&&Sha(Read(statisticsArtifact,131072))==statisticsDigest,
+            "retained artifacts unchanged");
+        Console.WriteLine("MATH-RS630-COMBINED|proposals=6|families=2|historicalReservations=4|effectivePendingObservations=12|historicalObservations=8|"+
+            "unresolvedTrials=6|knownFacts=42|unresolvedUnits=6|controls=7|deterministic=true|sha256="+Sha(bytes)+
+            "|noNewSelection=true|attributeExtractionQualified=false|fullRegistry=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
     }
 }
