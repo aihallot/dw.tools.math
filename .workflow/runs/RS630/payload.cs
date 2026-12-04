@@ -1,0 +1,13 @@
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS629",1,"test: normalize descriptive statistics descriptor proposals","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M13-W01-C02","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C03","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-R","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-G","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C04","not-ready");
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/consumers/m13-source-backed-registry/Program.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-combined-proposal-boundary-rs630.md"));
+return p.Complete();
