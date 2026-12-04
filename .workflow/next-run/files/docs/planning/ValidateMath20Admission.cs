@@ -63,6 +63,89 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
 
 
 
+if (args is ["--m13-semantic-registry-red-closure"])
+{
+    const string pin613="71faa1c8ef6f3894a91690f3062050925b931b9f";
+
+    var additions613=new[]{"docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs","docs/discovery/qualification/m13-semantic-registry-red-fixtures-rs611.json","docs/planning/decisions/m13-semantic-registry-red-fixtures-rs611.md",".aura/workflow/reports/RS611/attempt-001.json","docs/discovery/qualification/VerifyM13SemanticRedContract.cs","docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json","docs/planning/decisions/m13-semantic-registry-red-contract-rs612.md",".aura/workflow/reports/RS612/attempt-001.json","docs/planning/decisions/m13-semantic-registry-red-closure-rs613.md"};
+    var commands613=new[]{"dotnet run --file docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs -- --observe","dotnet run --file docs/discovery/qualification/VerifyM13SemanticRedContract.cs -- --verify","dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-closure"};
+    const string readiness613="RS611 and RS612 delivered independent legacy RED observations and the source-backed minimum normalized descriptor contract. RS613 targets native RED completion and GREEN readiness; canonical RED closure awaits durable delivery. The registry implementation and independent GREEN validation remain pending; no new API, semantic/runtime admission or publication.";
+    const string refinement613="Preserve the accepted C03 deliverable and acceptance. RS611 measured 18 cases: one historical baseline, eight refusals and nine accepted gap witnesses. RS612 reconciled these observations, four historical IDs and separate technical keys/fingerprints, eight visibility observations, 20 source-backed or explicitly unavailable fact dispositions, seven nonselected rows, three pending operations and nine additional independent expectations. GREEN first slice: implement bounded internal build-time Math descriptor normalization in a separate non-packable tooling slice under tools, preserving the frozen historical binding tool and existing MathOperationCapability, quantity, IR and result contracts. Consume exact C02 declaration evidence; do not implement a second CLR reader, neutral protocol or host permission engine. Use explicit declaration identity and opt-in, stable diagnostics, known/not-applicable/unresolved fact states and historical-only/explicit-candidate/documented-only/excluded/pending dispositions; require contained resolved evidence/resources and reject duplicate, ambiguous, contradictory or permission-granting input. Reuse the RS611/RS612 fixtures as independent oracles, then add a synthetic positive explicit candidate and deterministic ordering and containment/link negatives. Retain four historical-only IDs, Encode node/root drift, 2,332 C02 witnesses and zero BrokerReady; no semantic admission from unresolved facts, automatic exposure, typed DTO/schema generation, arbitrary invocation, package publication, sibling writes or production package dependency. C04 owns independent typed schema/binding. Refine the exact implementation and test paths before GREEN execution.";
+
+    var receipt613=Read(".aura/workflow/reports/RS612/attempt-001.json");
+    Exact(AtBaseline(pin613,".aura/workflow/reports/RS612/attempt-001.json"),receipt613,"Unchanged RS612 receipt.");
+    Need(S(receipt613,"runId")=="RS612"&&S(receipt613,"outcome")=="succeeded"&&(int?)receipt613["attempt"]==1&&
+        S(receipt613["executor"]!,"toolVersion")=="0.1.82"&&
+        (int?)receipt613["priorInvocationFailures"]!["count"]==0&&
+        (bool?)receipt613["priorInvocationFailures"]!["firstPassSucceeded"]==true&&
+        Objects(receipt613,"boundaryViolations").Count()==0&&Objects(receipt613["progress"]!,"transitions").Count()==0,
+        "Exact RED contract verification receipt.");
+    var request613=AtBaseline(pin613,".workflow/runs/RS612/preparation-request.json");
+    var declared613=Objects(request613,"validations").Select(x=>new JsonObject
+    {
+        ["id"]=x["id"]!.DeepClone(),["classification"]=x["classification"]!.DeepClone(),["packs"]=x["packs"]!.DeepClone()
+    }).ToArray();
+    var structural613=declared613.Where(x=>S(x,"classification")=="structural").ToArray();
+    var rehearsed613=Objects(receipt613["preparationValidationEvidence"]!,"validations").ToArray();
+    var observed613=Objects(receipt613["contribution"]!["observed"]!,"validations").ToArray();
+    var proof613=Read(".workflow/runs/RS612/preparation-proof.json");
+    Exact(AtBaseline(pin613,".workflow/runs/RS612/preparation-proof.json"),proof613,"Unchanged RS612 proof.");
+    Need(declared613.Length==5&&structural613.Length==4&&rehearsed613.Length==4&&observed613.Length==5&&
+        rehearsed613.Zip(structural613).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
+        observed613.Zip(declared613).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
+        (bool?)proof613["payloadCompiled"]==true&&(int?)proof613["rehearsedValidationCount"]==4,"Exact structural and observed rosters.");
+    var focused613=Objects(receipt613,"validations").ToArray();
+    Need(focused613.Length==1&&S(focused613[0],"Id")=="math-rs612-retained-semantic-contract"&&(int?)focused613[0]["ExitCode"]==0,"Exact focused result.");
+    var output613=S(focused613[0],"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
+    var contract613=Read("docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json");
+    Exact(AtBaseline(pin613,"docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json"),contract613,"Unchanged RED contract.");
+    Need(S(contract613,"status")=="independent-red-expectations-not-implementation","RED scope.");
+    var history613=Objects(contract613,"historical").ToArray();
+    var cases613=Objects(contract613,"legacyCases").ToArray();
+    var extra613=Objects(contract613,"additionalCases").ToArray();
+    Need(history613.Length==4&&cases613.Length==18&&cases613.Count(x=>(bool?)x["observedGap"]==true)==9&&extra613.Length==9&&
+        history613.Sum(x=>Objects(x["semanticFacts"]!,"assertions").Count())==20&&Objects(contract613,"notSelected").Count()==7&&Objects(contract613,"pending").Count()==3,"Exact RED coverage.");
+    var expected613=history613.Select(x=>"MATH-RS612-HISTORICAL|id="+S(x,"id")+"|canonicalKey="+S(x,"canonicalKey")+"|legacyFingerprint="+S(x,"legacyFingerprint")+"|model="+S(x["semanticFacts"]!,"model")+"|disposition=historical-only|PASS")
+        .Concat(cases613.Select(x=>"MATH-RS612-GAP|id="+S(x,"id")+"|owner="+S(x,"owner")+"|expected="+S(x,"expectedRegistryDisposition")+"|reason="+S(x,"reason")+"|PASS"))
+        .Concat(extra613.Select(x=>"MATH-RS612-EXPECTED-ONLY|id="+S(x,"id")+"|expected="+S(x,"expected")+"|implementationObserved=false|PASS")).ToArray();
+    Need(output613.Where(x=>x.StartsWith("MATH-RS612-HISTORICAL|",StringComparison.Ordinal)||x.StartsWith("MATH-RS612-GAP|",StringComparison.Ordinal)||x.StartsWith("MATH-RS612-EXPECTED-ONLY|",StringComparison.Ordinal)).SequenceEqual(expected613,StringComparer.Ordinal)&&
+        output613.Count(x=>x=="MATH-RS612-RED-CONTRACT|retainedCases=18|acceptedGaps=9|historical=4|technicalRows=8|nameDrifts=2|nonselected=7|pending=3|additionalExpectations=9|registryImplemented=false|normalizedAdmission=false|runtimeAdmission=false|publication=false|mode=--verify|PASS")==1,"Exact verification output.");
+    var limits613=contract613["limits"]!;
+    Need(new[]{"registryImplemented","normalizedAdmission","semanticUseAuthorized","runtimeAdmission","publication"}.All(x=>(bool?)limits613[x]==false)&&(int?)limits613["brokerReady"]==0,"No premature admission.");
+    var prior613=Read(".aura/workflow/reports/RS611/attempt-001.json");
+    Exact(AtBaseline(pin613,".aura/workflow/reports/RS611/attempt-001.json"),prior613,"Unchanged RS611 receipt.");
+    Need(S(prior613,"outcome")=="succeeded"&&(int?)prior613["attempt"]==1&&(bool?)prior613["priorInvocationFailures"]!["firstPassSucceeded"]==true&&
+        Objects(prior613,"boundaryViolations").Count()==0,"Exact legacy observation.");
+    foreach(var path613 in new[]{"docs/discovery/qualification/m13-semantic-registry-red-fixtures-rs611.json","docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs","docs/discovery/qualification/VerifyM13SemanticRedContract.cs","docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/agent-surface-candidates.json","tools/dw.tools.math.discovery-bindings/Program.cs","docs/engineering/m13-metadata-green-qualified-rs607.json","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs","src/projects/dw.tools.math.composition/OperationContracts.cs"})
+        Need(AtBaselineText(pin613,path613).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path613).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved authority "+path613);
+    var b613=AtBaseline(pin613,"docs/planning/backlog.json");
+    Need(S(b613,"plan_version")=="0.1.308","Canonical baseline.");
+    var c613=Canonical(b613).Single(x=>S(x,"id")=="M13-W01-C03");
+    var r613=Canonical(b613).Single(x=>S(x,"id")=="M13-W01-C03-T1-R");
+    var g613=Canonical(b613).Single(x=>S(x,"id")=="M13-W01-C03-T1-G");
+    Need(S(c613,"status")=="in_progress"&&S(r613,"status")=="in_progress"&&S(g613,"status")=="planned"&&Objects(r613,"evidence").Count()==0,"Canonical closure awaits durable result.");
+    foreach(var item613 in additions613)
+    {
+        Need(File.Exists(item613)&&!Objects(c613,"files").Any(x=>x.GetValue<string>()==item613),"New RED evidence "+item613);
+        c613["files"]!.AsArray().Add(JsonValue.Create(item613));
+    }
+    foreach(var cmd613 in commands613)
+    {
+        Need(!Objects(c613,"commands").Any(x=>x.GetValue<string>()==cmd613),"New RED command.");
+        c613["commands"]!.AsArray().Add(JsonValue.Create(cmd613));
+    }
+    c613["readiness"]=readiness613;c613["refinement"]=refinement613;b613["plan_version"]="0.1.309";
+    Exact(b613,Read("docs/planning/backlog.json"),"Canonical RED evidence and GREEN refinement only.");
+    var p613=AtBaseline(pin613,".aura/workflow/plan/project.json");
+    var nodes613=Objects(p613,"milestones").SelectMany(Walk).ToDictionary(x=>S(x,"id"),StringComparer.Ordinal);
+    Need(S(nodes613["M13-W01-C03-T1-R"],"state")=="in-progress"&&S(nodes613["M13-W01-C03-T1-G"],"state")=="not-ready"&&
+        S(nodes613["M13-W01-C03-T1-V"],"state")=="not-ready"&&S(nodes613["M13-W01-C04"],"state")=="not-ready","Native RED baseline.");
+    nodes613["M13-W01-C03-T1-R"]["state"]="done";nodes613["M13-W01-C03-T1-G"]["state"]="ready";
+    Exact(p613,Read(".aura/workflow/plan/project.json"),"Only native RED completion and GREEN readiness.");
+    Console.WriteLine("MATH-RS613-RED-CLOSURE|legacyCases=18|acceptedGaps=9|historical=4|additionalExpectations=9|nativeRed=done|nativeGreen=ready|canonicalRed=in_progress|registryImplemented=false|normalizedAdmission=false|runtimeAdmission=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-semantic-registry-red-activation"])
 {
     const string pin610="3a255de5d1ff0ddf019d02fc36ff2e526c54525c";
