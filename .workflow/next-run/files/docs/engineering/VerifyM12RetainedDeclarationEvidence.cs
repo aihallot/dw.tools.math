@@ -7,6 +7,11 @@ using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--m13-current-projection-verification"])
+{
+    VerifyM13AccountingGaps(verifyProjection:true,currentProjection:true);
+    return;
+}
 if (args is ["--m13-retained-projection"])
 {
     VerifyM13AccountingGaps(verifyProjection:true);
@@ -22,7 +27,7 @@ if (args is ["--m13-accounting-gaps"])
     VerifyM13AccountingGaps();
     return;
 }
-if (args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-accounting-gaps, --m13-selected-binding-impact or --m13-retained-projection.");
+if (args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-accounting-gaps, --m13-selected-binding-impact or --m13-retained-projection or --m13-current-projection-verification.");
 const string observationPath = "docs/engineering/m12-bounded-declaration-evidence-rs441.json";
 const string assemblyPath = "docs/engineering/m12-pinned-assembly-evidence-rs440.json";
 using var observed = JsonDocument.Parse(File.ReadAllText(observationPath));
@@ -191,16 +196,16 @@ static void Expect(string reason,Action action)
     throw new InvalidDataException("negative-control-not-refused-"+reason);
 }
 
-static void VerifyM13AccountingGaps(bool verifyProjection=false)
+static void VerifyM13AccountingGaps(bool verifyProjection=false,bool currentProjection=false)
 {
-    const string sourcePin = "38636fae61098a32e1862995615dc3b8b4aca561";
-    const string workspace = "build/artifacts/m13-rs596-c1f26b4a0bf0";
-    const string observation = "build/artifacts/m13-rs597-provider-33751ac39687/observation";
-    const string summarySha = "f47a66679f4bbffd609046f7d0752aa2f37d48a3e45c8ba16d4866489c372a01";
-    const string snapshotSha = "2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
-    const string identitySha = "b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
+    var sourcePin = currentProjection?"6a7b3251e3b22eee00008ff6f633daab5cca6c31":"38636fae61098a32e1862995615dc3b8b4aca561";
+    var workspace = currentProjection?"build/artifacts/m13-rs604-da06fffc9636":"build/artifacts/m13-rs596-c1f26b4a0bf0";
+    var observation = currentProjection?"build/artifacts/m13-rs605-provider-3532d1968727/observation":"build/artifacts/m13-rs597-provider-33751ac39687/observation";
+    var summarySha = currentProjection?"43f9f670acbee26c88b7887bbc13dea29535adbe9aca21170ae25edd648c3c61":"f47a66679f4bbffd609046f7d0752aa2f37d48a3e45c8ba16d4866489c372a01";
+    var snapshotSha = currentProjection?"feee4600024b6340f8eef973ebc8d8265c596e75d720007226980e002408405c":"2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
+    var identitySha = currentProjection?"ea8500a7d7ab187de9c22480a5d08928fa470c27e14939b677abc9ac24683693":"b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
     const string projectSha = "6f51ea9d28fe073d6ce4ae7429c6176881584f006e53a40fad25d6746feb4da0";
-    const string dependencySha = "a4c8554dc2022c119a8c9ce52cc89068c83d2fd39ba63aadf468b250a9183de0";
+    var dependencySha = currentProjection?"4476370e0c0f7c7177118df49684d5b0354ac123d2fe7c8dbe41f038ed75da22":"a4c8554dc2022c119a8c9ce52cc89068c83d2fd39ba63aadf468b250a9183de0";
     const string dllSha = "4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe";
     const string archiveSha = "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7";
     // The pinned producer's JSON serialization uses the actual numeric enum
@@ -242,21 +247,22 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
         ir.GetProperty("auditEnabled").GetBoolean() && !ir.GetProperty("apiComplete").GetBoolean(),"identity-boundary");
     var witnesses=ir.GetProperty("assemblies").EnumerateArray().ToDictionary(x=>Text(x,"assemblyName"),StringComparer.Ordinal);
     Need(witnesses.Count==13,"assembly-roster");
-    using var receipt=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/RS597/attempt-001.json",1048576));
+    var accountingRun=currentProjection?"RS605":"RS597";
+    using var receipt=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/"+accountingRun+"/attempt-001.json",1048576));
     var rr=receipt.RootElement;
-    Need(Text(rr,"runId")=="RS597" && Text(rr,"outcome")=="succeeded" &&
+    Need(Text(rr,"runId")==accountingRun && Text(rr,"outcome")=="succeeded" &&
         rr.GetProperty("attempt").GetInt32()==1 && rr.GetProperty("boundaryViolations").GetArrayLength()==0 &&
         rr.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"receipt-lineage");
-    var validation=rr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs597-retained-assembly-accounting");
+    var validation=rr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")== (currentProjection?"math-rs605-current-bounded-inventory-projection":"math-rs597-retained-assembly-accounting"));
     Need(validation.GetProperty("ExitCode").GetInt32()==0,"receipt-exit");
     var lines=Text(validation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
-    const string prefix="MATH-RS597-ASSEMBLY|";
+    var prefix="MATH-"+accountingRun+"-ASSEMBLY|";
     var recorded=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>x[prefix.Length..]).ToArray();
     Need(recorded.Length==26 && Sha(System.Text.Encoding.UTF8.GetBytes(string.Join("\n",recorded)))==summarySha &&
         recorded.SequenceEqual(File.ReadAllLines(summaryPath),StringComparer.Ordinal),"receipt-summary-digest");
-    Need(lines.Count(x=>x.StartsWith("MATH-RS597-MATH-ACCOUNTING|assemblies=13|policies=2|success=26|refused=0|reportBytes=28026631|summarySha256="+summarySha+"|",StringComparison.Ordinal) &&
+    Need(lines.Count(x=>x.StartsWith("MATH-"+accountingRun+"-MATH-ACCOUNTING|assemblies=13|policies=2|success=26|refused=0|reportBytes=28026631|summarySha256="+summarySha+"|",StringComparison.Ordinal) &&
         x.Contains("|workspace="+observation+"|limits=ceiling|mathRebuilt=false|completeInventory=false|publication=false|PASS",StringComparison.Ordinal))==1 &&
-        lines.Count(x=>x.StartsWith("MATH-RS597-PROVIDER|id=dw.tools.nuget|version=20260.20261203.1001|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|",StringComparison.Ordinal))==1,
+        lines.Count(x=>x.StartsWith("MATH-"+accountingRun+"-PROVIDER|id=dw.tools.nuget|version=20260.20261203.1001|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|",StringComparison.Ordinal))==1,
         "receipt-boundary");
     var rows=recorded.Select(x=>JsonSerializer.Deserialize<JsonElement>(x)).ToArray();
     string[] policies=["PublicOnly","PublicAndProtected"];
@@ -271,7 +277,7 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
     Expect("report-roster",()=>Roster(rows.Skip(1)));
     Expect("report-roster",()=>Roster(rows.Skip(1).Append(rows[1])));
     var files=names.Select(x=>x+".json").Append("math-accounting-summary.jsonl").ToHashSet(StringComparer.Ordinal);
-    Need(Directory.EnumerateFileSystemEntries(observation).Select(x=>Path.GetFileName(x)!).ToHashSet(StringComparer.Ordinal).SetEquals(files),
+    Need(Directory.EnumerateFileSystemEntries(observation).Select(x=>Path.GetFileName(x)!).ToHashSet(StringComparer.Ordinal).SetEquals(currentProjection?files.Append("math-inventory-projection.json"):files),
         "retained-file-roster");
     foreach(var witness in witnesses.Values)
     {
@@ -280,6 +286,73 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
             Text(witness,"targetPath")=="build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll","unsafe-primary-path");
         Pin(Path.Combine(workspace,Text(witness,"targetPath")),Text(witness,"sha256"));
         Pin(Path.Combine(workspace,"build/artifacts/obj",name,"project.assets.json"),Text(witness,"assetsSha256"));
+    }
+
+    var previousRows=new Dictionary<(string Name,string Policy),JsonElement>();
+    var previousWitnesses=new Dictionary<string,JsonElement>(StringComparer.Ordinal);
+    const string previousWorkspace="build/artifacts/m13-rs596-c1f26b4a0bf0";
+    const string previousObservation="build/artifacts/m13-rs597-provider-33751ac39687/observation";
+    int crossCompared=0;
+    bool omittedControl=false;
+    void ComparePayload(IEnumerable<JsonProperty> current,IEnumerable<JsonProperty> previous)
+    {
+        static Dictionary<string,string> Facts(IEnumerable<JsonProperty> properties)=>properties
+            .Where(x=>x.Name is not ("SourceSha256" or "ModuleVersionId"))
+            .ToDictionary(x=>x.Name,x=>x.Value.GetRawText(),StringComparer.Ordinal);
+        var a=Facts(current);var b=Facts(previous);
+        Need(a.Count==b.Count&&a.All(x=>b.TryGetValue(x.Key,out var value)&&value==x.Value),"current-accounting-payload-drift");
+    }
+    if(currentProjection)
+    {
+        using var rosterReceipt=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/RS604/attempt-001.json",1048576));
+        var rs604=rosterReceipt.RootElement;
+        Need(Text(rs604,"runId")=="RS604"&&Text(rs604,"outcome")=="succeeded"&&rs604.GetProperty("attempt").GetInt32()==1&&
+            Text(rs604.GetProperty("executor"),"toolVersion")=="0.1.82"&&rs604.GetProperty("boundaryViolations").GetArrayLength()==0&&
+            rs604.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"current-roster-receipt");
+        var rosterValidation=rs604.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs604-current-green-assembly-roster");
+        Need(rosterValidation.GetProperty("ExitCode").GetInt32()==0,"current-roster-exit");
+        var rosterLines=Text(rosterValidation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
+        const string rosterPrefix="MATH-RS604-ASSEMBLY|";
+        Need(rosterLines.Where(x=>x.StartsWith(rosterPrefix,StringComparison.Ordinal)).Select(x=>x[rosterPrefix.Length..])
+            .SequenceEqual(ir.GetProperty("assemblies").EnumerateArray().Select(x=>x.GetRawText()),StringComparer.Ordinal)&&
+            rosterLines.Count(x=>x=="MATH-RS604-ASSEMBLY-OBSERVATION|workspace="+workspace+"|sourceSnapshotSha256="+snapshotSha+
+                "|identityReportSha256="+identitySha+"|sdk=11.0.100|rid=win-x64|projects=24|assemblies=13|inputs=304|lockedRestore=PASS|build=PASS|audit=true|apiComplete=false|publication=false|PASS")==1&&
+            rosterLines.Count(x=>x=="MATH-RS604-CURRENT-ROSTER-PARITY|assemblies=13|normalizedDependenciesExact=13|sameBinaryBytes=0|sameMvid=0|sameAssetsBytes=0|sameSize=13|apiReobserved=false|apiComplete=false|publication=false|PASS")==1,
+            "current-roster-receipt-markers");
+        var previousSnapshot=Path.Combine(previousWorkspace,"source-snapshot.json");
+        var previousIdentity=Path.Combine(previousWorkspace,"assembly-identities.json");
+        Pin(previousSnapshot,"2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c");
+        Pin(previousIdentity,"b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401");
+        using var priorSource=JsonDocument.Parse(ReadBounded(previousSnapshot,262144));
+        Need(Text(priorSource.RootElement,"sourceCommit")=="38636fae61098a32e1862995615dc3b8b4aca561"&&
+            priorSource.RootElement.GetProperty("inputs").GetRawText()==snapshot.RootElement.GetProperty("inputs").GetRawText()&&
+            Text(priorSource.RootElement,"isolationTargetsSha256")==Text(snapshot.RootElement,"isolationTargetsSha256"),"current-selected-input-parity");
+        using var oldIdentity=JsonDocument.Parse(ReadBounded(previousIdentity,131072));
+        previousWitnesses=oldIdentity.RootElement.GetProperty("assemblies").EnumerateArray().ToDictionary(x=>Text(x,"assemblyName"),x=>x.Clone(),StringComparer.Ordinal);
+        Need(previousWitnesses.Count==13&&previousWitnesses.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(witnesses.Keys),"previous-primary-roster");
+        using var oldReceipt=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/RS597/attempt-001.json",1048576));
+        var old=oldReceipt.RootElement;
+        Need(Text(old,"runId")=="RS597"&&Text(old,"outcome")=="succeeded"&&old.GetProperty("attempt").GetInt32()==1&&
+            old.GetProperty("boundaryViolations").GetArrayLength()==0&&old.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"previous-accounting-receipt");
+        var oldValidation=old.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs597-retained-assembly-accounting");
+        Need(oldValidation.GetProperty("ExitCode").GetInt32()==0,"previous-accounting-exit");
+        const string oldPrefix="MATH-RS597-ASSEMBLY|";
+        var oldLines=Text(oldValidation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r'))
+            .Where(x=>x.StartsWith(oldPrefix,StringComparison.Ordinal)).Select(x=>x[oldPrefix.Length..]).ToArray();
+        var oldSummary=Path.Combine(previousObservation,"math-accounting-summary.jsonl");
+        Pin(oldSummary,"f47a66679f4bbffd609046f7d0752aa2f37d48a3e45c8ba16d4866489c372a01");
+        Need(oldLines.Length==26&&oldLines.SequenceEqual(File.ReadAllLines(oldSummary),StringComparer.Ordinal),"previous-summary-receipt");
+        var previousReportRows=oldLines.Select(x=>JsonSerializer.Deserialize<JsonElement>(x)).ToArray();
+        Roster(previousReportRows);
+        previousRows=previousReportRows.ToDictionary(x=>(Text(x,"assemblyName"),Text(x,"policy")));
+        Need(Directory.EnumerateFileSystemEntries(previousObservation).Select(x=>Path.GetFileName(x)!).ToHashSet(StringComparer.Ordinal).SetEquals(files),"previous-report-files");
+        foreach(var oldWitness in previousWitnesses.Values)
+        {
+            var name=Text(oldWitness,"assemblyName");
+            Need(Text(oldWitness,"targetPath")=="build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll","previous-primary-path");
+            Pin(Path.Combine(previousWorkspace,Text(oldWitness,"targetPath")),Text(oldWitness,"sha256"));
+            Pin(Path.Combine(previousWorkspace,"build/artifacts/obj",name,"project.assets.json"),Text(oldWitness,"assetsSha256"));
+        }
     }
 
     var gaps=new List<M13GapWitness>();
@@ -327,6 +400,35 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
             Text(inv.GetProperty("Assembly"),"Name")==name &&
             Guid.Parse(Text(inv,"ModuleVersionId"))==Guid.Parse(Text(witness,"mvid")) &&
             inv.GetProperty("Visibility").GetInt32()==Array.IndexOf(policies,policy),"inventory-identity");
+        if(currentProjection)
+        {
+            var oldRow=previousRows[(name,policy)];
+            var oldWitness=previousWitnesses[name];
+            Need(Text(oldRow,"status")=="bounded-success"&&!oldRow.GetProperty("completeInventory").GetBoolean()&&
+                Text(oldRow,"assemblySha256")==Text(oldWitness,"sha256"),"previous-report-scope");
+            var oldPath=Path.Combine(previousObservation,name+"."+policy+".json");
+            var oldBytes=ReadBounded(oldPath,4_300_000);
+            VerifyReportBytes(oldBytes,oldRow);
+            Pin(oldPath,Text(oldRow,"reportSha256"));
+            using var oldDoc=JsonDocument.Parse(oldBytes);
+            var priorRaw=oldDoc.RootElement;var priorInv=priorRaw.GetProperty("inventory");
+            Need(Text(priorRaw,"assemblyName")==name&&Text(priorRaw,"policy")==policy&&Text(priorRaw,"status")=="bounded-success"&&
+                Text(priorRaw,"assemblySha256")==Text(oldWitness,"sha256")&&!priorRaw.GetProperty("completeInventory").GetBoolean()&&
+                Text(priorInv,"SourceSha256")==Text(oldWitness,"sha256")&&Guid.Parse(Text(priorInv,"ModuleVersionId"))==Guid.Parse(Text(oldWitness,"mvid"))&&
+                priorInv.GetProperty("SourceBytes").GetInt64()==oldWitness.GetProperty("byteCount").GetInt64()&&
+                Text(priorInv.GetProperty("Assembly"),"Name")==name&&!priorInv.GetProperty("IsComplete").GetBoolean()&&
+                priorInv.GetProperty("Visibility").GetInt32()==Array.IndexOf(policies,policy)&&
+                Text(inv,"SourceSha256")!=Text(priorInv,"SourceSha256")&&
+                Guid.Parse(Text(inv,"ModuleVersionId"))!=Guid.Parse(Text(priorInv,"ModuleVersionId")),"separate-physical-identities");
+            ComparePayload(inv.EnumerateObject(),priorInv.EnumerateObject());
+            Need(row.GetProperty("details").GetRawText()==oldRow.GetProperty("details").GetRawText(),"current-summary-detail-drift");
+            if(!omittedControl)
+            {
+                Expect("current-accounting-payload-drift",()=>ComparePayload(inv.EnumerateObject().Where(x=>x.Name!="Rows"),priorInv.EnumerateObject()));
+                omittedControl=true;
+            }
+            crossCompared++;
+        }
         var ledger=inv.GetProperty("Rows").EnumerateArray().ToArray();
         var tokens=ledger.Where(x=>x.GetProperty("MetadataToken").ValueKind==JsonValueKind.Number)
             .ToDictionary(x=>x.GetProperty("MetadataToken").GetInt32());
@@ -453,33 +555,61 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
             scope=x.Key.Scope,count=x.Count(),assemblies=x.Select(y=>y.Assembly).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray(),
             example=x.First() }).ToArray();
     Need(grouped.Sum(x=>x.count)==gaps.Count && gaps.Count==2332,"gap-witness-roster");
+    if(currentProjection)
+    {
+        Need(crossCompared==26&&omittedControl,"current-cross-comparison");
+        using var frontier=JsonDocument.Parse(ReadBounded("docs/engineering/m13-metadata-green-frontier-rs600.json",262144));
+        var ledger600=frontier.RootElement.GetProperty("gapReview");
+        var expectedGroups=ledger600.GetProperty("groups").EnumerateArray().ToDictionary(x=>
+            (Text(x,"policy"),Text(x,"category"),Text(x,"reason"),Text(x,"subject"),Text(x,"scope")),x=>x.GetProperty("count").GetInt32());
+        Need(expectedGroups.Count==18&&grouped.Length==18&&grouped.All(x=>expectedGroups.TryGetValue((x.policy,x.category,x.reason,x.subject,x.scope),out var count)&&count==x.count),
+            "current-gap-group-drift");
+        var restrictions=ledger600.GetProperty("semanticPolicies").EnumerateArray().ToDictionary(x=>Text(x,"category"),StringComparer.Ordinal);
+        var expectedRestrictions=new Dictionary<string,(string Reason,int Count)>(StringComparer.Ordinal)
+        {
+            ["accessor-compatibility"]=("accessor-type-encoding-not-qualified",537),
+            ["nullable-member"]=("nullable-generic-value-type-shape",104),
+            ["nullable-slot"]=("nullable-generic-value-type-shape",378),
+            ["nullable-slot-no-source"]=("nullable-source-absent",20),
+            ["physical-attribute"]=("attribute-owner-unsupported",127)
+        };
+        Need(restrictions.Count==5&&expectedRestrictions.All(x=>restrictions.TryGetValue(x.Key,out var item)&&
+            Text(item,"reason")==x.Value.Reason&&item.GetProperty("perPolicy").GetInt32()==x.Value.Count&&
+            !string.IsNullOrWhiteSpace(Text(item,"restriction"))&&!string.IsNullOrWhiteSpace(Text(item,"disposition"))&&
+            policies.All(p=>gaps.Count(g=>g.Policy==p&&g.Category==x.Key&&g.Reason==x.Value.Reason)==x.Value.Count)),
+            "current-semantic-policy-drift");
+        foreach(var entry in expectedRestrictions.OrderBy(x=>x.Key,StringComparer.Ordinal))
+            Console.WriteLine("MATH-RS606-SEMANTIC-RESTRICTION|category="+entry.Key+"|reason="+entry.Value.Reason+
+                "|perPolicy="+entry.Value.Count+"|semanticUseAuthorized=false|PASS");
+    }
     if(verifyProjection)
     {
-        const string projectionWorkspace="build/artifacts/m13-rs597-provider-a865092c0330/observation";
-        const string projectionSha="6abfbc4c719b0ba9775b9f43e50fa43994f33de8737630eab446de51695f235e";
+        var projectionWorkspace=currentProjection?observation:"build/artifacts/m13-rs597-provider-a865092c0330/observation";
+        var projectionSha=currentProjection?"79524580db006fb9069438d8db28b0813f7a7744e2e1e365c2911339cd3c8fd3":"6abfbc4c719b0ba9775b9f43e50fa43994f33de8737630eab446de51695f235e";
         const int projectionBytes=28_023_409;
-        using var delivered=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/RS601/attempt-001.json",1048576));
+        var projectionRun=currentProjection?"RS605":"RS601";
+        using var delivered=JsonDocument.Parse(ReadBounded(".aura/workflow/reports/"+projectionRun+"/attempt-001.json",1048576));
         var dr=delivered.RootElement;
-        Need(Text(dr,"runId")=="RS601"&&Text(dr,"outcome")=="succeeded"&&
+        Need(Text(dr,"runId")==projectionRun&&Text(dr,"outcome")=="succeeded"&&
             dr.GetProperty("attempt").GetInt32()==1&&Text(dr.GetProperty("executor"),"toolVersion")=="0.1.82"&&
             dr.GetProperty("boundaryViolations").GetArrayLength()==0&&
             dr.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"projection-receipt");
-        var focused=dr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs601-build-time-inventory-projection");
+        var focused=dr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")== (currentProjection?"math-rs605-current-bounded-inventory-projection":"math-rs601-build-time-inventory-projection"));
         Need(focused.GetProperty("ExitCode").GetInt32()==0,"projection-receipt-exit");
         var freshLines=Text(focused,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
         Need(freshLines.Count(x=>x=="MATH-RS601-PROJECTION|assemblies=13|observations=26|bytes=28023409|sha256="+projectionSha+
             "|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS")==1&&
             freshLines.Count(x=>x=="MATH-RS601-PROJECTION-CONTROLS|missing=refused|duplicate=refused|scopeDrift=refused|completeness=refused|rows=refused|declarations=refused|malformed=refused|reverseOrder=identical|PASS")==1&&
-            freshLines.Count(x=>x=="MATH-RS597-MATH-ACCOUNTING|assemblies=13|policies=2|success=26|refused=0|reportBytes=28026631|summarySha256="+summarySha+
+            freshLines.Count(x=>x=="MATH-"+accountingRun+"-MATH-ACCOUNTING|assemblies=13|policies=2|success=26|refused=0|reportBytes=28026631|summarySha256="+summarySha+
                 "|workspace="+projectionWorkspace+"|limits=ceiling|mathRebuilt=false|completeInventory=false|publication=false|PASS")==1&&
-            freshLines.Count(x=>x=="MATH-RS597-PROVIDER-LOCK|packages=6|lockSha256=84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81|PASS")==1&&
-            freshLines.Count(x=>x.StartsWith("MATH-RS597-PROVIDER|id=dw.tools.nuget|version=20260.20261203.1001|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|",StringComparison.Ordinal)&&
-                x.EndsWith("|acquisition=physical-version-directory|roster=RS596|freshLockedCache=true|PASS",StringComparison.Ordinal))==1,
+            freshLines.Count(x=>x=="MATH-"+accountingRun+"-PROVIDER-LOCK|packages=6|lockSha256=84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81|PASS")==1&&
+            freshLines.Count(x=>x.StartsWith("MATH-"+accountingRun+"-PROVIDER|id=dw.tools.nuget|version=20260.20261203.1001|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|",StringComparison.Ordinal)&&
+                x.EndsWith("|acquisition=physical-version-directory|roster="+(currentProjection?"RS604":"RS596")+"|freshLockedCache=true|PASS",StringComparison.Ordinal))==1,
             "projection-receipt-markers");
         var freshRecorded=freshLines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>x[prefix.Length..]).ToArray();
         Need(freshRecorded.SequenceEqual(recorded,StringComparer.Ordinal),"fresh-observation-receipt-drift");
         var freshSummary=Path.Combine(projectionWorkspace,"math-accounting-summary.jsonl");
-        Pin(freshSummary,summarySha);
+        if(!currentProjection)Pin(freshSummary,summarySha);
         Need(File.ReadAllLines(freshSummary).SequenceEqual(recorded,StringComparer.Ordinal),"fresh-summary-drift");
         var projectedFile=Path.Combine(projectionWorkspace,"math-inventory-projection.json");
         var expectedFiles=files.Append("math-inventory-projection.json").ToHashSet(StringComparer.Ordinal);
@@ -552,10 +682,13 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
             var freshPath=Path.Combine(projectionWorkspace,filename);
             var retainedBytes=ReadBounded(retainedPath,4_300_000);
             VerifyReportBytes(retainedBytes,row);
-            var freshBytes=ReadBounded(freshPath,4_300_000);
-            VerifyReportBytes(freshBytes,row);
-            Pin(freshPath,Text(row,"reportSha256"));
-            Need(retainedBytes.SequenceEqual(freshBytes),"fresh-observation-byte-drift");
+            if(!currentProjection)
+            {
+                var freshBytes=ReadBounded(freshPath,4_300_000);
+                VerifyReportBytes(freshBytes,row);
+                Pin(freshPath,Text(row,"reportSha256"));
+                Need(retainedBytes.SequenceEqual(freshBytes),"fresh-observation-byte-drift");
+            }
             using var retainedDoc=JsonDocument.Parse(retainedBytes);
             var retainedInventory=retainedDoc.RootElement.GetProperty("inventory");
             var inv=entry.GetProperty("inventory");
@@ -579,6 +712,13 @@ static void VerifyM13AccountingGaps(bool verifyProjection=false)
         Need(matched==26&&counts["PublicOnly"].SequenceEqual(new long[]{20405,302,2537,777,749,0})&&
             counts["PublicAndProtected"].SequenceEqual(new long[]{20405,302,2566,777,761,0})&&
             gaps.Count==2332&&grouped.Length==18&&retainedHashes.All(x=>Hash(x.Key)==x.Value),"projection-aggregate");
+        if(currentProjection)
+        {
+            Console.WriteLine("MATH-RS606-CURRENT-PROJECTION-VERIFICATION|assemblies=13|policies=2|inventoriesExact="+matched+
+                "|previousAccountingParity="+crossCompared+"|physicalIdentitiesDifferent=26|rowsPerPolicy=20405|gapWitnesses=2332|gapGroups=18|semanticPolicies=5|sourceInputs=304|bytes="+data.Length+
+                "|sha256="+projectionSha+"|provenance=exact|missing=refused|duplicate=refused|order=refused|digestDrift=refused|inventoryOmission=refused|semanticEscalation=refused|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
+            return;
+        }
         Console.WriteLine("MATH-RS602-PROJECTION-VERIFICATION|assemblies=13|policies=2|inventoriesExact="+matched+
             "|freshReportsByteIdentical=26|rowsPerPolicy=20405|gapWitnesses=2332|gapGroups=18|sourceInputs=304|bytes="+data.Length+
             "|sha256="+projectionSha+"|provenance=exact|missing=refused|duplicate=refused|order=refused|digestDrift=refused|inventoryOmission=refused|semanticEscalation=refused|isComplete=false|runtimeAdmission=false|publication=false|PASS");
