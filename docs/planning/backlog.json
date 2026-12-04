@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.304",
+  "plan_version": "0.1.305",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12359,7 +12359,21 @@
         "docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md",
         "docs/engineering/M13BuildTimeInventoryProjection.cs",
         "docs/planning/decisions/m13-api-inventory-projection-rs601.md",
-        ".aura/workflow/reports/RS600/attempt-001.json"
+        ".aura/workflow/reports/RS600/attempt-001.json",
+        ".aura/workflow/reports/RS601/attempt-001.json",
+        ".aura/workflow/reports/RS602/attempt-001.json",
+        ".aura/workflow/reports/RS603/attempt-001.json",
+        ".aura/workflow/reports/RS604/attempt-001.json",
+        ".aura/workflow/reports/RS605/attempt-001.json",
+        ".aura/workflow/reports/RS606/attempt-001.json",
+        "docs/engineering/fixtures/M13FixtureInventoryProjection.cs",
+        "docs/planning/decisions/m13-api-inventory-retained-verification-rs602.md",
+        "docs/planning/decisions/m13-api-inventory-fixture-qualification-rs603.md",
+        "docs/planning/decisions/m13-api-inventory-current-roster-rs604.md",
+        "docs/planning/decisions/m13-api-inventory-current-projection-rs605.md",
+        "docs/planning/decisions/m13-api-inventory-current-verification-rs606.md",
+        "docs/engineering/m13-metadata-green-qualified-rs607.json",
+        "docs/planning/decisions/m13-api-inventory-green-closure-rs607.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
@@ -12376,7 +12390,14 @@
         "dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-selected-binding-impact",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-green-readiness",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-activation",
-        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-projection"
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-projection",
+        "dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-retained-projection",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-fixture-accounting",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-fixture-signatures",
+        "dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --m13-current-green",
+        "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-green-projection",
+        "dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-current-projection-verification",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-closure"
       ],
       "evidence": [],
       "tasks": [
@@ -12414,8 +12435,8 @@
           ]
         }
       ],
-      "readiness": "RS600 durably readied native GREEN; RS601 reconciles canonical lifecycle and activates native GREEN. First bounded reusable projection and negative controls await the focused RS601 result; VERIFY remains not-ready and no semantic or runtime admission is implied.",
-      "refinement": "Preserve full C02 acceptance and RS438\u2013RS443/RS590\u2013RS600 evidence. Reuse the exact shared provider and independent RS596\u2013RS599 witnesses; start with the typed Math build-time projection of the retained 13 assemblies under both visibility policies. Preserve the full accounting inventory, exact source/package/assembly/dependency identity, explicit unsupported facts and scoped keys; refuse missing, duplicate, contradictory and hard-refused inputs, and prove deterministic aggregate bytes. Semantic use is false globally until the relevant qualification. Later GREEN work must reconcile the full projection independently, qualify current roster/fixtures and review downstream eligibility without a competing parser, production dependency, sibling writes or package publication."
+      "readiness": "RS601\u2013RS606 durably qualify the reusable bounded inventory projection, both fixture scopes, refreshed current production roster and independent current and historical accounting verification with five explicit restrictions. RS607 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery. Full C02 acceptance, semantic/runtime and downstream admission remain pending.",
+      "refinement": "Preserve full C02 acceptance and historical RS438\u2013RS443/RS590\u2013RS606 evidence. Retain the exact shared package-only reader and Math-owned bounded aggregate with deterministic order and full selected declaration and physical-row accounting; current source/binary/dependency witnesses and both fixture scopes are independently qualified. The 2,332 gap/no-source witnesses across 18 groups and five explicit semantic restrictions remain unknown or unsupported for relevant use; IsComplete=false, no automatic capability exposure or typed schema/runtime admission. VERIFY must independently establish the full stated classification acceptance and preserve the four frozen historical IDs/fingerprints, Encode node/root drift, and C03/C04 semantic/DTO boundaries. No competing parser, production dependency, sibling writes or package publication."
     },
     {
       "id": "M13-W01-C03",
