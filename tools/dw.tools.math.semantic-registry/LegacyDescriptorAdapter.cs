@@ -1,12 +1,14 @@
 using System.Collections.Immutable;
 using System.Text.Json.Nodes;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Dw.Tools.Math.SemanticRegistry;
 
 // The caller supplies separately verified historical declaration and semantic
 // authority. Legacy text is not a new source of scientific facts or permission.
 internal sealed record LegacyDescriptorAuthority(
-    DescriptorRequest Historical, string CanonicalSignature, string Source,
+    DescriptorRequest Historical, HistoricalDescriptorProvenance Provenance,
     string LegacyPrecision, string LegacyLimits, string OriginalEvidence);
 
 internal static class LegacyDescriptorAdapter
@@ -17,12 +19,15 @@ internal static class LegacyDescriptorAdapter
         ImmutableDictionary<string, Disposition> nonselectedDispositions)
     {
         if (authorities.IsDefault || authorities.Length != 4 ||
-            authorities.Any(a => a is null || a.Historical.CapabilityId is null ||
+            authorities.Any(a => a is null || a.Historical is null || a.Historical.CapabilityId is null ||
                 a.Historical.Declaration is null ||
                 a.Historical.Disposition != Disposition.HistoricalOnly ||
                 a.Historical.Selection != SelectionMode.ExactDeclaration) ||
             authorities.Select(a => a.Historical.CapabilityId).Distinct(StringComparer.Ordinal).Count() != 4)
             return Refuse("invalid-declaration-evidence", "historical-authority");
+        foreach (var authority in authorities.OrderBy(a => a.Historical.CapabilityId, StringComparer.Ordinal))
+            if (!ValidProvenance(authority))
+                return Refuse("invalid-historical-provenance", authority.Historical.CapabilityId!);
 
         try
         {
@@ -53,9 +58,9 @@ internal static class LegacyDescriptorAdapter
                 if (Required(binding, "exposure") != "AgentCallable" ||
                     Required(candidate, "exposure") != "AgentCallable")
                     return Refuse("disposition-conflict", id);
-                if (Required(binding, "canonicalSignature") != authority.CanonicalSignature ||
-                    Required(binding, "source") != authority.Source ||
-                    Required(candidate, "source") != authority.Source ||
+                if (Required(binding, "canonicalSignature") != authority.Provenance.CanonicalSignature ||
+                    Required(binding, "source") != authority.Provenance.SourcePath ||
+                    Required(candidate, "source") != authority.Provenance.SourcePath ||
                     Required(candidate, "family") != template.Family)
                     return Refuse("binding-identity-mismatch", id);
                 foreach (var field in new[] { "assembly", "type", "member" })
@@ -94,6 +99,7 @@ internal static class LegacyDescriptorAdapter
                 // Preserve both distinct proposed paths so the core can first
                 // establish dangling/traversal refusal, never conceal a conflict.
                 var evidence = template.Evidence.Append(candidateEvidence).Append(bindingEvidence)
+                    .Append(authority.Provenance.AuthorityReference).Append(authority.Provenance.SourcePath)
                     .Distinct(StringComparer.Ordinal).ToImmutableArray();
                 var resources = template.Resources;
                 if (candidate.ContainsKey("resources"))
@@ -133,14 +139,62 @@ internal static class LegacyDescriptorAdapter
             var declarations = authorities.Select(a =>
                 new DeclarationEvidence(a.Historical.Declaration!, a.Historical.CapabilityId)).ToImmutableArray();
             var normalized = RegistryNormalizer.Normalize(repositoryRoot, declarations, requests.ToImmutable());
-            return normalized.Accepted && evidenceConflict
-                ? Refuse("evidence-reference-conflict", "legacy") : normalized;
+            if (!normalized.Accepted) return normalized;
+            if (evidenceConflict) return Refuse("evidence-reference-conflict", "legacy");
+            // Attach the original, separately verified documentary observations
+            // only after the actual core accepts the entire batch. They never
+            // overwrite unresolved normalized facts or grant admission.
+            var rows = normalized.Rows.Select(row =>
+            {
+                if (row.Status != RowStatus.HistoricalOnly) return row;
+                var provenance = authorityIndex[row.CapabilityId!].Provenance;
+                return row with
+                {
+                    HistoricalProvenance = provenance with
+                    {
+                        SourceAssertions = provenance.SourceAssertions.OrderBy(x => x.Name, StringComparer.Ordinal).ToImmutableArray()
+                    }
+                };
+            }).ToImmutableArray();
+            return normalized with { Rows = rows };
         }
         catch (InvalidDataException)
         {
             return Refuse("invalid-legacy-descriptor", "legacy");
         }
     }
+
+    private static bool ValidProvenance(LegacyDescriptorAuthority authority)
+    {
+        var p = authority.Provenance;
+        var shape = authority.Historical.Declaration!;
+        if (p is null || !BoundedText(p.AuthorityReference) || !BoundedText(p.SourcePath) ||
+            p.AuthorityReference == p.SourcePath || !BoundedText(p.CanonicalSignature) ||
+            p.SignatureHex is not { Length: > 0 and <= 4096 } || p.SignatureHex.Length % 2 != 0 ||
+            !p.SignatureHex.All(Uri.IsHexDigit) ||
+            shape.LegacyFingerprint != Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(p.CanonicalSignature))) ||
+            shape.ParameterTypes.IsDefault || p.Parameters.IsDefault ||
+            p.Parameters.Length != shape.ParameterTypes.Length ||
+            p.Parameters.Length > RegistryNormalizer.MaximumParameters ||
+            p.SourceAssertions.IsDefault || p.SourceAssertions.Length is < 1 or > 64)
+            return false;
+        if (p.Parameters.Any(x => x is null || !BoundedText(x.DescriptorName) ||
+            !BoundedText(x.DeclaredName) || x.NameDrift != (x.DescriptorName != x.DeclaredName) ||
+            (!x.Optional && x.DescriptorDefault is not null) ||
+            (x.DescriptorDefault is not null && !BoundedText(x.DescriptorDefault))))
+            return false;
+        if (p.SourceAssertions.Any(x => x is null || !BoundedText(x.Name) ||
+            !Enum.IsDefined(x.State) || x.Markers.IsDefault || x.Markers.Length > 32))
+            return false;
+        if (p.SourceAssertions.Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() != p.SourceAssertions.Length)
+            return false;
+        return p.SourceAssertions.All(x => x.State == FactState.Known
+            ? BoundedText(x.Value) && x.Markers.Length > 0 && x.Markers.All(BoundedText)
+            : x.Value is null && x.Markers.Length == 0);
+    }
+
+    private static bool BoundedText(string? value) =>
+        value is { Length: > 0 and <= 4096 } && !string.IsNullOrWhiteSpace(value) && !value.Any(char.IsControl);
 
     private static SemanticFact LegacyFact(SemanticFact original, string? proposed, string retained)
     {
