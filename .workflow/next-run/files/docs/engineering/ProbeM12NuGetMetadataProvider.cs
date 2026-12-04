@@ -8,13 +8,14 @@ using System.Xml.Linq;
 var fixtureProjection = args is ["--m13-green-fixture-accounting"] or ["--m13-green-fixture-signatures"];
 var deliveredAccounting = args is ["--m13-delivered-accounting"] or ["--m13-green-fixture-accounting"];
 var deliveredSignatures = args is ["--m13-delivered-signatures"] or ["--m13-green-fixture-signatures"];
-var greenProjection = args is ["--m13-green-projection"];
+var currentGreenProjection = args is ["--m13-current-green-projection"];
+var greenProjection = currentGreenProjection || args is ["--m13-green-projection"];
 var deliveredMath = greenProjection || args is ["--m13-delivered-math"];
 var delivered = deliveredAccounting || deliveredSignatures || deliveredMath;
 var signatures = deliveredSignatures || args is ["--m13-signature-provider"];
 var extended = deliveredAccounting || args is ["--m13-extended-provider"];
 var current = deliveredMath || signatures || extended || args is ["--m13-current-provider"];
-if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math or --m13-green-projection, --m13-green-fixture-accounting or --m13-green-fixture-signatures.");
+if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math or --m13-green-projection, --m13-green-fixture-accounting or --m13-green-fixture-signatures or --m13-current-green-projection.");
 const string id = "dw.tools.nuget";
 var version = delivered ? "20260.20261203.1001" : current ? "20260.20261202.1001" : "20260.20261026.1010";
 var archiveSha = delivered ? "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7" : current ? "a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" : "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf";
@@ -59,8 +60,8 @@ using (var zip = ZipFile.OpenRead(original))
     dllSha = Convert.ToHexStringLower(SHA256.HashData(input));
 }
 if (current) Need(dllSha == currentDllSha, "Current owner provider DLL identity differs.");
-var prefix = deliveredMath ? "MATH-RS597" : delivered ? "MATH-RS595" : signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
-var root = Path.Combine(repo, "build", "artifacts", (fixtureProjection ? "m13-rs603-fixture-" : deliveredMath ? "m13-rs597-provider-" : delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
+var prefix = currentGreenProjection ? "MATH-RS605" : deliveredMath ? "MATH-RS597" : delivered ? "MATH-RS595" : signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
+var root = Path.Combine(repo, "build", "artifacts", (currentGreenProjection ? "m13-rs605-provider-" : fixtureProjection ? "m13-rs603-fixture-" : deliveredMath ? "m13-rs597-provider-" : delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
 var feed = current ? Path.GetDirectoryName(original)! : Path.Combine(root, "feed");
 var cache = Path.Combine(root, "cache");
 var fixtureDir = Path.Combine(root, "fixture");
@@ -222,15 +223,15 @@ BoundedRun(consumerDir, "build", consumerProject, "-c", "Release", "--no-restore
 var targetDll = Path.Combine(root, "out", "bin", "forwardtarget", "Release", "net11.0", "forwardtarget.dll");
 if (signatures) Need(File.Exists(targetDll), "Forward target assembly absent.");
 var result = deliveredMath
-    ? Run(consumerDir, root, ["run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", repo, dllSha, Path.Combine(root,"observation"), .. (greenProjection ? new[]{"--project-inventory"} : Array.Empty<string>())])
+    ? Run(consumerDir, root, ["run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", repo, dllSha, Path.Combine(root,"observation"), .. (currentGreenProjection ? new[]{"--current-roster"} : greenProjection ? new[]{"--project-inventory"} : Array.Empty<string>())])
     : signatures
     ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha, targetDll)
     : Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha);
 if (deliveredMath)
 {
-    Need(result.Split('\n').Count(l=>l.StartsWith("MATH-RS597-ASSEMBLY|",StringComparison.Ordinal)) == 26 &&
-        result.Contains("MATH-RS597-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS",StringComparison.Ordinal) &&
-        result.Contains("MATH-RS597-MATH-ACCOUNTING|assemblies=13|policies=2|",StringComparison.Ordinal) &&
+    Need(result.Split('\n').Count(l=>l.StartsWith(prefix + "-ASSEMBLY|",StringComparison.Ordinal)) == 26 &&
+        result.Contains(prefix + "-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS",StringComparison.Ordinal) &&
+        result.Contains(prefix + "-MATH-ACCOUNTING|assemblies=13|policies=2|",StringComparison.Ordinal) &&
         result.Contains("|mathRebuilt=false|completeInventory=false|publication=false|PASS",StringComparison.Ordinal),
         "Retained Math accounting evidence missing.");
 }
@@ -272,6 +273,14 @@ if (greenProjection)
     var projection=Path.Combine(root,"observation","math-inventory-projection.json");
     Need(File.Exists(projection) && result.Contains("|sha256="+Hash(projection)+"|isComplete=false",StringComparison.Ordinal),"Projection output identity differs.");
 }
+if(currentGreenProjection)
+{
+    var projection=Path.Combine(root,"observation","math-inventory-projection.json");
+    Need(result.Contains("MATH-RS605-CURRENT-COMPARISON|assemblies=13|observations=26|normalizedExact=26|physicalIdentityDifferent=26|negative=refused|normalizedFields=SourceSha256,ModuleVersionId|isComplete=false|PASS",StringComparison.Ordinal) &&
+        result.Contains("MATH-RS605-MATH-ACCOUNTING|assemblies=13|policies=2|success=26|refused=0|",StringComparison.Ordinal) &&
+        File.Exists(projection) && result.Contains("MATH-RS605-CURRENT-PROJECTION|sourceCommit=6a7b3251e3b22eee00008ff6f633daab5cca6c31|assemblies=13|observations=26|sha256="+Hash(projection)+"|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS",StringComparison.Ordinal),
+        "Current roster projection evidence missing.");
+}
 if (fixtureProjection)
 {
     var expectedFixture=signatures?"signatures":"accounting";
@@ -293,7 +302,7 @@ Need(Hash(original) == archiveSha && Hash(copy) == archiveSha && Hash(lockPath) 
     "Original archive, acquisition archive or lock changed.");
 Console.WriteLine(prefix + "-PROVIDER|id=" + id + "|version=" + version + "|archiveSha256=" + archiveSha +
     "|dllSha256=" + dllSha + "|sdk=11.0.100|tfm=net11.0|audit=true|publication=false|completeInventory=false" +
-    (deliveredMath ? "|acquisition=physical-version-directory|roster=RS596|freshLockedCache=true|PASS" : delivered ? "|acquisition=physical-version-directory|fixture=" + (signatures ? "RS592" : "RS591") + "|legacyAndAdditive=true|freshLockedCache=true|PASS" : signatures ? "|acquisition=physical-version-directory|fixture=RS592|gap=signature-forwarder-oracle|PASS" : extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
+    (deliveredMath ? "|acquisition=physical-version-directory|roster="+(currentGreenProjection?"RS604":"RS596")+"|freshLockedCache=true|PASS" : delivered ? "|acquisition=physical-version-directory|fixture=" + (signatures ? "RS592" : "RS591") + "|legacyAndAdditive=true|freshLockedCache=true|PASS" : signatures ? "|acquisition=physical-version-directory|fixture=RS592|gap=signature-forwarder-oracle|PASS" : extended ? "|acquisition=physical-version-directory|fixture=RS591|gap=expanded-oracle|PASS" : current ? "|acquisition=physical-version-directory|fixture=RS438|gap=retained-oracle|PASS" : "|PASS"));
 
 static string Hash(string path)
 {
