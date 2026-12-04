@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "RS605",
+  "title": "Observe current exact Math binary accounting and compare bounded projection payloads",
+  "state": "prepared",
+  "commitMessage": "test: qualify current Math inventory projection and accounting parity",
+  "timeoutSeconds": 3600,
+  "projectNodes": [
+    "M13-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Reinspect all 13 fresh RS604 primary binaries under both policies with the exact shared provider; verify declared accounting payload parity excluding only separately pinned physical SHA/MVID, and project current provenance.",
+    "value": "Establish whether the fresh binaries retain exact bounded accounting facts rather than inferring compatibility from unchanged source or file size.",
+    "debtChanges": [
+      "Independent verification of the new projection and conservative semantic eligibility remain pending; no complete inventory or downstream admission."
+    ],
+    "nextAction": "Review the current projection and independent retained comparison; reconcile the explicit remaining eligibility restrictions and verify the current aggregate before GREEN closure.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12NuGetMetadataProvider.cs",
+    "docs/engineering/fixtures/M13RetainedMathAccountingConsumer.cs",
+    "docs/planning/decisions/m13-api-inventory-current-projection-rs605.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs605-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs605-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "math-rs605-current-bounded-inventory-projection",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12NuGetMetadataProvider.cs",
+        "--",
+        "--m13-current-green-projection"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1800,
+      "packs": [
+        "contract",
+        "boundary",
+        "package"
+      ]
+    }
+  ]
+}
