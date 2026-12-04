@@ -93,7 +93,7 @@ Need(result.Rows[0].Status==RowStatus.UnresolvedCandidate&&!result.Rows[0].IsCom
 Check("permission-claim",[positive with{RequestsAuthorization=true}],"permission-escalation");
 Check("broker-claim",[positive with{RequestsBrokerReady=true}],"permission-escalation");
 Check("historical-reclassification",[historicRequest with{Disposition=Disposition.ExplicitCandidate}],"disposition-conflict");
-Check("pending-id-conflict",[positive,Nonselected("Fixture.Pending",Disposition.Pending,positive.CapabilityId)],"duplicate-id");
+Check("pending-id-conflict",[positive,Nonselected("Fixture.Pending",Disposition.Pending,positive.CapabilityId)],"disposition-conflict");
 Check("excluded-member-conflict",[positive,Nonselected(first.MemberReference,Disposition.Excluded)],"disposition-conflict");
 result=Check("documented-excluded-pending-unselected",[
     Nonselected("Fixture.Documented",Disposition.DocumentedOnly),Nonselected("Fixture.Excluded",Disposition.Excluded),
@@ -115,7 +115,7 @@ try
     Directory.CreateSymbolicLink(Path.Combine(root,"link"),outside);
     linkObserved=true;
 }
-catch(Exception e) when(e is IOException or UnauthorizedAccessException or PlatformNotSupportedException or NotSupportedException)
+catch(Exception e) when(e is IOException or UnauthorizedAccessException or NotSupportedException)
 {
     Console.WriteLine("MATH-RS614-LINK-FIXTURE|available=false|qualification=pending|reason="+e.GetType().Name);
 }
@@ -163,8 +163,8 @@ var historicalRequests=historical.Select(h=>
 var retained = RegistryNormalizer.Normalize(repo,historicalEvidence,historicalRequests);
 NoPermission(retained);
 Need(retained.Accepted&&retained.Rows.Length==4&&retained.Rows.All(x=>x.Status==RowStatus.HistoricalOnly&&!x.IsCompleteInternalCandidate)&&
-    historical.All(h=>retained.Rows.Count(r=>r.CapabilityId==S(h,"id")&&r.Declaration?.CanonicalKey==S(h,"canonicalKey")&&
-        r.Declaration.LegacyFingerprint==S(h,"legacyFingerprint"))==1),"Exact historical identities.");
+    historical.All(h=>retained.Rows.Count(r=>r.CapabilityId==S(h,"id")&&r.Declaration is { } declaration&&declaration.CanonicalKey==S(h,"canonicalKey")&&
+        declaration.LegacyFingerprint==S(h,"legacyFingerprint"))==1),"Exact historical identities.");
 Console.WriteLine("MATH-RS614-HISTORICAL|rows=4|normalizedAdmission=false|PASS");
 Need(count==(linkObserved?31:30),"Exact core case count.");
 Console.WriteLine("MATH-RS614-GREEN-CORE|cases="+count+"|historical=4|internalCandidate=1|ordering=deterministic|linkObserved="+

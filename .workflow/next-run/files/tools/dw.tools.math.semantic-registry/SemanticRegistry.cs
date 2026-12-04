@@ -83,7 +83,7 @@ internal static class RegistryNormalizer
             (x.HistoricalCapabilityId is not null && (!ValidId(x.HistoricalCapabilityId) || x.Shape.LegacyFingerprint is null))))
             return Refuse("invalid-declaration-evidence", "registry");
         if (declarations.Select(x => x.Shape.CanonicalKey).Distinct(StringComparer.Ordinal).Count() != declarations.Length ||
-            declarations.Where(x => x.HistoricalCapabilityId is not null).Select(x => x.HistoricalCapabilityId)
+            declarations.Where(x => x.HistoricalCapabilityId is not null).Select(x => x.HistoricalCapabilityId!)
                 .Distinct(StringComparer.Ordinal).Count() != declarations.Count(x => x.HistoricalCapabilityId is not null))
             return Refuse("duplicate-declaration-evidence", "registry");
 
@@ -96,15 +96,15 @@ internal static class RegistryNormalizer
             .ThenBy(x => x.Disposition).ToArray();
         if (ordered.Any(x => x.RequestsAuthorization || x.RequestsBrokerReady))
             return Refuse("permission-escalation", "registry");
-        if (ordered.Where(x => x.CapabilityId is not null).GroupBy(x => x.CapabilityId, StringComparer.Ordinal)
-            .Any(g => g.Count() > 1))
-            return Refuse("duplicate-id", "registry");
-
         var selected = ordered.Where(x => x.Disposition is Disposition.HistoricalOnly or Disposition.ExplicitCandidate).ToArray();
         var nonselected = ordered.Except(selected).ToArray();
         if (selected.Any(s => nonselected.Any(n => n.MemberReference == s.MemberReference ||
             (s.CapabilityId is not null && n.CapabilityId == s.CapabilityId))))
             return Refuse("disposition-conflict", "registry");
+        if (ordered.Where(x => x.CapabilityId is not null).GroupBy(x => x.CapabilityId!, StringComparer.Ordinal)
+            .Any(g => g.Count() > 1))
+            return Refuse("duplicate-id", "registry");
+
         if (selected.Where(x => x.Declaration is not null).GroupBy(x => x.Declaration!.CanonicalKey, StringComparer.Ordinal)
             .Any(g => g.Count() > 1))
             return Refuse("duplicate-declaration-selection", "registry");
@@ -211,7 +211,7 @@ internal static class RegistryNormalizer
                 RowStatus.UnresolvedCandidate => "typed-facts-unresolved",
                 _ => "complete-internal-candidate"
             };
-            rows.Add(new(request.CapabilityId, request.Family, request.ContractVersion, request.Disposition.Value,
+            rows.Add(new(request.CapabilityId, request.Family, request.ContractVersion, request.Disposition.GetValueOrDefault(),
                 status, reasonCode, actual.Shape, request.MemberReference,
                 request.Facts.OrderBy(x => x.Name, StringComparer.Ordinal).ToImmutableArray(),
                 request.Evidence.Order(StringComparer.Ordinal).ToImmutableArray(),
@@ -244,8 +244,8 @@ internal static class RegistryNormalizer
     private static string? ReferenceError(string root, string? path, bool evidence)
     {
         var unresolved = evidence ? "unresolved-evidence-reference" : "unresolved-resource-reference";
-        if (!Text(path)) return unresolved;
-        if (Path.IsPathRooted(path!) || path!.Contains('\\') || path.Contains(':') ||
+        if (path is null || !Text(path)) return unresolved;
+        if (Path.IsPathRooted(path) || path.Contains('\\') || path.Contains(':') ||
             path.IndexOfAny(['<','>','"','|','?','*']) >= 0)
             return "resource-outside-repository";
         var parts = path.Split('/');
