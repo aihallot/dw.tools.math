@@ -1,6 +1,6 @@
 using Dw.Tools.Workflow.Payloads;
 var p = PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS618",1,"test: reconcile semantic GREEN and verify current registry boundary","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS619",1,"docs: qualify common Discovery attribute source disposition","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M13-W01-C02","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1","in-progress");
@@ -8,7 +8,7 @@ p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-R","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-G","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C04","not-ready");
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/m13-common-attribute-authority-rs619.json"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-semantic-registry-common-attribute-disposition-rs619.md"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/VerifyM13CommonAttributeAuthority.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ProbeM13CommonDiscoveryPackage.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/fixtures/M13CommonDiscoveryAttributeConsumer.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-common-discovery-package-observation-rs620.md"));
 return p.Complete();
