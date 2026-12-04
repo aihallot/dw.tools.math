@@ -63,6 +63,57 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
 
 
 
+if (args is ["--m13-semantic-registry-verify-activation"])
+{
+    const string pin618="90ff0ee618969955651163c63621b3a5394aba97";
+
+    var additions618=new[]{".aura/workflow/reports/RS617/attempt-001.json","docs/discovery/qualification/VerifyM13CurrentSemanticRegistry.cs","docs/planning/decisions/m13-semantic-registry-verify-activation-rs618.md"};
+    var commands618=new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-verify-activation","dotnet run --file docs/discovery/qualification/VerifyM13CurrentSemanticRegistry.cs -- --verify"};
+    const string readiness618="RED and bounded GREEN done; VERIFY in progress. RS618 reconciles the delivered RS617 transitions and targets independent current implementation, binary boundary, frozen historical authority and fixture-output verification. Common-attribute extraction and broader selection remain explicitly outside the qualified slice; final C03 disposition is pending.";
+    const string refinement618="Preserve the accepted C03 deliverable and acceptance. RS614–RS616 qualify the bounded non-packable Math tool and consumer: 31 core controls including physical link refusal, all 18 original legacy and nine additional independent RED cases, four historical-only identities, seven nonselected and three pending rows, 20 retained source assertions (14 known, four not applicable, two unresolved), seven parameter observations, one distinct Encode node/root drift, two optional parameters and ten additional provenance negatives. The latest three focused validations succeeded with unchanged original expectations and deterministic ordering. The bounded implementation consumes independently supplied exact declaration evidence, explicitly selected historical descriptors and source-backed facts; it is not an attribute scanner, an exhaustive normalized registry of all public Math methods, a shared protocol replacement or a new scientific truth/permission authority. Do not equate complete synthetic internal descriptors with admitted capabilities. Common-attribute integration and additional capability declarations remain deferred pending qualified shared contracts and explicit selection, not silently claimed as delivered. VERIFY must independently recheck the actual tool and consumer, exact retained receipt lineage, source and binary/project identity boundaries, immutable historical Discovery contract, all original positive/negative controls and provenance/non-escalation. Preserve every C02 unsupported witness, four historical-only IDs, zero BrokerReady, no production dependency, new public API, typed DTO/schema, runtime binding, arbitrary invocation, package publication or sibling mutation. C04 owns independent typed schema/binding. Any unsupported acceptance item must be explicitly classified before C03 closure. RS618 verifies the exact current tool and consumer source roster, unchanged production/test-project source and configuration since RS609, immutable RS617 closure and RS616 actual focused outputs. Independently rebuild the non-packable tool and consumer twice locally, inspect only the resulting tool assembly's public-type boundary and declared dependency references using BCL metadata primitives (no general inventory parser or provider execution), execute the three existing suites directly from the fresh consumer outputs, and compare complete case marker sequences with the pinned RS616 evidence. No new registry implementation, attributes, semantic admission, generated schema or runtime binding. VERIFY must explicitly classify the remaining common-attribute integration and broader coverage gap before C03 completion; do not silently lower the accepted deliverable.";
+    const string receipt618=".aura/workflow/reports/RS617/attempt-001.json";
+
+    var report618=Read(receipt618);
+    Exact(AtBaseline(pin618,receipt618),report618,"Immutable RS617 closure.");
+    Need(S(report618,"runId")=="RS617"&&S(report618,"outcome")=="succeeded"&&(int?)report618["attempt"]==1&&
+        S(report618["executor"]!,"toolVersion")=="0.1.82"&&(int?)report618["priorInvocationFailures"]!["count"]==0&&
+        (bool?)report618["priorInvocationFailures"]!["firstPassSucceeded"]==true&&Objects(report618,"boundaryViolations").Count()==0,"Exact GREEN closure.");
+    var moves618=Objects(report618["progress"]!,"transitions").ToArray();
+    Need(moves618.Length==2&&moves618.Count(x=>S(x,"id")=="M13-W01-C03-T1-G"&&S(x,"beforeState")=="in-progress"&&S(x,"afterState")=="done"&&(bool?)x["completed"]==true)==1&&
+        moves618.Count(x=>S(x,"id")=="M13-W01-C03-T1-V"&&S(x,"beforeState")=="not-ready"&&S(x,"afterState")=="ready"&&(bool?)x["completed"]==false)==1,"Delivered GREEN closure and VERIFY readiness.");
+    var request618=AtBaseline(pin618,".workflow/runs/RS617/preparation-request.json");
+    var declared618=Objects(request618,"validations").Select(x=>new JsonObject{["id"]=x["id"]!.DeepClone(),["classification"]=x["classification"]!.DeepClone(),["packs"]=x["packs"]!.DeepClone()}).ToArray();
+    var rehearsed618=Objects(report618["preparationValidationEvidence"]!,"validations").ToArray();
+    var observed618=Objects(report618["contribution"]!["observed"]!,"validations").ToArray();
+    var proof618=Read(".workflow/runs/RS617/preparation-proof.json");
+    Exact(AtBaseline(pin618,".workflow/runs/RS617/preparation-proof.json"),proof618,"Immutable GREEN proof.");
+    Need(declared618.Length==12&&declared618.All(x=>S(x,"classification")=="structural")&&
+        rehearsed618.Length==12&&observed618.Length==12&&rehearsed618.Zip(declared618).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
+        observed618.Zip(declared618).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&Objects(report618,"validations").Count()==0&&
+        (bool?)proof618["payloadCompiled"]==true&&(int?)proof618["rehearsedValidationCount"]==12,"Exact GREEN structural evidence.");
+    var b618=AtBaseline(pin618,"docs/planning/backlog.json");
+    Need(S(b618,"plan_version")=="0.1.311","Canonical baseline.");
+    var c618=Canonical(b618).Single(x=>S(x,"id")=="M13-W01-C03");
+    var g618=Canonical(b618).Single(x=>S(x,"id")=="M13-W01-C03-T1-G");
+    var v618=Canonical(b618).Single(x=>S(x,"id")=="M13-W01-C03-T1-V");
+    Need(S(g618,"status")=="in_progress"&&S(v618,"status")=="planned"&&Objects(g618,"evidence").Count()==0&&Objects(v618,"evidence").Count()==0,"Canonical lifecycle baseline.");
+    g618["status"]="done";g618["evidence"]!.AsArray().Add(JsonValue.Create(receipt618));v618["status"]="in_progress";
+    foreach(var item618 in additions618){Need(File.Exists(item618)&&!Objects(c618,"files").Any(x=>x.GetValue<string>()==item618),"New VERIFY material "+item618);c618["files"]!.AsArray().Add(JsonValue.Create(item618));}
+    foreach(var cmd618 in commands618){Need(!Objects(c618,"commands").Any(x=>x.GetValue<string>()==cmd618),"New VERIFY command.");c618["commands"]!.AsArray().Add(JsonValue.Create(cmd618));}
+    c618["readiness"]=readiness618;c618["refinement"]=refinement618;b618["plan_version"]="0.1.312";
+    Exact(b618,Read("docs/planning/backlog.json"),"Only canonical GREEN reconciliation and VERIFY activation.");
+    var p618=AtBaseline(pin618,".aura/workflow/plan/project.json");
+    var nodes618=Objects(p618,"milestones").SelectMany(Walk).ToDictionary(x=>S(x,"id"),StringComparer.Ordinal);
+    Need(S(nodes618["M13-W01-C03-T1-G"],"state")=="done"&&S(nodes618["M13-W01-C03-T1-V"],"state")=="ready"&&
+        S(nodes618["M13-W01-C04"],"state")=="not-ready","Native VERIFY baseline.");
+    nodes618["M13-W01-C03-T1-V"]["state"]="in-progress";
+    Exact(p618,Read(".aura/workflow/plan/project.json"),"Only native VERIFY activation.");
+    foreach(var path618 in new[]{"tools/dw.tools.math.semantic-registry/LegacyDescriptorAdapter.cs","tools/dw.tools.math.semantic-registry/SemanticRegistry.cs","tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj","tests/consumers/m13-semantic-registry/LegacyFixtureChecks.cs","tests/consumers/m13-semantic-registry/Program.cs","tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj"})
+        Need(AtBaselineText(pin618,path618).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path618).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved implementation "+path618);
+    Console.WriteLine("MATH-RS618-VERIFY-ACTIVATION|green=done|verify=in-progress|fullRegistry=false|runtimeAdmission=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-semantic-registry-green-closure"])
 {
     const string pin617="18aaf4c85582a5f502166f57327623d037277462";
