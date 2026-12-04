@@ -68,7 +68,8 @@ var nonselected=contract.RootElement.GetProperty("notSelected").EnumerateArray()
 var seedRows=seed.RootElement.GetProperty("not_selected").EnumerateArray().ToDictionary(x=>S(x,"member"),StringComparer.Ordinal);
 var previousUnbound=front.GetProperty("unboundSeedDispositions").EnumerateArray().ToArray();
 Need(nonselected.Count==7&&seedRows.Count==7&&previousUnbound.Length==7&&
-    previousUnbound.All(x=>nonselected.TryGetValue(S(x,"member"),out var row)&&x.GetRawText()==row.GetRawText())&&
+    previousUnbound.Select(x=>S(x,"member")).ToHashSet(StringComparer.Ordinal).SetEquals(nonselected.Keys)&&
+    previousUnbound.All(x=>nonselected.TryGetValue(S(x,"member"),out var row)&&JsonElement.DeepEquals(x,row))&&
     nonselected.All(x=>seedRows.TryGetValue(x.Key,out var source)&&S(x.Value,"seedReason")==S(source,"reason")&&
         x.Value.GetProperty("capabilityId").ValueKind==JsonValueKind.Null&&!B(x.Value,"exposed")),"seed authority");
 var deferred=front.GetProperty("unboundDeferredOperations").EnumerateArray().ToArray();
