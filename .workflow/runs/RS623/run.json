@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "RS623",
+  "title": "Observe bounded exact declaration classification frontier",
+  "state": "prepared",
+  "commitMessage": "test: observe bounded exact declaration classification frontier",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Project the retained exact C02 method inventory into historical-only and explicitly pending classification rows, preserving unbound seed dispositions.",
+    "value": "Establish a deterministic declaration-key classification baseline without new metadata extraction, implicit selection, or scientific and runtime admission.",
+    "debtChanges": [
+      "Explicit curated classification of pending declarations and owner-qualified common attribute extraction remain open."
+    ],
+    "nextAction": "Review the bounded frontier and qualify exact source-backed documented-only or excluded dispositions independently of the shared owner response.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/discovery/qualification/ObserveM13DeclarationClassification.cs",
+    "docs/planning/decisions/m13-declaration-classification-frontier-rs623.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs623-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs623-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs623-declaration-classification",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ObserveM13DeclarationClassification.cs",
+        "--",
+        "--observe"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
