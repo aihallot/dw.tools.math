@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "RS631",
+  "title": "Observe existing common inspector proposal limits",
+  "state": "prepared",
+  "commitMessage": "docs: qualify common inspector proposal boundary",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Compare six exact retained proposal declarations against the pinned existing common inspector signature limits.",
+    "value": "Distinguish metadata-only opt-in extraction from unsupported instance, optional, generic and custom DTO signature semantics; avoid inappropriate facades or premature binding.",
+    "debtChanges": [
+      "MATH-XR-009 owner response remains outstanding; all six proposals require separately qualified binding strategies."
+    ],
+    "nextAction": "After owner relay and qualified response, independently observe metadata-only opt-in facts and reconcile conflicts before C03 closure.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/discovery/qualification/ObserveM13CommonInspectorProposalBoundary.cs",
+    "docs/planning/decisions/m13-common-inspector-proposal-boundary-rs631.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs631-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs631-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs631-common-inspector-proposal-boundary",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ObserveM13CommonInspectorProposalBoundary.cs",
+        "--",
+        "--observe"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
