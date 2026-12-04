@@ -5,15 +5,16 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Xml.Linq;
 
-var deliveredAccounting = args is ["--m13-delivered-accounting"];
-var deliveredSignatures = args is ["--m13-delivered-signatures"];
+var fixtureProjection = args is ["--m13-green-fixture-accounting"] or ["--m13-green-fixture-signatures"];
+var deliveredAccounting = args is ["--m13-delivered-accounting"] or ["--m13-green-fixture-accounting"];
+var deliveredSignatures = args is ["--m13-delivered-signatures"] or ["--m13-green-fixture-signatures"];
 var greenProjection = args is ["--m13-green-projection"];
 var deliveredMath = greenProjection || args is ["--m13-delivered-math"];
 var delivered = deliveredAccounting || deliveredSignatures || deliveredMath;
 var signatures = deliveredSignatures || args is ["--m13-signature-provider"];
 var extended = deliveredAccounting || args is ["--m13-extended-provider"];
 var current = deliveredMath || signatures || extended || args is ["--m13-current-provider"];
-if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math or --m13-green-projection.");
+if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math or --m13-green-projection, --m13-green-fixture-accounting or --m13-green-fixture-signatures.");
 const string id = "dw.tools.nuget";
 var version = delivered ? "20260.20261203.1001" : current ? "20260.20261202.1001" : "20260.20261026.1010";
 var archiveSha = delivered ? "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7" : current ? "a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" : "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf";
@@ -59,7 +60,7 @@ using (var zip = ZipFile.OpenRead(original))
 }
 if (current) Need(dllSha == currentDllSha, "Current owner provider DLL identity differs.");
 var prefix = deliveredMath ? "MATH-RS597" : delivered ? "MATH-RS595" : signatures ? "MATH-RS592" : extended ? "MATH-RS591" : current ? "MATH-RS590" : "MATH-RS438";
-var root = Path.Combine(repo, "build", "artifacts", (deliveredMath ? "m13-rs597-provider-" : delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
+var root = Path.Combine(repo, "build", "artifacts", (fixtureProjection ? "m13-rs603-fixture-" : deliveredMath ? "m13-rs597-provider-" : delivered ? "m13-rs595-provider-" : signatures ? "m13-rs592-provider-" : extended ? "m13-rs591-provider-" : current ? "m13-rs590-provider-" : "m12-rs438-provider-") + Guid.NewGuid().ToString("N")[..12]);
 var feed = current ? Path.GetDirectoryName(original)! : Path.Combine(root, "feed");
 var cache = Path.Combine(root, "cache");
 var fixtureDir = Path.Combine(root, "fixture");
@@ -133,6 +134,26 @@ if (delivered)
     // Only the disposable project for the new version compiles the additive oracle.
     if (!deliveredMath) File.AppendAllText(Path.Combine(consumerDir, "Program.cs"), "\nDeliveredMetadataOracle.Verify(args);\n");
     File.Copy("docs/engineering/fixtures/M13DeliveredMetadataOracle.cs", Path.Combine(consumerDir, "DeliveredMetadataOracle.cs"));
+    if(fixtureProjection)
+    {
+        const string fixtureSourcePin="4413ce61816f21fecf7a303f5d690a1a84cc7d57";
+        var sourcePaths=signatures ? new[]{"docs/engineering/fixtures/M13MetadataSignatureFixture.cs","docs/engineering/fixtures/M13MetadataForwardTarget.cs"} :
+            new[]{"docs/engineering/fixtures/M13MetadataAccountingFixture.cs"};
+        using var git=new Process{StartInfo=new ProcessStartInfo("git")
+        {
+            WorkingDirectory=repo,UseShellExecute=false,RedirectStandardError=true,RedirectStandardOutput=true
+        }};
+        foreach(var arg in new[]{"diff","--quiet",fixtureSourcePin,"--"}.Concat(sourcePaths))git.StartInfo.ArgumentList.Add(arg);
+        Need(git.Start(),"Fixture source authority unavailable.");
+        var gitOut=git.StandardOutput.ReadToEndAsync();var gitErr=git.StandardError.ReadToEndAsync();
+        if(!git.WaitForExit(30000)){git.Kill(entireProcessTree:true);throw new TimeoutException("Fixture source verification timed out.");}
+        Need(git.ExitCode==0,"Fixture source differs from pinned result: "+gitOut.GetAwaiter().GetResult()+gitErr.GetAwaiter().GetResult());
+        Need(Hash(sourcePaths[0])==Hash(Path.Combine(fixtureDir,"Fixture.cs"))&&
+            (!signatures||Hash(sourcePaths[1])==Hash(Path.Combine(root,"forwardtarget","Target.cs"))),"Fixture source copy differs.");
+        File.Copy("docs/engineering/M13BuildTimeInventoryProjection.cs",Path.Combine(consumerDir,"M13BuildTimeInventoryProjection.cs"));
+        File.Copy("docs/engineering/fixtures/M13FixtureInventoryProjection.cs",Path.Combine(consumerDir,"M13FixtureInventoryProjection.cs"));
+        File.AppendAllText(Path.Combine(consumerDir,"Program.cs"),"\nM13FixtureInventoryProjection.Verify(args);\n");
+    }
 }
 var stopwatch = Stopwatch.StartNew();
 string[] Restore(string project) => ["restore", project, "--configfile", config, "--packages", cache, "--use-lock-file", "--no-http-cache", "-p:NuGetAudit=true", "-p:NuGetAuditMode=all"];
@@ -151,7 +172,7 @@ if (!deliveredMath)
 BoundedRun(consumerDir, Restore(consumerProject));
 var lockPath = Path.Combine(consumerDir, "packages.lock.json");
 var lockHash = Hash(lockPath);
-if (deliveredMath) Need(lockHash == "84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81", "Exact RS595 consumer lock differs.");
+if (deliveredMath || fixtureProjection) Need(lockHash == "84f0b577fee5292626e61ff5f800d986747bb1a919a36bb16ac7c788edd4be81", "Exact RS595 consumer lock differs.");
 using (var locked = JsonDocument.Parse(File.ReadAllText(lockPath)))
 {
     var entries = locked.RootElement.GetProperty("dependencies").GetProperty("net11.0");
@@ -250,6 +271,17 @@ if (greenProjection)
         result.Contains("|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS",StringComparison.Ordinal), "Projection evidence missing.");
     var projection=Path.Combine(root,"observation","math-inventory-projection.json");
     Need(File.Exists(projection) && result.Contains("|sha256="+Hash(projection)+"|isComplete=false",StringComparison.Ordinal),"Projection output identity differs.");
+}
+if (fixtureProjection)
+{
+    var expectedFixture=signatures?"signatures":"accounting";
+    var projection=Path.Combine(root,"fixture-projection","inventory.json");
+    Need(File.Exists(projection) && result.Contains("MATH-RS603-FIXTURE-PROJECTION|fixture="+expectedFixture+"|assemblies="+(signatures?"2":"1")+"|observations="+(signatures?"4":"2")+"|",StringComparison.Ordinal) &&
+        result.Contains("|sha256="+Hash(projection)+"|",StringComparison.Ordinal) &&
+        result.Contains("|exactInventories=true|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS",StringComparison.Ordinal) &&
+        result.Contains("MATH-RS603-FIXTURE-CONTROLS|missing=refused|duplicate=refused|scopeDrift=refused|hardRefusal=refused|budgetRefusal=refused|reversed=identical|culture=identical|PASS",StringComparison.Ordinal),
+        "Fixture projection qualification evidence missing.");
+    Console.WriteLine("MATH-RS603-FIXTURE-ARTIFACT|fixture="+expectedFixture+"|workspace="+Path.GetRelativePath(repo,Path.GetDirectoryName(projection)!).Replace('\\','/')+"|sha256="+Hash(projection)+"|PASS");
 }
 if (delivered && !deliveredMath)
 {
