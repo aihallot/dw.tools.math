@@ -1,6 +1,6 @@
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS626",1,"test: normalize source-backed deferred numerical descriptor trials","0.1.82",0,0,0,true);
+p.Workflow.RequirePriorSuccess("RS627",1,"test: classify qualified structural declarations without admission","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M13-W01-C02","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1","in-progress");
@@ -8,6 +8,6 @@ p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-R","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-G","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C04","not-ready");
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ObserveM13StructuralDeclarationDispositions.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-structural-disposition-policy-rs627.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/discovery/qualification/ObserveM13BoundedDeclarationCoverage.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-bounded-declaration-coverage-rs628.md"));
 return p.Complete();
