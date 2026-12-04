@@ -75,12 +75,28 @@ if (args is ["--m13-api-inventory-closure"])
     var moves609=Objects(receipt609["progress"]!,"transitions").ToArray();
     Need(moves609.Length==1&&S(moves609[0],"id")=="M13-W01-C02-T1-V"&&S(moves609[0],"beforeState")=="ready"&&
         S(moves609[0],"afterState")=="in-progress"&&(bool?)moves609[0]["completed"]==false,"RS608 activation.");
+    // Preparation evidence contains only structural rehearsals. The observed
+    // contribution contains the full declared roster; actual focused results
+    // are recorded separately in the report's validations array.
+    var request609=AtBaseline(pin609,".workflow/runs/RS608/preparation-request.json");
+    var declared609=Objects(request609,"validations").Select(x=>new JsonObject
+    {
+        ["id"]=x["id"]!.DeepClone(),["classification"]=x["classification"]!.DeepClone(),["packs"]=x["packs"]!.DeepClone()
+    }).ToArray();
     var structural609=Objects(receipt609["preparationValidationEvidence"]!,"validations").ToArray();
-    Need(structural609.Length==13&&structural609.Count(x=>S(x,"classification")=="structural")==11&&
+    var observed609=Objects(receipt609["contribution"]!["observed"]!,"validations").ToArray();
+    var expectedStructural609=declared609.Where(x=>S(x,"classification")=="structural").ToArray();
+    var expectedFocused609=declared609.Where(x=>S(x,"classification")=="focused").ToArray();
+    Need(declared609.Length==13&&expectedStructural609.Length==11&&expectedFocused609.Length==2&&
+        structural609.Length==11&&observed609.Length==13&&
+        structural609.Zip(expectedStructural609).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
+        observed609.Zip(declared609).All(x=>JsonNode.DeepEquals(x.First,x.Second))&&
         structural609.Count(x=>S(x,"id")=="math-rs608-frozen-discovery-authority"&&S(x,"classification")=="structural")==1,
-        "Structural and focused validation roster.");
+        "Structural preparation and complete observed validation rosters.");
     var focused609=Objects(receipt609,"validations").ToArray();
-    Need(focused609.Length==2&&focused609.All(x=>(int?)x["ExitCode"]==0),"Two successful focused validations.");
+    Need(focused609.Length==2&&focused609.All(x=>(int?)x["ExitCode"]==0)&&
+        focused609.Select(x=>S(x,"Id")).SequenceEqual(expectedFocused609.Select(x=>S(x,"id")),StringComparer.Ordinal),
+        "Two exact successful focused validations.");
     string[] Output609(JsonNode r,string id)=>S(Objects(r,"validations").Single(x=>S(x,"Id")==id),"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
     var current609=Output609(receipt609,"math-rs608-independent-current-projection");
     var binding609=Output609(receipt609,"math-rs608-selected-binding-impact");
