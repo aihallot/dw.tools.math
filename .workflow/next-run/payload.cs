@@ -1,6 +1,6 @@
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS624",2,"test: qualify exact seed declaration dispositions","0.1.82",1,0,1,false,expectedCorrectionMode:true,expectedCorrectionSourceAttempt:1);
+p.Workflow.RequirePriorSuccess("RS625",1,"test: qualify deferred numerical declaration identities","0.1.82",0,0,0,true);
 p.ProjectPlan.RequireNodeState("M13-W01-C02","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1","in-progress");
@@ -8,6 +8,7 @@ p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-R","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-G","done");
 p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","in-progress");
 p.ProjectPlan.RequireNodeState("M13-W01-C04","not-ready");
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12RetainedDeclarationEvidence.cs"));
-p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-deferred-operation-identities-rs625.md"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/consumers/m13-source-backed-registry/Program.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-source-backed-numerics-descriptors-rs626.md"));
 return p.Complete();
