@@ -1,0 +1,17 @@
+# M13 C03 — Source-backed numerical descriptor trials (RS626)
+
+RS625 delivered at `e70a85a47e326a968ed96b57417a7ac4bd568ac1`, attempt 001, first-pass success, executor 0.1.82. The three historical deferred operations are associated with six exact policy witnesses; the real matrix-vector alternative remains distinct. The bounded LU implementation exists, with optional relative threshold 1e-12. Its historical product evidence is not a current Discovery admission.
+
+## Bounded normalization objective
+
+Reuse the existing internal, non-packable Math semantic registry, unchanged. The RS625 identity artifact is pinned by SHA-256 `83100d6a37b4a7c351713c84a3351c9f01a77331d37d9b40fb1701a563921b9b` and reconciled with the six exact receipt witnesses, reviewed current source bytes and RS624 frontier. Use the actual fourth matrix-vector declaration for the overload refusal, not a synthetic key.
+
+The effective three deferred rows are normalized as Pending, with no attached effective declaration, semantic facts or authorization. In a separate test-only request set, attempt exact normalized candidates for the same three known identities using source-backed model, domain, assumptions, precision, effects, budget and failure facts. The unit fact is unresolved for all three: raw binary64 values carry no qualified physical unit semantics. Cancellation is explicitly not applicable to these exact tokenless declarations; it is not an assertion of cancellability. The test contract version is 0.0.0-test, not a product contract version. All three trial rows must be UnresolvedCandidate, not complete or exposed. No new explicit production selection is made, and no existing pending disposition is replaced.
+
+Use a separate non-packable consumer with the already-authorized test friend assembly name and a distinct project/output path. This preserves the pinned six-file historical registry and consumer roster verified in RS618. There is one ProjectReference to the existing registry, no new registry implementation, production reference, package dependency or provider execution. Source markers are documentary checks against the exact previously qualified source digests, not new mathematical correctness proofs. The solve facts retain the bounded 16-dimensional LU, approximate residual and conditioning limitations; no universal solver, rank theorem or exactness is inferred.
+
+## Expected local checks
+
+Three effective Pending rows, three isolated unresolved trial rows with 21 known facts, three unresolved units and three not-applicable cancellation facts, deterministic normalized ordering. Eleven targeted refusals: real name-only ambiguity, wrong real overload shape, declaration attached to a pending request, facts attached to a pending request, pending/candidate conflict, duplicate ID, host permission, BrokerReady, missing evidence, missing unit fact and an invented unit value in an unresolved fact. Preserve the digest of the 5,103-row frontier and all prior dispositions. The receipt and an ignored bounded artifact report the exact trial facts separately from effective Pending.
+
+No new public Math API, generated manifest, schema, runtime binding, package publication, or sibling write. C03 VERIFY remains in progress; C04 remains not-ready. MATH-XR-009 remains outstanding. The next step is a product-level bounded classification/selection policy for the remaining surface, not a claim that thousands of declarations are qualified by these three trials.

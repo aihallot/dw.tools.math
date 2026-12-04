@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "RS626",
+  "title": "Qualify source-backed numerical descriptor trials without admission",
+  "state": "prepared",
+  "commitMessage": "test: normalize source-backed deferred numerical descriptor trials",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Consume exact RS625 declaration witnesses in the existing registry and verify effective Pending and separate unresolved source-backed trial descriptors.",
+    "value": "Exercise the actual normalization contract with reviewed numerical facts, real overload identity and explicit unresolved unit semantics without promoting any deferred operation.",
+    "debtChanges": [
+      "Common attribute metadata extraction and broader explicit capability classification remain open; no deferred operation is newly admitted."
+    ],
+    "nextAction": "Review the trial results and define the scalable explicit selection and classification policy for the remaining declaration surface.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj",
+    "tests/consumers/m13-source-backed-registry/Program.cs",
+    "docs/planning/decisions/m13-source-backed-numerics-descriptors-rs626.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs626-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs626-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs626-source-backed-registry",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--project",
+        "tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj",
+        "--configuration",
+        "Release",
+        "--",
+        "--verify"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
