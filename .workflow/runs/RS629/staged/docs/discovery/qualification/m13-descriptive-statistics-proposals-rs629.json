@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "kind": "math-source-backed-descriptor-proposals",
+  "status": "test-only-proposed-not-selected",
+  "sourceCommit": "6a7b3251e3b22eee00008ff6f633daab5cca6c31",
+  "assembly": "dw.tools.math.statistics",
+  "taxonomy": "statistics.descriptive",
+  "contractVersion": "0.0.0-test",
+  "semanticUseAuthorized": false,
+  "runtimeAdmission": false,
+  "publication": false,
+  "proposals": [
+    {
+      "id": "math.statistics.descriptive.finite64",
+      "owner": "Dw.Tools.Math.Statistics.DescriptiveStatistics64",
+      "member": "Analyze",
+      "source": "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+      "sourceSignature": "public static FiniteDescriptiveStatistics64 Analyze(IEnumerable<double> observations)",
+      "parameters": [
+        "System.Collections.Generic.IEnumerable<System.Double>"
+      ],
+      "parameterNames": [
+        "observations"
+      ],
+      "result": "Dw.Tools.Math.Statistics.FiniteDescriptiveStatistics64",
+      "optionalReject": false,
+      "evidence": [
+        "docs/planning/evidence/M3-W02-C01-contract-qualified.json",
+        "docs/planning/evidence/M3-W02-C01-boundaries-qualified.json"
+      ],
+      "oracle": "[1,2,3,4]: mean 5/2, population variance 5/4, sample variance 5/3",
+      "markers": [
+        "public const int MaximumObservations = 4096;",
+        "observations.Take(MaximumObservations + 1).ToArray()",
+        "var population = RequireFinite(squaredTotal / values.Length);",
+        "RequireFinite(squaredTotal / (values.Length - 1))",
+        "Nonfinite input, intermediate, or result is not admitted."
+      ],
+      "facts": [
+        {
+          "name": "model",
+          "state": "Known",
+          "value": "Compensated finite binary64 sum and centered two-pass variance; count, sum, mean, extrema and variance.",
+          "reason": null
+        },
+        {
+          "name": "unit",
+          "state": "Unresolved",
+          "value": null,
+          "reason": "Input units and output unit transformations (including squared variance units where applicable) are not qualified by this raw numeric contract."
+        },
+        {
+          "name": "domain",
+          "state": "Known",
+          "value": "Nonempty finite observations; no implicit missing or weighting policy.",
+          "reason": null
+        },
+        {
+          "name": "assumptions",
+          "state": "Known",
+          "value": "Population variance uses N; sample variance uses N-1 and is absent for singleton. No distribution or inference model.",
+          "reason": null
+        },
+        {
+          "name": "precision",
+          "state": "Known",
+          "value": "Approximate finite IEEE 754 binary64, no universal numerical error bound.",
+          "reason": null
+        },
+        {
+          "name": "effects",
+          "state": "Known",
+          "value": "Materializes the supplied enumerable and returns an immutable aggregate; enumerable side effects and termination are not guaranteed.",
+          "reason": null
+        },
+        {
+          "name": "budget",
+          "state": "Known",
+          "value": "1..4096 observations; materialization takes at most 4097 yielded observations, not a time bound.",
+          "reason": null
+        },
+        {
+          "name": "cancellation",
+          "state": "NotApplicable",
+          "value": null,
+          "reason": "This declaration has no cancellation token or cooperative cancellation contract."
+        },
+        {
+          "name": "failure",
+          "state": "Known",
+          "value": "Null, empty, excess observations or nonfinite inputs/intermediates/results are refused; no partial statistics.",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "math.statistics.descriptive.exact-rational",
+      "owner": "Dw.Tools.Math.Statistics.DescriptiveStatistics64",
+      "member": "AnalyzeExact",
+      "source": "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+      "sourceSignature": "public static ExactDescriptiveStatistics AnalyzeExact( IEnumerable<ExactRational> observations)",
+      "parameters": [
+        "System.Collections.Generic.IEnumerable<dw.quantities.ExactRational>"
+      ],
+      "parameterNames": [
+        "observations"
+      ],
+      "result": "Dw.Tools.Math.Statistics.ExactDescriptiveStatistics",
+      "optionalReject": false,
+      "evidence": [
+        "docs/planning/evidence/M3-W02-C01-contract-qualified.json",
+        "docs/planning/evidence/M3-W02-C01-boundaries-qualified.json"
+      ],
+      "oracle": "1/3+1/6=1/2, mean=1/4",
+      "markers": [
+        "public const int MaximumExactOperandBits = 4096;",
+        "RequireExactBudget(value);",
+        "RequireExactBudget(sum);",
+        "RequireExactBudget(mean);",
+        "var mean = sum / new ExactRational(values.Length, BigInteger.One);"
+      ],
+      "facts": [
+        {
+          "name": "model",
+          "state": "Known",
+          "value": "Exact rational count, sum, mean and extrema; no variance result in this contract.",
+          "reason": null
+        },
+        {
+          "name": "unit",
+          "state": "Unresolved",
+          "value": null,
+          "reason": "Input units and output unit transformations (including squared variance units where applicable) are not qualified by this raw numeric contract."
+        },
+        {
+          "name": "domain",
+          "state": "Known",
+          "value": "Nonempty sequence of normalized exact rationals.",
+          "reason": null
+        },
+        {
+          "name": "assumptions",
+          "state": "Known",
+          "value": "No implicit binary64 conversion, distribution, weighting or variance claim.",
+          "reason": null
+        },
+        {
+          "name": "precision",
+          "state": "Known",
+          "value": "Exact rational aggregates within stated operand and accumulated-result budgets.",
+          "reason": null
+        },
+        {
+          "name": "effects",
+          "state": "Known",
+          "value": "Materializes the supplied enumerable and returns an immutable aggregate; enumerable side effects and termination are not guaranteed.",
+          "reason": null
+        },
+        {
+          "name": "budget",
+          "state": "Known",
+          "value": "1..4096 observations; admitted numerator and denominator at most 4096 bits for inputs, accumulated sum and mean.",
+          "reason": null
+        },
+        {
+          "name": "cancellation",
+          "state": "NotApplicable",
+          "value": null,
+          "reason": "This declaration has no cancellation token or cooperative cancellation contract."
+        },
+        {
+          "name": "failure",
+          "state": "Known",
+          "value": "Null, empty, excess observations or exceeded rational budget are refused; no partial aggregate.",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "math.statistics.descriptive.frequency-weighted64",
+      "owner": "Dw.Tools.Math.Statistics.FrequencyWeightedStatistics64",
+      "member": "Analyze",
+      "source": "src/projects/dw.tools.math.statistics/FrequencyWeightedStatistics64.cs",
+      "sourceSignature": "public static FrequencyWeightedDescriptiveResult64 Analyze( IEnumerable<FrequencyWeightedObservation64> observations, MissingObservationPolicy64 missingPolicy = MissingObservationPolicy64.Reject)",
+      "parameters": [
+        "System.Collections.Generic.IEnumerable<Dw.Tools.Math.Statistics.FrequencyWeightedObservation64>",
+        "Dw.Tools.Math.Statistics.MissingObservationPolicy64"
+      ],
+      "parameterNames": [
+        "observations",
+        "missingPolicy"
+      ],
+      "result": "Dw.Tools.Math.Statistics.FrequencyWeightedDescriptiveResult64",
+      "optionalReject": true,
+      "evidence": [
+        "docs/planning/evidence/M3-W02-C01-boundaries-qualified.json"
+      ],
+      "oracle": "1 weighted twice and 3 once: sum 5, mean 5/3, population variance 8/9, sample variance 4/3",
+      "markers": [
+        "public const int MaximumRows = DescriptiveStatistics64.MaximumObservations;",
+        "public const int MaximumEffectiveCount = DescriptiveStatistics64.MaximumObservations;",
+        "Missing null requires an explicit Skip policy.",
+        "The sum of admitted frequencies exceeds 4096.",
+        "All input records are missing.",
+        "centralSquareSum / (effectiveCount - 1)"
+      ],
+      "facts": [
+        {
+          "name": "model",
+          "state": "Known",
+          "value": "Finite binary64 descriptive aggregates for positive integer replication frequencies; separate provided, included, missing and effective counts.",
+          "reason": null
+        },
+        {
+          "name": "unit",
+          "state": "Unresolved",
+          "value": null,
+          "reason": "Input units and output unit transformations (including squared variance units where applicable) are not qualified by this raw numeric contract."
+        },
+        {
+          "name": "domain",
+          "state": "Known",
+          "value": "Bounded nullable finite observations with positive integer frequencies and at least one included record.",
+          "reason": null
+        },
+        {
+          "name": "assumptions",
+          "state": "Known",
+          "value": "Reject is the default missing policy; Skip excludes null only. NaN/infinity are not missing. Frequencies are not arbitrary real weights; sample variance denominator effective N-1.",
+          "reason": null
+        },
+        {
+          "name": "precision",
+          "state": "Known",
+          "value": "Approximate finite IEEE 754 binary64, compensated sum and centered variance; no universal error bound.",
+          "reason": null
+        },
+        {
+          "name": "effects",
+          "state": "Known",
+          "value": "Materializes the supplied enumerable, computes from admitted rows, returns an immutable aggregate; enumerable side effects and termination are not guaranteed.",
+          "reason": null
+        },
+        {
+          "name": "budget",
+          "state": "Known",
+          "value": "At most 4096 source rows and at most 4096 admitted repetitions; every frequency is 1..4096.",
+          "reason": null
+        },
+        {
+          "name": "cancellation",
+          "state": "NotApplicable",
+          "value": null,
+          "reason": "This declaration has no cancellation token or cooperative cancellation contract."
+        },
+        {
+          "name": "failure",
+          "state": "Known",
+          "value": "Invalid enum, null under Reject, invalid frequency, empty/all-missing sample, budget excess and nonfinite arithmetic refuse without partial statistics.",
+          "reason": null
+        }
+      ]
+    }
+  ]
+}

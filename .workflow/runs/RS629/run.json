@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "RS629",
+  "title": "Qualify source-backed descriptive statistics proposals",
+  "state": "prepared",
+  "commitMessage": "test: normalize descriptive statistics descriptor proposals",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Author three explicit test-only descriptive statistics proposals and normalize them against the exact retained pending declaration identities.",
+    "value": "Reuse qualified numerical evidence and the existing registry to distinguish approximate, exact and frequency-weighted semantics without implied selection or admission.",
+    "debtChanges": [
+      "Common attribute extraction, explicit production selection and typed schema/binding remain open; the proposed IDs are not admitted."
+    ],
+    "nextAction": "Review the proposal evidence and reconcile the explicit opt-in route when the shared owner delivery becomes available.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "tests/consumers/m13-source-backed-registry/Program.cs",
+    "tests/consumers/m13-source-backed-registry/DescriptiveProposalChecks.cs",
+    "docs/discovery/qualification/m13-descriptive-statistics-proposals-rs629.json",
+    "docs/planning/decisions/m13-descriptive-statistics-proposals-rs629.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs629-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs629-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs629-descriptive-proposals",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--project",
+        "tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj",
+        "--configuration",
+        "Release",
+        "--",
+        "--descriptive-proposals"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
