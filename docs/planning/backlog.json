@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.309",
+  "plan_version": "0.1.310",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12503,13 +12503,21 @@
         "docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json",
         "docs/planning/decisions/m13-semantic-registry-red-contract-rs612.md",
         ".aura/workflow/reports/RS612/attempt-001.json",
-        "docs/planning/decisions/m13-semantic-registry-red-closure-rs613.md"
+        "docs/planning/decisions/m13-semantic-registry-red-closure-rs613.md",
+        ".aura/workflow/reports/RS613/attempt-001.json",
+        "tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj",
+        "tools/dw.tools.math.semantic-registry/SemanticRegistry.cs",
+        "tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj",
+        "tests/consumers/m13-semantic-registry/Program.cs",
+        "docs/planning/decisions/m13-semantic-registry-green-activation-rs614.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation",
         "dotnet run --file docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs -- --observe",
         "dotnet run --file docs/discovery/qualification/VerifyM13SemanticRedContract.cs -- --verify",
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-closure"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-closure",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-green-activation",
+        "dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --verify"
       ],
       "evidence": [],
       "tasks": [
@@ -12525,14 +12533,16 @@
               "id": "M13-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS613/attempt-001.json"
+              ]
             },
             {
               "id": "M13-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -12545,8 +12555,8 @@
           ]
         }
       ],
-      "readiness": "RS611 and RS612 delivered independent legacy RED observations and the source-backed minimum normalized descriptor contract. RS613 targets native RED completion and GREEN readiness; canonical RED closure awaits durable delivery. The registry implementation and independent GREEN validation remain pending; no new API, semantic/runtime admission or publication.",
-      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS611 measured 18 cases: one historical baseline, eight refusals and nine accepted gap witnesses. RS612 reconciled these observations, four historical IDs and separate technical keys/fingerprints, eight visibility observations, 20 source-backed or explicitly unavailable fact dispositions, seven nonselected rows, three pending operations and nine additional independent expectations. GREEN first slice: implement bounded internal build-time Math descriptor normalization in a separate non-packable tooling slice under tools, preserving the frozen historical binding tool and existing MathOperationCapability, quantity, IR and result contracts. Consume exact C02 declaration evidence; do not implement a second CLR reader, neutral protocol or host permission engine. Use explicit declaration identity and opt-in, stable diagnostics, known/not-applicable/unresolved fact states and historical-only/explicit-candidate/documented-only/excluded/pending dispositions; require contained resolved evidence/resources and reject duplicate, ambiguous, contradictory or permission-granting input. Reuse the RS611/RS612 fixtures as independent oracles, then add a synthetic positive explicit candidate and deterministic ordering and containment/link negatives. Retain four historical-only IDs, Encode node/root drift, 2,332 C02 witnesses and zero BrokerReady; no semantic admission from unresolved facts, automatic exposure, typed DTO/schema generation, arbitrary invocation, package publication, sibling writes or production package dependency. C04 owns independent typed schema/binding. Refine the exact implementation and test paths before GREEN execution."
+      "readiness": "RED done; GREEN in progress. RS614 reconciles delivered RS613 and targets the first bounded internal descriptor normalization core and independent consumer controls. The legacy fixture adapter and full RS611/RS612 implementation acceptance remain pending. No new public API, exposure, typed schema, semantic/runtime admission or publication.",
+      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS611 measured 18 cases: one historical baseline, eight refusals and nine accepted gap witnesses. RS612 reconciled these observations, four historical IDs and separate technical keys/fingerprints, eight visibility observations, 20 source-backed or explicitly unavailable fact dispositions, seven nonselected rows, three pending operations and nine additional independent expectations. GREEN first slice: implement bounded internal build-time Math descriptor normalization in a separate non-packable tooling slice under tools, preserving the frozen historical binding tool and existing MathOperationCapability, quantity, IR and result contracts. Consume exact C02 declaration evidence; do not implement a second CLR reader, neutral protocol or host permission engine. Use explicit declaration identity and opt-in, stable diagnostics, known/not-applicable/unresolved fact states and historical-only/explicit-candidate/documented-only/excluded/pending dispositions; require contained resolved evidence/resources and reject duplicate, ambiguous, contradictory or permission-granting input. Reuse the RS611/RS612 fixtures as independent oracles, then add a synthetic positive explicit candidate and deterministic ordering and containment/link negatives. Retain four historical-only IDs, Encode node/root drift, 2,332 C02 witnesses and zero BrokerReady; no semantic admission from unresolved facts, automatic exposure, typed DTO/schema generation, arbitrary invocation, package publication, sibling writes or production package dependency. C04 owns independent typed schema/binding. Refine the exact implementation and test paths before GREEN execution. RS614 first implements the internal immutable normalization core in tools/dw.tools.math.semantic-registry and exercises it in an independent non-packable consumer. This slice covers exact supplied identities, explicit dispositions, required fact states, stable refusals, bounded contained references and deterministic ordering; a synthetic complete internal candidate grants no permission. Historical references are consumed from retained C02/RS612 evidence, not re-read by a new CLR parser. The later legacy adapter must exercise all eighteen retained and nine additional original fixtures against the core; physical link containment must be observed before GREEN closure if the local symbolic-link fixture is unavailable. No public registry surface or generator change."
     },
     {
       "id": "M13-W01-C04",
