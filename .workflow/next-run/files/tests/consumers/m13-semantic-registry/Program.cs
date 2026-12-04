@@ -38,6 +38,12 @@ if (args is ["--legacy"])
     return;
 }
 
+if (args is ["--provenance"])
+{
+    LegacyFixtureChecks.RunProvenance(Directory.GetCurrentDirectory());
+    return;
+}
+
 Need(args is ["--verify"],"Expected --verify.");
 var repo = Directory.GetCurrentDirectory();
 var workspace = Path.Combine(repo,"build","artifacts","m13-rs614-registry-"+Guid.NewGuid().ToString("N"));

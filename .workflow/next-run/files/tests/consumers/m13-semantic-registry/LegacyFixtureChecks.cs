@@ -216,7 +216,163 @@ internal static class LegacyFixtureChecks
         ];
         return new(new(id, S(c, "family"), S(h, "contractVersion"), SelectionMode.ExactDeclaration,
             Disposition.HistoricalOnly, d, d.MemberReference, facts, Strings(h, "evidence"), [S(h, "example")]),
-            S(h, "canonicalSignature"), S(h, "source"), S(c, "precision"), S(c, "limits"), S(c, "evidence"));
+            ReadProvenance(h), S(c, "precision"), S(c, "limits"), S(c, "evidence"));
+    }
+
+    private static HistoricalDescriptorProvenance ReadProvenance(JsonNode h)
+    {
+        var parameters = Rows(h, "parameterNames").Select(x => new HistoricalParameterObservation(
+            S(x, "descriptor"), S(x, "declared"), x["drift"]!.GetValue<bool>(),
+            x["optional"]!.GetValue<bool>(), Optional(x, "descriptorDefault"))).ToImmutableArray();
+        var assertions = Rows(h["semanticFacts"]!, "assertions").Select(x => new HistoricalSourceAssertion(
+            S(x, "name"), ParseFactState(S(x, "state")), Optional(x, "value"), Strings(x, "markers"))).ToImmutableArray();
+        return new(Contract, S(h, "source"), S(h, "canonicalSignature"), S(h, "signatureHex"), parameters, assertions);
+    }
+
+    private static FactState ParseFactState(string value) => value switch
+    {
+        "known" => FactState.Known,
+        "not-applicable" => FactState.NotApplicable,
+        "unresolved" => FactState.Unresolved,
+        _ => throw new InvalidDataException("Unexpected retained fact state.")
+    };
+
+    // Independent consumer checks actual returned rows against the retained
+    // JSON oracle, including values omitted by the nine-category projection.
+    internal static void RunProvenance(string root)
+    {
+        var contract = Read(root, Contract);
+        var bindings = Read(root, Bindings);
+        var candidates = Read(root, Candidates);
+        var historical = Rows(contract, "historical");
+        var authorities = historical.Select(h => Authority(h, candidates)).ToImmutableArray();
+        var dispositions = Rows(contract, "notSelected").ToImmutableDictionary(x => S(x, "member"),
+            x => ParseDisposition(S(x, "fixtureDisposition")), StringComparer.Ordinal);
+
+        RegistryResult Normalize(ImmutableArray<LegacyDescriptorAuthority> supplied) =>
+            LegacyDescriptorAdapter.Normalize(root, bindings, candidates, supplied, dispositions);
+
+        var result = Normalize(authorities);
+        HistoricalBatch(result, authorities, contract);
+        int facts = 0, known = 0, notApplicable = 0, unresolved = 0;
+        int parameters = 0, drifts = 0, optional = 0;
+        foreach (var h in historical)
+        {
+            var id = S(h, "id");
+            var row = result.Rows.Single(r => r.CapabilityId == id);
+            var p = row.HistoricalProvenance ?? throw new InvalidDataException("Missing provenance: " + id);
+            Need(p.AuthorityReference == Contract && p.SourcePath == S(h, "source") &&
+                p.CanonicalSignature == S(h, "canonicalSignature") && p.SignatureHex == S(h, "signatureHex") &&
+                row.Evidence.Contains(Contract, StringComparer.Ordinal) &&
+                row.Evidence.Contains(S(h, "source"), StringComparer.Ordinal) &&
+                Strings(h, "evidence").All(x => row.Evidence.Contains(x, StringComparer.Ordinal)) &&
+                row.Resources.Contains(S(h, "example"), StringComparer.Ordinal), "Retained identity and references: " + id);
+            var sourceParams = Rows(h, "parameterNames");
+            Need(sourceParams.Length == p.Parameters.Length, "Parameter count: " + id);
+            for (var i = 0; i < sourceParams.Length; i++)
+            {
+                var expected = sourceParams[i]; var actual = p.Parameters[i];
+                Need(actual.DescriptorName == S(expected, "descriptor") && actual.DeclaredName == S(expected, "declared") &&
+                    actual.NameDrift == expected["drift"]!.GetValue<bool>() &&
+                    actual.Optional == expected["optional"]!.GetValue<bool>() &&
+                    actual.DescriptorDefault == Optional(expected, "descriptorDefault"), "Parameter observation: " + id);
+                parameters++;
+                if (actual.NameDrift) drifts++;
+                if (actual.Optional) optional++;
+            }
+            var expectedFacts = Rows(h["semanticFacts"]!, "assertions").OrderBy(x => S(x, "name"), StringComparer.Ordinal).ToArray();
+            Need(p.SourceAssertions.Length == expectedFacts.Length, "Source assertion count: " + id);
+            for (var i = 0; i < expectedFacts.Length; i++)
+            {
+                var expected = expectedFacts[i]; var actual = p.SourceAssertions[i];
+                Need(actual.Name == S(expected, "name") && actual.State == ParseFactState(S(expected, "state")) &&
+                    actual.Value == Optional(expected, "value") &&
+                    actual.Markers.SequenceEqual(Strings(expected, "markers"), StringComparer.Ordinal), "Source assertion: " + id);
+                facts++;
+                switch (actual.State)
+                {
+                    case FactState.Known: known++; break;
+                    case FactState.NotApplicable: notApplicable++; break;
+                    case FactState.Unresolved: unresolved++; break;
+                    default: throw new InvalidDataException("Unknown fact state.");
+                }
+            }
+            foreach (var name in new[] { "model", "unit", "domain" })
+            {
+                var actual = row.Facts.Single(x => x.Name == name);
+                Need(actual.State == FactState.Known && actual.Value == S(h["semanticFacts"]!, name), "Normalized scope: " + id);
+            }
+            Need(!row.IsCompleteInternalCandidate && row.Status == RowStatus.HistoricalOnly, "Historical-only boundary.");
+            Console.WriteLine("MATH-RS616-PROVENANCE-ROW|id=" + id + "|assertions=" + p.SourceAssertions.Length +
+                "|parameters=" + p.Parameters.Length + "|historicalOnly=true|PASS");
+        }
+        Need(facts == 20 && known == 14 && notApplicable == 4 && unresolved == 2 &&
+            parameters == 7 && drifts == 1 && optional == 2 &&
+            result.Rows.Where(x => x.Status != RowStatus.HistoricalOnly).All(x => x.HistoricalProvenance is null),
+            "Exact retained provenance roster.");
+        var encode = result.Rows.Single(x => x.CapabilityId == "math.ir.canonical.encode").HistoricalProvenance!;
+        Need(encode.Parameters.Single() is { DescriptorName: "node", DeclaredName: "root", NameDrift: true }, "Encode drift.");
+        var replay = result.Rows.Single(x => x.CapabilityId == "math.replay.try-evaluate");
+        Need(replay.Facts.Single(x => x.Name == "effects").Value == "Optional caller-supplied cache can receive the computed result" &&
+            replay.HistoricalProvenance!.Parameters.Single(x => x.DescriptorName == "cancellationToken").DescriptorDefault == "default",
+            "Replay cache effects and retained default.");
+
+        var first = authorities[0]; var provenance = first.Provenance;
+        var negativeCount = 0;
+        void Reject(string id, HistoricalDescriptorProvenance modified, string reason = "invalid-historical-provenance")
+        {
+            Refused(Normalize(authorities.SetItem(0, first with { Provenance = modified })), reason, id);
+            negativeCount++;
+            Console.WriteLine("MATH-RS616-PROVENANCE-NEGATIVE|id=" + id + "|reason=" + reason + "|PASS");
+        }
+        Reject("signature-fingerprint-conflict", provenance with { CanonicalSignature = provenance.CanonicalSignature + "!" });
+        Reject("invalid-signature-hex", provenance with { SignatureHex = "XYZ" });
+        Reject("parameter-cardinality", provenance with { Parameters = [] });
+        Reject("contradictory-name-drift", provenance with
+        {
+            Parameters = provenance.Parameters.SetItem(0, provenance.Parameters[0] with { NameDrift = !provenance.Parameters[0].NameDrift })
+        });
+        Reject("nonoptional-default", provenance with
+        {
+            Parameters = provenance.Parameters.SetItem(0, provenance.Parameters[0] with { DescriptorDefault = "default" })
+        });
+        Reject("duplicate-source-assertion", provenance with { SourceAssertions = provenance.SourceAssertions.Add(provenance.SourceAssertions[0]) });
+        var knownFact = provenance.SourceAssertions.First(x => x.State == FactState.Known);
+        var knownIndex = provenance.SourceAssertions.IndexOf(knownFact);
+        Reject("known-assertion-without-markers", provenance with
+        {
+            SourceAssertions = provenance.SourceAssertions.SetItem(knownIndex, knownFact with { Markers = [] })
+        });
+        Reject("unresolved-assertion-with-value", provenance with
+        {
+            SourceAssertions = provenance.SourceAssertions.SetItem(knownIndex, knownFact with { State = FactState.Unresolved })
+        });
+        const string missing = "docs/discovery/qualification/__rs616_missing_authority__.json";
+        Need(!File.Exists(Path.Combine(root, missing)) && !Directory.Exists(Path.Combine(root, missing)), "Missing authority fixture.");
+        Reject("dangling-authority-reference", provenance with { AuthorityReference = missing }, "unresolved-evidence-reference");
+        Reject("authority-traversal", provenance with { AuthorityReference = "../outside.json" }, "resource-outside-repository");
+
+        var permuted = authorities.Reverse().Select(x => x with
+        {
+            Provenance = x.Provenance with { SourceAssertions = x.Provenance.SourceAssertions.Reverse().ToImmutableArray() }
+        }).ToImmutableArray();
+        var reordered = Normalize(permuted);
+        Need(reordered.Accepted && JsonSerializer.SerializeToUtf8Bytes(result.Rows)
+            .SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(reordered.Rows)), "Provenance ordering drift.");
+        // The extra provenance is a historical observation, not an override of
+        // a newly unresolved unit/domain declaration.
+        var changed = candidates.DeepClone().AsObject();
+        var target = Rows(changed, "proposed_agent_callable_seed").Single(x => S(x, "capabilityId") == first.Historical.CapabilityId);
+        target["unit"] = "km/h"; target["domain"] = "positive-time";
+        var changedResult = LegacyDescriptorAdapter.Normalize(root, bindings, changed, authorities, dispositions);
+        HistoricalBatch(changedResult, authorities, contract);
+        var changedRow = changedResult.Rows.Single(x => x.CapabilityId == first.Historical.CapabilityId);
+        Need(changedRow.Facts.Count(x => (x.Name is "unit" or "domain") && x.State == FactState.Unresolved && x.Value is null) == 2 &&
+            JsonSerializer.SerializeToUtf8Bytes(changedRow.HistoricalProvenance)
+                .SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(result.Rows.Single(x => x.CapabilityId == first.Historical.CapabilityId).HistoricalProvenance)),
+            "Documentary provenance must not override unresolved facts.");
+        Need(negativeCount == 10, "Exact negative roster.");
+        Console.WriteLine("MATH-RS616-PROVENANCE|historical=4|sourceAssertions=20|known=14|notApplicable=4|unresolved=2|parameters=7|nameDrifts=1|optional=2|negative=10|ordering=deterministic|unresolvedPreserved=true|runtimeAdmission=false|publication=false|PASS");
     }
 
     private static void HistoricalBatch(RegistryResult result, ImmutableArray<LegacyDescriptorAuthority> authorities, JsonObject contract)
@@ -230,7 +386,8 @@ internal static class LegacyFixtureChecks
             Need(row.Status == RowStatus.HistoricalOnly && !row.IsCompleteInternalCandidate &&
                 row.Declaration is { } d && h.Declaration is { } original &&
                 d.CanonicalKey == original.CanonicalKey && d.LegacyFingerprint == original.LegacyFingerprint &&
-                d.ParameterTypes.SequenceEqual(original.ParameterTypes, StringComparer.Ordinal), "Historical identity drift.");
+                d.ParameterTypes.SequenceEqual(original.ParameterTypes, StringComparer.Ordinal) &&
+                row.HistoricalProvenance is not null, "Historical identity and retained provenance drift.");
         }
         foreach (var n in Rows(contract, "notSelected"))
         {

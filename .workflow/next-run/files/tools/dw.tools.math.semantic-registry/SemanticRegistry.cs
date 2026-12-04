@@ -28,11 +28,26 @@ internal sealed record DescriptorRequest(
     ImmutableArray<SemanticFact> Facts, ImmutableArray<string> Evidence,
     ImmutableArray<string> Resources, bool RequestsAuthorization = false, bool RequestsBrokerReady = false);
 
+// Retained documentary evidence is distinct from normalized semantic facts.
+// It describes the historical authority, never the truth of a new claim.
+internal sealed record HistoricalParameterObservation(
+    string DescriptorName, string DeclaredName, bool NameDrift, bool Optional, string? DescriptorDefault);
+
+internal sealed record HistoricalSourceAssertion(
+    string Name, FactState State, string? Value, ImmutableArray<string> Markers);
+
+internal sealed record HistoricalDescriptorProvenance(
+    string AuthorityReference, string SourcePath, string CanonicalSignature, string SignatureHex,
+    ImmutableArray<HistoricalParameterObservation> Parameters,
+    ImmutableArray<HistoricalSourceAssertion> SourceAssertions);
+
 internal sealed record RegistryRow(
     string? CapabilityId, string? Family, string? ContractVersion, Disposition Disposition,
     RowStatus Status, string Reason, DeclarationShape? Declaration, string MemberReference,
     ImmutableArray<SemanticFact> Facts, ImmutableArray<string> Evidence, ImmutableArray<string> Resources)
 {
+    public HistoricalDescriptorProvenance? HistoricalProvenance { get; init; }
+
     internal bool IsCompleteInternalCandidate => Status == RowStatus.CompleteInternalCandidate;
     internal bool IsExposed => false;
     internal bool IsRuntimeAuthorized => false;
