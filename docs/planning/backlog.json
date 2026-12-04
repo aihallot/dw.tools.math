@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.310",
+  "plan_version": "0.1.311",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12509,7 +12509,15 @@
         "tools/dw.tools.math.semantic-registry/SemanticRegistry.cs",
         "tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj",
         "tests/consumers/m13-semantic-registry/Program.cs",
-        "docs/planning/decisions/m13-semantic-registry-green-activation-rs614.md"
+        "docs/planning/decisions/m13-semantic-registry-green-activation-rs614.md",
+        ".aura/workflow/reports/RS614/attempt-001.json",
+        ".aura/workflow/reports/RS615/attempt-001.json",
+        ".aura/workflow/reports/RS616/attempt-001.json",
+        "tools/dw.tools.math.semantic-registry/LegacyDescriptorAdapter.cs",
+        "tests/consumers/m13-semantic-registry/LegacyFixtureChecks.cs",
+        "docs/planning/decisions/m13-semantic-registry-green-legacy-adapter-rs615.md",
+        "docs/planning/decisions/m13-semantic-registry-green-provenance-rs616.md",
+        "docs/planning/decisions/m13-semantic-registry-green-closure-rs617.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation",
@@ -12517,7 +12525,10 @@
         "dotnet run --file docs/discovery/qualification/VerifyM13SemanticRedContract.cs -- --verify",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-closure",
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-green-activation",
-        "dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --verify"
+        "dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --verify",
+        "dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --legacy",
+        "dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --provenance",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-green-closure"
       ],
       "evidence": [],
       "tasks": [
@@ -12555,8 +12566,8 @@
           ]
         }
       ],
-      "readiness": "RED done; GREEN in progress. RS614 reconciles delivered RS613 and targets the first bounded internal descriptor normalization core and independent consumer controls. The legacy fixture adapter and full RS611/RS612 implementation acceptance remain pending. No new public API, exposure, typed schema, semantic/runtime admission or publication.",
-      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS611 measured 18 cases: one historical baseline, eight refusals and nine accepted gap witnesses. RS612 reconciled these observations, four historical IDs and separate technical keys/fingerprints, eight visibility observations, 20 source-backed or explicitly unavailable fact dispositions, seven nonselected rows, three pending operations and nine additional independent expectations. GREEN first slice: implement bounded internal build-time Math descriptor normalization in a separate non-packable tooling slice under tools, preserving the frozen historical binding tool and existing MathOperationCapability, quantity, IR and result contracts. Consume exact C02 declaration evidence; do not implement a second CLR reader, neutral protocol or host permission engine. Use explicit declaration identity and opt-in, stable diagnostics, known/not-applicable/unresolved fact states and historical-only/explicit-candidate/documented-only/excluded/pending dispositions; require contained resolved evidence/resources and reject duplicate, ambiguous, contradictory or permission-granting input. Reuse the RS611/RS612 fixtures as independent oracles, then add a synthetic positive explicit candidate and deterministic ordering and containment/link negatives. Retain four historical-only IDs, Encode node/root drift, 2,332 C02 witnesses and zero BrokerReady; no semantic admission from unresolved facts, automatic exposure, typed DTO/schema generation, arbitrary invocation, package publication, sibling writes or production package dependency. C04 owns independent typed schema/binding. Refine the exact implementation and test paths before GREEN execution. RS614 first implements the internal immutable normalization core in tools/dw.tools.math.semantic-registry and exercises it in an independent non-packable consumer. This slice covers exact supplied identities, explicit dispositions, required fact states, stable refusals, bounded contained references and deterministic ordering; a synthetic complete internal candidate grants no permission. Historical references are consumed from retained C02/RS612 evidence, not re-read by a new CLR parser. The later legacy adapter must exercise all eighteen retained and nine additional original fixtures against the core; physical link containment must be observed before GREEN closure if the local symbolic-link fixture is unavailable. No public registry surface or generator change."
+      "readiness": "RED done; RS614\u2013RS616 delivered the bounded internal semantic normalization core, original RED fixture adaptation and retained documentary provenance. RS617 targets native GREEN completion and VERIFY readiness; canonical GREEN closure awaits durable delivery. Independent final acceptance remains pending; no public capability, generated schema, runtime binding or publication.",
+      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS614\u2013RS616 qualify the bounded non-packable Math tool and consumer: 31 core controls including physical link refusal, all 18 original legacy and nine additional independent RED cases, four historical-only identities, seven nonselected and three pending rows, 20 retained source assertions (14 known, four not applicable, two unresolved), seven parameter observations, one distinct Encode node/root drift, two optional parameters and ten additional provenance negatives. The latest three focused validations succeeded with unchanged original expectations and deterministic ordering. The bounded implementation consumes independently supplied exact declaration evidence, explicitly selected historical descriptors and source-backed facts; it is not an attribute scanner, an exhaustive normalized registry of all public Math methods, a shared protocol replacement or a new scientific truth/permission authority. Do not equate complete synthetic internal descriptors with admitted capabilities. Common-attribute integration and additional capability declarations remain deferred pending qualified shared contracts and explicit selection, not silently claimed as delivered. VERIFY must independently recheck the actual tool and consumer, exact retained receipt lineage, source and binary/project identity boundaries, immutable historical Discovery contract, all original positive/negative controls and provenance/non-escalation. Preserve every C02 unsupported witness, four historical-only IDs, zero BrokerReady, no production dependency, new public API, typed DTO/schema, runtime binding, arbitrary invocation, package publication or sibling mutation. C04 owns independent typed schema/binding. Any unsupported acceptance item must be explicitly classified before C03 closure."
     },
     {
       "id": "M13-W01-C04",
