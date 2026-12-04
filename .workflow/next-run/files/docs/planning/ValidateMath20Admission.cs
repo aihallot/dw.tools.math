@@ -62,6 +62,88 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
 
 
 
+
+if (args is ["--m13-api-inventory-closure"])
+{
+    const string pin609="f28e353937a8f5c275ac32ef68ec8868410c63a1";
+    const string receiptPath609=".aura/workflow/reports/RS608/attempt-001.json";
+    var receipt609=Read(receiptPath609);
+    Exact(AtBaseline(pin609,receiptPath609),receipt609,"Unchanged RS608 receipt.");
+    Need(S(receipt609,"runId")=="RS608"&&S(receipt609,"outcome")=="succeeded"&&(int?)receipt609["attempt"]==1&&
+        S(receipt609["executor"]!,"toolVersion")=="0.1.82"&&(bool?)receipt609["priorInvocationFailures"]!["firstPassSucceeded"]==true&&
+        (int?)receipt609["priorInvocationFailures"]!["count"]==0&&Objects(receipt609,"boundaryViolations").Count()==0,"Exact verification receipt.");
+    var moves609=Objects(receipt609["progress"]!,"transitions").ToArray();
+    Need(moves609.Length==1&&S(moves609[0],"id")=="M13-W01-C02-T1-V"&&S(moves609[0],"beforeState")=="ready"&&
+        S(moves609[0],"afterState")=="in-progress"&&(bool?)moves609[0]["completed"]==false,"RS608 activation.");
+    var structural609=Objects(receipt609["preparationValidationEvidence"]!,"validations").ToArray();
+    Need(structural609.Length==13&&structural609.Count(x=>S(x,"classification")=="structural")==11&&
+        structural609.Count(x=>S(x,"id")=="math-rs608-frozen-discovery-authority"&&S(x,"classification")=="structural")==1,
+        "Structural and focused validation roster.");
+    var focused609=Objects(receipt609,"validations").ToArray();
+    Need(focused609.Length==2&&focused609.All(x=>(int?)x["ExitCode"]==0),"Two successful focused validations.");
+    string[] Output609(JsonNode r,string id)=>S(Objects(r,"validations").Single(x=>S(x,"Id")==id),"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
+    var current609=Output609(receipt609,"math-rs608-independent-current-projection");
+    var binding609=Output609(receipt609,"math-rs608-selected-binding-impact");
+    Need(current609.Count(x=>x=="MATH-RS606-CURRENT-PROJECTION-VERIFICATION|assemblies=13|policies=2|inventoriesExact=26|previousAccountingParity=26|physicalIdentitiesDifferent=26|rowsPerPolicy=20405|gapWitnesses=2332|gapGroups=18|semanticPolicies=5|sourceInputs=304|bytes=28023409|sha256=79524580db006fb9069438d8db28b0813f7a7744e2e1e365c2911339cd3c8fd3|provenance=exact|missing=refused|duplicate=refused|order=refused|digestDrift=refused|inventoryOmission=refused|semanticEscalation=refused|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS")==1&&
+        new[]{"MATH-RS606-SEMANTIC-RESTRICTION|category=accessor-compatibility|reason=accessor-type-encoding-not-qualified|perPolicy=537|semanticUseAuthorized=false|PASS","MATH-RS606-SEMANTIC-RESTRICTION|category=nullable-member|reason=nullable-generic-value-type-shape|perPolicy=104|semanticUseAuthorized=false|PASS","MATH-RS606-SEMANTIC-RESTRICTION|category=nullable-slot|reason=nullable-generic-value-type-shape|perPolicy=378|semanticUseAuthorized=false|PASS","MATH-RS606-SEMANTIC-RESTRICTION|category=nullable-slot-no-source|reason=nullable-source-absent|perPolicy=20|semanticUseAuthorized=false|PASS","MATH-RS606-SEMANTIC-RESTRICTION|category=physical-attribute|reason=attribute-owner-unsupported|perPolicy=127|semanticUseAuthorized=false|PASS"}.All(m=>current609.Count(x=>x==m)==1)&&
+        current609.Count(x=>x.StartsWith("MATH-RS606-SEMANTIC-RESTRICTION|",StringComparison.Ordinal))==5,"Current independent acceptance and restrictions.");
+    Need(binding609.Count(x=>x=="MATH-RS599-SELECTED-IMPACT|capabilities=4|policies=2|bindings=8|nameDrifts=2|wrongShape=refused|duplicate=refused|directGapWitnesses=0|immediateDtoRootGapWitnesses=18|examinedAssemblyGapWitnesses=96|allGapWitnesses=2332|reportSha256=b4d2c37c60e922ee372ab99821b8888459260ef18aff0f8744b958f23d5605ff|workspace=build/artifacts/m13-rs599-binding-impact-b539c382bbea|transitiveDtoGraphQualified=false|runtimeBindingQualified=false|completeInventory=false|publication=false|PASS")==1,"Selected binding impact.");
+    var previous609=Read(".aura/workflow/reports/RS599/attempt-001.json");
+    var oldBinding609=Output609(previous609,"math-rs599-selected-binding-impact").Where(x=>x.StartsWith("MATH-RS599-BINDING|",StringComparison.Ordinal)).ToArray();
+    var rows609=binding609.Where(x=>x.StartsWith("MATH-RS599-BINDING|",StringComparison.Ordinal)).ToArray();
+    Need(rows609.Length==8&&rows609.SequenceEqual(oldBinding609,StringComparer.Ordinal),"Eight unchanged selected binding rows.");
+    var frontier609=Read("docs/engineering/m13-metadata-green-frontier-rs600.json");
+    var green609=Read("docs/engineering/m13-metadata-green-qualified-rs607.json");
+    Exact(frontier609["producer"],green609["provider"],"Exact owner provider.");
+    Exact(frontier609["gapReview"]!["semanticPolicies"],green609["semanticPolicies"],"Five explicit semantic restrictions.");
+    var limits609=green609["limits"]!;
+    Need((int?)limits609["gapWitnesses"]==2332&&(int?)limits609["gapGroups"]==18&&(int?)limits609["brokerReady"]==0&&
+        new[]{"completeInventory","semanticUseAuthorized","runtimeAdmission","downstreamDiscoveryAdmitted","publication"}.All(x=>(bool?)limits609[x]==false),"No escalation.");
+    foreach(var path609 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/agent-surface-candidates.json","src/projects/dw.tools.math.composition/MathCapabilityCatalog.cs","docs/engineering/m13-metadata-green-frontier-rs600.json","docs/engineering/m13-metadata-green-qualified-rs607.json","docs/engineering/m13-metadata-red-frontier-rs593.json"})
+        Need(AtBaselineText(pin609,path609).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path609).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved authority "+path609);
+    foreach(var path609 in new[]{"docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json","docs/engineering/m12-evaluated-project-evidence-rs439.json","docs/engineering/m12-pinned-assembly-evidence-rs440.json","docs/engineering/m12-bounded-declaration-evidence-rs441.json","docs/engineering/m12-inventory-frontier-rs443.json"})
+        Need(AtBaselineText("2cbd12d09ec2c3c0f8c540b884662f2ac560b83d",path609).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path609).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved M12 authority "+path609);
+    var b609=AtBaseline(pin609,"docs/planning/backlog.json");
+    Need(S(b609,"plan_version")=="0.1.306","Canonical baseline.");
+    var c2609=Canonical(b609).Single(x=>S(x,"id")=="M13-W01-C02");
+    var c3609=Canonical(b609).Single(x=>S(x,"id")=="M13-W01-C03");
+    var v609=Canonical(b609).Single(x=>S(x,"id")=="M13-W01-C02-T1-V");
+    Need(S(c2609,"status")=="in_progress"&&S(c3609,"status")=="planned"&&S(v609,"status")=="in_progress"&&Objects(v609,"evidence").Count()==0,"Canonical lifecycle baseline.");
+    foreach(var a609 in new[]{"docs/planning/decisions/m13-api-inventory-closure-rs609.md",".aura/workflow/reports/RS608/attempt-001.json"})
+    {
+        Need(File.Exists(a609)&&!Objects(c2609,"files").Any(x=>x.GetValue<string>()==a609),"New C02 evidence.");
+        c2609["files"]!.AsArray().Add(JsonValue.Create(a609));
+    }
+    foreach(var a609 in new[]{"docs/planning/decisions/m13-api-inventory-closure-rs609.md"})
+    {
+        Need(File.Exists(a609)&&!Objects(c3609,"files").Any(x=>x.GetValue<string>()==a609),"New C03 authority.");
+        c3609["files"]!.AsArray().Add(JsonValue.Create(a609));
+    }
+    Need(!Objects(c2609,"commands").Any(x=>x.GetValue<string>()=="dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-closure"),"New command.");
+    c2609["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-closure"));
+    c2609["readiness"]="RS608 durably passed final independent C02 classification verification, preserving the four historical bindings, all 2,332 explicit gap/no-source witnesses and five restrictions. RS609 targets native VERIFY, task and C02 closure with C03 RED readiness. Canonical C02 closure awaits durable delivery. Full semantic completeness, new capability exposure and runtime admission remain false.";
+    c2609["refinement"]="Retain the qualified exact shared metadata-only reader and Math build-time bounded projection on the selected 13 assemblies and both fixture scopes. The independent classification acceptance includes every selected declaration and ledger row, exact source/package/dependency/binary provenance, deterministic ordering, negative and drift controls, explicit unsupported facts and preserved historical evidence. IsComplete=false, semanticUseAuthorized=false and runtimeAdmission=false; 2,332 gap/no-source witnesses remain explicit, with no inferred setter compatibility, nullability, attribute semantics, DTO reconstruction or runtime override binding. Preserve four historical IDs/fingerprints and Encode node/root drift; C03 owns explicit opt-in semantic registry, C04 owns independent typed schema/binding. Further generic provider gaps belong to the shared owner. No competing parser, production dependency, sibling writes or publication.";
+    c3609["readiness"]="C03 remains canonically planned until durable C02 closure is reconciled. Native C03/task/RED readiness targets a reuse-first observation of existing semantic authorities and an independent negative contract for explicit opt-in registry classification; no new exposure or runtime permission.";
+    c3609["refinement"]="First RED slice: inspect MathCapabilityCatalog and its operation descriptor types, the existing M8 candidate classification seed, selected CLR bindings, manifest generator, frozen protocol/schema and retained neutral Discovery owner contracts before selecting any new attributes. Map existing fields, stable IDs, units/domains, numerical assumptions, precision, effects, budgets, refusal/cancellation, versions, evidence and resource references to the C03 obligations; distinguish reusable owner contracts from Math-owned semantic gaps. Establish independent positive and negative descriptor fixtures for duplicate/conflicting IDs, ambiguous overloads, missing required facts, dangling resources, documented-only/excluded/pending dispositions and permission escalation. Use the qualified C02 inventory only as declaration evidence, never automatic capability admission. Preserve the four historical IDs/fingerprints and their historical-only admission; no generated schemas, arbitrary invocation or BrokerReady in C03. Refine exact source/test paths and local command before RED execution; no sibling mutation, production dependency or publication.";
+    b609["plan_version"]="0.1.307";
+    Exact(b609,Read("docs/planning/backlog.json"),"Canonical evidence/refinement delta only; original acceptance preserved.");
+    var p609=AtBaseline(pin609,".aura/workflow/plan/project.json");
+    var n609=Objects(p609,"milestones").SelectMany(Walk).ToDictionary(x=>S(x,"id"),StringComparer.Ordinal);
+    foreach(var id609 in new[]{"M13-W01-C02-T1-V","M13-W01-C02-T1","M13-W01-C02"})
+    {
+        Need(S(n609[id609],"state")=="in-progress","Native closure baseline "+id609);
+        n609[id609]["state"]="done";
+    }
+    foreach(var id609 in new[]{"M13-W01-C03","M13-W01-C03-T1","M13-W01-C03-T1-R"})
+    {
+        Need(S(n609[id609],"state")=="not-ready","Native C03 baseline "+id609);
+        n609[id609]["state"]="ready";
+    }
+    Exact(p609,Read(".aura/workflow/plan/project.json"),"Only C02 completion and C03 RED readiness.");
+    Console.WriteLine("MATH-RS609-C02-CLOSURE|classification=qualified|observations=26|gapWitnesses=2332|semanticPolicies=5|historicalBindings=4|nativeC02=done|nativeC03Red=ready|canonicalC02=in_progress|fullInventory=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-inventory-verification-activation"])
 {
     const string pin608="82041cb1e30fc14ef9f3db94118648359d7fe656";
