@@ -59,6 +59,50 @@ static IEnumerable<JsonNode> Walk(JsonNode n)
                 foreach(var d in Walk(x!)) yield return d;
 }
 
+
+if (args is ["--m13-api-inventory-green-activation"])
+{
+    const string pin601="ffd25b84d1d917c8648fc7a6846797d3628f8a84";
+    var receipt601=Read(".aura/workflow/reports/RS600/attempt-001.json");
+    Need(S(receipt601,"runId")=="RS600" && S(receipt601,"outcome")=="succeeded" &&
+        (int?)receipt601["attempt"]==1 && S(receipt601["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)receipt601["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        Objects(receipt601,"boundaryViolations").Count()==0,"RS600 exact successful receipt.");
+    var moves601=Objects(receipt601["progress"]!,"transitions").ToArray();
+    Need(moves601.Length==1 && S(moves601[0],"id")=="M13-W01-C02-T1-G" &&
+        S(moves601[0],"beforeState")=="not-ready" && S(moves601[0],"afterState")=="ready","RS600 readiness transition.");
+    var b601=AtBaseline(pin601,"docs/planning/backlog.json");
+    Need(S(b601,"plan_version")=="0.1.303","RS601 canonical baseline.");
+    var c601=Canonical(b601).Single(x=>S(x,"id")=="M13-W01-C02");
+    var g601=Canonical(b601).Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    Need(S(g601,"status")=="planned" && Objects(g601,"evidence").Count()==0,"GREEN baseline.");
+    g601["status"]="in_progress";
+    foreach(var a601 in new[]{"docs/engineering/M13BuildTimeInventoryProjection.cs","docs/planning/decisions/m13-api-inventory-projection-rs601.md",".aura/workflow/reports/RS600/attempt-001.json"})
+    {
+        Need(File.Exists(a601) && !Objects(c601,"files").Any(x=>x.GetValue<string>()==a601),"New evidence.");
+        c601["files"]!.AsArray().Add(JsonValue.Create(a601));
+    }
+    foreach(var cmd601 in new[]{"dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-activation","dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-green-projection"})
+    {
+        Need(!Objects(c601,"commands").Any(x=>x.GetValue<string>()==cmd601),"New command.");
+        c601["commands"]!.AsArray().Add(JsonValue.Create(cmd601));
+    }
+    c601["readiness"]="RS600 durably readied native GREEN; RS601 reconciles canonical lifecycle and activates native GREEN. First bounded reusable projection and negative controls await the focused RS601 result; VERIFY remains not-ready and no semantic or runtime admission is implied.";
+    c601["refinement"]="Preserve full C02 acceptance and RS438–RS443/RS590–RS600 evidence. Reuse the exact shared provider and independent RS596–RS599 witnesses; start with the typed Math build-time projection of the retained 13 assemblies under both visibility policies. Preserve the full accounting inventory, exact source/package/assembly/dependency identity, explicit unsupported facts and scoped keys; refuse missing, duplicate, contradictory and hard-refused inputs, and prove deterministic aggregate bytes. Semantic use is false globally until the relevant qualification. Later GREEN work must reconcile the full projection independently, qualify current roster/fixtures and review downstream eligibility without a competing parser, production dependency, sibling writes or package publication.";
+    b601["plan_version"]="0.1.304";
+    Exact(b601,Read("docs/planning/backlog.json"),"Only canonical GREEN activation and bounded evidence delta.");
+    var p601=AtBaseline(pin601,".aura/workflow/plan/project.json");
+    var n601=Objects(p601,"milestones").SelectMany(Walk).ToArray();
+    var gn601=n601.Single(x=>S(x,"id")=="M13-W01-C02-T1-G");
+    Need(S(gn601,"state")=="ready" && S(n601.Single(x=>S(x,"id")=="M13-W01-C02-T1-V"),"state")=="not-ready","Native readiness.");
+    gn601["state"]="in-progress";
+    Exact(p601,Read(".aura/workflow/plan/project.json"),"Only native GREEN activation.");
+    foreach(var path601 in new[]{"docs/discovery/qualification/m8-discovery-manifest.json",".agents/skills/dw-tools-math/references/manifest.json","docs/discovery/qualification/m8-selected-clr-bindings.json","docs/discovery/agent-surface-candidates.json","docs/engineering/m13-metadata-green-frontier-rs600.json"})
+        Need(AtBaselineText(pin601,path601).Replace("\r\n","\n",StringComparison.Ordinal)==File.ReadAllText(path601).Replace("\r\n","\n",StringComparison.Ordinal),"Preserved authority "+path601);
+    Console.WriteLine("MATH-RS601-GREEN-ACTIVATION|nativeGreen=in-progress|canonicalGreen=in_progress|verify=not-ready|fullInventory=false|publication=false|PASS");
+    return;
+}
+
 if (args is ["--m13-api-introspection-green-readiness"])
 {
     const string pin600="f1236d610630136dfebe06ddde0e4e1b36cc8426";

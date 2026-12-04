@@ -7,12 +7,13 @@ using System.Xml.Linq;
 
 var deliveredAccounting = args is ["--m13-delivered-accounting"];
 var deliveredSignatures = args is ["--m13-delivered-signatures"];
-var deliveredMath = args is ["--m13-delivered-math"];
+var greenProjection = args is ["--m13-green-projection"];
+var deliveredMath = greenProjection || args is ["--m13-delivered-math"];
 var delivered = deliveredAccounting || deliveredSignatures || deliveredMath;
 var signatures = deliveredSignatures || args is ["--m13-signature-provider"];
 var extended = deliveredAccounting || args is ["--m13-extended-provider"];
 var current = deliveredMath || signatures || extended || args is ["--m13-current-provider"];
-if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math.");
+if (!current && args is not ["--check"]) throw new ArgumentException("Expected --check, --m13-current-provider, --m13-extended-provider, --m13-signature-provider, --m13-delivered-accounting --m13-delivered-signatures or --m13-delivered-math or --m13-green-projection.");
 const string id = "dw.tools.nuget";
 var version = delivered ? "20260.20261203.1001" : current ? "20260.20261202.1001" : "20260.20261026.1010";
 var archiveSha = delivered ? "fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7" : current ? "a42c1f654bb34c4a1978312a1fd746120668c3e1f8be722d09bec3d86d52d2b6" : "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf";
@@ -120,7 +121,10 @@ new XDocument(new XElement("Project", new XAttribute("Sdk", "Microsoft.NET.Sdk")
     new XElement("PropertyGroup", new XElement("OutputType", "Exe"), new XElement("IsPackable", "false")),
     new XElement("ItemGroup", new XElement("PackageReference", new XAttribute("Include", id), new XAttribute("Version", "[" + version + "]"))))).Save(consumerProject);
 if (deliveredMath)
+{
     File.Copy("docs/engineering/fixtures/M13RetainedMathAccountingConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
+    File.Copy("docs/engineering/M13BuildTimeInventoryProjection.cs", Path.Combine(consumerDir, "M13BuildTimeInventoryProjection.cs"));
+}
 else
     File.Copy(signatures ? "docs/engineering/fixtures/M13MetadataSignatureConsumer.cs" : extended ? "docs/engineering/fixtures/M13MetadataAccountingConsumer.cs" : "docs/engineering/fixtures/M12MetadataProviderConsumer.cs", Path.Combine(consumerDir, "Program.cs"));
 if (delivered)
@@ -197,7 +201,7 @@ BoundedRun(consumerDir, "build", consumerProject, "-c", "Release", "--no-restore
 var targetDll = Path.Combine(root, "out", "bin", "forwardtarget", "Release", "net11.0", "forwardtarget.dll");
 if (signatures) Need(File.Exists(targetDll), "Forward target assembly absent.");
 var result = deliveredMath
-    ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", repo, dllSha, Path.Combine(root,"observation"))
+    ? Run(consumerDir, root, ["run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", repo, dllSha, Path.Combine(root,"observation"), .. (greenProjection ? new[]{"--project-inventory"} : Array.Empty<string>())])
     : signatures
     ? Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha, targetDll)
     : Run(consumerDir, root, "run", "--project", consumerProject, "-c", "Release", "--no-build", "--no-restore", "--", fixtureDll, dllSha);
@@ -238,6 +242,14 @@ else
     if (current)
         Need(result.Contains("MATH-RS438-PROVIDER-GAPS|eventDeclaration=not-represented|eventAccessors=2|genericConstraints=not-exposed-by-reviewed-contract|protectedMembers=excluded|forwarders=not-tested|completeInventory=false", StringComparison.Ordinal),
             "Current provider disposition differs from the retained oracle; review rather than silently relabeling.");
+}
+if (greenProjection)
+{
+    Need(result.Contains("MATH-RS601-PROJECTION-CONTROLS|missing=refused|duplicate=refused|scopeDrift=refused|completeness=refused|rows=refused|declarations=refused|malformed=refused|reverseOrder=identical|PASS",StringComparison.Ordinal) &&
+        result.Contains("MATH-RS601-PROJECTION|assemblies=13|observations=26|",StringComparison.Ordinal) &&
+        result.Contains("|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS",StringComparison.Ordinal), "Projection evidence missing.");
+    var projection=Path.Combine(root,"observation","math-inventory-projection.json");
+    Need(File.Exists(projection) && result.Contains("|sha256="+Hash(projection)+"|isComplete=false",StringComparison.Ordinal),"Projection output identity differs.");
 }
 if (delivered && !deliveredMath)
 {
