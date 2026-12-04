@@ -1,0 +1,9 @@
+# M13 C03 — VERIFY activation and independent current registry verification (RS618)
+
+RS617 was durably delivered at `90ff0ee618969955651163c63621b3a5394aba97`: attempt 001, first-pass success, twelve structural validations, zero boundary violations, native GREEN done and VERIFY ready. RS618 reconciles canonical GREEN completion and activates VERIFY.
+
+The implementation and consumer are pinned to the six existing source/project files. The 301 production, production-test and configuration paths are unchanged from the C02 closure commit. The independent current verifier rebuilds the exact non-packable tooling pair twice into ignored build artifacts, checks the actual tool PE type-visibility boundary and assembly references using BCL metadata primitives, checks the consumer dependency closure, and runs all three existing independent fixture suites directly from each fresh compiled consumer. Complete case marker sequences must agree with the immutable RS616 successful focused receipt (31 core controls, 27 original cases and ten provenance negatives plus retained evidence markers). Binary hashes are observed per fresh build; this is not a new binary reproducibility claim. Historical frozen authority and RED oracle checks remain mandatory.
+
+No new production code, competing metadata parser, provider invocation, runtime authorization, generated schema, publication or sibling mutation. This verification is bounded to the actual known tooling pair and the previously qualified historical authority; source and build checks do not imply an exhaustive semantic registry. Common-attribute extraction and broader explicit selection remain unqualified. Before any C03 closure, VERIFY must explicitly assess and record the disposition of those outstanding requirements; do not infer acceptance by simply moving the plan.
+
+Local independent verifier: `dotnet run --file docs/discovery/qualification/VerifyM13CurrentSemanticRegistry.cs -- --verify`.
