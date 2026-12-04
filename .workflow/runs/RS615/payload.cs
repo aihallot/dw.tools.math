@@ -1,0 +1,18 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS614",1,"feat: activate semantic registry GREEN and normalize internal descriptors","0.1.82",priorInvocationFailureCount:1,preparationFailureCount:1,allocatedAttemptFailureCount:0,firstPassSucceeded:false);
+p.ProjectPlan.RequireNodeState("M13-W01-C02","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C03","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-R","done");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-G","in-progress");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","not-ready");
+p.ProjectPlan.RequireNodeState("M13-W01-C04","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.310"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tools/dw.tools.math.semantic-registry/LegacyDescriptorAdapter.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/consumers/m13-semantic-registry/LegacyFixtureChecks.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("tests/consumers/m13-semantic-registry/Program.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m13-semantic-registry-green-legacy-adapter-rs615.md"));
+return p.Complete();
