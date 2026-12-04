@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.308",
+  "plan_version": "0.1.309",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12494,10 +12494,22 @@
       ],
       "files": [
         "docs/planning/decisions/m13-api-inventory-closure-rs609.md",
-        "docs/planning/decisions/m13-semantic-registry-red-activation-rs610.md"
+        "docs/planning/decisions/m13-semantic-registry-red-activation-rs610.md",
+        "docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs",
+        "docs/discovery/qualification/m13-semantic-registry-red-fixtures-rs611.json",
+        "docs/planning/decisions/m13-semantic-registry-red-fixtures-rs611.md",
+        ".aura/workflow/reports/RS611/attempt-001.json",
+        "docs/discovery/qualification/VerifyM13SemanticRedContract.cs",
+        "docs/discovery/qualification/m13-semantic-registry-red-contract-rs612.json",
+        "docs/planning/decisions/m13-semantic-registry-red-contract-rs612.md",
+        ".aura/workflow/reports/RS612/attempt-001.json",
+        "docs/planning/decisions/m13-semantic-registry-red-closure-rs613.md"
       ],
       "commands": [
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation",
+        "dotnet run --file docs/discovery/qualification/ObserveM13SemanticRegistryRed.cs -- --observe",
+        "dotnet run --file docs/discovery/qualification/VerifyM13SemanticRedContract.cs -- --verify",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-closure"
       ],
       "evidence": [],
       "tasks": [
@@ -12533,8 +12545,8 @@
           ]
         }
       ],
-      "readiness": "RS610 activates native and canonical C03 RED with a source-pinned initial authority map. Independent descriptor fixtures and negative controls remain pending; no GREEN, new capability exposure, schema generation or runtime permission.",
-      "refinement": "First RED slice: inspect MathCapabilityCatalog and its operation descriptor types, the existing M8 candidate classification seed, selected CLR bindings, manifest generator, frozen protocol/schema and retained neutral Discovery owner contracts before selecting any new attributes. Map existing fields, stable IDs, units/domains, numerical assumptions, precision, effects, budgets, refusal/cancellation, versions, evidence and resource references to the C03 obligations; distinguish reusable owner contracts from Math-owned semantic gaps. Establish independent positive and negative descriptor fixtures for duplicate/conflicting IDs, ambiguous overloads, missing required facts, dangling resources, documented-only/excluded/pending dispositions and permission escalation. Use the qualified C02 inventory only as declaration evidence, never automatic capability admission. Preserve the four historical IDs/fingerprints and their historical-only admission; no generated schemas, arbitrary invocation or BrokerReady in C03. Refine exact source/test paths and local command before RED execution; no sibling mutation, production dependency or publication. RS610 locates and pins existing composition descriptors, historical candidates, bindings, manifest, generator, frozen protocol and retained owner evidence. Next establish independent descriptor fixtures and observe missing Math-owned facts before selecting an additive implementation."
+      "readiness": "RS611 and RS612 delivered independent legacy RED observations and the source-backed minimum normalized descriptor contract. RS613 targets native RED completion and GREEN readiness; canonical RED closure awaits durable delivery. The registry implementation and independent GREEN validation remain pending; no new API, semantic/runtime admission or publication.",
+      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS611 measured 18 cases: one historical baseline, eight refusals and nine accepted gap witnesses. RS612 reconciled these observations, four historical IDs and separate technical keys/fingerprints, eight visibility observations, 20 source-backed or explicitly unavailable fact dispositions, seven nonselected rows, three pending operations and nine additional independent expectations. GREEN first slice: implement bounded internal build-time Math descriptor normalization in a separate non-packable tooling slice under tools, preserving the frozen historical binding tool and existing MathOperationCapability, quantity, IR and result contracts. Consume exact C02 declaration evidence; do not implement a second CLR reader, neutral protocol or host permission engine. Use explicit declaration identity and opt-in, stable diagnostics, known/not-applicable/unresolved fact states and historical-only/explicit-candidate/documented-only/excluded/pending dispositions; require contained resolved evidence/resources and reject duplicate, ambiguous, contradictory or permission-granting input. Reuse the RS611/RS612 fixtures as independent oracles, then add a synthetic positive explicit candidate and deterministic ordering and containment/link negatives. Retain four historical-only IDs, Encode node/root drift, 2,332 C02 witnesses and zero BrokerReady; no semantic admission from unresolved facts, automatic exposure, typed DTO/schema generation, arbitrary invocation, package publication, sibling writes or production package dependency. C04 owns independent typed schema/binding. Refine the exact implementation and test paths before GREEN execution."
     },
     {
       "id": "M13-W01-C04",
