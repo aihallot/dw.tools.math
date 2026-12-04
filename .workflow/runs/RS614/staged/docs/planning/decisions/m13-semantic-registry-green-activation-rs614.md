@@ -1,0 +1,19 @@
+# M13 C03 — GREEN activation and first internal descriptor normalization core (RS614)
+
+RS613 delivered native RED closure and GREEN readiness at `d068b09ee70152dd7c778f5041c0d62d4bd230dd`: attempt 001, first-pass success, 12 structural validations and zero boundary violations. RS614 reconciles the canonical RED completion and activates native/canonical GREEN.
+
+The first implementation slice is a non-packable .NET 11 tool library at `tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj`, with an independent non-packable consumer at `tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj`. It consumes independently supplied exact declaration evidence rather than implementing a new metadata reader or neutral protocol. All types remain internal; the test consumer alone has friend access. Existing Math numerical types, historical catalogue, frozen binding generator, manifest and shared-owner contracts are unchanged.
+
+The core distinguishes historical-only retention, complete internal explicit candidates, unresolved candidates and retained unexposed dispositions. It checks explicit selection, exact declared shape, duplicate/conflicting IDs and selections, nine required fact states, evidence and resource consistency, bounded input sizes and deterministic ordering. All rows deny exposure, broker readiness and runtime authorization. An internally complete synthetic descriptor is not an admitted mathematical capability. Historical fingerprint and current canonical key stay separate.
+
+Repository references are resolved relative to a trusted checkout root, with traversal/absolute path rejection and fail-closed rejection of reparse points. The implementation is a snapshot consistency check, not an untrusted-host sandbox or a race-free file opener. The independent consumer attempts a physical symbolic-link escape fixture: if the local platform refuses creation, the receipt must explicitly record unavailable and link qualification remains pending. It tests core behavior using independent synthetic inputs and retains the four exact historical identities from RS612, with unresolved full semantic categories kept explicit.
+
+The full original 18 RS611 and nine RS612 cases have not yet been adapted and tested against the implementation. That remains the next GREEN slice; retain the exact independent RED evidence, the source facts and the Encode node/root discrepancy. Do not close GREEN or claim the full semantic registry contract from this first core. C04 remains responsible for typed schema/binding. No public API, production package dependency, sibling writes, manifest regeneration or publication.
+
+Local independent consumer: `dotnet run --project tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj --configuration Release -- --verify`.
+
+## Preparation correction — exact project inventory
+
+The first RS614 invocation, `run-next-20261204T134108Z-d44f9c159502556a`, was refused before attempt allocation by `math-rs614-m10-historical-reconciliation`. The current inventory gate still allowed only the 123 RS399 paths and the one M12 benchmark. Independent remote tree inspection found exactly those 124 existing projects, with no missing historical path. The committed RS614 payload adds exactly two non-packable projects: the internal registry tool and its independent consumer.
+
+The corrected gate retains the immutable RS399 list and checks the exact sorted union of its 123 paths, the named M12 benchmark and the two named RS614 projects (126 total). Every unrelated addition or omission still fails; historical checks continue to inspect only the 123 original paths. No change to the objective, fixture oracle, payload transitions, validation roster or historical evidence. Local execution must establish the corrected outcome.
