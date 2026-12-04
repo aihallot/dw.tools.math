@@ -7,9 +7,11 @@ using System.Text.Json;
 using Dw.Tools.NuGet;
 
 // Independent Math roster observer: BCL metadata is the oracle, not a second
-// reusable signature decoder. Inspect only the retained RS596 primary outputs.
-if (args.Length!=3 && !(args.Length==4 && args[3]=="--project-inventory")) throw new ArgumentException("Expected repository root, exact DLL digest and output directory; optional --project-inventory.");
+// reusable signature decoder. Inspect exact retained RS596 or current RS604 primary outputs.
+if (args.Length!=3 && !(args.Length==4 && args[3] is "--project-inventory" or "--current-roster")) throw new ArgumentException("Expected repository root, exact DLL digest and output directory; optional --project-inventory or --current-roster.");
+var currentRoster=args.Length==4&&args[3]=="--current-roster";
 var projectInventory=args.Length==4;
+var prefix=currentRoster?"MATH-RS605":"MATH-RS597";
 static void Need(bool condition, string reason)
 {
     if (!condition) throw new InvalidDataException("M13 retained Math: " + reason);
@@ -24,7 +26,7 @@ static string Text(JsonElement j, string name) =>
     j.GetProperty(name).GetString() ?? throw new InvalidDataException("Missing " + name);
 
 var repo = Path.GetFullPath(args[0]);
-var work = Path.Combine(repo, "build/artifacts/m13-rs596-c1f26b4a0bf0");
+var work = Path.Combine(repo,currentRoster?"build/artifacts/m13-rs604-da06fffc9636":"build/artifacts/m13-rs596-c1f26b4a0bf0");
 var output = Path.GetFullPath(args[2]);
 Directory.CreateDirectory(output);
 var expected = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -33,11 +35,11 @@ void Pin(string path, string digest)
     Need(File.Exists(path) && Hash(path) == digest, "Retained input digest differs: " + path);
     Need(expected.TryAdd(path, digest), "Duplicate witness path: " + path);
 }
-const string pin = "38636fae61098a32e1862995615dc3b8b4aca561";
-const string snapshotSha = "2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
-const string identitySha = "b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
+var pin = currentRoster?"6a7b3251e3b22eee00008ff6f633daab5cca6c31":"38636fae61098a32e1862995615dc3b8b4aca561";
+var snapshotSha = currentRoster?"feee4600024b6340f8eef973ebc8d8265c596e75d720007226980e002408405c":"2b04a15adb459b1524e822259ddef5e7515840784fea787381f91c237449861c";
+var identitySha = currentRoster?"ea8500a7d7ab187de9c22480a5d08928fa470c27e14939b677abc9ac24683693":"b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401";
 const string projectSha = "6f51ea9d28fe073d6ce4ae7429c6176881584f006e53a40fad25d6746feb4da0";
-const string dependencySha = "a4c8554dc2022c119a8c9ce52cc89068c83d2fd39ba63aadf468b250a9183de0";
+var dependencySha = currentRoster?"4476370e0c0f7c7177118df49684d5b0354ac123d2fe7c8dbe41f038ed75da22":"a4c8554dc2022c119a8c9ce52cc89068c83d2fd39ba63aadf468b250a9183de0";
 var provider = typeof(DotNetAssemblyMetadataReader).Assembly;
 Need(args[1] == "4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe", "Unexpected provider identity.");
 Pin(provider.Location, args[1]);
@@ -71,15 +73,16 @@ Need(Text(root,"sourceCommit") == pin && Text(root,"sourceSnapshotSha256") == sn
 var witnesses = root.GetProperty("assemblies").EnumerateArray().ToArray();
 Need(witnesses.Length == 13 && witnesses.Select(x=>Text(x,"assemblyName")).Distinct(StringComparer.Ordinal).Count() == 13,
     "Distinct primary assembly roster.");
-using var receipt = JsonDocument.Parse(File.ReadAllText(Path.Combine(repo,".aura/workflow/reports/RS596/attempt-001.json")));
+var rosterRun=currentRoster?"RS604":"RS596";
+using var receipt = JsonDocument.Parse(File.ReadAllText(Path.Combine(repo,".aura/workflow/reports",rosterRun,"attempt-001.json")));
 var report = receipt.RootElement;
-Need(Text(report,"runId") == "RS596" && Text(report,"outcome") == "succeeded" &&
+Need(Text(report,"runId") == rosterRun && Text(report,"outcome") == "succeeded" &&
     report.GetProperty("attempt").GetInt32() == 1 && report.GetProperty("boundaryViolations").GetArrayLength() == 0 &&
     report.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(), "Delivered roster receipt.");
 var validation = report.GetProperty("validations").EnumerateArray()
-    .Single(x=>Text(x,"Id")=="math-rs596-refreshed-pinned-assembly-roster");
+    .Single(x=>Text(x,"Id")== (currentRoster?"math-rs604-current-green-assembly-roster":"math-rs596-refreshed-pinned-assembly-roster"));
 Need(validation.GetProperty("ExitCode").GetInt32() == 0, "Roster validation exit code.");
-const string marker = "MATH-RS596-ASSEMBLY|";
+var marker = "MATH-"+rosterRun+"-ASSEMBLY|";
 var lines = Text(validation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r')).ToArray();
 var observed = lines.Where(x=>x.StartsWith(marker,StringComparison.Ordinal)).Select(x=>x[marker.Length..]).ToArray();
 Need(observed.SequenceEqual(witnesses.Select(x=>x.GetRawText()),StringComparer.Ordinal), "Retained identity rows differ from durable receipt.");
@@ -98,7 +101,97 @@ foreach (var w in witnesses)
     Pin(binary,Text(w,"sha256"));
     Pin(Path.Combine(work,"build/artifacts/obj",name,"project.assets.json"),Text(w,"assetsSha256"));
 }
-Console.WriteLine("MATH-RS597-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS");
+// Current observations are compared to independently retained RS597 reports.
+// Only the two top-level physical identity fields may differ. All declared keys,
+// raw signatures, rows, relations, parameter/default/nullable facts and reasons
+// remain in the comparison. A difference elsewhere is an explicit refusal.
+var priorRows=new Dictionary<(string Name,string Policy),JsonElement>();
+var priorWitnesses=new Dictionary<string,JsonElement>(StringComparer.Ordinal);
+const string priorWork="build/artifacts/m13-rs596-c1f26b4a0bf0";
+const string priorObservation="build/artifacts/m13-rs597-provider-33751ac39687/observation";
+const string priorSummarySha="f47a66679f4bbffd609046f7d0752aa2f37d48a3e45c8ba16d4866489c372a01";
+if(currentRoster)
+{
+    Need(lines.Count(x=>x=="MATH-RS604-CURRENT-ROSTER-PARITY|assemblies=13|normalizedDependenciesExact=13|sameBinaryBytes=0|sameMvid=0|sameAssetsBytes=0|sameSize=13|apiReobserved=false|apiComplete=false|publication=false|PASS")==1,"Current roster comparison receipt.");
+    var oldIdentity=Path.Combine(repo,priorWork,"assembly-identities.json");
+    Pin(oldIdentity,"b7998ed8992b97d99db11785baab8116fc84c4260221d45f7d1463e5e28e2401");
+    using var oldDoc=JsonDocument.Parse(File.ReadAllBytes(oldIdentity));
+    Need(Text(oldDoc.RootElement,"sourceCommit")=="38636fae61098a32e1862995615dc3b8b4aca561","Prior source pin.");
+    priorWitnesses=oldDoc.RootElement.GetProperty("assemblies").EnumerateArray().ToDictionary(x=>Text(x,"assemblyName"),x=>x.Clone(),StringComparer.Ordinal);
+    Need(priorWitnesses.Count==13&&priorWitnesses.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(witnesses.Select(x=>Text(x,"assemblyName"))),"Prior primary roster.");
+    using var oldReceipt=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(repo,".aura/workflow/reports/RS597/attempt-001.json")));
+    var rr=oldReceipt.RootElement;
+    Need(Text(rr,"runId")=="RS597"&&Text(rr,"outcome")=="succeeded"&&rr.GetProperty("attempt").GetInt32()==1&&
+        rr.GetProperty("boundaryViolations").GetArrayLength()==0&&rr.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean(),"Prior independent receipt.");
+    var oldValidation=rr.GetProperty("validations").EnumerateArray().Single(x=>Text(x,"Id")=="math-rs597-retained-assembly-accounting");
+    Need(oldValidation.GetProperty("ExitCode").GetInt32()==0,"Prior validation exit.");
+    const string rowPrefix="MATH-RS597-ASSEMBLY|";
+    var oldLines=Text(oldValidation,"StandardOutput").Split('\n').Select(x=>x.TrimEnd('\r'))
+        .Where(x=>x.StartsWith(rowPrefix,StringComparison.Ordinal)).Select(x=>x[rowPrefix.Length..]).ToArray();
+    var priorSummary=Path.Combine(repo,priorObservation,"math-accounting-summary.jsonl");
+    Pin(priorSummary,priorSummarySha);
+    Need(oldLines.Length==26&&oldLines.SequenceEqual(File.ReadAllLines(priorSummary),StringComparer.Ordinal),"Prior summary receipt.");
+    priorRows=oldLines.Select(x=>JsonSerializer.Deserialize<JsonElement>(x)).ToDictionary(x=>(Text(x,"assemblyName"),Text(x,"policy")));
+    Need(priorRows.Count==26&&priorWitnesses.Keys.SelectMany(n=>new[]{"PublicOnly","PublicAndProtected"}.Select(p=>(n,p))).ToHashSet().SetEquals(priorRows.Keys),"Prior observation roster.");
+    Need(Directory.EnumerateFileSystemEntries(Path.Combine(repo,priorObservation)).Select(x=>Path.GetFileName(x)!).ToHashSet(StringComparer.Ordinal)
+        .SetEquals(priorRows.Keys.Select(x=>x.Name+"."+x.Policy+".json").Append("math-accounting-summary.jsonl")),"Prior observation file roster.");
+    foreach(var old in priorWitnesses.Values)
+    {
+        var name=Text(old,"assemblyName");
+        Need(Text(old,"targetPath")=="build/artifacts/bin/"+name+"/Release/net11.0/"+name+".dll","Prior primary path.");
+        Pin(Path.Combine(repo,priorWork,Text(old,"targetPath")),Text(old,"sha256"));
+        Pin(Path.Combine(repo,priorWork,"build/artifacts/obj",name,"project.assets.json"),Text(old,"assetsSha256"));
+    }
+}
+int compared=0,physicalDifferent=0;
+bool negativeCompared=false;
+static string[] PayloadDifferences(JsonElement first,JsonElement second)
+{
+    var ignore=new HashSet<string>(StringComparer.Ordinal){"SourceSha256","ModuleVersionId"};
+    var a=first.EnumerateObject().Where(x=>!ignore.Contains(x.Name)).ToDictionary(x=>x.Name,x=>x.Value,StringComparer.Ordinal);
+    var b=second.EnumerateObject().Where(x=>!ignore.Contains(x.Name)).ToDictionary(x=>x.Name,x=>x.Value,StringComparer.Ordinal);
+    return a.Keys.Union(b.Keys,StringComparer.Ordinal).Order(StringComparer.Ordinal)
+        .Where(k=>!a.TryGetValue(k,out var av)||!b.TryGetValue(k,out var bv)||av.GetRawText()!=bv.GetRawText()).ToArray();
+}
+void CompareCurrent(string name,DotNetApiVisibility policy,DotNetApiAccountingInventory inv,JsonElement witness)
+{
+    var policyName=policy.ToString();
+    var row=priorRows[(name,policyName)];
+    var former=priorWitnesses[name];
+    Need(Text(row,"status")=="bounded-success"&&!row.GetProperty("completeInventory").GetBoolean()&&
+        Text(row,"assemblySha256")==Text(former,"sha256"),"Prior report identity.");
+    var path=Path.Combine(repo,priorObservation,name+"."+policyName+".json");
+    Need(File.Exists(path)&&new FileInfo(path).Length is >0 and <=4_300_000&&new FileInfo(path).Length==row.GetProperty("reportBytes").GetInt64(),"Prior report size.");
+    Pin(path,Text(row,"reportSha256"));
+    var oldBytes=File.ReadAllBytes(path);
+    Need(Sha(oldBytes)==Text(row,"reportSha256"),"Prior report digest.");
+    using var doc=JsonDocument.Parse(oldBytes);
+    var raw=doc.RootElement;
+    var old=raw.GetProperty("inventory");
+    Need(Text(raw,"assemblyName")==name&&Text(raw,"policy")==policyName&&Text(raw,"status")=="bounded-success"&&
+        Text(raw,"assemblySha256")==Text(former,"sha256")&&!raw.GetProperty("completeInventory").GetBoolean()&&
+        Text(old,"SourceSha256")==Text(former,"sha256")&&Guid.Parse(Text(old,"ModuleVersionId"))==Guid.Parse(Text(former,"mvid"))&&
+        Text(old.GetProperty("Assembly"),"Name")==name&&old.GetProperty("SourceBytes").GetInt64()==former.GetProperty("byteCount").GetInt64()&&
+        old.GetProperty("Visibility").GetInt32()==(int)policy&&!old.GetProperty("IsComplete").GetBoolean(),"Prior serialized scope.");
+    Need(inv.SourceSha256==Text(witness,"sha256")&&inv.ModuleVersionId==Guid.Parse(Text(witness,"mvid"))&&
+        inv.SourceSha256!=Text(former,"sha256")&&inv.ModuleVersionId!=Guid.Parse(Text(former,"mvid")),"Expected exact separate physical identities.");
+    var actual=JsonSerializer.SerializeToElement(inv);
+    var differences=PayloadDifferences(old,actual);
+    Need(differences.Length==0,"Current accounting payload differs: "+name+"/"+policyName+" fields="+string.Join(",",differences));
+    if(!negativeCompared)
+    {
+        var changed=System.Text.Json.Nodes.JsonNode.Parse(actual.GetRawText())!.AsObject();
+        Need(changed.Remove("Rows"),"Missing rows for negative control.");
+        var omitted=JsonSerializer.SerializeToElement(changed);
+        Need(PayloadDifferences(old,omitted).SequenceEqual(new[]{"Rows"},StringComparer.Ordinal),"Omitted rows comparison control.");
+        negativeCompared=true;
+    }
+    compared++;physicalDifferent++;
+    Console.WriteLine(prefix+"-ACCOUNTING-PARITY|"+JsonSerializer.Serialize(new{assemblyName=name,policy=policyName,
+        retainedSha256=Text(former,"sha256"),currentSha256=inv.SourceSha256,retainedMvid=Text(former,"mvid"),
+        currentMvid=inv.ModuleVersionId,normalizedExact=true,isComplete=false}));
+}
+Console.WriteLine(prefix+"-REHASH|assemblies=13|assets=13|inputs=304|snapshot=PASS|dependencies=PASS|PASS");
 var ceiling = DotNetApiAccountingPolicy.Ceiling;
 var summaries = new List<string>();
 var projectionObservations=new List<MathInventoryObservation>();
@@ -131,6 +224,7 @@ foreach (var w in witnesses)
             var inv = success.Inventory;
             DeliveredMetadataOracle.CheckPhysicalRoster(md,bytes,inv,policy==DotNetApiVisibility.PublicAndProtected);
             var declarationCounts = CheckDeclarations(md,inv,policy==DotNetApiVisibility.PublicAndProtected);
+            if(currentRoster) CompareCurrent(name,policy,inv,w);
             var replay = DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,limits,CancellationToken.None);
             Need(replay is DotNetApiAccountingOutcome.Success again &&
                 JsonSerializer.SerializeToUtf8Bytes(again.Inventory).SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(inv)),
@@ -185,6 +279,11 @@ foreach (var w in witnesses)
 }
 Need(succeeded+refused==26 && results.Count==26 && results.All(x=>Hash(x.Key)==x.Value) &&
     expected.All(x=>Hash(x.Key)==x.Value),"Post-observation roster or digest drift.");
+if(currentRoster)
+{
+    Need(succeeded==26&&refused==0&&compared==26&&physicalDifferent==26&&negativeCompared,"Current comparison acceptance.");
+    Console.WriteLine("MATH-RS605-CURRENT-COMPARISON|assemblies=13|observations=26|normalizedExact=26|physicalIdentityDifferent=26|negative=refused|normalizedFields=SourceSha256,ModuleVersionId|isComplete=false|PASS");
+}
 if(projectInventory)
 {
     var provenance=new MathInventoryProvenance(pin,snapshotSha,identitySha,projectSha,dependencySha,
@@ -200,14 +299,15 @@ if(projectInventory)
     using(var stream=new FileStream(projectionPath,FileMode.CreateNew,FileAccess.Write,FileShare.None))
         stream.Write(projection);
     Need(Hash(projectionPath)==Sha(projection),"Projection digest differs.");
+    if(currentRoster) Console.WriteLine("MATH-RS605-CURRENT-PROJECTION|sourceCommit="+pin+"|assemblies=13|observations=26|sha256="+Sha(projection)+"|isComplete=false|semanticUseAuthorized=false|runtimeAdmission=false|PASS");
 }
 var summaryBytes = System.Text.Encoding.UTF8.GetBytes(string.Join("\n",summaries));
 Need(summaryBytes.Length<=131_072,"Durable summary budget.");
 var summaryPath = Path.Combine(output,"math-accounting-summary.jsonl");
 File.WriteAllBytes(summaryPath,summaryBytes);
 Need(Hash(summaryPath)==Sha(summaryBytes),"Summary digest differs.");
-foreach (var summary in summaries) Console.WriteLine("MATH-RS597-ASSEMBLY|" + summary);
-Console.WriteLine("MATH-RS597-MATH-ACCOUNTING|assemblies=13|policies=2|success=" + succeeded + "|refused=" + refused +
+foreach (var summary in summaries) Console.WriteLine(prefix+"-ASSEMBLY|" + summary);
+Console.WriteLine(prefix+"-MATH-ACCOUNTING|assemblies=13|policies=2|success=" + succeeded + "|refused=" + refused +
     "|reportBytes=" + aggregate + "|summarySha256=" + Sha(summaryBytes) +
     "|workspace=" + Path.GetRelativePath(repo,output).Replace('\\','/') + "|limits=ceiling|mathRebuilt=false|completeInventory=false|publication=false|PASS");
 
