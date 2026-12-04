@@ -1,0 +1,15 @@
+# M13 C02 — Bounded classification acceptance and C03 RED readiness (RS609)
+
+RS608 was delivered at f28e353937a8f5c275ac32ef68ec8868410c63a1: attempt 001 succeeded first-pass under executor 0.1.82, with eleven structural and two focused validations. The current projection and selected-binding rechecks succeeded. The eight direct-binding observation rows are identical to the RS599 receipt, with four historical IDs, zero direct gap witnesses, eighteen immediate DTO-root gap witnesses and two observations of the Encode node/root name discrepancy. The verified projection remains 28,023,409 bytes, SHA-256 `79524580db006fb9069438d8db28b0813f7a7744e2e1e365c2911339cd3c8fd3`.
+
+## C02 acceptance disposition
+
+The existing acceptance matrix in RS608 is supported by the exact owner delivery and RS595 fixture receipt, RS601–RS607 GREEN evidence and the independent final RS608 rechecks. The selected bounded physical/declaration classification is accepted: 24 evaluated projects, 304 selected inputs, 13 primary assemblies, 26 observations, 20,405 ledger rows per visibility policy, the two qualified fixture scopes (six observations), exact source and binary provenance, deterministic order and fail-closed refusals. Historical RS438–RS443 evidence and frozen Discovery authority remain unchanged. The five restrictions account for 2,332 gap/no-source witnesses across 18 groups, not missing public declarations. These are explicit unknown/unsupported semantic facts, not qualified schema or runtime evidence.
+
+The shared owner delivery MATH-XR-008 is accepted for the qualified bounded metadata-only route. It is not a claim that every possible CLR semantic fact is supported. Preserve `IsComplete=false`, `semanticUseAuthorized=false`, `runtimeAdmission=false`, zero BrokerReady and the existing four historical bindings. No new capability, host admission, consumer migration, publication or sibling mutation follows.
+
+RS609 targets native VERIFY, task and C02 completion and C03/task/RED readiness. Canonical lifecycle closure awaits the durable RS609 result. C04 remains not-ready.
+
+## C03 — First RED scope
+
+Reuse-first review of the existing MathCapabilityCatalog, operation descriptors, M8 candidate seed, selected CLR bindings, manifest generator and frozen/neutral protocol contracts. Establish a source-pinned coverage and ownership map of the existing semantic fields and an independent bounded negative descriptor contract before implementing an attribute or registry. Explicit opt-in is required: duplicate/conflicting IDs, ambiguity, missing semantics, missing evidence/resources and permission escalation must be refused; documented-only, excluded and pending cases are retained. The C02 inventory supplies declarations only. Math owns numerical semantics and capability selection; common protocol/metadata contracts stay with their respective owners; the host owns invocation/authorization. No parallel generic framework, automatic exposure, typed DTO/schema generation or runtime admission. C04 owns independent schema/binding qualification.
