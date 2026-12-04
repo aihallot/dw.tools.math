@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.305",
+  "plan_version": "0.1.306",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -12373,7 +12373,9 @@
         "docs/planning/decisions/m13-api-inventory-current-projection-rs605.md",
         "docs/planning/decisions/m13-api-inventory-current-verification-rs606.md",
         "docs/engineering/m13-metadata-green-qualified-rs607.json",
-        "docs/planning/decisions/m13-api-inventory-green-closure-rs607.md"
+        "docs/planning/decisions/m13-api-inventory-green-closure-rs607.md",
+        "docs/planning/decisions/m13-api-inventory-verification-activation-rs608.md",
+        ".aura/workflow/reports/RS607/attempt-001.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-introspection-red-activation",
@@ -12397,7 +12399,9 @@
         "dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --m13-current-green",
         "dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --m13-current-green-projection",
         "dotnet run --file docs/engineering/VerifyM12RetainedDeclarationEvidence.cs -- --m13-current-projection-verification",
-        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-closure"
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-green-closure",
+        "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-api-inventory-verification-activation",
+        "dotnet run --file docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -12422,21 +12426,23 @@
               "id": "M13-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS607/attempt-001.json"
+              ]
             },
             {
               "id": "M13-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "RS601\u2013RS606 durably qualify the reusable bounded inventory projection, both fixture scopes, refreshed current production roster and independent current and historical accounting verification with five explicit restrictions. RS607 targets native GREEN completion and VERIFY readiness; canonical lifecycle reconciliation follows durable delivery. Full C02 acceptance, semantic/runtime and downstream admission remain pending.",
-      "refinement": "Preserve full C02 acceptance and historical RS438\u2013RS443/RS590\u2013RS606 evidence. Retain the exact shared package-only reader and Math-owned bounded aggregate with deterministic order and full selected declaration and physical-row accounting; current source/binary/dependency witnesses and both fixture scopes are independently qualified. The 2,332 gap/no-source witnesses across 18 groups and five explicit semantic restrictions remain unknown or unsupported for relevant use; IsComplete=false, no automatic capability exposure or typed schema/runtime admission. VERIFY must independently establish the full stated classification acceptance and preserve the four frozen historical IDs/fingerprints, Encode node/root drift, and C03/C04 semantic/DTO boundaries. No competing parser, production dependency, sibling writes or package publication."
+      "readiness": "RED and GREEN done; VERIFY in progress. RS608 reconciles delivered RS607 and targets final bounded C02 acceptance using the existing independent current projection and selected-binding verifiers, retained fixture and owner evidence, and frozen Discovery authority. C02 completion awaits durable verification; no semantic/runtime admission.",
+      "refinement": "Preserve the unchanged C02 deliverable and classification acceptance, exact shared package-only reader, bounded build-time aggregate, all RS438\u2013RS607 evidence and separate physical identities. VERIFY must account for the two visibility policies, selected declaration roster, event/accessor, generic, nested, inheritance/override/interface, forwarder, signature, default and nullable fixture categories, refusal and drift controls, fresh production roster and all 2,332 explicit gap/no-source witnesses. Preserve four historical IDs/fingerprints and Encode node/root drift; no typed DTO or new capability admission, IsComplete=false, semanticUseAuthorized=false, runtimeAdmission=false. C03 owns explicit opt-in semantic registry, C04 owns independent typed DTO and invocation qualification. No production dependency, competing parser, sibling mutation or publication."
     },
     {
       "id": "M13-W01-C03",
