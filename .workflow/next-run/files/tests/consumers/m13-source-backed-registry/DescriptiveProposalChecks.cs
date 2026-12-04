@@ -177,8 +177,11 @@ internal static class DescriptiveProposalChecks
         var finite=actualRequests.Single(x=>x.CapabilityId==ids[0]);
         var exact=actualRequests.Single(x=>x.CapabilityId==ids[1]);
         var weighted=actualRequests.Single(x=>x.CapabilityId==ids[2]);
-        Need(finite.Declaration!.ResultType!=exact.Declaration!.ResultType&&finite.Declaration.ParameterTypes[0]!=exact.Declaration.ParameterTypes[0]&&
-            weighted.Declaration!.ParameterTypes.Length==2,"no exact-approximate conflation");
+        var finiteShape=finite.Declaration??throw new InvalidDataException("Missing finite declaration.");
+        var exactShape=exact.Declaration??throw new InvalidDataException("Missing exact declaration.");
+        var weightedShape=weighted.Declaration??throw new InvalidDataException("Missing weighted declaration.");
+        Need(finiteShape.ResultType!=exactShape.ResultType&&finiteShape.ParameterTypes[0]!=exactShape.ParameterTypes[0]&&
+            weightedShape.ParameterTypes.Length==2,"no exact-approximate conflation");
         int controls=0;
         void Refuse(string label,ImmutableArray<DescriptorRequest> candidates,string reason)
         {
@@ -188,8 +191,8 @@ internal static class DescriptiveProposalChecks
             controls++;
             Console.WriteLine("MATH-RS629-CONTROL|id="+label+"|reason="+reason+"|PASS");
         }
-        Refuse("exact-as-finite",[finite with{Declaration=finite.Declaration with{ParameterTypes=exact.Declaration.ParameterTypes,ResultType=exact.Declaration.ResultType}}],"binding-shape-mismatch");
-        Refuse("missing-weight-policy-slot",[weighted with{Declaration=weighted.Declaration with{ParameterTypes=[weighted.Declaration.ParameterTypes[0]]}}],"binding-shape-mismatch");
+        Refuse("exact-as-finite",[finite with{Declaration=finiteShape with{ParameterTypes=exactShape.ParameterTypes,ResultType=exactShape.ResultType}}],"binding-shape-mismatch");
+        Refuse("missing-weight-policy-slot",[weighted with{Declaration=weightedShape with{ParameterTypes=[weightedShape.ParameterTypes[0]]}}],"binding-shape-mismatch");
         Refuse("unresolved-unit-invented",[exact with{Facts=exact.Facts.Select(x=>x.Name=="unit"?x with{Value="dimensionless"}:x).ToImmutableArray()}],"invalid-fact-state");
         Refuse("duplicate-id",[finite,finite],"duplicate-id");
         Refuse("permission-escalation",[finite with{RequestsAuthorization=true}],"permission-escalation");
