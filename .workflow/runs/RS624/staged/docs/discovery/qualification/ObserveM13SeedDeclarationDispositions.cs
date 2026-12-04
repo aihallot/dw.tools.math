@@ -102,13 +102,13 @@ Need(specs.Length==10&&specs.Select(x=>x.SeedMember).ToHashSet(StringComparer.Or
     specs.All(x=>S(nonselected[x.SeedMember],"fixtureDisposition")==x.Disposition),"exact curated roster");
 var sourceDigests=new Dictionary<string,string>(StringComparer.Ordinal);
 var sources=new Dictionary<string,string>(StringComparer.Ordinal);
-foreach(var path in specs.Select(x=>x.Source).Distinct(StringComparer.Ordinal))
+foreach(var reviewedSourcePath in specs.Select(x=>x.Source).Distinct(StringComparer.Ordinal))
 {
-    var digest=S(snapshot.RootElement.GetProperty("inputs"),path);
+    var digest=S(snapshot.RootElement.GetProperty("inputs"),reviewedSourcePath);
     Need(Hex(digest,64),"source snapshot identity");
-    var bytes=Read(path,65536,digest);
-    sourceDigests.Add(path,digest);
-    sources.Add(path,System.Text.Encoding.UTF8.GetString(bytes));
+    var bytes=Read(reviewedSourcePath,65536,digest);
+    sourceDigests.Add(reviewedSourcePath,digest);
+    sources.Add(reviewedSourcePath,System.Text.Encoding.UTF8.GetString(bytes));
 }
 Need(specs.All(x=>sources[x.Source].Split(x.SourceSignature,StringSplitOptions.None).Length==2),"reviewed source signature cardinality");
 var invEntries=projection.RootElement.GetProperty("entries").EnumerateArray()
@@ -219,12 +219,12 @@ var data=JsonSerializer.SerializeToUtf8Bytes(new
 Need(data.Length<=8388608,"output budget");
 var directory=Path.Combine("build","artifacts","m13-rs624-seed-dispositions-"+Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(directory);
-var path=Path.Combine(directory,"declaration-classification.json");
-using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))stream.Write(data);
-Need(Sha(File.ReadAllBytes(path))==Sha(data),"output digest");
+var outputArtifactPath=Path.Combine(directory,"declaration-classification.json");
+using(var stream=new FileStream(outputArtifactPath,FileMode.CreateNew,FileAccess.Write,FileShare.None))stream.Write(data);
+Need(Sha(File.ReadAllBytes(outputArtifactPath))==Sha(data),"output digest");
 foreach(var binding in bindings)Console.WriteLine("MATH-RS624-SEED|"+JsonSerializer.Serialize(binding));
 Console.WriteLine("MATH-RS624-CONTROLS|missing=refused|duplicate=refused|wrongOwner=refused|parameterDrift=refused|reverseOrder=identical|PASS");
-Console.WriteLine("MATH-RS624-FRONTIER|seedEntries=7|declarations=10|policies=2|historical=8|documentedOnly=12|excluded=8|pending=5075|unboundDeferred=3|sha256="+Sha(data)+"|artifact="+path.Replace('\\','/')+
+Console.WriteLine("MATH-RS624-FRONTIER|seedEntries=7|declarations=10|policies=2|historical=8|documentedOnly=12|excluded=8|pending=5075|unboundDeferred=3|sha256="+Sha(data)+"|artifact="+outputArtifactPath.Replace('\\','/')+
     "|attributeExtractionQualified=false|fullRegistry=false|semanticUseAuthorized=false|runtimeAdmission=false|publication=false|PASS");
 
 internal sealed record SeedSpec(string Assembly,string Namespace,string Type,string Member,string SeedMember,string Disposition,string Source,string SourceSignature,string[] Parameters);
