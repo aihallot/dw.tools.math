@@ -1,5 +1,7 @@
 # Math 2.0 — implementation roadmap and admission map
 
+**Historical admission design.** Its original dependency table is retained for provenance. Canonical 0.1.313 supersedes entry dependencies under the owner-approved [RS632 independent-domain replan](../decisions/math-2.0-independent-domain-replan-rs632.md); final domain Discovery acceptance and M20 remain mandatory.
+
 Status: owner-requested prospective planning; **not yet admitted to canonical backlog or native execution authority** until a controlled DWF admission succeeds. No implementation, completion, performance claim, publication or adoption is implied.
 
 Sources: [verbatim RS429 audit](audit-original.fr.md) and [owner's automatic hierarchical Discovery extension](discovery-generation.md). The [append-only admission input](roadmap-admission.json) contains the proposed stable IDs, dependency edges, bounded acceptance, source coverage and native projection; it is not a second editable backlog. Once admitted, docs/planning/backlog.json is the sole product roadmap and .aura/workflow/plan/project.json is its executable projection.

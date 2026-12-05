@@ -2,7 +2,7 @@
 
 **Objective:** extract the AURA mathematical core, then build an independent, typed, qualified platform.
 
-Product plan 0.1.312. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
+Product plan 0.1.313. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
 
 Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps these levels to milestone/workPackage/phase/task/subtask.
 
@@ -21,9 +21,9 @@ Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps the
 | [M10](versions/M10.md) | 1.5.0-preview | Migrate the actual Math production source and maintained build graph to SDK 11.0.100, net11.0 and C# 15 with evidence-backed compatibility and rollback boundaries. | done |
 | [M11](versions/M11.md) | 1.6.0-preview | Provide admitted generic exact Int64 scaling, resumable finite moments and larger-budget quantiles with compatibility-preserving candidate qualification before the actual M10 cutover. | done |
 | [M12](versions/M12.md) | 1.7.0-preview | Establish a measured net11/C# 15 baseline and deliver evidence-driven additive modernization without semantic regressions. | done |
-| [M13](versions/M13.md) | 1.8.0-preview | Generate a complete admitted, compact, deterministic hierarchical Math skill from safe introspection, explicit semantics and resources; qualify invocation surfaces independently. | in_progress |
+| [M13](versions/M13.md) | 1.8.0-preview | Generate a complete admitted, compact, deterministic hierarchical Math skill from safe introspection, explicit semantics and resources; qualify invocation surfaces independently. | blocked |
 | [M14](versions/M14.md) | 1.9.0-preview | Deliver provider-neutral explicit temporal semantics, representations, zone-aware calendars and configurable academic/fiscal/business policies. | planned |
-| [M15](versions/M15.md) | 1.10.0-preview | Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core. | planned |
+| [M15](versions/M15.md) | 1.10.0-preview | Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core. | ready |
 | [M16](versions/M16.md) | 1.11.0-preview | Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles. | planned |
 | [M17](versions/M17.md) | 1.12.0-preview | Extend reproducible statistics, finite stochastic primitives and calendar-aware signal/time-series operations without importing decision policy. | planned |
 | [M18](versions/M18.md) | 1.13.0-preview | Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines. | planned |

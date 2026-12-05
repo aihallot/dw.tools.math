@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.312",
+  "plan_version": "0.1.313",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -334,7 +334,7 @@
       "version": "1.8.0-preview",
       "title": "Agent-native hierarchical Discovery",
       "outcome": "Generate a complete admitted, compact, deterministic hierarchical Math skill from safe introspection, explicit semantics and resources; qualify invocation surfaces independently.",
-      "status": "in_progress",
+      "status": "blocked",
       "gate": "G-M13",
       "required_chunks": [
         "M13-W01-C01",
@@ -350,7 +350,8 @@
       "depends_on": [
         "M12"
       ],
-      "evidence": []
+      "evidence": [],
+      "blocker": "MATH-XR-009: qualified shared metadata-only method attribute facts and independent Math intake are outstanding. Resume at the existing C03 VERIFY leaf after delivery and source-delta review."
     },
     {
       "id": "M14",
@@ -370,7 +371,7 @@
         "M14-W02-C04"
       ],
       "depends_on": [
-        "M13"
+        "M12"
       ],
       "evidence": []
     },
@@ -379,7 +380,7 @@
       "version": "1.10.0-preview",
       "title": "Statically typed quantities and extensible unit catalog",
       "outcome": "Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core.",
-      "status": "planned",
+      "status": "ready",
       "gate": "G-M15",
       "required_chunks": [
         "M15-W01-C01",
@@ -388,7 +389,7 @@
         "M15-W01-C04"
       ],
       "depends_on": [
-        "M13"
+        "M12"
       ],
       "evidence": []
     },
@@ -410,7 +411,7 @@
         "M16-W02-C04"
       ],
       "depends_on": [
-        "M15"
+        "M12"
       ],
       "evidence": []
     },
@@ -431,8 +432,7 @@
         "M17-W02-C03"
       ],
       "depends_on": [
-        "M14",
-        "M13"
+        "M12"
       ],
       "evidence": []
     },
@@ -451,9 +451,7 @@
         "M18-W01-C05"
       ],
       "depends_on": [
-        "M12",
-        "M15",
-        "M17"
+        "M12"
       ],
       "evidence": []
     },
@@ -473,7 +471,7 @@
         "M19-W02-C03"
       ],
       "depends_on": [
-        "M18"
+        "M12"
       ],
       "evidence": []
     },
@@ -951,7 +949,7 @@
       "id": "M13-W01",
       "release": "M13",
       "title": "Discovery contracts and inventory",
-      "status": "in_progress",
+      "status": "blocked",
       "paths": [
         "docs/discovery",
         "src/projects",
@@ -959,7 +957,8 @@
         "tests/projects"
       ],
       "path_policy": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
-      "evidence": []
+      "evidence": [],
+      "blocker": "MATH-XR-009: qualified shared metadata-only method attribute facts and independent Math intake are outstanding. Resume at the existing C03 VERIFY leaf after delivery and source-delta review."
     },
     {
       "id": "M13-W02",
@@ -1005,7 +1004,7 @@
       "id": "M15-W01",
       "release": "M15",
       "title": "Quantity types and units",
-      "status": "planned",
+      "status": "ready",
       "paths": [
         "src/projects/dw.quantities",
         "src/projects/dw.quantities.standard",
@@ -12463,7 +12462,7 @@
       "title": "Semantic attributes and normalized registry",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "M13-W01-C02"
       ],
@@ -12520,7 +12519,8 @@
         "docs/planning/decisions/m13-semantic-registry-green-closure-rs617.md",
         ".aura/workflow/reports/RS617/attempt-001.json",
         "docs/discovery/qualification/VerifyM13CurrentSemanticRegistry.cs",
-        "docs/planning/decisions/m13-semantic-registry-verify-activation-rs618.md"
+        "docs/planning/decisions/m13-semantic-registry-verify-activation-rs618.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidateMath20Admission.cs -- --m13-semantic-registry-red-activation",
@@ -12542,7 +12542,7 @@
           "title": "Semantic attributes and normalized registry",
           "behavior": "Define explicit opt-in capability IDs, stable taxonomy, types/units/domains, assumptions, precision, effects, budgets, error/cancellation, version/evidence and resource links. Reuse common attributes where qualified.",
           "test_case": "Positive and negative descriptor fixtures, duplicate ID/ambiguity/refusal tests, explicit documented-only/excluded/pending categories and stable IDs; no inferred permissions.",
-          "status": "in_progress",
+          "status": "blocked",
           "evidence": [],
           "subtasks": [
             {
@@ -12567,14 +12567,17 @@
               "id": "M13-W01-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "blocked",
+              "evidence": [],
+              "blocker": "MATH-XR-009: qualified shared metadata-only method attribute facts and independent Math intake are outstanding. Resume at the existing C03 VERIFY leaf after delivery and source-delta review."
             }
-          ]
+          ],
+          "blocker": "MATH-XR-009: qualified shared metadata-only method attribute facts and independent Math intake are outstanding. Resume at the existing C03 VERIFY leaf after delivery and source-delta review."
         }
       ],
-      "readiness": "RED and bounded GREEN done; VERIFY in progress. RS618 reconciles the delivered RS617 transitions and targets independent current implementation, binary boundary, frozen historical authority and fixture-output verification. Common-attribute extraction and broader selection remain explicitly outside the qualified slice; final C03 disposition is pending.",
-      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS614\u2013RS616 qualify the bounded non-packable Math tool and consumer: 31 core controls including physical link refusal, all 18 original legacy and nine additional independent RED cases, four historical-only identities, seven nonselected and three pending rows, 20 retained source assertions (14 known, four not applicable, two unresolved), seven parameter observations, one distinct Encode node/root drift, two optional parameters and ten additional provenance negatives. The latest three focused validations succeeded with unchanged original expectations and deterministic ordering. The bounded implementation consumes independently supplied exact declaration evidence, explicitly selected historical descriptors and source-backed facts; it is not an attribute scanner, an exhaustive normalized registry of all public Math methods, a shared protocol replacement or a new scientific truth/permission authority. Do not equate complete synthetic internal descriptors with admitted capabilities. Common-attribute integration and additional capability declarations remain deferred pending qualified shared contracts and explicit selection, not silently claimed as delivered. VERIFY must independently recheck the actual tool and consumer, exact retained receipt lineage, source and binary/project identity boundaries, immutable historical Discovery contract, all original positive/negative controls and provenance/non-escalation. Preserve every C02 unsupported witness, four historical-only IDs, zero BrokerReady, no production dependency, new public API, typed DTO/schema, runtime binding, arbitrary invocation, package publication or sibling mutation. C04 owns independent typed schema/binding. Any unsupported acceptance item must be explicitly classified before C03 closure. RS618 verifies the exact current tool and consumer source roster, unchanged production/test-project source and configuration since RS609, immutable RS617 closure and RS616 actual focused outputs. Independently rebuild the non-packable tool and consumer twice locally, inspect only the resulting tool assembly\u0027s public-type boundary and declared dependency references using BCL metadata primitives (no general inventory parser or provider execution), execute the three existing suites directly from the fresh consumer outputs, and compare complete case marker sequences with the pinned RS616 evidence. No new registry implementation, attributes, semantic admission, generated schema or runtime binding. VERIFY must explicitly classify the remaining common-attribute integration and broader coverage gap before C03 completion; do not silently lower the accepted deliverable."
+      "readiness": "Blocked at VERIFY by MATH-XR-009; RS631 confirmed six proposals outside the existing loaded inspector signature boundary. No completion or new selection. Resume after qualified owner delivery and source-delta review.",
+      "refinement": "Preserve the accepted C03 deliverable and acceptance. RS614\u2013RS616 qualify the bounded non-packable Math tool and consumer: 31 core controls including physical link refusal, all 18 original legacy and nine additional independent RED cases, four historical-only identities, seven nonselected and three pending rows, 20 retained source assertions (14 known, four not applicable, two unresolved), seven parameter observations, one distinct Encode node/root drift, two optional parameters and ten additional provenance negatives. The latest three focused validations succeeded with unchanged original expectations and deterministic ordering. The bounded implementation consumes independently supplied exact declaration evidence, explicitly selected historical descriptors and source-backed facts; it is not an attribute scanner, an exhaustive normalized registry of all public Math methods, a shared protocol replacement or a new scientific truth/permission authority. Do not equate complete synthetic internal descriptors with admitted capabilities. Common-attribute integration and additional capability declarations remain deferred pending qualified shared contracts and explicit selection, not silently claimed as delivered. VERIFY must independently recheck the actual tool and consumer, exact retained receipt lineage, source and binary/project identity boundaries, immutable historical Discovery contract, all original positive/negative controls and provenance/non-escalation. Preserve every C02 unsupported witness, four historical-only IDs, zero BrokerReady, no production dependency, new public API, typed DTO/schema, runtime binding, arbitrary invocation, package publication or sibling mutation. C04 owns independent typed schema/binding. Any unsupported acceptance item must be explicitly classified before C03 closure. RS618 verifies the exact current tool and consumer source roster, unchanged production/test-project source and configuration since RS609, immutable RS617 closure and RS616 actual focused outputs. Independently rebuild the non-packable tool and consumer twice locally, inspect only the resulting tool assembly\u0027s public-type boundary and declared dependency references using BCL metadata primitives (no general inventory parser or provider execution), execute the three existing suites directly from the fresh consumer outputs, and compare complete case marker sequences with the pinned RS616 evidence. No new registry implementation, attributes, semantic admission, generated schema or runtime binding. VERIFY must explicitly classify the remaining common-attribute integration and broader coverage gap before C03 completion; do not silently lower the accepted deliverable. RS632 owner-approved suspension preserves RS619\u2013RS631 bounded evidence and all accepted C03 requirements. Independent domain work can advance against M12; when resuming, requalify any source/assembly/public-API delta since the retained M13 snapshot, reconcile the new shared route and review explicit opt-in conflicts. Historical validators pinned to 0.1.312 and the prior active hierarchy are checkpoint checks, not current replan gates.",
+      "blocker": "MATH-XR-009: qualified shared metadata-only method attribute facts and independent Math intake are outstanding. Resume at the existing C03 VERIFY leaf after delivery and source-delta review."
     },
     {
       "id": "M13-W01-C04",
@@ -13556,7 +13559,8 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M14-W02-C03"
+        "M14-W02-C03",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -13630,7 +13634,7 @@
       "title": "Semantic model and source inventory",
       "kind": "spike",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -13656,8 +13660,24 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/planning/ValidateIndependentDomainReplan.cs",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/Quantity.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/UnitDefinition.cs",
+        "src/projects/dw.quantities.standard/StandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/InheritedStandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/ElectrochemicalUnitProfile.cs",
+        "src/projects/dw.quantities.standard/PureUnitConverter.cs",
+        "tests/projects/dw.quantities.tests/ElectrochemicalUnitProfileTests.cs",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter FullyQualifiedName~ElectrochemicalUnitProfileTests -p:RestoreLockedMode=true -p:NuGetAudit=true"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -13665,14 +13685,14 @@
           "title": "Semantic model and source inventory",
           "behavior": "Inventory existing exact Quantity/DimensionVector and catalogs (including electrochemistry); design distinct numeric value, dimension, quantity kind, unit and policy; compare provider/code generation choices and BIPM/UCUM provenance.",
           "test_case": "ADR and finite catalog comparison; same-dimension non-equivalence (energy/torque, Hz/Bq, angle/scalar), absolute vs delta temperature and affine/log conversions explicitly accounted for.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13692,7 +13712,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "Owner-approved RS632 opens the Question leaf only: inventory and compare existing exact/dynamic quantity semantics and catalogues before any new typed API.",
+      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission."
     },
     {
       "id": "M15-W01-C02",
@@ -13858,7 +13879,8 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M15-W01-C03"
+        "M15-W01-C03",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -13935,7 +13957,9 @@
       "kind": "code",
       "size": "M",
       "status": "planned",
-      "depends_on": [],
+      "depends_on": [
+        "M15-W01-C03"
+      ],
       "external_dependencies": [],
       "requirements": [
         "M16-W01-C01-R1"
@@ -14462,7 +14486,9 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M16-W02-C03"
+        "M16-W02-C03",
+        "M15-W01-C04",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -14917,7 +14943,8 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M17-W02-C01"
+        "M17-W02-C01",
+        "M14-W02-C03"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -14993,7 +15020,9 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M17-W02-C02"
+        "M17-W02-C02",
+        "M14-W02-C04",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -15069,7 +15098,10 @@
       "kind": "spike",
       "size": "M",
       "status": "planned",
-      "depends_on": [],
+      "depends_on": [
+        "M15-W01-C03",
+        "M17-W02-C02"
+      ],
       "external_dependencies": [],
       "requirements": [
         "M18-W01-C01-R1"
@@ -15369,7 +15401,10 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M18-W01-C04"
+        "M18-W01-C04",
+        "M15-W01-C04",
+        "M17-W02-C03",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -15445,7 +15480,9 @@
       "kind": "code",
       "size": "M",
       "status": "planned",
-      "depends_on": [],
+      "depends_on": [
+        "M18-W01-C04"
+      ],
       "external_dependencies": [],
       "requirements": [
         "M19-W01-C01-R1"
@@ -15824,7 +15861,9 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M19-W02-C02"
+        "M19-W02-C02",
+        "M18-W01-C05",
+        "M13-W02-C05"
       ],
       "external_dependencies": [],
       "requirements": [
