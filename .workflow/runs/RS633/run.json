@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "RS633",
+  "title": "Activate typed quantity model question and pin existing contract corpus",
+  "state": "prepared",
+  "commitMessage": "docs: activate typed quantity model question",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15",
+    "M15-W01",
+    "M15-W01-C01",
+    "M15-W01-C01-T1",
+    "M15-W01-C01-T1-A"
+  ],
+  "contribution": {
+    "summary": "Activate M15 Question with the exact retained source corpus, candidate approaches and finite independent acceptance criteria.",
+    "value": "Reuse the qualified exact quantity and catalog foundations; distinguish quantity kind from dimension, unit and precision before selecting any typed implementation.",
+    "debtChanges": [
+      "M15 Observation and Decision remain open; no provider, typed API or external catalog is admitted.",
+      "M13 remains blocked on MATH-XR-009; all final Discovery gates are retained."
+    ],
+    "nextAction": "After durable activation, reconcile the Question evidence and ready Observation for bounded catalog and design alternatives.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/decisions/m15-quantity-model-question-rs633.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json"
+  ],
+  "validations": [
+    {
+      "id": "math-rs633-pinned-quantity-corpus",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "11fcba21355ddb293ccee3bb74e26f2f3e912dbe",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/distribution/electrochemical-unit-profile-source-qualified.json",
+        "docs/planning/evidence/M1-W02-C01-source-parity-qualified.json",
+        "docs/planning/evidence/M1-W01-C03-boundary-qualified.json",
+        "docs/planning/evidence/M0-W02-C01-owner-rights-attestation.json",
+        "docs/engineering/m12-quantities-compatibility-evidence-rs459.json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs633-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs633-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs633-electrochemical-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~ElectrochemicalUnitProfileTests",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
