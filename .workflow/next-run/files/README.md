@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.317 (RS637): [Data/Food owner review](docs/coordination/handovers/dt-math-pkg-id-001-rs637.md) ratifies the exact historical private three-package cohort and holds wire admission pending the independently planned M15-W01-C05 minimal wire phase. M15 C01 Observation remains active; C05 is prioritized after C01, independently of C02/C03/C04, IR and Discovery. The [RS632 replan](docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md) retains M13 blocked and final domain and M20 qualification gates. No new package, provider, public API or production cutover is admitted.
+Current roadmap revision 0.1.318 (RS639): [M15 bounded Observation closure](docs/planning/decisions/m15-quantity-observation-closure-rs639.md) retains the catalogue/reference comparisons and the seven positive / five compile-negative RS638 design observations; C01 Decision is ready. [RS637 Data/Food owner review](docs/coordination/handovers/dt-math-pkg-id-001-rs637.md) ratifies the exact historical private cohort and holds wire admission pending the independent C05 phase, prioritized after C01. The [RS632 replan](docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md) retains M13 blocked and final domain and M20 qualification gates. No new typed API, provider, package or production cutover is admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
