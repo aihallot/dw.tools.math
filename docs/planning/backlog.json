@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.315",
+  "plan_version": "0.1.316",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13687,11 +13687,15 @@
         "docs/planning/evidence/M0-W02-C01-owner-rights-attestation.json",
         "docs/engineering/m12-quantities-compatibility-evidence-rs459.json",
         ".aura/workflow/reports/RS633/attempt-001.json",
-        "docs/planning/decisions/m15-quantity-observation-protocol-rs634.md"
+        "docs/planning/decisions/m15-quantity-observation-protocol-rs634.md",
+        ".aura/workflow/reports/RS634/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md",
+        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter FullyQualifiedName~ElectrochemicalUnitProfileTests -p:RestoreLockedMode=true -p:NuGetAudit=true"
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter FullyQualifiedName~ElectrochemicalUnitProfileTests -p:RestoreLockedMode=true -p:NuGetAudit=true",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter FullyQualifiedName~M15CatalogObservationTests --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -13717,7 +13721,7 @@
               "id": "M15-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -13730,8 +13734,8 @@
           ]
         }
       ],
-      "readiness": "RS634 closes the Question using the delivered RS633 source pin and 12/12 focused baseline; Observation is ready for finite catalog, kind/transform and design comparison, not implementation.",
-      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior."
+      "readiness": "RS635 activates Observation and targets actual catalogue roster, exact conversion-tuple overlap, profile ambiguity and the legacy dimension-only kind boundary. External authority, architecture decision and typed implementation remain pending.",
+      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior. RS635 adds a focused test-only catalogue observation using the existing source test project and exact definitions. It accounts for 78 expected declarations, 13 expected strict/inherited conversion-tuple pairs, separate profile identities and three explicit dimension-only observations; no semantic equivalence or production kind admission is inferred."
     },
     {
       "id": "M15-W01-C02",
