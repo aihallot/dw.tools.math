@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS639",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-05T09:25:26.7377493+00:00",
+  "completedAtUtc": "2026-12-05T09:25:29.0291137+00:00",
+  "durationMilliseconds": 2291,
+  "projectNodes": [
+    "M15-W01-C01-T1-B",
+    "M15-W01-C01-T1-C"
+  ],
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M15.md",
+    "docs/planning/decisions/m15-quantity-observation-closure-rs639.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS639/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-b178876c54c641b6a7a90002cf5bd37b\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 1732,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS638/attempt-001.json run=RS638 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03-T1-V state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C03 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=not-ready\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS638/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS638/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS638/attempt-001.json pointer=/validations/0/StandardOutput\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS638/attempt-001.json pointer=/boundaryViolations\r\n[files.replace-from-staged] CHANGED path=README.md bytes=18397\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m15-quantity-observation-closure-rs639.md bytes=5279\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\n[project-plan.converge-node-to-done] CHANGED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1-B in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1-C not-ready-\u003Eready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1-B state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C01-T1-C state=ready\r\nplanning valid: 0.1.318 | 130 chunks | a7efb93de2e798b9388545761e56c03ea646e363167a9d304d25d1cb0c55d8fb | mode --write\r\n\n\r\n[payload] OK operations=26 changed=5 no-change=0 verified=21 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS639/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS638/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS638 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "174deb7722807300f5b02fd440969c104110c09f0cd31d9f5fdcc06f9d0dd413",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03-T1-V state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C01-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C03 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS638/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS638/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS638/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/StandardOutput",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS638/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 1,
+        "Summary": "bytes=18397",
+        "Details": null,
+        "BeforeSha256": "94a08218b6366a6da39b25ccdc64e1d954e42c2c587004d58e7d098a7a8ba677",
+        "AfterSha256": "bfea4ca779157cf8158c7aebd1a5b3f3b53753cb5294d1523b390faea1e25897",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+        "Status": 1,
+        "Summary": "bytes=5279",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f372b31a7906b2adde438a2bd94faeebacdad875ca2f0064ee19adc456006c13",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "b187121546c93ce94c85352a83f9b8066fdb4f5d7737c5129e6650d231d6748e",
+        "AfterSha256": "a7efb93de2e798b9388545761e56c03ea646e363167a9d304d25d1cb0c55d8fb",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "converge-node-to-done",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M15-W01-C01-T1-B in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone",
+        "Details": null,
+        "BeforeSha256": "07141b2195932d39df2c168d3ced386ca15907a4da2d0a6170d4e8ce8c64ca7c",
+        "AfterSha256": "7da9ef41bf15159ad21ed491dded9dba1635245425b39058a7e5d45c747a2744",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M15-W01-C01-T1-C not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "7da9ef41bf15159ad21ed491dded9dba1635245425b39058a7e5d45c747a2744",
+        "AfterSha256": "3892420468c736c99b56ad2fe3ec1be5706bfcae7cdbee8f5835b40dcd48468f",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C01-T1-B state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "3892420468c736c99b56ad2fe3ec1be5706bfcae7cdbee8f5835b40dcd48468f",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C01-T1-C state=ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "3892420468c736c99b56ad2fe3ec1be5706bfcae7cdbee8f5835b40dcd48468f",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs639-pinned-observation-evidence",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs639-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs639-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 5,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": null
+  },
+  "validations": [],
+  "invocationId": "run-next-20261205T092421Z-9c63b7f608cf3c98",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "46b2a5e5496f45b0efb4985dae6242c0bb1f7df7",
+  "invocationStartedAtUtc": "2026-12-05T09:24:21.1402958+00:00",
+  "invocationDurationMilliseconds": 67888,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS639",
+      "title": "Close bounded quantity design Observation and ready Decision",
+      "projectNodes": [
+        "M15-W01-C01-T1-B",
+        "M15-W01-C01-T1-C"
+      ]
+    },
+    "declared": {
+      "summary": "Close the bounded M15 Observation from the delivered RS635-RS638 evidence and ready its Decision.",
+      "value": "Preserve the measured catalogue, reference, exact arithmetic and type-system boundaries, including seven positive runtime checks and five intended compiler refusals, before choosing architecture and refining independent wire work.",
+      "debtChanges": [
+        "C01 ADR and C05 source/package qualification remain open; no production typed contract, generator, external provider or wire admitted.",
+        "M13 remains blocked on MATH-XR-009; C05 depends only on C01."
+      ],
+      "nextAction": "Activate C01 Decision, record the bounded architecture ADR and exact C05 RED refinement, then close C01 and ready the independent minimal wire.",
+      "backlogItems": null,
+      "achievements": [
+        {
+          "projectNode": "M15-W01-C01-T1-B",
+          "achievement": "Retained the finite 78-ID/22-reference-tuple observations, explicit affine and kind boundaries, owner wire requirements and the delivered seven positive/five compile-negative architecture experiment; external provider observations remain source-only."
+        }
+      ],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "README.md",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json",
+        "docs/planning/versions/M15.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs639-pinned-observation-evidence",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs639-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs639-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M15-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M15-W01-C01-T1",
+        "state": "done",
+        "completionCondition": null
+      },
+      {
+        "id": "M15-W01-C01-T1-C",
+        "objective": "Decision",
+        "kind": "subtask",
+        "parentId": "M15-W01-C01-T1",
+        "state": "ready",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M15-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M15-W01-C01-T1",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Retained the finite 78-ID/22-reference-tuple observations, explicit affine and kind boundaries, owner wire requirements and the delivered seven positive/five compile-negative architecture experiment; external provider observations remain source-only."
+      },
+      {
+        "id": "M15-W01-C01-T1-C",
+        "objective": "Decision",
+        "kind": "subtask",
+        "parentId": "M15-W01-C01-T1",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [
+      {
+        "id": "M15-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M15-W01-C01-T1",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Retained the finite 78-ID/22-reference-tuple observations, explicit affine and kind boundaries, owner wire requirements and the delivered seven positive/five compile-negative architecture experiment; external provider observations remain source-only."
+      }
+    ],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS639",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS639",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "46b2a5e5496f45b0efb4985dae6242c0bb1f7df7",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "e559fc5a0217bbbb54f418e49ae5aa1b1dd909a88ea795acc594273dd10b1780"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "docs: close typed quantity observation and ready decision",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
