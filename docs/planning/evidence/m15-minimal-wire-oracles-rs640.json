@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "kind": "m15-c05-independent-expected-wire-oracles",
+  "status": "expected-only-not-executed",
+  "sourceRequest": "DT-MATH-PKG-ID-001",
+  "sourceDecision": "RS640",
+  "rationalVersion": "math-rational/1",
+  "quantityVersion": "math-quantity/1",
+  "limits": {
+    "maxUtf8Bytes": 16384,
+    "maxJsonDepth": 8,
+    "maxMagnitudeDigitsPerComponent": 256,
+    "maxIdentifierCharacters": 128,
+    "dimensionCount": 8,
+    "minExponent": -64,
+    "maxExponent": 64
+  },
+  "canonical": "Exact UTF-8 bytes, no BOM, no whitespace outside strings, fixed property order, closed fields, normalized integer components, ordinal stable IDs; reader must compare canonical bytes after bounded parsing.",
+  "negativeDisposition": "FormatException for invalid or noncanonical decode; invalid encode is an explicit ArgumentException boundary; no partial value.",
+  "positive": [
+    {
+      "id": "normalized-negative-denominator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"2\"}",
+      "reason": "Constructor (-1,-2) produces 1/2."
+    },
+    {
+      "id": "exact-decimal-tenth",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"10\"}",
+      "reason": "ParseInvariantDecimal(\"0.1\") preserves the decimal magnitude."
+    },
+    {
+      "id": "exact-binary64-tenth",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"3602879701896397\",\"denominator\":\"36028797018963968\"}",
+      "reason": "ExactBinaryNumber.FromDouble(0.1) preserves the binary magnitude, distinct from 1/10."
+    },
+    {
+      "id": "canonical-zero",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"0\",\"denominator\":\"1\"}",
+      "reason": "Default and explicit exact zero encode identically."
+    },
+    {
+      "id": "independent-256-digit-numerator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\",\"denominator\":\"1\"}",
+      "reason": "256 magnitude digits accepted."
+    },
+    {
+      "id": "independent-256-digit-denominator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"}",
+      "reason": "256 denominator digits accepted independently."
+    },
+    {
+      "id": "signed-256-digit-numerator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"-9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\",\"denominator\":\"1\"}",
+      "reason": "Sign is not a magnitude digit."
+    },
+    {
+      "id": "250-gram-unknown-kind",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "250 g is exact base 1/4 kg, no kind inferred."
+    },
+    {
+      "id": "250-gram-explicit-mass",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"mass\"}",
+      "reason": "Caller explicitly asserts mass; dimension checked, not nutrient identity."
+    },
+    {
+      "id": "quarter-kilogram-presentation",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.kilogram\",\"kind\":\"mass\"}",
+      "reason": "Same base value with different presentation identity; bytes differ."
+    },
+    {
+      "id": "explicit-australian-cup",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4000\"},\"dimensions\":[3,0,0,0,0,0,0,0],\"catalogue\":\"math.standard\",\"catalogueVersion\":\"2026-10-exact-v1\",\"profile\":\"australian-culinary\",\"unit\":\"au-metric-cup\",\"kind\":\"unknown\"}",
+      "reason": "Canonical unit ID plus explicit profile; 250 mL in cubic metres."
+    },
+    {
+      "id": "electrochemical-voltage-unknown-kind",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"6\",\"denominator\":\"1\"},\"dimensions\":[2,1,-3,-1,0,0,0,0],\"catalogue\":\"math.si-electrochemical\",\"catalogueVersion\":\"2026-11-electrochemical-exact-v1\",\"profile\":\"si\",\"unit\":\"si.volt\",\"kind\":\"unknown\"}",
+      "reason": "Preserve opt-in exact catalogue/version and unknown kind; not typed law admission."
+    }
+  ],
+  "negative": [
+    {
+      "id": "zero-denominator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"0\"}",
+      "reason": "invalid denominator"
+    },
+    {
+      "id": "negative-denominator",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"-1\",\"denominator\":\"-2\"}",
+      "reason": "noncanonical sign"
+    },
+    {
+      "id": "reducible-rational",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"2\",\"denominator\":\"4\"}",
+      "reason": "noncanonical components"
+    },
+    {
+      "id": "noncanonical-zero",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"0\",\"denominator\":\"2\"}",
+      "reason": "zero must be 0/1"
+    },
+    {
+      "id": "negative-zero",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"-0\",\"denominator\":\"1\"}",
+      "reason": "noncanonical numeral"
+    },
+    {
+      "id": "leading-zero",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"01\",\"denominator\":\"2\"}",
+      "reason": "noncanonical numeral"
+    },
+    {
+      "id": "leading-plus",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"+1\",\"denominator\":\"2\"}",
+      "reason": "noncanonical numeral"
+    },
+    {
+      "id": "decimal-numeral",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"0.1\",\"denominator\":\"1\"}",
+      "reason": "integer strings only"
+    },
+    {
+      "id": "numeric-component",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":1,\"denominator\":\"2\"}",
+      "reason": "JSON number not accepted for rational component"
+    },
+    {
+      "id": "numerator-257-digits",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\",\"denominator\":\"1\"}",
+      "reason": "independent numerator digit limit"
+    },
+    {
+      "id": "denominator-257-digits",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"}",
+      "reason": "independent denominator digit limit"
+    },
+    {
+      "id": "unknown-rational-version",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/2\",\"numerator\":\"1\",\"denominator\":\"2\"}",
+      "reason": "unknown version"
+    },
+    {
+      "id": "unknown-quantity-version",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/2\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "unknown version"
+    },
+    {
+      "id": "unknown-nested-rational-version",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/2\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "nested version refused"
+    },
+    {
+      "id": "unknown-catalogue",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"unregistered\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "no fallback"
+    },
+    {
+      "id": "unknown-catalogue-version",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.1\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "exact version required"
+    },
+    {
+      "id": "unknown-profile",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"unknown\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "no ambient profile"
+    },
+    {
+      "id": "profile-mismatch",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"us-customary\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "unit/profile mismatch"
+    },
+    {
+      "id": "unit-missing",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"not.a.unit\",\"kind\":\"unknown\"}",
+      "reason": "unknown unit"
+    },
+    {
+      "id": "unit-case-alias",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"SI.GRAM\",\"kind\":\"unknown\"}",
+      "reason": "ordinal canonical ID required"
+    },
+    {
+      "id": "dimension-mismatch",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[1,0,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "wrong unit dimension"
+    },
+    {
+      "id": "dimension-count",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "eight exponents required"
+    },
+    {
+      "id": "dimension-over-budget",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[65,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"unknown\"}",
+      "reason": "exponent budget"
+    },
+    {
+      "id": "kind-mismatch",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4000\"},\"dimensions\":[3,0,0,0,0,0,0,0],\"catalogue\":\"math.standard\",\"catalogueVersion\":\"2026-10-exact-v1\",\"profile\":\"australian-culinary\",\"unit\":\"au-metric-cup\",\"kind\":\"mass\"}",
+      "reason": "known kind must agree with dimension"
+    },
+    {
+      "id": "unknown-kind-token",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4\"},\"dimensions\":[0,1,0,0,0,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.gram\",\"kind\":\"nutrient.protein\"}",
+      "reason": "unadmitted kind token; no Food semantics"
+    },
+    {
+      "id": "bare-cup",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4000\"},\"dimensions\":[3,0,0,0,0,0,0,0],\"catalogue\":\"math.standard\",\"catalogueVersion\":\"2026-10-exact-v1\",\"profile\":\"\",\"unit\":\"cup\",\"kind\":\"unknown\"}",
+      "reason": "ambiguous alias and absent explicit profile"
+    },
+    {
+      "id": "cup-alias-with-profile",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"4000\"},\"dimensions\":[3,0,0,0,0,0,0,0],\"catalogue\":\"math.standard\",\"catalogueVersion\":\"2026-10-exact-v1\",\"profile\":\"australian-culinary\",\"unit\":\"cup\",\"kind\":\"unknown\"}",
+      "reason": "canonical ID required even with explicit profile"
+    },
+    {
+      "id": "affine-temperature",
+      "codec": "quantity",
+      "utf8": "{\"version\":\"math-quantity/1\",\"base\":{\"version\":\"math-rational/1\",\"numerator\":\"5463\",\"denominator\":\"20\"},\"dimensions\":[0,0,0,0,1,0,0,0],\"catalogue\":\"math.inherited-standard\",\"catalogueVersion\":\"0.2.0\",\"profile\":\"si\",\"unit\":\"si.celsius\",\"kind\":\"unknown\"}",
+      "reason": "affine temperature outside v1"
+    },
+    {
+      "id": "duplicate-field",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"numerator\":\"1\",\"denominator\":\"2\"}",
+      "reason": "duplicate field"
+    },
+    {
+      "id": "unknown-field",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"2\",\"extra\":0}",
+      "reason": "closed fields"
+    },
+    {
+      "id": "missing-field",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\"}",
+      "reason": "closed fields"
+    },
+    {
+      "id": "malformed",
+      "codec": "rational",
+      "utf8": "{\"version\":",
+      "reason": "invalid JSON"
+    },
+    {
+      "id": "noncanonical-whitespace",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"1\",\"denominator\":\"2\"} ",
+      "reason": "noncanonical bytes"
+    },
+    {
+      "id": "noncanonical-order",
+      "codec": "rational",
+      "utf8": "{\"numerator\":\"1\",\"version\":\"math-rational/1\",\"denominator\":\"2\"}",
+      "reason": "noncanonical order"
+    },
+    {
+      "id": "noncanonical-escaped-digit",
+      "codec": "rational",
+      "utf8": "{\"version\":\"math-rational/1\",\"numerator\":\"\\u0031\",\"denominator\":\"2\"}",
+      "reason": "noncanonical lexical bytes"
+    }
+  ],
+  "additionalByteVectors": [
+    {
+      "id": "utf8-over-limit",
+      "construction": "16385 ASCII space bytes",
+      "expected": "FormatException before JSON parsing"
+    },
+    {
+      "id": "utf8-exact-limit-malformed",
+      "construction": "16384 ASCII space bytes",
+      "expected": "FormatException (not valid JSON); does not claim a canonical valid payload can reach the limit"
+    },
+    {
+      "id": "invalid-utf8",
+      "hex": "ff",
+      "expected": "FormatException"
+    },
+    {
+      "id": "utf8-bom",
+      "construction": "efbbbf prefix then valid canonical rational",
+      "expected": "FormatException"
+    }
+  ],
+  "limitsOfAdmission": {
+    "productionApiAdmitted": false,
+    "providerAdmitted": false,
+    "wireImplemented": false,
+    "packageAvailable": false,
+    "publication": false
+  }
+}
