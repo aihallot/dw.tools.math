@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.314 (RS633): [M15 quantity-model Question](docs/planning/decisions/m15-quantity-model-question-rs633.md) is active, with pinned existing source and finite decision criteria. The [owner-approved RS632 replan](docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md) retains M13 C03 VERIFY blocked on MATH-XR-009, all final domain Discovery gates, M20 integration, historical evidence and publication boundaries. No new typed API or provider is admitted.
+Current roadmap revision 0.1.315 (RS634): [M15 quantity-model Question closure and Observation protocol](docs/planning/decisions/m15-quantity-observation-protocol-rs634.md) preserve the 12/12 RS633 baseline and ready the finite Observation. The [owner-approved RS632 replan](docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md) retains M13 C03 VERIFY blocked on MATH-XR-009, all final domain Discovery gates and M20 integration. No new typed API or provider is admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
