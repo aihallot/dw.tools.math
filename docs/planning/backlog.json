@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.316",
+  "plan_version": "0.1.317",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -386,7 +386,8 @@
         "M15-W01-C01",
         "M15-W01-C02",
         "M15-W01-C03",
-        "M15-W01-C04"
+        "M15-W01-C04",
+        "M15-W01-C05"
       ],
       "depends_on": [
         "M12"
@@ -13690,7 +13691,12 @@
         "docs/planning/decisions/m15-quantity-observation-protocol-rs634.md",
         ".aura/workflow/reports/RS634/attempt-001.json",
         "docs/planning/decisions/m15-catalog-observation-rs635.md",
-        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
+        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs",
+        ".aura/workflow/reports/RS636/attempt-001.json",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        "docs/engineering/VerifyM15DataFoodOwnerReview.cs"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13734,8 +13740,8 @@
           ]
         }
       ],
-      "readiness": "RS635 activates Observation and targets actual catalogue roster, exact conversion-tuple overlap, profile ambiguity and the legacy dimension-only kind boundary. External authority, architecture decision and typed implementation remain pending.",
-      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior. RS635 adds a focused test-only catalogue observation using the existing source test project and exact definitions. It accounts for 78 expected declarations, 13 expected strict/inherited conversion-tuple pairs, separate profile identities and three explicit dimension-only observations; no semantic equivalence or production kind admission is inferred."
+      "readiness": "RS637 reconciles RS636 and the Tools RS553 owner review; M15 Observation remains active. Prioritize bounded architecture criteria and Decision, then the new independently admissible C05 wire slice. No implementation or release admission.",
+      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior. RS635 adds a focused test-only catalogue observation using the existing source test project and exact definitions. It accounts for 78 expected declarations, 13 expected strict/inherited conversion-tuple pairs, separate profile identities and three explicit dimension-only observations; no semantic equivalence or production kind admission is inferred. RS636 confirmed the finite SI/UCUM reference comparison (22 exact selected tuples, seven literal symbol gaps). The owner-directed Tools RS553 request adds an independent minimal wire phase M15-W01-C05. Complete the existing bounded architecture Observation/Decision first, including explicit unknown kind, stable catalogue/profile identity and canonical exact numeral reuse criteria. Prioritize C05 immediately after C01; C02 and C03 remain separately admissible. Do not depend on M15 C04/M13, full static typing or IR to qualify minimal wire. The wire is HOLD pending actual independent contract and package availability evidence."
     },
     {
       "id": "M15-W01-C02",
@@ -13902,7 +13908,8 @@
       "status": "planned",
       "depends_on": [
         "M15-W01-C03",
-        "M13-W02-C05"
+        "M13-W02-C05",
+        "M15-W01-C05"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -16328,6 +16335,114 @@
         }
       ],
       "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+    },
+    {
+      "id": "M15-W01-C05",
+      "tag": "quantities",
+      "release": "M15",
+      "work_package": "M15-W01",
+      "title": "Minimal exact rational and quantity wire",
+      "kind": "code",
+      "size": "M",
+      "status": "planned",
+      "depends_on": [
+        "M15-W01-C01"
+      ],
+      "external_dependencies": [],
+      "requirements": [
+        "M15-W01-C05-R1"
+      ],
+      "deliverables": "Provide a separately qualifiable Math-owned, versioned lightweight rational and base-quantity wire contract with explicit stable unit/catalogue/profile identity, exactness and quantity-kind boundary. Reuse ExactRational, Quantity, DimensionVector and existing admitted catalogue/transform logic; assess extraction of neutral canonical integer primitives without introducing an IR or Discovery runtime dependency. Deliver immutable package-only availability through separately authorized release if needed.",
+      "acceptance": "Independent canonical rational and exact decimal vectors, 250 g = 1/4 kg with explicit catalogue/profile and mass dimension, explicit unknown kind and dimension/kind refusal, bounded canonical JSON strings, zero denominator, malformed/unknown schema/unit/profile, mismatched dimensions, ambiguous cup, independent numeral/byte limits and deterministic replay/version refusals. Preserve legacy dynamic Quantity and math-ir/1; no silent double coercion. Exact package-only independent consumer with pinned versions, archive/DLL hashes, audited lock and actual availability receipt before wire handoff is accepted.",
+      "boundary_acceptance": "Math owns representation and wire; Data/Food owns nutrient identity, lexical source provenance and migration. No sibling writes, implicit semantic equivalence, new public license, production cutover, or unapproved feed publication. Classify API additions locally; final Discovery gate remains separate.",
+      "test_suites": [
+        "CONTRACT",
+        "EXACT",
+        "BOUNDARY",
+        "REPLAY",
+        "INTEROP",
+        "PACKAGE"
+      ],
+      "proposed_files": [
+        "src/projects/dw.quantities",
+        "src/projects/dw.quantities.standard",
+        "tests/projects/dw.quantities.tests",
+        "docs/distribution",
+        "docs/coordination/handovers"
+      ],
+      "proposed_test_file": null,
+      "proposed_commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "Refine actual focused RED/GREEN and package-only qualification commands before readiness."
+      ],
+      "files": [],
+      "commands": [],
+      "evidence": [],
+      "tasks": [
+        {
+          "id": "M15-W01-C05-T1",
+          "title": "Bounded exact wire contract and implementation",
+          "behavior": "Choose minimal source-neutral wire shape and reuse existing exact representation and catalogue resolution. Qualify versioned canonical read/write and explicit refusals without waiting for expanded typed quantities or Discovery.",
+          "test_case": "Independent RED/GREEN/VERIFY positive, negative and replay corpus; independent exact integer bounds and canonicalization, explicit catalogue/profile/quantity-kind boundary and existing API/IR compatibility.",
+          "status": "planned",
+          "evidence": [],
+          "subtasks": [
+            {
+              "id": "M15-W01-C05-T1-R",
+              "title": "RED",
+              "description": "Pin existing source and IR canonical numeral behavior, choose minimal wire candidate schema and exact independent failing or missing-contract fixtures.",
+              "status": "planned",
+              "evidence": []
+            },
+            {
+              "id": "M15-W01-C05-T1-G",
+              "title": "GREEN",
+              "description": "Implement only the admitted wire contract using existing exact numeric and catalogue primitives, without a competing arithmetic model.",
+              "status": "planned",
+              "evidence": []
+            },
+            {
+              "id": "M15-W01-C05-T1-V",
+              "title": "Verify and document",
+              "description": "Independently verify bounded contract, canonical replay, refusals, compatibility and source API disposition; package availability remains separate.",
+              "status": "planned",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "M15-W01-C05-T2",
+          "title": "Immutable package-only wire delivery",
+          "behavior": "Qualify the smallest source-free package graph exposing the wire contract and deliver an owner-controlled exact immutable private artifact only when separately authorized.",
+          "test_case": "Independent net11 package-only consumption with locked audit, exact archive/DLL/lock identity, positive/refusal/replay oracles, verified availability and rights; no production adoption or unauthorized publication.",
+          "status": "planned",
+          "evidence": [],
+          "subtasks": [
+            {
+              "id": "M15-W01-C05-T2-R",
+              "title": "RED",
+              "description": "Audit existing release route, exact dependency graph and missing package-only availability; freeze independent consumer and negative acquisition controls.",
+              "status": "planned",
+              "evidence": []
+            },
+            {
+              "id": "M15-W01-C05-T2-G",
+              "title": "GREEN",
+              "description": "Qualify exact unpublished package candidate and isolated consumer; no feed write without separate owner authorization.",
+              "status": "planned",
+              "evidence": []
+            },
+            {
+              "id": "M15-W01-C05-T2-V",
+              "title": "Verify and document",
+              "description": "After separate publication authority if needed, independently verify exact available package bytes and recipient-ready wire handoff; report HOLD until all required evidence exists.",
+              "status": "planned",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "readiness": "Planned only. Prioritize after M15 C01 Decision; no dependency on C02, C03, C04, M13 or IR. Refine exact wire shape, bounds, implementation placement, independent tests and candidate/publication controls before readiness."
     }
   ],
   "requirements": [
@@ -17604,6 +17719,13 @@
       "release": "M20",
       "owner": "M20-W01-C05",
       "acceptance": "Independent readiness evidence and explicit owner authorization required for actual private/public publication, reservation or downstream adoption; no assumed physical availability."
+    },
+    {
+      "id": "M15-W01-C05-R1",
+      "title": "Minimal exact rational and quantity wire",
+      "release": "M15",
+      "owner": "M15-W01-C05",
+      "acceptance": "Independent canonical rational and exact decimal vectors, 250 g = 1/4 kg with explicit catalogue/profile and mass dimension, explicit unknown kind and dimension/kind refusal, bounded canonical JSON strings, zero denominator, malformed/unknown schema/unit/profile, mismatched dimensions, ambiguous cup, independent numeral/byte limits and deterministic replay/version refusals. Preserve legacy dynamic Quantity and math-ir/1; no silent double coercion. Exact package-only independent consumer with pinned versions, archive/DLL hashes, audited lock and actual availability receipt before wire handoff is accepted."
     }
   ],
   "external_dependencies": [
@@ -18133,6 +18255,14 @@
         "M13-W02-C05"
       ],
       "disposition": "Cross-cutting requirement in M13 and every later admitted capability; see docs/planning/math-2.0/discovery-generation.md."
+    },
+    {
+      "source_id": "DT-MATH-PKG-ID-001-EXT-MATH-WIRE",
+      "title": "Data/Food owner-directed minimal exact wire request (Tools RS553)",
+      "targets": [
+        "M15-W01-C05"
+      ],
+      "disposition": "Accepted Math planning scope; wire admission HOLD until the separate contract and package-only availability qualify. Evidence: docs/coordination/handovers/dt-math-pkg-id-001-rs637.json."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 **Objective:** extract the AURA mathematical core, then build an independent, typed, qualified platform.
 
-Product plan 0.1.316. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
+Product plan 0.1.317. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
 
 Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps these levels to milestone/workPackage/phase/task/subtask.
 
@@ -39,7 +39,7 @@ M1 delivers the exact core early; 1.0 follows the M5 numerical/symbolic vertical
 
 - [Math 2.0 audit and roadmap](math-2.0/roadmap.md), [original audit](math-2.0/audit-original.fr.md), and [hierarchical Discovery specification](math-2.0/discovery-generation.md)
 
-Scope: 21 releases, 37 work packages, 129 chunks, 192 tasks, 576 subtasks, 182 requirements.
+Scope: 21 releases, 37 work packages, 130 chunks, 194 tasks, 582 subtasks, 183 requirements.
 
 Verify: dotnet run --file docs/planning/ValidatePlan.cs -- --check. Regenerate after editing with -- --write, exclusively outside preparation-safe validation. Self-tests: -- --self-test.
 

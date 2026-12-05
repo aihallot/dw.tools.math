@@ -37,6 +37,7 @@ Backlog projection. Coverage means planned responsibility, not acquired qualific
 | MATH2-COMPOSITION | Audit section 7: DAG, differentiation and mathematical models | M19-W01-C01, M19-W01-C02, M19-W01-C03, M19-W02-C01, M19-W02-C02, M19-W02-C03 |
 | MATH2-RELEASE | Audit sections 8–10: qualification and distribution | M20-W01-C01, M20-W01-C02, M20-W01-C03, M20-W01-C04, M20-W01-C05 |
 | MATH2-OWNER-HIERARCHICAL-SKILL | Owner addition: automatically generate optimal hierarchical skill from introspection and attributes with authored resources | M13-W01-C01, M13-W01-C02, M13-W01-C03, M13-W01-C04, M13-W02-C01, M13-W02-C02, M13-W02-C03, M13-W02-C04, M13-W02-C05 |
+| DT-MATH-PKG-ID-001-EXT-MATH-WIRE | Data/Food owner-directed minimal exact wire request (Tools RS553) | M15-W01-C05 |
 
 ## V1 framing criteria
 
