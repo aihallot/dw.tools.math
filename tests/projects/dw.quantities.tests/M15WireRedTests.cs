@@ -10,25 +10,39 @@ namespace Dw.Quantities.Tests;
 [TestClass]
 public sealed class M15WireRedTests
 {
-    // This is an absence observation for RED, not a production codec test.
-    // Replace this assertion with the actual public contract checks in GREEN.
+    // The historical absence result is retained in RS642's durable report.
+    // GREEN replaces only that assertion; the other five controls remain.
     [TestMethod]
-    public void ObserveMissingProposedWireTypesInCompiledAssemblies()
+    public void ProposedWireTypesAndSignaturesArePublicInTheirOwningAssemblies()
     {
         var core = typeof(ExactRational).Assembly;
         var standard = typeof(InheritedStandardUnitCatalog).Assembly;
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         Assert.AreEqual("dw.quantities.standard", standard.GetName().Name);
-        foreach (var name in new[] {
-            "dw.quantities.ExactRationalWireCodec",
-            "dw.quantities.standard.ExactQuantityWireCodec",
-            "dw.quantities.standard.ExactQuantityWireValue" })
-        {
-            Assert.IsNull(core.GetType(name, throwOnError: false, ignoreCase: false), name);
-            Assert.IsNull(standard.GetType(name, throwOnError: false, ignoreCase: false), name);
-            Console.WriteLine("MATH-RS642-WIRE-API|type=" + name + "|present=false");
-        }
-        Console.WriteLine("MATH-RS642-WIRE-API|missing=3|wireQualified=false|PASS");
+        CheckCodec(core, "dw.quantities.ExactRationalWireCodec", typeof(ExactRational));
+        CheckCodec(standard, "dw.quantities.standard.ExactQuantityWireCodec", typeof(ExactQuantityWireValue));
+        var value = standard.GetType("dw.quantities.standard.ExactQuantityWireValue", throwOnError: true)!;
+        Assert.IsTrue(value.IsPublic && value.IsSealed);
+        Assert.AreEqual(typeof(ExactQuantityWireValue), value);
+        Assert.AreEqual(typeof(Quantity), value.GetProperty("BaseQuantity")?.PropertyType);
+        foreach (var name in new[] { "CatalogueId", "CatalogueVersion", "Profile", "PresentationUnitId", "Kind" })
+            Assert.AreEqual(typeof(string), value.GetProperty(name)?.PropertyType, name);
+        foreach (var assembly in new[] { core, standard })
+            Assert.IsFalse(assembly.GetReferencedAssemblies().Any(x =>
+                x.Name is "dw.tools.math.ir" or "dw.tools.math.discovery"));
+        Console.WriteLine("MATH-RS644-WIRE-API|publicTypes=3|signatures=4|irDependency=false|PASS");
+    }
+
+    private static void CheckCodec(Assembly assembly, string name, Type valueType)
+    {
+        var codec = assembly.GetType(name, throwOnError: true)!;
+        Assert.IsTrue(codec.IsPublic && codec.IsAbstract && codec.IsSealed, name);
+        var encode = codec.GetMethod("Encode", BindingFlags.Public | BindingFlags.Static,
+            binder: null, types: new[] { valueType }, modifiers: null);
+        var decode = codec.GetMethod("Decode", BindingFlags.Public | BindingFlags.Static,
+            binder: null, types: new[] { typeof(ReadOnlyMemory<byte>) }, modifiers: null);
+        Assert.AreEqual(typeof(byte[]), encode?.ReturnType, name);
+        Assert.AreEqual(valueType, decode?.ReturnType, name);
     }
 
     [TestMethod]
