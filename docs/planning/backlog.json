@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.320",
+  "plan_version": "0.1.321",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -16403,7 +16403,7 @@
       "title": "Minimal exact rational and quantity wire",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -16454,7 +16454,9 @@
         "src/projects/dw.quantities/ExactRationalWireCodec.cs",
         "src/projects/dw.quantities.standard/ExactQuantityWireCodec.cs",
         ".aura/workflow/reports/RS640/attempt-001.json",
-        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
+        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md",
+        ".aura/workflow/reports/RS641/attempt-001.json",
+        "docs/planning/decisions/m15-minimal-wire-red-observation-rs642.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -16467,14 +16469,14 @@
           "title": "Bounded exact wire contract and implementation",
           "behavior": "Choose minimal source-neutral wire shape and reuse existing exact representation and catalogue resolution. Qualify versioned canonical read/write and explicit refusals without waiting for expanded typed quantities or Discovery.",
           "test_case": "Independent RED/GREEN/VERIFY positive, negative and replay corpus; independent exact integer bounds and canonicalization, explicit catalogue/profile/quantity-kind boundary and existing API/IR compatibility.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C05-T1-R",
               "title": "RED",
               "description": "Pin existing source and IR canonical numeral behavior, choose minimal wire candidate schema and exact independent failing or missing-contract fixtures.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -16525,8 +16527,8 @@
           ]
         }
       ],
-      "readiness": "RS641 readies only C05 T1 RED after C01 closure. Observe the actual missing proposed wire APIs and retained exact/catalogue/IR controls against the pinned expected-only corpus, with the existing quantity MSTest runner. No production mutation or package release.",
-      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency. RS641 reconciles the delivered C01 ADR and readies this phase, T1 and RED only. The 12 positive, 35 negative and four byte-boundary fixtures are expectations, not executed results. Keep GREEN, VERIFY and package-only T2 planned until their actual predecessor evidence."
+      "readiness": "RS642 activates C05, T1 and RED and adds six focused observations of missing proposed wire APIs and retained exact, mass, catalogue, affine and IR behavior. Actual RED evidence is required before closure or GREEN; the expected wire corpus remains unexecuted.",
+      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency. RS641 reconciles the delivered C01 ADR and readies this phase, T1 and RED only. The 12 positive, 35 negative and four byte-boundary fixtures are expectations, not executed results. Keep GREEN, VERIFY and package-only T2 planned until their actual predecessor evidence. RS642 activates the three ready nodes and adds six focused test-only observations. The strict absence assertion will be replaced by positive API contract checks during GREEN; the retained compatibility controls remain. No new-wire vector result or package availability is claimed."
     }
   ],
   "requirements": [
