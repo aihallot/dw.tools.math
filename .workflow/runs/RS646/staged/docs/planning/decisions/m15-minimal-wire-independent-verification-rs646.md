@@ -1,0 +1,17 @@
+# M15 C05 T1 — Independent exact wire source verification (RS646)
+
+RS645 delivered at `98ceb7b43009b6e499c900622167cc2fe7b1e95c`, attempt 001, first-pass success, executor 0.1.82. RED and GREEN are done; VERIFY is ready. This run activates VERIFY and collects independent source evidence, without changing either codec, the production project graph, or historical oracles. It does not close VERIFY or admit T2 before actual delivery.
+
+## Independent finite catalogue and wire observations
+
+The new M15WireVerifyTests uses the 78 exact catalogue rows observed before the wire existed, from [RS635's delivered report](../../../.aura/workflow/reports/RS635/attempt-001.json). The test-only literal roster retains each catalogue, canonical ID, explicit system/profile, eight dimensions, exact scale, offset and transform. Wire selectors/versions are pinned to RS640, not derived from the codec. Expected bytes are constructed independently from those rows and selected exact magnitudes. Expected counts: 75 linear units with three base magnitudes each (225 canonical round trips), four explicit mass round trips, three affine refusals, six profile tokens. Test 150 cross-catalogue, 375 cross-profile, 75 ordinal-case, 75 unadmitted-kind, 75 version and 71 dimension-incompatible mass substitutions, each at encode and decode. The same catalogue definitions must retain the observed scale/offset semantics. Unknown kind is not a typed-domain authorization.
+
+Further independent controls cover simultaneous and asymmetric 256-digit limits, five 257-digit refusals, signed and zero values, nested lexical alternatives and invalid byte/padding boundaries, including subsequent valid decode. Retain the complete 51-vector RS640 corpus and RS644's successful GREEN/compatibility controls without duplication or modification of those files.
+
+## Local API and dependency disposition
+
+For the three source-added public types, require four declared codec method signatures and explicit ownership by core/Standard; these methods are transport infrastructure, not independent mathematical capabilities. Require the sealed record's six init-only data properties, one public positional constructor, and its complete expected declared public method roster (20, including 12 accessors and eight generated record members). The public record infrastructure is construction/data/equality support, not a mathematical capability. The local observation is not a global metadata overlay or a Discovery registry classification; retain the final M15 C04/M20 owner gate and existing M13/MATH-XR-009 holds. Require actual non-BCL assembly references to match the existing core (none), Expression (core), Standard (core and Expression) closure. Do not infer native AOT or package compatibility from source tests.
+
+## Validation order
+
+First run focused new VERIFY and retained M15 GREEN/RED compatibility tests. Next run the selected existing quantity catalogue, rational/budget/dimension/expression/electrochemical/binary64 regression classes. Finally run selected historical IR canonical/boundary/generated JSON tests. All use locked restore and NuGet audit; actual test totals and markers are recorded locally. No whole-solution certification, no package build, publication, provider, Discovery admission or consumer cutover. EXT-MATH-WIRE remains HOLD until both independent source and immutable package-only evidence are accepted. M13 remains blocked. After actual delivery, reconcile VERIFY and T1 before readying T2 RED.
