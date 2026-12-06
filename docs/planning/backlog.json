@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.334",
+  "plan_version": "0.1.335",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13810,7 +13810,7 @@
       "title": "Canonical catalog and conversion policies",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -13858,11 +13858,13 @@
         "src/projects/dw.quantities.standard/PureUnitConverter.cs",
         "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
         "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs",
-        "tests/projects/dw.quantities.tests/M15CatalogPolicyRedTests.cs"
+        "tests/projects/dw.quantities.tests/M15CatalogPolicyRedTests.cs",
+        ".aura/workflow/reports/RS655/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-policy-red-observation-rs656.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M15CatalogPolicyRedTests|FullyQualifiedName~M15CatalogObservationTests\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true"
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M15CatalogPolicyRedTests|FullyQualifiedName~M15CatalogObservationTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -13871,14 +13873,14 @@
           "title": "Canonical catalog and conversion policies",
           "behavior": "Extend qualified SI/base/derived, SI and binary prefixes, imperial, affine/log units with stable identifiers, provenance, versioned extensibility and conversion rules.",
           "test_case": "Golden exact/approximate unit conversions, inverse/round-trip policy and illegal operations; preserve historical catalog identities; no double counting or invented definitions.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -13898,8 +13900,8 @@
           ]
         }
       ],
-      "readiness": "RS655 readies C02/T1/RED only after C01 design closure; independent of C05 publication and M13. First bounded RED observes existing definition validation, exact versus affine policies, selected literal symbol gaps and historical catalogue identity using the existing quantity test project. No production mutation; GREEN and VERIFY remain planned.",
-      "refinement": "RED: reuse RS635\u0027s 78 declared IDs and RS636\u0027s finite reference comparison, without relabeling historical catalogues or importing an external standard. Pin independent expected controls for existing linear and tagged absolute/interval temperature conversions (including 32 F = 0 C, 18 F interval = 10 C interval, and incompatible dimensions refusal), observe the current constructor\u0027s acceptance of negative scale and nonzero offset for a linear definition as legacy policy gaps rather than rewriting the old contract, observe the two existing transform kinds and the seven absent literal symbols cd, N, J, Hz, Bq, rad, dB; no claim about entire SI/UCUM coverage. Test-only missing-policy observations should pass when the documented gap is measured; unexpected observations fail. Use the existing MSTest project and the retained roster/profile test, with locked restore and NuGet Audit. No source/catalogue mutation or new package during RED. Subsequent GREEN must separately admit versioned catalogue extension and explicit transform/numeric policy, distinguish quantity kind from dimension, preserve all historical identities and wire selectors, and refuse rather than approximate unsupported nonlinear conversions. Refine later slices from RED evidence; no blanket coverage, provider, generator or Discovery admission. Verify exact golden values, inverse/round-trip and invalid operations against independent oracles; retain final Discovery gate. Stop on any baseline mismatch; one focused test invocation and no full suite for the RED observation."
+      "readiness": "RS656 activates C02/T1/RED and measures six bounded catalogue-policy observations plus the five retained RS635 roster/profile/kind checks. Actual local receipt required before any GREEN readiness. C05 and M13 remain blocked; no product mutation.",
+      "refinement": "RED: reuse RS635\u0027s 78 declared IDs and RS636\u0027s finite reference comparison, without relabeling historical catalogues or importing an external standard. Pin independent expected controls for existing linear and tagged absolute/interval temperature conversions (including 32 F = 0 C, 18 F interval = 10 C interval, and incompatible dimensions refusal), observe the current constructor\u0027s acceptance of negative scale and nonzero offset for a linear definition as legacy policy gaps rather than rewriting the old contract, observe the two existing transform kinds and the seven absent literal symbols cd, N, J, Hz, Bq, rad, dB; no claim about entire SI/UCUM coverage. Test-only missing-policy observations should pass when the documented gap is measured; unexpected observations fail. Use the existing MSTest project and the retained roster/profile test, with locked restore and NuGet Audit. No source/catalogue mutation or new package during RED. Subsequent GREEN must separately admit versioned catalogue extension and explicit transform/numeric policy, distinguish quantity kind from dimension, preserve all historical identities and wire selectors, and refuse rather than approximate unsupported nonlinear conversions. Refine later slices from RED evidence; no blanket coverage, provider, generator or Discovery admission. Verify exact golden values, inverse/round-trip and invalid operations against independent oracles; retain final Discovery gate. Stop on any baseline mismatch; one focused test invocation and no full suite for the RED observation. RS656 stages six focused observations: three exact linear golden/inverse pairs, tagged temperature point/interval golden and inverse controls, three dimension/transform refusals, legacy negative scale and zero refusal, legacy linear offset and two tagged offset refusals, two transform names and seven absent literal symbols. Preserve the existing five RS635 tests; detailed actual output required. No historical contract is altered and no prospective policy is admitted by these observations."
     },
     {
       "id": "M15-W01-C03",
