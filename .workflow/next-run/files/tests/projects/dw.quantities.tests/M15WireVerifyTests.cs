@@ -278,7 +278,7 @@ public sealed class M15WireVerifyTests
         }
         var over = n + BigInteger.One;
         foreach (var (numerator, denominator) in new (BigInteger, BigInteger)[]
-            { (over, 1), (-over, 1), (1, over), (n, over), (over, d) })
+            { (over, 1), (-over, 1), (1, over), (n, over), (over, d - BigInteger.One) })
         {
             var value = new ExactRational(numerator, denominator);
             Assert.ThrowsExactly<ArgumentException>(() => _ = ExactRationalWireCodec.Encode(value));
@@ -382,11 +382,11 @@ public sealed class M15WireVerifyTests
         {
             var actual = actualProperties.Single(x => x.Name == property.Name);
             Assert.AreEqual(property.Type, actual.PropertyType);
-            Assert.IsNotNull(actual.GetMethod);
-            Assert.IsNotNull(actual.SetMethod);
-            Assert.IsTrue(actual.GetMethod.IsPublic);
-            Assert.IsTrue(actual.SetMethod.IsPublic);
-            Assert.IsTrue(actual.SetMethod.ReturnParameter.GetRequiredCustomModifiers().Contains(typeof(IsExternalInit)));
+            var getter = actual.GetMethod ?? throw new InvalidOperationException("Missing getter: " + property.Name);
+            var setter = actual.SetMethod ?? throw new InvalidOperationException("Missing setter: " + property.Name);
+            Assert.IsTrue(getter.IsPublic);
+            Assert.IsTrue(setter.IsPublic);
+            Assert.IsTrue(setter.ReturnParameter.GetRequiredCustomModifiers().Contains(typeof(IsExternalInit)));
             expectedMethods.Add(Signature(property.Type, "get_" + property.Name));
             expectedMethods.Add(Signature(typeof(void), "set_" + property.Name, property.Type));
         }
