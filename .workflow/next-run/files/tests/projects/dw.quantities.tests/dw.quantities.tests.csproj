@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>dw.quantities.tests</AssemblyName>
+    <RootNamespace>Dw.Quantities.Tests</RootNamespace>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../docs/planning/evidence/m15-minimal-wire-oracles-rs640.json"
+                      LogicalName="M15MinimalWireOraclesRS640.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/projects/dw.quantities/dw.quantities.csproj" />
+    <ProjectReference Include="../../../src/projects/dw.quantities.standard/dw.quantities.standard.csproj" />
+    <ProjectReference Include="../../../src/projects/dw.quantities.expression/dw.quantities.expression.csproj" />
+    <ProjectReference Include="../../../src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj" />
+  </ItemGroup>
+</Project>
