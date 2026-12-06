@@ -1,0 +1,26 @@
+# M15 C05 T2 — Independent candidate evidence and exact-promotion HOLD (RS654)
+
+RS653 delivered at `8e662b24823a419ca22b3fb1f922e088351923ae`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS653/attempt-001.json) records four preparation-safe structural validations and successful independent readback/recovery, with no mutation boundary violations.
+
+## Accepted candidate evidence, not actual feed availability
+
+All three original net11 archives, DLL hashes, and exact dependency edges matched the [RS652 identity record](m15-wire-package-green-closure-rs652.md). Original manifest, 32 source inputs, four retained transformed projects and four locks matched. Two package-only replays in separate caches: 72 positive executions, 86 decode refusals, 12 encode refusals and exact Expression arithmetic; all three loaded DLL identities and original lock SHA-256 `f71fd48ede30d02e85ff6a54a1b55d71baa2fb44f70f918e0c2680004ca57f01` matched. Actual NU1101 missing-core and NU1403 changed-content-hash refusals preserved their locks; exact-lock recovery passed. Audit enabled, originals and historical feed archives unchanged. No rebuild or publication.
+
+The [structured candidate dossier](../../distribution/m15-wire-exact-promotion-candidate-rs654.json) retains exact original paths, hashes, dependency closure and independently delivered evidence. This is a draft technical dossier, not an authenticated publication request, grant, reservation or recipient handoff. Preserve T2 VERIFY in progress, T2 and C05 in progress, and EXT-MATH-WIRE HOLD: the acceptance recipe still requires actual package availability and recipient-ready evidence.
+
+## Current route and policy observation
+
+The prior [M11 RS433 disposition](../../distribution/m11-private-promotion-blocked-rs433.md) observed an ordinary per-PackageId calendar preview mismatch for a cross-package ordinal. The RS651 producer selected three distinct ordinals across IDs, not three publisher-authorized next per-ID identities. The candidate archives themselves are valid and immutable; this selection is not evidence that the ordinary publication route admits them. Do not rebuild, renumber, create filler predecessors, publish an incomplete group, or bypass the shared publisher.
+
+Read-only reviewed upstream authority (no sibling changes):
+- [math-xr-007-profiled-historical-admission.md](https://github.com/aihallot/dw.tools.workflow/blob/33bf64935e963b6ffffeee210ad259b9ed5494ed/docs/coordination/responses/math-xr-007-profiled-historical-admission.md)
+- [rs1376-m088-s0-localservice-host-qualification-design.json](https://github.com/aihallot/dw.tools.workflow/blob/33bf64935e963b6ffffeee210ad259b9ed5494ed/docs/rs1376-m088-s0-localservice-host-qualification-design.json)
+- [rs1359-m088-retained-meta-only-authorization.json](https://github.com/aihallot/dw.tools.workflow/blob/33bf64935e963b6ffffeee210ad259b9ed5494ed/docs/rs1359-m088-retained-meta-only-authorization.json)
+- [SHARED-COOPERATIVE-WRITER-QUALIFIED-HANDOFF.md](https://github.com/aihallot/dw.tools/blob/5a1bff58fc27de8ae79c60c94fe67fe59d1a6166/docs/planning/data-transition/coordination/responses/math-xr-007/SHARED-COOPERATIVE-WRITER-QUALIFIED-HANDOFF.md)
+Qualified shared mechanics are not operational authority; S0 host admission work and meta-only progression do not admit G1 dependency-linked real publication. No verified stable G1 operational release or actual destination grant for this three-member group is present. The separate historical M11 pair and Ciqual destination authority do not authorize this cohort.
+
+Reuse the installed stable DWF read-only planner pattern from RS433, not a local imitation or new publication implementation. Re-open only the exact candidate manifest and archive fingerprints, check canonical target absence and original historical archive hashes, check the existing proprietary packaging/redistribution attestation and actual nuspec license/notice fields, and observe the ordinary per-ID calendar preview for the encoded date 2026-12-06 and explicit NUGET_LOCAL. Record actual installed version, executable digest and exact previews. No planner result, even a match for all three, grants operational admission or group publication. Unknown/refused planner output cannot establish eligibility. Recheck original hashes and target absence. No real feed or journal write, new version selection or test rebuild.
+
+## Remaining work
+
+Retain the exact archives as a G1 cohort. Before real publication, obtain owner-approved actual destination, stable admitted G1 route, whole-group preflight and provenance/evidence/rights review, separate explicit authorization of these three exact archive hashes and dependency order, any required qualified rehearsal and independent actual-feed readback. A subsequent recipient acquisition and owner relay remain distinct from Math candidate qualification. No external transmission or sibling mutation. If ordinary policy mismatches, retain the blocker explicitly and coordinate with the existing MATH-XR-007 owner channel only through a user-authorized relay. Do not create a parallel promotion programme. M13 remains blocked and final Discovery/M20 gates remain intact.
