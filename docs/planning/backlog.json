@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.319",
+  "plan_version": "0.1.320",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13635,7 +13635,7 @@
       "title": "Semantic model and source inventory",
       "kind": "spike",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -13704,7 +13704,9 @@
         "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
         ".aura/workflow/reports/RS639/attempt-001.json",
         "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
-        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json"
+        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+        ".aura/workflow/reports/RS640/attempt-001.json",
+        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13713,15 +13715,47 @@
         "dotnet run --file docs/engineering/VerifyM15ReferenceComparison.cs -- --check",
         "dotnet run --file docs/engineering/ProbeM15TypedQuantityDesign.cs -- --check"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS633/attempt-001.json",
+        "docs/planning/decisions/m15-quantity-model-question-rs633.md",
+        ".aura/workflow/reports/RS635/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md",
+        ".aura/workflow/reports/RS636/attempt-001.json",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        ".aura/workflow/reports/RS637/attempt-001.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        ".aura/workflow/reports/RS638/attempt-001.json",
+        "docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md",
+        "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+        ".aura/workflow/reports/RS640/attempt-001.json",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
+      ],
       "tasks": [
         {
           "id": "M15-W01-C01-T1",
           "title": "Semantic model and source inventory",
           "behavior": "Inventory existing exact Quantity/DimensionVector and catalogs (including electrochemistry); design distinct numeric value, dimension, quantity kind, unit and policy; compare provider/code generation choices and BIPM/UCUM provenance.",
           "test_case": "ADR and finite catalog comparison; same-dimension non-equivalence (energy/torque, Hz/Bq, angle/scalar), absolute vs delta temperature and affine/log conversions explicitly accounted for.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS633/attempt-001.json",
+            "docs/planning/decisions/m15-quantity-model-question-rs633.md",
+            ".aura/workflow/reports/RS635/attempt-001.json",
+            "docs/planning/decisions/m15-catalog-observation-rs635.md",
+            ".aura/workflow/reports/RS636/attempt-001.json",
+            "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+            ".aura/workflow/reports/RS637/attempt-001.json",
+            "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+            ".aura/workflow/reports/RS638/attempt-001.json",
+            "docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md",
+            "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+            ".aura/workflow/reports/RS640/attempt-001.json",
+            "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+            "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+            "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
+          ],
           "subtasks": [
             {
               "id": "M15-W01-C01-T1-A",
@@ -13754,14 +13788,19 @@
               "id": "M15-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS640/attempt-001.json",
+                "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+                "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+                "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS640 activates Decision, records the bounded architecture ADR and pins independent expected C05 wire vectors. C01 remains in progress until durable Decision closure.",
-      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior. RS635 adds a focused test-only catalogue observation using the existing source test project and exact definitions. It accounts for 78 expected declarations, 13 expected strict/inherited conversion-tuple pairs, separate profile identities and three explicit dimension-only observations; no semantic equivalence or production kind admission is inferred. RS636 confirmed the finite SI/UCUM reference comparison (22 exact selected tuples, seven literal symbol gaps). The owner-directed Tools RS553 request adds an independent minimal wire phase M15-W01-C05. Complete the existing bounded architecture Observation/Decision first, including explicit unknown kind, stable catalogue/profile identity and canonical exact numeral reuse criteria. Prioritize C05 immediately after C01; C02 and C03 remain separately admissible. Do not depend on M15 C04/M13, full static typing or IR to qualify minimal wire. The wire is HOLD pending actual independent contract and package availability evidence. RS638 delivered seven positive runtime checks and five intended compiler refusals (four CS0019, one CS0029) in the disposable linked-core experiment. RS639 retains those observations and the source-only UnitsNet comparison, with no external provider admission. Decision must preserve the exact/dynamic kernel, distinguish kind from dimension/unit, choose explicit typed result laws and default/bridge policies, and refine C05 for independent minimal wire qualification. Prioritize C05 after C01 closure; no production API or generator selected by Observation. RS640 selects nominal typed facades over the existing exact kernel with explicit result-kind signatures, defers generators/providers and preserves dynamic, affine and exact/approximate semantics. C05 uses the existing core and Standard projects with nested versioned rational/base-quantity wire, explicit profile and kind, canonical UTF-8 and bounded refusal. The independent expected corpus is not a measured implementation result. Decision closure must ready C05 RED before C02/C03."
+      "readiness": "RS641 closes the bounded M15 C01 architecture and source-inventory phase against the delivered RS640 ADR and retained independent observations. This is a design decision, not a production typed API or wire qualification.",
+      "refinement": "M15 starts with an inventory and contract question, not provider or implementation admission. Reuse ExactRational, Quantity, DimensionVector, UnitDefinition and TemperatureMeasurement, both standard catalogues, the existing explicit electrochemical profile and converter. Compare quantity kind versus dimension (energy/torque, Hz/Bq, angle/scalar), numeric representation, absolute versus interval temperature, affine/log policies and external catalog provenance. Independently define finite positive and negative oracle criteria and evaluate provider/code-generation alternatives before deciding. Preserve existing exact and approximate contracts, six electrochemical identities and historical catalogues. The existing filtered source test is a retained baseline for later observation, not an RS632 test result. Subsequent observation and decision leaves remain planned. No new project, API, package or Discovery admission. RS633 defines the bounded question and alternative comparison, with the exact source corpus and independent numerical and type-system criteria. Existing electrochemical focused source tests are replayed as a baseline only. Observation will compare actual catalogues and qualified external authorities and exercise kind/transform/precision gaps before the Decision leaf. RS634 pins the Observation protocol: inventory the three existing catalogues separately, compare exact definition identities and cross-profile collisions, demonstrate the dimensional/kind boundary and existing affine arithmetic, and evaluate bounded external/reference and type-system alternatives before an ADR. The 12/12 RS633 electrochemical source regression is retained evidence; it does not qualify new typed behavior. RS635 adds a focused test-only catalogue observation using the existing source test project and exact definitions. It accounts for 78 expected declarations, 13 expected strict/inherited conversion-tuple pairs, separate profile identities and three explicit dimension-only observations; no semantic equivalence or production kind admission is inferred. RS636 confirmed the finite SI/UCUM reference comparison (22 exact selected tuples, seven literal symbol gaps). The owner-directed Tools RS553 request adds an independent minimal wire phase M15-W01-C05. Complete the existing bounded architecture Observation/Decision first, including explicit unknown kind, stable catalogue/profile identity and canonical exact numeral reuse criteria. Prioritize C05 immediately after C01; C02 and C03 remain separately admissible. Do not depend on M15 C04/M13, full static typing or IR to qualify minimal wire. The wire is HOLD pending actual independent contract and package availability evidence. RS638 delivered seven positive runtime checks and five intended compiler refusals (four CS0019, one CS0029) in the disposable linked-core experiment. RS639 retains those observations and the source-only UnitsNet comparison, with no external provider admission. Decision must preserve the exact/dynamic kernel, distinguish kind from dimension/unit, choose explicit typed result laws and default/bridge policies, and refine C05 for independent minimal wire qualification. Prioritize C05 after C01 closure; no production API or generator selected by Observation. RS640 selects nominal typed facades over the existing exact kernel with explicit result-kind signatures, defers generators/providers and preserves dynamic, affine and exact/approximate semantics. C05 uses the existing core and Standard projects with nested versioned rational/base-quantity wire, explicit profile and kind, canonical UTF-8 and bounded refusal. The independent expected corpus is not a measured implementation result. Decision closure must ready C05 RED before C02/C03. RS641 completes the accepted C01 design/inventory scope, retaining all prior observations and the delivered RS640 ADR. C05 is the sole ready successor; C02/C03/C04 keep their original acceptance and dependencies. No wire implementation or package admission."
     },
     {
       "id": "M15-W01-C02",
@@ -16364,7 +16403,7 @@
       "title": "Minimal exact rational and quantity wire",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -16413,7 +16452,9 @@
         "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
         "tests/projects/dw.quantities.tests/M15WireRedTests.cs",
         "src/projects/dw.quantities/ExactRationalWireCodec.cs",
-        "src/projects/dw.quantities.standard/ExactQuantityWireCodec.cs"
+        "src/projects/dw.quantities.standard/ExactQuantityWireCodec.cs",
+        ".aura/workflow/reports/RS640/attempt-001.json",
+        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -16426,14 +16467,14 @@
           "title": "Bounded exact wire contract and implementation",
           "behavior": "Choose minimal source-neutral wire shape and reuse existing exact representation and catalogue resolution. Qualify versioned canonical read/write and explicit refusals without waiting for expanded typed quantities or Discovery.",
           "test_case": "Independent RED/GREEN/VERIFY positive, negative and replay corpus; independent exact integer bounds and canonicalization, explicit catalogue/profile/quantity-kind boundary and existing API/IR compatibility.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C05-T1-R",
               "title": "RED",
               "description": "Pin existing source and IR canonical numeral behavior, choose minimal wire candidate schema and exact independent failing or missing-contract fixtures.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -16484,8 +16525,8 @@
           ]
         }
       ],
-      "readiness": "Planned until C01 closure. RS640 pins exact RED paths, command and expected v1 corpus; C05 is the priority independent successor, no wire admission.",
-      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency."
+      "readiness": "RS641 readies only C05 T1 RED after C01 closure. Observe the actual missing proposed wire APIs and retained exact/catalogue/IR controls against the pinned expected-only corpus, with the existing quantity MSTest runner. No production mutation or package release.",
+      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency. RS641 reconciles the delivered C01 ADR and readies this phase, T1 and RED only. The 12 positive, 35 negative and four byte-boundary fixtures are expectations, not executed results. Keep GREEN, VERIFY and package-only T2 planned until their actual predecessor evidence."
     }
   ],
   "requirements": [
