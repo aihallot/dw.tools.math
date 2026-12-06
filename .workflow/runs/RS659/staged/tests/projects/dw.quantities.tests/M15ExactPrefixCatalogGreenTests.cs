@@ -64,7 +64,7 @@ public sealed class M15ExactPrefixCatalogGreenTests
                 Check(actual, id, prefix.Name + root.Name, prefix.Symbol + root.Symbol,
                     root.Kind, root.Dimension, root.Scale * factor, UnitSystem.Si);
                 Assert.AreEqual("math.rs659.si-prefix", actual.Provenance, id);
-                Assert.AreEqual(actual, Find(id));
+                Assert.AreEqual(Find(id), actual);
                 Assert.AreEqual(factor, catalog.Convert(ExactRational.One, id, root.Id), id);
                 Assert.AreEqual(ExactRational.One, catalog.Convert(factor, root.Id, id), id);
             }
@@ -103,8 +103,8 @@ public sealed class M15ExactPrefixCatalogGreenTests
             Check(binaryEntry, binaryId, row.BinaryName + "byte", row.BinarySymbol + "B", "information", dimension, binaryFactor, UnitSystem.IecBinary);
             Assert.AreEqual("math.rs659.si-prefix", decimalEntry.Provenance);
             Assert.AreEqual("math.rs659.iec-binary-prefix", binaryEntry.Provenance);
-            Assert.AreEqual(decimalEntry, Find(decimalId));
-            Assert.AreEqual(binaryEntry, Find(binaryId));
+            Assert.AreEqual(Find(decimalId), decimalEntry);
+            Assert.AreEqual(Find(binaryId), binaryEntry);
             Assert.AreNotEqual(decimalFactor, binaryFactor);
             Assert.AreEqual(decimalFactor, catalog.Convert(ExactRational.One, decimalId, "information.byte"));
             Assert.AreEqual(binaryFactor, catalog.Convert(ExactRational.One, binaryId, "information.byte"));
