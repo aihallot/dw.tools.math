@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.331 (RS652): [M15 exact wire package GREEN closure](docs/planning/decisions/m15-wire-package-green-closure-rs652.md) accepts the actual three net11 candidate archives, audited locks and frozen binary consumer result, and readies independent exact-byte VERIFY. [RS651 candidate construction](docs/planning/decisions/m15-wire-package-green-candidates-rs651.md) retains the local original manifest and archives; the frozen [RS640 oracle](docs/planning/evidence/m15-minimal-wire-oracles-rs640.json) is unchanged. No rebuild or real promotion is authorized. EXT-MATH-WIRE remains HOLD; M13 remains blocked and final Discovery/M20 gates remain. No publication, provider or consumer cutover admitted.
+Current roadmap revision 0.1.332 (RS653): [M15 exact wire independent package verification](docs/planning/decisions/m15-wire-package-independent-verification-rs653.md) activates VERIFY for the original RS651 archives and manifest, exact consumer lock, two independent binary replays and controlled acquisition/refusal/recovery. [RS652 GREEN closure](docs/planning/decisions/m15-wire-package-green-closure-rs652.md) retains the immutable candidate identities; no rebuilding, publication or new version selection. EXT-MATH-WIRE remains HOLD; M13 remains blocked and final Discovery/M20 gates remain. No provider or consumer cutover admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
