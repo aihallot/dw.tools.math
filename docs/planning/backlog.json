@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.333",
+  "plan_version": "0.1.334",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13810,7 +13810,7 @@
       "title": "Canonical catalog and conversion policies",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -13841,8 +13841,29 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md",
+        ".aura/workflow/reports/RS635/attempt-001.json",
+        ".aura/workflow/reports/RS636/attempt-001.json",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/UnitDefinition.cs",
+        "src/projects/dw.quantities.standard/StandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/InheritedStandardUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/ElectrochemicalUnitProfile.cs",
+        "src/projects/dw.quantities.standard/StandardExpressionUnitResolver.cs",
+        "src/projects/dw.quantities.standard/PureUnitConverter.cs",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs",
+        "tests/projects/dw.quantities.tests/M15CatalogPolicyRedTests.cs"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M15CatalogPolicyRedTests|FullyQualifiedName~M15CatalogObservationTests\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -13850,14 +13871,14 @@
           "title": "Canonical catalog and conversion policies",
           "behavior": "Extend qualified SI/base/derived, SI and binary prefixes, imperial, affine/log units with stable identifiers, provenance, versioned extensibility and conversion rules.",
           "test_case": "Golden exact/approximate unit conversions, inverse/round-trip policy and illegal operations; preserve historical catalog identities; no double counting or invented definitions.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13877,7 +13898,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS655 readies C02/T1/RED only after C01 design closure; independent of C05 publication and M13. First bounded RED observes existing definition validation, exact versus affine policies, selected literal symbol gaps and historical catalogue identity using the existing quantity test project. No production mutation; GREEN and VERIFY remain planned.",
+      "refinement": "RED: reuse RS635\u0027s 78 declared IDs and RS636\u0027s finite reference comparison, without relabeling historical catalogues or importing an external standard. Pin independent expected controls for existing linear and tagged absolute/interval temperature conversions (including 32 F = 0 C, 18 F interval = 10 C interval, and incompatible dimensions refusal), observe the current constructor\u0027s acceptance of negative scale and nonzero offset for a linear definition as legacy policy gaps rather than rewriting the old contract, observe the two existing transform kinds and the seven absent literal symbols cd, N, J, Hz, Bq, rad, dB; no claim about entire SI/UCUM coverage. Test-only missing-policy observations should pass when the documented gap is measured; unexpected observations fail. Use the existing MSTest project and the retained roster/profile test, with locked restore and NuGet Audit. No source/catalogue mutation or new package during RED. Subsequent GREEN must separately admit versioned catalogue extension and explicit transform/numeric policy, distinguish quantity kind from dimension, preserve all historical identities and wire selectors, and refuse rather than approximate unsupported nonlinear conversions. Refine later slices from RED evidence; no blanket coverage, provider, generator or Discovery admission. Verify exact golden values, inverse/round-trip and invalid operations against independent oracles; retain final Discovery gate. Stop on any baseline mismatch; one focused test invocation and no full suite for the RED observation."
     },
     {
       "id": "M15-W01-C03",
@@ -16403,7 +16425,7 @@
       "title": "Minimal exact rational and quantity wire",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -16500,7 +16522,10 @@
         ".aura/workflow/reports/RS653/attempt-001.json",
         "docs/planning/decisions/m15-wire-candidate-verification-and-promotion-hold-rs654.md",
         "docs/engineering/ObserveM15WirePromotionPolicy.cs",
-        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json"
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        ".aura/workflow/reports/RS654/attempt-001.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        "docs/coordination/requests/MATH-XR-007-m15-g1-cohort-addendum-rs655.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -16570,7 +16595,7 @@
           "title": "Immutable package-only wire delivery",
           "behavior": "Qualify the smallest source-free package graph exposing the wire contract and deliver an owner-controlled exact immutable private artifact only when separately authorized.",
           "test_case": "Independent net11 package-only consumption with locked audit, exact archive/DLL/lock identity, positive/refusal/replay oracles, verified availability and rights; no production adoption or unauthorized publication.",
-          "status": "in_progress",
+          "status": "blocked",
           "evidence": [],
           "subtasks": [
             {
@@ -16601,14 +16626,17 @@
               "id": "M15-W01-C05-T2-V",
               "title": "Verify and document",
               "description": "After separate publication authority if needed, independently verify exact available package bytes and recipient-ready wire handoff; report HOLD until all required evidence exists.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "blocked",
+              "evidence": [],
+              "blocker": "MATH-XR-007 G1 HOLD: RS654 confirms two ordinary per-ID ordinal mismatches; stable G1 admission, actual destination and separate owner authorization, exact whole-group promotion, independent feed readback and recipient readiness are outstanding."
             }
-          ]
+          ],
+          "blocker": "MATH-XR-007 G1 HOLD: RS654 confirms two ordinary per-ID ordinal mismatches; stable G1 admission, actual destination and separate owner authorization, exact whole-group promotion, independent feed readback and recipient readiness are outstanding."
         }
       ],
-      "readiness": "RS654 reconciles actual independent candidate verification but keeps T2 VERIFY open for actual package availability and recipient-ready evidence. Record current G1 operational HOLD, exact candidate dossier and read-only ordinary per-ID calendar preview; no authority, publication or rebuild.",
-      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency. RS641 reconciles the delivered C01 ADR and readies this phase, T1 and RED only. The 12 positive, 35 negative and four byte-boundary fixtures are expectations, not executed results. Keep GREEN, VERIFY and package-only T2 planned until their actual predecessor evidence. RS642 activates the three ready nodes and adds six focused test-only observations. The strict absence assertion will be replaced by positive API contract checks during GREEN; the retained compatibility controls remain. No new-wire vector result or package availability is claimed. RS643 closes RED from the actual corrected six-test report, preserves the five compatibility controls for GREEN, and readies only the bounded source implementation. VERIFY and immutable package-only T2 remain separate. RS644 implements the bounded source candidate in the two existing projects; embeds the unchanged oracle resource in the existing test project; replaces only the historical absence assertion and adds positive, negative, byte, encode, shape/depth and culture controls. No production dependency or package admission. RS645 closes GREEN from the delivered actual 12-test report: 12 positive, 35 negative, four byte vectors in both codecs, 18 encode refusals and five retained compatibility tests. VERIFY independently accounts for the complete finite catalogue/identity/profile roster, canonical/refusal bounds and public API disposition, then replays relevant quantity and IR regressions. T2 remains separate. RS646 adds test-only independent catalogue rows from RS635, canonical base replay and two-way identity refusals, simultaneous/asymmetric numeric limits, nested lexical/byte boundaries, explicit public record member accounting and non-BCL assembly closure. Retains the GREEN corpus and runs selected quantity and IR regressions. No production mutation or package admission. RS647 closes T1 from actual 105/105 tests, 229 independent round trips, 821 identity substitutions refused in both directions, numeric/lexical boundaries and compiled API/dependency accounting. T2 RED audits the existing release route, exact historical archive identities and coherent new package graph before candidate build; do not mix old exact core pins or select unbuilt versions. Independent locked package-only evidence and separate owner authorization for exact immutable publication remain mandatory. RS648 activates T2 and RED with a read-only BCL physical archive/nuspec/DLL and historical wire absence probe, exact source graph and legacy helper/modernized projection audit. Retain the three-package historical identity and require a coherent new three-package cohort; freeze independent consumer and acquisition controls before RED closure. RS649 freezes a source-free consumer of the unchanged RS640 literal corpus and three independently pinned loaded DLLs. Reuse the retained exact historical lock and isolated snapshots for actual old-API compile refusal, missing transitive and changed content hash refusals plus same-identity fresh-cache recovery. New candidate compilation and execution remain GREEN/VERIFY. RS650 accepts the three actual acquisition refusals, original-lock recovery and frozen fixture/oracle digests. Close RED, ready GREEN only: use the existing isolated net11 projection, coherent exact new calendar identities, three locked dependency edges, independent archive/DLL evidence and frozen package-only consumer. No real promotion before explicit owner authorization and independent readback. RS651 creates three distinct unused local calendar identities, packages in exact dependency order using a disposable RS573-derived projection, requires fresh-cache audited locks and executes the frozen independent binary fixture against the actual candidate DLLs. Retain the exact archives and candidate manifest for independent replay; no shared feed write. RS652 accepts the actual three net11 candidate identities 20260.20261206.1001/1002/1003, four audited locked graphs and frozen consumer result (36 positive executions, 43 decode and six encode refusals). Close GREEN and ready VERIFY for original-manifest and archive readback, exact-lock independent binary replay and candidate-specific negative acquisition/recovery, without rebuilding or publication. RS653 independently checks the original manifest and exact archive/DLL/nuspec identities, retained project/lock/source hashes and complete candidate lock, then uses four fresh isolated caches for locked binary replay, two controlled acquisition refusals and same-lock recovery with replay. Preserve historical feed and original candidates; no rebuild or publication. RS654 accepts the independent exact-byte candidate readback and two binary replays without closing VERIFY. Retain the G1 candidate dossier and observe ordinary per-ID planner compatibility and existing rights metadata read-only. Stable G1 admission, separate destination/owner authority, exact promotion and actual-feed readback remain outstanding; do not rebuild or bypass policy."
+      "readiness": "RS655 records RS654 actual stable ordinary preview mismatch (one exact match out of three), blocks only C05/T2/VERIFY pending separately authorized G1 promotion and actual availability/recipient evidence, and retains the original qualified cohort. Resume this same VERIFY leaf; no rebuild, publication or recipient cutover.",
+      "refinement": "T1 RED: observe missing proposed ExactRationalWireCodec, ExactQuantityWireCodec and ExactQuantityWireValue in the actual compiled core/Standard surface, with existing exact decimal/binary/normalization, mass conversion, profile ambiguity and IR compatibility controls. Reuse existing quantity MSTest project and the pinned expected-only corpus; no production mutation in RED. GREEN: implement in the two existing projects, nested versioned exact rational envelope, explicit stable catalogue/version/profile/unit and unknown/explicit mass kind, strict canonical UTF-8, independent 256-digit/16 KiB/depth/ID/exponent bounds. Refuse unsupported transforms and identities; do not change legacy Quantity or math-ir/1. VERIFY: qualify canonical byte positives/negatives, replay and historical API/IR compatibility. T2 separately audits coherent exact package pins and qualified immutable package-only availability; new publication requires separate authorization. C05 depends only on C01; no provider, generator, Discovery, expanded catalogue or full typed model dependency. RS641 reconciles the delivered C01 ADR and readies this phase, T1 and RED only. The 12 positive, 35 negative and four byte-boundary fixtures are expectations, not executed results. Keep GREEN, VERIFY and package-only T2 planned until their actual predecessor evidence. RS642 activates the three ready nodes and adds six focused test-only observations. The strict absence assertion will be replaced by positive API contract checks during GREEN; the retained compatibility controls remain. No new-wire vector result or package availability is claimed. RS643 closes RED from the actual corrected six-test report, preserves the five compatibility controls for GREEN, and readies only the bounded source implementation. VERIFY and immutable package-only T2 remain separate. RS644 implements the bounded source candidate in the two existing projects; embeds the unchanged oracle resource in the existing test project; replaces only the historical absence assertion and adds positive, negative, byte, encode, shape/depth and culture controls. No production dependency or package admission. RS645 closes GREEN from the delivered actual 12-test report: 12 positive, 35 negative, four byte vectors in both codecs, 18 encode refusals and five retained compatibility tests. VERIFY independently accounts for the complete finite catalogue/identity/profile roster, canonical/refusal bounds and public API disposition, then replays relevant quantity and IR regressions. T2 remains separate. RS646 adds test-only independent catalogue rows from RS635, canonical base replay and two-way identity refusals, simultaneous/asymmetric numeric limits, nested lexical/byte boundaries, explicit public record member accounting and non-BCL assembly closure. Retains the GREEN corpus and runs selected quantity and IR regressions. No production mutation or package admission. RS647 closes T1 from actual 105/105 tests, 229 independent round trips, 821 identity substitutions refused in both directions, numeric/lexical boundaries and compiled API/dependency accounting. T2 RED audits the existing release route, exact historical archive identities and coherent new package graph before candidate build; do not mix old exact core pins or select unbuilt versions. Independent locked package-only evidence and separate owner authorization for exact immutable publication remain mandatory. RS648 activates T2 and RED with a read-only BCL physical archive/nuspec/DLL and historical wire absence probe, exact source graph and legacy helper/modernized projection audit. Retain the three-package historical identity and require a coherent new three-package cohort; freeze independent consumer and acquisition controls before RED closure. RS649 freezes a source-free consumer of the unchanged RS640 literal corpus and three independently pinned loaded DLLs. Reuse the retained exact historical lock and isolated snapshots for actual old-API compile refusal, missing transitive and changed content hash refusals plus same-identity fresh-cache recovery. New candidate compilation and execution remain GREEN/VERIFY. RS650 accepts the three actual acquisition refusals, original-lock recovery and frozen fixture/oracle digests. Close RED, ready GREEN only: use the existing isolated net11 projection, coherent exact new calendar identities, three locked dependency edges, independent archive/DLL evidence and frozen package-only consumer. No real promotion before explicit owner authorization and independent readback. RS651 creates three distinct unused local calendar identities, packages in exact dependency order using a disposable RS573-derived projection, requires fresh-cache audited locks and executes the frozen independent binary fixture against the actual candidate DLLs. Retain the exact archives and candidate manifest for independent replay; no shared feed write. RS652 accepts the actual three net11 candidate identities 20260.20261206.1001/1002/1003, four audited locked graphs and frozen consumer result (36 positive executions, 43 decode and six encode refusals). Close GREEN and ready VERIFY for original-manifest and archive readback, exact-lock independent binary replay and candidate-specific negative acquisition/recovery, without rebuilding or publication. RS653 independently checks the original manifest and exact archive/DLL/nuspec identities, retained project/lock/source hashes and complete candidate lock, then uses four fresh isolated caches for locked binary replay, two controlled acquisition refusals and same-lock recovery with replay. Preserve historical feed and original candidates; no rebuild or publication. RS654 accepts the independent exact-byte candidate readback and two binary replays without closing VERIFY. Retain the G1 candidate dossier and observe ordinary per-ID planner compatibility and existing rights metadata read-only. Stable G1 admission, separate destination/owner authority, exact promotion and actual-feed readback remain outstanding; do not rebuild or bypass policy. RS655 records the actual RS654 one-of-three ordinary planner match and no G1 admission; the existing MATH-XR-007 channel has an unsent cohort addendum. Preserve T1, RED and GREEN completions, suspend T2 VERIFY and proceed with independently admissible C02; no fabricated reservation or feed mutation.",
+      "blocker": "MATH-XR-007 G1 HOLD: RS654 confirms two ordinary per-ID ordinal mismatches; stable G1 admission, actual destination and separate owner authorization, exact whole-group promotion, independent feed readback and recipient readiness are outstanding."
     }
   ],
   "requirements": [
