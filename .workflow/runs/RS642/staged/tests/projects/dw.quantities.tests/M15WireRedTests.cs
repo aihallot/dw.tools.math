@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Reflection;
 using dw.quantities;
 using dw.quantities.standard;
 using Dw.Tools.Math.Ir;
@@ -57,7 +58,7 @@ public sealed class M15WireRedTests
     {
         var gram = InheritedStandardUnitCatalog.All.Single(x => x.Id == "si.gram");
         var kilogram = InheritedStandardUnitCatalog.All.Single(x => x.Id == "si.kilogram");
-        Assert.AreEqual("0.2.0", InheritedStandardUnitCatalog.Version);
+        Assert.AreEqual("0.2.0", ReadPublicStringConstant(typeof(InheritedStandardUnitCatalog), nameof(InheritedStandardUnitCatalog.Version)));
         Assert.AreEqual(UnitSystem.Si, gram.System);
         Assert.AreEqual(DimensionVector.MassDimension, gram.Dimension);
         Assert.AreEqual(UnitTransformKind.Linear, gram.TransformKind);
@@ -76,9 +77,9 @@ public sealed class M15WireRedTests
     [TestMethod]
     public void ObserveCatalogueIdentityAndCupAmbiguity()
     {
-        Assert.AreEqual("2026-10-exact-v1", StandardUnitCatalog.CatalogVersion);
-        Assert.AreEqual("math.si-electrochemical", ElectrochemicalUnitProfile.ProfileId);
-        Assert.AreEqual("2026-11-electrochemical-exact-v1", ElectrochemicalUnitProfile.ProfileVersion);
+        Assert.AreEqual("2026-10-exact-v1", ReadPublicStringConstant(typeof(StandardUnitCatalog), nameof(StandardUnitCatalog.CatalogVersion)));
+        Assert.AreEqual("math.si-electrochemical", ReadPublicStringConstant(typeof(ElectrochemicalUnitProfile), nameof(ElectrochemicalUnitProfile.ProfileId)));
+        Assert.AreEqual("2026-11-electrochemical-exact-v1", ReadPublicStringConstant(typeof(ElectrochemicalUnitProfile), nameof(ElectrochemicalUnitProfile.ProfileVersion)));
         Assert.AreEqual(3, StandardExpressionUnitResolver.FindCandidates("cup").Length);
         Assert.AreEqual(3, StandardExpressionUnitResolver.FindInheritedCandidates("cup").Length);
         Assert.ThrowsExactly<InvalidOperationException>(() => StandardExpressionUnitResolver.Resolve("cup"));
@@ -112,7 +113,7 @@ public sealed class M15WireRedTests
     public void ObserveHistoricalIrCanonicalBytesAndLexicalCompatibility()
     {
         const string canonical = "{\"version\":\"math-ir/1\",\"root\":{\"kind\":\"exact\",\"numerator\":\"1\",\"denominator\":\"2\"}}";
-        Assert.AreEqual("math-ir/1", IrCanonicalJsonCodec.Version);
+        Assert.AreEqual("math-ir/1", ReadPublicStringConstant(typeof(IrCanonicalJsonCodec), nameof(IrCanonicalJsonCodec.Version)));
         Assert.AreEqual(canonical, IrCanonicalJsonCodec.Encode(new IrExactScalar(new ExactRational(1, 2))));
         var lexicalAlternative = canonical.Replace("\"numerator\":\"1\"", "\"numerator\":\"+01\"", StringComparison.Ordinal);
         Assert.AreNotEqual(canonical, lexicalAlternative);
@@ -126,5 +127,16 @@ public sealed class M15WireRedTests
         Assert.ThrowsExactly<FormatException>(() => IrCanonicalJsonCodec.Decode(
             atLimit.Replace(digits, digits + "9", StringComparison.Ordinal)));
         Console.WriteLine("MATH-RS642-IR|version=math-ir/1|lexicalAlternativeAccepted=true|1024CharactersAccepted=true|1025CharactersRefused=true|newWireQualified=false|PASS");
+    }
+
+    // Read the compiled field metadata rather than comparing constants inlined
+    // by the test compiler. These are actual API identity observations.
+    private static string ReadPublicStringConstant(Type owner, string name)
+    {
+        var field = owner.GetField(name, BindingFlags.Public | BindingFlags.Static);
+        if (field is null || !field.IsLiteral || field.FieldType != typeof(string)
+            || field.GetRawConstantValue() is not string value)
+            throw new InvalidOperationException("Missing public string constant: " + owner.FullName + "." + name);
+        return value;
     }
 }
