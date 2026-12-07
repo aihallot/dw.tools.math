@@ -2,7 +2,7 @@
 
 **Objective:** extract the AURA mathematical core, then build an independent, typed, qualified platform.
 
-Product plan 0.1.353. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
+Product plan 0.1.354. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
 
 Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps these levels to milestone/workPackage/phase/task/subtask.
 
@@ -24,7 +24,7 @@ Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps the
 | [M13](versions/M13.md) | 1.8.0-preview | Generate a complete admitted, compact, deterministic hierarchical Math skill from safe introspection, explicit semantics and resources; qualify invocation surfaces independently. | blocked |
 | [M14](versions/M14.md) | 1.9.0-preview | Deliver provider-neutral explicit temporal semantics, representations, zone-aware calendars and configurable academic/fiscal/business policies. | planned |
 | [M15](versions/M15.md) | 1.10.0-preview | Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core. | blocked |
-| [M16](versions/M16.md) | 1.11.0-preview | Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles. | ready |
+| [M16](versions/M16.md) | 1.11.0-preview | Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles. | in_progress |
 | [M17](versions/M17.md) | 1.12.0-preview | Extend reproducible statistics, finite stochastic primitives and calendar-aware signal/time-series operations without importing decision policy. | planned |
 | [M18](versions/M18.md) | 1.13.0-preview | Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines. | planned |
 | [M19](versions/M19.md) | 1.14.0-preview | Deliver bounded pure compute graphs, differentiable operations, mathematical explanation and visualization models, keeping orchestration and education policy external. | planned |

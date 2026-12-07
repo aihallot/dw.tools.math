@@ -1,0 +1,18 @@
+# M16 C01 — Observe legacy exact numerical and measurement-adjacent contracts (RS675)
+
+RS674 delivered at `4f9e60f353495a074d8bc8e1b9bdcd404c6425ab`, attempt 001, first-pass success, executor 0.1.82. The [receipt](../../../.aura/workflow/reports/RS674/attempt-001.json) and [preparation proof](../../../.workflow/runs/RS674/preparation-proof.json) close M15 C03, preserve M15/M13 suspension and ready the M16 C01 RED chain under the owner-approved RS632 independent-domain plan. Activate that chain only; GREEN and VERIFY remain not ready.
+
+The first RED is observation of actual existing Math contracts, not a second metrology engine or a claim that Math lacks all measurement APIs. Reuse ExactRational, ExactBinaryNumber, ExactDecimalFormatter, ApproximateEquivalence, ExactQuantityComparison, QuantityTolerance, tagged TemperatureMeasurement and its qualified Standard conversions; retain nominal kind boundaries. Six new test methods in [M16MetrologyRedTests.cs](../../../tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs) target these expectations:
+
+| Observation | Expected before local execution |
+| --- | --- |
+| Decimal normalization | 1.2300 and 1.23 are the same rational 123/100; four-place formatter emits 1.23, not the original measurement lexeme. |
+| Rounding | +/-1.25 at one place: half-even +/-1.2, half-away +/-1.3; original exact values unchanged; invalid place limits refuse. |
+| Numeric representation | Decimal 1/10 and received binary64 3602879701896397/36028797018963968 differ by 1/180143985094819840 (binary minus decimal), despite equal rounded display. |
+| Comparison | Legacy symmetric max tolerance accepts 100 vs 102, refuses 100 vs 103 with absolute 1 and relative 1/50; independent dimensional and negative tolerance refusals. This comparison predicate is not uncertainty propagation. |
+| Tagged temperature | 0 C = 32 F = 5463/20 K; 9/5 F interval = 1 K interval; inclusive comparison, tag and negative tolerance refusals. No inference of uncertainty. |
+| Scoped compiled shape | Six selected value types retain their exact declared property rosters; the four selected measurement metadata properties are absent in those types only. Explicit nominal admission remains distinct from dimension-only legacy equality. |
+
+Retain the six M1W01C02Tests and ten M1W01C04 tests (eight implementation plus two historical RED controls). The inspected 16 retained cases and six new observations give 22 expected focused cases, subject to actual runner output. The filter is the already planned `dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter "FullyQualifiedName~M16MetrologyRedTests|FullyQualifiedName~M1W01C02Tests|FullyQualifiedName~M1W01C04" --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true`. No production source, project, dependency, provider, catalogue, wire or Discovery modification. No new package, publication or sibling write.
+
+Full C01 RED remains open. Next review the scientific and statistics source inventories and authoritative version-pinned physical constant and metrology references; establish independent constants, significant-figure/error, covariance propagation and invalid-covariance fixtures before any architecture admission. Existing comparison/rounding and paired-sample covariance must not be relabelled as measurement uncertainty, interval enclosure or a certified error estimate. No RED completion, GREEN or new scientific capability based on this first observation alone. M15 and M13 remain blocked; preserve the immutable wire cohort. Canonical roadmap revision 0.1.354.

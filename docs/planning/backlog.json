@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.353",
+  "plan_version": "0.1.354",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -400,7 +400,7 @@
       "version": "1.11.0-preview",
       "title": "Typed scientific laws and metrology",
       "outcome": "Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles.",
-      "status": "ready",
+      "status": "in_progress",
       "gate": "G-M16",
       "required_chunks": [
         "M16-W01-C01",
@@ -1022,7 +1022,7 @@
       "id": "M16-W01",
       "release": "M16",
       "title": "Physical and measurement foundations",
-      "status": "ready",
+      "status": "in_progress",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -14352,7 +14352,7 @@
       "title": "Uncertainty, constants and metrology foundations",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M15-W01-C03"
       ],
@@ -14406,7 +14406,10 @@
         "tests/projects/dw.quantities.tests/M1W01C02Tests.cs",
         "tests/projects/dw.quantities.tests/M1W01C04RedTests.cs",
         "tests/projects/dw.quantities.tests/M1W01C04Tests.cs",
-        "tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs"
+        "tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs",
+        ".aura/workflow/reports/RS674/attempt-001.json",
+        ".workflow/runs/RS674/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-core-red-observation-rs675.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -14419,14 +14422,14 @@
           "title": "Uncertainty, constants and metrology foundations",
           "behavior": "Qualify physical constants and provenance, measurement values/uncertainties, significant figures, absolute/relative errors and first-order propagation with covariance; distinguish interval and measurement claims.",
           "test_case": "Known exact constants and independent propagation fixtures including correlated terms, rounding and invalid covariance; declared uncertainty is not numerical error.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W01-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -14446,8 +14449,8 @@
           ]
         }
       ],
-      "readiness": "RS674 readies M16/W01/C01/T1/RED after bounded C03 closure under the owner-approved RS632 independent-domain plan. First test-only RED observes existing exact formatter, quantity comparison, nominal/dynamic and tagged-temperature boundaries; no new metrology implementation. Full constants, uncertainty, significant-figure/error, covariance propagation and invalid-covariance acceptance remain open.",
-      "refinement": "RED: inspect existing core ExactRational, ExactBinaryNumber, ExactDecimalFormatter, ApproximateEquivalence, ExactQuantityComparison/QuantityTolerance, ExactTemperatureComparison, tagged TemperatureMeasurement and already qualified nominal/standard contracts; retain the actual source and tests. The scientific assembly currently has no ProjectReference to core; do not introduce a project or dependency during observation. The existing statistics covariance estimates describe paired samples, not declared measurement uncertainty propagation. First bounded test-only slice in existing quantity tests: observe exact decimal normalization and formatter trimming (1.2300 and 1.23 equal rational; formatting 123/100 at four places returns 1.23), rounding tie and retained exact input; distinguish binary-exact 0.1 from decimal 1/10; compare dimension-compatible values 100 and 102 with absolute tolerance 1 and relative tolerance 1/50 (legacy symmetric max bound accepts), 100 and 103 refuses, wrong dimensions and negative tolerances refuse; confirm tagged absolute/interval temperature policy including refusal to compare a point with an interval or to use a point as absolute tolerance. Observe actual compiled nominal/legacy types and absence of a *selected proposed* explicit measurement-uncertainty/significant-figure contract on those inspected types only, without claiming absence throughout Math. Use existing test project, one focused test invocation including M1W01C02Tests and M1W01C04 controls; verify exact runner count before staging. No duplicate test-only implementation of the eventual metrology engine. Subsequent RED slices inspect existing scientific and statistics APIs and source inventory, establish authoritative version-pinned physical constant values/provenance (SI/BIPM and CODATA as appropriate) and independent expected covariance fixtures before choosing architecture. Expected-only first-order two-input variance cases for sensitivities (1,1), standard uncertainties (2,3) and covariance 0,\u002B3,-3 are 13,19,7; |covariance|\u003E6 refuses for that pair. General covariance needs symmetric PSD and declared dimensions/units, explicit budgets, precision and domain, not only pairwise bounds. Distinguish measurement uncertainty, numerical error and interval enclosure; no implicit distribution/confidence claim, no new provider or generator without evidence, no source/publishing changes in RED. Full accepted C01 scope remains open; refine subsequent implementation and independent scientific oracles from actual observations."
+      "readiness": "RS675 activates M16/W01/C01/T1/RED and stages six first legacy metrology observations with 16 retained controls (22 expected). Constants/provenance, measurement uncertainty and significant figures, errors and covariance propagation RED evidence remain open. No production mutation or GREEN readiness.",
+      "refinement": "RED: inspect existing core ExactRational, ExactBinaryNumber, ExactDecimalFormatter, ApproximateEquivalence, ExactQuantityComparison/QuantityTolerance, ExactTemperatureComparison, tagged TemperatureMeasurement and already qualified nominal/standard contracts; retain the actual source and tests. The scientific assembly currently has no ProjectReference to core; do not introduce a project or dependency during observation. The existing statistics covariance estimates describe paired samples, not declared measurement uncertainty propagation. First bounded test-only slice in existing quantity tests: observe exact decimal normalization and formatter trimming (1.2300 and 1.23 equal rational; formatting 123/100 at four places returns 1.23), rounding tie and retained exact input; distinguish binary-exact 0.1 from decimal 1/10; compare dimension-compatible values 100 and 102 with absolute tolerance 1 and relative tolerance 1/50 (legacy symmetric max bound accepts), 100 and 103 refuses, wrong dimensions and negative tolerances refuse; confirm tagged absolute/interval temperature policy including refusal to compare a point with an interval or to use a point as absolute tolerance. Observe actual compiled nominal/legacy types and absence of a *selected proposed* explicit measurement-uncertainty/significant-figure contract on those inspected types only, without claiming absence throughout Math. Use existing test project, one focused test invocation including M1W01C02Tests and M1W01C04 controls; verify exact runner count before staging. No duplicate test-only implementation of the eventual metrology engine. Subsequent RED slices inspect existing scientific and statistics APIs and source inventory, establish authoritative version-pinned physical constant values/provenance (SI/BIPM and CODATA as appropriate) and independent expected covariance fixtures before choosing architecture. Expected-only first-order two-input variance cases for sensitivities (1,1), standard uncertainties (2,3) and covariance 0,\u002B3,-3 are 13,19,7; |covariance|\u003E6 refuses for that pair. General covariance needs symmetric PSD and declared dimensions/units, explicit budgets, precision and domain, not only pairwise bounds. Distinguish measurement uncertainty, numerical error and interval enclosure; no implicit distribution/confidence claim, no new provider or generator without evidence, no source/publishing changes in RED. Full accepted C01 scope remains open; refine subsequent implementation and independent scientific oracles from actual observations. RS675 activates the M16 C01 RED chain and stages six test-only observations: decimal lexical normalization/display trimming, four independent rounding ties and exact input preservation, distinct decimal and received binary64 (exact difference 1/180143985094819840), existing symmetric quantity comparison and domain refusals, tagged temperature point/interval conversion and comparison/refusal, and six scoped compiled property rosters with selected absent measurement metadata and explicit kind bridges. Retain the inspected 16 formatter/comparison cases; 22 focused cases expected. No scientific constant admission, new uncertainty implementation or global absence claim. Keep RED open for subsequent source-inventory, authoritative constant and independent propagation fixtures."
     },
     {
       "id": "M16-W01-C02",
