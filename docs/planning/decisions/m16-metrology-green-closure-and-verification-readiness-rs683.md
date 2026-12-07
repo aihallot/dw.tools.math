@@ -1,0 +1,25 @@
+# M16 C01 — Bounded metrology GREEN closure and independent VERIFY readiness (RS683)
+
+RS682 delivered at `66db54c93e53288d30df62a8ae3b62f971dfcfce`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS682/attempt-001.json) and [preparation proof](../../../.workflow/runs/RS682/preparation-proof.json) attest 26/26 core, 78/78 symbolic and 180/180 scientific cases (284 scoped cases), four structural checks and no boundary violations or observed warnings.
+
+## Bounded GREEN disposition
+
+| Delivered slice | Actual evidence |
+| --- | --- |
+| RS678 explicit measurement | 146/146 focused cases; immutable exact represented quantity, declared uncertainty, kind and provenance, strict dimension and domain admission. |
+| RS679 physical constants | 153/153; seven exact SI definitions, three CODATA 2022 measured estimates, two exact derived constants, source provenance and finite catalogue. |
+| RS680 reporting and reference errors | 162/162; explicit decimal and significant-figure policies, retained exact values, reference-relative error and explicit zero-reference undefined outcome. |
+| RS681 first-order covariance | 172/172; full exact PSD admission before dimensional quadratic form, retained input snapshots and explicit refusals. |
+| RS682 shared root and uncertainty | 26/26 core, 78/78 symbolic and 180/180 scientific; shared bounded square-root primitive, retained symbolic semantics, exact rational or radical uncertainty and explicit numerical presentation. |
+
+These are cumulative scientific suites with separate core/symbolic regressions, not additive independent coverage. All five receipts are first-pass successes, each with four structural checks. RS675 and RS676 remain the independently frozen RED observations and expected fixtures; the [reference ledger](../evidence/m16-metrology-reference-oracles-rs676.json) is unchanged. The accepted recipe is implemented within its bounded scope. Zero uncertainty is not physical exactness; numerical presentation is not an interval or confidence guarantee. No universal GUM compliance, nonlinear propagation, new provider or general radical algebra is claimed.
+
+The pre-GREEN result `25cff2ab3a56f0393a9d371901e85561d7bc5400` to RS682 source comparison shows seven added production C# files, one modified historical symbolic C# file, one changed scientific project reference and two project lock files (one production and one test), plus six added test files. No other production/test source change was observed. The [source-pinned API disposition](../../discovery/qualification/m16-metrology-api-disposition-rs683.json) records thirteen additive public types (twelve scientific and one core) as Documented-only; existing symbolic public declarations retain their historical status. Four selected AgentCallable and zero BrokerReady remain unchanged; preserve all historical manifest/binding blobs. Actual compiled disposition remains VERIFY.
+
+## Independent VERIFY recipe
+
+Close only M16-W01-C01-T1-G and ready M16-W01-C01-T1-V; phase and task remain in progress. Inspect current source and existing tests before staging independent verification. Validate all thirteen actual compiled type/member shapes and absence of unexpected exported additions, including explicit immutable admission and absence of implicit conversions; preserve existing symbolic signatures and scope. Compare the pinned pre-GREEN and current source rosters, verify the scientific-to-quantities edge and locked audited restores, and reconcile actual compiled identities and historical Discovery checks. Do not equate source declarations with exhaustive binary metadata accounting.
+
+Independently exercise SI/CODATA and derived constant identities and dimensions against the frozen ledger, independent exact signed-sensitivity/PSD examples (including singular and indefinite matrices), rational and non-square roots, rounding midpoint and adjacent controls, explicit zero-reference and uncertainty-versus-error semantics, and resource refusals. Reuse the retained RED and GREEN suites as appropriate without counting overlapping methods twice. Keep the tagged temperature and historical symbolic regression boundaries. Check the existing read-only Discovery authority, generated manifest, bundled manifest, strict binding metadata, skill consistency and navigation checks without adding capabilities. Record actual focused runner counts, not planned totals.
+
+Source/API and package-consumer qualification must account for the added foundational API, modified symbolic implementation and new scientific project dependency. Historical package archives are immutable; no rebuild of an existing version or promotion/publication is authorized. If a distinct local candidate/archive qualification is required, plan it separately with exact identity and provenance; do not infer package compatibility from source tests. No sibling repository writes, provider, publication or consumer cutover. M13 and M15 stay blocked. RS683 is documentary/lifecycle only, no new scientific execution. Canonical roadmap revision 0.1.362.
