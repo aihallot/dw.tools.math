@@ -155,10 +155,14 @@ public sealed class M15CatalogVerificationTests
             "ExactImperialUnitCatalog", "ExactTemperatureUnitCatalog", "ApproximateCatalogEntry64",
             "ApproximateUnitConversion64", "ApproximateUnitCatalog64"
         };
-        var expectedNames = historical.Concat(additive).Select(name => "dw.quantities.standard." + name);
+        // Preserve the complete RS663 catalogue roster and admit only the separately
+        // scoped RS669 nominal angle type. No filtering of unexpected exported types.
+        var expectedNames = historical.Concat(additive).Append("ApproximatePlaneAngle64")
+            .Select(name => "dw.quantities.standard." + name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(16, exported.Length);
+        Assert.AreEqual(17, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal).SetEquals(expectedNames));
+        Assert.IsTrue(typeof(ApproximatePlaneAngle64).IsPublic && typeof(ApproximatePlaneAngle64).IsValueType);
         foreach (var name in additive)
         {
             var type = assembly.GetType("dw.quantities.standard." + name, throwOnError: true)!;
@@ -172,7 +176,7 @@ public sealed class M15CatalogVerificationTests
             .ToHashSet(StringComparer.Ordinal);
         Assert.IsTrue(nonFramework.SetEquals(new[] { "dw.quantities", "dw.quantities.expression" }),
             string.Join(",", nonFramework.Order(StringComparer.Ordinal)));
-        Console.WriteLine("MATH-RS663-TYPES|historical=8|additiveDocumented=8|exported=16|nonFrameworkReferences=2|completeApiAccounting=false|PASS");
+        Console.WriteLine("MATH-RS669-STANDARD-TYPES|historical=8|catalogueDocumented=8|nominalApproximate=1|exported=17|nonFrameworkReferences=2|completeApiAccounting=false|PASS");
     }
 
     [TestMethod]
