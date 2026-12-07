@@ -5,18 +5,18 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Dw.Quantities.Tests;
 
-/// <summary>RED: observe the existing kernel, not disposable typed stand-ins.</summary>
+/// <summary>Retained dynamic controls and the scoped successor to the RS665 RED absence observation.</summary>
 [TestClass]
 public sealed class M15TypedQuantityRedTests
 {
     [TestMethod]
-    public void ObserveMissingNominalCoreAndLegacyQuantityShape()
+    public void ObserveElectricalNominalCoreAndLegacyQuantityShape()
     {
         var core = typeof(Quantity).Assembly;
-        foreach (var name in new[] { "Resistance", "ElectricCurrent", "Voltage", "Energy", "Torque" })
+        foreach (var type in new[] { typeof(Resistance), typeof(ElectricCurrent), typeof(Voltage) })
         {
-            Assert.IsNull(core.GetType("dw.quantities." + name, throwOnError: false, ignoreCase: false),
-                "Expected missing nominal contract: " + name);
+            Assert.AreEqual(core, type.Assembly);
+            Assert.IsTrue(type.IsPublic && type.IsValueType);
         }
         var properties = typeof(Quantity).GetProperties(
             BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
@@ -24,7 +24,7 @@ public sealed class M15TypedQuantityRedTests
             properties.Select(property => property.Name).Order(StringComparer.Ordinal).ToArray());
         Assert.AreEqual(typeof(ExactRational), properties.Single(p => p.Name == "Value").PropertyType);
         Assert.AreEqual(typeof(DimensionVector), properties.Single(p => p.Name == "Dimension").PropertyType);
-        Console.WriteLine("MATH-RS665-TYPED-API|absentNominalTypes=5|legacyMagnitude=exact-rational|legacyKind=false|PASS");
+        Console.WriteLine("MATH-RS667-TYPED-API|electricalNominalTypes=3|legacyMagnitude=exact-rational|legacyKind=false|PASS");
     }
 
     [TestMethod]
