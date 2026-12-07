@@ -1,0 +1,45 @@
+# M15 — Close bounded C02 catalogue verification and ready typed quantity C03 RED (RS664)
+
+RS663 delivered at `0d15b30f56ee48c772f2aef68d9c36401e6aef46`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS663/attempt-001.json) records 44/44 focused tests, no mutation boundary violation, and VERIFY in progress. The [preparation proof](../../../.workflow/runs/RS663/preparation-proof.json) attests eleven successful read-only preparation checks, including six historical Discovery checks. Reconcile actual evidence, not the earlier expected values.
+
+## C02 acceptance disposition
+
+| Independent control | Observed result |
+| --- | --- |
+| Catalogue accounting | Five snapshot selectors, 422 distinct versioned declarations, 408 distinct ordinal ID strings, 13 overlap groups, 14 additional repeated rows |
+| Cross-snapshot consistency | 13 exact overlap pairs agree on conversion tuple, kind, system and display; seven provenance differences and one inherited kilogram alias difference explicitly retained; approximate radian remains separate |
+| Historical catalogues and dependencies | 78 original declarations, unchanged pre-GREEN core/expression/Standard sources except five additive catalogue files; 16 exported Standard types, eight historical and eight additive; two non-framework references |
+| Scoped compiled API | Five catalogue classes and three records, explicit declared signatures and synthesized record members independently checked; eight additive types Documented-only |
+| Exact and affine | Nine additional exact conversion/inverse pairs and two refusals; four point and one signed interval pair with inverses, one below-zero identity refusal |
+| Approximate | Six additional golden/inverse pairs, six adjacent boundary refusals and two in-domain identity cases; no certified error bound |
+| Retained and Discovery | 44/44 cumulative focused tests; eleven structural checks including frozen authority, manifest generation check, bundled manifest, strict binding, bundle consistency and navigation; four AgentCallable, zero BrokerReady |
+
+The [RS662 GREEN acceptance disposition](m15-catalog-green-closure-and-verification-readiness-rs662.md) and [RS663 independent recipe](m15-catalog-independent-verification-rs663.md) remain the bounded scope authorities. The [RS662 machine-readable source disposition](../../discovery/qualification/m15-catalog-api-disposition-rs662.json) is preserved as the historical source-classification snapshot, including its then-pending compiled verification field; the actual RS663 result and this decision establish the subsequent scoped compiled verification. No global metadata/ABI/AOT or external package qualification is inferred. No double counting: the 422/408 counts are declarations and ID strings, not physical quantities. All accepted conversion families are qualified in their selected scope; no claim of exhaustive SI/UCUM, arbitrary nonlinear transforms or absolute dB references.
+
+Close VERIFY, T1 and C02, child to parent, using actual evidence. Keep C05/T2/VERIFY and M13 blocked; no rebuild of the original immutable wire cohort, feed publication or recipient readiness. Final Discovery/M20 accounting, C04 generation and typed interoperability remain separate.
+
+## C03 — Refine first RED against current source
+
+The [RS640 ADR](m15-quantity-architecture-adr-rs640.md) selects nominal public facades over the existing exact kernel with explicit result-kind signatures. The retained [RS638 design experiment](m15-typed-quantity-design-observation-rs638.md), [receipt](../../../.aura/workflow/reports/RS638/attempt-001.json) and [RS639 disposition](m15-quantity-observation-closure-rs639.md) observed seven positives and five intended compile refusals in disposable prototypes, not production static API qualification. Do not copy the prototype into a parallel arithmetic kernel.
+
+Ready C03/T1/RED only. First RED is test-only in the existing quantity project, `tests/projects/dw.quantities.tests/M15TypedQuantityRedTests.cs`, with five independent observations:
+
+1. Inspect the compiled core for the proposed nominal types dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Their absence is a missing-contract observation, not an expectation that arbitrary names remain absent forever. Confirm the current exact core and dimension-only contract.
+2. Observe exact dynamic Ohm-law arithmetic and inverses: 3/2 ohm * 4/3 ampere = 2 volt, dividing by either operand recovers the other. Zero division must refuse.
+3. Reuse the selected prefix catalogue and explicit kind: 2 kiloohms = 2000 ohms, 3 milliamperes = 3/1000 amperes, product = 6 volts; retain equal-dimension legacy energy/torque addition and observe that an untagged dynamic quantity does not prove a semantic kind. Use actual qualified unit definitions and independent literal exponent vectors.
+4. Distinguish exact decimal 0.1 = 1/10 from exact binary64 0.1 = 3602879701896397/36028797018963968. Keep the explicit approximate angle result and its policy separate from an exact rational quantity; do not infer a guaranteed error.
+5. Observe the existing default rational and default dynamic Quantity semantics; typed zero/default behavior is a future explicit kind policy, not inherited automatically.
+
+Replay the twelve existing electrochemical cases, seven catalogue verification cases and five catalogue observation cases (expected 29 with five new methods, subject to actual runner evidence). RED has no production mutation or maintained new project. Use one focused command, no full suite:
+
+`dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter "FullyQualifiedName~M15TypedQuantityRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15CatalogVerificationTests|FullyQualifiedName~M15CatalogObservationTests" --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true`
+
+Unexpected absence/presence, numerical or boundary result fails the observation; do not rewrite historical Quantity to make it kind-aware. The RED successor must first inspect the actual core source and test APIs before staging.
+
+## GREEN/VERIFY direction (not admitted yet)
+
+- First exact nominal facades in the existing core: Resistance, ElectricCurrent, Voltage, Energy and Torque. Base-magnitude constructor or explicit factory uses ExactRational; ToQuantity and checked FromQuantity take exact dimension plus ordinal declared kind and explicit nonblank provenance. A caller declaration is not external authentication. Reject unknown/conflicting kind, mismatched dimensions and invalid domain. No implicit promotion from Quantity or double. Internal common helpers may centralize checks; numerical operations delegate to the retained Quantity/ExactRational kernel.
+- Ordinary passive resistance admits nonnegative exact values and zero; signed current and voltage admit zero. Explicit operator results R*I and I*R -> Voltage, V/R -> ElectricCurrent, V/I -> Resistance; zero divisor and a negative result for the passive-resistance contract refuse. This finite law roster is not all electrical physics. Energy and torque remain distinct despite equal dimensions; signed values may express a chosen reference, with same-kind operations only. Each default policy is deliberate. Do not globally turn default into a valid value for future kinds. Add explicit Standard conversion helpers using the admitted catalogue identities and kinds rather than reversing the project dependency. Additional nominal same-dimension frequency/activity and angle/scalar controls and an explicitly approximate typed angle slice remain within the full C03 recipe; refine domain, default, precision and loss policy separately. Tagged affine temperature remains the qualified distinct route.
+- Actual compile-positive and independent compile-negative fixtures must target the delivered public API, not redeclare disposable stand-ins. Reuse the bounded RS638 compilation technique in fresh ignored build/artifacts workspaces: pinned .NET 11/C#15, audited locked restore, exact per-case expected diagnostics (e.g. CS0019 for Energy + Torque and Resistance * Resistance, CS0029 for implicit dynamic-to-nominal assignment or wrong result type), no restore/unrelated errors, no shared source mutation. Refine exact project references, fixture paths and signatures before execution. No new maintained test project, external provider or generator required for the first slice. Keep the complete C03 acceptance including explicitly approximate policy and independent runtime bridge refusal; classify public types and preserve historical Discovery contracts. C04 determines generation and interoperability later.
+
+RS664 itself performs documentary reconciliation and explicit native lifecycle transitions only. Four structural checks pin existing production, tests, Discovery and retained source/receipt/dossier evidence; no new tests executed, production code modified, package rebuilt, remote execution, publication or sibling mutation. Roadmap 0.1.343.
