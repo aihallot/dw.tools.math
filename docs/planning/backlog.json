@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.342",
+  "plan_version": "0.1.343",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13810,7 +13810,7 @@
       "title": "Canonical catalog and conversion policies",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M15-W01-C01"
       ],
@@ -13894,7 +13894,10 @@
         ".agents/skills/dw-tools-math/references/manifest.json",
         "docs/discovery/qualification/m8-selected-clr-bindings.json",
         ".aura/workflow/reports/RS662/attempt-001.json",
-        "docs/planning/decisions/m15-catalog-independent-verification-rs663.md"
+        "docs/planning/decisions/m15-catalog-independent-verification-rs663.md",
+        ".aura/workflow/reports/RS663/attempt-001.json",
+        ".workflow/runs/RS663/preparation-proof.json",
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13911,15 +13914,51 @@
         "dotnet run --file docs/discovery/qualification/ValidateM8SkillBundleConsistency.cs",
         "dotnet run --file docs/discovery/qualification/ValidateM8SkillNavigationChain.cs"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS656/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-policy-red-observation-rs656.md",
+        "docs/planning/decisions/m15-catalog-policy-red-closure-and-exact-green-readiness-rs657.md",
+        ".aura/workflow/reports/RS658/attempt-001.json",
+        "docs/planning/decisions/m15-exact-linear-catalog-green-implementation-rs658.md",
+        ".aura/workflow/reports/RS659/attempt-002.json",
+        "docs/planning/decisions/m15-exact-prefix-catalog-green-rs659.md",
+        ".aura/workflow/reports/RS660/attempt-001.json",
+        "docs/planning/decisions/m15-exact-conventional-and-temperature-catalog-green-rs660.md",
+        ".aura/workflow/reports/RS661/attempt-001.json",
+        "docs/planning/decisions/m15-approximate-angle-and-logarithmic-catalog-green-rs661.md",
+        "docs/discovery/qualification/m15-catalog-api-disposition-rs662.json",
+        "docs/planning/decisions/m15-catalog-green-closure-and-verification-readiness-rs662.md",
+        ".aura/workflow/reports/RS663/attempt-001.json",
+        ".workflow/runs/RS663/preparation-proof.json",
+        "docs/planning/decisions/m15-catalog-independent-verification-rs663.md",
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md"
+      ],
       "tasks": [
         {
           "id": "M15-W01-C02-T1",
           "title": "Canonical catalog and conversion policies",
           "behavior": "Extend qualified SI/base/derived, SI and binary prefixes, imperial, affine/log units with stable identifiers, provenance, versioned extensibility and conversion rules.",
           "test_case": "Golden exact/approximate unit conversions, inverse/round-trip policy and illegal operations; preserve historical catalog identities; no double counting or invented definitions.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS656/attempt-001.json",
+            "docs/planning/decisions/m15-catalog-policy-red-observation-rs656.md",
+            "docs/planning/decisions/m15-catalog-policy-red-closure-and-exact-green-readiness-rs657.md",
+            ".aura/workflow/reports/RS658/attempt-001.json",
+            "docs/planning/decisions/m15-exact-linear-catalog-green-implementation-rs658.md",
+            ".aura/workflow/reports/RS659/attempt-002.json",
+            "docs/planning/decisions/m15-exact-prefix-catalog-green-rs659.md",
+            ".aura/workflow/reports/RS660/attempt-001.json",
+            "docs/planning/decisions/m15-exact-conventional-and-temperature-catalog-green-rs660.md",
+            ".aura/workflow/reports/RS661/attempt-001.json",
+            "docs/planning/decisions/m15-approximate-angle-and-logarithmic-catalog-green-rs661.md",
+            "docs/discovery/qualification/m15-catalog-api-disposition-rs662.json",
+            "docs/planning/decisions/m15-catalog-green-closure-and-verification-readiness-rs662.md",
+            ".aura/workflow/reports/RS663/attempt-001.json",
+            ".workflow/runs/RS663/preparation-proof.json",
+            "docs/planning/decisions/m15-catalog-independent-verification-rs663.md",
+            "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md"
+          ],
           "subtasks": [
             {
               "id": "M15-W01-C02-T1-R",
@@ -13954,14 +13993,19 @@
               "id": "M15-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS663/attempt-001.json",
+                ".workflow/runs/RS663/preparation-proof.json",
+                "docs/planning/decisions/m15-catalog-independent-verification-rs663.md",
+                "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS663 activates independent C02 VERIFY and stages seven new focused verification tests with the 37 retained cases, source/identity/API and six historical Discovery checks. Actual verification and explicit closure remain pending; C03/C04 not-ready, C05/M13 blocked.",
-      "refinement": "RED: reuse RS635\u0027s 78 declared IDs and RS636\u0027s finite reference comparison, without relabeling historical catalogues or importing an external standard. Pin independent expected controls for existing linear and tagged absolute/interval temperature conversions (including 32 F = 0 C, 18 F interval = 10 C interval, and incompatible dimensions refusal), observe the current constructor\u0027s acceptance of negative scale and nonzero offset for a linear definition as legacy policy gaps rather than rewriting the old contract, observe the two existing transform kinds and the seven absent literal symbols cd, N, J, Hz, Bq, rad, dB; no claim about entire SI/UCUM coverage. Test-only missing-policy observations should pass when the documented gap is measured; unexpected observations fail. Use the existing MSTest project and the retained roster/profile test, with locked restore and NuGet Audit. No source/catalogue mutation or new package during RED. Subsequent GREEN must separately admit versioned catalogue extension and explicit transform/numeric policy, distinguish quantity kind from dimension, preserve all historical identities and wire selectors, and refuse rather than approximate unsupported nonlinear conversions. Refine later slices from RED evidence; no blanket coverage, provider, generator or Discovery admission. Verify exact golden values, inverse/round-trip and invalid operations against independent oracles; retain final Discovery gate. Stop on any baseline mismatch; one focused test invocation and no full suite for the RED observation. RS656 stages six focused observations: three exact linear golden/inverse pairs, tagged temperature point/interval golden and inverse controls, three dimension/transform refusals, legacy negative scale and zero refusal, legacy linear offset and two tagged offset refusals, two transform names and seven absent literal symbols. Preserve the existing five RS635 tests; detailed actual output required. No historical contract is altered and no prospective policy is admitted by these observations. RS657 accepts the measured 11/11 RED results and readies GREEN only. First slice: a separate immutable ExactLinearUnitCatalog and ExactLinearCatalogEntry with explicit stable catalogue/version/unit identity, kind and provenance over existing UnitDefinition and ExactRational, positive linear scale/zero offset admission, bounded exact IDs, duplicate/case-alias refusal and ordinal-only lookup, same-kind and same-dimension conversion via PureUnitConverter. Built-in separate Math SI exact extension with cd/N/J/Hz/Bq/rad and kN/kJ/kHz/kBq/mrad (11 entries); no merge, implicit alias/profile fallback, historical mutation or wire admission. Freeze independent exponent/scale/kind and inverse/refusal tests; no nonlinear approximation through rational scale. Subsequent GREEN slices qualify prefix policy, selected imperial and affine extensions and explicit approximate/logarithmic policies with independent oracles and documented domain/precision limits; full existing C02 acceptance and API/Discovery disposition remain open. No GREEN completion or VERIFY readiness based solely on first exact-linear slice. RS658 implements the first exact-linear slice only: sealed immutable entry record and catalogue snapshot in the existing Standard assembly, explicit selected identity, ordinal lookup, case-collision rejection, exact scale/offset/system/transform and declared-kind admission, reuse of PureUnitConverter, eleven SI definitions and eight focused independent tests including the historical wire refusal. Keep GREEN in progress and retain the eleven RED observations and all remaining C02 acceptance; no publication or Discovery admission. RS659 reconciles actual RS658 19/19 and implements a separate immutable Math prefix snapshot (14 explicitly selected unprefixed physical roots, 24 decimal prefixes each, byte plus ten decimal and ten binary multiples; 371 distinct declarations). Reuse existing root definitions and ExactLinearUnitCatalog; exact gram-based mass and byte-based information, ordinal root/prefix lookup, no compound prefixes, no prefixing affine/compound/imperial roots, no implicit alias or wire admission. Verify independent literal factors and inverse conversions, latest selected R/Q and Ri/Qi bounds, lookup refusals and retained SiV1/historical identities. Keep GREEN in progress for selected imperial, affine and approximate/logarithmic work. RS660 reconciles the corrected RS659 attempt 002, 24/24 tests, and adds two explicit exact snapshots: 22 retained conventional/metric roots plus seven selected imperial/US derived units (29 entries) using ExactLinearUnitCatalog, and four tagged temperature definitions (three inherited plus Rankine). Use existing UnitDefinition and exact tagged ToBase/FromBase, enforce ordinary thermodynamic absolute-zero domain only in the new temperature snapshot, preserve signed intervals and legacy behavior. Independent literal roster, golden/inverse, cross-system and kind refusal, below-zero and selector refusal evidence; no historical resolver/wire enrollment. GREEN remains open for approximate angle/logarithmic policies and final compatibility. RS661 accepts actual RS660 30/30 and implements a separate immutable ApproximateUnitCatalog64 selector with seven explicit entries for radian/degree/turn and normalized power/amplitude ratios and corresponding relative decibels. Finite input/output domains, ordinal IDs, reference unity after caller normalization, 10 versus 20 log10 and inverse, same-kind/reference refusal, no untyped dB or absolute reference levels, no exact conversion/implicit wire admission. Use BCL binary64 Math.PI/Math.Tau/Log10/Pow without new dependency, reuse ExactBinaryNumber and ApproximateEquivalence for independent literal rational oracle comparisons only; no certified error bound. Preserve exact snapshots, all 30 earlier tests and final Discovery/M20 gates. Review actual evidence and complete C02 acceptance disposition before GREEN closure. RS662 closes bounded GREEN using the actual 19/24/30/37 focused receipts and documented scope limits. VERIFY independently checks current source/compiled eight-type disposition, five snapshot roster and cross-snapshot ID overlap accounting (422 declarations, expected 408 distinct ordinal ID strings, not physical quantities), all historical 78 declarations and immutable source pins, exact/approximate golden and refusal controls including selected endpoint/tolerance policies, retained 37 tests, and unchanged four selected Discovery bindings/zero BrokerReady via established check-only validators. No new public contract, new wire admission, publication or complete M13/M20 API accounting. Any scientific, identity or API/Discovery mismatch blocks closure; do not silently repair during verification. Keep C02/T1 open until actual independent verification. RS663 activates VERIFY only: seven independent test cases cover versioned 422-row/408-ID accounting with 13 overlap groups, 13 exact overlap pairs and retained provenance/alias differences, separate approximate radian, 16 Standard exported types (eight historical/eight documented additive) and scoped declared member signatures including three synthesized record shapes, two non-framework references, nine exact prefix/conventional and five tagged temperature pairs, six approximate pairs with adjacent boundary controls. Replay all 37 retained tests (44 expected) and six existing historical Discovery validators, pin prior production and four GREEN receipts plus RS662 classification. No production change, complete member/ABI accounting or new capability; close C02 only after durable actual results."
+      "readiness": "RS664 reconciles actual RS663 44/44 and eleven structural checks, including six historical Discovery validators, closes VERIFY/T1/C02 in the bounded accepted scope and retains five catalogue selectors, 422 declarations, 408 ID strings and eight compiled Documented-only types. C03 RED becomes ready; C05/M13 remain blocked.",
+      "refinement": "RED: reuse RS635\u0027s 78 declared IDs and RS636\u0027s finite reference comparison, without relabeling historical catalogues or importing an external standard. Pin independent expected controls for existing linear and tagged absolute/interval temperature conversions (including 32 F = 0 C, 18 F interval = 10 C interval, and incompatible dimensions refusal), observe the current constructor\u0027s acceptance of negative scale and nonzero offset for a linear definition as legacy policy gaps rather than rewriting the old contract, observe the two existing transform kinds and the seven absent literal symbols cd, N, J, Hz, Bq, rad, dB; no claim about entire SI/UCUM coverage. Test-only missing-policy observations should pass when the documented gap is measured; unexpected observations fail. Use the existing MSTest project and the retained roster/profile test, with locked restore and NuGet Audit. No source/catalogue mutation or new package during RED. Subsequent GREEN must separately admit versioned catalogue extension and explicit transform/numeric policy, distinguish quantity kind from dimension, preserve all historical identities and wire selectors, and refuse rather than approximate unsupported nonlinear conversions. Refine later slices from RED evidence; no blanket coverage, provider, generator or Discovery admission. Verify exact golden values, inverse/round-trip and invalid operations against independent oracles; retain final Discovery gate. Stop on any baseline mismatch; one focused test invocation and no full suite for the RED observation. RS656 stages six focused observations: three exact linear golden/inverse pairs, tagged temperature point/interval golden and inverse controls, three dimension/transform refusals, legacy negative scale and zero refusal, legacy linear offset and two tagged offset refusals, two transform names and seven absent literal symbols. Preserve the existing five RS635 tests; detailed actual output required. No historical contract is altered and no prospective policy is admitted by these observations. RS657 accepts the measured 11/11 RED results and readies GREEN only. First slice: a separate immutable ExactLinearUnitCatalog and ExactLinearCatalogEntry with explicit stable catalogue/version/unit identity, kind and provenance over existing UnitDefinition and ExactRational, positive linear scale/zero offset admission, bounded exact IDs, duplicate/case-alias refusal and ordinal-only lookup, same-kind and same-dimension conversion via PureUnitConverter. Built-in separate Math SI exact extension with cd/N/J/Hz/Bq/rad and kN/kJ/kHz/kBq/mrad (11 entries); no merge, implicit alias/profile fallback, historical mutation or wire admission. Freeze independent exponent/scale/kind and inverse/refusal tests; no nonlinear approximation through rational scale. Subsequent GREEN slices qualify prefix policy, selected imperial and affine extensions and explicit approximate/logarithmic policies with independent oracles and documented domain/precision limits; full existing C02 acceptance and API/Discovery disposition remain open. No GREEN completion or VERIFY readiness based solely on first exact-linear slice. RS658 implements the first exact-linear slice only: sealed immutable entry record and catalogue snapshot in the existing Standard assembly, explicit selected identity, ordinal lookup, case-collision rejection, exact scale/offset/system/transform and declared-kind admission, reuse of PureUnitConverter, eleven SI definitions and eight focused independent tests including the historical wire refusal. Keep GREEN in progress and retain the eleven RED observations and all remaining C02 acceptance; no publication or Discovery admission. RS659 reconciles actual RS658 19/19 and implements a separate immutable Math prefix snapshot (14 explicitly selected unprefixed physical roots, 24 decimal prefixes each, byte plus ten decimal and ten binary multiples; 371 distinct declarations). Reuse existing root definitions and ExactLinearUnitCatalog; exact gram-based mass and byte-based information, ordinal root/prefix lookup, no compound prefixes, no prefixing affine/compound/imperial roots, no implicit alias or wire admission. Verify independent literal factors and inverse conversions, latest selected R/Q and Ri/Qi bounds, lookup refusals and retained SiV1/historical identities. Keep GREEN in progress for selected imperial, affine and approximate/logarithmic work. RS660 reconciles the corrected RS659 attempt 002, 24/24 tests, and adds two explicit exact snapshots: 22 retained conventional/metric roots plus seven selected imperial/US derived units (29 entries) using ExactLinearUnitCatalog, and four tagged temperature definitions (three inherited plus Rankine). Use existing UnitDefinition and exact tagged ToBase/FromBase, enforce ordinary thermodynamic absolute-zero domain only in the new temperature snapshot, preserve signed intervals and legacy behavior. Independent literal roster, golden/inverse, cross-system and kind refusal, below-zero and selector refusal evidence; no historical resolver/wire enrollment. GREEN remains open for approximate angle/logarithmic policies and final compatibility. RS661 accepts actual RS660 30/30 and implements a separate immutable ApproximateUnitCatalog64 selector with seven explicit entries for radian/degree/turn and normalized power/amplitude ratios and corresponding relative decibels. Finite input/output domains, ordinal IDs, reference unity after caller normalization, 10 versus 20 log10 and inverse, same-kind/reference refusal, no untyped dB or absolute reference levels, no exact conversion/implicit wire admission. Use BCL binary64 Math.PI/Math.Tau/Log10/Pow without new dependency, reuse ExactBinaryNumber and ApproximateEquivalence for independent literal rational oracle comparisons only; no certified error bound. Preserve exact snapshots, all 30 earlier tests and final Discovery/M20 gates. Review actual evidence and complete C02 acceptance disposition before GREEN closure. RS662 closes bounded GREEN using the actual 19/24/30/37 focused receipts and documented scope limits. VERIFY independently checks current source/compiled eight-type disposition, five snapshot roster and cross-snapshot ID overlap accounting (422 declarations, expected 408 distinct ordinal ID strings, not physical quantities), all historical 78 declarations and immutable source pins, exact/approximate golden and refusal controls including selected endpoint/tolerance policies, retained 37 tests, and unchanged four selected Discovery bindings/zero BrokerReady via established check-only validators. No new public contract, new wire admission, publication or complete M13/M20 API accounting. Any scientific, identity or API/Discovery mismatch blocks closure; do not silently repair during verification. Keep C02/T1 open until actual independent verification. RS663 activates VERIFY only: seven independent test cases cover versioned 422-row/408-ID accounting with 13 overlap groups, 13 exact overlap pairs and retained provenance/alias differences, separate approximate radian, 16 Standard exported types (eight historical/eight documented additive) and scoped declared member signatures including three synthesized record shapes, two non-framework references, nine exact prefix/conventional and five tagged temperature pairs, six approximate pairs with adjacent boundary controls. Replay all 37 retained tests (44 expected) and six existing historical Discovery validators, pin prior production and four GREEN receipts plus RS662 classification. No production change, complete member/ABI accounting or new capability; close C02 only after durable actual results. RS664 records actual independent RS663 evidence: 422 versioned rows/408 distinct ID strings, 13 overlap groups, 13 exact overlap pairs, seven provenance and one alias difference, 16 Standard exported types including eight classified additive types, nine exact, five tagged affine and six approximate golden/inverse pairs, near-boundary refusals, 44/44 tests and eleven structural checks including all six historical Discovery checks. Complete only the bounded C02 recipe, not full scientific coverage, global metadata accounting or package delivery."
     },
     {
       "id": "M15-W01-C03",
@@ -13971,7 +14015,7 @@
       "title": "Static quantity types over dynamic core",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M15-W01-C02"
       ],
@@ -14002,8 +14046,35 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        ".aura/workflow/reports/RS638/attempt-001.json",
+        "docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md",
+        "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+        "docs/engineering/ProbeM15TypedQuantityDesign.cs",
+        "src/projects/dw.quantities/Quantity.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "src/projects/dw.quantities/UnitDefinition.cs",
+        "src/projects/dw.quantities/dw.quantities.csproj",
+        "src/projects/dw.quantities.standard/ElectrochemicalUnitProfile.cs",
+        "src/projects/dw.quantities.standard/ExactLinearUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/ExactPrefixUnitCatalog.cs",
+        "src/projects/dw.quantities.standard/ApproximateUnitCatalog64.cs",
+        "docs/discovery/qualification/m15-catalog-api-disposition-rs662.json",
+        ".aura/workflow/reports/RS663/attempt-001.json",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "tests/projects/dw.quantities.tests/M15TypedQuantityRedTests.cs",
+        "tests/projects/dw.quantities.tests/ElectrochemicalUnitProfileTests.cs",
+        "tests/projects/dw.quantities.tests/M15CatalogVerificationTests.cs",
+        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M15TypedQuantityRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15CatalogVerificationTests|FullyQualifiedName~M15CatalogObservationTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -14011,14 +14082,14 @@
           "title": "Static quantity types over dynamic core",
           "behavior": "Deliver admitted typed value contracts and conversions reusing existing engine, with compile-time operator results and semantic kind checks; support exact and explicitly approximate numeric policy.",
           "test_case": "Independent compile-positive and compile-negative fixtures, runtime bridge dimension/kind refusal, Ohm-law typed example, exact conversions, no duplicate mathematical implementation.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -14038,7 +14109,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS664 readies C03/T1/RED after C02 closure. Observe the actual absence of five proposed nominal core types, existing exact dynamic arithmetic, explicit unit/kind and approximate-policy controls in the existing quantity tests. No production mutation; GREEN/VERIFY and typed compiler qualification remain pending.",
+      "refinement": "RED: reuse RS638\u0027s observed disposable language experiment and the RS640 ADR, not a second arithmetic engine. First bounded nominal contract targets dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Add five test-only observations in M15TypedQuantityRedTests: compiled absence of those five proposed public types; exact dynamic Ohm-law product and both inverse controls with zero-divisor refusal; explicit selected kOhm/mA/V and energy/torque catalogue and legacy dimension-only controls; decimal-exact versus binary-exact and explicitly approximate angle controls; existing default Quantity/rational semantics. Use independent literal expectations (3/2 ohm * 4/3 ampere = 2 volt, 2 kiloohm * 3 milliampere = 6 volt, equal-dimension energy/torque legacy addition remains permitted, decimal 0.1=1/10 vs binary64 exact ratio 3602879701896397/36028797018963968). Pin relevant 12 electrochemical, seven C02 verification and five catalogue observation cases; expected 29 tests if unchanged. RED succeeds on measured missing contract, not invented production types. No project/dependency/production mutation. GREEN: use readonly nominal value facades over existing ExactRational/Quantity in the core, explicit exact base magnitude construction, checked dynamic bridge requiring dimension, ordinal declared kind and explicit provenance (caller declaration, not authentication), explicit signed-value/default policy per kind. First electrical slice: nonnegative passive Resistance, signed current and voltage, zero admissible defaults; R*I and I*R -\u003E Voltage, V/R -\u003E ElectricCurrent, V/I -\u003E Resistance, denominator zero refusal and negative passive resistance refusal. Same-kind arithmetic uses core operations and does not infer a kind from dimensions. Energy and Torque are separate even with identical exponents, no mixed-kind addition; signed exact values with declared reference convention. Reuse versioned Standard catalogue for exact presentation conversions through explicit selected ID/kind; no implicit double coercion or unvalidated catalogue inference. Independently compile actual production API positives and individual expected CS0019/CS0029 refusals in bounded ignored build/artifacts workspaces using the RS638 probe methodology (locked audited restore, exact SDK, no maintained new project or provider); source-project typed qualification rather than prototype-only proof. Refine later nominal equal-dimension frequency/activity and angle/scalar boundaries and explicitly approximate typed angle policy over the C02 binary64 catalogue, including domain/default/refusal and no implicit exact/approximate bridge; keep C03\u0027s full acceptance, tagged temperature and historical wire separation. VERIFY independently checks actual signatures/compile and runtime evidence, compatibility and Documented-only API disposition before closure. C04 generation remains separate. No AURA/Decision policy, package publication, provider selection, wire/Discovery enrolment or sibling writes."
     },
     {
       "id": "M15-W01-C04",
