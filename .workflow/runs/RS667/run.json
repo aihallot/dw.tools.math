@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "RS667",
+  "title": "Implement the bounded exact electrical nominal quantity GREEN slice",
+  "state": "prepared",
+  "commitMessage": "feat: add exact nominal electrical quantities and checked bridges",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Activate C03 GREEN; add three exact nominal electrical types and internal shared bridge checks, explicit law and same-kind operators, seven focused tests and scoped replacement of the obsolete RED absence observation.",
+    "value": "Expose type-safe exact electrical contracts over the existing arithmetic core with explicit semantic and numerical admission boundaries.",
+    "debtChanges": [
+      "Standard conversions, remaining semantic types, explicit approximate angle policy, independent compile positives/refusals and final API/Discovery verification remain open.",
+      "C05 exact wire publication and M13 remain blocked; C04 and M20 remain separate."
+    ],
+    "nextAction": "After durable delivery, verify actual focused results and continue GREEN with the next bounded nominal or explicit Standard conversion slice.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-electrical-nominal-green-rs667.md",
+    "src/projects/dw.quantities/NominalQuantityContract.cs",
+    "src/projects/dw.quantities/Resistance.cs",
+    "src/projects/dw.quantities/ElectricCurrent.cs",
+    "src/projects/dw.quantities/Voltage.cs",
+    "tests/projects/dw.quantities.tests/M15TypedQuantityRedTests.cs",
+    "tests/projects/dw.quantities.tests/M15ElectricalNominalGreenTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs667-pinned-core-catalogue-and-typed-red-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "5890e590b235993ddde74939e07613ea7780a784",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        ".aura/workflow/reports/RS666/attempt-001.json",
+        ".workflow/runs/RS666/preparation-proof.json",
+        "docs/planning/decisions/m15-typed-quantity-red-closure-and-nominal-green-readiness-rs666.md",
+        "docs/planning/decisions/m15-typed-quantity-red-observation-rs665.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md",
+        ".aura/workflow/reports/RS665/attempt-001.json",
+        ".workflow/runs/RS665/preparation-proof.json",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ":(exclude)src/projects/dw.quantities/NominalQuantityContract.cs",
+        ":(exclude)src/projects/dw.quantities/Resistance.cs",
+        ":(exclude)src/projects/dw.quantities/ElectricCurrent.cs",
+        ":(exclude)src/projects/dw.quantities/Voltage.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15TypedQuantityRedTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15ElectricalNominalGreenTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs667-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs667-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs667-electrical-nominal-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15ElectricalNominalGreenTests|FullyQualifiedName~M15TypedQuantityRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15CatalogVerificationTests|FullyQualifiedName~M15CatalogObservationTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}
