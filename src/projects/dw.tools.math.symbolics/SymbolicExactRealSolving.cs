@@ -173,36 +173,10 @@ public static class SymbolicExactRealSolving
         if (c == ExactRational.Zero)
             return Admit(SymbolicRealSolvingStatus.Finite,left,right,variable,
                 roots: [ExactRational.Zero]);
-        if (!PerfectSquare(c.Numerator,out var n) ||
-            !PerfectSquare(c.Denominator,out var d))
+        if (!ExactSquareRoot.TryGetRational(c,out var positive))
             return Refuse(SymbolicRealSolvingStatus.Unknown);
-        var positive = new ExactRational(n,d);
         return Admit(SymbolicRealSolvingStatus.Finite,left,right,variable,
-            roots: [new ExactRational(-n,d),positive]);
-    }
-
-    private static bool PerfectSquare(BigInteger nonnegative,out BigInteger root)
-    {
-        root = BigInteger.Zero;
-        if (nonnegative.Sign < 0)
-            return false;
-        var low = BigInteger.Zero;
-        var high = BigInteger.One << (int)((nonnegative.GetBitLength()+1)/2);
-        while (low <= high)
-        {
-            var mid = (low+high) >> 1;
-            var square = mid*mid;
-            if (square == nonnegative)
-            {
-                root = mid;
-                return true;
-            }
-            if (square < nonnegative)
-                low = mid+BigInteger.One;
-            else
-                high = mid-BigInteger.One;
-        }
-        return false;
+            roots: [new ExactRational(-positive.Numerator,positive.Denominator),positive]);
     }
 
     private static bool SquareOf(IrNode node,IrSymbol variable) =>
