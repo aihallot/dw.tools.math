@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "RS675",
+  "title": "Observe existing exact numerical and metrology-adjacent contracts",
+  "state": "prepared",
+  "commitMessage": "test: observe bounded core metrology contract gaps",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M16",
+    "M16-W01",
+    "M16-W01-C01",
+    "M16-W01-C01-T1",
+    "M16-W01-C01-T1-R"
+  ],
+  "contribution": {
+    "summary": "Activate M16 C01 RED and add six observations of actual legacy numerical, rounding, tolerance, tagged-temperature and scoped nominal value contracts; retain sixteen existing focused cases.",
+    "value": "Establish the bounded measured baseline before designing physical constant, uncertainty and propagation contracts, preserving the qualified exact core and distinguishing measurement claims from numerical comparison.",
+    "debtChanges": [
+      "Full M16 C01 RED remains open for scientific/statistical inventory, authoritative constants and independent propagation oracles.",
+      "M15 C05 and M13 remain blocked; all terminal domain and M20 gates remain separate."
+    ],
+    "nextAction": "After durable delivery, reconcile actual first RED results and continue RED with the existing scientific/statistical inventory and version-pinned constant/metrology references.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m16-metrology-core-red-observation-rs675.md",
+    "tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs675-pinned-core-metrology-and-prior-closure-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "4f9e60f353495a074d8bc8e1b9bdcd404c6425ab",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        "docs/engineering",
+        ".aura/workflow/reports/RS674/attempt-001.json",
+        ".workflow/runs/RS674/preparation-proof.json",
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md",
+        ".aura/workflow/reports/RS673/attempt-001.json",
+        ".workflow/runs/RS673/preparation-proof.json",
+        "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ":(exclude)tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs675-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs675-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs675-core-metrology-red-observations",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16MetrologyRedTests|FullyQualifiedName~M1W01C02Tests|FullyQualifiedName~M1W01C04",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}
