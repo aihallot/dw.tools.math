@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "kind": "metrology-reference-observation-and-independent-expected-oracles",
+  "sourceResultCommit": "3945f84c28d14a30d3ab32015aedb4c8b8ad189d",
+  "referenceReadDate": "2026-12-07",
+  "status": "RED expected fixtures, not a qualified production API",
+  "references": [
+    {
+      "id": "si-2018-resolution-1",
+      "edition": "26th CGPM Resolution 1 (2018), effective 2019-05-20",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1",
+      "location": "operative definition of SI and defining constants"
+    },
+    {
+      "id": "codata-2022-sp961",
+      "edition": "2022 CODATA adjustment, NIST SP 961, May 2024",
+      "url": "https://physics.nist.gov/cuu/pdf/wall_2022.pdf",
+      "location": "single-page reference table, G, alpha and mu0; parenthetical standard uncertainty"
+    },
+    {
+      "id": "nist-tn1297-a3",
+      "edition": "NIST TN 1297, 1994 edition, Appendix A equation A-3",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+      "location": "first-order sensitivity/covariance propagation"
+    },
+    {
+      "id": "jcgm-publication-register",
+      "edition": "JCGM register observed 2026-12-07",
+      "url": "https://www.bipm.org/en/web/guest/publications/guides",
+      "location": "JCGM 100:2008 and Amendment 1:2026 (nonlinearity), GUM-6:2020; register only, not a full amendment review"
+    }
+  ],
+  "dimensionOrder": [
+    "length",
+    "mass",
+    "time",
+    "electric-current",
+    "temperature",
+    "amount-of-substance",
+    "luminous-intensity",
+    "information"
+  ],
+  "sourceInventory": {
+    "scope": "18 scientific C# paths enumerated by the canonical roadmap, three relevant statistics source paths and project edges; no global public API accounting",
+    "scientific": [
+      {
+        "path": "src/projects/dw.tools.math.scientific/ExactScientificContracts.cs",
+        "gitBlobSha": "64256454c62e1d78fb964d0dbbcea63120155ea1",
+        "scope": "exact result and budget contracts"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/BoundedExactScientific.cs",
+        "gitBlobSha": "2d6184d9b578a3dbfb2813083a15a1fc7ee6bbce",
+        "scope": "integer/combinatorial and arithmetic sequence kernels"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ExactScientificBoundaryAudit.cs",
+        "gitBlobSha": "c3e26731c79afd62a11f88c901ce8ab388a8a948",
+        "scope": "integer-domain budgets and boundary audits"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+        "gitBlobSha": "d6abbdb8bcb8f6f0feb27bd0bc8befbf21ffdea7",
+        "scope": "special function numeric policy"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+        "gitBlobSha": "639bac31ec338b210f612acf9ec9931b4a8c1e90",
+        "scope": "managed real and complex special functions"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/SpecialFunctionBoundaryAudit64.cs",
+        "gitBlobSha": "6db620b0ca91680b1827fa1022090cef339351a3",
+        "scope": "special function domain and branch boundaries"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/M6W02C03Contract.cs",
+        "gitBlobSha": "562e23dab29fe970b0bd868ea6d7b2469cd763a1",
+        "scope": "bounded cross-family aggregate"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/M6W02C03BoundaryAggregate64.cs",
+        "gitBlobSha": "09228e16cee3e5d4f1ad92810e1158ca07fa59b3",
+        "scope": "cross-family boundary aggregate"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteGeometry64.cs",
+        "gitBlobSha": "1b0f9b0b911f03d64b7c0fc7f93c664261c9a0bf",
+        "scope": "finite Euclidean geometry"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteGeometryBoundaryAudit64.cs",
+        "gitBlobSha": "09550277360bae234a3031d756642a07b52e670f",
+        "scope": "geometry domain and precision boundaries"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteSignal64.cs",
+        "gitBlobSha": "e42a4ac0baf3be2e5a01c033dc13a55595c2f55b",
+        "scope": "finite direct DFT and convolution"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteSignalBoundaryAudit64.cs",
+        "gitBlobSha": "ee842f0e26d42079444909387b4410f25785e85a",
+        "scope": "signal boundary audits"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteUniformSeries64.cs",
+        "gitBlobSha": "eb9e00f22f4288ab067537a8780fe74f095635d6",
+        "scope": "uniform sampled series"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FiniteUniformSeriesBoundaryAudit64.cs",
+        "gitBlobSha": "2369818fcdd97e74806c84e9c2951f4836a61962",
+        "scope": "series timing and finite signal limits"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/M6W02C04Contract.cs",
+        "gitBlobSha": "34259e5928660beae47a286c73831f2638e06c64",
+        "scope": "financial discount and IRR"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
+        "gitBlobSha": "e21a8b2030703e3107c652dcd6c03e435f4bd098",
+        "scope": "dated financial contracts"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs",
+        "gitBlobSha": "82ae14028b5a4faa672b21067edac83bf0bf83e2",
+        "scope": "financial facades"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/BoundedScientificAggregate64.cs",
+        "gitBlobSha": "58e5c6d0fc57247e1429902fd10173d4e9e0235d",
+        "scope": "scientific aggregate facades"
+      }
+    ],
+    "statistics": [
+      {
+        "path": "src/projects/dw.tools.math.statistics/CorrelationStatistics64.cs",
+        "gitBlobSha": "205adff85f46985d36114c6012e2ee126d450963",
+        "scope": "paired-sample covariance and Pearson, finite binary64 and missing/undefined policy"
+      },
+      {
+        "path": "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+        "gitBlobSha": "dfbde752ee5fe816677da86d30ee0cb41b637d6c",
+        "scope": "sample descriptive statistics, including exact route"
+      },
+      {
+        "path": "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+        "gitBlobSha": "aff1871e4bb641b338720b1cf44bdd14775ef060",
+        "scope": "finite streaming sample moments and snapshot"
+      }
+    ],
+    "projects": [
+      {
+        "path": "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "gitBlobSha": "2da3532615c38ff5954f3124eea50cb8017b3bd4",
+        "projectReferences": []
+      },
+      {
+        "path": "src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj",
+        "gitBlobSha": "dea16240e7985c4699c34eba0cfeaa3a54aa455a",
+        "projectReferences": [
+          "../dw.quantities/dw.quantities.csproj"
+        ]
+      }
+    ]
+  },
+  "constantRows": [
+    {
+      "id": "si.caesium-frequency",
+      "mantissa": "9192631770",
+      "power10": 0,
+      "unit": "Hz",
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "frequency",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1",
+      "condition": "unperturbed ground-state hyperfine transition of caesium-133"
+    },
+    {
+      "id": "si.speed-of-light",
+      "mantissa": "299792458",
+      "power10": 0,
+      "unit": "m s^-1",
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "speed",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1",
+      "condition": "in vacuum"
+    },
+    {
+      "id": "si.planck",
+      "mantissa": "6.62607015",
+      "power10": -34,
+      "unit": "J s",
+      "dimension": [
+        2,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "action",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1"
+    },
+    {
+      "id": "si.elementary-charge",
+      "mantissa": "1.602176634",
+      "power10": -19,
+      "unit": "C",
+      "dimension": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "electric-charge",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1"
+    },
+    {
+      "id": "si.boltzmann",
+      "mantissa": "1.380649",
+      "power10": -23,
+      "unit": "J K^-1",
+      "dimension": [
+        2,
+        1,
+        -2,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "kind": "energy-per-temperature",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1"
+    },
+    {
+      "id": "si.avogadro",
+      "mantissa": "6.02214076",
+      "power10": 23,
+      "unit": "mol^-1",
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "kind": "reciprocal-amount",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1"
+    },
+    {
+      "id": "si.luminous-efficacy",
+      "mantissa": "683",
+      "power10": 0,
+      "unit": "lm W^-1",
+      "dimension": [
+        -2,
+        -1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "kind": "luminous-efficacy",
+      "standardUncertaintyMantissa": "0",
+      "exactDefinition": true,
+      "sourceId": "si-2018-resolution-1",
+      "condition": "monochromatic radiation of frequency 540e12 Hz"
+    },
+    {
+      "id": "codata.gravitation",
+      "mantissa": "6.67430",
+      "power10": -11,
+      "unit": "m^3 kg^-1 s^-2",
+      "dimension": [
+        3,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "gravitation-constant",
+      "standardUncertaintyMantissa": "0.00015",
+      "exactDefinition": false,
+      "sourceId": "codata-2022-sp961"
+    },
+    {
+      "id": "codata.fine-structure",
+      "mantissa": "7.2973525643",
+      "power10": -3,
+      "unit": "1",
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "fine-structure-constant",
+      "standardUncertaintyMantissa": "0.0000000011",
+      "exactDefinition": false,
+      "sourceId": "codata-2022-sp961"
+    },
+    {
+      "id": "codata.vacuum-permeability",
+      "mantissa": "1.25663706127",
+      "power10": -6,
+      "unit": "N A^-2",
+      "dimension": [
+        1,
+        1,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "magnetic-permeability",
+      "standardUncertaintyMantissa": "0.00000000020",
+      "exactDefinition": false,
+      "sourceId": "codata-2022-sp961"
+    }
+  ],
+  "derivedExact": [
+    {
+      "id": "si.molar-gas-constant",
+      "factors": [
+        "si.avogadro",
+        "si.boltzmann"
+      ],
+      "expectedDecimal": "8.31446261815324",
+      "unit": "J mol^-1 K^-1",
+      "dimension": [
+        2,
+        1,
+        -2,
+        0,
+        -1,
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "si.faraday-constant",
+      "factors": [
+        "si.avogadro",
+        "si.elementary-charge"
+      ],
+      "expectedDecimal": "96485.3321233100184",
+      "unit": "C mol^-1",
+      "dimension": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ]
+    }
+  ],
+  "covariance": {
+    "policy": "first-order linearized single-output variance c^T C c; exact rational fixture arithmetic; standard uncertainty sqrt is separate, not a guaranteed bound or coverage interval",
+    "sameDimensionDefault": "dimensionless synthetic inputs and output unless explicit dimensions are supplied",
+    "cases": [
+      {
+        "id": "two-independent",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expectedVariance": "13",
+        "expected": "accept"
+      },
+      {
+        "id": "two-positive",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expectedVariance": "19",
+        "expected": "accept"
+      },
+      {
+        "id": "two-negative",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "-3"
+          ],
+          [
+            "-3",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expectedVariance": "7",
+        "expected": "accept"
+      },
+      {
+        "id": "singular-perfect-cancellation",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "6"
+          ],
+          [
+            "6",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "3",
+          "-2"
+        ],
+        "expectedVariance": "0",
+        "expected": "accept"
+      },
+      {
+        "id": "three-positive-definite",
+        "standardUncertainties": [
+          "2",
+          "3",
+          "4"
+        ],
+        "matrix": [
+          [
+            "4",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "9",
+            "2"
+          ],
+          [
+            "0",
+            "2",
+            "16"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "2",
+          "-1"
+        ],
+        "expectedVariance": "52",
+        "expected": "accept"
+      },
+      {
+        "id": "mixed-electrical",
+        "standardUncertainties": [
+          "1/10",
+          "1/5"
+        ],
+        "inputDimensions": [
+          [
+            2,
+            1,
+            -3,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputDimension": [
+          2,
+          1,
+          -3,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            "1/100",
+            "1/100"
+          ],
+          [
+            "1/100",
+            "1/25"
+          ]
+        ],
+        "sensitivities": [
+          "3",
+          "2"
+        ],
+        "sensitivityUnits": [
+          "A",
+          "ohm"
+        ],
+        "expectedVariance": "37/100",
+        "varianceUnit": "V^2",
+        "expected": "accept"
+      },
+      {
+        "id": "mixed-electrical-independent",
+        "standardUncertainties": [
+          "1/10",
+          "1/5"
+        ],
+        "inputDimensions": [
+          [
+            2,
+            1,
+            -3,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputDimension": [
+          2,
+          1,
+          -3,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            "1/100",
+            "0"
+          ],
+          [
+            "0",
+            "1/25"
+          ]
+        ],
+        "sensitivities": [
+          "3",
+          "2"
+        ],
+        "sensitivityUnits": [
+          "A",
+          "ohm"
+        ],
+        "expectedVariance": "1/4",
+        "varianceUnit": "V^2",
+        "expected": "accept"
+      },
+      {
+        "id": "pair-bound-exceeded",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "7"
+          ],
+          [
+            "7",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expected": "refuse",
+        "reason": "not PSD; determinant -13"
+      },
+      {
+        "id": "three-pairwise-valid-not-psd",
+        "standardUncertainties": [
+          "1",
+          "1",
+          "1"
+        ],
+        "matrix": [
+          [
+            "1",
+            "-3/4",
+            "-3/4"
+          ],
+          [
+            "-3/4",
+            "1",
+            "-3/4"
+          ],
+          [
+            "-3/4",
+            "-3/4",
+            "1"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "0",
+          "0"
+        ],
+        "expected": "refuse",
+        "reason": "all pairwise bounds pass and selected projected variance is positive, but all-ones quadratic form is -3/2"
+      },
+      {
+        "id": "asymmetric",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "2",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expected": "refuse",
+        "reason": "not symmetric"
+      },
+      {
+        "id": "negative-variance",
+        "matrix": [
+          [
+            "-1"
+          ]
+        ],
+        "sensitivities": [
+          "1"
+        ],
+        "expected": "refuse",
+        "reason": "negative diagonal"
+      },
+      {
+        "id": "diagonal-inconsistent",
+        "standardUncertainties": [
+          "2",
+          "3"
+        ],
+        "matrix": [
+          [
+            "5",
+            "0"
+          ],
+          [
+            "0",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expected": "refuse",
+        "reason": "declared standard uncertainties do not square to diagonal"
+      },
+      {
+        "id": "zero-variance-nonzero-covariance",
+        "standardUncertainties": [
+          "0",
+          "3"
+        ],
+        "matrix": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "9"
+          ]
+        ],
+        "sensitivities": [
+          "1",
+          "1"
+        ],
+        "expected": "refuse",
+        "reason": "zero variance cannot have nonzero covariance"
+      }
+    ]
+  },
+  "reportingAndError": {
+    "policy": "candidate explicit decimal-resolution reporting and reference-relative absolute error, independent expected controls only; no universal significant-figure inference",
+    "cases": [
+      {
+        "id": "trailing-zeros",
+        "input": "1.2300",
+        "expectedMagnitude": "123/100",
+        "declaredSignificantFigures": 5,
+        "decimalPlaces": 4,
+        "expectedLexeme": "1.2300"
+      },
+      {
+        "id": "half-even-carry",
+        "input": "9.995",
+        "declaredSignificantFigures": 3,
+        "rounding": "half-even",
+        "expectedLexeme": "10.0",
+        "expectedMagnitude": "10"
+      },
+      {
+        "id": "zero-resolution",
+        "input": "0.000",
+        "decimalPlaces": 3,
+        "expectedLexeme": "0.000",
+        "note": "resolution explicit; do not infer significant-figure count from zero"
+      },
+      {
+        "id": "reference-relative-error",
+        "estimate": "103",
+        "reference": "100",
+        "expectedAbsoluteError": "3",
+        "expectedRelativeError": "3/100"
+      },
+      {
+        "id": "negative-reference",
+        "estimate": "-98",
+        "reference": "-100",
+        "expectedAbsoluteError": "2",
+        "expectedRelativeError": "1/50"
+      },
+      {
+        "id": "zero-reference",
+        "estimate": "1",
+        "reference": "0",
+        "expectedAbsoluteError": "1",
+        "expectedRelativeError": null,
+        "expected": "undefined/refuse relative error"
+      }
+    ]
+  },
+  "limits": [
+    "No published constant runtime admission or claim that the finite decimal estimate is the exact physical value for a measured constant.",
+    "No independent correlation assumption between CODATA estimates; no implied full covariance data.",
+    "No nonlinear GUM conformance or universal coverage, interval enclosure, provider, publication or Discovery admission."
+  ]
+}
