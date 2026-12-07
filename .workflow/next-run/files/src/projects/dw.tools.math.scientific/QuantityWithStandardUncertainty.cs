@@ -20,12 +20,8 @@ public sealed class QuantityWithStandardUncertainty
         ArgumentNullException.ThrowIfNull(quantityKind);
         ArgumentNullException.ThrowIfNull(provenance);
 
-        if (quantityKind.Length is < 1 or > 128 ||
-            quantityKind.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('.' or '_' or '-')))
-            throw new ArgumentException("Expected a stable ASCII quantity-kind token.", nameof(quantityKind));
-
-        if (string.IsNullOrWhiteSpace(provenance) || provenance.Length > 1024)
-            throw new ArgumentException("Expected nonblank bounded caller provenance.", nameof(provenance));
+        RequireStableToken(quantityKind, nameof(quantityKind));
+        RequireProvenance(provenance);
 
         if (value.Dimension != standardUncertainty.Dimension)
             throw new ArgumentException("The uncertainty dimension must equal the value dimension.",
@@ -35,16 +31,7 @@ public sealed class QuantityWithStandardUncertainty
             throw new ArgumentOutOfRangeException(nameof(standardUncertainty),
                 "Standard uncertainty must be nonnegative.");
 
-        var dimension = value.Dimension;
-        if (dimension == DimensionVector.TemperatureDimension)
-            throw new ArgumentException("Untagged pure temperature is ambiguous between point and interval.",
-                nameof(value));
-
-        if (!InRange(dimension.Length) || !InRange(dimension.Mass) ||
-            !InRange(dimension.Time) || !InRange(dimension.ElectricCurrent) ||
-            !InRange(dimension.Temperature) || !InRange(dimension.AmountOfSubstance) ||
-            !InRange(dimension.LuminousIntensity) || !InRange(dimension.Information))
-            throw new ArgumentOutOfRangeException(nameof(value), "Dimension exponent outside [-32,32].");
+        RequireDimension(value.Dimension, nameof(value));
 
         RequireOperandBudget(value.Value);
         RequireOperandBudget(standardUncertainty.Value);
@@ -66,9 +53,37 @@ public sealed class QuantityWithStandardUncertainty
     /// <summary>The retained caller declaration, not independently authenticated provenance.</summary>
     public string Provenance { get; }
 
+    internal static void RequireStableToken(string token, string parameterName)
+    {
+        ArgumentNullException.ThrowIfNull(token, parameterName);
+        if (token.Length is < 1 or > 128 ||
+            token.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('.' or '_' or '-')))
+            throw new ArgumentException("Expected a stable ASCII identity token.", parameterName);
+    }
+
+    internal static void RequireProvenance(string provenance)
+    {
+        ArgumentNullException.ThrowIfNull(provenance);
+        if (string.IsNullOrWhiteSpace(provenance) || provenance.Length > 1024)
+            throw new ArgumentException("Expected nonblank bounded caller provenance.", nameof(provenance));
+    }
+
+    internal static void RequireDimension(DimensionVector dimension, string parameterName)
+    {
+        if (dimension == DimensionVector.TemperatureDimension)
+            throw new ArgumentException("Untagged pure temperature is ambiguous between point and interval.",
+                parameterName);
+
+        if (!InRange(dimension.Length) || !InRange(dimension.Mass) ||
+            !InRange(dimension.Time) || !InRange(dimension.ElectricCurrent) ||
+            !InRange(dimension.Temperature) || !InRange(dimension.AmountOfSubstance) ||
+            !InRange(dimension.LuminousIntensity) || !InRange(dimension.Information))
+            throw new ArgumentOutOfRangeException(parameterName, "Dimension exponent outside [-32,32].");
+    }
+
     private static bool InRange(int exponent) => exponent is >= -32 and <= 32;
 
-    private static void RequireOperandBudget(ExactRational operand)
+    internal static void RequireOperandBudget(ExactRational operand)
     {
         if (BigInteger.Abs(operand.Numerator).GetBitLength() > 4096 ||
             operand.Denominator.GetBitLength() > 4096)
