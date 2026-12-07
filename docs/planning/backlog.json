@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.343",
+  "plan_version": "0.1.344",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -14015,7 +14015,7 @@
       "title": "Static quantity types over dynamic core",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M15-W01-C02"
       ],
@@ -14069,7 +14069,10 @@
         "tests/projects/dw.quantities.tests/M15TypedQuantityRedTests.cs",
         "tests/projects/dw.quantities.tests/ElectrochemicalUnitProfileTests.cs",
         "tests/projects/dw.quantities.tests/M15CatalogVerificationTests.cs",
-        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
+        "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs",
+        ".aura/workflow/reports/RS664/attempt-001.json",
+        ".workflow/runs/RS664/preparation-proof.json",
+        "docs/planning/decisions/m15-typed-quantity-red-observation-rs665.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -14082,14 +14085,14 @@
           "title": "Static quantity types over dynamic core",
           "behavior": "Deliver admitted typed value contracts and conversions reusing existing engine, with compile-time operator results and semantic kind checks; support exact and explicitly approximate numeric policy.",
           "test_case": "Independent compile-positive and compile-negative fixtures, runtime bridge dimension/kind refusal, Ohm-law typed example, exact conversions, no duplicate mathematical implementation.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M15-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -14109,8 +14112,8 @@
           ]
         }
       ],
-      "readiness": "RS664 readies C03/T1/RED after C02 closure. Observe the actual absence of five proposed nominal core types, existing exact dynamic arithmetic, explicit unit/kind and approximate-policy controls in the existing quantity tests. No production mutation; GREEN/VERIFY and typed compiler qualification remain pending.",
-      "refinement": "RED: reuse RS638\u0027s observed disposable language experiment and the RS640 ADR, not a second arithmetic engine. First bounded nominal contract targets dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Add five test-only observations in M15TypedQuantityRedTests: compiled absence of those five proposed public types; exact dynamic Ohm-law product and both inverse controls with zero-divisor refusal; explicit selected kOhm/mA/V and energy/torque catalogue and legacy dimension-only controls; decimal-exact versus binary-exact and explicitly approximate angle controls; existing default Quantity/rational semantics. Use independent literal expectations (3/2 ohm * 4/3 ampere = 2 volt, 2 kiloohm * 3 milliampere = 6 volt, equal-dimension energy/torque legacy addition remains permitted, decimal 0.1=1/10 vs binary64 exact ratio 3602879701896397/36028797018963968). Pin relevant 12 electrochemical, seven C02 verification and five catalogue observation cases; expected 29 tests if unchanged. RED succeeds on measured missing contract, not invented production types. No project/dependency/production mutation. GREEN: use readonly nominal value facades over existing ExactRational/Quantity in the core, explicit exact base magnitude construction, checked dynamic bridge requiring dimension, ordinal declared kind and explicit provenance (caller declaration, not authentication), explicit signed-value/default policy per kind. First electrical slice: nonnegative passive Resistance, signed current and voltage, zero admissible defaults; R*I and I*R -\u003E Voltage, V/R -\u003E ElectricCurrent, V/I -\u003E Resistance, denominator zero refusal and negative passive resistance refusal. Same-kind arithmetic uses core operations and does not infer a kind from dimensions. Energy and Torque are separate even with identical exponents, no mixed-kind addition; signed exact values with declared reference convention. Reuse versioned Standard catalogue for exact presentation conversions through explicit selected ID/kind; no implicit double coercion or unvalidated catalogue inference. Independently compile actual production API positives and individual expected CS0019/CS0029 refusals in bounded ignored build/artifacts workspaces using the RS638 probe methodology (locked audited restore, exact SDK, no maintained new project or provider); source-project typed qualification rather than prototype-only proof. Refine later nominal equal-dimension frequency/activity and angle/scalar boundaries and explicitly approximate typed angle policy over the C02 binary64 catalogue, including domain/default/refusal and no implicit exact/approximate bridge; keep C03\u0027s full acceptance, tagged temperature and historical wire separation. VERIFY independently checks actual signatures/compile and runtime evidence, compatibility and Documented-only API disposition before closure. C04 generation remains separate. No AURA/Decision policy, package publication, provider selection, wire/Discovery enrolment or sibling writes."
+      "readiness": "RS665 activates C03/T1/RED and stages five missing-contract observations against the actual exact kernel, explicit catalogue kinds and approximate policy. The 24 retained tests plus five new observations are expected to total 29; actual qualification and RED closure remain pending. No production mutation; GREEN/VERIFY not ready.",
+      "refinement": "RED: reuse RS638\u0027s observed disposable language experiment and the RS640 ADR, not a second arithmetic engine. First bounded nominal contract targets dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Add five test-only observations in M15TypedQuantityRedTests: compiled absence of those five proposed public types; exact dynamic Ohm-law product and both inverse controls with zero-divisor refusal; explicit selected kOhm/mA/V and energy/torque catalogue and legacy dimension-only controls; decimal-exact versus binary-exact and explicitly approximate angle controls; existing default Quantity/rational semantics. Use independent literal expectations (3/2 ohm * 4/3 ampere = 2 volt, 2 kiloohm * 3 milliampere = 6 volt, equal-dimension energy/torque legacy addition remains permitted, decimal 0.1=1/10 vs binary64 exact ratio 3602879701896397/36028797018963968). Pin relevant 12 electrochemical, seven C02 verification and five catalogue observation cases; expected 29 tests if unchanged. RED succeeds on measured missing contract, not invented production types. No project/dependency/production mutation. GREEN: use readonly nominal value facades over existing ExactRational/Quantity in the core, explicit exact base magnitude construction, checked dynamic bridge requiring dimension, ordinal declared kind and explicit provenance (caller declaration, not authentication), explicit signed-value/default policy per kind. First electrical slice: nonnegative passive Resistance, signed current and voltage, zero admissible defaults; R*I and I*R -\u003E Voltage, V/R -\u003E ElectricCurrent, V/I -\u003E Resistance, denominator zero refusal and negative passive resistance refusal. Same-kind arithmetic uses core operations and does not infer a kind from dimensions. Energy and Torque are separate even with identical exponents, no mixed-kind addition; signed exact values with declared reference convention. Reuse versioned Standard catalogue for exact presentation conversions through explicit selected ID/kind; no implicit double coercion or unvalidated catalogue inference. Independently compile actual production API positives and individual expected CS0019/CS0029 refusals in bounded ignored build/artifacts workspaces using the RS638 probe methodology (locked audited restore, exact SDK, no maintained new project or provider); source-project typed qualification rather than prototype-only proof. Refine later nominal equal-dimension frequency/activity and angle/scalar boundaries and explicitly approximate typed angle policy over the C02 binary64 catalogue, including domain/default/refusal and no implicit exact/approximate bridge; keep C03\u0027s full acceptance, tagged temperature and historical wire separation. VERIFY independently checks actual signatures/compile and runtime evidence, compatibility and Documented-only API disposition before closure. C04 generation remains separate. No AURA/Decision policy, package publication, provider selection, wire/Discovery enrolment or sibling writes. RS665 activates the first test-only RED with five named observation markers (TYPED-API, OHM, KIND, NUMERIC, DEFAULT), including both dynamic multiplication orders, both zero-divisor refusals, the exact prefix IDs and result policy, and legacy default scalar-only addition. Replay 24 retained cases; expect 29 total, reconcile actual receipt before RED closure."
     },
     {
       "id": "M15-W01-C04",
