@@ -155,14 +155,17 @@ public sealed class M15CatalogVerificationTests
             "ExactImperialUnitCatalog", "ExactTemperatureUnitCatalog", "ApproximateCatalogEntry64",
             "ApproximateUnitConversion64", "ApproximateUnitCatalog64"
         };
-        // Preserve the complete RS663 catalogue roster and admit only the separately
-        // scoped RS669 nominal angle type. No filtering of unexpected exported types.
-        var expectedNames = historical.Concat(additive).Append("ApproximatePlaneAngle64")
+        // Preserve the complete RS663 catalogue roster and the scoped RS669 type.
+        // Admit only the separately scoped RS670 nominal converter in addition.
+        var expectedNames = historical.Concat(additive)
+            .Append("ApproximatePlaneAngle64").Append("ExactNominalUnitConverter")
             .Select(name => "dw.quantities.standard." + name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(17, exported.Length);
+        Assert.AreEqual(18, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal).SetEquals(expectedNames));
         Assert.IsTrue(typeof(ApproximatePlaneAngle64).IsPublic && typeof(ApproximatePlaneAngle64).IsValueType);
+        Assert.IsTrue(typeof(ExactNominalUnitConverter).IsPublic &&
+            typeof(ExactNominalUnitConverter).IsAbstract && typeof(ExactNominalUnitConverter).IsSealed);
         foreach (var name in additive)
         {
             var type = assembly.GetType("dw.quantities.standard." + name, throwOnError: true)!;
@@ -176,7 +179,7 @@ public sealed class M15CatalogVerificationTests
             .ToHashSet(StringComparer.Ordinal);
         Assert.IsTrue(nonFramework.SetEquals(new[] { "dw.quantities", "dw.quantities.expression" }),
             string.Join(",", nonFramework.Order(StringComparer.Ordinal)));
-        Console.WriteLine("MATH-RS669-STANDARD-TYPES|historical=8|catalogueDocumented=8|nominalApproximate=1|exported=17|nonFrameworkReferences=2|completeApiAccounting=false|PASS");
+        Console.WriteLine("MATH-RS670-STANDARD-TYPES|historical=8|catalogueDocumented=8|nominalApproximate=1|nominalConverter=1|exported=18|nonFrameworkReferences=2|completeApiAccounting=false|PASS");
     }
 
     [TestMethod]
