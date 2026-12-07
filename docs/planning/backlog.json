@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.352",
+  "plan_version": "0.1.353",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -380,7 +380,7 @@
       "version": "1.10.0-preview",
       "title": "Statically typed quantities and extensible unit catalog",
       "outcome": "Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core.",
-      "status": "in_progress",
+      "status": "blocked",
       "gate": "G-M15",
       "required_chunks": [
         "M15-W01-C01",
@@ -392,14 +392,15 @@
       "depends_on": [
         "M12"
       ],
-      "evidence": []
+      "evidence": [],
+      "blocker": "M15 remaining gates: C05 exact immutable wire promotion and recipient availability are blocked (MATH-XR-007 G1 HOLD); C04 requires both C05 and M13-W02-C05. Resume the admitted existing leaves after independent delivery evidence and separate owner authority; C01-C03 remain done."
     },
     {
       "id": "M16",
       "version": "1.11.0-preview",
       "title": "Typed scientific laws and metrology",
       "outcome": "Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles.",
-      "status": "planned",
+      "status": "ready",
       "gate": "G-M16",
       "required_chunks": [
         "M16-W01-C01",
@@ -1005,7 +1006,7 @@
       "id": "M15-W01",
       "release": "M15",
       "title": "Quantity types and units",
-      "status": "in_progress",
+      "status": "blocked",
       "paths": [
         "src/projects/dw.quantities",
         "src/projects/dw.quantities.standard",
@@ -1014,13 +1015,14 @@
         "docs/distribution"
       ],
       "path_policy": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
-      "evidence": []
+      "evidence": [],
+      "blocker": "M15 remaining gates: C05 exact immutable wire promotion and recipient availability are blocked (MATH-XR-007 G1 HOLD); C04 requires both C05 and M13-W02-C05. Resume the admitted existing leaves after independent delivery evidence and separate owner authority; C01-C03 remain done."
     },
     {
       "id": "M16-W01",
       "release": "M16",
       "title": "Physical and measurement foundations",
-      "status": "planned",
+      "status": "ready",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -14015,7 +14017,7 @@
       "title": "Static quantity types over dynamic core",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M15-W01-C02"
       ],
@@ -14124,7 +14126,10 @@
         "docs/discovery/qualification/m8-selected-clr-bindings.json",
         ".aura/workflow/reports/RS672/attempt-001.json",
         ".workflow/runs/RS672/preparation-proof.json",
-        "docs/planning/decisions/m15-nominal-independent-verification-rs673.md"
+        "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+        ".aura/workflow/reports/RS673/attempt-001.json",
+        ".workflow/runs/RS673/preparation-proof.json",
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -14142,15 +14147,67 @@
         "dotnet run --file docs/discovery/qualification/ValidateM8SkillBundleConsistency.cs",
         "dotnet run --file docs/discovery/qualification/ValidateM8SkillNavigationChain.cs"
       ],
-      "evidence": [],
+      "evidence": [
+        ".aura/workflow/reports/RS665/attempt-001.json",
+        ".workflow/runs/RS665/preparation-proof.json",
+        "docs/planning/decisions/m15-typed-quantity-red-observation-rs665.md",
+        "docs/planning/decisions/m15-typed-quantity-red-closure-and-nominal-green-readiness-rs666.md",
+        ".aura/workflow/reports/RS667/attempt-001.json",
+        ".workflow/runs/RS667/preparation-proof.json",
+        ".aura/workflow/reports/RS668/attempt-001.json",
+        ".workflow/runs/RS668/preparation-proof.json",
+        ".aura/workflow/reports/RS669/attempt-001.json",
+        ".workflow/runs/RS669/preparation-proof.json",
+        ".aura/workflow/reports/RS670/attempt-001.json",
+        ".workflow/runs/RS670/preparation-proof.json",
+        ".aura/workflow/reports/RS671/attempt-001.json",
+        ".workflow/runs/RS671/preparation-proof.json",
+        "docs/planning/decisions/m15-electrical-nominal-green-rs667.md",
+        "docs/planning/decisions/m15-equal-dimension-nominal-green-rs668.md",
+        "docs/planning/decisions/m15-angle-nominal-green-rs669.md",
+        "docs/planning/decisions/m15-nominal-standard-conversions-green-rs670.md",
+        "docs/planning/decisions/m15-nominal-compiler-contracts-green-rs671.md",
+        "docs/discovery/qualification/m15-nominal-api-disposition-rs672.json",
+        "docs/planning/decisions/m15-nominal-green-closure-and-verification-readiness-rs672.md",
+        ".aura/workflow/reports/RS673/attempt-001.json",
+        ".workflow/runs/RS673/preparation-proof.json",
+        "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md"
+      ],
       "tasks": [
         {
           "id": "M15-W01-C03-T1",
           "title": "Static quantity types over dynamic core",
           "behavior": "Deliver admitted typed value contracts and conversions reusing existing engine, with compile-time operator results and semantic kind checks; support exact and explicitly approximate numeric policy.",
           "test_case": "Independent compile-positive and compile-negative fixtures, runtime bridge dimension/kind refusal, Ohm-law typed example, exact conversions, no duplicate mathematical implementation.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            ".aura/workflow/reports/RS665/attempt-001.json",
+            ".workflow/runs/RS665/preparation-proof.json",
+            "docs/planning/decisions/m15-typed-quantity-red-observation-rs665.md",
+            "docs/planning/decisions/m15-typed-quantity-red-closure-and-nominal-green-readiness-rs666.md",
+            ".aura/workflow/reports/RS667/attempt-001.json",
+            ".workflow/runs/RS667/preparation-proof.json",
+            ".aura/workflow/reports/RS668/attempt-001.json",
+            ".workflow/runs/RS668/preparation-proof.json",
+            ".aura/workflow/reports/RS669/attempt-001.json",
+            ".workflow/runs/RS669/preparation-proof.json",
+            ".aura/workflow/reports/RS670/attempt-001.json",
+            ".workflow/runs/RS670/preparation-proof.json",
+            ".aura/workflow/reports/RS671/attempt-001.json",
+            ".workflow/runs/RS671/preparation-proof.json",
+            "docs/planning/decisions/m15-electrical-nominal-green-rs667.md",
+            "docs/planning/decisions/m15-equal-dimension-nominal-green-rs668.md",
+            "docs/planning/decisions/m15-angle-nominal-green-rs669.md",
+            "docs/planning/decisions/m15-nominal-standard-conversions-green-rs670.md",
+            "docs/planning/decisions/m15-nominal-compiler-contracts-green-rs671.md",
+            "docs/discovery/qualification/m15-nominal-api-disposition-rs672.json",
+            "docs/planning/decisions/m15-nominal-green-closure-and-verification-readiness-rs672.md",
+            ".aura/workflow/reports/RS673/attempt-001.json",
+            ".workflow/runs/RS673/preparation-proof.json",
+            "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+            "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md"
+          ],
           "subtasks": [
             {
               "id": "M15-W01-C03-T1-R",
@@ -14193,14 +14250,19 @@
               "id": "M15-W01-C03-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS673/attempt-001.json",
+                ".workflow/runs/RS673/preparation-proof.json",
+                "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+                "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS673 activates independent C03 VERIFY, stages eight focused compiled API, numerical, wire, approximate and durable-evidence controls, retains the complete 90-case C03/C02 union (98 expected) and six historical Discovery validators. Actual verification and C03 closure remain pending.",
-      "refinement": "RED: reuse RS638\u0027s observed disposable language experiment and the RS640 ADR, not a second arithmetic engine. First bounded nominal contract targets dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Add five test-only observations in M15TypedQuantityRedTests: compiled absence of those five proposed public types; exact dynamic Ohm-law product and both inverse controls with zero-divisor refusal; explicit selected kOhm/mA/V and energy/torque catalogue and legacy dimension-only controls; decimal-exact versus binary-exact and explicitly approximate angle controls; existing default Quantity/rational semantics. Use independent literal expectations (3/2 ohm * 4/3 ampere = 2 volt, 2 kiloohm * 3 milliampere = 6 volt, equal-dimension energy/torque legacy addition remains permitted, decimal 0.1=1/10 vs binary64 exact ratio 3602879701896397/36028797018963968). Pin relevant 12 electrochemical, seven C02 verification and five catalogue observation cases; expected 29 tests if unchanged. RED succeeds on measured missing contract, not invented production types. No project/dependency/production mutation. GREEN: use readonly nominal value facades over existing ExactRational/Quantity in the core, explicit exact base magnitude construction, checked dynamic bridge requiring dimension, ordinal declared kind and explicit provenance (caller declaration, not authentication), explicit signed-value/default policy per kind. First electrical slice: nonnegative passive Resistance, signed current and voltage, zero admissible defaults; R*I and I*R -\u003E Voltage, V/R -\u003E ElectricCurrent, V/I -\u003E Resistance, denominator zero refusal and negative passive resistance refusal. Same-kind arithmetic uses core operations and does not infer a kind from dimensions. Energy and Torque are separate even with identical exponents, no mixed-kind addition; signed exact values with declared reference convention. Reuse versioned Standard catalogue for exact presentation conversions through explicit selected ID/kind; no implicit double coercion or unvalidated catalogue inference. Independently compile actual production API positives and individual expected CS0019/CS0029 refusals in bounded ignored build/artifacts workspaces using the RS638 probe methodology (locked audited restore, exact SDK, no maintained new project or provider); source-project typed qualification rather than prototype-only proof. Refine later nominal equal-dimension frequency/activity and angle/scalar boundaries and explicitly approximate typed angle policy over the C02 binary64 catalogue, including domain/default/refusal and no implicit exact/approximate bridge; keep C03\u0027s full acceptance, tagged temperature and historical wire separation. VERIFY independently checks actual signatures/compile and runtime evidence, compatibility and Documented-only API disposition before closure. C04 generation remains separate. No AURA/Decision policy, package publication, provider selection, wire/Discovery enrolment or sibling writes. RS665 activates the first test-only RED with five named observation markers (TYPED-API, OHM, KIND, NUMERIC, DEFAULT), including both dynamic multiplication orders, both zero-divisor refusals, the exact prefix IDs and result policy, and legacy default scalar-only addition. Replay 24 retained cases; expect 29 total, reconcile actual receipt before RED closure. RS666 reconciles actual 29/29 and all five markers, closes RED and readies GREEN only. First bounded GREEN: public readonly nominal record structs Resistance, ElectricCurrent and Voltage in existing core; explicit ExactRational baseValue constructor, read-only BaseValue, ToQuantity() and checked static FromQuantity(Quantity quantity, string declaredKind, string provenance). Ordinal kind tokens and fixed eight-axis dimensions, nonblank caller provenance (admission input, not authentication or persisted field), domain checks; nonnegative passive resistance, signed current and voltage, typed zero defaults. Explicit R*I/I*R-\u003EV, V/R-\u003EI, V/I-\u003ER and same-kind \u002B/-; delegate numerical arithmetic to existing Quantity/ExactRational, reject zero divisors and negative resistance results; no implicit dynamic/double coercion. Add targeted electrical nominal GREEN tests, retire only superseded RED absence assertion by replacing it with scoped positive type/legacy-shape observation and retain the other four RED methods and immutable historical source/receipt. No skipped tests. Standard exact conversions, remaining nominal semantic kinds, explicitly approximate angle, actual independent compiler positives/refusals and final API/Discovery verification are still required; no closure based on first slice. RS667 stages the first electrical source slice: internal NominalQuantityContract bridge checker and public readonly Resistance, ElectricCurrent, Voltage records in the existing core with exact BaseValue, typed zero, explicit ToQuantity/FromQuantity, ordinal kind and nonblank caller provenance checks, explicit law and same-kind operators over ExactRational. Null kind/provenance refuses ArgumentNullException, wrong/blank kind, blank provenance or dimension mismatch refuses ArgumentException; passive negative magnitudes/results refuse ArgumentOutOfRangeException and zero divisors DivideByZeroException. Seven new focused methods; retain four unchanged RS665 numerical/default methods and 24 external controls; replace only obsolete absence observation with scoped three-type/legacy-shape observation, preserving immutable historical source/receipt. Expect 36 tests subject to actual results. Three additive public types prospective Documented-only pending formal compiled disposition; GREEN remains open. RS668 accepts actual RS667 36/36 and adds Energy, Torque, Frequency and RadioactiveActivity (token activity), with distinct same-dimension semantic types, exact BaseValue, checked bridges reusing NominalQuantityContract and same-kind \u002B/- over ExactRational. Signed energy and torque assume compatible reference/orientation; ordinary frequency and radioactive activity nonnegative, reject negative magnitudes or subtraction results; all four defaults typed zero. Preserve existing catalogue joule/hertz/becquerel declarations and forbid cross-kind admission, no torque unit added. Six new focused methods, 42 expected including unchanged 36 prior controls. Actual independent compile negatives and compiled Documented-only disposition remain pending. No new dependency or change to existing production/tests; GREEN remains open. RS669 accepts actual RS668 42/42 and stages signed exact PlaneAngle (radian, plane-angle) and DimensionlessScalar (scalar), same-kind \u002B/- and explicit checked bridges over the unchanged core, both default typed zero. ApproximatePlaneAngle64 in Standard is a separate readonly record struct with private constructor, explicit FromUnit(double, sourceId) and ToUnit(targetId) delegating to ApproximateUnitCatalog64.V1 with canonical radians; valid zero default, fixed catalogue/version/policy metadata, no certified error bound, no implicit exact bridge, approximate arithmetic or wrapping. No duplicated irrational conversion. Eight new focused methods; retain 42 existing cases, deliberately extend only RS663 Standard exported type roster from 16 to 17 with exact name accounting; old member/dependency checks and immutable historical report retained. Expected 50. Three prospective Documented-only types; Standard exact helpers, actual compiler controls and final qualification remain open. RS670 accepts actual RS669 50/50 and adds ExactNominalUnitConverter, one prospective Documented-only static Standard type with seven explicitly typed ExactRational factories and seven ToUnit overloads, mandatory selected SiV1 or ExactPrefixUnitCatalog.V1 instance and ordinal unit ID. Reject copied identities, unsupported snapshots, kind/dimension mismatches, invalid domains, aliases and approximate IDs; reuse UnitDefinition conversion and nominal FromQuantity. No new units or torque/scalar catalogue bridge absent admitted kind entries; preserve their base constructors. Eight focused methods and exact Standard roster extension 17-\u003E18; expect 58 cases. Existing production, catalogue, wire and dependency semantics unchanged; independent actual compiler fixtures and consolidated API/Discovery verification remain open. RS671 accepts actual RS670 58/58, pins the three actual source project locks and graph sources, rebuilds the actual Standard graph under exact SDK 11.0.100 and audited locked restore, copies and hashes its three DLLs, then compiles a fresh package-free net11/C#15 consumer using only actual binary references. One positive program exercises eight ordered runtime markers, including all seven Standard factory/presentation pairs; ten isolated invalid programs must fail at the single source location with only expected CS0019/CS0029 and no unrelated errors. Preserve source/lock/reference identity; record actual diagnostic output and report hash in ignored build/artifacts. No production or test source changes, no prototype redeclarations or package publication; retain RS670 evidence, no routine full-suite replay. GREEN closure and final independent API/Discovery disposition remain pending. RS672 accepts actual RS667\u2013RS670 cumulative 36/42/50/58 focused results and RS671 eight positive runtime controls and ten separate expected compiler refusals on three actual rebuilt Math assemblies, with four structural checks per run. Close GREEN and ready VERIFY only. Source-pin eleven additive public types Documented-only (nine exact core, one approximate angle, one exact converter), one internal helper, actual source delta from RS666, historical C02 disposition and unchanged Discovery blobs. VERIFY checks independently the actual compiled type/member roster including generated record members, retained legacy core and 18-name Standard roster, exact/approximate and explicit bridge/refusal controls, actual compiler receipt and independent bounded replay as needed, and all historical six read-only Discovery checks; union of 58 retained C03 and C02 catalogue controls expected 90 before new independent cases. No complete API accounting, new capability, publication or closure based on GREEN alone. RS673 activates VERIFY only: eight independent tests check 20 historical core and nine additive core types (29), 18 Standard exported types, internal helper and assembly references, nine exact record signatures including 54 synthesized methods and four admitted law operators, approximate record and 14-method converter, independent exact electrical and semantic goldens and refusals, canonical historical unknown-kind wire refusal, approximate domain and durable compiler/disposition evidence. Replay the 90-case union plus eight new methods (98 expected) and six historical read-only Discovery checks. Structural pins protect all original pre-GREEN source and current additive source; no product mutation or unnecessary compiler replay while actual RS671 receipt and exact probe remain unchanged. Actual results and explicit closure remain pending."
+      "readiness": "RS674 reconciles actual RS673 98/98 focused tests, eight independent markers and eleven structural checks (including six historical Discovery validators); closes bounded VERIFY, T1 and C03. The eleven nominal public types are compiled-scope verified and Documented-only. C04 remains not-ready; M15/C05 and M13 remain blocked.",
+      "refinement": "RED: reuse RS638\u0027s observed disposable language experiment and the RS640 ADR, not a second arithmetic engine. First bounded nominal contract targets dw.quantities.Resistance, ElectricCurrent, Voltage, Energy and Torque. Add five test-only observations in M15TypedQuantityRedTests: compiled absence of those five proposed public types; exact dynamic Ohm-law product and both inverse controls with zero-divisor refusal; explicit selected kOhm/mA/V and energy/torque catalogue and legacy dimension-only controls; decimal-exact versus binary-exact and explicitly approximate angle controls; existing default Quantity/rational semantics. Use independent literal expectations (3/2 ohm * 4/3 ampere = 2 volt, 2 kiloohm * 3 milliampere = 6 volt, equal-dimension energy/torque legacy addition remains permitted, decimal 0.1=1/10 vs binary64 exact ratio 3602879701896397/36028797018963968). Pin relevant 12 electrochemical, seven C02 verification and five catalogue observation cases; expected 29 tests if unchanged. RED succeeds on measured missing contract, not invented production types. No project/dependency/production mutation. GREEN: use readonly nominal value facades over existing ExactRational/Quantity in the core, explicit exact base magnitude construction, checked dynamic bridge requiring dimension, ordinal declared kind and explicit provenance (caller declaration, not authentication), explicit signed-value/default policy per kind. First electrical slice: nonnegative passive Resistance, signed current and voltage, zero admissible defaults; R*I and I*R -\u003E Voltage, V/R -\u003E ElectricCurrent, V/I -\u003E Resistance, denominator zero refusal and negative passive resistance refusal. Same-kind arithmetic uses core operations and does not infer a kind from dimensions. Energy and Torque are separate even with identical exponents, no mixed-kind addition; signed exact values with declared reference convention. Reuse versioned Standard catalogue for exact presentation conversions through explicit selected ID/kind; no implicit double coercion or unvalidated catalogue inference. Independently compile actual production API positives and individual expected CS0019/CS0029 refusals in bounded ignored build/artifacts workspaces using the RS638 probe methodology (locked audited restore, exact SDK, no maintained new project or provider); source-project typed qualification rather than prototype-only proof. Refine later nominal equal-dimension frequency/activity and angle/scalar boundaries and explicitly approximate typed angle policy over the C02 binary64 catalogue, including domain/default/refusal and no implicit exact/approximate bridge; keep C03\u0027s full acceptance, tagged temperature and historical wire separation. VERIFY independently checks actual signatures/compile and runtime evidence, compatibility and Documented-only API disposition before closure. C04 generation remains separate. No AURA/Decision policy, package publication, provider selection, wire/Discovery enrolment or sibling writes. RS665 activates the first test-only RED with five named observation markers (TYPED-API, OHM, KIND, NUMERIC, DEFAULT), including both dynamic multiplication orders, both zero-divisor refusals, the exact prefix IDs and result policy, and legacy default scalar-only addition. Replay 24 retained cases; expect 29 total, reconcile actual receipt before RED closure. RS666 reconciles actual 29/29 and all five markers, closes RED and readies GREEN only. First bounded GREEN: public readonly nominal record structs Resistance, ElectricCurrent and Voltage in existing core; explicit ExactRational baseValue constructor, read-only BaseValue, ToQuantity() and checked static FromQuantity(Quantity quantity, string declaredKind, string provenance). Ordinal kind tokens and fixed eight-axis dimensions, nonblank caller provenance (admission input, not authentication or persisted field), domain checks; nonnegative passive resistance, signed current and voltage, typed zero defaults. Explicit R*I/I*R-\u003EV, V/R-\u003EI, V/I-\u003ER and same-kind \u002B/-; delegate numerical arithmetic to existing Quantity/ExactRational, reject zero divisors and negative resistance results; no implicit dynamic/double coercion. Add targeted electrical nominal GREEN tests, retire only superseded RED absence assertion by replacing it with scoped positive type/legacy-shape observation and retain the other four RED methods and immutable historical source/receipt. No skipped tests. Standard exact conversions, remaining nominal semantic kinds, explicitly approximate angle, actual independent compiler positives/refusals and final API/Discovery verification are still required; no closure based on first slice. RS667 stages the first electrical source slice: internal NominalQuantityContract bridge checker and public readonly Resistance, ElectricCurrent, Voltage records in the existing core with exact BaseValue, typed zero, explicit ToQuantity/FromQuantity, ordinal kind and nonblank caller provenance checks, explicit law and same-kind operators over ExactRational. Null kind/provenance refuses ArgumentNullException, wrong/blank kind, blank provenance or dimension mismatch refuses ArgumentException; passive negative magnitudes/results refuse ArgumentOutOfRangeException and zero divisors DivideByZeroException. Seven new focused methods; retain four unchanged RS665 numerical/default methods and 24 external controls; replace only obsolete absence observation with scoped three-type/legacy-shape observation, preserving immutable historical source/receipt. Expect 36 tests subject to actual results. Three additive public types prospective Documented-only pending formal compiled disposition; GREEN remains open. RS668 accepts actual RS667 36/36 and adds Energy, Torque, Frequency and RadioactiveActivity (token activity), with distinct same-dimension semantic types, exact BaseValue, checked bridges reusing NominalQuantityContract and same-kind \u002B/- over ExactRational. Signed energy and torque assume compatible reference/orientation; ordinary frequency and radioactive activity nonnegative, reject negative magnitudes or subtraction results; all four defaults typed zero. Preserve existing catalogue joule/hertz/becquerel declarations and forbid cross-kind admission, no torque unit added. Six new focused methods, 42 expected including unchanged 36 prior controls. Actual independent compile negatives and compiled Documented-only disposition remain pending. No new dependency or change to existing production/tests; GREEN remains open. RS669 accepts actual RS668 42/42 and stages signed exact PlaneAngle (radian, plane-angle) and DimensionlessScalar (scalar), same-kind \u002B/- and explicit checked bridges over the unchanged core, both default typed zero. ApproximatePlaneAngle64 in Standard is a separate readonly record struct with private constructor, explicit FromUnit(double, sourceId) and ToUnit(targetId) delegating to ApproximateUnitCatalog64.V1 with canonical radians; valid zero default, fixed catalogue/version/policy metadata, no certified error bound, no implicit exact bridge, approximate arithmetic or wrapping. No duplicated irrational conversion. Eight new focused methods; retain 42 existing cases, deliberately extend only RS663 Standard exported type roster from 16 to 17 with exact name accounting; old member/dependency checks and immutable historical report retained. Expected 50. Three prospective Documented-only types; Standard exact helpers, actual compiler controls and final qualification remain open. RS670 accepts actual RS669 50/50 and adds ExactNominalUnitConverter, one prospective Documented-only static Standard type with seven explicitly typed ExactRational factories and seven ToUnit overloads, mandatory selected SiV1 or ExactPrefixUnitCatalog.V1 instance and ordinal unit ID. Reject copied identities, unsupported snapshots, kind/dimension mismatches, invalid domains, aliases and approximate IDs; reuse UnitDefinition conversion and nominal FromQuantity. No new units or torque/scalar catalogue bridge absent admitted kind entries; preserve their base constructors. Eight focused methods and exact Standard roster extension 17-\u003E18; expect 58 cases. Existing production, catalogue, wire and dependency semantics unchanged; independent actual compiler fixtures and consolidated API/Discovery verification remain open. RS671 accepts actual RS670 58/58, pins the three actual source project locks and graph sources, rebuilds the actual Standard graph under exact SDK 11.0.100 and audited locked restore, copies and hashes its three DLLs, then compiles a fresh package-free net11/C#15 consumer using only actual binary references. One positive program exercises eight ordered runtime markers, including all seven Standard factory/presentation pairs; ten isolated invalid programs must fail at the single source location with only expected CS0019/CS0029 and no unrelated errors. Preserve source/lock/reference identity; record actual diagnostic output and report hash in ignored build/artifacts. No production or test source changes, no prototype redeclarations or package publication; retain RS670 evidence, no routine full-suite replay. GREEN closure and final independent API/Discovery disposition remain pending. RS672 accepts actual RS667\u2013RS670 cumulative 36/42/50/58 focused results and RS671 eight positive runtime controls and ten separate expected compiler refusals on three actual rebuilt Math assemblies, with four structural checks per run. Close GREEN and ready VERIFY only. Source-pin eleven additive public types Documented-only (nine exact core, one approximate angle, one exact converter), one internal helper, actual source delta from RS666, historical C02 disposition and unchanged Discovery blobs. VERIFY checks independently the actual compiled type/member roster including generated record members, retained legacy core and 18-name Standard roster, exact/approximate and explicit bridge/refusal controls, actual compiler receipt and independent bounded replay as needed, and all historical six read-only Discovery checks; union of 58 retained C03 and C02 catalogue controls expected 90 before new independent cases. No complete API accounting, new capability, publication or closure based on GREEN alone. RS673 activates VERIFY only: eight independent tests check 20 historical core and nine additive core types (29), 18 Standard exported types, internal helper and assembly references, nine exact record signatures including 54 synthesized methods and four admitted law operators, approximate record and 14-method converter, independent exact electrical and semantic goldens and refusals, canonical historical unknown-kind wire refusal, approximate domain and durable compiler/disposition evidence. Replay the 90-case union plus eight new methods (98 expected) and six historical read-only Discovery checks. Structural pins protect all original pre-GREEN source and current additive source; no product mutation or unnecessary compiler replay while actual RS671 receipt and exact probe remain unchanged. Actual results and explicit closure remain pending. RS674 closes the bounded C03 acceptance from actual RS673 98/98 and all eight markers: 29 core/18 Standard types, nine exact records with 54 synthesized members and four explicit law overloads, approximate and converter API, independent exact and approximate goldens and domain refusals, historical wire unknown-kind boundary, RS671 actual compiler receipt and unchanged six Discovery validators. The RS672 source ledger is retained as its historical snapshot; this closure records the subsequent compiled disposition. No complete public API/ABI/AOT or package availability claim. C04 remains not-ready pending C05 and M13-W02-C05. Suspend M15 ancestors after C03 closure; no admitted internal leaf remains."
     },
     {
       "id": "M15-W01-C04",
@@ -14290,7 +14352,7 @@
       "title": "Uncertainty, constants and metrology foundations",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M15-W01-C03"
       ],
@@ -14319,8 +14381,37 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/planning/decisions/m15-nominal-independent-verification-rs673.md",
+        ".aura/workflow/reports/RS673/attempt-001.json",
+        ".workflow/runs/RS673/preparation-proof.json",
+        "docs/discovery/qualification/m15-nominal-api-disposition-rs672.json",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/ExactBinaryNumber.cs",
+        "src/projects/dw.quantities/ExactDecimalFormatter.cs",
+        "src/projects/dw.quantities/ApproximateEquivalence.cs",
+        "src/projects/dw.quantities/ExactComparisonPolicy.cs",
+        "src/projects/dw.quantities/Quantity.cs",
+        "src/projects/dw.quantities/UnitDefinition.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/Voltage.cs",
+        "src/projects/dw.quantities/PlaneAngle.cs",
+        "src/projects/dw.quantities.standard/ExactTemperatureUnitCatalog.cs",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.statistics/CorrelationStatistics64.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C02T2Tests.cs",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "tests/projects/dw.quantities.tests/M1W01C02Tests.cs",
+        "tests/projects/dw.quantities.tests/M1W01C04RedTests.cs",
+        "tests/projects/dw.quantities.tests/M1W01C04Tests.cs",
+        "tests/projects/dw.quantities.tests/M16MetrologyRedTests.cs"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16MetrologyRedTests|FullyQualifiedName~M1W01C02Tests|FullyQualifiedName~M1W01C04\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -14328,14 +14419,14 @@
           "title": "Uncertainty, constants and metrology foundations",
           "behavior": "Qualify physical constants and provenance, measurement values/uncertainties, significant figures, absolute/relative errors and first-order propagation with covariance; distinguish interval and measurement claims.",
           "test_case": "Known exact constants and independent propagation fixtures including correlated terms, rounding and invalid covariance; declared uncertainty is not numerical error.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W01-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -14355,7 +14446,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS674 readies M16/W01/C01/T1/RED after bounded C03 closure under the owner-approved RS632 independent-domain plan. First test-only RED observes existing exact formatter, quantity comparison, nominal/dynamic and tagged-temperature boundaries; no new metrology implementation. Full constants, uncertainty, significant-figure/error, covariance propagation and invalid-covariance acceptance remain open.",
+      "refinement": "RED: inspect existing core ExactRational, ExactBinaryNumber, ExactDecimalFormatter, ApproximateEquivalence, ExactQuantityComparison/QuantityTolerance, ExactTemperatureComparison, tagged TemperatureMeasurement and already qualified nominal/standard contracts; retain the actual source and tests. The scientific assembly currently has no ProjectReference to core; do not introduce a project or dependency during observation. The existing statistics covariance estimates describe paired samples, not declared measurement uncertainty propagation. First bounded test-only slice in existing quantity tests: observe exact decimal normalization and formatter trimming (1.2300 and 1.23 equal rational; formatting 123/100 at four places returns 1.23), rounding tie and retained exact input; distinguish binary-exact 0.1 from decimal 1/10; compare dimension-compatible values 100 and 102 with absolute tolerance 1 and relative tolerance 1/50 (legacy symmetric max bound accepts), 100 and 103 refuses, wrong dimensions and negative tolerances refuse; confirm tagged absolute/interval temperature policy including refusal to compare a point with an interval or to use a point as absolute tolerance. Observe actual compiled nominal/legacy types and absence of a *selected proposed* explicit measurement-uncertainty/significant-figure contract on those inspected types only, without claiming absence throughout Math. Use existing test project, one focused test invocation including M1W01C02Tests and M1W01C04 controls; verify exact runner count before staging. No duplicate test-only implementation of the eventual metrology engine. Subsequent RED slices inspect existing scientific and statistics APIs and source inventory, establish authoritative version-pinned physical constant values/provenance (SI/BIPM and CODATA as appropriate) and independent expected covariance fixtures before choosing architecture. Expected-only first-order two-input variance cases for sensitivities (1,1), standard uncertainties (2,3) and covariance 0,\u002B3,-3 are 13,19,7; |covariance|\u003E6 refuses for that pair. General covariance needs symmetric PSD and declared dimensions/units, explicit budgets, precision and domain, not only pairwise bounds. Distinguish measurement uncertainty, numerical error and interval enclosure; no implicit distribution/confidence claim, no new provider or generator without evidence, no source/publishing changes in RED. Full accepted C01 scope remains open; refine subsequent implementation and independent scientific oracles from actual observations."
     },
     {
       "id": "M16-W01-C02",
