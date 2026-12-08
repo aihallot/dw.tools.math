@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.376 (RS697): [M16 independent mechanics source verification](docs/planning/decisions/m16-mechanics-independent-source-verification-rs697.md) accepts actual RS696 bounded GREEN closure and activates VERIFY. Eight new tests check 21 compiled public types, 38 typed laws, independent literal directions, refusal and retained compiler evidence; retain historical rosters and read-only Discovery checks. Actual results and diagnostic package consumer qualification remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.377 (RS698): [M16 mechanics diagnostic package consumer](docs/planning/decisions/m16-mechanics-diagnostic-package-consumer-rs698.md) accepts actual RS697 23/23 independent and retained tests plus ten structural checks. Qualify two isolated diagnostic archives, exact Scientific-to-Quantities dependency and a package-only frozen mechanics oracle consumer. Retained-archive readback and recovery remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
