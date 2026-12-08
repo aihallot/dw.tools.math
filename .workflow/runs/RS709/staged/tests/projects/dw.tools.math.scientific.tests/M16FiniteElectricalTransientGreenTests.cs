@@ -217,8 +217,16 @@ public sealed class M16FiniteElectricalTransientGreenTests
         Assert.IsTrue(facade.IsAbstract && facade.IsSealed);
         Assert.AreEqual(2, facade.GetMethods(facadeFlags).Length);
         Assert.AreEqual(2, facade.GetFields(facadeFlags).Length);
-        Assert.AreEqual("dw-math-finite-series-rc-1", FiniteElectricalTransient64.RcRuleId);
-        Assert.AreEqual("dw-math-finite-free-underdamped-series-rlc-1", FiniteElectricalTransient64.FreeUnderdampedRlcRuleId);
+        var rcRule = facade.GetField(nameof(FiniteElectricalTransient64.RcRuleId), facadeFlags);
+        var rlcRule = facade.GetField(nameof(FiniteElectricalTransient64.FreeUnderdampedRlcRuleId), facadeFlags);
+        Assert.IsNotNull(rcRule);
+        Assert.IsNotNull(rlcRule);
+        Assert.IsTrue(rcRule.IsLiteral);
+        Assert.IsTrue(rlcRule.IsLiteral);
+        Assert.AreEqual(typeof(string), rcRule.FieldType);
+        Assert.AreEqual(typeof(string), rlcRule.FieldType);
+        Assert.AreEqual("dw-math-finite-series-rc-1", (string?)rcRule.GetRawConstantValue());
+        Assert.AreEqual("dw-math-finite-free-underdamped-series-rlc-1", (string?)rlcRule.GetRawConstantValue());
         (string Name, Type[] Parameters)[] shapes =
         [
             ("RcConstantSource", [typeof(Resistance), typeof(Capacitance), typeof(Voltage), typeof(ElectricCharge), typeof(Duration), typeof(CancellationToken)]),
