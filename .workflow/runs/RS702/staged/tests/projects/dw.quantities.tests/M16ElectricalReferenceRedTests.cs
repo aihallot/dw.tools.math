@@ -87,9 +87,10 @@ public sealed class M16ElectricalReferenceRedTests
             var a = R(row, "r1");
             var b = R(row, "r2");
             Assert.AreEqual(R(row, "series"), a + b, Text(row, "id"));
-            var expected = a == ExactRational.Zero || b == ExactRational.Zero
+            var expectedParallel = R(row, "parallel");
+            var actualParallel = a == ExactRational.Zero || b == ExactRational.Zero
                 ? ExactRational.Zero : a * b / (a + b);
-            Assert.AreEqual(R(row, "parallel"), expected, Text(row, "id"));
+            Assert.AreEqual(expectedParallel, actualParallel, Text(row, "id"));
             pairCount++;
         }
         foreach (var row in root.GetProperty("dissipation").GetProperty("rows").EnumerateArray())
