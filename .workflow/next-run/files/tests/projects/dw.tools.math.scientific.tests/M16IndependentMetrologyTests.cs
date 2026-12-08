@@ -24,13 +24,13 @@ public sealed class M16IndependentMetrologyTests
         Assert.AreEqual("dw.tools.math.scientific", scientific.GetName().Name);
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         var exported = scientific.GetExportedTypes();
-        Assert.AreEqual(88, exported.Length);
+        Assert.AreEqual(89, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
-            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Append("ExactAcElectrical").Append("FiniteElectricalResponseStatus64").Append("FiniteElectricalResponse64").Append("FiniteElectricalTransient64").Append("ExactThermalRelations").Append("ExactThermalBalance").Select(n => "Dw.Tools.Math.Scientific." + n)),
+            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Append("ExactAcElectrical").Append("FiniteElectricalResponseStatus64").Append("FiniteElectricalResponse64").Append("FiniteElectricalTransient64").Append("ExactThermalRelations").Append("ExactThermalBalance").Append("ExactReversibleIsothermalEntropy").Select(n => "Dw.Tools.Math.Scientific." + n)),
             string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         Assert.IsTrue(NonFrameworkReferences(scientific).SetEquals(new[] { "dw.quantities" }));
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
-        Console.WriteLine("MATH-RS709-SCIENTIFIC-ROSTER|historicalScientific=83|addedTransient=3|addedThermal=2|scientific=88|scientificToCore=true|reverseEdge=false|PASS");
+        Console.WriteLine("MATH-RS709-SCIENTIFIC-ROSTER|historicalScientific=83|addedTransient=3|addedThermal=2|addedEntropy=1|scientific=89|scientificToCore=true|reverseEdge=false|PASS");
         foreach (var assembly in new[] { scientific, core })
             Console.WriteLine("MATH-RS709-ASSEMBLY|name=" + assembly.GetName().Name
                 + "|sha256=" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location))).ToLowerInvariant());
