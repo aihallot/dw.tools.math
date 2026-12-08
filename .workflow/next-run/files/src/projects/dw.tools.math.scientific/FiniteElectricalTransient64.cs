@@ -4,7 +4,7 @@ using dw.quantities;
 namespace Dw.Tools.Math.Scientific;
 
 /// <summary>
-/// Bounded approximate ideal series RC and free underdamped series RLC responses.
+/// Bounded approximate ideal series RC and explicitly selected free series RLC responses.
 /// Exact typed model admission precedes restricted binary64 conversion and managed
 /// transcendental evaluation. No general circuit solver, trajectory or error guarantee.
 /// </summary>
@@ -12,6 +12,8 @@ public static class FiniteElectricalTransient64
 {
     public const string RcRuleId = "dw-math-finite-series-rc-1";
     public const string FreeUnderdampedRlcRuleId = "dw-math-finite-free-underdamped-series-rlc-1";
+    public const string FreeCriticallyDampedRlcRuleId = "dw-math-finite-free-critical-series-rlc-1";
+    public const string FreeOverdampedRlcRuleId = "dw-math-finite-free-overdamped-series-rlc-1";
 
     private const int ExactBits = 4096;
     private const int ConversionBits = 53;
@@ -125,6 +127,130 @@ public static class FiniteElectricalTransient64
             var current = Finite(decay * derivative);
             return (charge, current);
         });
+
+    /// <summary>Approximate free critically damped series RLC state using the repeated-root solution.</summary>
+    public static FiniteElectricalResponse64 FreeCriticallyDampedRlc(Resistance resistance,
+        Inductance inductance, Capacitance capacitance, ElectricCharge initialCharge,
+        ElectricCurrent initialCurrent, Duration elapsedTime, CancellationToken cancellationToken = default) =>
+        Run(FreeCriticallyDampedRlcRuleId, cancellationToken, () =>
+        {
+            var parameters = PrepareNonOscillatoryRlc(resistance, inductance, capacitance,
+                initialCharge, initialCurrent, elapsedTime, cancellationToken);
+            Require(parameters.BetaSquared.Numerator.IsZero, FiniteElectricalResponseStatus64.UnsupportedRegime);
+
+            AdmitPrimitives(parameters.Inputs, cancellationToken);
+            RequireRange(parameters.DecayArgument, 20L);
+            var q0 = ConvertRestricted(initialCharge.BaseValue);
+            var i0 = ConvertRestricted(initialCurrent.BaseValue);
+            var alpha = ConvertRestricted(parameters.Alpha);
+            var a = ConvertRestricted(parameters.DecayArgument);
+            var b = ConvertRestricted(parameters.Numerator);
+            var t = ConvertRestricted(elapsedTime.BaseValue);
+            CheckArgument(a);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (elapsedTime.BaseValue.Numerator.IsZero)
+                return (q0, i0);
+
+            var h = Finite(q0 + Finite(b * t));
+            var decay = Evaluate(SpecialFunctionKind64.Exponential, -a, cancellationToken);
+            var charge = Finite(decay * h);
+            var derivative = Finite(b - Finite(alpha * h));
+            var current = Finite(decay * derivative);
+            return (charge, current);
+        });
+
+    /// <summary>
+    /// Approximate free overdamped series RLC state using two distinct positive decay rates.
+    /// The slow rate is rationalized to avoid subtracting nearly equal rates.
+    /// </summary>
+    public static FiniteElectricalResponse64 FreeOverdampedRlc(Resistance resistance,
+        Inductance inductance, Capacitance capacitance, ElectricCharge initialCharge,
+        ElectricCurrent initialCurrent, Duration elapsedTime, CancellationToken cancellationToken = default) =>
+        Run(FreeOverdampedRlcRuleId, cancellationToken, () =>
+        {
+            var parameters = PrepareNonOscillatoryRlc(resistance, inductance, capacitance,
+                initialCharge, initialCurrent, elapsedTime, cancellationToken);
+
+            // Compute the exact precheck witnesses within the existing resource policy.
+            var separationWitness = Multiply(parameters.BetaSquared, new ExactRational(1_000_000, 1));
+            var remainingArgument = Subtract(new ExactRational(20, 1), parameters.DecayArgument);
+            var remainingSquared = Multiply(remainingArgument, remainingArgument);
+            var phaseSquared = Multiply(parameters.BetaSquared, Multiply(elapsedTime.BaseValue, elapsedTime.BaseValue));
+            cancellationToken.ThrowIfCancellationRequested();
+
+            Require(parameters.BetaSquared.Numerator.Sign > 0, FiniteElectricalResponseStatus64.UnsupportedRegime);
+            AdmitPrimitives(parameters.Inputs, cancellationToken);
+            Require(parameters.BetaSquared >= MinimumDampedFrequencySquared,
+                FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            RequireRange(parameters.BetaSquared, ConversionLimit);
+            Require(separationWitness >= parameters.AlphaSquared, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            RequireRange(parameters.DecayArgument, 20L);
+            Require(phaseSquared <= remainingSquared, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+
+            var q0 = ConvertRestricted(initialCharge.BaseValue);
+            var i0 = ConvertRestricted(initialCurrent.BaseValue);
+            var alpha = ConvertRestricted(parameters.Alpha);
+            var naturalSquared = ConvertRestricted(parameters.NaturalSquared);
+            var betaSquared = ConvertRestricted(parameters.BetaSquared);
+            var b = ConvertRestricted(parameters.Numerator);
+            var t = ConvertRestricted(elapsedTime.BaseValue);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var beta = Finite(global::System.Math.Sqrt(betaSquared));
+            Require(beta > 0d, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            var fast = Finite(alpha + beta);
+            Require(fast > 0d, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            var slow = Finite(naturalSquared / fast);
+            Require(slow > 0d && slow < fast, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            var slowArgument = Finite(slow * t);
+            var fastArgument = Finite(fast * t);
+            Require(slowArgument >= 0d && fastArgument >= 0d, FiniteElectricalResponseStatus64.OutsideQualifiedRange);
+            CheckArgument(slowArgument);
+            CheckArgument(fastArgument);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (elapsedTime.BaseValue.Numerator.IsZero)
+                return (q0, i0);
+
+            var coefficient = Finite(b / beta);
+            var slowAmplitude = Finite(Finite(q0 + coefficient) / 2d);
+            var fastAmplitude = Finite(Finite(q0 - coefficient) / 2d);
+            var slowDecay = Evaluate(SpecialFunctionKind64.Exponential, -slowArgument, cancellationToken);
+            var fastDecay = Evaluate(SpecialFunctionKind64.Exponential, -fastArgument, cancellationToken);
+            var qs = Finite(slowAmplitude * slowDecay);
+            var qf = Finite(fastAmplitude * fastDecay);
+            var charge = Finite(qs + qf);
+            var current = Finite(-Finite(Finite(slow * qs) + Finite(fast * qf)));
+            return (charge, current);
+        });
+
+    // Shared exact parameter preparation for the two newly selected nonoscillatory regimes.
+    // The already qualified underdamped and RC paths retain their original operation order.
+    private static (ExactRational[] Inputs, ExactRational Alpha, ExactRational NaturalSquared,
+        ExactRational AlphaSquared, ExactRational BetaSquared, ExactRational DecayArgument,
+        ExactRational Numerator) PrepareNonOscillatoryRlc(Resistance resistance, Inductance inductance,
+        Capacitance capacitance, ElectricCharge initialCharge, ElectricCurrent initialCurrent,
+        Duration elapsedTime, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Require(inductance.BaseValue.Numerator.Sign > 0 && capacitance.BaseValue.Numerator.Sign > 0,
+            FiniteElectricalResponseStatus64.InvalidInput);
+        ExactRational[] inputs = [resistance.BaseValue, inductance.BaseValue, capacitance.BaseValue,
+            initialCharge.BaseValue, initialCurrent.BaseValue, elapsedTime.BaseValue];
+        AdmitExactOperands(inputs, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        var twiceInductance = Multiply(new ExactRational(2, 1), inductance.BaseValue);
+        var alpha = ExactPhysicalLawArithmetic.Divide(resistance.BaseValue, twiceInductance);
+        var lc = Multiply(inductance.BaseValue, capacitance.BaseValue);
+        var naturalSquared = ExactPhysicalLawArithmetic.Divide(ExactRational.One, lc);
+        var alphaSquared = Multiply(alpha, alpha);
+        var betaSquared = Subtract(alphaSquared, naturalSquared);
+        var a = Multiply(alpha, elapsedTime.BaseValue);
+        var b = Add(initialCurrent.BaseValue, Multiply(alpha, initialCharge.BaseValue));
+        cancellationToken.ThrowIfCancellationRequested();
+        return (inputs, alpha, naturalSquared, alphaSquared, betaSquared, a, b);
+    }
 
     private static FiniteElectricalResponse64 Run(string ruleId, CancellationToken token,
         Func<(double Charge, double Current)> compute)

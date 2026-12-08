@@ -215,14 +215,34 @@ public sealed class M16FiniteElectricalTransientGreenTests
         const BindingFlags facadeFlags = BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly;
         var facade = typeof(FiniteElectricalTransient64);
         Assert.IsTrue(facade.IsAbstract && facade.IsSealed);
-        Assert.AreEqual(2, facade.GetMethods(facadeFlags).Length);
-        Assert.AreEqual(2, facade.GetFields(facadeFlags).Length);
-        Assert.AreEqual("dw-math-finite-series-rc-1", FiniteElectricalTransient64.RcRuleId);
-        Assert.AreEqual("dw-math-finite-free-underdamped-series-rlc-1", FiniteElectricalTransient64.FreeUnderdampedRlcRuleId);
+        Assert.AreEqual(4, facade.GetMethods(facadeFlags).Length);
+        Assert.AreEqual(4, facade.GetFields(facadeFlags).Length);
+        var rcRule = facade.GetField(nameof(FiniteElectricalTransient64.RcRuleId), facadeFlags);
+        var rlcRule = facade.GetField(nameof(FiniteElectricalTransient64.FreeUnderdampedRlcRuleId), facadeFlags);
+        Assert.IsNotNull(rcRule);
+        Assert.IsNotNull(rlcRule);
+        Assert.IsTrue(rcRule.IsLiteral);
+        Assert.IsTrue(rlcRule.IsLiteral);
+        Assert.AreEqual(typeof(string), rcRule.FieldType);
+        Assert.AreEqual(typeof(string), rlcRule.FieldType);
+        Assert.AreEqual("dw-math-finite-series-rc-1", (string?)rcRule.GetRawConstantValue());
+        Assert.AreEqual("dw-math-finite-free-underdamped-series-rlc-1", (string?)rlcRule.GetRawConstantValue());
+        var criticalRule = facade.GetField(nameof(FiniteElectricalTransient64.FreeCriticallyDampedRlcRuleId), facadeFlags);
+        var overdampedRule = facade.GetField(nameof(FiniteElectricalTransient64.FreeOverdampedRlcRuleId), facadeFlags);
+        Assert.IsNotNull(criticalRule);
+        Assert.IsNotNull(overdampedRule);
+        Assert.IsTrue(criticalRule.IsLiteral);
+        Assert.IsTrue(overdampedRule.IsLiteral);
+        Assert.AreEqual(typeof(string), criticalRule.FieldType);
+        Assert.AreEqual(typeof(string), overdampedRule.FieldType);
+        Assert.AreEqual("dw-math-finite-free-critical-series-rlc-1", (string?)criticalRule.GetRawConstantValue());
+        Assert.AreEqual("dw-math-finite-free-overdamped-series-rlc-1", (string?)overdampedRule.GetRawConstantValue());
         (string Name, Type[] Parameters)[] shapes =
         [
             ("RcConstantSource", [typeof(Resistance), typeof(Capacitance), typeof(Voltage), typeof(ElectricCharge), typeof(Duration), typeof(CancellationToken)]),
-            ("FreeUnderdampedRlc", [typeof(Resistance), typeof(Inductance), typeof(Capacitance), typeof(ElectricCharge), typeof(ElectricCurrent), typeof(Duration), typeof(CancellationToken)])
+            ("FreeUnderdampedRlc", [typeof(Resistance), typeof(Inductance), typeof(Capacitance), typeof(ElectricCharge), typeof(ElectricCurrent), typeof(Duration), typeof(CancellationToken)]),
+            ("FreeCriticallyDampedRlc", [typeof(Resistance), typeof(Inductance), typeof(Capacitance), typeof(ElectricCharge), typeof(ElectricCurrent), typeof(Duration), typeof(CancellationToken)]),
+            ("FreeOverdampedRlc", [typeof(Resistance), typeof(Inductance), typeof(Capacitance), typeof(ElectricCharge), typeof(ElectricCurrent), typeof(Duration), typeof(CancellationToken)])
         ];
         foreach (var (name, parameters) in shapes)
         {
@@ -258,7 +278,7 @@ public sealed class M16FiniteElectricalTransientGreenTests
             Assert.AreEqual(type, property.PropertyType, name);
             Assert.IsNull(property.SetMethod, name);
         }
-        Console.WriteLine("MATH-RS709-TRANSIENT-API|methods=2|resultProperties=7|statuses=9|PASS");
+        Console.WriteLine("MATH-RS711-TRANSIENT-API|methods=4|resultProperties=7|statuses=9|PASS");
     }
 
     private static FiniteElectricalResponse64 Rc(ExactRational r, ExactRational c, ExactRational u,
