@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.389 (RS710): [M16 critical and overdamped RLC reference/contract](docs/planning/decisions/m16-critical-overdamped-rlc-contract-rs710.md) accepts corrected RS709 125/125 and freezes two remaining finite free-regime contracts, 13 independent analytic rows and eight prospective refusals with five expected reference controls. No production API yet for the two regimes. Actual delivery, compiler and independent qualification remain open; M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.390 (RS711): [M16 finite critical and overdamped RLC GREEN](docs/planning/decisions/m16-critical-overdamped-rlc-green-rs711.md) accepts RS710 5/5 and stages both remaining free RLC responses with the retained finite profile, exact regime/conditioning boundaries and 140 expected focused cases. Actual delivery, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
