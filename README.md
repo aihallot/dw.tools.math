@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.388 (RS709): [M16 finite electrical transient GREEN](docs/planning/decisions/m16-finite-electrical-transient-green-rs709.md) accepts RS708 5/5 and stages bounded RC and free underdamped RLC responses with nonpartial typed outcomes and 125 expected focused cases. Critical/overdamped, actual delivery, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.389 (RS710): [M16 critical and overdamped RLC reference/contract](docs/planning/decisions/m16-critical-overdamped-rlc-contract-rs710.md) accepts corrected RS709 125/125 and freezes two remaining finite free-regime contracts, 13 independent analytic rows and eight prospective refusals with five expected reference controls. No production API yet for the two regimes. Actual delivery, compiler and independent qualification remain open; M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
