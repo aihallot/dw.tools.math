@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.383 (RS704): [M16 first bounded DC electrical GREEN](docs/planning/decisions/m16-dc-electrical-green-rs704.md) accepts RS703 RED closure and stages distinct signed and dissipated power, ten exact named DC/pair/energy laws and 72 expected focused cases. Actual delivery and remaining electrical families, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.384 (RS705): [M16 bounded charge and linear storage GREEN](docs/planning/decisions/m16-electrical-storage-green-rs705.md) accepts RS704 72/72 and stages five exact nominal storage quantities, seventeen named charge/storage/RC time-constant laws and 85 expected focused cases. Actual delivery and remaining electrical families, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
