@@ -28,6 +28,12 @@ internal static class ExactPhysicalLawArithmetic
         return Multiply(numerator, new ExactRational(divisor.Denominator, divisor.Numerator));
     }
 
+    internal static ExactRational Add(ExactRational left, ExactRational right) =>
+        ExactRationalBudget.Add(left, right, BudgetBits);
+
+    internal static ExactRational Subtract(ExactRational left, ExactRational right) =>
+        Add(left, Multiply(right, new ExactRational(-1, 1)));
+
     internal static ExactRational PositiveInverse(ExactRational numerator, ExactRational divisor)
     {
         var result = Divide(numerator, divisor);
