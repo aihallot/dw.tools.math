@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.371 (RS692): [M16 bounded particle mechanics GREEN](docs/planning/decisions/m16-particle-mechanics-green-rs692.md) accepts actual RS691 47/47 scoped cases and stages three nominal particle quantities and nine named scientific laws on the existing graph. Five frozen relation tuples, four kinetic cases and six refusal rows; 36 core and 23 scientific cases expected. GREEN stays in progress; [reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.372 (RS693): [M16 bounded idealized fluid relations GREEN](docs/planning/decisions/m16-fluid-relations-green-rs693.md) accepts actual RS692 59/59 scoped cases and stages five exact nominal fluid values and twelve named scientific laws on the existing graph. Nine frozen tuples and five refusal rows; 40 core and 32 scientific cases expected. GREEN stays in progress; [reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
