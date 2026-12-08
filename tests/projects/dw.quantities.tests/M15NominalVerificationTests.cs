@@ -31,9 +31,11 @@ public sealed class M15NominalVerificationTests
         string[] historical = new string[]{"ExactRational","ExactBinaryNumber","DecimalRoundingMode","ExactDecimalFormatter","DimensionVector","Quantity","UnitSystem","UnitTransformKind","UnitDefinition","TemperatureKind","TemperatureMeasurement","ApproximationTolerance","ApproximateEquivalence","QuantityTolerance","ExactQuantityComparison","ExactTemperatureComparison","ExactRationalBudget","ExactInt64ScaleStatus","ExactInt64ScaleResult","ExactRationalWireCodec"};
         var coreExpected = historical.Select(n => "dw.quantities." + n)
             .Concat(ExactTypes.Select(t => t.FullName!))
-            .Append(typeof(ExactSquareRoot).FullName!);
+            .Append(typeof(ExactSquareRoot).FullName!)
+            .Concat(new[] { typeof(Distance), typeof(Displacement), typeof(Duration), typeof(Speed),
+                typeof(Velocity), typeof(Acceleration) }.Select(t => t.FullName!));
         var exported = core.GetExportedTypes();
-        Assert.AreEqual(30, exported.Length);
+        Assert.AreEqual(36, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
             .SetEquals(coreExpected), string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         string[] standardNames = new string[]{"ElectrochemicalUnitProfile","ExactQuantityWireValue","ExactQuantityWireCodec","ExplicitProfileExpressionUnitResolver","InheritedStandardUnitCatalog","PureUnitConverter","StandardExpressionUnitResolver","StandardUnitCatalog","ExactLinearCatalogEntry","ExactLinearUnitCatalog","ExactPrefixUnitCatalog","ExactImperialUnitCatalog","ExactTemperatureUnitCatalog","ApproximateCatalogEntry64","ApproximateUnitConversion64","ApproximateUnitCatalog64","ApproximatePlaneAngle64","ExactNominalUnitConverter"};
@@ -47,7 +49,7 @@ public sealed class M15NominalVerificationTests
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
         Assert.IsTrue(NonFrameworkReferences(standard).SetEquals(
             new[] { "dw.quantities", "dw.quantities.expression" }));
-        Console.WriteLine("MATH-RS684-RETAINED-ROSTERS|historicalCore=20|nominalCore=9|metrologyCore=1|core=30|standard=18|helperInternal=true|PASS");
+        Console.WriteLine("MATH-RS691-RETAINED-ROSTERS|historicalCore=30|addedKinematics=6|core=36|standard=18|helperInternal=true|PASS");
     }
 
     [TestMethod]

@@ -24,15 +24,15 @@ public sealed class M16IndependentMetrologyTests
         Assert.AreEqual("dw.tools.math.scientific", scientific.GetName().Name);
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         var exported = scientific.GetExportedTypes();
-        Assert.AreEqual(75, exported.Length);
+        Assert.AreEqual(76, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
-            .SetEquals(historical.Concat(added).Select(n => "Dw.Tools.Math.Scientific." + n)),
+            .SetEquals(historical.Concat(added).Append("ExactKinematics").Select(n => "Dw.Tools.Math.Scientific." + n)),
             string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         Assert.IsTrue(NonFrameworkReferences(scientific).SetEquals(new[] { "dw.quantities" }));
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
-        Console.WriteLine("MATH-RS684-ROSTERS|historicalScientific=63|addedScientific=12|scientific=75|scientificToCore=true|reverseEdge=false|PASS");
+        Console.WriteLine("MATH-RS691-SCIENTIFIC-ROSTER|historicalScientific=75|addedKinematics=1|scientific=76|scientificToCore=true|reverseEdge=false|PASS");
         foreach (var assembly in new[] { scientific, core })
-            Console.WriteLine("MATH-RS684-ASSEMBLY|name=" + assembly.GetName().Name
+            Console.WriteLine("MATH-RS691-ASSEMBLY|name=" + assembly.GetName().Name
                 + "|sha256=" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location))).ToLowerInvariant());
     }
 
