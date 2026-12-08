@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.393 (RS714): [M16 independent electrical compiled API and law-binding verification](docs/planning/decisions/m16-electrical-independent-api-verification-rs714.md) accepts RS713 durable GREEN closure and activates VERIFY. Four focused checks of 21 actual types, 56 declaration bindings, 55 documentary law IDs and retained compiler evidence are expected, not measured until delivery. Numerical, Discovery and diagnostic archive verification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.394 (RS715): [M16 independent electrical numerical verification](docs/planning/decisions/m16-electrical-independent-numerical-verification-rs715.md) accepts RS714 4/4 independent compiled API tests and continues VERIFY. Seven new numerical tests and four retained API tests are expected; frozen reference attribution, Discovery and diagnostic archive verification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
