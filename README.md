@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.373 (RS694): [M16 bounded planar Newtonian shear GREEN](docs/planning/decisions/m16-newtonian-shear-green-rs694.md) accepts actual RS693 72/72 scoped cases and stages three exact nominal shear values and eight named scientific laws on the existing graph. Two frozen tuples, one parallel-plate identity and two refusal rows; 44 core and 40 scientific cases expected. GREEN stays in progress for compiler fixtures and API disposition; [reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.374 (RS695): [M16 actual mechanics compiler contracts](docs/planning/decisions/m16-mechanics-compiler-contracts-green-rs695.md) accepts actual RS694 84/84 scoped cases and stages independent binary-consumer compilation against actual Core and Scientific assemblies. Nine positive runtime markers covering 38 typed law signatures and fourteen isolated expected compiler refusals. GREEN stays in progress pending measured compiler results and API disposition; M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
