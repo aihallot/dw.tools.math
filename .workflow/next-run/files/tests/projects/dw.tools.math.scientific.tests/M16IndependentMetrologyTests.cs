@@ -24,15 +24,15 @@ public sealed class M16IndependentMetrologyTests
         Assert.AreEqual("dw.tools.math.scientific", scientific.GetName().Name);
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         var exported = scientific.GetExportedTypes();
-        Assert.AreEqual(82, exported.Length);
+        Assert.AreEqual(83, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
-            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Select(n => "Dw.Tools.Math.Scientific." + n)),
+            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Append("ExactAcElectrical").Select(n => "Dw.Tools.Math.Scientific." + n)),
             string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         Assert.IsTrue(NonFrameworkReferences(scientific).SetEquals(new[] { "dw.quantities" }));
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
-        Console.WriteLine("MATH-RS706-SCIENTIFIC-ROSTER|historicalScientific=81|addedFields=1|scientific=82|scientificToCore=true|reverseEdge=false|PASS");
+        Console.WriteLine("MATH-RS707-SCIENTIFIC-ROSTER|historicalScientific=82|addedAc=1|scientific=83|scientificToCore=true|reverseEdge=false|PASS");
         foreach (var assembly in new[] { scientific, core })
-            Console.WriteLine("MATH-RS706-ASSEMBLY|name=" + assembly.GetName().Name
+            Console.WriteLine("MATH-RS707-ASSEMBLY|name=" + assembly.GetName().Name
                 + "|sha256=" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location))).ToLowerInvariant());
     }
 

@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.385 (RS706): [M16 bounded exact electromagnetic field and flux GREEN](docs/planning/decisions/m16-electromagnetic-relations-green-rs706.md) accepts RS705 85/85 and stages four signed nominal field/flux quantities, fifteen named exact electromagnetic relations and 97 expected focused cases. Actual delivery and remaining AC, finite response, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.386 (RS707): [M16 bounded exact sinusoidal AC GREEN](docs/planning/decisions/m16-ac-electrical-green-rs707.md) accepts RS706 97/97 and stages two nominal scalars, an exact passive impedance pair, six exact AC relations and 108 expected focused cases. Actual delivery and finite response, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
