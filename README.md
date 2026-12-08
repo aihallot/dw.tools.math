@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.398 (RS719): [M16 bounded electrical closure and thermal, optical and acoustic RED readiness](docs/planning/decisions/m16-electrical-closure-and-thermal-optical-acoustic-red-readiness-rs719.md) accepts RS714–RS718 measured independent electrical source, Discovery, diagnostic package and exact-byte recovery evidence. Close C03 VERIFY, task and phase; ready C04 RED only. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.399 (RS720): [M16 thermal, optical and acoustic RED observations](docs/planning/decisions/m16-thermal-optical-acoustic-core-red-observation-rs720.md) accepts RS719 bounded electrical closure and activates C04 RED. Six new existing-contract observations and 21 retained cases are expected; independent reference and architecture qualification remain open. M13 and M15 stay blocked. No production change, publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

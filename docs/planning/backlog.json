@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.398",
+  "plan_version": "0.1.399",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -15423,7 +15423,7 @@
       "title": "Thermodynamics, optics and acoustics",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M16-W01-C03"
       ],
@@ -15479,10 +15479,15 @@
         "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
         "tests/projects/dw.quantities.tests/M15ExactConventionalCatalogGreenTests.cs",
         "tests/projects/dw.quantities.tests/M15CatalogVerificationTests.cs",
-        "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs"
+        "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+        ".aura/workflow/reports/RS719/attempt-001.json",
+        ".workflow/runs/RS719/preparation-proof.json",
+        "tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs",
+        "docs/planning/decisions/m16-thermal-optical-acoustic-core-red-observation-rs720.md"
       ],
       "commands": [
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16ThermalOpticalAcousticRedTests|FullyQualifiedName~M15ExactConventionalCatalogGreenTests|FullyQualifiedName~M15CatalogVerificationTests|FullyQualifiedName~M15NominalVerificationTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -15491,14 +15496,14 @@
           "title": "Thermodynamics, optics and acoustics",
           "behavior": "Deliver bounded temperature, heat/energy/entropy, wavelength/frequency, refraction/lens and acoustic intensity/dB laws with explicit reference and domain policies.",
           "test_case": "Independent physical-law and unit oracles, absolute/delta temperature, sign conventions, log references and unsupported regime refusals.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W01-C04-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -15518,8 +15523,8 @@
           ]
         }
       ],
-      "readiness": "RS719 closes bounded C03 from actual RS714\u2013RS718 source, Discovery, diagnostic package and independent retained-byte recovery evidence. Ready C04/T1/RED only: inspect existing tagged exact temperature conversions and arithmetic, dynamic heat/energy/entropy and wave/intensity dimensional controls, selected nominal gaps and retained compiled rosters. First RED stages one test-only class with six new observations and 21 retained cases (27 expected); no production law admission. Full accepted thermodynamics, optics and acoustics scope remains open.",
-      "refinement": "RED: reuse TemperatureMeasurement/TemperatureKind and UnitDefinition (tagged affine points versus intervals) plus ExactTemperatureUnitCatalog.V1 (four exact scales, ordinary absolute-zero domain refusal); reuse Energy, Mass, Speed, Frequency, Area, Duration, exact rational and nominal bridge; inspect actual scoped compiled rosters and bounded special functions separately. First RED only adds tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs: (1) exact explicit Celsius/Fahrenheit/Kelvin point and signed interval conversions (20 degC=5863/20 K=68 degF, -18 degF interval=-10 K); (2) tagged point\u002Binterval and point-point difference, refuse point\u002Bpoint and interval-point; (3) distinguish raw tagged representation/arithmetic from ordinary thermodynamic catalogue admission, including below-zero Kelvin refusal and signed intervals; (4) legacy dynamic exact dimensional arithmetic for heat 3 kg * 4 J/(kg K) * -5 K = -60 J and energy/temperature = entropy dimension, not nominal heat/entropy or thermal-law admission; (5) dynamic exact wave speed from 3 m * 4 Hz = 12 m/s and power/area = intensity dimension (8 W/2 m2=4 W/m2), not a typed wave, optical or acoustic facade; (6) inspect 61-type compiled Core roster for selected candidate names such as AbsoluteTemperature, TemperatureInterval, SpecificHeatCapacity, Entropy, Wavelength, RefractiveIndex, FocalLength, AcousticIntensity and SoundIntensityLevel, preserve actual existing TemperatureMeasurement and Frequency, no global absence claim. Retain six M15ExactConventionalCatalogGreenTests, seven M15CatalogVerificationTests and eight M15NominalVerificationTests methods (21 retained, 27 expected); verify actual source and command before staging. First RED does not add production code, provider, catalogue identity, registry, dependency or publication. Later RED freezes independent thermodynamic, optical and acoustic physical-law and unit oracles, including absolute/delta temperatures, sign/reference conventions, positive absolute-temperature model domains, bounded heat/energy/entropy laws, explicit wavelength/ordinary-frequency/speed assumptions, refraction/lens orientation and domain refusals, intensity ratios and dB reference (not generic logarithmic quantities), exact rational versus finite approximations and resource/cancellation policy. Reuse existing bounded arithmetic and managed special functions where qualified; inspect actual trigonometric/logarithm range and inverse requirements, do not claim exact transcendental results or arbitrary thermodynamics, optical ray tracing, acoustic propagation or unsupported regimes. Preserve the full accepted C04 deliverable and stable IDs; decide architecture only after measured RED and independent reference decision. M13/M15 blocks and terminal registry/publication gates remain."
+      "readiness": "RS720 accepts actual RS719 bounded C03 closure and C04 readiness. Activate C04/T1/RED and stage six test-only observations of explicit tagged temperature conversion and affine arithmetic, ordinary absolute-zero versus representation boundary, dynamic thermal/wave/intensity dimensions and selected compiled Core candidate gaps. Retain 21 historical cases, 27 expected. RED remains open for measured observations, independent physical reference oracles and bounded design.",
+      "refinement": "RED: reuse TemperatureMeasurement/TemperatureKind and UnitDefinition (tagged affine points versus intervals) plus ExactTemperatureUnitCatalog.V1 (four exact scales, ordinary absolute-zero domain refusal); reuse Energy, Mass, Speed, Frequency, Area, Duration, exact rational and nominal bridge; inspect actual scoped compiled rosters and bounded special functions separately. First RED only adds tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs: (1) exact explicit Celsius/Fahrenheit/Kelvin point and signed interval conversions (20 degC=5863/20 K=68 degF, -18 degF interval=-10 K); (2) tagged point\u002Binterval and point-point difference, refuse point\u002Bpoint and interval-point; (3) distinguish raw tagged representation/arithmetic from ordinary thermodynamic catalogue admission, including below-zero Kelvin refusal and signed intervals; (4) legacy dynamic exact dimensional arithmetic for heat 3 kg * 4 J/(kg K) * -5 K = -60 J and energy/temperature = entropy dimension, not nominal heat/entropy or thermal-law admission; (5) dynamic exact wave speed from 3 m * 4 Hz = 12 m/s and power/area = intensity dimension (8 W/2 m2=4 W/m2), not a typed wave, optical or acoustic facade; (6) inspect 61-type compiled Core roster for selected candidate names such as AbsoluteTemperature, TemperatureInterval, SpecificHeatCapacity, Entropy, Wavelength, RefractiveIndex, FocalLength, AcousticIntensity and SoundIntensityLevel, preserve actual existing TemperatureMeasurement and Frequency, no global absence claim. Retain six M15ExactConventionalCatalogGreenTests, seven M15CatalogVerificationTests and eight M15NominalVerificationTests methods (21 retained, 27 expected); verify actual source and command before staging. First RED does not add production code, provider, catalogue identity, registry, dependency or publication. Later RED freezes independent thermodynamic, optical and acoustic physical-law and unit oracles, including absolute/delta temperatures, sign/reference conventions, positive absolute-temperature model domains, bounded heat/energy/entropy laws, explicit wavelength/ordinary-frequency/speed assumptions, refraction/lens orientation and domain refusals, intensity ratios and dB reference (not generic logarithmic quantities), exact rational versus finite approximations and resource/cancellation policy. Reuse existing bounded arithmetic and managed special functions where qualified; inspect actual trigonometric/logarithm range and inverse requirements, do not claim exact transcendental results or arbitrary thermodynamics, optical ray tracing, acoustic propagation or unsupported regimes. Preserve the full accepted C04 deliverable and stable IDs; decide architecture only after measured RED and independent reference decision. M13/M15 blocks and terminal registry/publication gates remain. RS720 reconciles actual RS719 C03/VERIFY/task done and C04/task/RED ready, four rehearsed structural checks, no violations. Activate C04 RED. Stage six bounded Core observations: exact tagged point and interval conversions, affine arithmetic and invalid combinations, raw tagged versus ordinary absolute-zero admission, dynamic signed heat and entropy dimensions, dynamic wave-speed and intensity dimensions, scoped 61-type Core roster and nine selected candidate gaps. Retain six conventional catalogue, seven catalogue verification and eight nominal verification tests, 27 expected in a single locked audited test invocation. These are existing-contract observations and negative scope evidence, not new typed thermal, optical or acoustic laws. No production, project graph, package, catalogue or Discovery mutation. Next freeze independent physical and unit reference oracles and define bounded model, sign/reference, inverse, numerical and domain contracts before selecting implementation. Full accepted C04 remains open; M13/M15 blocks and publication HOLD preserved. Stable SDK 11.0.1xx latestPatch policy retained."
     },
     {
       "id": "M16-W02-C01",
