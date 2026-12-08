@@ -92,22 +92,23 @@ public sealed class M16ThermalOpticalAcousticRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(71, exported.Length);
+        Assert.AreEqual(75, exported.Length);
         foreach (var type in new[] { typeof(TemperatureMeasurement), typeof(TemperatureKind), typeof(UnitDefinition),
                      typeof(Mass), typeof(Energy), typeof(Speed), typeof(Frequency), typeof(AngularFrequency),
                      typeof(Area), typeof(Duration), typeof(ElectricalPower) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         // RS720 observed nine missing names. RS723 admits three of those and four additional thermal kinds.
-        foreach (var type in new[] { typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange), typeof(Wavelength), typeof(RefractiveIndex) })
+        foreach (var type in new[] { typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange), typeof(Wavelength), typeof(RefractiveIndex), typeof(FocalLength), typeof(ObjectDistance), typeof(ImageDistance), typeof(TransverseMagnification) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         // RS724 adds EntropyChange; the generic candidate Entropy is still not admitted.
         // RS725 admits Wavelength and RefractiveIndex, leaving other candidate names outside Core.
+        // RS726 admits FocalLength and the three other lens kinds; other candidates remain outside Core.
         // Remaining candidate names only, scoped to this assembly.
-        string[] candidates = ["Entropy", "FocalLength", "AcousticIntensity", "SoundIntensityLevel"];
+        string[] candidates = ["Entropy", "AcousticIntensity", "SoundIntensityLevel"];
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS725-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|addedWave=2|core=71|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS726-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|addedWave=2|addedLens=4|core=75|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);
