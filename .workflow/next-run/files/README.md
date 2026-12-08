@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.374 (RS695): [M16 actual mechanics compiler contracts](docs/planning/decisions/m16-mechanics-compiler-contracts-green-rs695.md) accepts actual RS694 84/84 scoped cases and stages independent binary-consumer compilation against actual Core and Scientific assemblies. Nine positive runtime markers covering 38 typed law signatures and fourteen isolated expected compiler refusals. GREEN stays in progress pending measured compiler results and API disposition; M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.375 (RS696): [M16 bounded mechanics GREEN closure](docs/planning/decisions/m16-mechanics-green-closure-and-verification-readiness-rs696.md) accepts actual RS691–RS694 focused evidence (84/84 final scoped cases) and RS695 nine positive compiler markers and fourteen exact negative diagnostics. [Twenty-one source-pinned public types](docs/discovery/qualification/m16-mechanics-api-disposition-rs696.json) are Documented-only. Close GREEN and ready independent VERIFY; historical Discovery is unchanged. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
