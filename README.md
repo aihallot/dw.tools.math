@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.391 (RS712): [M16 actual electrical compiler contracts](docs/planning/decisions/m16-electrical-compiler-contracts-green-rs712.md) accepts RS711 140/140 and stages an isolated actual-binary compiler consumer exercising 52 named methods, four Ohm operator forms, ten positive markers and 26 compile-negative cases. Compiler evidence, scoped API/law-ID accounting and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.392 (RS713): [M16 bounded electrical GREEN closure and VERIFY readiness](docs/planning/decisions/m16-electrical-green-closure-and-verification-readiness-rs713.md) accepts RS711 140/140 and actual RS712 ten positive/26 negative compiler controls; records 21 Documented-only types and 55 documentary law IDs / 56 bindings. Close GREEN and ready independent VERIFY only; independent compiled/numerical/Discovery and exact diagnostic package qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
