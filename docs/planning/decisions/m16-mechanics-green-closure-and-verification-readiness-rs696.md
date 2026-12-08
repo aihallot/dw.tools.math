@@ -1,0 +1,23 @@
+# M16 C02 — Bounded mechanics GREEN closure and independent VERIFY readiness (RS696)
+
+RS695 delivered at `d094df7eea0348ff73f8c35c08b983038d2ec96f`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS695/attempt-001.json) and [preparation proof](../../../.workflow/runs/RS695/preparation-proof.json) attest nine positive runtime markers, fourteen diagnostic-specific compiler refusals, fifteen isolated case records, two actual source-built assemblies and four structural checks without boundary violations. All 38 named law signatures were exercised. The compiler report SHA-256 is `921305c751f11b8cfd78c3c24ec4b3365aceba4b1dbc8086d2e86f42c26e4344`; the complete report is an ignored local artifact, not claimed committed or independently re-read.
+
+## Bounded GREEN disposition
+
+| Delivered slice | Actual evidence |
+| --- | --- |
+| RS691 kinematics | 32/32 Core and 15/15 Scientific cases; six nominal types and nine laws. |
+| RS692 particle mechanics | 36/36 Core and 23/23 Scientific cases; three nominal types and nine laws. One pre-attempt authoring refusal, followed by successful attempt 001; first-pass failure retained. |
+| RS693 idealized fluids | 40/40 Core and 32/32 Scientific cases; five nominal types and twelve laws. |
+| RS694 planar Newtonian shear | 44/44 Core and 40/40 Scientific cases; three nominal types and eight laws. |
+| RS695 actual compiler | Nine positive markers covering all 38 law signatures and fourteen isolated negative programs (8 CS0029, 3 CS0019, 3 CS1503); locked audited source build and exact binary consumer references. |
+
+The focused numerical suites overlap; 84/84 is the final combined measured scope, not the sum of the four cumulative suites. Each run has four structural checks; all have zero boundary violations. Retain the immutable RS689 oracle (24 relation tuples, four kinetic cases, one parallel-plate identity, nineteen refusals) and all actual receipts. Exact magnitude, semantic kind, sign, positive-domain and inverse/refusal distinctions are part of the bounded laws; zero representation is not law admission. Nonrational kinetic speed inverse refuses rather than silently approximating. No universal physical simulation or arbitrary arithmetic is admitted.
+
+The exact tree comparison from pre-GREEN result `12acfd2f7b35bab76c80613a7b92d57559e5bb96` to RS695 shows 22 added production C# files: seventeen nominal types, four scientific facades and one internal helper; eight added test files and three modified historical test files (roster reconciliation), and one added compiler probe. No historical production file, project, lock, graph, catalogue, wire or Discovery authority changed. The [source-pinned API disposition](../../discovery/qualification/m16-mechanics-api-disposition-rs696.json) records all 21 additive public types as Documented-only, with their declared and compiler-synthesized public members. The 47 Core, 18 Standard and 79 Scientific public-type roster counts were measured at RS694. Independent compiled disposition remains VERIFY; this is not exhaustive binary metadata accounting. Four selected AgentCallable and zero BrokerReady are unchanged.
+
+## Independent VERIFY recipe
+
+Close only M16-W01-C02-T1-G and ready M16-W01-C02-T1-V; phase and task remain in progress. Inspect current source and existing tests before staging. Independently validate the 21 additive compiled public type/member shapes, all 38 law signatures, exact historical rosters, the internal helper and absence of unexpected exports or implicit conversions. Reconcile source pins, graph and actual compiler diagnostic evidence; verify locked audited restores and immutable prior evidence. Exercise representative independent literal controls for the four law families, inverse domains, contrast kinds, signed components, default zeros, exact kinetic inverse, finite bounds and resource refusal. Reuse retained suites as appropriate without counting overlapping methods twice.
+
+Verify the existing read-only Discovery authority, generated and bundled manifest, strict binding metadata, skill consistency and navigation checks, with no new capability enrollment. Source and direct binary consumer evidence do not qualify packages: separately qualify exact diagnostic Core and Scientific package/archive identities and an isolated locked consumer without altering historical archives, publishing, enrolling providers or cutting over any sibling repository. Final independent C02 closure requires actual receipts. M13 and M15 stay blocked. RS696 is documentary/lifecycle only, no new scientific execution. Canonical roadmap revision 0.1.375.
