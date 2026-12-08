@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.400 (RS721): [M16 independent thermal, optical and acoustic reference RED](docs/planning/decisions/m16-thermal-optical-acoustic-reference-red-rs721.md) accepts RS720 27/27 and stages independent expected-only physical references: 34 exact rows, ten finite rows and 27 refusal witnesses. Eight new tests and 27 retained expected. Architecture and law admission remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.401 (RS722): [M16 bounded thermal, optical and acoustic RED closure](docs/planning/decisions/m16-thermal-optical-acoustic-red-closure-and-thermal-green-readiness-rs722.md) accepts RS721 35/35 and readies first exact thermal GREEN. Select nominal kinds, explicit tagged temperature bridges, bounded exact thermal, wave, lens and acoustic transfer models and separately qualified finite refraction/intensity-level policies. No new production law yet. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
