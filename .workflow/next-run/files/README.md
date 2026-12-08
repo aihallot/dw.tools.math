@@ -46,7 +46,7 @@ Do **not** infer a universal CAS, theorem prover, arbitrary-precision interval/t
 
 ## Build, test and inspect locally
 
-The current production source uses SDK **11.0.100**, `net11.0` and C# 15. `global.json` disables roll-forward and prerelease SDK selection. The following manual commands are for deliberate local inspection and broad qualification, not the normal per-run DWF loop (`dwf run next`). Verify the selected SDK before restore:
+The current production source targets `net11.0` and C# 15. `global.json` sets a stable .NET SDK 11.0.100 minimum in the 11.0.1xx feature band, with `latestPatch` and `allowPrerelease: false`; installed servicing patches in that band (including 11.0.101) are accepted. Record the actual SDK selected for each new qualification; historical SDK and package evidence remains unchanged. The following manual commands are for deliberate local inspection and broad qualification, not the normal per-run DWF loop (`dwf run next`). Verify the selected SDK before restore:
 
 ```powershell
 dotnet --version

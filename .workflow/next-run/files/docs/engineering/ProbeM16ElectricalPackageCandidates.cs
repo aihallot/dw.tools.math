@@ -55,7 +55,9 @@ var oracleSha = Hash(oracle);
 Need(Run(repository, null, "git", "rev-parse", "HEAD:" + remainingOracle).Trim() == remainingOracleGitBlob,
     "remaining-regime frozen oracle Git identity mismatch");
 var remainingOracleSha = Hash(remainingOracle);
-Need(Run(repository, null, "dotnet", "--version").Trim() == "11.0.100", "SDK differs");
+var selectedSdk = Run(repository, null, "dotnet", "--version").Trim();
+Need(Regex.IsMatch(selectedSdk, @"^11\.0\.1[0-9]{2}$", RegexOptions.CultureInvariant),
+    "SDK outside the admitted stable 11.0.1xx feature band: " + selectedSdk);
 var props = XDocument.Load("Directory.Build.props");
 Need(Field(props, "TargetFramework") == "net11.0" && Field(props, "LangVersion") == "15.0", "source framework/language");
 foreach (var id in order)
@@ -132,7 +134,7 @@ string Configure(string dir)
         new XElement("packageSources", new XElement("clear"), new XElement("add", new XAttribute("key", "candidate"), new XAttribute("value", feed))),
         new XElement("fallbackPackageFolders", new XElement("clear")),
         new XElement("auditSources", new XElement("clear"), new XElement("add", new XAttribute("key", "nuget.org"), new XAttribute("value", "https://api.nuget.org/v3/index.json"), new XAttribute("protocolVersion", "3"))))).Save(configPath);
-    Need(Run(dir, null, "dotnet", "--version").Trim() == "11.0.100", "isolated SDK differs");
+    Need(Run(dir, null, "dotnet", "--version").Trim() == selectedSdk, "isolated SDK differs from selected " + selectedSdk);
     return configPath;
 }
 var config = Configure(producer);
@@ -258,7 +260,7 @@ Need(Hash(consumerLock) == lockHashes["consumer"], "consumer lock drift");
 var manifest = Path.Combine(root, "candidate-identities.json");
 var identities = new
 {
-    schemaVersion = 1, runId = "RS717", sdk = "11.0.100", tfm = "net11.0", creationDate = day,
+    schemaVersion = 1, runId = "RS717", sdk = selectedSdk, tfm = "net11.0", creationDate = day,
     versions, graph, ordered = order, archiveHashes, dllHashes, contentHashes, lockHashes, projectHashes,
     archiveBytes = order.ToDictionary(id => id, id => new FileInfo(Archive(feed, id)).Length, StringComparer.Ordinal),
     sourceIdentities = protectedFiles, fixtureSha256 = fixtureSha, oracleSha256 = oracleSha, oracleGitBlob, remainingOracleSha256 = remainingOracleSha, remainingOracleGitBlob, sourceVersions,
@@ -266,7 +268,7 @@ var identities = new
 };
 File.WriteAllText(manifest, JsonSerializer.Serialize(identities, new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine("MATH-RS717-IDENTITIES|path=" + manifest + "|sha256=" + Hash(manifest) + "|bytes=" + new FileInfo(manifest).Length + "|PASS");
-Console.WriteLine("MATH-RS717-CANDIDATES|root=" + root + "|sdk=11.0.100|tfm=net11.0|packages=2|edges=1|lockedRestore=PASS|audit=true|consumer=PASS|sharedFeedUnchanged=true|publication=false|reservation=false|PASS");
+Console.WriteLine("MATH-RS717-CANDIDATES|root=" + root + "|sdk=" + selectedSdk + "|tfm=net11.0|packages=2|edges=1|lockedRestore=PASS|audit=true|consumer=PASS|sharedFeedUnchanged=true|publication=false|reservation=false|PASS");
 
 static string Run(string dir, string? cache, string command, params string[] arguments)
 {
