@@ -100,20 +100,19 @@ public sealed class M16MechanicsRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(39, exported.Length);
+        Assert.AreEqual(44, exported.Length);
         Assert.IsTrue(exported.Contains(typeof(Energy)));
         Assert.IsTrue(exported.Contains(typeof(Torque)));
         Assert.IsTrue(exported.Contains(typeof(ExactSquareRoot)));
         // Candidate names only: this says nothing about other assemblies or alternative contracts.
-        string[] candidates = ["Length", "Area", "Volume", "Pressure",
-            "MassDensity", "VolumetricFlowRate", "DynamicViscosity"];
+        string[] candidates = ["Length", "DynamicViscosity"];
         foreach (var type in new[] { typeof(Distance), typeof(Displacement), typeof(Duration), typeof(Speed),
-                     typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum) })
+                     typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum), typeof(Area), typeof(Volume), typeof(Pressure), typeof(MassDensity), typeof(VolumetricFlowRate) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS692-CURRENT-ROSTER|core=39|admittedMechanics=9|remainingSelectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS693-CURRENT-ROSTER|core=44|admittedMechanics=14|remainingSelectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static Quantity Q(long numerator, long denominator, DimensionVector dimension) =>
