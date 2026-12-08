@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.403 (RS724): [M16 reversible isothermal entropy GREEN](docs/planning/decisions/m16-reversible-isothermal-entropy-green-rs724.md) accepts RS723 68/68 and stages signed EntropyChange and three exact typed reversible isothermal directions with mandatory caller declaration, bounded arithmetic and retained frozen references. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.404 (RS725): [M16 exact wave and ordinary medium GREEN](docs/planning/decisions/m16-exact-wave-and-medium-green-rs725.md) accepts RS724 75/75 and stages Wavelength, RefractiveIndex and five bounded exact wave/ordinary-medium directions, reusing the pinned SI light-speed constant. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

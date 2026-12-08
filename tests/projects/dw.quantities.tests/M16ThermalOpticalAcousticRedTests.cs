@@ -92,21 +92,22 @@ public sealed class M16ThermalOpticalAcousticRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(69, exported.Length);
+        Assert.AreEqual(71, exported.Length);
         foreach (var type in new[] { typeof(TemperatureMeasurement), typeof(TemperatureKind), typeof(UnitDefinition),
                      typeof(Mass), typeof(Energy), typeof(Speed), typeof(Frequency), typeof(AngularFrequency),
                      typeof(Area), typeof(Duration), typeof(ElectricalPower) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         // RS720 observed nine missing names. RS723 admits three of those and four additional thermal kinds.
-        foreach (var type in new[] { typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange) })
+        foreach (var type in new[] { typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange), typeof(Wavelength), typeof(RefractiveIndex) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         // RS724 adds EntropyChange; the generic candidate Entropy is still not admitted.
+        // RS725 admits Wavelength and RefractiveIndex, leaving other candidate names outside Core.
         // Remaining candidate names only, scoped to this assembly.
-        string[] candidates = ["Entropy", "Wavelength", "RefractiveIndex", "FocalLength", "AcousticIntensity", "SoundIntensityLevel"];
+        string[] candidates = ["Entropy", "FocalLength", "AcousticIntensity", "SoundIntensityLevel"];
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS724-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|core=69|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS725-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|addedWave=2|core=71|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);
