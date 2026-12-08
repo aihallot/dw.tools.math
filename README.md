@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.379 (RS700): [M16 mechanics closure and electricity RED readiness](docs/planning/decisions/m16-mechanics-closure-and-electricity-red-readiness-rs700.md) accepts actual RS697–RS699 independent source and exact diagnostic package/recovery evidence. Close bounded mechanics and ready electricity, electronics and electromagnetism RED only; reuse existing typed Ohm law and explicit unit snapshots. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.380 (RS701): [M16 electrical core RED observations](docs/planning/decisions/m16-electrical-core-red-observation-rs701.md) accepts actual RS700 mechanics closure and activates C03 RED. Six test-only observations reuse typed Ohm law and explicit electrical unit snapshots, observe legacy dimensional arithmetic and scoped candidate gaps; retain 27 historical cases. Actual results and independent reference design remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
