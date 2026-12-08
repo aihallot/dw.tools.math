@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.382 (RS703): [M16 electrical RED closure and DC GREEN readiness](docs/planning/decisions/m16-electrical-red-closure-and-dc-green-readiness-rs703.md) accepts corrected RS702 39/39 (attempt 002, first-pass failure retained). Close RED and ready first bounded DC GREEN: distinct signed and dissipated power, retained Ohm operators, exact resistor pairs and constant-energy laws. Further storage, field/flux, AC, finite RC/RLC and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment admitted.
+Current roadmap revision 0.1.383 (RS704): [M16 first bounded DC electrical GREEN](docs/planning/decisions/m16-dc-electrical-green-rs704.md) accepts RS703 RED closure and stages distinct signed and dissipated power, ten exact named DC/pair/energy laws and 72 expected focused cases. Actual delivery and remaining electrical families, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

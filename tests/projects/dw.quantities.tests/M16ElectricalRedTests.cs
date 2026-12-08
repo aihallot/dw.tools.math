@@ -43,10 +43,10 @@ public sealed class M16ElectricalRedTests
         var first = new Resistance(new ExactRational(3, 1));
         var second = new Resistance(new ExactRational(6, 1));
         Assert.AreEqual(new Resistance(new ExactRational(9, 1)), first + second);
-        // This scalar expression is an observation, not an admitted parallel circuit API.
+        // This scalar expression remains a legacy arithmetic observation, not a call to the bounded circuit API.
         var parallel = first.BaseValue * second.BaseValue / (first.BaseValue + second.BaseValue);
         Assert.AreEqual(new ExactRational(2, 1), parallel);
-        Console.WriteLine("MATH-RS701-RESISTANCE|typedSum=9|legacyParallel=2|circuitFacadeAdmitted=false|PASS");
+        Console.WriteLine("MATH-RS701-RESISTANCE|typedSum=9|legacyParallel=2|legacyArithmeticOnly=true|PASS");
     }
 
     [TestMethod]
@@ -62,7 +62,7 @@ public sealed class M16ElectricalRedTests
             charge.Divide(new Voltage(new ExactRational(3, 1)).ToQuantity()));
         Assert.AreEqual(Q(9, 1, new DimensionVector(2, 1, -2, -2, 0, 0, 0, 0)),
             voltage.Multiply(duration).Divide(current));
-        Console.WriteLine("MATH-RS701-DYNAMIC|power=12|charge=6|capacitanceDimension=2|inductanceDimension=9|typedLawAdmission=false|PASS");
+        Console.WriteLine("MATH-RS701-DYNAMIC|power=12|charge=6|capacitanceDimension=2|inductanceDimension=9|dynamicArithmeticOnly=true|PASS");
     }
 
     [TestMethod]
@@ -77,22 +77,22 @@ public sealed class M16ElectricalRedTests
     }
 
     [TestMethod]
-    public void ObserveExistingCoreRosterAndSelectedElectricalNominalGaps()
+    public void ObserveCurrentCoreRosterAndRemainingSelectedElectricalNominalGaps()
     {
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(47, exported.Length);
+        Assert.AreEqual(49, exported.Length);
         foreach (var type in new[] { typeof(Resistance), typeof(ElectricCurrent), typeof(Voltage),
-                     typeof(Energy), typeof(Duration), typeof(Frequency) })
+                     typeof(Energy), typeof(Duration), typeof(Frequency), typeof(ElectricalPower), typeof(DissipatedPower) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         // Candidate names only: no assertion about other assemblies or alternative contracts.
-        string[] candidates = ["ElectricalPower", "Power", "ElectricCharge", "Charge", "Capacitance",
+        string[] candidates = ["Power", "ElectricCharge", "Charge", "Capacitance",
             "Inductance", "Impedance", "ElectricFieldStrength", "MagneticFlux", "MagneticFluxDensity"];
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS701-CORE-ROSTER|core=47|retainedElectricalAndReuseTypes=6|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS704-CORE-ROSTER|core=49|retainedElectricalAndReuseTypes=6|addedDcPower=2|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static Quantity Q(long numerator, long denominator, DimensionVector dimension) =>
