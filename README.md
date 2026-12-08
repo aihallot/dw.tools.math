@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.396 (RS717): [M16 isolated diagnostic electrical package consumer](docs/planning/decisions/m16-electrical-diagnostic-package-consumer-rs717.md) accepts RS716 153/153 and ten structural checks. Qualify two exact diagnostic archives and a locked audited package-only consumer of both frozen corpora. Retained-byte verification and refusal/recovery remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.397 (RS718): [M16 independent retained electrical package verification](docs/planning/decisions/m16-electrical-retained-package-verification-rs718.md) accepts RS717 diagnostic archives and 94-row package-only consumer on actual SDK 11.0.101 after one preselection correction. Independently reopen exact bytes, verify acquisition refusals and same-identity recovery without producer rebuild. Final C03 closure remains open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
