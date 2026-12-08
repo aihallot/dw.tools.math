@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.368 (RS689): [M16 mechanics independent reference RED](docs/planning/decisions/m16-mechanics-reference-red-rs689.md) accepts actual RS688 22/22 and freezes [expected-only mechanics and fluids reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) with explicit idealized assumptions, exact synthetic equation tuples and prospective inverse/domain refusals. Five new and 22 retained tests (27 expected). No mechanics law implementation or public API admitted; RED stays open for measured design reconciliation. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.369 (RS690): [M16 mechanics RED closure and kinematics GREEN readiness](docs/planning/decisions/m16-mechanics-red-closure-and-kinematics-green-readiness-rs690.md) accepts actual RS688 22/22 and RS689 27/27. Select seventeen exact nominal types in four bounded slices and named scientific law functions on the existing graph; ready first GREEN for six kinematic values and nine explicit law signatures. [Expected-only reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable; no production implementation by this transition. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
