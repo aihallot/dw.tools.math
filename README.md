@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.375 (RS696): [M16 bounded mechanics GREEN closure](docs/planning/decisions/m16-mechanics-green-closure-and-verification-readiness-rs696.md) accepts actual RS691–RS694 focused evidence (84/84 final scoped cases) and RS695 nine positive compiler markers and fourteen exact negative diagnostics. [Twenty-one source-pinned public types](docs/discovery/qualification/m16-mechanics-api-disposition-rs696.json) are Documented-only. Close GREEN and ready independent VERIFY; historical Discovery is unchanged. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.376 (RS697): [M16 independent mechanics source verification](docs/planning/decisions/m16-mechanics-independent-source-verification-rs697.md) accepts actual RS696 bounded GREEN closure and activates VERIFY. Eight new tests check 21 compiled public types, 38 typed laws, independent literal directions, refusal and retained compiler evidence; retain historical rosters and read-only Discovery checks. Actual results and diagnostic package consumer qualification remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
