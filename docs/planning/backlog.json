@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.366",
+  "plan_version": "0.1.367",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -14681,7 +14681,7 @@
       "title": "Mechanics and fluids",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M16-W01-C01"
       ],
@@ -14738,7 +14738,10 @@
         "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
         "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
         "tests/projects/dw.quantities.tests/M15ExactLinearCatalogGreenTests.cs",
-        "tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs"
+        "tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs",
+        ".aura/workflow/reports/RS687/attempt-001.json",
+        ".workflow/runs/RS687/preparation-proof.json",
+        "docs/planning/decisions/m16-mechanics-core-red-observation-rs688.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -14751,14 +14754,14 @@
           "title": "Mechanics and fluids",
           "behavior": "Deliver typed speed, acceleration, force, energy, momentum, pressure, density, flow and viscosity laws with explicit idealized assumptions and inverse domains.",
           "test_case": "Dimensional/semantic compile-time and numeric positive/negative oracles, including zero divisions and out-of-domain inputs; no universal physical simulation.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -14778,8 +14781,8 @@
           ]
         }
       ],
-      "readiness": "Ready for a bounded test-only RED observation of legacy exact quantity arithmetic, dimensional versus nominal semantics, existing mechanics-related unit definitions and selected compiled nominal gaps. Six new methods and sixteen retained controls expected; no production API or full mechanics acceptance admitted.",
-      "refinement": "RED: first inspect the actual core source and compiled roster, existing nominal admission helper and signed Energy/Torque, exact unit catalogues and conversions, and current scientific geometry/series and metrology boundaries. Existing 30-type core roster has no selected mechanics facade source files; observe selected candidate names in that compiled assembly only, not global absence. Use one test-only class M16MechanicsRedTests in the existing quantities tests, six bounded observations: (1) signed dynamic velocity from displacement/time (15/2 and -15/2 m/s); (2) signed acceleration from -6 m/s change over 3 s (-2 m/s^2), force for 3 kg (-6 N), momentum for 3 kg at -2 m/s (-6 kg m/s); (3) scalar pressure 6 N/2 m^2=3 Pa, density 6 kg/2 m^3=3 kg/m^3, volumetric flow 2 m^3/4 s=1/2 m^3/s and dynamic-viscosity dimension from pressure times time; these are legacy dimensional arithmetic observations and independently literal expected values, not implemented law facades; (4) dimension-only legacy addition and zero division versus explicit nominal Energy/Torque bridge refusals; (5) existing inherited 90 km/h=25 m/s and 1000 L=1 m^3, existing exact SI 2 kN=2000 N and 3/2 kJ=1500 J without adding or merging catalogue IDs; (6) scoped compiled core candidate-name and historical roster observations for Length/Displacement, Duration, Mass, Speed, Velocity, Acceleration, Force, Momentum, Area, Volume, Pressure, MassDensity, VolumetricFlowRate and DynamicViscosity, no global absence claim. Keep the sixteen retained methods in M15NominalVerificationTests and M15ExactLinearCatalogGreenTests; 22 focused methods expected, verify actual test counts before staging. RED does not add or admit a type, new dependency, provider, generated law registry, uncertainty propagation or new unit. Later RED work freezes independent reference/oracle corpus and narrows ideal assumptions and inverse domains for scalar kinematics, Newton force, momentum, nonnegative kinetic energy reusing signed reference-relative Energy, pressure/density/flow, and bounded Newtonian shear viscosity; distinguish speed from signed one-dimensional velocity and volumetric from mass flow, zero divisor, sign conventions, positivity, default-state and exact resource budget policies. Inspect existing numeric budget and exact root before any implementation. No universal vector mechanics, general differential-equation simulation, turbulence or nonlinear uncertainty claim. Existing finite binary64 geometry and sample differences are not automatic physical laws. Reuse qualified nominal bridges and existing scientific assembly for laws; choose placement and full finite implementation/refusal roster only after measured RED; no new project, reverse edge, catalogue fallback, package publication or Discovery enrollment. Retain the full accepted C02 deliverables; any future split preserves stable IDs and complete acceptance. Keep M13/M15 blocked and later registry gates intact."
+      "readiness": "RS688 activates C02/T1/RED; six new existing exact arithmetic, dimension/semantic, unit and selected compiled nominal-gap observations plus sixteen retained tests (22 expected). Actual evidence pending; no mechanics law implementation or full RED closure.",
+      "refinement": "RED: first inspect the actual core source and compiled roster, existing nominal admission helper and signed Energy/Torque, exact unit catalogues and conversions, and current scientific geometry/series and metrology boundaries. Existing 30-type core roster has no selected mechanics facade source files; observe selected candidate names in that compiled assembly only, not global absence. Use one test-only class M16MechanicsRedTests in the existing quantities tests, six bounded observations: (1) signed dynamic velocity from displacement/time (15/2 and -15/2 m/s); (2) signed acceleration from -6 m/s change over 3 s (-2 m/s^2), force for 3 kg (-6 N), momentum for 3 kg at -2 m/s (-6 kg m/s); (3) scalar pressure 6 N/2 m^2=3 Pa, density 6 kg/2 m^3=3 kg/m^3, volumetric flow 2 m^3/4 s=1/2 m^3/s and dynamic-viscosity dimension from pressure times time; these are legacy dimensional arithmetic observations and independently literal expected values, not implemented law facades; (4) dimension-only legacy addition and zero division versus explicit nominal Energy/Torque bridge refusals; (5) existing inherited 90 km/h=25 m/s and 1000 L=1 m^3, existing exact SI 2 kN=2000 N and 3/2 kJ=1500 J without adding or merging catalogue IDs; (6) scoped compiled core candidate-name and historical roster observations for Length/Displacement, Duration, Mass, Speed, Velocity, Acceleration, Force, Momentum, Area, Volume, Pressure, MassDensity, VolumetricFlowRate and DynamicViscosity, no global absence claim. Keep the sixteen retained methods in M15NominalVerificationTests and M15ExactLinearCatalogGreenTests; 22 focused methods expected, verify actual test counts before staging. RED does not add or admit a type, new dependency, provider, generated law registry, uncertainty propagation or new unit. Later RED work freezes independent reference/oracle corpus and narrows ideal assumptions and inverse domains for scalar kinematics, Newton force, momentum, nonnegative kinetic energy reusing signed reference-relative Energy, pressure/density/flow, and bounded Newtonian shear viscosity; distinguish speed from signed one-dimensional velocity and volumetric from mass flow, zero divisor, sign conventions, positivity, default-state and exact resource budget policies. Inspect existing numeric budget and exact root before any implementation. No universal vector mechanics, general differential-equation simulation, turbulence or nonlinear uncertainty claim. Existing finite binary64 geometry and sample differences are not automatic physical laws. Reuse qualified nominal bridges and existing scientific assembly for laws; choose placement and full finite implementation/refusal roster only after measured RED; no new project, reverse edge, catalogue fallback, package publication or Discovery enrollment. Retain the full accepted C02 deliverables; any future split preserves stable IDs and complete acceptance. Keep M13/M15 blocked and later registry gates intact. RS688 accepts actual RS687 C01 closure and C02 readiness, activates C02/T1/RED and stages six existing-kernel observations: exact signed displacement/time, acceleration/force/momentum, pressure/density/volumetric flow and pressure-times-time dimensions, legacy addition and negative divisor versus zero/cross-kind refusal, four existing unit conversions and selected fifteen absent core nominal names with the retained 30-type roster. Eight nominal verification and eight exact-linear catalogue methods retained, 22 expected. No production change, new API, new catalogue identity or package publication; RED remains open for independently sourced physical-law and inverse/domain oracles and bounded design."
     },
     {
       "id": "M16-W01-C03",
