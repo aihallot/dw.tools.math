@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.387 (RS708): [M16 finite transient response contract](docs/planning/decisions/m16-transient-response-contract-rs708.md) accepts RS707 108/108 and freezes exact admission, bounded conversion and nonpartial finite RC/free underdamped RLC response policies, with five expected substrate controls. No production API yet; remaining regimes and actual response, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.388 (RS709): [M16 finite electrical transient GREEN](docs/planning/decisions/m16-finite-electrical-transient-green-rs709.md) accepts RS708 5/5 and stages bounded RC and free underdamped RLC responses with nonpartial typed outcomes and 125 expected focused cases. Critical/overdamped, actual delivery, compiler and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
