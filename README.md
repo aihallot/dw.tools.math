@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.377 (RS698): [M16 mechanics diagnostic package consumer](docs/planning/decisions/m16-mechanics-diagnostic-package-consumer-rs698.md) accepts actual RS697 23/23 independent and retained tests plus ten structural checks. Qualify two isolated diagnostic archives, exact Scientific-to-Quantities dependency and a package-only frozen mechanics oracle consumer. Retained-archive readback and recovery remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.378 (RS699): [M16 retained mechanics package verification](docs/planning/decisions/m16-mechanics-retained-package-verification-rs699.md) accepts measured RS698 two diagnostic archives and exact package-only oracle consumer. Independently reopen the original bytes and locks, verify missing-core and changed-hash refusals, recover the same identities without rebuilding. Actual independent evidence remains open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
