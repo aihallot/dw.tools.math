@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.381 (RS702): [M16 independent electrical reference RED](docs/planning/decisions/m16-electrical-reference-red-rs702.md) accepts actual RS701 33/33. Freeze 23 kinds, 26 exact relation tuples, 13 other exact controls, four AC and five finite transient rows, 25 prospective refusals. Six new test-only integrity methods; actual evidence and bounded architecture remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.382 (RS703): [M16 electrical RED closure and DC GREEN readiness](docs/planning/decisions/m16-electrical-red-closure-and-dc-green-readiness-rs703.md) accepts corrected RS702 39/39 (attempt 002, first-pass failure retained). Close RED and ready first bounded DC GREEN: distinct signed and dissipated power, retained Ohm operators, exact resistor pairs and constant-energy laws. Further storage, field/flux, AC, finite RC/RLC and independent qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
