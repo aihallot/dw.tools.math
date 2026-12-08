@@ -1,0 +1,15 @@
+# M16 C03 — First bounded exact DC electrical GREEN (RS704)
+
+RS703 delivered at `8ad4c19f5c6a6e7a5661881480c6bc5f31296cc0`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS703/attempt-001.json) and [preparation proof](../../../.workflow/runs/RS703/preparation-proof.json) attest four structural checks, no mutation-boundary violations, RED done and GREEN ready. Activate GREEN only and stage the first slice selected in [RS703](m16-electrical-red-closure-and-dc-green-readiness-rs703.md).
+
+Add ElectricalPower (signed) and DissipatedPower (nonnegative) as distinct readonly nominal records in Core; both have exact watt dimensions and explicit kind/provenance bridges, typed default zero and no new operators or catalogue identity. Add ExactDcElectrical to the existing Scientific assembly with the ten selected signatures, including signed power and both unique inverses, two finite passive resistor pair laws, current/voltage-based dissipation and signed constant energy transfer in three directions. Retain existing Ohm operators and the exact helper unchanged. The pair sum delegates to ExactRationalBudget.Add under the same 4096-bit policy; parallel checks both operands before selecting ideal-short zero. All new products and quotients reuse ExactPhysicalLawArithmetic. Voltage-based dissipation refuses a zero divisor even at zero voltage; constant energy direct/power-inverse requires a positive interval, duration inverse requires nonzero signed power and positive inferred duration. No generalized circuit solver, inferred orientation, topology or approximate result.
+
+Use the unchanged [RS702 oracle](../evidence/m16-electrical-reference-oracles-rs702.json) (Git blob `88559ef801c1ae0c5b46a39598b245a03b9d1eb5`). Exercise three retained Ohm, three signed-power and two constant-energy tuples in all admissible directions, all four resistor pairs and three dissipation rows, seven selected frozen refusals, adjacent zero/domain/kind/budget and compiled shape controls. Historical roster tests preserve their retained names; the exact current additive roster is 49 Core, 18 Standard and 80 Scientific. The remaining selected missing Core names remain scoped observations; generic Power stays unadmitted. No mutation to the independent reference corpus, existing source contracts, project graph, package locks, package versions or Discovery dispositions.
+
+| Validation | Expected cases |
+| --- | ---: |
+| Quantities: 39 retained RS702 + 6 retained mechanics + 4 new | 49 |
+| Scientific: 7 retained metrology + 8 retained mechanics + 8 new | 23 |
+| Total scoped | 72 |
+
+Counts are expected from the retained and new test declarations, not measured success. Locked audited Release restore and four structural checks. GREEN stays in progress: charge/storage, field/flux, exact AC and finite RC/RLC, actual compiler controls, complete scoped API/law-ID accounting, independent Discovery and package-only qualification remain open. M13 and M15 stay blocked. No provider, publication or AgentCallable/BrokerReady enrollment. Canonical roadmap revision 0.1.383.
