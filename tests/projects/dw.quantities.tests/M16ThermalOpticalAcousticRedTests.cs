@@ -92,17 +92,20 @@ public sealed class M16ThermalOpticalAcousticRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(61, exported.Length);
+        Assert.AreEqual(68, exported.Length);
         foreach (var type in new[] { typeof(TemperatureMeasurement), typeof(TemperatureKind), typeof(UnitDefinition),
                      typeof(Mass), typeof(Energy), typeof(Speed), typeof(Frequency), typeof(AngularFrequency),
                      typeof(Area), typeof(Duration), typeof(ElectricalPower) })
             Assert.IsTrue(exported.Contains(type), type.Name);
-        // Only these candidate names in the compiled Core assembly are observed.
-        string[] candidates = ["AbsoluteTemperature", "TemperatureInterval", "SpecificHeatCapacity", "Entropy", "Wavelength", "RefractiveIndex", "FocalLength", "AcousticIntensity", "SoundIntensityLevel"];
+        // RS720 observed nine missing names. RS723 admits three of those and four additional thermal kinds.
+        foreach (var type in new[] { typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange) })
+            Assert.IsTrue(exported.Contains(type), type.Name);
+        // Remaining candidate names only, scoped to this assembly.
+        string[] candidates = ["Entropy", "Wavelength", "RefractiveIndex", "FocalLength", "AcousticIntensity", "SoundIntensityLevel"];
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS720-CORE-ROSTER|core=61|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS723-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|core=68|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);

@@ -82,7 +82,7 @@ public sealed class M16ElectricalRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(61, exported.Length);
+        Assert.AreEqual(68, exported.Length);
         foreach (var type in new[] { typeof(Resistance), typeof(ElectricCurrent), typeof(Voltage),
                      typeof(Energy), typeof(Duration), typeof(Frequency), typeof(ElectricalPower), typeof(DissipatedPower), typeof(ElectricCharge), typeof(Capacitance), typeof(Inductance), typeof(FluxLinkage), typeof(ElectricCurrentRate), typeof(ElectricFieldStrength), typeof(ElectricFlux), typeof(MagneticFluxDensity), typeof(MagneticFlux), typeof(AngularFrequency), typeof(Reactance), typeof(Impedance) })
             Assert.IsTrue(exported.Contains(type), type.Name);
@@ -91,7 +91,7 @@ public sealed class M16ElectricalRedTests
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS707-CORE-ROSTER|core=61|retainedElectricalAndReuseTypes=6|addedDcPower=2|addedStorage=5|addedFields=4|addedAc=3|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS707-CORE-ROSTER|core=68|retainedElectricalAndReuseTypes=6|addedDcPower=2|addedStorage=5|addedFields=4|addedAc=3|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static Quantity Q(long numerator, long denominator, DimensionVector dimension) =>
