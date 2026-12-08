@@ -100,7 +100,7 @@ public sealed class M16MechanicsRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(49, exported.Length);
+        Assert.AreEqual(54, exported.Length);
         Assert.IsTrue(exported.Contains(typeof(Energy)));
         Assert.IsTrue(exported.Contains(typeof(Torque)));
         Assert.IsTrue(exported.Contains(typeof(ExactSquareRoot)));
@@ -112,7 +112,7 @@ public sealed class M16MechanicsRedTests
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS704-CURRENT-ROSTER|core=49|admittedMechanics=17|remainingSelectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS705-CURRENT-ROSTER|core=54|admittedMechanics=17|remainingSelectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static Quantity Q(long numerator, long denominator, DimensionVector dimension) =>

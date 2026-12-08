@@ -24,15 +24,15 @@ public sealed class M16IndependentMetrologyTests
         Assert.AreEqual("dw.tools.math.scientific", scientific.GetName().Name);
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         var exported = scientific.GetExportedTypes();
-        Assert.AreEqual(80, exported.Length);
+        Assert.AreEqual(81, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
-            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Select(n => "Dw.Tools.Math.Scientific." + n)),
+            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Select(n => "Dw.Tools.Math.Scientific." + n)),
             string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         Assert.IsTrue(NonFrameworkReferences(scientific).SetEquals(new[] { "dw.quantities" }));
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
-        Console.WriteLine("MATH-RS704-SCIENTIFIC-ROSTER|historicalScientific=79|addedDc=1|scientific=80|scientificToCore=true|reverseEdge=false|PASS");
+        Console.WriteLine("MATH-RS705-SCIENTIFIC-ROSTER|historicalScientific=80|addedStorage=1|scientific=81|scientificToCore=true|reverseEdge=false|PASS");
         foreach (var assembly in new[] { scientific, core })
-            Console.WriteLine("MATH-RS704-ASSEMBLY|name=" + assembly.GetName().Name
+            Console.WriteLine("MATH-RS705-ASSEMBLY|name=" + assembly.GetName().Name
                 + "|sha256=" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location))).ToLowerInvariant());
     }
 
