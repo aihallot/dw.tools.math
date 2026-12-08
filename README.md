@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.380 (RS701): [M16 electrical core RED observations](docs/planning/decisions/m16-electrical-core-red-observation-rs701.md) accepts actual RS700 mechanics closure and activates C03 RED. Six test-only observations reuse typed Ohm law and explicit electrical unit snapshots, observe legacy dimensional arithmetic and scoped candidate gaps; retain 27 historical cases. Actual results and independent reference design remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.381 (RS702): [M16 independent electrical reference RED](docs/planning/decisions/m16-electrical-reference-red-rs702.md) accepts actual RS701 33/33. Freeze 23 kinds, 26 exact relation tuples, 13 other exact controls, four AC and five finite transient rows, 25 prospective refusals. Six new test-only integrity methods; actual evidence and bounded architecture remain open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
