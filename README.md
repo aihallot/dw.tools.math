@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.372 (RS693): [M16 bounded idealized fluid relations GREEN](docs/planning/decisions/m16-fluid-relations-green-rs693.md) accepts actual RS692 59/59 scoped cases and stages five exact nominal fluid values and twelve named scientific laws on the existing graph. Nine frozen tuples and five refusal rows; 40 core and 32 scientific cases expected. GREEN stays in progress; [reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.373 (RS694): [M16 bounded planar Newtonian shear GREEN](docs/planning/decisions/m16-newtonian-shear-green-rs694.md) accepts actual RS693 72/72 scoped cases and stages three exact nominal shear values and eight named scientific laws on the existing graph. Two frozen tuples, one parallel-plate identity and two refusal rows; 44 core and 40 scientific cases expected. GREEN stays in progress for compiler fixtures and API disposition; [reference oracles](docs/planning/evidence/m16-mechanics-reference-oracles-rs689.json) remain immutable. M13 and M15 stay blocked; no publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

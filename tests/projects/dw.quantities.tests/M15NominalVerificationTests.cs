@@ -33,9 +33,9 @@ public sealed class M15NominalVerificationTests
             .Concat(ExactTypes.Select(t => t.FullName!))
             .Append(typeof(ExactSquareRoot).FullName!)
             .Concat(new[] { typeof(Distance), typeof(Displacement), typeof(Duration), typeof(Speed),
-                typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum), typeof(Area), typeof(Volume), typeof(Pressure), typeof(MassDensity), typeof(VolumetricFlowRate) }.Select(t => t.FullName!));
+                typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum), typeof(Area), typeof(Volume), typeof(Pressure), typeof(MassDensity), typeof(VolumetricFlowRate), typeof(DynamicViscosity), typeof(ShearRate), typeof(ShearStress) }.Select(t => t.FullName!));
         var exported = core.GetExportedTypes();
-        Assert.AreEqual(44, exported.Length);
+        Assert.AreEqual(47, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
             .SetEquals(coreExpected), string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         string[] standardNames = new string[]{"ElectrochemicalUnitProfile","ExactQuantityWireValue","ExactQuantityWireCodec","ExplicitProfileExpressionUnitResolver","InheritedStandardUnitCatalog","PureUnitConverter","StandardExpressionUnitResolver","StandardUnitCatalog","ExactLinearCatalogEntry","ExactLinearUnitCatalog","ExactPrefixUnitCatalog","ExactImperialUnitCatalog","ExactTemperatureUnitCatalog","ApproximateCatalogEntry64","ApproximateUnitConversion64","ApproximateUnitCatalog64","ApproximatePlaneAngle64","ExactNominalUnitConverter"};
@@ -49,7 +49,7 @@ public sealed class M15NominalVerificationTests
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
         Assert.IsTrue(NonFrameworkReferences(standard).SetEquals(
             new[] { "dw.quantities", "dw.quantities.expression" }));
-        Console.WriteLine("MATH-RS693-RETAINED-ROSTERS|historicalCore=39|addedFluids=5|core=44|standard=18|helperInternal=true|PASS");
+        Console.WriteLine("MATH-RS694-RETAINED-ROSTERS|historicalCore=44|addedShear=3|core=47|standard=18|helperInternal=true|PASS");
     }
 
     [TestMethod]
