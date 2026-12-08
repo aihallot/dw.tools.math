@@ -95,23 +95,25 @@ public sealed class M16MechanicsRedTests
     }
 
     [TestMethod]
-    public void ObserveSelectedMissingNominalNamesInTheCompiledCoreOnly()
+    public void ObserveAdmittedKinematicsAndRemainingSelectedNominalGapsInTheCompiledCoreOnly()
     {
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(30, exported.Length);
+        Assert.AreEqual(36, exported.Length);
         Assert.IsTrue(exported.Contains(typeof(Energy)));
         Assert.IsTrue(exported.Contains(typeof(Torque)));
         Assert.IsTrue(exported.Contains(typeof(ExactSquareRoot)));
         // Candidate names only: this says nothing about other assemblies or alternative contracts.
-        string[] candidates = ["Length", "Displacement", "Duration", "Mass", "Speed", "Velocity",
-            "Acceleration", "Force", "Momentum", "Area", "Volume", "Pressure", "MassDensity",
-            "VolumetricFlowRate", "DynamicViscosity"];
+        string[] candidates = ["Length", "Mass", "Force", "Momentum", "Area", "Volume", "Pressure",
+            "MassDensity", "VolumetricFlowRate", "DynamicViscosity"];
+        foreach (var type in new[] { typeof(Distance), typeof(Displacement), typeof(Duration), typeof(Speed),
+                     typeof(Velocity), typeof(Acceleration) })
+            Assert.IsTrue(exported.Contains(type), type.Name);
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS688-ROSTER|core=30|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS691-CURRENT-ROSTER|core=36|admittedKinematics=6|remainingSelectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static Quantity Q(long numerator, long denominator, DimensionVector dimension) =>
