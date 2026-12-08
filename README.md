@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.378 (RS699): [M16 retained mechanics package verification](docs/planning/decisions/m16-mechanics-retained-package-verification-rs699.md) accepts measured RS698 two diagnostic archives and exact package-only oracle consumer. Independently reopen the original bytes and locks, verify missing-core and changed-hash refusals, recover the same identities without rebuilding. Actual independent evidence remains open. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
+Current roadmap revision 0.1.379 (RS700): [M16 mechanics closure and electricity RED readiness](docs/planning/decisions/m16-mechanics-closure-and-electricity-red-readiness-rs700.md) accepts actual RS697–RS699 independent source and exact diagnostic package/recovery evidence. Close bounded mechanics and ready electricity, electronics and electromagnetism RED only; reuse existing typed Ohm law and explicit unit snapshots. M13 and M15 stay blocked. No publication, provider or capability enrollment admitted.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
