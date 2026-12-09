@@ -4,8 +4,8 @@ using dw.quantities;
 
 namespace Dw.Tools.Math.Scientific;
 
-/// <summary>Named bounded exact conservation and balancing on admitted caller declarations.
-/// Does not select a reaction, infer properties or predict extent or feasibility.</summary>
+/// <summary>Named bounded exact conservation, balancing and limiting extent on admitted caller declarations.
+/// Does not select a reaction, infer properties or predict physical feasibility or yield.</summary>
 public static class ExactStoichiometry
 {
     /// <summary>Checks supplied strictly positive integer magnitudes, with left columns negative
@@ -175,6 +175,132 @@ public static class ExactStoichiometry
             throw new InvalidOperationException("Internally generated primitive balance failed exact conservation.");
         context.CheckCancellation();
         return new StoichiometricBalance(StoichiometryStatus.Success, result, rank);
+    }
+
+    /// <summary>Calculates the exact limiting extent for a supplied positive primitive
+    /// conserved balance and exactly one nonnegative amount for every left species.
+    /// The caller must explicitly declare complete conversion. All balance verification,
+    /// rational ordering and amount calculations share one checked budget. No balance
+    /// is selected by this method and no physical outcome is predicted.</summary>
+    public static LimitingReagentResult CalculateLimitingExtent(ChemicalEquation? equation,
+        ImmutableArray<BigInteger> coefficients, ImmutableArray<StoichiometricAmount> availableAmounts,
+        bool completeConversion, int maximumOperations = StoichiometryArithmeticContext.MaximumOperations,
+        CancellationToken cancellationToken = default)
+    {
+        if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+        if (equation is null || coefficients.IsDefault || availableAmounts.IsDefault ||
+            maximumOperations is < 1 or > StoichiometryArithmeticContext.MaximumOperations)
+            return new(StoichiometryStatus.InvalidDeclaration);
+        if (coefficients.Length > ChemicalEquation.MaximumSpecies || availableAmounts.Length > ChemicalEquation.MaximumSpecies)
+            return new(StoichiometryStatus.ResourceLimit);
+        if (coefficients.Length != equation.Species.Length)
+            return new(StoichiometryStatus.InvalidDeclaration);
+
+        // Equation admission guarantees nonnull unique identities and both sides.
+        // Match available amounts by ordinal identity, independently of their supplied array order.
+        var leftIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var species in equation.Species)
+        {
+            if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+            if (species.Side == StoichiometricSide.Left) leftIds.Add(species.Provenance!.EntityId);
+        }
+        if (availableAmounts.Length != leftIds.Count) return new(StoichiometryStatus.InvalidAmount);
+        var amounts = new Dictionary<string, AmountOfSubstance>(leftIds.Count, StringComparer.Ordinal);
+        foreach (var item in availableAmounts)
+        {
+            if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+            if (item is null || item.EntityId is not { } id || !leftIds.Contains(id) ||
+                !amounts.TryAdd(id, item.Amount))
+                return new(StoichiometryStatus.InvalidAmount);
+        }
+
+        // Check all declared numeric operands before coefficient/model shortcuts.
+        foreach (var coefficient in coefficients)
+        {
+            if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+            if (!StoichiometryArithmeticContext.IsWithin(coefficient))
+                return new(StoichiometryStatus.ResourceLimit);
+        }
+        foreach (var amount in amounts.Values)
+        {
+            if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+            if (!StoichiometryArithmeticContext.IsWithin(amount.BaseValue))
+                return new(StoichiometryStatus.ResourceLimit);
+        }
+        foreach (var coefficient in coefficients)
+        {
+            if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+            if (coefficient.Sign <= 0) return new(StoichiometryStatus.InvalidBalance);
+        }
+        if (cancellationToken.IsCancellationRequested) return new(StoichiometryStatus.Cancelled);
+        if (!completeConversion) return new(StoichiometryStatus.UnsupportedModel);
+
+        var context = new StoichiometryArithmeticContext(maximumOperations, cancellationToken);
+        try
+        {
+            // Validate the supplied vector against this exact equation. A conserved but
+            // scaled vector is not a canonical extent coordinate. No nullspace search here.
+            var gcd = BigInteger.Zero;
+            foreach (var coefficient in coefficients)
+                gcd = context.GreatestCommonDivisor(gcd, coefficient);
+            if (!gcd.IsOne) return new(StoichiometryStatus.InvalidBalance);
+            var residuals = ComputeResiduals(equation, coefficients, context);
+            if (residuals.Any(value => !value.IsZero)) return new(StoichiometryStatus.InvalidBalance);
+
+            ExactRational? extent = null;
+            var limiting = ImmutableArray.CreateBuilder<string>(leftIds.Count);
+            for (int column = 0; column < equation.Species.Length; column++)
+            {
+                context.CheckCancellation();
+                var species = equation.Species[column];
+                if (species.Side != StoichiometricSide.Left) continue;
+                var id = species.Provenance!.EntityId;
+                var ratio = context.DivideRational(amounts[id].BaseValue,
+                    new ExactRational(coefficients[column], BigInteger.One));
+                int comparison = extent is { } previous ? context.CompareRational(ratio, previous) : -1;
+                if (comparison < 0)
+                {
+                    extent = ratio;
+                    limiting.Clear();
+                    limiting.Add(id);
+                }
+                else if (comparison == 0)
+                    limiting.Add(id);
+            }
+
+            var finalExtent = extent ?? throw new InvalidOperationException("Admitted equation requires a left species.");
+            var remaining = ImmutableArray.CreateBuilder<StoichiometricAmount>(leftIds.Count);
+            var produced = ImmutableArray.CreateBuilder<StoichiometricAmount>(equation.Species.Length - leftIds.Count);
+            for (int column = 0; column < equation.Species.Length; column++)
+            {
+                context.CheckCancellation();
+                var species = equation.Species[column];
+                var id = species.Provenance!.EntityId;
+                var delta = context.MultiplyRational(finalExtent,
+                    new ExactRational(coefficients[column], BigInteger.One));
+                if (species.Side == StoichiometricSide.Left)
+                {
+                    var remainder = context.SubtractRational(amounts[id].BaseValue, delta);
+                    if (remainder.Numerator.Sign < 0)
+                        throw new InvalidOperationException("Internal extent invariant produced a negative remainder.");
+                    remaining.Add(new StoichiometricAmount(id, new AmountOfSubstance(remainder)));
+                }
+                else
+                    produced.Add(new StoichiometricAmount(id, new AmountOfSubstance(delta)));
+            }
+
+            context.CheckCancellation();
+            return new LimitingReagentResult(StoichiometryStatus.Success, finalExtent,
+                limiting.ToImmutable(), remaining.MoveToImmutable(), produced.MoveToImmutable());
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return new(StoichiometryStatus.Cancelled);
+        }
+        catch (ArithmeticException error) when (error.GetType() == typeof(ArithmeticException))
+        {
+            return new(StoichiometryStatus.ResourceLimit);
+        }
     }
 
     private static BigInteger SignedCount(ChemicalEquation equation, int row, int column,

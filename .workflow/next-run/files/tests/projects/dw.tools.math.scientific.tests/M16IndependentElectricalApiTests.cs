@@ -80,11 +80,11 @@ public sealed class M16IndependentElectricalApiTests
         CollectionAssert.AreEqual(Enumerable.Range(1, 9).ToArray(),
             Enum.GetValues<FiniteElectricalResponseStatus64>().Select(x => (int)x).ToArray());
         var scientific = response.Assembly;
-        Assert.AreEqual(112, scientific.GetExportedTypes().Length);
+        Assert.AreEqual(114, scientific.GetExportedTypes().Length);
         var helper = scientific.GetType("Dw.Tools.Math.Scientific.ExactPhysicalLawArithmetic", throwOnError: true)!;
         Assert.IsFalse(helper.IsVisible);
         Assert.IsFalse(scientific.GetExportedTypes().Contains(helper));
-        Console.WriteLine("MATH-RS714-SCIENTIFIC-SHAPES|facades=5|namedMethods=52|statusValues=9|scientificRoster=112|PASS");
+        Console.WriteLine("MATH-RS714-SCIENTIFIC-SHAPES|facades=5|namedMethods=52|statusValues=9|scientificRoster=114|PASS");
     }
 
     [TestMethod]
