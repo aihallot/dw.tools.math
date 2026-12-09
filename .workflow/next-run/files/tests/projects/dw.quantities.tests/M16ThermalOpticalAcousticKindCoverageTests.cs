@@ -58,7 +58,7 @@ public sealed class M16ThermalOpticalAcousticKindCoverageTests
             CollectionAssert.AreEqual(d, disposition.GetProperty("dimension").EnumerateArray().Select(x => x.GetInt32()).ToArray(), id);
             if (id == "sound-intensity-level")
             {
-                Assert.AreEqual(DimensionVector.Scalar, expectedDimension);
+                Assert.IsTrue(expectedDimension == DimensionVector.Scalar, id);
                 Assert.AreEqual("approximate-referenced-result-only", Text(disposition, "disposition"));
                 Assert.IsNull(typeof(Quantity).Assembly.GetType("dw.quantities.SoundIntensityLevel"));
                 continue;
