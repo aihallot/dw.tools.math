@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.420 (RS741): [M16 existing chemical quantity and solution contract observations](docs/planning/decisions/m16-chemical-quantities-core-red-observation-rs741.md) accepts durable W01 closure, activates W02/C01 RED and stages six existing-unit, dimensional and scoped nominal observations with 22 retained cases. No new chemical law, database, publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.421 (RS742): [M16 independent chemical quantity, dilution and pH reference RED](docs/planning/decisions/m16-chemical-quantities-reference-red-rs742.md) accepts measured corrected RS741 28/28 and stages original frozen chemical references, expected-only refusals and existing log substrate observations. RED remains active; no new chemical law, provider, database, publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
