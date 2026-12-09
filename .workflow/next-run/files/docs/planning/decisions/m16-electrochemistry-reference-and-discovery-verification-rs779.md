@@ -1,0 +1,13 @@
+# M16 W02 C03 — Independent electrochemistry reference coverage and read-only Discovery (RS779)
+
+RS778 delivered at `72dc9420181b5257e006c80a3b06da9b48b3c9d4`, attempt 002, executor 0.1.82. Attempt 001 failed test compilation with MSTEST0017; correction lineage and the original failure remain recorded, first-pass false. Attempt 002 passed 36/36 focused tests (six independent literal replay methods and thirty retained methods), with four structural validations and zero mutation-boundary violations. RS777 independently passed 5/5 API methods at attempt 001. Profiles overlap, not additive. VERIFY remains active.
+
+Reconcile the immutable RS771 corpus with the RS776 ledger: 16 categorized reference records (six Faraday rows in two directions and ten Nernst potentials), 26 refusal identities (19 actual law refusals, two nominal admissions, three typed compiler-attributed identities sharing two distinct compiler cases, two equivalent null-provenance law refusals). Check retained GREEN measured methods at RS773/774 and the actual RS775 compiler cases. Confirm literal missing/empty provenance fields in RS778 and exact 53/87-bit distinctions, with no defensive-status reachability or guaranteed error-bound claim. Independent receipts are checked as attestations, preserving the corrected-attempt lineage.
+
+Verify 27 deduplicated ledger Git pins at actual RS775 and current HEAD, 24 historical inventory pins at their RS770 source commit, and 23 unchanged historical pins at current HEAD (the RED roster test changed in declared GREEN). Verify five additional independent evidence pins (ledger, RS777/778 reports and proofs) at current HEAD and read-only worktree identity for the pinned paths. Preserve the three historical Discovery files, equality of checked-in manifests, four existing capability IDs and selected signatures/fingerprints, zero broker candidates and no new admissions. Documentary laws are not runtime registry identities. No complete public API accounting or requalification of historical packages is claimed.
+
+Four new focused methods expected; no success asserted until local execution.
+
+Run locally: `dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter FullyQualifiedName~M16IndependentElectrochemistryReferenceTests --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true`
+
+No production, catalogue, graph, wire, provider, registry, package or publication change. Independent diagnostic package-only and retained-byte verification remain open. M13 and M15 stay blocked. Roadmap target revision 0.1.458.
