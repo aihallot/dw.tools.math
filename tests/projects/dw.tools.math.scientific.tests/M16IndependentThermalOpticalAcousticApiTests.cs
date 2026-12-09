@@ -52,8 +52,8 @@ public sealed class M16IndependentThermalOpticalAcousticApiTests
             Assert.AreEqual(ExactRational.Zero, (ExactRational)type.GetProperty("BaseValue", DeclaredPublic)!
                 .GetValue(Activator.CreateInstance(type))!, type.Name);
         }
-        Assert.AreEqual(77, typeof(AbsoluteTemperature).Assembly.GetExportedTypes().Length);
-        Console.WriteLine("MATH-RS735-CORE-SHAPES|records=16|taggedBridges=2|coreRoster=77|PASS");
+        Assert.AreEqual(79, typeof(AbsoluteTemperature).Assembly.GetExportedTypes().Length);
+        Console.WriteLine("MATH-RS735-CORE-SHAPES|records=16|taggedBridges=2|coreRoster=79|PASS");
     }
 
     [TestMethod]
@@ -100,11 +100,11 @@ public sealed class M16IndependentThermalOpticalAcousticApiTests
                 Enum.GetValues(status).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray());
         }
         var scientific = Results[0].Assembly;
-        Assert.AreEqual(98, scientific.GetExportedTypes().Length);
+        Assert.AreEqual(101, scientific.GetExportedTypes().Length);
         var helper = scientific.GetType("Dw.Tools.Math.Scientific.ExactPhysicalLawArithmetic", throwOnError: true)!;
         Assert.IsFalse(helper.IsVisible);
         Assert.IsFalse(scientific.GetExportedTypes().Contains(helper));
-        Console.WriteLine("MATH-RS735-SCIENTIFIC-SHAPES|facades=8|namedMethods=28|results=2|statuses=2|scientificRoster=98|PASS");
+        Console.WriteLine("MATH-RS735-SCIENTIFIC-SHAPES|facades=8|namedMethods=28|results=2|statuses=2|scientificRoster=101|PASS");
     }
 
     [TestMethod]

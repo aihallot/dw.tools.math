@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.422 (RS743): [M16 bounded chemical quantity RED closure and molar GREEN readiness](docs/planning/decisions/m16-chemical-quantities-red-closure-and-molar-green-readiness-rs743.md) accepts measured RS742 42/42 reference/substrate cases, selects additive nominal and source-bound exact chemistry plus bounded approximate pH, and readies first exact molar GREEN. No new production law, database, publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.423 (RS744): [M16 bounded exact molar GREEN](docs/planning/decisions/m16-exact-molar-green-rs744.md) accepts measured RED closure and activates GREEN with two exact molar nominal kinds and three source-bound Scientific types, frozen mass/amount references and live compatibility checks. Concentration/dilution, finite pH and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
