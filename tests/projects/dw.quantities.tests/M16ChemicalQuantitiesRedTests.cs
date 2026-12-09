@@ -115,15 +115,15 @@ public sealed class M16ChemicalQuantitiesRedTests
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         Assert.AreEqual("dw.quantities.standard", standard.GetName().Name);
         var exported = core.GetExportedTypes();
-        Assert.AreEqual(79, exported.Length);
+        Assert.AreEqual(80, exported.Length);
         Assert.AreEqual(18, standard.GetExportedTypes().Length);
-        foreach (var type in new[] { typeof(Quantity), typeof(DimensionVector), typeof(ExactRational), typeof(Mass), typeof(Volume), typeof(AmountOfSubstance), typeof(MolarMass) })
+        foreach (var type in new[] { typeof(Quantity), typeof(DimensionVector), typeof(ExactRational), typeof(Mass), typeof(Volume), typeof(AmountOfSubstance), typeof(MolarMass), typeof(AmountConcentration) })
             Assert.IsTrue(exported.Contains(type), type.Name);
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
-        // RS744 admits two molar kinds. The remaining candidate names are scoped to this assembly.
-        foreach (var candidate in new[] { "AmountConcentration", "HydrogenIonActivity" })
+        // RS745 admits amount concentration; hydrogen-ion activity remains outside this assembly.
+        foreach (var candidate in new[] { "HydrogenIonActivity" })
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS741-CORE-ROSTER|core=79|standard=18|addedMolar=2|selectedMissingNominalNames=2|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS741-CORE-ROSTER|core=80|standard=18|addedMolar=2|addedSolution=1|selectedMissingNominalNames=1|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);
