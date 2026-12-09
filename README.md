@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.447 (RS768): [M16 independent stoichiometry retained-package verification](docs/planning/decisions/m16-stoichiometry-retained-package-verification-rs768.md) accepts RS767 exact diagnostic archive and package-only success, pins original identities and stages independent readback, two acquisition refusals and same-identity recovery without rebuild. VERIFY remains active pending final reconciliation. M13 and M15 stay blocked.
+Current roadmap revision 0.1.448 (RS769): [M16 bounded stoichiometry closure and electrochemistry RED readiness](docs/planning/decisions/m16-stoichiometry-closure-and-electrochemistry-red-readiness-rs769.md) accepts RS768 exact retained package recovery, closes C02 VERIFY/task/phase and readies C03/T1/RED only. Nine Documented-only types, three documentary laws plus admission; no registry or publication. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
