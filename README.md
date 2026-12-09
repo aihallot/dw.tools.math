@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.433 (RS754): [M16 independent retained chemical diagnostic package verification](docs/planning/decisions/m16-chemical-quantities-retained-package-verification-rs754.md) accepts RS753 two measured diagnostic archives and 55 in-scope references/refusals and targets exact retained-byte replays, acquisition refusals and recovery without rebuild. VERIFY closure remains open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.434 (RS755): [M16 bounded chemical quantities closure and stoichiometry RED readiness](docs/planning/decisions/m16-chemical-quantities-closure-and-stoichiometry-red-readiness-rs755.md) reconciles measured exact/approximate chemical laws, independent API/numerical/reference/Discovery evidence and retained diagnostic package recovery. C01 closed; C02 stoichiometry RED ready. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
