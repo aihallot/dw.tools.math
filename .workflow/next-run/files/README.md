@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.446 (RS767): [M16 isolated stoichiometry diagnostic package consumer](docs/planning/decisions/m16-stoichiometry-diagnostic-package-consumer-rs767.md) accepts RS766 4/4 and stages two exact isolated diagnostic archives, audited locked restores and package-only replay of 43 categorized reference/refusal records. VERIFY remains active pending retained-byte recovery. M13 and M15 stay blocked.
+Current roadmap revision 0.1.447 (RS768): [M16 independent stoichiometry retained-package verification](docs/planning/decisions/m16-stoichiometry-retained-package-verification-rs768.md) accepts RS767 exact diagnostic archive and package-only success, pins original identities and stages independent readback, two acquisition refusals and same-identity recovery without rebuild. VERIFY remains active pending final reconciliation. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
