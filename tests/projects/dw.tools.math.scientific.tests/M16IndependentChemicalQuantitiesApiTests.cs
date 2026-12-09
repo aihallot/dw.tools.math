@@ -103,11 +103,11 @@ public sealed class M16IndependentChemicalQuantitiesApiTests
         CollectionAssert.AreEqual(Enumerable.Range(1, 8).ToArray(),
             Enum.GetValues(status).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray());
         var scientific = result.Assembly;
-        Assert.AreEqual(116, scientific.GetExportedTypes().Length);
+        Assert.AreEqual(120, scientific.GetExportedTypes().Length);
         var helper = scientific.GetType("Dw.Tools.Math.Scientific.ExactPhysicalLawArithmetic", throwOnError: true)!;
         Assert.IsFalse(helper.IsVisible);
         Assert.IsFalse(scientific.GetExportedTypes().Contains(helper));
-        Console.WriteLine("MATH-RS750-SCIENTIFIC-SHAPES|facades=3|namedMethods=9|resultProperties=9|statuses=8|scientificRoster=116|PASS");
+        Console.WriteLine("MATH-RS750-SCIENTIFIC-SHAPES|facades=3|namedMethods=9|resultProperties=9|statuses=8|scientificRoster=120|PASS");
     }
 
     [TestMethod]
