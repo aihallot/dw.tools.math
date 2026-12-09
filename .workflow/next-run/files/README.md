@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.419 (RS740): [M16 physical foundations closure and chemical quantities RED readiness](docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md) accepts measured RS739 retained-byte qualification, closes bounded C04 VERIFY and W01 physical foundations, and readies chemical quantities RED in W02. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.420 (RS741): [M16 existing chemical quantity and solution contract observations](docs/planning/decisions/m16-chemical-quantities-core-red-observation-rs741.md) accepts durable W01 closure, activates W02/C01 RED and stages six existing-unit, dimensional and scoped nominal observations with 22 retained cases. No new chemical law, database, publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
