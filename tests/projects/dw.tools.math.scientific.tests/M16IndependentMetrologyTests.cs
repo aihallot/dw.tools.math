@@ -24,9 +24,9 @@ public sealed class M16IndependentMetrologyTests
         Assert.AreEqual("dw.tools.math.scientific", scientific.GetName().Name);
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         var exported = scientific.GetExportedTypes();
-        Assert.AreEqual(91, exported.Length);
+        Assert.AreEqual(92, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
-            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Append("ExactAcElectrical").Append("FiniteElectricalResponseStatus64").Append("FiniteElectricalResponse64").Append("FiniteElectricalTransient64").Append("ExactThermalRelations").Append("ExactThermalBalance").Append("ExactReversibleIsothermalEntropy").Append("ExactWaveRelations").Append("ExactThinLens").Select(n => "Dw.Tools.Math.Scientific." + n)),
+            .SetEquals(historical.Concat(added).Append("ExactKinematics").Append("ExactParticleMechanics").Append("ExactFluidRelations").Append("ExactNewtonianShear").Append("ExactDcElectrical").Append("ExactElectricalStorage").Append("ExactElectromagneticRelations").Append("ExactAcElectrical").Append("FiniteElectricalResponseStatus64").Append("FiniteElectricalResponse64").Append("FiniteElectricalTransient64").Append("ExactThermalRelations").Append("ExactThermalBalance").Append("ExactReversibleIsothermalEntropy").Append("ExactWaveRelations").Append("ExactThinLens").Append("ExactAcousticTransfer").Select(n => "Dw.Tools.Math.Scientific." + n)),
             string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         Assert.IsTrue(NonFrameworkReferences(scientific).SetEquals(new[] { "dw.quantities" }));
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);

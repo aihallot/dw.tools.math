@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.405 (RS726): [M16 exact thin-lens GREEN](docs/planning/decisions/m16-exact-thin-lens-green-rs726.md) accepts RS725 83/83 and stages four distinct lens kinds and four bounded exact paraxial directions with signed orientation and finite-solution refusals. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.406 (RS727): [M16 exact acoustic transfer GREEN](docs/planning/decisions/m16-exact-acoustic-transfer-green-rs727.md) accepts RS726 91/91 and stages distinct acoustic power/intensity kinds and three bounded exact transfer directions, positive normal area and explicit zero/nonunique refusals. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

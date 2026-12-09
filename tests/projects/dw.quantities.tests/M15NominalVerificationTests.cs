@@ -33,9 +33,9 @@ public sealed class M15NominalVerificationTests
             .Concat(ExactTypes.Select(t => t.FullName!))
             .Append(typeof(ExactSquareRoot).FullName!)
             .Concat(new[] { typeof(Distance), typeof(Displacement), typeof(Duration), typeof(Speed),
-                typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum), typeof(Area), typeof(Volume), typeof(Pressure), typeof(MassDensity), typeof(VolumetricFlowRate), typeof(DynamicViscosity), typeof(ShearRate), typeof(ShearStress), typeof(ElectricalPower), typeof(DissipatedPower), typeof(ElectricCharge), typeof(Capacitance), typeof(Inductance), typeof(FluxLinkage), typeof(ElectricCurrentRate), typeof(ElectricFieldStrength), typeof(ElectricFlux), typeof(MagneticFluxDensity), typeof(MagneticFlux), typeof(AngularFrequency), typeof(Reactance), typeof(Impedance), typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange), typeof(Wavelength), typeof(RefractiveIndex), typeof(FocalLength), typeof(ObjectDistance), typeof(ImageDistance), typeof(TransverseMagnification) }.Select(t => t.FullName!));
+                typeof(Velocity), typeof(Acceleration), typeof(Mass), typeof(Force), typeof(Momentum), typeof(Area), typeof(Volume), typeof(Pressure), typeof(MassDensity), typeof(VolumetricFlowRate), typeof(DynamicViscosity), typeof(ShearRate), typeof(ShearStress), typeof(ElectricalPower), typeof(DissipatedPower), typeof(ElectricCharge), typeof(Capacitance), typeof(Inductance), typeof(FluxLinkage), typeof(ElectricCurrentRate), typeof(ElectricFieldStrength), typeof(ElectricFlux), typeof(MagneticFluxDensity), typeof(MagneticFlux), typeof(AngularFrequency), typeof(Reactance), typeof(Impedance), typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(SpecificHeatCapacity), typeof(HeatCapacity), typeof(HeatTransfer), typeof(WorkBySystem), typeof(InternalEnergyChange), typeof(EntropyChange), typeof(Wavelength), typeof(RefractiveIndex), typeof(FocalLength), typeof(ObjectDistance), typeof(ImageDistance), typeof(TransverseMagnification), typeof(AcousticPower), typeof(AcousticIntensity) }.Select(t => t.FullName!));
         var exported = core.GetExportedTypes();
-        Assert.AreEqual(75, exported.Length);
+        Assert.AreEqual(77, exported.Length);
         Assert.IsTrue(exported.Select(t => t.FullName!).ToHashSet(StringComparer.Ordinal)
             .SetEquals(coreExpected), string.Join(", ", exported.Select(t => t.FullName).Order(StringComparer.Ordinal)));
         string[] standardNames = new string[]{"ElectrochemicalUnitProfile","ExactQuantityWireValue","ExactQuantityWireCodec","ExplicitProfileExpressionUnitResolver","InheritedStandardUnitCatalog","PureUnitConverter","StandardExpressionUnitResolver","StandardUnitCatalog","ExactLinearCatalogEntry","ExactLinearUnitCatalog","ExactPrefixUnitCatalog","ExactImperialUnitCatalog","ExactTemperatureUnitCatalog","ApproximateCatalogEntry64","ApproximateUnitConversion64","ApproximateUnitCatalog64","ApproximatePlaneAngle64","ExactNominalUnitConverter"};
@@ -49,7 +49,7 @@ public sealed class M15NominalVerificationTests
         Assert.AreEqual(0, NonFrameworkReferences(core).Count);
         Assert.IsTrue(NonFrameworkReferences(standard).SetEquals(
             new[] { "dw.quantities", "dw.quantities.expression" }));
-        Console.WriteLine("MATH-RS707-RETAINED-ROSTERS|historicalCore=58|addedAc=3|addedThermal=7|addedEntropy=1|addedWave=2|addedLens=4|core=75|standard=18|helperInternal=true|PASS");
+        Console.WriteLine("MATH-RS707-RETAINED-ROSTERS|historicalCore=58|addedAc=3|addedThermal=7|addedEntropy=1|addedWave=2|addedLens=4|addedAcoustic=2|core=77|standard=18|helperInternal=true|PASS");
     }
 
     [TestMethod]
