@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.428 (RS749): [M16 bounded chemical quantities GREEN closure](docs/planning/decisions/m16-chemical-quantities-green-closure-and-verification-readiness-rs749.md) reconciles actual 63 Core and 47 Scientific tests, seven positive and 35 negative compiler contracts, eleven Documented-only types and nine documentary law bindings. Independent VERIFY ready; no publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.429 (RS750): [M16 independent chemical quantity API verification](docs/planning/decisions/m16-chemical-quantities-independent-api-verification-rs750.md) activates VERIFY after RS749 GREEN closure and targets eleven compiled public types, nine documentary law bindings and retained actual compiler evidence. Independent numerical, Discovery and diagnostic package qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
