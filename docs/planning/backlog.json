@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.448",
+  "plan_version": "0.1.449",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -16597,7 +16597,7 @@
       "title": "Electrochemistry",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M16-W02-C02"
       ],
@@ -16653,10 +16653,17 @@
         "tests/projects/dw.tools.math.scientific.tests/M16PhysicalConstantsGreenTests.cs",
         "tests/projects/dw.tools.math.scientific.tests/M16IndependentStoichiometryNumericalTests.cs",
         ".aura/workflow/reports/RS768/attempt-001.json",
-        ".workflow/runs/RS768/preparation-proof.json"
+        ".workflow/runs/RS768/preparation-proof.json",
+        ".aura/workflow/reports/RS769/attempt-001.json",
+        ".workflow/runs/RS769/preparation-proof.json",
+        "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/M16ElectrochemistryRedTests.cs",
+        "docs/planning/decisions/m16-electrochemistry-substrate-red-observation-rs770.md"
       ],
       "commands": [
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16ElectrochemistryRedTests|FullyQualifiedName~M16IndependentStoichiometryNumericalTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15NominalVerificationTests.CompiledCoreAndStandardRostersPreserveHistoricalTypes\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -16665,14 +16672,14 @@
           "title": "Electrochemistry",
           "behavior": "Extend existing electrochemical unit profile with typed Faraday and Nernst laws under declared conditions.",
           "test_case": "Independent analytic fixtures, temperature/charge/stoichiometry units, logarithm domains and zero/equilibrium cases; preserve six historical unit definitions.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W02-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -16692,8 +16699,8 @@
           ]
         }
       ],
-      "readiness": "RS769 closes bounded C02 and readies C03/T1/RED only. First RED observes existing exact SI-derived constants and dimensional arithmetic for Faraday and the Nernst prefactor, nominal temperature/charge/amount/voltage boundaries, finite logarithm substrate and selected compiled roster. Retain the six historical opt-in electrochemical units and both inherited catalogues; no production API or graph change.",
-      "refinement": "RED: reuse the existing version-pinned exact derived Faraday constant F=N_A e and molar gas constant R=N_A k_B; independently match the frozen RS676 constants, dimensions and factor identities. Observe exact charge magnitude for a caller-supplied electron amount and inverse using existing typed quantities/checked arithmetic, signed charge versus nonnegative amount and explicit positive electron count/zero divisor boundaries. Observe exact RT/(nF) voltage dimension at a declared positive absolute temperature, keeping the temperature interval distinct; zero kelvin is representable but must not silently admit a physical equilibrium model. Observe the already bounded natural logarithm substrate at 1, positive ratios on both sides of 1, zero/negative and nonfinite/cancellation controls; do not infer a Nernst result or activity model from a backend success. Inspect existing typed facades and candidate names with Core 81/Standard 18/Scientific 114 historical rosters. Retain six independently measured C02 numerical methods and existing 12 electrochemical profile cases in separate appropriate test project validation; refine exact selectors, literal reference values, refusal policy and count before staging. Later freeze independent Faraday/Nernst reference and policy oracles, distinguish exact charge transfer from finite approximate equilibrium potential with explicit reaction quotient, positive electron stoichiometry, temperature, reference potential, direction and provenance. Preserve all six historical unit definitions and both catalogues; no experimental process, reaction selection, electrolysis yield, spontaneous feasibility, kinetics, empirical conditions, database, new graph edge, provider, registry or publication admission. M13/M15 blocked."
+      "readiness": "RS770 activates bounded electrochemistry RED and stages six existing substrate observations plus retained C02 and historical unit/roster controls. Independent Faraday/Nernst oracles, admission policies and implementation remain open.",
+      "refinement": "RED: reuse the existing version-pinned exact derived Faraday constant F=N_A e and molar gas constant R=N_A k_B; independently match the frozen RS676 constants, dimensions and factor identities. Observe exact charge magnitude for a caller-supplied electron amount and inverse using existing typed quantities/checked arithmetic, signed charge versus nonnegative amount and explicit positive electron count/zero divisor boundaries. Observe exact RT/(nF) voltage dimension at a declared positive absolute temperature, keeping the temperature interval distinct; zero kelvin is representable but must not silently admit a physical equilibrium model. Observe the already bounded natural logarithm substrate at 1, positive ratios on both sides of 1, zero/negative and nonfinite/cancellation controls; do not infer a Nernst result or activity model from a backend success. Inspect existing typed facades and candidate names with Core 81/Standard 18/Scientific 114 historical rosters. Retain six independently measured C02 numerical methods and existing 12 electrochemical profile cases in separate appropriate test project validation; refine exact selectors, literal reference values, refusal policy and count before staging. Later freeze independent Faraday/Nernst reference and policy oracles, distinguish exact charge transfer from finite approximate equilibrium potential with explicit reaction quotient, positive electron stoichiometry, temperature, reference potential, direction and provenance. Preserve all six historical unit definitions and both catalogues; no experimental process, reaction selection, electrolysis yield, spontaneous feasibility, kinetics, empirical conditions, database, new graph edge, provider, registry or publication admission. M13/M15 blocked. RS770 accepts durable RS769 C02 closure and activates C03/T1/RED only. Six new Scientific substrate observations: exact frozen RS676 Faraday/gas constants and factor provenance; exact charge magnitude and inverse with nominal amount/charge; exact RT/(nF) voltage dimension at T=300 K, n=2; explicit temperature-kind, positive domain, zero divisor and oversized operand refusals; bounded natural logarithm at 1, 2, 1/2 and domain/range/nonfinite/cancellation controls; compiled Core 81/Scientific 114 and four scoped candidate names absent. Retain six independently measured C02 numerical methods, twelve existing opt-in electrochemical profile cases and one existing complete Core/Standard roster test in separate project validation (12 Scientific, 13 Core/Standard expected). No new production API or dependency, no reaction model or numerical law admission. Later freeze independent Faraday/Nernst reference and refusal policy before selecting architecture; M13/M15 blocked."
     },
     {
       "id": "M16-W02-C04",
