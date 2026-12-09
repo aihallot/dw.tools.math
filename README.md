@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.411 (RS732): [M16 thermal, optical and acoustic reference reconciliation](docs/planning/decisions/m16-thermal-optical-acoustic-reference-reconciliation-rs732.md) accepts RS731 61/61, attributes 105 frozen reference identities and stages complete kind, tagged temperature, actual refusal and historical receipt checks. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.412 (RS733): [M16 actual thermal, optical and acoustic compiler contracts](docs/planning/decisions/m16-thermal-optical-acoustic-compiler-contracts-green-rs733.md) accepts RS732 5/5 and stages an isolated actual Core/Scientific DLL consumer with 13 positive markers and 41 diagnostic-specific compile-negative cases. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
