@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.412 (RS733): [M16 actual thermal, optical and acoustic compiler contracts](docs/planning/decisions/m16-thermal-optical-acoustic-compiler-contracts-green-rs733.md) accepts RS732 5/5 and stages an isolated actual Core/Scientific DLL consumer with 13 positive markers and 41 diagnostic-specific compile-negative cases. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.413 (RS734): [M16 thermal, optical and acoustic GREEN closure](docs/planning/decisions/m16-thermal-optical-acoustic-green-closure-and-verification-readiness-rs734.md) accepts RS733 13 positive and 41 compile-negative controls, records 28 Documented-only public types and 28 documentary law IDs, closes bounded GREEN and readies independent VERIFY. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
