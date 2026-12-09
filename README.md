@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.431 (RS752): [M16 independent chemical reference and Discovery verification](docs/planning/decisions/m16-chemical-quantities-reference-and-discovery-verification-rs752.md) accepts RS751 six measured numerical/refusal tests and independently reconciles eight kinds, 37 positive and 22 refusal identities with retained receipts and read-only Discovery. Diagnostic package qualification remains open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.432 (RS753): [M16 isolated chemical quantity diagnostic package consumer](docs/planning/decisions/m16-chemical-quantities-diagnostic-package-consumer-rs753.md) accepts RS752 four measured reference/Discovery tests and targets two exact diagnostic archives, a package-only consumer of 55 in-scope frozen reference/refusal identities and locked audited restores. Independent retained-byte qualification remains open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
