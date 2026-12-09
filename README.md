@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.440 (RS761): [M16 bounded exact limiting extent GREEN](docs/planning/decisions/m16-stoichiometry-limiting-extent-green-rs761.md) reconciles actual RS760 54/54, stages exact verified-supplied-balance extent, all limiting ties and remaining/newly produced amounts under an explicit complete-conversion model. Eight new and 54 retained focused methods expected; compiler/disposition and VERIFY remain open. M13 and M15 stay blocked.
+Current roadmap revision 0.1.441 (RS762): [M16 actual stoichiometry binary compiler contracts](docs/planning/decisions/m16-stoichiometry-compiler-contracts-green-rs762.md) reconciles actual RS761 62/62 and stages eight positive runtime groups plus 33 diagnostic-specific negative compilations against the two actual source-built DLLs. GREEN stays active pending measured compiler and API/reference disposition; M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
