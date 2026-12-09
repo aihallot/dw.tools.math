@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.442 (RS763): [M16 bounded stoichiometry GREEN closure and independent VERIFY readiness](docs/planning/decisions/m16-stoichiometry-green-closure-and-verification-readiness-rs763.md) reconciles actual RS761 62/62 and RS762 eight positive/33 negative compiler cases, nine Documented-only types and three documentary calculations plus admission, with scoped reference/refusal attribution. Close GREEN and ready VERIFY only; no registry or publication. M13 and M15 stay blocked.
+Current roadmap revision 0.1.443 (RS764): [M16 independent stoichiometry compiled API and bindings](docs/planning/decisions/m16-stoichiometry-independent-api-verification-rs764.md) accepts durable RS763 GREEN closure, activates VERIFY and stages five focused tests for nine compiled types, three documentary laws plus admission and retained RS762 compiler evidence. Independent numerical, Discovery and package qualification remain open. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
