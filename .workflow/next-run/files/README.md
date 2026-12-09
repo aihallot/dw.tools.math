@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.423 (RS744): [M16 bounded exact molar GREEN](docs/planning/decisions/m16-exact-molar-green-rs744.md) accepts measured RED closure and activates GREEN with two exact molar nominal kinds and three source-bound Scientific types, frozen mass/amount references and live compatibility checks. Concentration/dilution, finite pH and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.424 (RS745): [M16 bounded exact concentration and dilution GREEN](docs/planning/decisions/m16-exact-concentration-and-dilution-green-rs745.md) accepts RS744 measured 57 Core and 30 Scientific cases and adds amount concentration and explicit conserved-solute dilution over the existing exact kernel. Finite pH and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
