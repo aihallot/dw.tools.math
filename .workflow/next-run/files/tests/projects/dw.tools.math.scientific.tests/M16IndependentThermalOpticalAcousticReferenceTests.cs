@@ -244,10 +244,13 @@ public sealed class M16IndependentThermalOpticalAcousticReferenceTests
         foreach (var entry in doc.GetProperty("retainedDiscovery").EnumerateArray()) Pin(Text(entry, "path"), Text(entry, "gitBlobSha"));
         Assert.AreEqual(79, pins.Count);
 
-        // HEAD contains the committed preparation plus the pinned historical product files;
-        // the run's structural Git diff separately verifies the permitted worktree delta.
+        // RS734 records the exact historical GREEN tree. Later additive slices legitimately
+        // reconcile live roster tests; check every historical pin at its declared source commit,
+        // not against mutable HEAD. The current Discovery identities remain independently pinned.
+        var historicalCommit = Text(doc, "sourceResultCommit");
+        Assert.AreEqual("7518f31058e7e0f52123469c5579decdfdda1169", historicalCommit);
         var tree = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var line in Git(root, "ls-tree", "-r", "HEAD").Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var line in Git(root, "ls-tree", "-r", historicalCommit).Split('\n', StringSplitOptions.RemoveEmptyEntries))
         {
             var tab = line.IndexOf('\t');
             if (tab < 0) continue;
@@ -259,6 +262,12 @@ public sealed class M16IndependentThermalOpticalAcousticReferenceTests
         {
             Assert.IsTrue(tree.TryGetValue(path, out var actual), path);
             Assert.AreEqual(sha, actual, path);
+        }
+        foreach (var entry in doc.GetProperty("retainedDiscovery").EnumerateArray())
+        {
+            var path = Text(entry, "path");
+            var actual = Git(root, "rev-parse", "HEAD:" + path).Trim();
+            Assert.AreEqual(Text(entry, "gitBlobSha"), actual, path);
         }
         using var manifest = Read(root, "docs/discovery/qualification/m8-discovery-manifest.json");
         using var bundled = Read(root, ".agents/skills/dw-tools-math/references/manifest.json");
@@ -276,7 +285,7 @@ public sealed class M16IndependentThermalOpticalAcousticReferenceTests
         Assert.IsFalse(doc.GetProperty("publication").GetBoolean());
         Assert.IsTrue(doc.GetProperty("laws").EnumerateArray().All(l => Text(l, "exposure") == "Documented" &&
             !l.GetProperty("registryAdmission").GetBoolean()));
-        Console.WriteLine("MATH-RS737-GIT-DISCOVERY|pins=79|agentCallable=4|brokerReady=0|documentedLaws=28|PASS");
+        Console.WriteLine("MATH-RS737-GIT-DISCOVERY|pins=79|historicalTree=true|currentDiscoveryPins=3|agentCallable=4|brokerReady=0|documentedLaws=28|PASS");
 
         void Pin(string path, string sha)
         {
