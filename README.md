@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.437 (RS758): [M16 bounded stoichiometry RED closure and exact GREEN architecture](docs/planning/decisions/m16-stoichiometry-red-closure-and-exact-green-readiness-rs758.md) reconciles measured RS756 12/12 and RS757 17/17, selects immutable Scientific equation representation and bounded exact conservation, rank and extent increments, and readies GREEN only. No production solver or publication; M13 and M15 stay blocked.
+Current roadmap revision 0.1.438 (RS759): [M16 immutable equation admission and exact conservation GREEN](docs/planning/decisions/m16-stoichiometry-equation-and-conservation-green-rs759.md) activates GREEN and stages six additive Scientific types and bounded supplied signed residuals. Seven new and 41 retained focused methods expected. No rank/extent implementation or publication; M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
