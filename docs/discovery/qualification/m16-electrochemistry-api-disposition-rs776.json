@@ -1,0 +1,1583 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped-developer-facing-electrochemistry-api-disposition",
+  "sourceResultCommit": "f43681a7586de35215a1921ee79ac68ea873d84e",
+  "preGreenResultCommit": "2173e2757553295cb4570259e469e47d334922e6",
+  "scope": "Six additive public Scientific types in five added production files; all declared members Documented-only. Expected exact compiled member shapes await independent VERIFY; no complete API accounting.",
+  "typeNotation": "CLR namespace-qualified names; angle-bracket generic and Nullable<T> notation; reference nullability recorded separately from CLR type identity; out modifier separate.",
+  "entries": [
+    {
+      "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ElectronStoichiometry.cs",
+      "sourceGitBlob": "fbd3042f4ee7a24fa8069c681cfc411c21ae973b",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "readonly-nonpositional-record-struct",
+        "publicConstructors": 1,
+        "constructorParameterTypes": [
+          "System.Numerics.BigInteger"
+        ],
+        "properties": [
+          {
+            "name": "Count",
+            "type": "System.Numerics.BigInteger"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 7,
+        "publicDeclaredFields": 0,
+        "explicitQuantityBridge": false,
+        "explicitTaggedKelvinBridge": false
+      },
+      "reason": "Explicit caller integer declaration; invalid counts are refused at the law boundary.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.ReactionQuotient",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ReactionQuotient.cs",
+      "sourceGitBlob": "15dbba646095686726d9e89ad34de0e9889e5771",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "readonly-nonpositional-record-struct",
+        "publicConstructors": 1,
+        "constructorParameterTypes": [
+          "dw.quantities.ExactRational"
+        ],
+        "properties": [
+          {
+            "name": "BaseValue",
+            "type": "dw.quantities.ExactRational"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 7,
+        "publicDeclaredFields": 0,
+        "explicitQuantityBridge": false,
+        "explicitTaggedKelvinBridge": false
+      },
+      "reason": "Explicit caller dimensionless quotient; no inferred activity or scalar bridge.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.ExactFaradayRelations",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ExactFaradayRelations.cs",
+      "sourceGitBlob": "e8bd915dbae08b721224cb6494f2bc863b761af5",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "static-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [],
+        "publicDeclaredMethodsIncludingAccessors": 2,
+        "publicDeclaredFields": 0,
+        "namedMethods": [
+          {
+            "member": "ChargeMagnitudeFromAmount",
+            "resultType": "dw.quantities.ElectricCharge",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "dw.quantities.AmountOfSubstance",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "electronStoichiometry",
+                "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "provenance",
+                "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+                "modifier": "value",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "member": "AmountFromChargeMagnitude",
+            "resultType": "dw.quantities.AmountOfSubstance",
+            "parameters": [
+              {
+                "name": "charge",
+                "type": "dw.quantities.ElectricCharge",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "electronStoichiometry",
+                "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "provenance",
+                "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+                "modifier": "value",
+                "optional": false
+              }
+            ]
+          }
+        ],
+        "literalFields": []
+      },
+      "reason": "Two exact typed magnitude directions, required caller provenance and checked arithmetic.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.FiniteNernst64",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/FiniteNernst64.cs",
+      "sourceGitBlob": "ab7189af3ff97398c4e747d77e4d32253c7660e3",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "static-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [],
+        "publicDeclaredMethodsIncludingAccessors": 1,
+        "publicDeclaredFields": 2,
+        "namedMethods": [
+          {
+            "member": "Evaluate",
+            "resultType": "Dw.Tools.Math.Scientific.FiniteNernstResult64",
+            "parameters": [
+              {
+                "name": "temperature",
+                "type": "dw.quantities.AbsoluteTemperature",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "electronStoichiometry",
+                "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "quotient",
+                "type": "Dw.Tools.Math.Scientific.ReactionQuotient",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "referencePotential",
+                "type": "dw.quantities.Voltage",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "referenceProvenance",
+                "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+                "modifier": "value",
+                "optional": false,
+                "referenceNullable": true
+              },
+              {
+                "name": "quotientProvenance",
+                "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+                "modifier": "value",
+                "optional": false,
+                "referenceNullable": true
+              },
+              {
+                "name": "conventionId",
+                "type": "System.String",
+                "modifier": "value",
+                "optional": false,
+                "referenceNullable": true
+              },
+              {
+                "name": "equilibriumModel",
+                "type": "System.Boolean",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "cancellationToken",
+                "type": "System.Threading.CancellationToken",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": "default"
+              }
+            ]
+          }
+        ],
+        "literalFields": [
+          {
+            "name": "RuleId",
+            "type": "System.String",
+            "value": "dw-math-finite-nernst-1"
+          },
+          {
+            "name": "ModelId",
+            "type": "System.String",
+            "value": "supplied-dimensionless-equilibrium-quotient"
+          }
+        ]
+      },
+      "reason": "Finite signed equilibrium-model potential with explicit orientation, convention and bounded numerical admission.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.FiniteNernstStatus64",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/FiniteNernstResult64.cs",
+      "sourceGitBlob": "7fea58ca99e6f2532376768cd8a3a1de6d9fe736",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "enum-int32",
+        "values": [
+          {
+            "name": "Success",
+            "value": 1
+          },
+          {
+            "name": "InvalidDeclaration",
+            "value": 2
+          },
+          {
+            "name": "InvalidInput",
+            "value": 3
+          },
+          {
+            "name": "UnsupportedModel",
+            "value": 4
+          },
+          {
+            "name": "ResourceLimit",
+            "value": 5
+          },
+          {
+            "name": "OutsideQualifiedRange",
+            "value": 6
+          },
+          {
+            "name": "ConversionRefused",
+            "value": 7
+          },
+          {
+            "name": "NonFiniteResult",
+            "value": 8
+          },
+          {
+            "name": "BackendRefused",
+            "value": 9
+          },
+          {
+            "name": "Cancelled",
+            "value": 10
+          }
+        ],
+        "namedLiteralValues": [
+          {
+            "name": "Success",
+            "value": 1
+          },
+          {
+            "name": "InvalidDeclaration",
+            "value": 2
+          },
+          {
+            "name": "InvalidInput",
+            "value": 3
+          },
+          {
+            "name": "UnsupportedModel",
+            "value": 4
+          },
+          {
+            "name": "ResourceLimit",
+            "value": 5
+          },
+          {
+            "name": "OutsideQualifiedRange",
+            "value": 6
+          },
+          {
+            "name": "ConversionRefused",
+            "value": 7
+          },
+          {
+            "name": "NonFiniteResult",
+            "value": 8
+          },
+          {
+            "name": "BackendRefused",
+            "value": 9
+          },
+          {
+            "name": "Cancelled",
+            "value": 10
+          }
+        ],
+        "publicConstructors": 0,
+        "publicDeclaredMethodsIncludingAccessors": 0,
+        "publicStaticLiteralFields": 10,
+        "enumUnderlyingValueField": "value__"
+      },
+      "reason": "Stable nonpartial status vocabulary, including defensive outcomes not asserted reachable.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.FiniteNernstResult64",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/FiniteNernstResult64.cs",
+      "sourceGitBlob": "7fea58ca99e6f2532376768cd8a3a1de6d9fe736",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [
+          {
+            "name": "Status",
+            "type": "Dw.Tools.Math.Scientific.FiniteNernstStatus64"
+          },
+          {
+            "name": "RuleId",
+            "type": "System.String"
+          },
+          {
+            "name": "ModelId",
+            "type": "System.String"
+          },
+          {
+            "name": "ReferenceProvenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "referenceNullable": true
+          },
+          {
+            "name": "QuotientProvenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "referenceNullable": true
+          },
+          {
+            "name": "ConventionId",
+            "type": "System.String",
+            "referenceNullable": true
+          },
+          {
+            "name": "EquilibriumModelDeclared",
+            "type": "System.Boolean"
+          },
+          {
+            "name": "PotentialVolts",
+            "type": "System.Nullable<System.Double>"
+          },
+          {
+            "name": "ErrorBoundGuaranteed",
+            "type": "System.Boolean"
+          },
+          {
+            "name": "Succeeded",
+            "type": "System.Boolean"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 10,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Immutable approximate result with retained caller declarations; no exact voltage conversion or exposed prefactor/log.",
+      "agentCallable": false,
+      "brokerReady": false
+    }
+  ],
+  "internalSource": [
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+      "sourceGitBlob": "dbb2f3edab2e6763eeddc13424b72c76fb17a999",
+      "disposition": "Unmodified helper; actual CS0122 compiler refusal."
+    }
+  ],
+  "modifiedHistoricalSources": [],
+  "sourceGraph": {
+    "change": false,
+    "scientificCoreEdge": "retained",
+    "projectLockCatalogueWireChange": false,
+    "qualification": "pending independent C03 VERIFY and diagnostic package consumer qualification"
+  },
+  "productionSourceDelta": [
+    {
+      "path": "src/projects/dw.tools.math.scientific/ElectronStoichiometry.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "fbd3042f4ee7a24fa8069c681cfc411c21ae973b"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactFaradayRelations.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "e8bd915dbae08b721224cb6494f2bc863b761af5"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/FiniteNernst64.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "ab7189af3ff97398c4e747d77e4d32253c7660e3"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/FiniteNernstResult64.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "7fea58ca99e6f2532376768cd8a3a1de6d9fe736"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ReactionQuotient.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "15dbba646095686726d9e89ad34de0e9889e5771"
+    }
+  ],
+  "testSourceDelta": {
+    "added": [
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16ExactFaradayGreenTests.cs",
+        "preGreenGitBlob": null,
+        "sourceGitBlob": "cbbd6ceae1c79effd9d293b893a89c6172b07152"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16FiniteNernstGreenTests.cs",
+        "preGreenGitBlob": null,
+        "sourceGitBlob": "80f00430c0040aa7a4b263fe79875f297ef14b9d"
+      }
+    ],
+    "modified": [
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16ElectrochemistryRedTests.cs",
+        "preGreenGitBlob": "3de50eccd1480ee3ae4d69b8119e1f02d58574a3",
+        "sourceGitBlob": "d20d1965e785c14a566e6894923d0a22d75471d9"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentChemicalQuantitiesApiTests.cs",
+        "preGreenGitBlob": "41b113d3c4f98d96b57d73b4298b68c4006e6a67",
+        "sourceGitBlob": "594070329a849e57190a6a3cdb4740cc8a25b24d"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs",
+        "preGreenGitBlob": "2b9f7a490b732469503b585b1bd3d29a1d7bd7bb",
+        "sourceGitBlob": "3ca9e191a239a388d1317e7832c601542b4cf6f3"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs",
+        "preGreenGitBlob": "3ad27f301c357f4ca727ca58c24ebd77efdcf5af",
+        "sourceGitBlob": "9d09a5d2dfa3eaa16e570fd999352bd892035154"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentStoichiometryApiTests.cs",
+        "preGreenGitBlob": "5fdb836a1cd8bbe6f29d873887e5ed52435762c5",
+        "sourceGitBlob": "180a3435aa9960381c40e2688f90e820760e7a96"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs",
+        "preGreenGitBlob": "5a5c0ffc381e92279985b3cc5b4b18dbd0559617",
+        "sourceGitBlob": "5b967e5c18b4ce2da7491dfc787c7ff52cf0712d"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryRedTests.cs",
+        "preGreenGitBlob": "fc73534529af6a34dec2d8eb9f2008e9f62fb266",
+        "sourceGitBlob": "afdc16819a3390d478e4aa3425258fe8edcb0ccc"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryReferenceRedTests.cs",
+        "preGreenGitBlob": "2c179f9dd6538ce1ceaf2fc537ca1cadd3cc1357",
+        "sourceGitBlob": "a40d02b45bf55e286e37d59619080794bf7e60ce"
+      }
+    ]
+  },
+  "engineeringSourceDelta": [
+    {
+      "path": "docs/engineering/VerifyM16ElectrochemistryCompilerContracts.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "2e9d03b7e155ccbf9f939302892b560882ab3e26"
+    }
+  ],
+  "retainedDiscovery": [
+    {
+      "path": "docs/discovery/qualification/m8-discovery-manifest.json",
+      "gitBlobSha": "065d492925b67b327b28f9a8dc22620351b46bfb",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    },
+    {
+      "path": ".agents/skills/dw-tools-math/references/manifest.json",
+      "gitBlobSha": "c4a1b2b55a7f67c644efd314ff76c1ab24a8d717",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    },
+    {
+      "path": "docs/discovery/qualification/m8-selected-clr-bindings.json",
+      "gitBlobSha": "37d3010858063d3b236f46ca48f5ec84dbe203f7",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    }
+  ],
+  "admittedCapabilityIds": [
+    "math.quantity.exact-pipeline.evaluate",
+    "math.replay.try-evaluate",
+    "math.ir.canonical.encode",
+    "math.ir.hash.semantic"
+  ],
+  "lawIdentityPolicy": {
+    "namespace": "math.law.electrochemistry",
+    "status": "stable-documented-law-identities-not-registry-admission",
+    "distinctLawIds": 3,
+    "bindings": 3,
+    "namedSignatures": 3,
+    "exactNamedSignatures": 2,
+    "finiteNamedSignatures": 1,
+    "reason": "One documentary identity per named direction; runtime finite rule/model IDs distinct. No new law identity for declaration records, result or status.",
+    "registryOwnerGate": "M16-W02-C04",
+    "sharedMetadataAuthority": "M13",
+    "qualifiedRegistryAdmission": false
+  },
+  "laws": [
+    {
+      "lawId": "math.law.electrochemistry.faraday.charge-magnitude-from-amount",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "exact-rational",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.ExactFaradayRelations",
+        "member": "ChargeMagnitudeFromAmount",
+        "resultType": "dw.quantities.ElectricCharge",
+        "parameters": [
+          {
+            "name": "amount",
+            "type": "dw.quantities.AmountOfSubstance",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "electronStoichiometry",
+            "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "provenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "modifier": "value",
+            "optional": false
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/ExactFaradayRelations.cs",
+      "sourceGitBlob": "e8bd915dbae08b721224cb6494f2bc863b761af5",
+      "evidenceRun": "RS773",
+      "compilerEvidence": "RS775",
+      "domainAuthority": "docs/planning/decisions/m16-electrochemistry-red-closure-and-faraday-green-readiness-rs772.md"
+    },
+    {
+      "lawId": "math.law.electrochemistry.faraday.amount-from-charge-magnitude",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "exact-rational",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.ExactFaradayRelations",
+        "member": "AmountFromChargeMagnitude",
+        "resultType": "dw.quantities.AmountOfSubstance",
+        "parameters": [
+          {
+            "name": "charge",
+            "type": "dw.quantities.ElectricCharge",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "electronStoichiometry",
+            "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "provenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "modifier": "value",
+            "optional": false
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/ExactFaradayRelations.cs",
+      "sourceGitBlob": "e8bd915dbae08b721224cb6494f2bc863b761af5",
+      "evidenceRun": "RS773",
+      "compilerEvidence": "RS775",
+      "domainAuthority": "docs/planning/decisions/m16-electrochemistry-red-closure-and-faraday-green-readiness-rs772.md"
+    },
+    {
+      "lawId": "math.law.electrochemistry.nernst.evaluate",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "finite-binary64-approximate",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.FiniteNernst64",
+        "member": "Evaluate",
+        "resultType": "Dw.Tools.Math.Scientific.FiniteNernstResult64",
+        "parameters": [
+          {
+            "name": "temperature",
+            "type": "dw.quantities.AbsoluteTemperature",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "electronStoichiometry",
+            "type": "Dw.Tools.Math.Scientific.ElectronStoichiometry",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "quotient",
+            "type": "Dw.Tools.Math.Scientific.ReactionQuotient",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "referencePotential",
+            "type": "dw.quantities.Voltage",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "referenceProvenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "modifier": "value",
+            "optional": false,
+            "referenceNullable": true
+          },
+          {
+            "name": "quotientProvenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+            "modifier": "value",
+            "optional": false,
+            "referenceNullable": true
+          },
+          {
+            "name": "conventionId",
+            "type": "System.String",
+            "modifier": "value",
+            "optional": false,
+            "referenceNullable": true
+          },
+          {
+            "name": "equilibriumModel",
+            "type": "System.Boolean",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "cancellationToken",
+            "type": "System.Threading.CancellationToken",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": "default"
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/FiniteNernst64.cs",
+      "sourceGitBlob": "ab7189af3ff97398c4e747d77e4d32253c7660e3",
+      "evidenceRun": "RS774",
+      "compilerEvidence": "RS775",
+      "domainAuthority": "docs/planning/decisions/m16-electrochemistry-red-closure-and-faraday-green-readiness-rs772.md",
+      "runtimeRuleId": "dw-math-finite-nernst-1",
+      "runtimeModelId": "supplied-dimensionless-equilibrium-quotient",
+      "errorBoundGuaranteed": false
+    }
+  ],
+  "referenceOracles": [
+    {
+      "path": "docs/planning/evidence/m16-electrochemistry-reference-oracles-rs771.json",
+      "sourceGitBlob": "34ddddb03969beb5781aa6651d2832d8a3f53928",
+      "corpus": "RS771",
+      "sourceResultCommit": "e32f0743de73736d35ab3f46aa46fc99bba3c874",
+      "historicalSourceInventoryCommit": "f0be53f5113bb5f592378b6b1d9c0ae085216893"
+    }
+  ],
+  "referenceCoverage": {
+    "counts": {
+      "faradayRows": 6,
+      "faradayDirections": 12,
+      "nernstRows": 10,
+      "referenceRecords": 16,
+      "expectedOnlyRefusals": 26,
+      "actualLawRefusals": 19,
+      "nominalAdmission": 2,
+      "typedCompilerAdmission": 3,
+      "equivalentProvenanceRefusals": 2
+    },
+    "rows": [
+      {
+        "id": "zero",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "unit-electron",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "fractional-two-electron",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nondecimal-three-electron",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "four-electron",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "small-amount",
+        "category": "faraday-magnitude-inverse",
+        "corpus": "RS771",
+        "observedOutcome": "exact-forward-and-inverse",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "ReplaySixIndependentExactMagnitudeAndInverseRows",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "unity",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "above-unity",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "below-unity",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "reverse-orientation",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "standard-temperature",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "lower-envelope",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "nondecimal",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "near-unity-below",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "near-unity-above",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      },
+      {
+        "id": "zero-reference-unity",
+        "category": "nernst-potential",
+        "corpus": "RS771",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "ReplayTenIndependentNernstReferencesWithSignedCorrections",
+          "retainedInRun": "RS774"
+        },
+        "disposition": "actual-potential-with-1e-12-V-row-tolerance; prefactor/log remain reference-only"
+      }
+    ],
+    "refusalRows": [
+      {
+        "id": "faraday-negative-amount",
+        "model": "faraday",
+        "expected": "nominal-admission",
+        "witness": "amount -1 mol; nonnegative AmountOfSubstance constructor",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-nominal-admission",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectNegativeChargeAndNonpositiveCountWithoutDirectionInference",
+          "retainedInRun": "RS774"
+        },
+        "limitation": "Rejected by AmountOfSubstance before the law; no runtime signed amount API."
+      },
+      {
+        "id": "faraday-negative-charge",
+        "model": "faraday",
+        "expected": "invalid-input",
+        "witness": "signed charge -1 C supplied to a magnitude inverse",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectNegativeChargeAndNonpositiveCountWithoutDirectionInference",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "faraday-zero-count",
+        "model": "faraday",
+        "expected": "invalid-input",
+        "witness": "integer electron count 0",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectNegativeChargeAndNonpositiveCountWithoutDirectionInference",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "faraday-negative-count",
+        "model": "faraday",
+        "expected": "invalid-input",
+        "witness": "integer electron count -1",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectNegativeChargeAndNonpositiveCountWithoutDirectionInference",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "faraday-fractional-count",
+        "model": "faraday",
+        "expected": "typed-admission",
+        "witness": "fractional count 3/2 is not an integer electron count",
+        "corpus": "RS771",
+        "observedOutcome": "CS1503",
+        "disposition": "actual-compiler-admission",
+        "evidence": {
+          "runId": "RS775",
+          "validationId": "math-rs775-actual-electrochemistry-compiler-contracts",
+          "caseId": "fractional-electron-count",
+          "diagnostic": "CS1503"
+        },
+        "limitation": "Shared integer declaration refuses the exact 3/2 constructor expression before either law."
+      },
+      {
+        "id": "faraday-unbound-entity",
+        "model": "faraday",
+        "expected": "invalid-declaration",
+        "witness": "missing caller entity or source/version provenance",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentNullException",
+        "disposition": "equivalent-null-provenance-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RequireCallerProvenanceBeforeNumericAdmission",
+          "retainedInRun": "RS774"
+        },
+        "limitation": "Null provenance observed. Independently exercise literal absent/empty entity, source and version at the existing ChemicalDataProvenance constructor."
+      },
+      {
+        "id": "faraday-oversized-operand",
+        "model": "faraday",
+        "expected": "resource-limit",
+        "witness": "positive electron count 2^4096 with zero amount must not bypass admission",
+        "corpus": "RS771",
+        "observedOutcome": "ArithmeticException",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectOversizedOperandsBeforeZeroOrDomainShortcuts",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "faraday-oversized-product",
+        "model": "faraday",
+        "expected": "resource-limit",
+        "witness": "amount 2^4095 mol multiplied by F exceeds checked intermediate budget",
+        "corpus": "RS771",
+        "observedOutcome": "ArithmeticException",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS773",
+          "testClass": "M16ExactFaradayGreenTests",
+          "method": "RejectCheckedFactorAndIntermediateProductsEvenWhenResultCouldBeZeroOrReduced",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-zero-temperature",
+        "model": "nernst",
+        "expected": "invalid-input",
+        "witness": "0 K absolute temperature, representable but model inadmissible",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidInput",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-negative-temperature",
+        "model": "nernst",
+        "expected": "nominal-admission",
+        "witness": "absolute temperature -1 K",
+        "corpus": "RS771",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-nominal-admission",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        },
+        "limitation": "Rejected by AbsoluteTemperature before the law."
+      },
+      {
+        "id": "nernst-interval-temperature",
+        "model": "nernst",
+        "expected": "typed-admission",
+        "witness": "temperature interval 300 K is not an absolute point",
+        "corpus": "RS771",
+        "observedOutcome": "CS1503",
+        "disposition": "actual-compiler-admission",
+        "evidence": {
+          "runId": "RS775",
+          "validationId": "math-rs775-actual-electrochemistry-compiler-contracts",
+          "caseId": "nernst-temperature-interval",
+          "diagnostic": "CS1503"
+        },
+        "limitation": "Compiler witness uses a default interval; nominal kind, not numeric magnitude, controls rejection."
+      },
+      {
+        "id": "nernst-zero-count",
+        "model": "nernst",
+        "expected": "invalid-input",
+        "witness": "integer electron count 0",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidInput",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-negative-count",
+        "model": "nernst",
+        "expected": "invalid-input",
+        "witness": "integer electron count -1",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidInput",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-fractional-count",
+        "model": "nernst",
+        "expected": "typed-admission",
+        "witness": "fractional count 3/2 is not an integer electron count",
+        "corpus": "RS771",
+        "observedOutcome": "CS1503",
+        "disposition": "actual-compiler-admission",
+        "evidence": {
+          "runId": "RS775",
+          "validationId": "math-rs775-actual-electrochemistry-compiler-contracts",
+          "caseId": "fractional-electron-count",
+          "diagnostic": "CS1503"
+        },
+        "limitation": "Same shared declaration compiler witness as Faraday; not a separate compiler case."
+      },
+      {
+        "id": "nernst-zero-quotient",
+        "model": "nernst",
+        "expected": "invalid-input",
+        "witness": "dimensionless quotient 0",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidInput",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-negative-quotient",
+        "model": "nernst",
+        "expected": "invalid-input",
+        "witness": "dimensionless quotient -1",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidInput",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-below-envelope",
+        "model": "nernst",
+        "expected": "outside-qualified-range",
+        "witness": "quotient 1/100000000000001",
+        "corpus": "RS771",
+        "observedOutcome": "OutsideQualifiedRange",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "QuotientEnvelopeIsClosedAndNotSilentlyClamped",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-above-envelope",
+        "model": "nernst",
+        "expected": "outside-qualified-range",
+        "witness": "quotient 10000001/1000000",
+        "corpus": "RS771",
+        "observedOutcome": "OutsideQualifiedRange",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "QuotientEnvelopeIsClosedAndNotSilentlyClamped",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-missing-provenance",
+        "model": "nernst",
+        "expected": "invalid-declaration",
+        "witness": "null reference or quotient provenance; absent source/version refused at provenance construction",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "equivalent-null-provenance-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "RequireBothProvenancesAndOrdinalOrientationIdentity",
+          "retainedInRun": "RS774"
+        },
+        "limitation": "Both null provenance positions observed; independently exercise absent/empty source and version at construction."
+      },
+      {
+        "id": "nernst-orientation-mismatch",
+        "model": "nernst",
+        "expected": "invalid-declaration",
+        "witness": "reference and quotient provenance declare different ordinal orientation identities",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "RequireBothProvenancesAndOrdinalOrientationIdentity",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-missing-convention",
+        "model": "nernst",
+        "expected": "invalid-declaration",
+        "witness": "empty or invalid convention token",
+        "corpus": "RS771",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "RejectInvalidConventionAndRetainOnlyAdmittedMetadata",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-model-not-declared",
+        "model": "nernst",
+        "expected": "unsupported-model",
+        "witness": "equilibrium model flag false",
+        "corpus": "RS771",
+        "observedOutcome": "UnsupportedModel",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "DeclaredQuotientAndPositiveDomainAreExplicit",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-oversized-operand",
+        "model": "nernst",
+        "expected": "resource-limit",
+        "witness": "quotient numerator 2^4096, even if a separate input would yield a zero correction",
+        "corpus": "RS771",
+        "observedOutcome": "ResourceLimit",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "RejectOversizedOperandsBeforeDomainModelAndUnityShortcuts",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-primitive-conversion",
+        "model": "nernst",
+        "expected": "conversion-refused",
+        "witness": "positive quotient 9007199254740992/9007199254740991 exceeds 53 numerator bits while inside envelope",
+        "corpus": "RS771",
+        "observedOutcome": "ConversionRefused",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "EnforcePrimitiveAndDerivedConversionIncludingUnity",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-derived-conversion",
+        "model": "nernst",
+        "expected": "conversion-refused",
+        "witness": "T=1/9007199254740991 K, n=1, Q=2, E0=0; derived reduced prefactor denominator 87 bits despite 53-bit primitive admission",
+        "corpus": "RS771",
+        "observedOutcome": "ConversionRefused",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "EnforcePrimitiveAndDerivedConversionIncludingUnity",
+          "retainedInRun": "RS774"
+        }
+      },
+      {
+        "id": "nernst-cancelled",
+        "model": "nernst",
+        "expected": "cancelled",
+        "witness": "valid request with a pre-cancelled token",
+        "corpus": "RS771",
+        "observedOutcome": "Cancelled",
+        "disposition": "actual-law-refusal",
+        "evidence": {
+          "runId": "RS774",
+          "testClass": "M16FiniteNernstGreenTests",
+          "method": "CancellationIsNonpartialAndTakesPrecedence",
+          "retainedInRun": "RS774"
+        }
+      }
+    ],
+    "defensiveStatusesNotClaimedReachable": [
+      "NonFiniteResult",
+      "BackendRefused"
+    ],
+    "note": "No independent law-level prefactor or logarithm result surface. Literal missing/empty provenance fields still require independent constructor replay."
+  },
+  "greenFocusedReceipts": [
+    {
+      "runId": "RS773",
+      "report": ".aura/workflow/reports/RS773/attempt-001.json",
+      "reportGitBlob": "9cb470a3c44118ac8391711488860c5c45288d18",
+      "preparationProof": ".workflow/runs/RS773/preparation-proof.json",
+      "preparationProofGitBlob": "afff357771a36a8048a8b53ada869bc20fda3a42",
+      "attempt": 1,
+      "firstPassSucceeded": true,
+      "priorInvocationFailureCount": 0,
+      "structuralChecks": 4,
+      "focused": [
+        {
+          "id": "math-rs773-exact-faraday-and-retained-scientific-contracts",
+          "exitCode": 0,
+          "total": 30,
+          "passed": 30
+        },
+        {
+          "id": "math-rs773-retained-electrochemical-profile-and-rosters",
+          "exitCode": 0,
+          "total": 13,
+          "passed": 13
+        }
+      ]
+    },
+    {
+      "runId": "RS774",
+      "report": ".aura/workflow/reports/RS774/attempt-001.json",
+      "reportGitBlob": "f0a19e641b908e0e52e718c284a45f0a53b19e2f",
+      "preparationProof": ".workflow/runs/RS774/preparation-proof.json",
+      "preparationProofGitBlob": "028e3b0606d9642d83a1de9aa040a9ceaec5fed4",
+      "attempt": 1,
+      "firstPassSucceeded": true,
+      "priorInvocationFailureCount": 0,
+      "structuralChecks": 4,
+      "focused": [
+        {
+          "id": "math-rs774-finite-nernst-and-retained-scientific-contracts",
+          "exitCode": 0,
+          "total": 38,
+          "passed": 38
+        },
+        {
+          "id": "math-rs774-retained-electrochemical-profile-and-rosters",
+          "exitCode": 0,
+          "total": 13,
+          "passed": 13
+        }
+      ]
+    }
+  ],
+  "compilerReceipt": {
+    "runId": "RS775",
+    "report": ".aura/workflow/reports/RS775/attempt-001.json",
+    "reportGitBlob": "191bfae026e490bcb296d04b9189d5746d7c655e",
+    "preparationProof": ".workflow/runs/RS775/preparation-proof.json",
+    "preparationProofGitBlob": "59b69c607ab4b7f373bcc0f6af7b1897402cdd4c",
+    "attempt": 1,
+    "firstPassSucceeded": true,
+    "priorInvocationFailureCount": 0,
+    "structuralChecks": 4,
+    "focused": [
+      {
+        "id": "math-rs775-actual-electrochemistry-compiler-contracts",
+        "exitCode": 0
+      }
+    ],
+    "validationId": "math-rs775-actual-electrochemistry-compiler-contracts",
+    "exitCode": 0,
+    "positive": 7,
+    "compileNegatives": 36,
+    "caseRecords": 37,
+    "actualAssemblies": 2,
+    "sourceLocks": 2,
+    "consumerLock": 1,
+    "sourceUnchanged": true,
+    "sdkFloor": "11.0.100",
+    "resolvedSdk": "11.0.101",
+    "rollForward": "latestPatch",
+    "assemblyHashes": [
+      {
+        "name": "dw.quantities",
+        "sha256": "263e663bd2ee967b00e1619bf6816a6a2a35ae6769d7fc2d0634033440f5e0fc"
+      },
+      {
+        "name": "dw.tools.math.scientific",
+        "sha256": "3ed68d3ab029c826f438b48051b43824c5ad017ae73cf786359f09dc4a684788"
+      }
+    ],
+    "positiveMarkers": [
+      "nominal-declarations",
+      "exact-faraday",
+      "faraday-refusals",
+      "finite-nernst",
+      "supplied-orientation-and-unity",
+      "nernst-declaration-refusals",
+      "nernst-resource-conversion-cancellation"
+    ],
+    "cases": [
+      {
+        "id": "positive",
+        "diagnostic": null
+      },
+      {
+        "id": "fractional-electron-count",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "approximate-electron-count",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "implicit-integer-count",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "implicit-count-to-integer",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "approximate-reaction-quotient",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "implicit-rational-quotient",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "implicit-quotient-to-rational",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "scalar-quotient-constructor",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "count-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "quotient-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "count-arithmetic",
+        "diagnostic": "CS0019"
+      },
+      {
+        "id": "quotient-arithmetic",
+        "diagnostic": "CS0019"
+      },
+      {
+        "id": "quotient-dynamic-bridge",
+        "diagnostic": "CS1061"
+      },
+      {
+        "id": "faraday-missing-provenance",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "faraday-inverse-missing-provenance",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "faraday-mass-as-amount",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "faraday-raw-rational-amount",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "faraday-raw-count",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "faraday-voltage-as-charge",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "faraday-charge-as-voltage",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "nernst-temperature-interval",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-untyped-temperature",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-raw-count",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-scalar-quotient",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-rational-quotient",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-charge-as-reference",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-missing-model-declaration",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "nernst-nonboolean-model",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nernst-approximate-as-exact",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "nernst-result-as-exact",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "nernst-status-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "nernst-potential-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "nernst-provenance-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "nernst-convention-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "nernst-model-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "internal-arithmetic",
+        "diagnostic": "CS0122"
+      }
+    ],
+    "reportSha256": "54754138707a66ddcb623b2006dedfe3ab65fe49fe246e2aed3ec5a162a952ca",
+    "localReportPath": "build/artifacts/m16-rs775-compiler-c942e4486486/compiler-report.json",
+    "localReportCustody": "ignored local artifact; durable stdout attestation only"
+  },
+  "addedAgentCallable": 0,
+  "addedBrokerReady": 0,
+  "completeApiAccounting": false,
+  "compiledDispositionVerification": "pending independent C03 VERIFY",
+  "publication": false
+}
