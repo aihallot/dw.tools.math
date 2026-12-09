@@ -153,8 +153,12 @@ public sealed class M16FiniteSnellGreenTests
     {
         using var document = ReadFixture(ContractPath);
         var p = document.RootElement.GetProperty("policy");
-        Assert.AreEqual(Text(p, "ruleId"), FiniteSnellRefraction64.RuleId);
-        Assert.AreEqual(Text(p, "inverseProviderId"), FiniteSnellRefraction64.InverseProviderIdentity);
+        var expectedRuleId = Text(p, "ruleId");
+        var actualRuleId = FiniteSnellRefraction64.RuleId;
+        var expectedInverseProviderId = Text(p, "inverseProviderId");
+        var actualInverseProviderId = FiniteSnellRefraction64.InverseProviderIdentity;
+        Assert.AreEqual(expectedRuleId, actualRuleId);
+        Assert.AreEqual(expectedInverseProviderId, actualInverseProviderId);
         CollectionAssert.AreEqual(p.GetProperty("expectedStatuses").EnumerateArray().Select(x => x.GetString()!).ToArray(),
             Enum.GetNames<FiniteSnellStatus64>());
         CollectionAssert.AreEqual(Enumerable.Range(1, 10).ToArray(),
