@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.415 (RS736): [M16 independent thermal, optical and acoustic numerical verification](docs/planning/decisions/m16-thermal-optical-acoustic-independent-numerical-verification-rs736.md) accepts measured RS735 4/4 API checks and stages seven fresh independent numerical tests for all 28 law directions, retaining four API tests. VERIFY remains active; reference, Discovery and diagnostic package qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.416 (RS737): [M16 thermal, optical and acoustic reference and Discovery verification](docs/planning/decisions/m16-thermal-optical-acoustic-reference-and-discovery-verification-rs737.md) accepts measured RS736 11/11 independent tests and stages final reference/receipt/pin checks, retained numerical coverage and read-only Discovery. VERIFY remains active; diagnostic package and retained-byte qualification remain open. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
