@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.407 (RS728): [M16 bounded finite Snell numerical contract](docs/planning/decisions/m16-snell-numerical-contract-rs728.md) accepts RS727 98/98 and freezes expected-only conditioning and inverse reference rows, exact admission and a nonpartial approximate result contract before implementing refraction. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.408 (RS729): [M16 finite Snell GREEN](docs/planning/decisions/m16-finite-snell-green-rs729.md) accepts RS728 5/5 and stages a bounded typed forward refraction rule with separate sine/inverse identities, critical and TIR refusals, exact admission and nonpartial approximate results. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
