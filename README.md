@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.444 (RS765): [M16 independent stoichiometry numerical and refusal verification](docs/planning/decisions/m16-stoichiometry-independent-numerical-verification-rs765.md) accepts actual RS764 5/5 and stages independent replay of the immutable six declarations/rank certificates, eight residual rows, five extent rows and eighteen refusal identities. VERIFY remains active; Discovery and package qualification stay open. M13 and M15 stay blocked.
+Current roadmap revision 0.1.445 (RS766): [M16 independent stoichiometry reference and Discovery verification](docs/planning/decisions/m16-stoichiometry-reference-and-discovery-verification-rs766.md) accepts actual RS765 22/22 and stages 25 reference records, 18 refusal identities, retained measured evidence and unchanged historical Discovery verification. VERIFY remains active; diagnostic package and archive qualification stay open. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
