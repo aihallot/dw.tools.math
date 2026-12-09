@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.453 (RS774): [M16 bounded finite Nernst GREEN increment](docs/planning/decisions/m16-finite-nernst-green-rs774.md) implements the declared supplied-quotient approximate potential, with independent references, typed nonpartial refusals and live roster reconciliation. GREEN remains active; actual compiler contracts, API disposition and independent verification remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.454 (RS775): [M16 actual electrochemistry compiler contracts](docs/planning/decisions/m16-electrochemistry-compiler-contracts-green-rs775.md) qualifies the bounded exact Faraday and finite Nernst surfaces against actual built Core and Scientific binaries, with typed positive consumers and diagnostic-specific negative programs. GREEN remains active; measured compiler evidence, API disposition and independent verification remain open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
