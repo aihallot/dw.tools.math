@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.419",
+  "plan_version": "0.1.420",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -1041,7 +1041,7 @@
       "id": "M16-W02",
       "release": "M16",
       "title": "Chemistry and scientific integration",
-      "status": "ready",
+      "status": "in_progress",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -15893,7 +15893,7 @@
       "title": "Chemical quantities and solution calculations",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M16-W01-C04"
       ],
@@ -15944,10 +15944,15 @@
         "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
         "tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticKindCoverageTests.cs",
         ".aura/workflow/reports/RS739/attempt-001.json",
-        ".workflow/runs/RS739/preparation-proof.json"
+        ".workflow/runs/RS739/preparation-proof.json",
+        ".aura/workflow/reports/RS740/attempt-001.json",
+        ".workflow/runs/RS740/preparation-proof.json",
+        "tests/projects/dw.quantities.tests/M16ChemicalQuantitiesRedTests.cs",
+        "docs/planning/decisions/m16-chemical-quantities-core-red-observation-rs741.md"
       ],
       "commands": [
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16ChemicalQuantitiesRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15NominalVerificationTests|FullyQualifiedName~M16ThermalOpticalAcousticKindCoverageTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -15956,14 +15961,14 @@
           "title": "Chemical quantities and solution calculations",
           "behavior": "Deliver molar mass, amount, concentration, dilution and pH within explicit assumptions, with caller-supplied/versioned chemical data provenance.",
           "test_case": "Mass/mole and concentration oracles, dilution conservation, pH-domain and nonideal-solution refusals; no chemical database ownership assumption.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W02-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -15983,8 +15988,8 @@
           ]
         }
       ],
-      "readiness": "RS740 closes physical foundations and readies W02/C01/T1/RED only. First RED observes existing molar SI profile and exact dynamic chemical dimensions, mass/mole and concentration calculations, dilution conservation arithmetic and contrast/refusal boundaries; inspect selected Core nominal gaps. One test-only class with six new observations and 22 retained cases (28 expected); no typed chemical law or database admission. Full molar mass, amount, concentration, dilution and pH scope remains open.",
-      "refinement": "RED: reuse existing ElectrochemicalUnitProfile.Mole and MolePerCubicMetre, inherited litre/kilogram, exact Mass/Volume nominal types, DimensionVector.AmountOfSubstance, Quantity arithmetic and exact constants. Observed code provides dimensional arithmetic but no qualified typed chemistry facade in the inspected source inventory; do not infer chemical semantics, physical admissibility or provenance from dimensions. First RED stages one test-only class for six bounded observations: opt-in unit identity and exact litre scale; synthetic mass/mole/molar-mass dynamic dimension and inverse; dynamic amount concentration and inverse; synthetic dilution conservation with caller-supplied final volume (no additivity claim); incompatible direct kg-to-mol and zero divisor refusals, signed generic Quantity does not impose chemical domain; scoped 77-type Core roster and selected candidate nominal names. Retain twelve ElectrochemicalUnitProfileTests, eight M15NominalVerificationTests and two M16ThermalOpticalAcousticKindCoverageTests (22 retained, 28 expected). Target command: dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16ChemicalQuantitiesRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15NominalVerificationTests|FullyQualifiedName~M16ThermalOpticalAcousticKindCoverageTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true. Recheck source/runner and exact counts before staging. Subsequent RED freezes independent chemical reference oracles and provenance, explicit concentration type, ideal dilute-solution activity assumptions and bounded approximate pH policy; inspect actual managed logarithm range before architecture selection. No chemical database ownership, universal solution model, implicit mass-to-moles conversion, new provider, registry or publication in RED. M13/M15 blocks and terminal M16 gates remain."
+      "readiness": "RS741 accepts durable RS740 closure of all W01 physical foundation phases and W02/C01 RED readiness. Activate W02/C01/T1/RED only; six new focused test-only observations of existing opt-in molar SI profile, exact mass/mole and concentration dimensional arithmetic, conserved-solute dilution with supplied final volume, contrast and refusal boundaries, and scoped compiled Core roster. Retain 22 existing cases, 28 expected. No new typed chemical laws, provenance admission, provider, database or publication. Full C01 remains open.",
+      "refinement": "RED: reuse existing ElectrochemicalUnitProfile.Mole and MolePerCubicMetre, inherited litre/kilogram, exact Mass/Volume nominal types, DimensionVector.AmountOfSubstance, Quantity arithmetic and exact constants. Observed code provides dimensional arithmetic but no qualified typed chemistry facade in the inspected source inventory; do not infer chemical semantics, physical admissibility or provenance from dimensions. First RED stages one test-only class for six bounded observations: opt-in unit identity and exact litre scale; synthetic mass/mole/molar-mass dynamic dimension and inverse; dynamic amount concentration and inverse; synthetic dilution conservation with caller-supplied final volume (no additivity claim); incompatible direct kg-to-mol and zero divisor refusals, signed generic Quantity does not impose chemical domain; scoped 77-type Core roster and selected candidate nominal names. Retain twelve ElectrochemicalUnitProfileTests, eight M15NominalVerificationTests and two M16ThermalOpticalAcousticKindCoverageTests (22 retained, 28 expected). Target command: dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16ChemicalQuantitiesRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15NominalVerificationTests|FullyQualifiedName~M16ThermalOpticalAcousticKindCoverageTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true. Recheck source/runner and exact counts before staging. Subsequent RED freezes independent chemical reference oracles and provenance, explicit concentration type, ideal dilute-solution activity assumptions and bounded approximate pH policy; inspect actual managed logarithm range before architecture selection. No chemical database ownership, universal solution model, implicit mass-to-moles conversion, new provider, registry or publication in RED. M13/M15 blocks and terminal M16 gates remain. RS741 reconciles actual RS740 first-pass closure of C04 VERIFY/task/phase and W01, four structural checks and no violations. Activate W02/C01/T1/RED only. Stage six bounded Core/Standard observations using existing opt-in Mole and MolePerCubicMetre, exact inherited litre scale, dynamic molar mass/amount and concentration arithmetic, supplied-volume dilution conservation, incompatible dimensions and zero-divisor refusal, generic signed quantity versus nominal admission, and scoped 77-type Core roster with four selected missing names. Retain twelve electrochemical profile cases, eight nominal verification cases and two C04 kind/temperature cases; 28 expected in one locked audited test invocation. These are existing-contract observations and negative scope evidence, not admitted chemical laws. No production, graph, catalogue, dependency, provider, database, registry or publication changes. RED remains open; next freeze independent chemical and unit reference oracles, explicit caller-provenance and model/domain policies for exact molar quantities and bounded approximate pH, including nonideal solution refusals before architecture selection. M13/M15 blocks and stable latestPatch preserved."
     },
     {
       "id": "M16-W02-C02",
