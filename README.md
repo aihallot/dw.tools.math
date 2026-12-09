@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.456 (RS777): [M16 independent electrochemistry API verification](docs/planning/decisions/m16-electrochemistry-independent-api-verification-rs777.md) activates VERIFY and checks the actual compiled six-type surface, three documentary signatures and retained compiler attestation. Numerical/refusal replay, Discovery and diagnostic package/recovery verification remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.457 (RS778): [M16 independent electrochemistry numerical verification](docs/planning/decisions/m16-electrochemistry-independent-numerical-verification-rs778.md) independently replays the 16 reference rows, 26 refusal identities and literal provenance construction boundaries. VERIFY remains active; measured numerical delivery, read-only Discovery and diagnostic package/recovery remain open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
