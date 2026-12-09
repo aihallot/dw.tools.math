@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.448 (RS769): [M16 bounded stoichiometry closure and electrochemistry RED readiness](docs/planning/decisions/m16-stoichiometry-closure-and-electrochemistry-red-readiness-rs769.md) accepts RS768 exact retained package recovery, closes C02 VERIFY/task/phase and readies C03/T1/RED only. Nine Documented-only types, three documentary laws plus admission; no registry or publication. M13 and M15 stay blocked.
+Current roadmap revision 0.1.449 (RS770): [M16 existing electrochemical constants and bounded substrates](docs/planning/decisions/m16-electrochemistry-substrate-red-observation-rs770.md) accepts RS769 C02 closure, activates C03 RED and stages six substrate observations with retained numerical, historical profile and roster controls. No production change or registry/publication; M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
