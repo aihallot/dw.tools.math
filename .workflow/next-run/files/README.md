@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.427 (RS748): [M16 actual typed chemical compiler contracts](docs/planning/decisions/m16-chemical-quantities-compiler-contracts-green-rs748.md) accepts RS747 measured 63 Core and 47 Scientific tests and qualifies a separate actual-binary compiler consumer for exact molar/solution and finite pH signatures and diagnostic-specific negative cases. Disposition and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.428 (RS749): [M16 bounded chemical quantities GREEN closure](docs/planning/decisions/m16-chemical-quantities-green-closure-and-verification-readiness-rs749.md) reconciles actual 63 Core and 47 Scientific tests, seven positive and 35 negative compiler contracts, eleven Documented-only types and nine documentary law bindings. Independent VERIFY ready; no publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
