@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.426 (RS747): [M16 bounded finite pH GREEN](docs/planning/decisions/m16-bounded-finite-ph-green-rs747.md) accepts RS746 measured numerical substrate and implements distinct supplied-activity and explicit ideal dilute concentration proxy paths, immutable nonpartial outcomes and explicit numerical boundaries. Compiler/disposition and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.427 (RS748): [M16 actual typed chemical compiler contracts](docs/planning/decisions/m16-chemical-quantities-compiler-contracts-green-rs748.md) accepts RS747 measured 63 Core and 47 Scientific tests and qualifies a separate actual-binary compiler consumer for exact molar/solution and finite pH signatures and diagnostic-specific negative cases. Disposition and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
