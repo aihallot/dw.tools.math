@@ -5,7 +5,7 @@ namespace Dw.Tools.Math.Scientific;
 
 /// <summary>Internal per-invocation checked arithmetic policy. Count explicit signed integer
 /// negation and each checked rational primitive; admission and sign/zero inspection are not
-/// arithmetic calls. Conservation and exact rank/normalization share this context.</summary>
+/// arithmetic calls. Conservation, exact rank/normalization and extent share this context.</summary>
 internal sealed class StoichiometryArithmeticContext
 {
     internal const int MaximumBits = 4096;
@@ -21,6 +21,9 @@ internal sealed class StoichiometryArithmeticContext
     }
 
     internal static bool IsWithin(BigInteger value) => BigInteger.Abs(value).GetBitLength() <= MaximumBits;
+
+    internal static bool IsWithin(ExactRational value) =>
+        IsWithin(value.Numerator) && IsWithin(value.Denominator);
 
     internal void CheckCancellation() => _cancellationToken.ThrowIfCancellationRequested();
 
@@ -117,5 +120,17 @@ internal sealed class StoichiometryArithmeticContext
             throw new InvalidOperationException("Exact normalization requires an integral quotient.");
         RequireWithin(quotient);
         return quotient;
+    }
+
+    // Exact ordering through two checked cross-products and one counted comparison.
+    // Never call the unbudgeted ExactRational.CompareTo in this calculation.
+    internal int CompareRational(ExactRational left, ExactRational right)
+    {
+        RequireWithin(left);
+        RequireWithin(right);
+        var leftProduct = MultiplyInteger(left.Numerator, right.Denominator);
+        var rightProduct = MultiplyInteger(right.Numerator, left.Denominator);
+        BeforeOperation();
+        return leftProduct.CompareTo(rightProduct);
     }
 }
