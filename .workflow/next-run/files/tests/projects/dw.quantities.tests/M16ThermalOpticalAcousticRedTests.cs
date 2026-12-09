@@ -92,7 +92,7 @@ public sealed class M16ThermalOpticalAcousticRedTests
         var assembly = typeof(Quantity).Assembly;
         Assert.AreEqual("dw.quantities", assembly.GetName().Name);
         var exported = assembly.GetExportedTypes();
-        Assert.AreEqual(80, exported.Length);
+        Assert.AreEqual(81, exported.Length);
         foreach (var type in new[] { typeof(TemperatureMeasurement), typeof(TemperatureKind), typeof(UnitDefinition),
                      typeof(Mass), typeof(Energy), typeof(Speed), typeof(Frequency), typeof(AngularFrequency),
                      typeof(Area), typeof(Duration), typeof(ElectricalPower) })
@@ -109,7 +109,7 @@ public sealed class M16ThermalOpticalAcousticRedTests
         var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
         foreach (var candidate in candidates)
             Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS727-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|addedWave=2|addedLens=4|addedAcoustic=2|addedMolar=2|addedSolution=1|core=80|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
+        Console.WriteLine("MATH-RS727-THERMAL-CORE-ROSTER|historicalCore=61|addedThermal=7|addedEntropy=1|addedWave=2|addedLens=4|addedAcoustic=2|addedMolar=2|addedSolution=1|addedActivity=1|core=81|selectedMissingNominalNames=" + candidates.Length + "|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);
