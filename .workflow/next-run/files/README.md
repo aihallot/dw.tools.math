@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.409 (RS730): [M16 bounded referenced sound intensity level contract](docs/planning/decisions/m16-sound-intensity-level-contract-rs730.md) accepts RS729 attempt 002 47/47, preserves the first-pass failure, and freezes expected-only log/exp reduction, explicit reference, numerical domains and inverse oracles before implementation. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.410 (RS731): [M16 finite referenced sound intensity level GREEN](docs/planning/decisions/m16-finite-sound-intensity-level-green-rs731.md) accepts RS730 5/5 and stages bounded forward/inverse dB rules, exact reference metadata, restricted decade reduction and nonpartial approximate results. GREEN stays in progress. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
