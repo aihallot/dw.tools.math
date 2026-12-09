@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.438 (RS759): [M16 immutable equation admission and exact conservation GREEN](docs/planning/decisions/m16-stoichiometry-equation-and-conservation-green-rs759.md) activates GREEN and stages six additive Scientific types and bounded supplied signed residuals. Seven new and 41 retained focused methods expected. No rank/extent implementation or publication; M13 and M15 stay blocked.
+Current roadmap revision 0.1.439 (RS760): [M16 bounded exact primitive stoichiometric balance GREEN](docs/planning/decisions/m16-stoichiometry-exact-primitive-balance-green-rs760.md) reconciles actual RS759 48/48, stages deterministic nullity-one balancing, checked positive primitive normalization and same-budget original residual verification. Six new and 48 retained focused methods expected; extent remains open. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

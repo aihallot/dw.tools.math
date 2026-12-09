@@ -5,7 +5,7 @@ namespace Dw.Tools.Math.Scientific;
 
 /// <summary>Internal per-invocation checked arithmetic policy. Count explicit signed integer
 /// negation and each checked rational primitive; admission and sign/zero inspection are not
-/// arithmetic calls. Later exact rank and extent increments reuse this context.</summary>
+/// arithmetic calls. Conservation and exact rank/normalization share this context.</summary>
 internal sealed class StoichiometryArithmeticContext
 {
     internal const int MaximumBits = 4096;
@@ -61,5 +61,61 @@ internal sealed class StoichiometryArithmeticContext
         RequireWithin(right);
         return ExactPhysicalLawArithmetic.Add(new ExactRational(left, BigInteger.One),
             new ExactRational(right, BigInteger.One)).Numerator;
+    }
+
+    private static void RequireWithin(ExactRational value)
+    {
+        RequireWithin(value.Numerator);
+        RequireWithin(value.Denominator);
+    }
+
+    internal ExactRational MultiplyRational(ExactRational left, ExactRational right)
+    {
+        BeforeOperation();
+        RequireWithin(left);
+        RequireWithin(right);
+        return ExactPhysicalLawArithmetic.Multiply(left, right);
+    }
+
+    internal ExactRational DivideRational(ExactRational numerator, ExactRational divisor)
+    {
+        BeforeOperation();
+        RequireWithin(numerator);
+        RequireWithin(divisor);
+        return ExactPhysicalLawArithmetic.Divide(numerator, divisor);
+    }
+
+    internal ExactRational AddRational(ExactRational left, ExactRational right)
+    {
+        BeforeOperation();
+        RequireWithin(left);
+        RequireWithin(right);
+        return ExactPhysicalLawArithmetic.Add(left, right);
+    }
+
+    // Subtraction is two counted checked primitives, never unbudgeted rational arithmetic.
+    internal ExactRational SubtractRational(ExactRational left, ExactRational right) =>
+        AddRational(left, MultiplyRational(right, new ExactRational(-1, 1)));
+
+    internal BigInteger GreatestCommonDivisor(BigInteger left, BigInteger right)
+    {
+        BeforeOperation();
+        RequireWithin(left);
+        RequireWithin(right);
+        return BigInteger.GreatestCommonDivisor(left, right);
+    }
+
+    internal BigInteger DivideExactInteger(BigInteger numerator, BigInteger divisor)
+    {
+        BeforeOperation();
+        RequireWithin(numerator);
+        RequireWithin(divisor);
+        if (divisor.IsZero)
+            throw new InvalidOperationException("An exact normalization divisor cannot be zero.");
+        var quotient = BigInteger.DivRem(numerator, divisor, out var remainder);
+        if (!remainder.IsZero)
+            throw new InvalidOperationException("Exact normalization requires an integral quotient.");
+        RequireWithin(quotient);
+        return quotient;
     }
 }

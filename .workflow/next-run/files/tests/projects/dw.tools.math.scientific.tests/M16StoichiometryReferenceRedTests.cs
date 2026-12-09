@@ -56,7 +56,7 @@ public sealed class M16StoichiometryReferenceRedTests
         Assert.AreEqual(inventory.GetProperty("coreExported").GetInt32(), typeof(AmountOfSubstance).Assembly.GetExportedTypes().Length);
         // The frozen RS756 inventory is historical, not a mutable live count.
         Assert.AreEqual(105, inventory.GetProperty("scientificExported").GetInt32());
-        Assert.AreEqual(inventory.GetProperty("scientificExported").GetInt32() + 6, typeof(ExactMolarRelations).Assembly.GetExportedTypes().Length);
+        Assert.AreEqual(inventory.GetProperty("scientificExported").GetInt32() + 7, typeof(ExactMolarRelations).Assembly.GetExportedTypes().Length);
         var pins = inventory.GetProperty("entries").EnumerateArray().ToArray();
         Assert.AreEqual(10, pins.Length);
         Assert.AreEqual(pins.Length, pins.Select(p => Text(p, "path")).Distinct(StringComparer.Ordinal).Count());
