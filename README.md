@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.434 (RS755): [M16 bounded chemical quantities closure and stoichiometry RED readiness](docs/planning/decisions/m16-chemical-quantities-closure-and-stoichiometry-red-readiness-rs755.md) reconciles measured exact/approximate chemical laws, independent API/numerical/reference/Discovery evidence and retained diagnostic package recovery. C01 closed; C02 stoichiometry RED ready. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.435 (RS756): [M16 bounded stoichiometry RED substrate observations](docs/planning/decisions/m16-stoichiometry-substrate-red-observation-rs756.md) activates C02 RED after qualified C01 closure. Six new exact substrate/compiled roster observations and six retained C01 numerical methods are staged; no new solver or publication is admitted. RED remains in progress; M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

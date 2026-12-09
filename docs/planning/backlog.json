@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.434",
+  "plan_version": "0.1.435",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -16250,7 +16250,7 @@
       "title": "Stoichiometry and conservation",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M16-W02-C01"
       ],
@@ -16294,10 +16294,15 @@
         "src/projects/dw.tools.math.numerics/BoundedLinearAlgebra64.cs",
         "tests/projects/dw.tools.math.scientific.tests/M16IndependentChemicalQuantitiesNumericalTests.cs",
         ".aura/workflow/reports/RS754/attempt-001.json",
-        ".workflow/runs/RS754/preparation-proof.json"
+        ".workflow/runs/RS754/preparation-proof.json",
+        ".aura/workflow/reports/RS755/attempt-001.json",
+        ".workflow/runs/RS755/preparation-proof.json",
+        "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryRedTests.cs",
+        "docs/planning/decisions/m16-stoichiometry-substrate-red-observation-rs756.md"
       ],
       "commands": [
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16StoichiometryRedTests|FullyQualifiedName~M16IndependentChemicalQuantitiesNumericalTests\u0022 --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
       "evidence": [],
       "tasks": [
@@ -16306,14 +16311,14 @@
           "title": "Stoichiometry and conservation",
           "behavior": "Deliver bounded chemical equation representation, balance/conservation, limiting reagent calculations with exact arithmetic and explicit unsupported chemistry.",
           "test_case": "Atom and charge conservation, known balanced equations, underdetermined/inconsistent and budget refusals; no unsafe experimental or lab procedure claims.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M16-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -16333,8 +16338,8 @@
           ]
         }
       ],
-      "readiness": "RS755 closes bounded C01 and readies C02/T1/RED only. First RED observes existing checked exact rational conservation residuals with synthetic species/components and charge, scale/ambiguity, exact limiting extent, budget and selected compiled roster. Six new observations plus six retained C01 numerical methods expected. No production API, solver, parser, graph or provider admission in RED.",
-      "refinement": "RED: inspect reuse of ExactRational, ExactRationalBudget, ExactPhysicalLawArithmetic, AmountOfSubstance, ChemicalDataProvenance and existing source graph; IrMatrix representation and finite approximate BoundedLinearAlgebra64 are not exact nullspace authority. First bounded observations use abstract caller-declared species and component/charge rows: columns (2,0),(0,2),(2,1) with coefficients (2,1,2), changed coefficients and separate charge counterexample; scaling/nonuniqueness and multiple-independent-solution witness; exact limiting extent min((3/2)/2,1/1)=3/4 and explicit conserved output; zero divisor and 4096-bit operand/intermediate refusal; compiled Core 81/Scientific 105 roster and selected candidate names. Retain six independent C01 numerical methods; six new RED observations expected, no production change. Later freeze independent equation/conservation and limiting reagent oracles, explicit representation, rank/nullity, positivity, primitive normalization, ambiguity, budget, cancellation and refusal policy before selecting architecture. No experimental procedure, reaction prediction, formula parser, database, new graph edge, registry or publication admission. M13/M15 blocked."
+      "readiness": "RS756 activates bounded C02 RED and stages six existing exact substrate/compiled roster observations plus six retained independent C01 numerical methods. Results remain prospective pending durable delivery. RED remains open; no production API or solver admission.",
+      "refinement": "RED: inspect reuse of ExactRational, ExactRationalBudget, ExactPhysicalLawArithmetic, AmountOfSubstance, ChemicalDataProvenance and existing source graph; IrMatrix representation and finite approximate BoundedLinearAlgebra64 are not exact nullspace authority. First bounded observations use abstract caller-declared species and component/charge rows: columns (2,0),(0,2),(2,1) with coefficients (2,1,2), changed coefficients and separate charge counterexample; scaling/nonuniqueness and multiple-independent-solution witness; exact limiting extent min((3/2)/2,1/1)=3/4 and explicit conserved output; zero divisor and 4096-bit operand/intermediate refusal; compiled Core 81/Scientific 105 roster and selected candidate names. Retain six independent C01 numerical methods; six new RED observations expected, no production change. Later freeze independent equation/conservation and limiting reagent oracles, explicit representation, rank/nullity, positivity, primitive normalization, ambiguity, budget, cancellation and refusal policy before selecting architecture. No experimental procedure, reaction prediction, formula parser, database, new graph edge, registry or publication admission. M13/M15 blocked. RS756 reconciles actual RS755 first-pass closure and readiness, four structural checks and zero violations. Activate C02/T1/RED only; use test-only delegates over existing internal checked arithmetic, small synthetic signed component/charge residuals, scaled and nonproportional positive witnesses, exact supplied extent and typed remaining/output amounts, zero-divisor and budget refusals, actual 81/105 rosters with eight scoped candidate names absent. Six new and six retained C01 numerical methods expected. No completion, source graph, production API or publication; next freeze independent exact oracles and explicit representation/rank/ambiguity/resource policies."
     },
     {
       "id": "M16-W02-C03",
