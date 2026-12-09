@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.450 (RS771): [M16 independent electrochemical references and bounded policy](docs/planning/decisions/m16-electrochemistry-reference-and-policy-red-rs771.md) accepts RS770 12/12 Scientific and 13/13 Core/Standard, freezes six exact Faraday and ten Nernst reference rows plus 26 expected-only refusal identities. RED remains active pending architecture selection. No registry or publication; M13 and M15 stay blocked.
+Current roadmap revision 0.1.451 (RS772): [M16 electrochemistry RED closure and exact Faraday GREEN architecture](docs/planning/decisions/m16-electrochemistry-red-closure-and-faraday-green-readiness-rs772.md) accepts RS770/RS771 measured references, closes C03 RED and readies exact Faraday GREEN first; separate finite Nernst increment remains open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
