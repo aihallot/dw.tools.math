@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.436 (RS757): [M16 independent stoichiometry RED references and bounded policy](docs/planning/decisions/m16-stoichiometry-reference-and-policy-red-rs757.md) reconciles RS756's 12/12 first-pass substrate observations and freezes six exact rank/kernel certificates, eight residual rows, five extent rows and eighteen expected-only refusal identities. Five new and twelve retained methods are staged. RED remains active; no production solver or publication. M13 and M15 stay blocked.
+Current roadmap revision 0.1.437 (RS758): [M16 bounded stoichiometry RED closure and exact GREEN architecture](docs/planning/decisions/m16-stoichiometry-red-closure-and-exact-green-readiness-rs758.md) reconciles measured RS756 12/12 and RS757 17/17, selects immutable Scientific equation representation and bounded exact conservation, rank and extent increments, and readies GREEN only. No production solver or publication; M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
