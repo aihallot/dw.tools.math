@@ -101,20 +101,20 @@ public sealed class M16StoichiometryRedTests
         var core = typeof(AmountOfSubstance).Assembly.GetExportedTypes();
         var scientific = typeof(ExactMolarRelations).Assembly.GetExportedTypes();
         Assert.AreEqual(81, core.Length);
-        Assert.AreEqual(111, scientific.Length);
+        Assert.AreEqual(112, scientific.Length);
         foreach (var type in new[] { typeof(ExactRational), typeof(ExactRationalBudget), typeof(AmountOfSubstance) })
             Assert.IsTrue(core.Contains(type), type.FullName);
         foreach (var type in new[] { typeof(ChemicalDataProvenance), typeof(ExactMolarRelations), typeof(ExactSolutionRelations), typeof(FinitePh64) })
             Assert.IsTrue(scientific.Contains(type), type.FullName);
         // The original RS756 eight-name observation remains pinned at its result commit.
-        // This live control now checks the three admitted identities and five still-scoped missing names.
-        foreach (var type in new[] { typeof(ChemicalSpecies), typeof(ChemicalEquation), typeof(ExactStoichiometry) })
+        // This live control now checks the four admitted identities and four still-scoped missing names.
+        foreach (var type in new[] { typeof(ChemicalSpecies), typeof(ChemicalEquation), typeof(ExactStoichiometry), typeof(StoichiometricBalance) })
             Assert.IsTrue(scientific.Contains(type), type.FullName);
-        string[] candidates = ["StoichiometricEquation", "StoichiometricTerm", "StoichiometricBalance", "ReactionExtent", "LimitingReagentResult"];
+        string[] candidates = ["StoichiometricEquation", "StoichiometricTerm", "ReactionExtent", "LimitingReagentResult"];
         foreach (var name in candidates)
             Assert.IsFalse(core.Concat(scientific).Any(t => string.Equals(t.Name, name, StringComparison.Ordinal)), name);
         Assert.IsFalse(Arithmetic.IsPublic);
-        Console.WriteLine("MATH-RS756-ROSTER|core=81|scientific=111|historicalMissing=8|selectedMissing=5|admittedSelected=3|internalArithmetic=true|PASS");
+        Console.WriteLine("MATH-RS756-ROSTER|core=81|scientific=112|historicalMissing=8|selectedMissing=4|admittedSelected=4|internalArithmetic=true|PASS");
     }
 
     private static Func<ExactRational, ExactRational, ExactRational> Operation(string name) =>

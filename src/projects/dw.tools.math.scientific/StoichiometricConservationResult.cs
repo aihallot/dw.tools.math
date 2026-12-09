@@ -3,8 +3,8 @@ using System.Numerics;
 
 namespace Dw.Tools.Math.Scientific;
 
-/// <summary>Typed bounded stoichiometry outcomes. Mathematical balance and extent statuses
-/// are reserved for later named methods; they are not claims of implemented solvers.</summary>
+/// <summary>Typed bounded stoichiometry outcomes. Extent-specific statuses are reserved for
+/// a later named method; no physical reaction or feasibility inference is implied.</summary>
 public enum StoichiometryStatus
 {
     Success = 1,
