@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.418 (RS739): [M16 retained thermal, optical and acoustic diagnostic package verification](docs/planning/decisions/m16-thermal-optical-acoustic-retained-package-verification-rs739.md) accepts measured RS738 exact diagnostic package/consumer qualification and stages retained-byte readback, two acquisition refusals and same-identity recovery without producer rebuild. VERIFY remains active pending durable reconciliation. M13 and M15 stay blocked. No publication or capability enrollment.
+Current roadmap revision 0.1.419 (RS740): [M16 physical foundations closure and chemical quantities RED readiness](docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md) accepts measured RS739 retained-byte qualification, closes bounded C04 VERIFY and W01 physical foundations, and readies chemical quantities RED in W02. M13 and M15 stay blocked. No publication or capability enrollment.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
