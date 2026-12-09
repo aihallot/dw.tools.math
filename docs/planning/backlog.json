@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.436",
+  "plan_version": "0.1.437",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -16303,7 +16303,10 @@
         ".workflow/runs/RS756/preparation-proof.json",
         "docs/planning/evidence/m16-stoichiometry-reference-oracles-rs757.json",
         "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryReferenceRedTests.cs",
-        "docs/planning/decisions/m16-stoichiometry-reference-and-policy-red-rs757.md"
+        "docs/planning/decisions/m16-stoichiometry-reference-and-policy-red-rs757.md",
+        ".aura/workflow/reports/RS757/attempt-001.json",
+        ".workflow/runs/RS757/preparation-proof.json",
+        "docs/planning/decisions/m16-stoichiometry-red-closure-and-exact-green-readiness-rs758.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -16324,14 +16327,23 @@
               "id": "M16-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                ".aura/workflow/reports/RS756/attempt-001.json",
+                ".workflow/runs/RS756/preparation-proof.json",
+                "docs/planning/decisions/m16-stoichiometry-substrate-red-observation-rs756.md",
+                ".aura/workflow/reports/RS757/attempt-001.json",
+                ".workflow/runs/RS757/preparation-proof.json",
+                "docs/planning/decisions/m16-stoichiometry-reference-and-policy-red-rs757.md",
+                "docs/planning/evidence/m16-stoichiometry-reference-oracles-rs757.json",
+                "docs/planning/decisions/m16-stoichiometry-red-closure-and-exact-green-readiness-rs758.md"
+              ]
             },
             {
               "id": "M16-W02-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -16344,8 +16356,8 @@
           ]
         }
       ],
-      "readiness": "RS757 reconciles RS756 12/12 first-pass observations and freezes independent small exact conservation/rank/extent certificates, explicit initial shape/arithmetic/ambiguity policies and expected-only refusals. Five new plus twelve retained focused methods expected. RED remains active; no solver admitted.",
-      "refinement": "RED: inspect reuse of ExactRational, ExactRationalBudget, ExactPhysicalLawArithmetic, AmountOfSubstance, ChemicalDataProvenance and existing source graph; IrMatrix representation and finite approximate BoundedLinearAlgebra64 are not exact nullspace authority. First bounded observations use abstract caller-declared species and component/charge rows: columns (2,0),(0,2),(2,1) with coefficients (2,1,2), changed coefficients and separate charge counterexample; scaling/nonuniqueness and multiple-independent-solution witness; exact limiting extent min((3/2)/2,1/1)=3/4 and explicit conserved output; zero divisor and 4096-bit operand/intermediate refusal; compiled Core 81/Scientific 105 roster and selected candidate names. Retain six independent C01 numerical methods; six new RED observations expected, no production change. Later freeze independent equation/conservation and limiting reagent oracles, explicit representation, rank/nullity, positivity, primitive normalization, ambiguity, budget, cancellation and refusal policy before selecting architecture. No experimental procedure, reaction prediction, formula parser, database, new graph edge, registry or publication admission. M13/M15 blocked. RS756 reconciles actual RS755 first-pass closure and readiness, four structural checks and zero violations. Activate C02/T1/RED only; use test-only delegates over existing internal checked arithmetic, small synthetic signed component/charge residuals, scaled and nonproportional positive witnesses, exact supplied extent and typed remaining/output amounts, zero-divisor and budget refusals, actual 81/105 rosters with eight scoped candidate names absent. Six new and six retained C01 numerical methods expected. No completion, source graph, production API or publication; next freeze independent exact oracles and explicit representation/rank/ambiguity/resource policies. RS757 accepts actual RS756 12/12, four structural rehearsals and no violations. Freeze six synthetic equation rank/kernel certificates, eight conservation residual rows, five extent cases and eighteen expected-only refusal identities with ten source pins. Exact signed components and independent explicit charge; bounded 2..16 species, 1..16 components plus charge, unique identity/provenance, positive primitive normalization, conservative nullity\u003E1 refusal, exact tie-preserving complete-conversion extent. Initial 4096-bit operands/intermediates and 65536 checked operation ceiling, shape before allocation, nonpartial cancellation/refusal; exact counting/checked comparison and architecture remain to select. Five new plus twelve retained tests expected. No production/API/graph/provider/registry/publication change. RED remains active pending measured references and architecture selection."
+      "readiness": "RS758 closes bounded RED from measured RS756 12/12 and RS757 17/17 first-pass evidence; select Scientific-owned immutable equation representation and checked exact kernel, no new dependency. Ready GREEN only; first implement six Scientific types and supplied conservation, then exact rank/balance and extent separately.",
+      "refinement": "RED: inspect reuse of ExactRational, ExactRationalBudget, ExactPhysicalLawArithmetic, AmountOfSubstance, ChemicalDataProvenance and existing source graph; IrMatrix representation and finite approximate BoundedLinearAlgebra64 are not exact nullspace authority. First bounded observations use abstract caller-declared species and component/charge rows: columns (2,0),(0,2),(2,1) with coefficients (2,1,2), changed coefficients and separate charge counterexample; scaling/nonuniqueness and multiple-independent-solution witness; exact limiting extent min((3/2)/2,1/1)=3/4 and explicit conserved output; zero divisor and 4096-bit operand/intermediate refusal; compiled Core 81/Scientific 105 roster and selected candidate names. Retain six independent C01 numerical methods; six new RED observations expected, no production change. Later freeze independent equation/conservation and limiting reagent oracles, explicit representation, rank/nullity, positivity, primitive normalization, ambiguity, budget, cancellation and refusal policy before selecting architecture. No experimental procedure, reaction prediction, formula parser, database, new graph edge, registry or publication admission. M13/M15 blocked. RS756 reconciles actual RS755 first-pass closure and readiness, four structural checks and zero violations. Activate C02/T1/RED only; use test-only delegates over existing internal checked arithmetic, small synthetic signed component/charge residuals, scaled and nonproportional positive witnesses, exact supplied extent and typed remaining/output amounts, zero-divisor and budget refusals, actual 81/105 rosters with eight scoped candidate names absent. Six new and six retained C01 numerical methods expected. No completion, source graph, production API or publication; next freeze independent exact oracles and explicit representation/rank/ambiguity/resource policies. RS757 accepts actual RS756 12/12, four structural rehearsals and no violations. Freeze six synthetic equation rank/kernel certificates, eight conservation residual rows, five extent cases and eighteen expected-only refusal identities with ten source pins. Exact signed components and independent explicit charge; bounded 2..16 species, 1..16 components plus charge, unique identity/provenance, positive primitive normalization, conservative nullity\u003E1 refusal, exact tie-preserving complete-conversion extent. Initial 4096-bit operands/intermediates and 65536 checked operation ceiling, shape before allocation, nonpartial cancellation/refusal; exact counting/checked comparison and architecture remain to select. Five new plus twelve retained tests expected. No production/API/graph/provider/registry/publication change. RED remains active pending measured references and architecture selection. RS758 reconciles actual RS756 12/12 and RS757 17/17 with six rank certificates, eight residual rows, five extent cases, eighteen expected-only refusals, ten source pins and four structural rehearsals each. Close RED, ready GREEN only. Select Scientific-local immutable declaration/admitted equation, six additive public Scientific types (side, species, equation, status, conservation result, facade), checked 4096-bit/65536-operation context with explicit smaller budget option, exact signed residual observation and typed nonpartial statuses. First GREEN qualifies declarations, eight residual rows, charge, scaling, budget/cancellation and live roster compatibility; retain seventeen methods, candidate 111 Scientific, 81/18 unchanged. Later deterministic exact rational elimination, nullity-one positive primitive checked LCM/gcd and final residual verification, then separate verified balance and exact tie-preserving complete-conversion extent. No approximate solver or graph edge, new Core API, registry or publication; M13/M15 blocked."
     },
     {
       "id": "M16-W02-C03",
