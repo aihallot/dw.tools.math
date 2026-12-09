@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-bounded-stoichiometry-oracles",
+  "status": "expected-only-not-admitted",
+  "sourceResultCommit": "33f743e04e1e473fa752f957786c3bac52c03f92",
+  "provenance": "Original synthetic integer conservation and rational extent examples; literal rank minors and kernel witnesses independently authored, no external database or physical reaction.",
+  "policy": {
+    "maximumSpecies": 16,
+    "maximumComponentRows": 16,
+    "chargeRows": 1,
+    "maximumExactBits": 4096,
+    "maximumArithmeticOperations": 65536,
+    "minimumSpecies": 2,
+    "minimumComponentRows": 1,
+    "identity": "ordinal-caller-declared",
+    "columnPolicy": "unique-species-explicit-side-no-overlap",
+    "chargePolicy": "explicit-signed-integer-including-zero",
+    "componentPolicy": "nonnegative-integer-at-least-one-positive-per-species",
+    "rankPolicy": "exact-homogeneous-kernel",
+    "ambiguityPolicy": "nullity-greater-than-one-refuse-without-feasibility-search",
+    "normalizationPolicy": "strictly-positive-primitive-integer-gcd-one",
+    "extentPolicy": "verified-primitive-balance-all-left-amounts-nonnegative-complete-conversion",
+    "tiePolicy": "all-exact-minimizers-in-input-order",
+    "cancellationPolicy": "pre-cancel-before-computation-bounded-checks-nonpartial",
+    "resourcePolicy": "check-shape-before-allocation-and-operands-intermediates-operation-count-before-work",
+    "statusPolicy": "expected-only-nonpartial-refusals"
+  },
+  "sourceInventory": {
+    "coreExported": 81,
+    "scientificExported": 105,
+    "entries": [
+      {
+        "path": "src/projects/dw.quantities/ExactRational.cs",
+        "gitBlobSha": "fc9161f534bef09e8796c6fb1ae49e1a8c3b4b7c"
+      },
+      {
+        "path": "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "gitBlobSha": "85511c239d0b42f3071b91810bb7a68033598e59"
+      },
+      {
+        "path": "src/projects/dw.quantities/AmountOfSubstance.cs",
+        "gitBlobSha": "030e35ec00c01636b1660a6401ca864f91c85e1f"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+        "gitBlobSha": "dbb2f3edab2e6763eeddc13424b72c76fb17a999"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs",
+        "gitBlobSha": "e4fd06ab9ba43469b6102e4e3e3a3dfa334b9829"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "gitBlobSha": "468ee07d8747655bd32e21f93f4cf1ce223a43da"
+      },
+      {
+        "path": "src/projects/dw.tools.math.ir/IrMatrix.cs",
+        "gitBlobSha": "04fd7787abe4f9bd29597c2f7f091cc6370c24a0"
+      },
+      {
+        "path": "src/projects/dw.tools.math.numerics/BoundedLinearAlgebra64.cs",
+        "gitBlobSha": "27b51509757a72bc06cbd413191e6b88d931fe99"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryRedTests.cs",
+        "gitBlobSha": "e851256c17836cc486d9fa2cd7bd55b6d7a91cf9"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentChemicalQuantitiesNumericalTests.cs",
+        "gitBlobSha": "459d47f64cdd0ebcec0db74d0a583269a3ed7544"
+      }
+    ]
+  },
+  "equations": [
+    {
+      "id": "four-column",
+      "species": [
+        {
+          "id": "synthetic.four-column.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.four-column.s2",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.four-column.s3",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.four-column.s4",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "component-3",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "charge": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rank": 3,
+      "nullity": 1,
+      "rankMinor": {
+        "rows": [
+          0,
+          1,
+          2
+        ],
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "determinant": 1
+      },
+      "kernelBasis": [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": "unique-primitive-balance"
+    },
+    {
+      "id": "nonuniform",
+      "species": [
+        {
+          "id": "synthetic.nonuniform.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.nonuniform.s2",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.nonuniform.s3",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "charge": [
+        0,
+        0,
+        0
+      ],
+      "rank": 2,
+      "nullity": 1,
+      "rankMinor": {
+        "rows": [
+          0,
+          1
+        ],
+        "columns": [
+          0,
+          1
+        ],
+        "determinant": 6
+      },
+      "kernelBasis": [
+        [
+          4,
+          3,
+          6
+        ]
+      ],
+      "expected": "unique-primitive-balance"
+    },
+    {
+      "id": "charge-resolves",
+      "species": [
+        {
+          "id": "synthetic.charge-resolves.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.charge-resolves.s2",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.charge-resolves.s3",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.charge-resolves.s4",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "charge": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "rank": 3,
+      "nullity": 1,
+      "rankMinor": {
+        "rows": [
+          0,
+          1,
+          2
+        ],
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "determinant": -1
+      },
+      "kernelBasis": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": "unique-primitive-balance"
+    },
+    {
+      "id": "ambiguous",
+      "species": [
+        {
+          "id": "synthetic.ambiguous.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.ambiguous.s2",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.ambiguous.s3",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.ambiguous.s4",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            0,
+            3,
+            0,
+            1
+          ]
+        }
+      ],
+      "charge": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rank": 2,
+      "nullity": 2,
+      "rankMinor": {
+        "rows": [
+          0,
+          1
+        ],
+        "columns": [
+          0,
+          1
+        ],
+        "determinant": 6
+      },
+      "kernelBasis": [
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3
+        ]
+      ],
+      "expected": "underdetermined"
+    },
+    {
+      "id": "zero-slot",
+      "species": [
+        {
+          "id": "synthetic.zero-slot.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.zero-slot.s2",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.zero-slot.s3",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "charge": [
+        0,
+        0,
+        0
+      ],
+      "rank": 2,
+      "nullity": 1,
+      "rankMinor": {
+        "rows": [
+          0,
+          1
+        ],
+        "columns": [
+          0,
+          2
+        ],
+        "determinant": 1
+      },
+      "kernelBasis": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": "no-strictly-positive-balance"
+    },
+    {
+      "id": "full-rank",
+      "species": [
+        {
+          "id": "synthetic.full-rank.s1",
+          "side": "left",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        },
+        {
+          "id": "synthetic.full-rank.s2",
+          "side": "right",
+          "sourceId": "rs757.synthetic-components",
+          "sourceVersion": "1"
+        }
+      ],
+      "componentRows": [
+        {
+          "id": "component-1",
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "component-2",
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "charge": [
+        0,
+        0
+      ],
+      "rank": 2,
+      "nullity": 0,
+      "rankMinor": {
+        "rows": [
+          0,
+          1
+        ],
+        "columns": [
+          0,
+          1
+        ],
+        "determinant": -1
+      },
+      "kernelBasis": [],
+      "expected": "no-nonzero-balance"
+    }
+  ],
+  "conservation": [
+    {
+      "id": "four-column-balanced",
+      "equation": "four-column",
+      "coefficients": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nonuniform-primitive",
+      "equation": "nonuniform",
+      "coefficients": [
+        4,
+        3,
+        6
+      ],
+      "residuals": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nonuniform-scaled",
+      "equation": "nonuniform",
+      "coefficients": [
+        8,
+        6,
+        12
+      ],
+      "residuals": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nonuniform-changed",
+      "equation": "nonuniform",
+      "coefficients": [
+        4,
+        3,
+        5
+      ],
+      "residuals": [
+        -2,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "charge-balanced",
+      "equation": "charge-resolves",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "residuals": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "charge-only-mismatch",
+      "equation": "charge-resolves",
+      "coefficients": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "residuals": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ambiguous-positive-first",
+      "equation": "ambiguous",
+      "coefficients": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "residuals": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ambiguous-positive-second",
+      "equation": "ambiguous",
+      "coefficients": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "residuals": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "extent": [
+    {
+      "id": "first-limits",
+      "equation": "nonuniform",
+      "amounts": [
+        "5/3",
+        "7/4"
+      ],
+      "ratios": [
+        "5/12",
+        "7/12"
+      ],
+      "extent": "5/12",
+      "limitingInputIndices": [
+        0
+      ],
+      "remaining": [
+        "0",
+        "1/2"
+      ],
+      "produced": [
+        "5/2"
+      ]
+    },
+    {
+      "id": "tie",
+      "equation": "nonuniform",
+      "amounts": [
+        "2",
+        "3/2"
+      ],
+      "ratios": [
+        "1/2",
+        "1/2"
+      ],
+      "extent": "1/2",
+      "limitingInputIndices": [
+        0,
+        1
+      ],
+      "remaining": [
+        "0",
+        "0"
+      ],
+      "produced": [
+        "3"
+      ]
+    },
+    {
+      "id": "zero-available",
+      "equation": "nonuniform",
+      "amounts": [
+        "0",
+        "5/3"
+      ],
+      "ratios": [
+        "0",
+        "5/9"
+      ],
+      "extent": "0",
+      "limitingInputIndices": [
+        0
+      ],
+      "remaining": [
+        "0",
+        "5/3"
+      ],
+      "produced": [
+        "0"
+      ]
+    },
+    {
+      "id": "second-limits",
+      "equation": "nonuniform",
+      "amounts": [
+        "9/2",
+        "1"
+      ],
+      "ratios": [
+        "9/8",
+        "1/3"
+      ],
+      "extent": "1/3",
+      "limitingInputIndices": [
+        1
+      ],
+      "remaining": [
+        "19/6",
+        "0"
+      ],
+      "produced": [
+        "2"
+      ]
+    },
+    {
+      "id": "two-outputs",
+      "equation": "four-column",
+      "amounts": [
+        "3/7",
+        "5/9"
+      ],
+      "ratios": [
+        "3/7",
+        "5/9"
+      ],
+      "extent": "3/7",
+      "limitingInputIndices": [
+        0
+      ],
+      "remaining": [
+        "0",
+        "8/63"
+      ],
+      "produced": [
+        "6/7",
+        "3/7"
+      ]
+    }
+  ],
+  "expectedOnlyRefusals": [
+    {
+      "id": "duplicate-species",
+      "expected": "invalid-declaration",
+      "witness": "same species identity on two columns including across sides"
+    },
+    {
+      "id": "missing-side",
+      "expected": "invalid-declaration",
+      "witness": "all columns declared left"
+    },
+    {
+      "id": "negative-component",
+      "expected": "invalid-declaration",
+      "witness": "one component count -1"
+    },
+    {
+      "id": "missing-charge",
+      "expected": "invalid-declaration",
+      "witness": "charge entry omitted for one species; explicit zero is required"
+    },
+    {
+      "id": "empty-component-column",
+      "expected": "unsupported-model",
+      "witness": "one species has no positive component count"
+    },
+    {
+      "id": "unbound-provenance",
+      "expected": "invalid-declaration",
+      "witness": "missing caller source or source version"
+    },
+    {
+      "id": "shape-over-limit",
+      "expected": "resource-limit",
+      "witness": "17 species or 17 component rows before allocating matrix"
+    },
+    {
+      "id": "oversized-operand",
+      "expected": "resource-limit",
+      "witness": "positive integer 2^4096, 4097 bits, even multiplied by zero"
+    },
+    {
+      "id": "oversized-intermediate",
+      "expected": "resource-limit",
+      "witness": "multiply 2^4095 by 2; 4097-bit product"
+    },
+    {
+      "id": "operation-budget",
+      "expected": "resource-limit",
+      "witness": "checked arithmetic operation counter would exceed admitted limit"
+    },
+    {
+      "id": "cancelled",
+      "expected": "cancelled",
+      "witness": "pre-cancelled valid request; no partial answer"
+    },
+    {
+      "id": "unbalanced-supplied",
+      "expected": "invalid-balance",
+      "witness": "nonuniform [4,3,5], residuals [-2,-1,0]"
+    },
+    {
+      "id": "nonprimitive-supplied",
+      "expected": "invalid-balance",
+      "witness": "nonuniform [8,6,12] is conserved but not primitive for canonical extent"
+    },
+    {
+      "id": "zero-coefficient",
+      "expected": "invalid-balance",
+      "witness": "one supplied magnitude is zero"
+    },
+    {
+      "id": "negative-amount",
+      "expected": "invalid-amount",
+      "witness": "available amount -1"
+    },
+    {
+      "id": "missing-input",
+      "expected": "invalid-amount",
+      "witness": "only one amount supplied for two left species"
+    },
+    {
+      "id": "duplicate-input",
+      "expected": "invalid-amount",
+      "witness": "two available amounts for the same left identity"
+    },
+    {
+      "id": "unknown-input",
+      "expected": "invalid-amount",
+      "witness": "available amount assigned to a right or unknown species"
+    }
+  ]
+}
