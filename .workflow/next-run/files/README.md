@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.430 (RS751): [M16 independent chemical quantity numerical and refusal verification](docs/planning/decisions/m16-chemical-quantities-independent-numerical-verification-rs751.md) accepts RS750 five measured API verification methods and targets fresh exact and finite numerical witnesses plus all 22 frozen refusal contracts. Reference reconciliation, Discovery and diagnostic package qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.431 (RS752): [M16 independent chemical reference and Discovery verification](docs/planning/decisions/m16-chemical-quantities-reference-and-discovery-verification-rs752.md) accepts RS751 six measured numerical/refusal tests and independently reconciles eight kinds, 37 positive and 22 refusal identities with retained receipts and read-only Discovery. Diagnostic package qualification remains open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
