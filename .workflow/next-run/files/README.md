@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.441 (RS762): [M16 actual stoichiometry binary compiler contracts](docs/planning/decisions/m16-stoichiometry-compiler-contracts-green-rs762.md) reconciles actual RS761 62/62 and stages eight positive runtime groups plus 33 diagnostic-specific negative compilations against the two actual source-built DLLs. GREEN stays active pending measured compiler and API/reference disposition; M13 and M15 stay blocked.
+Current roadmap revision 0.1.442 (RS763): [M16 bounded stoichiometry GREEN closure and independent VERIFY readiness](docs/planning/decisions/m16-stoichiometry-green-closure-and-verification-readiness-rs763.md) reconciles actual RS761 62/62 and RS762 eight positive/33 negative compiler cases, nine Documented-only types and three documentary calculations plus admission, with scoped reference/refusal attribution. Close GREEN and ready VERIFY only; no registry or publication. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
