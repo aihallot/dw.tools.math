@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-bounded-electrochemistry-reference-oracles",
+  "status": "expected-only-not-admitted",
+  "sourceResultCommit": "f0be53f5113bb5f592378b6b1d9c0ae085216893",
+  "referenceMethod": "Exact reduced rational literals from the pinned SI F and R values; independent range-reduced atanh logarithm series with 90-decimal-place fixed-point arithmetic and odd terms through 599, rounded to binary64 literals. Local reference checks independently use decimal range reduction and the atanh series; managed backend comparisons observe existing substrate only.",
+  "constants": {
+    "faraday": "120606665154137523/1250000000000",
+    "molarGas": "207861565453831/25000000000000",
+    "sourceId": "si-2018-resolution-1",
+    "faradayFactors": [
+      "si.avogadro",
+      "si.elementary-charge"
+    ],
+    "gasFactors": [
+      "si.avogadro",
+      "si.boltzmann"
+    ]
+  },
+  "policy": {
+    "faraday": {
+      "numericModel": "exact-rational",
+      "formula": "q=F*z*a; a=q/(F*z)",
+      "amountMeaning": "nonnegative amount of explicitly specified caller entity; z electrons transferred per entity under caller declaration; not an implicit reaction extent",
+      "chargeMeaning": "nonnegative transferred charge magnitude; signed direction is not inferred; negative magnitude inverse refused",
+      "electronCount": "strictly positive integer",
+      "provenance": "explicit ordinal caller entity/source/version; no identity authentication"
+    },
+    "nernst": {
+      "numericModel": "finite-binary64-approximate",
+      "formula": "E=E0-(R*T/(z*F))*ln(Q)",
+      "temperature": "strictly positive absolute kelvin point, not interval",
+      "electronCount": "strictly positive integer for declared oriented equation",
+      "quotient": "positive supplied dimensionless reaction quotient; no implicit activities or concentration model",
+      "reference": "signed caller-supplied reference potential for same declared orientation and temperature convention",
+      "identity": "reference and quotient provenance must share ordinal orientation identity; source identities may differ",
+      "convention": "explicit stable ASCII token; explicit equilibrium model declaration",
+      "minimumQuotient": "1/100000000000000",
+      "maximumQuotient": "10",
+      "absoluteToleranceVolts": 1e-12,
+      "absoluteToleranceLogarithm": 1e-12,
+      "nearUnityRequireCorrectionSign": true,
+      "providerId": "dw-math-managed-bcl-special-1",
+      "providerRuleId": "dw-math-bounded-special-functions-real-complex-1",
+      "errorBoundGuaranteed": false
+    },
+    "exactBits": 4096,
+    "finiteConversionBits": 53,
+    "conversionPolicy": "check all normalized exact operands before arithmetic; finite path requires primitive rational components and integer electron count within 53 bits, then checked exact prefactor formation and independent reduced prefactor conversion check; pinned SI constants are exact internal coefficients, not primitive finite inputs; integer casts exact, divisions/logarithm/final arithmetic approximate",
+    "refusalPolicy": "expected-only; preserve nominal constructor/typed admission separately from future model refusal; checked resource refusal before zero shortcuts; finite pre-cancel and cooperative checks before nonpartial output",
+    "scope": "initial conservative numerical qualification envelope only; no universal physical range, electrolysis yield, reaction selection, feasibility, kinetics, empirical source authentication or procedure; exact API signatures and status mapping to be selected before GREEN"
+  },
+  "sourceInventory": {
+    "coreExported": 81,
+    "standardExported": 18,
+    "scientificExported": 114,
+    "entries": [
+      {
+        "path": "src/projects/dw.quantities/ExactRational.cs",
+        "gitBlobSha": "fc9161f534bef09e8796c6fb1ae49e1a8c3b4b7c"
+      },
+      {
+        "path": "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "gitBlobSha": "85511c239d0b42f3071b91810bb7a68033598e59"
+      },
+      {
+        "path": "src/projects/dw.quantities/Quantity.cs",
+        "gitBlobSha": "d5c1db65ac480e2ba278db6473fe1d980f3e7257"
+      },
+      {
+        "path": "src/projects/dw.quantities/DimensionVector.cs",
+        "gitBlobSha": "4bc57f20ec00e8c0850045c0d167ba5bcb6f0a44"
+      },
+      {
+        "path": "src/projects/dw.quantities/AbsoluteTemperature.cs",
+        "gitBlobSha": "b74364d92f49c64cd847369c5ec248b1e18d0240"
+      },
+      {
+        "path": "src/projects/dw.quantities/TemperatureInterval.cs",
+        "gitBlobSha": "02c2b34a576a06a44fb16ed65ca5c1a3077cead5"
+      },
+      {
+        "path": "src/projects/dw.quantities/ElectricCharge.cs",
+        "gitBlobSha": "291d9d89b438aef7222c6c05eca74b8af815620c"
+      },
+      {
+        "path": "src/projects/dw.quantities/Voltage.cs",
+        "gitBlobSha": "8ab6dde9da9968708e8272c1e42cdc057b513247"
+      },
+      {
+        "path": "src/projects/dw.quantities/AmountOfSubstance.cs",
+        "gitBlobSha": "030e35ec00c01636b1660a6401ca864f91c85e1f"
+      },
+      {
+        "path": "src/projects/dw.quantities/DimensionlessScalar.cs",
+        "gitBlobSha": "bd7c61df9607a7624c2d0d001d548b1587ec47e0"
+      },
+      {
+        "path": "src/projects/dw.quantities.standard/ElectrochemicalUnitProfile.cs",
+        "gitBlobSha": "396f5fec6730f0d35e1e8482b9056aa7bbdf8c5e"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/PhysicalConstantCatalog.cs",
+        "gitBlobSha": "fe3b5dcdadc00bb1cce6a396b204532e3850e159"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+        "gitBlobSha": "dbb2f3edab2e6763eeddc13424b72c76fb17a999"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+        "gitBlobSha": "639bac31ec338b210f612acf9ec9931b4a8c1e90"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+        "gitBlobSha": "d6abbdb8bcb8f6f0feb27bd0bc8befbf21ffdea7"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/FinitePh64.cs",
+        "gitBlobSha": "ec302f1a5033226bc9cd8e14e32d006178915d1a"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs",
+        "gitBlobSha": "e4fd06ab9ba43469b6102e4e3e3a3dfa334b9829"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/QuantityWithStandardUncertainty.cs",
+        "gitBlobSha": "875fc369b044d029021cc558b29394b276a6b9b8"
+      },
+      {
+        "path": "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "gitBlobSha": "468ee07d8747655bd32e21f93f4cf1ce223a43da"
+      },
+      {
+        "path": "docs/planning/evidence/m16-metrology-reference-oracles-rs676.json",
+        "gitBlobSha": "6f048dca3f2a66819dff392baea7666a047f4f3a"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16ElectrochemistryRedTests.cs",
+        "gitBlobSha": "3de50eccd1480ee3ae4d69b8119e1f02d58574a3"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentStoichiometryNumericalTests.cs",
+        "gitBlobSha": "9ccd427904bbd62390484079fcb3797877f14853"
+      },
+      {
+        "path": "tests/projects/dw.quantities.tests/ElectrochemicalUnitProfileTests.cs",
+        "gitBlobSha": "4af8c60193754f52e10efbce26306f4ac9c18af7"
+      },
+      {
+        "path": "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+        "gitBlobSha": "f47cdb8d00fe82c8751b7b5040c6317495b5f1e4"
+      }
+    ]
+  },
+  "faradayRows": [
+    {
+      "id": "zero",
+      "amountMoles": "0",
+      "electronCount": 1,
+      "chargeCoulombs": "0",
+      "entityId": "synthetic.zero",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    },
+    {
+      "id": "unit-electron",
+      "amountMoles": "1",
+      "electronCount": 1,
+      "chargeCoulombs": "120606665154137523/1250000000000",
+      "entityId": "synthetic.unit-electron",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    },
+    {
+      "id": "fractional-two-electron",
+      "amountMoles": "3/4",
+      "electronCount": 2,
+      "chargeCoulombs": "361819995462412569/2500000000000",
+      "entityId": "synthetic.fractional-two-electron",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    },
+    {
+      "id": "nondecimal-three-electron",
+      "amountMoles": "7/13",
+      "electronCount": 3,
+      "chargeCoulombs": "2532739968236887983/16250000000000",
+      "entityId": "synthetic.nondecimal-three-electron",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    },
+    {
+      "id": "four-electron",
+      "amountMoles": "5/2",
+      "electronCount": 4,
+      "chargeCoulombs": "120606665154137523/125000000000",
+      "entityId": "synthetic.four-electron",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    },
+    {
+      "id": "small-amount",
+      "amountMoles": "1/1000000",
+      "electronCount": 2,
+      "chargeCoulombs": "120606665154137523/625000000000000000",
+      "entityId": "synthetic.small-amount",
+      "sourceId": "rs771.synthetic",
+      "sourceVersion": "1"
+    }
+  ],
+  "nernstRows": [
+    {
+      "id": "unity",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "1",
+      "referenceVolts": "1/4",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": 0,
+      "potentialVolts": 0.25,
+      "orientationId": "synthetic.unity",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "above-unity",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "2",
+      "referenceVolts": "1/4",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": 0.6931471805599453,
+      "potentialVolts": 0.24104037961809796,
+      "orientationId": "synthetic.forward",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "below-unity",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "1/2",
+      "referenceVolts": "1/4",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": -0.6931471805599453,
+      "potentialVolts": 0.25895962038190207,
+      "orientationId": "synthetic.below-unity",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "reverse-orientation",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "1/2",
+      "referenceVolts": "-1/4",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": -0.6931471805599453,
+      "potentialVolts": -0.24104037961809796,
+      "orientationId": "synthetic.reverse",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "standard-temperature",
+      "temperatureKelvin": "5963/20",
+      "electronCount": 1,
+      "quotient": "10",
+      "referenceVolts": "0",
+      "prefactorVolts": "8232809987/320435326800",
+      "logarithm": 2.302585092994046,
+      "potentialVolts": -0.05915934968478233,
+      "orientationId": "synthetic.standard-temperature",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "lower-envelope",
+      "temperatureKelvin": "5963/20",
+      "electronCount": 2,
+      "quotient": "1/100000000000000",
+      "referenceVolts": "-1/10",
+      "prefactorVolts": "8232809987/640870653600",
+      "logarithm": -32.23619130191664,
+      "potentialVolts": 0.31411544779347633,
+      "orientationId": "synthetic.lower-envelope",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "nondecimal",
+      "temperatureKelvin": "310",
+      "electronCount": 3,
+      "quotient": "7/13",
+      "referenceVolts": "2/5",
+      "prefactorVolts": "42800119/4806529902",
+      "logarithm": -0.6190392084062235,
+      "potentialVolts": 0.40551228273321005,
+      "orientationId": "synthetic.nondecimal",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "near-unity-below",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "9999999999/10000000000",
+      "referenceVolts": "0",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": -1.0000000000500001e-10,
+      "potentialVolts": 1.2925999893864068e-12,
+      "orientationId": "synthetic.near-unity-below",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "near-unity-above",
+      "temperatureKelvin": "300",
+      "electronCount": 2,
+      "quotient": "10000000001/10000000000",
+      "referenceVolts": "0",
+      "prefactorVolts": "6903245/534058878",
+      "logarithm": 9.9999999995e-11,
+      "potentialVolts": -1.2925999892571467e-12,
+      "orientationId": "synthetic.near-unity-above",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    },
+    {
+      "id": "zero-reference-unity",
+      "temperatureKelvin": "5963/20",
+      "electronCount": 1,
+      "quotient": "1",
+      "referenceVolts": "0",
+      "prefactorVolts": "8232809987/320435326800",
+      "logarithm": 0,
+      "potentialVolts": 0,
+      "orientationId": "synthetic.zero-reference-unity",
+      "referenceSourceId": "rs771.synthetic.reference",
+      "quotientSourceId": "rs771.synthetic.quotient",
+      "sourceVersion": "1",
+      "conventionId": "supplied-dimensionless-quotient",
+      "equilibriumModel": true
+    }
+  ],
+  "conversionWitnesses": {
+    "primitiveAt53": "9007199254740991/9007199254740990",
+    "primitiveAbove53": "9007199254740992/9007199254740991",
+    "derivedTemperature": "1/9007199254740991",
+    "derivedElectronCount": 1,
+    "derivedPrefactor": "1380649/144311241837282295022042940",
+    "derivedDenominatorBits": 87,
+    "belowEnvelope": "1/100000000000001",
+    "aboveEnvelope": "10000001/1000000"
+  },
+  "expectedOnlyRefusals": [
+    {
+      "id": "faraday-negative-amount",
+      "model": "faraday",
+      "expected": "nominal-admission",
+      "witness": "amount -1 mol; nonnegative AmountOfSubstance constructor"
+    },
+    {
+      "id": "faraday-negative-charge",
+      "model": "faraday",
+      "expected": "invalid-input",
+      "witness": "signed charge -1 C supplied to a magnitude inverse"
+    },
+    {
+      "id": "faraday-zero-count",
+      "model": "faraday",
+      "expected": "invalid-input",
+      "witness": "integer electron count 0"
+    },
+    {
+      "id": "faraday-negative-count",
+      "model": "faraday",
+      "expected": "invalid-input",
+      "witness": "integer electron count -1"
+    },
+    {
+      "id": "faraday-fractional-count",
+      "model": "faraday",
+      "expected": "typed-admission",
+      "witness": "fractional count 3/2 is not an integer electron count"
+    },
+    {
+      "id": "faraday-unbound-entity",
+      "model": "faraday",
+      "expected": "invalid-declaration",
+      "witness": "missing caller entity or source/version provenance"
+    },
+    {
+      "id": "faraday-oversized-operand",
+      "model": "faraday",
+      "expected": "resource-limit",
+      "witness": "positive electron count 2^4096 with zero amount must not bypass admission"
+    },
+    {
+      "id": "faraday-oversized-product",
+      "model": "faraday",
+      "expected": "resource-limit",
+      "witness": "amount 2^4095 mol multiplied by F exceeds checked intermediate budget"
+    },
+    {
+      "id": "nernst-zero-temperature",
+      "model": "nernst",
+      "expected": "invalid-input",
+      "witness": "0 K absolute temperature, representable but model inadmissible"
+    },
+    {
+      "id": "nernst-negative-temperature",
+      "model": "nernst",
+      "expected": "nominal-admission",
+      "witness": "absolute temperature -1 K"
+    },
+    {
+      "id": "nernst-interval-temperature",
+      "model": "nernst",
+      "expected": "typed-admission",
+      "witness": "temperature interval 300 K is not an absolute point"
+    },
+    {
+      "id": "nernst-zero-count",
+      "model": "nernst",
+      "expected": "invalid-input",
+      "witness": "integer electron count 0"
+    },
+    {
+      "id": "nernst-negative-count",
+      "model": "nernst",
+      "expected": "invalid-input",
+      "witness": "integer electron count -1"
+    },
+    {
+      "id": "nernst-fractional-count",
+      "model": "nernst",
+      "expected": "typed-admission",
+      "witness": "fractional count 3/2 is not an integer electron count"
+    },
+    {
+      "id": "nernst-zero-quotient",
+      "model": "nernst",
+      "expected": "invalid-input",
+      "witness": "dimensionless quotient 0"
+    },
+    {
+      "id": "nernst-negative-quotient",
+      "model": "nernst",
+      "expected": "invalid-input",
+      "witness": "dimensionless quotient -1"
+    },
+    {
+      "id": "nernst-below-envelope",
+      "model": "nernst",
+      "expected": "outside-qualified-range",
+      "witness": "quotient 1/100000000000001"
+    },
+    {
+      "id": "nernst-above-envelope",
+      "model": "nernst",
+      "expected": "outside-qualified-range",
+      "witness": "quotient 10000001/1000000"
+    },
+    {
+      "id": "nernst-missing-provenance",
+      "model": "nernst",
+      "expected": "invalid-declaration",
+      "witness": "null reference or quotient provenance; absent source/version refused at provenance construction"
+    },
+    {
+      "id": "nernst-orientation-mismatch",
+      "model": "nernst",
+      "expected": "invalid-declaration",
+      "witness": "reference and quotient provenance declare different ordinal orientation identities"
+    },
+    {
+      "id": "nernst-missing-convention",
+      "model": "nernst",
+      "expected": "invalid-declaration",
+      "witness": "empty or invalid convention token"
+    },
+    {
+      "id": "nernst-model-not-declared",
+      "model": "nernst",
+      "expected": "unsupported-model",
+      "witness": "equilibrium model flag false"
+    },
+    {
+      "id": "nernst-oversized-operand",
+      "model": "nernst",
+      "expected": "resource-limit",
+      "witness": "quotient numerator 2^4096, even if a separate input would yield a zero correction"
+    },
+    {
+      "id": "nernst-primitive-conversion",
+      "model": "nernst",
+      "expected": "conversion-refused",
+      "witness": "positive quotient 9007199254740992/9007199254740991 exceeds 53 numerator bits while inside envelope"
+    },
+    {
+      "id": "nernst-derived-conversion",
+      "model": "nernst",
+      "expected": "conversion-refused",
+      "witness": "T=1/9007199254740991 K, n=1, Q=2, E0=0; derived reduced prefactor denominator 87 bits despite 53-bit primitive admission"
+    },
+    {
+      "id": "nernst-cancelled",
+      "model": "nernst",
+      "expected": "cancelled",
+      "witness": "valid request with a pre-cancelled token"
+    }
+  ]
+}
