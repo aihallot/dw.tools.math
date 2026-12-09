@@ -59,12 +59,12 @@ public sealed class M16IndependentStoichiometryApiTests
         Assert.AreEqual(3, facade.GetMethods(DeclaredPublic).Length);
         Assert.IsTrue(facade.GetMethods(DeclaredPublic).All(m => m.IsStatic && !m.IsGenericMethod));
         var assembly = facade.Assembly;
-        Assert.AreEqual(116, assembly.GetExportedTypes().Length);
+        Assert.AreEqual(120, assembly.GetExportedTypes().Length);
         Assert.AreEqual(81, typeof(AmountOfSubstance).Assembly.GetExportedTypes().Length);
         Assert.IsTrue(ExpectedTypes.All(t => assembly.GetExportedTypes().Contains(t)));
         var context = assembly.GetType("Dw.Tools.Math.Scientific.StoichiometryArithmeticContext", throwOnError: true)!;
         Assert.IsFalse(context.IsVisible);
-        Console.WriteLine("MATH-RS764-ENUMS-FACADE|enums=2|facadeMethods=3|coreRoster=81|scientificRoster=116|PASS");
+        Console.WriteLine("MATH-RS764-ENUMS-FACADE|enums=2|facadeMethods=3|coreRoster=81|scientificRoster=120|PASS");
     }
 
     [TestMethod]

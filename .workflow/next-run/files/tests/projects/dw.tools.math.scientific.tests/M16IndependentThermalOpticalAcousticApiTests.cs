@@ -100,11 +100,11 @@ public sealed class M16IndependentThermalOpticalAcousticApiTests
                 Enum.GetValues(status).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray());
         }
         var scientific = Results[0].Assembly;
-        Assert.AreEqual(116, scientific.GetExportedTypes().Length);
+        Assert.AreEqual(120, scientific.GetExportedTypes().Length);
         var helper = scientific.GetType("Dw.Tools.Math.Scientific.ExactPhysicalLawArithmetic", throwOnError: true)!;
         Assert.IsFalse(helper.IsVisible);
         Assert.IsFalse(scientific.GetExportedTypes().Contains(helper));
-        Console.WriteLine("MATH-RS735-SCIENTIFIC-SHAPES|facades=8|namedMethods=28|results=2|statuses=2|scientificRoster=116|PASS");
+        Console.WriteLine("MATH-RS735-SCIENTIFIC-SHAPES|facades=8|namedMethods=28|results=2|statuses=2|scientificRoster=120|PASS");
     }
 
     [TestMethod]

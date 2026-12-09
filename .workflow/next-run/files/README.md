@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.452 (RS773): [M16 exact Faraday GREEN increment](docs/planning/decisions/m16-exact-faraday-green-rs773.md) implements the bounded typed exact charge magnitude and inverse, with independent reference replay and live roster reconciliation. GREEN remains active; finite Nernst, compiler, disposition and independent verification remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.453 (RS774): [M16 bounded finite Nernst GREEN increment](docs/planning/decisions/m16-finite-nernst-green-rs774.md) implements the declared supplied-quotient approximate potential, with independent references, typed nonpartial refusals and live roster reconciliation. GREEN remains active; actual compiler contracts, API disposition and independent verification remain open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
