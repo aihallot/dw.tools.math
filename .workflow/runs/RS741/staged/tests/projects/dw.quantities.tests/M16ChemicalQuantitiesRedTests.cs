@@ -16,8 +16,12 @@ public sealed class M16ChemicalQuantitiesRedTests
     [TestMethod]
     public void ObserveExistingOptInMolarProfileAndExactLitreScale()
     {
-        Assert.AreEqual("math.si-electrochemical", ElectrochemicalUnitProfile.ProfileId);
-        Assert.AreEqual("2026-11-electrochemical-exact-v1", ElectrochemicalUnitProfile.ProfileVersion);
+        Assert.AreEqual("math.si-electrochemical",
+            typeof(ElectrochemicalUnitProfile)
+                .GetField(nameof(ElectrochemicalUnitProfile.ProfileId))?.GetRawConstantValue());
+        Assert.AreEqual("2026-11-electrochemical-exact-v1",
+            typeof(ElectrochemicalUnitProfile)
+                .GetField(nameof(ElectrochemicalUnitProfile.ProfileVersion))?.GetRawConstantValue());
         Assert.IsTrue(ElectrochemicalUnitProfile.TryGetById("si.mole", out var mole));
         Assert.IsNotNull(mole);
         Assert.IsTrue(ElectrochemicalUnitProfile.TryGetById("si.mole-per-cubic-metre", out var concentration));
