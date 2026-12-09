@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.435 (RS756): [M16 bounded stoichiometry RED substrate observations](docs/planning/decisions/m16-stoichiometry-substrate-red-observation-rs756.md) activates C02 RED after qualified C01 closure. Six new exact substrate/compiled roster observations and six retained C01 numerical methods are staged; no new solver or publication is admitted. RED remains in progress; M13 and M15 stay blocked.
+Current roadmap revision 0.1.436 (RS757): [M16 independent stoichiometry RED references and bounded policy](docs/planning/decisions/m16-stoichiometry-reference-and-policy-red-rs757.md) reconciles RS756's 12/12 first-pass substrate observations and freezes six exact rank/kernel certificates, eight residual rows, five extent rows and eighteen expected-only refusal identities. Five new and twelve retained methods are staged. RED remains active; no production solver or publication. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
