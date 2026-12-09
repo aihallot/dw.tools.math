@@ -115,15 +115,12 @@ public sealed class M16ChemicalQuantitiesRedTests
         Assert.AreEqual("dw.quantities", core.GetName().Name);
         Assert.AreEqual("dw.quantities.standard", standard.GetName().Name);
         var exported = core.GetExportedTypes();
-        Assert.AreEqual(80, exported.Length);
+        Assert.AreEqual(81, exported.Length);
         Assert.AreEqual(18, standard.GetExportedTypes().Length);
-        foreach (var type in new[] { typeof(Quantity), typeof(DimensionVector), typeof(ExactRational), typeof(Mass), typeof(Volume), typeof(AmountOfSubstance), typeof(MolarMass), typeof(AmountConcentration) })
+        foreach (var type in new[] { typeof(Quantity), typeof(DimensionVector), typeof(ExactRational), typeof(Mass), typeof(Volume), typeof(AmountOfSubstance), typeof(MolarMass), typeof(AmountConcentration), typeof(HydrogenIonActivity) })
             Assert.IsTrue(exported.Contains(type), type.Name);
-        var names = exported.Select(x => x.FullName).ToHashSet(StringComparer.Ordinal);
-        // RS745 admits amount concentration; hydrogen-ion activity remains outside this assembly.
-        foreach (var candidate in new[] { "HydrogenIonActivity" })
-            Assert.IsFalse(names.Contains("dw.quantities." + candidate), candidate);
-        Console.WriteLine("MATH-RS741-CORE-ROSTER|core=80|standard=18|addedMolar=2|addedSolution=1|selectedMissingNominalNames=1|scope=dw.quantities|PASS");
+        // All four selected chemical nominal kinds are now checked above; pH remains approximate, not a Core nominal kind.
+        Console.WriteLine("MATH-RS741-CORE-ROSTER|core=81|standard=18|addedMolar=2|addedSolution=1|addedActivity=1|selectedMissingNominalNames=0|scope=dw.quantities|PASS");
     }
 
     private static ExactRational R(int n, int d = 1) => new(n, d);

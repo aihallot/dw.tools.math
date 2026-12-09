@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.425 (RS746): [M16 bounded finite pH numerical contract](docs/planning/decisions/m16-finite-ph-numerical-contract-rs746.md) accepts RS745 measured 60 Core and 35 Scientific cases and freezes the direct activity and ideal dilute concentration proxy contracts with independent numerical references. Production pH implementation and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
+Current roadmap revision 0.1.426 (RS747): [M16 bounded finite pH GREEN](docs/planning/decisions/m16-bounded-finite-ph-green-rs747.md) accepts RS746 measured numerical substrate and implements distinct supplied-activity and explicit ideal dilute concentration proxy paths, immutable nonpartial outcomes and explicit numerical boundaries. Compiler/disposition and independent qualification remain open. No publication or capability enrollment. M13 and M15 stay blocked.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
