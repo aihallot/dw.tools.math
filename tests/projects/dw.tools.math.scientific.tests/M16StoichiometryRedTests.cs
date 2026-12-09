@@ -101,7 +101,7 @@ public sealed class M16StoichiometryRedTests
         var core = typeof(AmountOfSubstance).Assembly.GetExportedTypes();
         var scientific = typeof(ExactMolarRelations).Assembly.GetExportedTypes();
         Assert.AreEqual(81, core.Length);
-        Assert.AreEqual(114, scientific.Length);
+        Assert.AreEqual(116, scientific.Length);
         foreach (var type in new[] { typeof(ExactRational), typeof(ExactRationalBudget), typeof(AmountOfSubstance) })
             Assert.IsTrue(core.Contains(type), type.FullName);
         foreach (var type in new[] { typeof(ChemicalDataProvenance), typeof(ExactMolarRelations), typeof(ExactSolutionRelations), typeof(FinitePh64) })
@@ -114,7 +114,7 @@ public sealed class M16StoichiometryRedTests
         foreach (var name in candidates)
             Assert.IsFalse(core.Concat(scientific).Any(t => string.Equals(t.Name, name, StringComparison.Ordinal)), name);
         Assert.IsFalse(Arithmetic.IsPublic);
-        Console.WriteLine("MATH-RS756-ROSTER|core=81|scientific=114|historicalMissing=8|selectedMissing=3|admittedSelected=5|internalArithmetic=true|PASS");
+        Console.WriteLine("MATH-RS756-ROSTER|core=81|scientific=116|historicalMissing=8|selectedMissing=3|admittedSelected=5|internalArithmetic=true|PASS");
     }
 
     private static Func<ExactRational, ExactRational, ExactRational> Operation(string name) =>

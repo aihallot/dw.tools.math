@@ -138,16 +138,19 @@ public sealed class M16ElectrochemistryRedTests
         var core = typeof(AmountOfSubstance).Assembly.GetExportedTypes();
         var scientific = typeof(PhysicalConstantCatalog).Assembly.GetExportedTypes();
         Assert.AreEqual(81, core.Length);
-        Assert.AreEqual(114, scientific.Length);
+        Assert.AreEqual(116, scientific.Length);
         foreach (var type in new[] { typeof(AmountOfSubstance), typeof(ElectricCharge), typeof(Voltage), typeof(AbsoluteTemperature), typeof(TemperatureInterval), typeof(DimensionlessScalar) })
             Assert.IsTrue(core.Contains(type), type.FullName);
         foreach (var type in new[] { typeof(PhysicalConstantCatalog), typeof(BoundedSpecialFunctions64), typeof(FinitePh64), typeof(ExactStoichiometry) })
             Assert.IsTrue(scientific.Contains(type), type.FullName);
-        string[] candidates = ["ExactFaradayRelations", "FiniteNernst64", "FiniteNernstResult64", "ElectronStoichiometry"];
+        // The original four-name RED observation remains pinned at RS770; this is the live roster.
+        foreach (var type in new[] { typeof(ExactFaradayRelations), typeof(ElectronStoichiometry) })
+            Assert.IsTrue(scientific.Contains(type), type.FullName);
+        string[] candidates = ["FiniteNernst64", "FiniteNernstResult64"];
         foreach (var name in candidates)
             Assert.IsFalse(core.Concat(scientific).Any(t => string.Equals(t.Name, name, StringComparison.Ordinal)), name);
         Assert.IsFalse(Arithmetic.IsVisible);
-        Console.WriteLine("MATH-RS770-ROSTER|core=81|scientific=114|scopedMissing=4|internalArithmetic=true|PASS");
+        Console.WriteLine("MATH-RS770-ROSTER|core=81|scientific=116|historicalMissing=4|scopedMissing=2|admittedSelected=2|internalArithmetic=true|PASS");
     }
 
     private static Quantity Faraday() => PhysicalConstantCatalog.GetById("si.faraday-constant").Measurement.Value;
