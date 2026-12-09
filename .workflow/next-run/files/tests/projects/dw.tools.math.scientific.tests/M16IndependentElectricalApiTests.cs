@@ -46,8 +46,8 @@ public sealed class M16IndependentElectricalApiTests
         Property(impedance, "Imaginary", typeof(Reactance));
         Assert.IsNull(impedance.GetMethod("ToQuantity", DeclaredPublic));
         Assert.IsNull(impedance.GetMethod("FromQuantity", DeclaredPublic));
-        Assert.AreEqual(75, typeof(Resistance).Assembly.GetExportedTypes().Length);
-        Console.WriteLine("MATH-RS714-CORE-SHAPES|scalarRecords=13|impedancePair=1|coreRoster=75|PASS");
+        Assert.AreEqual(77, typeof(Resistance).Assembly.GetExportedTypes().Length);
+        Console.WriteLine("MATH-RS714-CORE-SHAPES|scalarRecords=13|impedancePair=1|coreRoster=77|PASS");
     }
 
     [TestMethod]
@@ -80,11 +80,11 @@ public sealed class M16IndependentElectricalApiTests
         CollectionAssert.AreEqual(Enumerable.Range(1, 9).ToArray(),
             Enum.GetValues<FiniteElectricalResponseStatus64>().Select(x => (int)x).ToArray());
         var scientific = response.Assembly;
-        Assert.AreEqual(91, scientific.GetExportedTypes().Length);
+        Assert.AreEqual(92, scientific.GetExportedTypes().Length);
         var helper = scientific.GetType("Dw.Tools.Math.Scientific.ExactPhysicalLawArithmetic", throwOnError: true)!;
         Assert.IsFalse(helper.IsVisible);
         Assert.IsFalse(scientific.GetExportedTypes().Contains(helper));
-        Console.WriteLine("MATH-RS714-SCIENTIFIC-SHAPES|facades=5|namedMethods=52|statusValues=9|scientificRoster=91|PASS");
+        Console.WriteLine("MATH-RS714-SCIENTIFIC-SHAPES|facades=5|namedMethods=52|statusValues=9|scientificRoster=92|PASS");
     }
 
     [TestMethod]
