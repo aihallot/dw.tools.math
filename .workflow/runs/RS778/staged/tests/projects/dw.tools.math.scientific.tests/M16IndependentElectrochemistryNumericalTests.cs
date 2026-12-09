@@ -75,10 +75,10 @@ public sealed class M16IndependentElectrochemistryNumericalTests
             Assert.AreEqual(Value(row, "prefactorVolts"), prefactor, id);
             Assert.IsTrue(Within53(t) && Within53(q) && Within53(e0) && Within53(prefactor), id);
             var log = IndependentLog(ToDecimal(q));
-            var expected = (double)(ToDecimal(e0) - ToDecimal(prefactor) * log);
+            var independentVolts = (double)(ToDecimal(e0) - ToDecimal(prefactor) * log);
             var literal = row.GetProperty("potentialVolts").GetDouble();
             Assert.AreEqual(row.GetProperty("logarithm").GetDouble(), (double)log, 1e-12, id);
-            Assert.AreEqual(literal, expected, 1e-12, id);
+            Assert.AreEqual(literal, independentVolts, 1e-12, id);
             var reference = new ChemicalDataProvenance(Text(row, "orientationId"), Text(row, "referenceSourceId"), Text(row, "sourceVersion"));
             var quotient = new ChemicalDataProvenance(Text(row, "orientationId"), Text(row, "quotientSourceId"), Text(row, "sourceVersion"));
             var actual = FiniteNernst64.Evaluate(new AbsoluteTemperature(t), new ElectronStoichiometry(z), new ReactionQuotient(q),
@@ -94,10 +94,10 @@ public sealed class M16IndependentElectrochemistryNumericalTests
             Assert.AreEqual("supplied-dimensionless-equilibrium-quotient", actual.ModelId, id);
             var volts = actual.PotentialVolts!.Value;
             Assert.IsTrue(double.IsFinite(volts), id);
-            Assert.AreEqual(expected, volts, 1e-12, id);
+            Assert.AreEqual(independentVolts, volts, 1e-12, id);
             Assert.AreEqual(literal, volts, 1e-12, id);
             if (id.StartsWith("near-unity-", StringComparison.Ordinal))
-                Assert.AreEqual(global::System.Math.Sign(expected), global::System.Math.Sign(volts), id);
+                Assert.AreEqual(global::System.Math.Sign(independentVolts), global::System.Math.Sign(volts), id);
             if (q == ExactRational.One)
                 Assert.AreEqual((double)ToDecimal(e0), volts, id);
             potentials.Add(id, volts);
