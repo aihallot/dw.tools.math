@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.459 (RS780): [M16 electrochemistry isolated diagnostic package consumer](docs/planning/decisions/m16-electrochemistry-diagnostic-package-consumer-rs780.md) qualifies two diagnostic archives, exact dependency and package-only replay of references/refusal identities. VERIFY remains active; measured package delivery and independent retained-byte recovery remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.460 (RS781): [M16 electrochemistry independent retained diagnostic package verification](docs/planning/decisions/m16-electrochemistry-retained-package-verification-rs781.md) qualifies exact retained package readback, refusal and same-identity recovery without producer rebuild. VERIFY remains active; measured recovery and final reconciliation remain open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
