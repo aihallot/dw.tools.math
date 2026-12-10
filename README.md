@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.472 (RS799): [M14 bounded temporal RED closure and exact GREEN readiness](docs/planning/decisions/m14-temporal-red-closure-and-exact-green-readiness-rs799.md) closes C02 RED from delivered inventory, arithmetic and compiler evidence; readies GREEN for the first exact elapsed/instant slice only. No temporal implementation yet or provider admission. M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.473 (RS800): [M14 first exact elapsed and instant GREEN slice](docs/planning/decisions/m14-first-exact-elapsed-instant-green-rs800.md) activates GREEN and introduces the provider-neutral temporal project with exact signed elapsed/instant contracts and local locked-restore tests. Remaining C02 slices and provider admission stay open. M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
