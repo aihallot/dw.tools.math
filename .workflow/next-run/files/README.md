@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.461 (RS782): [M16 bounded electrochemistry closure and scientific registry dependency disposition](docs/planning/decisions/m16-electrochemistry-closure-and-scientific-registry-dependency-disposition-rs782.md) closes the qualified C03 VERIFY, task and phase from independent reference, compiler, Discovery and retained-byte evidence. C04 remains planned pending M13/M15 prerequisites; no registry admission or publication.
+Current roadmap revision 0.1.462 (RS783): [M16 scientific registry hold and M14 temporal Question readiness](docs/planning/decisions/m16-scientific-registry-hold-and-m14-temporal-question-readiness-rs783.md) preserves all qualified scientific phases and readies only independent temporal provider/contract Question under the existing dependency plan. M13/M15/M16 terminal gates remain held; no provider, registry or publication admission.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
