@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.468",
+  "plan_version": "0.1.469",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13325,7 +13325,7 @@
       "title": "Instants, duration, local/offset dates and intervals",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M14-W01-C01"
       ],
@@ -13384,7 +13384,12 @@
         "NuGet.config",
         "global.json",
         "docs/engineering/ObserveM14TemporalSourceInventory.cs",
-        "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json"
+        "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json",
+        "docs/planning/decisions/m14-temporal-core-red-observation-rs796.md",
+        "docs/engineering/ObserveM14TemporalValueSurface.cs",
+        "docs/planning/evidence/m14-temporal-core-oracles-rs796.json",
+        ".aura/workflow/reports/RS795/attempt-001.json",
+        ".workflow/runs/RS795/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13397,14 +13402,14 @@
           "title": "Instants, duration, local/offset dates and intervals",
           "behavior": "Implement bounded distinct temporal values and calendar periods with explicit interval boundaries, comparisons, arithmetic, age, leap years, months and weeks.",
           "test_case": "Golden leap, month end, negative duration, exact interval intersection/union/difference, ISO week 53 and overflow examples; no implicit month-as-30-days or local-day-as-24h.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -13424,8 +13429,8 @@
           ]
         }
       ],
-      "readiness": "RS795 readies only C02 phase/task/RED after C01 closure. RS796 first observes the pinned existing source/value/interval surface and freezes independent literal oracles; the exact reusable implementation/project boundary and compiler profile follow from that evidence. No production code, project creation, NodaTime reference or GREEN readiness.",
-      "refinement": "Bounded RED sequence: adapt the existing C# source inventory into docs/engineering/ObserveM14TemporalValueSurface.cs (planned, not yet present), with literal independent corpus docs/planning/evidence/m14-temporal-core-oracles-rs796.json (planned). Pin the delivered RS795 source tree; use tracked src/tests C# and project/lock/config paths, distinguish lexical candidates from actual APIs, inspect interval/period/calendar/time primitives, exact arithmetic and existing physical/financial tests before selecting ownership. First focused command: dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs. Record literal inputs and outputs/refusals for signed rational seconds, explicit common epoch/scale, Gregorian leap and month-end/age, local/offset distinctions, exact half-open intervals and disjoint union/difference, ISO week 53 and finite range/bit budgets; cover all accepted C02 criteria without claiming implementations exist. Later RED refinement identifies actual compiler/API gaps and targeted locked test commands. GREEN, VERIFY, C03 and C04 remain planned; no new public API or production dependency in RED observation."
+      "readiness": "RS796 activates C02 phase/task/RED and prepares pinned lexical source/value/interval inventory and independent literal corpus. Local observation must deliver evidence before exact API/project/compiler gap refinement. GREEN and VERIFY remain planned.",
+      "refinement": "Bounded RED sequence: adapt the existing C# source inventory into docs/engineering/ObserveM14TemporalValueSurface.cs (planned, not yet present), with literal independent corpus docs/planning/evidence/m14-temporal-core-oracles-rs796.json (planned). Pin the delivered RS795 source tree; use tracked src/tests C# and project/lock/config paths, distinguish lexical candidates from actual APIs, inspect interval/period/calendar/time primitives, exact arithmetic and existing physical/financial tests before selecting ownership. First focused command: dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs. Record literal inputs and outputs/refusals for signed rational seconds, explicit common epoch/scale, Gregorian leap and month-end/age, local/offset distinctions, exact half-open intervals and disjoint union/difference, ISO week 53 and finite range/bit budgets; cover all accepted C02 criteria without claiming implementations exist. Later RED refinement identifies actual compiler/API gaps and targeted locked test commands. GREEN, VERIFY, C03 and C04 remain planned; no new public API or production dependency in RED observation. RS796 freezes 44 proposed literal/policy rows and stages the pinned lexical source observation. The oracle is not a product test result; concrete offset/budget limits and exact API ownership remain RED work."
     },
     {
       "id": "M14-W01-C03",
