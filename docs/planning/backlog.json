@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.463",
+  "plan_version": "0.1.464",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13102,7 +13102,10 @@
         "Directory.Build.props",
         "NuGet.config",
         ".aura/workflow/reports/RS783/attempt-001.json",
-        ".workflow/runs/RS783/preparation-proof.json"
+        ".workflow/runs/RS783/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-observation-protocol-rs785.md",
+        ".aura/workflow/reports/RS784/attempt-001.json",
+        ".workflow/runs/RS784/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
@@ -13121,14 +13124,19 @@
               "id": "M14-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md",
+                ".aura/workflow/reports/RS784/attempt-001.json",
+                ".workflow/runs/RS784/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-observation-protocol-rs785.md"
+              ]
             },
             {
               "id": "M14-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13141,8 +13149,8 @@
           ]
         }
       ],
-      "readiness": "RS784 activates M14-W01-C01-T1-A only, pins the actual physical and dated-finance substrate, a documentary NodaTime 3.3.7 comparison candidate, and finite independent observation criteria. No provider, API or dependency is admitted.",
-      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance. RS784 specifies the source inventory, the BCL and NodaTime 3.3.7 comparison candidate, mathematical oracles, and exact evidence/refusal requirements. Observation must use a separately prepared isolated executable corpus and pinned package/runtime/zone authorities; package acquisition, audit, restore, measurements and provider decision have not occurred."
+      "readiness": "RS785 closes the bounded temporal Question from delivered RS784 evidence and readies Observation only. Start with a pinned lexical source/lock inventory and an isolated BCL probe against independent T01\u2013T09 rows; acquire and inspect NodaTime 3.3.7 separately before provider comparison. Decision and all production/publication/registry gates remain held.",
+      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance. RS784 specifies the source inventory, the BCL and NodaTime 3.3.7 comparison candidate, mathematical oracles, and exact evidence/refusal requirements. Observation must use a separately prepared isolated executable corpus and pinned package/runtime/zone authorities; package acquisition, audit, restore, measurements and provider decision have not occurred. RS785 freezes the observation sequence, exact commands to refine, literal row expectations, source/zone evidence and acquisition boundaries. A local BCL result is not provider admission; missing or inconsistent candidate custody remains explicit and blocks a candidate decision."
     },
     {
       "id": "M14-W01-C02",

@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.463 (RS784): [M14 temporal provider and contract Question](docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md) activates only the independent temporal Question, pins the physical and dated-finance source inventory, the candidate comparison and finite observation criteria. M13/M15/M16 terminal gates remain held; no provider, registry or publication admission.
+Current roadmap revision 0.1.464 (RS785): [M14 temporal observation protocol](docs/planning/decisions/m14-temporal-observation-protocol-rs785.md) closes the bounded Question and readies independent source inventory and BCL observation only; the exact candidate remains unadmitted and M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
