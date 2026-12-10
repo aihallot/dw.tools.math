@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS788",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-10T12:06:58.1269419+00:00",
+  "completedAtUtc": "2026-12-10T12:07:23.0001569+00:00",
+  "durationMilliseconds": 24873,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "mutationPaths": [
+    "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+    "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs"
+  ],
+  "changedPaths": [
+    "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+    "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS788/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-241f921f4b4a4894a6dd4b9d260cf280\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 907,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS787/attempt-001.json run=RS787 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS787/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS787/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS787/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS787/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m14-temporal-retained-regressions-rs788.md bytes=1895\r\n[files.replace-from-staged] CHANGED path=tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs bytes=1075\r\n[payload] OK operations=29 changed=2 no-change=0 verified=27 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS788/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS787/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS787 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "9cebafa87ae25beb30d5998c7099e6d4c12f39b164f9a0322fa4fc408dc57495",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS787/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS787/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS787/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS787/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-B state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-C state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+        "Status": 1,
+        "Summary": "bytes=1895",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "6e64d1ecf104f7f75735827403c4728f0a758252cc2d825324209f85c0c8e1a1",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs",
+        "Status": 1,
+        "Summary": "bytes=1075",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "37e93944885bbb5d4b2c0959d160d3aae97fd0e6c536606b99f487461765b187",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs788-pinned-temporal-regression-surface",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 2,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs788-physical-duration-and-nominal",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14TemporalPhysicalDurationTests|FullyQualifiedName~M16KinematicsNominalGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 14008,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=14008\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.quantities.expression -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.expression\\Release\\net11.0\\dw.quantities.expression.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.quantities.standard -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.standard\\Release\\net11.0\\dw.quantities.standard.dll\r\n  dw.quantities.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll\r\n  Passed T09NegativeOneSecondRefusedAndOneThirdSecondPreservedExactly [19 ms]\r\n  Standard Output Messages:\r\n MATH-RS788-T09|negativeOne=refused|oneThird=exact|default=typed-zero|PASS\r\n\r\n\r\n  Passed SixNominalTypesPreserveExactMagnitudeDimensionAndExplicitBridges [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-NOMINAL|types=6|exactRoundTrips=6|PASS\r\n\r\n\r\n  Passed NonnegativeMagnitudesRefuseNegativeValuesAndSignedComponentsRetainSign [1 ms]\r\n  Passed DefaultsAreTypedZerosNotImplicitPhysicalModelAdmission [\u003C 1 ms]\r\n  Passed EqualDimensionsDoNotPermitImplicitOrCrossKindAdmission [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-NOMINAL-REFUSALS|equalDimensionKindsDistinct=true|dimensionKindProvenance=true|PASS\r\n\r\n\r\n  Passed CompiledNominalShapesAreReadOnlyAndHaveNoCoercionOrLawOperators [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-NOMINAL-SHAPES|types=6|readonly=true|noImplicitConversions=true|noLawOperators=true|PASS\r\n\r\n\r\n\r\nTest Run Successful.\r\nTotal tests: 6\r\n     Passed: 6\r\n Total time: 3,8310 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs788-retained-kinematics-and-dated-finance",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16KinematicsGreenTests|FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 9451,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=9451\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.scientific -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific\\Release\\net11.0\\dw.tools.math.scientific.dll\r\n  dw.tools.math.scientific.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll\r\n  Passed DiscountPreservesLegacySuccessRefusalAndCancellation [10 ms]\r\n  Passed SolveIrrPreservesLegacySuccessRefusalAndCancellation [4 ms]\r\n  Passed DiscountDatedPreservesLegacySuccessRefusalAndCancellation [1 ms]\r\n  Passed SolveDatedIrrPreservesLegacySuccessRefusalAndCancellation [1 ms]\r\n  Passed SpeedRelationsMatchAllThreeFrozenRows [28 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-SPEED|tuples=3|allDirections=true|zeroInverseRefused=true|PASS\r\n\r\n\r\n  Passed VelocityRelationsMatchAllThreeFrozenRows [3 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-VELOCITY|tuples=3|signed=true|allDirections=true|zeroInverseRefused=true|PASS\r\n\r\n\r\n  Passed AccelerationRelationsMatchBothFrozenRows [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-ACCELERATION|tuples=2|signedChange=true|allDirections=true|zeroInverseRefused=true|PASS\r\n\r\n\r\n  Passed AllSixFrozenKinematicsRefusalsAreExecutedAgainstTypedContracts [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-FROZEN-REFUSALS|actual=6|typedAdmissionOrLaw=true|PASS\r\n\r\n\r\n  Passed AllDirectLawsRequirePositiveDurationIncludingTypedZero [\u003C 1 ms]\r\n  Passed DurationInversesRefuseZeroOrInconsistentInputsAndRetainSignedExactness [1 ms]\r\n  Passed ExactBudgetRefusesOperandsAndIntermediatesBeforeReturningAValue [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-BUDGET|bits=4096|operandAndIntermediateRefusals=true|zeroDoesNotBypassBudget=true|PASS\r\n\r\n\r\n  Passed CompiledFacadeHasExactlyNineTypedSignaturesAndInternalArithmetic [3 ms]\r\n  Standard Output Messages:\r\n MATH-RS691-KINEMATICS-API|methods=9|helperInternal=true|PASS\r\n\r\n\r\n  Passed Discount365Canonical [1 ms]\r\n  Passed Discount360Canonical [\u003C 1 ms]\r\n  Passed DiscountLeapActual365Fixed [\u003C 1 ms]\r\n  Passed DiscountLeapActual360 [\u003C 1 ms]\r\n  Passed DiscountSame365DaysActual360 [\u003C 1 ms]\r\n  Passed DiscountConventionsAreDifferent [\u003C 1 ms]\r\n  Passed DiscountTwoYears365 [\u003C 1 ms]\r\n  Passed DiscountNegativeAmount [\u003C 1 ms]\r\n  Passed DiscountZeroAmount [\u003C 1 ms]\r\n  Passed DiscountSameDay [\u003C 1 ms]\r\n  Passed DiscountZeroRate [\u003C 1 ms]\r\n  Passed DiscountNegativeRate [\u003C 1 ms]\r\n  Passed DiscountMaximumRate [\u003C 1 ms]\r\n  Passed DiscountMinimumRate [\u003C 1 ms]\r\n  Passed DiscountMaximumCashflow [\u003C 1 ms]\r\n  Passed DiscountFractionalDayCount [\u003C 1 ms]\r\n  Passed DiscountActualDaysAreReturned [\u003C 1 ms]\r\n  Passed DiscountReturnsRuntimeRuleId [\u003C 1 ms]\r\n  Passed DiscountDoesNotCertifyErrorBound [\u003C 1 ms]\r\n  Passed DiscountUnspecifiedDayCountRefused [\u003C 1 ms]\r\n  Passed DiscountUnknownDayCountRefused [\u003C 1 ms]\r\n  Passed DiscountNaNAmountRefused [\u003C 1 ms]\r\n  Passed DiscountInfinityAmountRefused [\u003C 1 ms]\r\n  Passed DiscountNaNRateRefused [\u003C 1 ms]\r\n  Passed DiscountInfiniteRateRefused [\u003C 1 ms]\r\n  Passed DiscountRateBelowLimitRefused [\u003C 1 ms]\r\n  Passed DiscountRateAboveLimitRefused [\u003C 1 ms]\r\n  Passed DiscountOversizedCashflowRefused [\u003C 1 ms]\r\n  Passed DiscountBackwardDatesRefused [\u003C 1 ms]\r\n  Passed DiscountBeyondHundredYearsRefused [\u003C 1 ms]\r\n  Passed DiscountLargePresentValueRefused [\u003C 1 ms]\r\n  Passed DiscountPrecancelled [\u003C 1 ms]\r\n  Passed DiscountPrecancelOverridesPolicy [\u003C 1 ms]\r\n  Passed Irr365Canonical [1 ms]\r\n  Passed Irr360Canonical [\u003C 1 ms]\r\n  Passed IrrReversedSigns [\u003C 1 ms]\r\n  Passed IrrWideBracket [\u003C 1 ms]\r\n  Passed IrrNegativeRate [\u003C 1 ms]\r\n  Passed IrrZeroRate [\u003C 1 ms]\r\n  Passed IrrZeroRateAtLowerBound [\u003C 1 ms]\r\n  Passed IrrUpperBoundFour [\u003C 1 ms]\r\n  Passed IrrZeroMiddleCashflow [\u003C 1 ms]\r\n  Passed IrrLeadingZeroAccepted [\u003C 1 ms]\r\n  Passed IrrTrailingZeroAccepted [\u003C 1 ms]\r\n  Passed IrrTwoYearSpan [\u003C 1 ms]\r\n  Passed IrrThreePeriods [6 ms]\r\n  Passed IrrThreeCashflows [\u003C 1 ms]\r\n  Passed IrrAct360Vs365OfSameDates [\u003C 1 ms]\r\n  Passed IrrAct360With365Days [\u003C 1 ms]\r\n  Passed IrrLeapYearActualDays [\u003C 1 ms]\r\n  Passed IrrNonUniformDatesExplicitlyAllowed [\u003C 1 ms]\r\n  Passed IrrReturnsActualSpan [\u003C 1 ms]\r\n  Passed IrrRuntimeRuleId [\u003C 1 ms]\r\n  Passed IrrNoErrorTheorem [\u003C 1 ms]\r\n  Passed IrrUnspecifiedDayCount [\u003C 1 ms]\r\n  Passed IrrUnknownDayCount [\u003C 1 ms]\r\n  Passed IrrNullCashflows [\u003C 1 ms]\r\n  Passed IrrEmptyCashflows [\u003C 1 ms]\r\n  Passed IrrOneCashflow [\u003C 1 ms]\r\n  Passed IrrSeventeenCashflows [\u003C 1 ms]\r\n  Passed IrrMissingDates [\u003C 1 ms]\r\n  Passed IrrMismatchedDates [\u003C 1 ms]\r\n  Passed IrrDuplicateDates [\u003C 1 ms]\r\n  Passed IrrDecreasingDates [\u003C 1 ms]\r\n  Passed IrrDatesBeyondCentury [\u003C 1 ms]\r\n  Passed IrrNaNFlow [\u003C 1 ms]\r\n  Passed IrrInfinityFlow [\u003C 1 ms]\r\n  Passed IrrCashflowBudget [\u003C 1 ms]\r\n  Passed IrrNaNLowerRate [\u003C 1 ms]\r\n  Passed IrrInfiniteUpperRate [\u003C 1 ms]\r\n  Passed IrrEqualRateBounds [\u003C 1 ms]\r\n  Passed IrrReversedRateBounds [\u003C 1 ms]\r\n  Passed IrrRateBelowFloor [\u003C 1 ms]\r\n  Passed IrrRateAboveCeiling [\u003C 1 ms]\r\n  Passed IrrAllPositiveNoSignChange [\u003C 1 ms]\r\n  Passed IrrAllNegativeNoSignChange [\u003C 1 ms]\r\n  Passed IrrAllZeroIndeterminate [\u003C 1 ms]\r\n  Passed IrrSingleNonzeroFlowNoSignChange [\u003C 1 ms]\r\n  Passed IrrTwoSignChangesPotentialMultiple [\u003C 1 ms]\r\n  Passed IrrOppositeTwoSignChangesPotentialMultiple [\u003C 1 ms]\r\n  Passed IrrFourFlowsMultipleTransitions [\u003C 1 ms]\r\n  Passed IrrMultiplePatternHasTwoIndependentZeroOracles [\u003C 1 ms]\r\n  Passed IrrRootNotInSuppliedBracket [\u003C 1 ms]\r\n  Passed IrrNegativeRootOutsidePositiveBracket [\u003C 1 ms]\r\n  Passed IrrRootBeyondRateCeiling [\u003C 1 ms]\r\n  Passed IrrRootBelowRateFloor [\u003C 1 ms]\r\n  Passed IrrPrecancelled [\u003C 1 ms]\r\n  Passed IrrPrecancelOverridesInvalidInputs [\u003C 1 ms]\r\n  Passed LegacyT1DiscountUnchanged [\u003C 1 ms]\r\n  Passed LegacyT1IrrUnchanged [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 102\r\n     Passed: 102\r\n Total time: 2,5347 Seconds\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261210T120600Z-e9109ff25cf2c92b",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "2d6ceaa94d462af02bf34d200975303f64037f3f",
+  "invocationStartedAtUtc": "2026-12-10T12:06:00.8954788+00:00",
+  "invocationDurationMilliseconds": 82104,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS788",
+      "title": "Replay retained physical duration, kinematics and dated financial contracts",
+      "projectNodes": [
+        "M14-W01-C01-T1-B"
+      ]
+    },
+    "declared": {
+      "summary": "Replay existing physical Duration, kinematics and dated financial regression contracts and exercise the exact T09 literals.",
+      "value": "Protect nonnegative exact physical seconds and explicit civil-date financial conventions from accidental temporal-provider conflation.",
+      "debtChanges": [
+        "Exact candidate custody, candidate runtime comparison and named-zone evidence remain open; no provider admission.",
+        "M13/M15/M16 gates unchanged."
+      ],
+      "nextAction": "After durable delivery, establish isolated exact NodaTime 3.3.7 archive custody and metadata before candidate runtime observation.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+        "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs"
+      ],
+      "validations": [
+        {
+          "id": "math-rs788-pinned-temporal-regression-surface",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs788-physical-duration-and-nominal",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        },
+        {
+          "id": "math-rs788-retained-kinematics-and-dated-finance",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M14-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M14-W01-C01-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS788",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS788",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "2d6ceaa94d462af02bf34d200975303f64037f3f",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "d4259e1eeb927878a0a7ef85cb71270f667f758245157ed9d73a4bc1c47c60ea"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: preserve physical duration and dated financial temporal boundaries",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
