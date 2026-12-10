@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.471",
+  "plan_version": "0.1.472",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13406,7 +13406,10 @@
         "docs/planning/decisions/m14-temporal-compiled-red-and-first-green-contract-rs798.md",
         "docs/engineering/ObserveM14TemporalCompilerRed.cs",
         ".aura/workflow/reports/RS797/attempt-001.json",
-        ".workflow/runs/RS797/preparation-proof.json"
+        ".workflow/runs/RS797/preparation-proof.json",
+        ".aura/workflow/reports/RS798/attempt-001.json",
+        ".workflow/runs/RS798/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-red-closure-and-exact-green-readiness-rs799.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13428,14 +13431,30 @@
               "id": "M14-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m14-temporal-core-red-observation-rs796.md",
+                ".aura/workflow/reports/RS796/attempt-001.json",
+                ".workflow/runs/RS796/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-core-contract-refinement-rs797.md",
+                ".aura/workflow/reports/RS797/attempt-001.json",
+                ".workflow/runs/RS797/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-compiled-red-and-first-green-contract-rs798.md",
+                ".aura/workflow/reports/RS798/attempt-001.json",
+                ".workflow/runs/RS798/preparation-proof.json",
+                "docs/engineering/ObserveM14TemporalValueSurface.cs",
+                "docs/planning/evidence/m14-temporal-core-oracles-rs796.json",
+                "docs/planning/evidence/m14-temporal-core-limits-rs797.json",
+                "tests/projects/dw.quantities.tests/M14TemporalRationalSubstrateRedTests.cs",
+                "docs/engineering/ObserveM14TemporalCompilerRed.cs",
+                "docs/planning/decisions/m14-temporal-red-closure-and-exact-green-readiness-rs799.md"
+              ]
             },
             {
               "id": "M14-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13448,8 +13467,8 @@
           ]
         }
       ],
-      "readiness": "RS798 stages actual retained-binary positive/negative compiler observation and fixes the proposed first exact elapsed/instant signatures, project/lock/test paths and local validation. RED remains active pending delivered evidence. Civil/offset, calendar and intervals remain accepted later C02 slices; no GREEN readiness or provider admission.",
-      "refinement": "Bounded RED sequence: adapt the existing C# source inventory into docs/engineering/ObserveM14TemporalValueSurface.cs (planned, not yet present), with literal independent corpus docs/planning/evidence/m14-temporal-core-oracles-rs796.json (planned). Pin the delivered RS795 source tree; use tracked src/tests C# and project/lock/config paths, distinguish lexical candidates from actual APIs, inspect interval/period/calendar/time primitives, exact arithmetic and existing physical/financial tests before selecting ownership. First focused command: dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs. Record literal inputs and outputs/refusals for signed rational seconds, explicit common epoch/scale, Gregorian leap and month-end/age, local/offset distinctions, exact half-open intervals and disjoint union/difference, ISO week 53 and finite range/bit budgets; cover all accepted C02 criteria without claiming implementations exist. Later RED refinement identifies actual compiler/API gaps and targeted locked test commands. GREEN, VERIFY, C03 and C04 remain planned; no new public API or production dependency in RED observation. RS796 freezes 44 proposed literal/policy rows and stages the pinned lexical source observation. The oracle is not a product test result; concrete offset/budget limits and exact API ownership remain RED work. RS797 source review selects a proposed isolated dw.tools.math.temporal project referencing only dw.quantities; 2048-bit normalized values/4096-bit operation policy, uniform-seconds scale, Gregorian/ISO civil bounds, explicit offset and calendar policies, finite two-interval result. Supplement independent rows without rewriting RS796. Actual compiled gap and implementation acceptance remain RED work. RS798 binds the first GREEN exact elapsed/instant public signatures, 2048/4096-bit policy, no implicit kind conversion, standalone temporal project and test/lock/solution paths. Actual retained binary compiler observation must distinguish missing namespace from future type safety; close RED only from durable evidence. Preserve all remaining C02 acceptance."
+      "readiness": "RS799 closes bounded C02 RED from delivered RS796\u2013RS798 source, arithmetic and actual compiler evidence. GREEN is ready for the first exact elapsed/instant slice using the RS798 project/API/test/lock contract; subsequent civil/offset, calendar and interval slices remain accepted but not implemented. VERIFY remains planned.",
+      "refinement": "Bounded RED sequence: adapt the existing C# source inventory into docs/engineering/ObserveM14TemporalValueSurface.cs (planned, not yet present), with literal independent corpus docs/planning/evidence/m14-temporal-core-oracles-rs796.json (planned). Pin the delivered RS795 source tree; use tracked src/tests C# and project/lock/config paths, distinguish lexical candidates from actual APIs, inspect interval/period/calendar/time primitives, exact arithmetic and existing physical/financial tests before selecting ownership. First focused command: dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs. Record literal inputs and outputs/refusals for signed rational seconds, explicit common epoch/scale, Gregorian leap and month-end/age, local/offset distinctions, exact half-open intervals and disjoint union/difference, ISO week 53 and finite range/bit budgets; cover all accepted C02 criteria without claiming implementations exist. Later RED refinement identifies actual compiler/API gaps and targeted locked test commands. GREEN, VERIFY, C03 and C04 remain planned; no new public API or production dependency in RED observation. RS796 freezes 44 proposed literal/policy rows and stages the pinned lexical source observation. The oracle is not a product test result; concrete offset/budget limits and exact API ownership remain RED work. RS797 source review selects a proposed isolated dw.tools.math.temporal project referencing only dw.quantities; 2048-bit normalized values/4096-bit operation policy, uniform-seconds scale, Gregorian/ISO civil bounds, explicit offset and calendar policies, finite two-interval result. Supplement independent rows without rewriting RS796. Actual compiled gap and implementation acceptance remain RED work. RS798 binds the first GREEN exact elapsed/instant public signatures, 2048/4096-bit policy, no implicit kind conversion, standalone temporal project and test/lock/solution paths. Actual retained binary compiler observation must distinguish missing namespace from future type safety; close RED only from durable evidence. Preserve all remaining C02 acceptance. RS799 reconciles the delivered RED receipts and closes RED only. Implement signed elapsed and exact instant first in the standalone project per RS798, with locally generated exact locks and focused tests, then actual compiled type safety and remaining C02 slices. No product oracle success is inferred from substrate or missing-namespace observations."
     },
     {
       "id": "M14-W01-C03",
