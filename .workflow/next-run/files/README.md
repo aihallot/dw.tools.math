@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.465 (RS786): [M14 pinned temporal source inventory](docs/planning/decisions/m14-temporal-source-inventory-rs786.md) activates only Observation and measures lexical source/dependency authority locally; BCL oracle and candidate comparison remain pending. M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.466 (RS793): [M14 bounded temporal Observation closure](docs/planning/decisions/m14-temporal-observation-closure-rs793.md) reconciles 108 independent observations and 108 separate retained regression tests and readies Decision only. No temporal provider admission; M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
