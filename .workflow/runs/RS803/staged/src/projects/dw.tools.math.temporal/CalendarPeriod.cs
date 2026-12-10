@@ -33,7 +33,7 @@ public readonly record struct CalendarPeriod
         if (date.Day > lastDay && monthEndPolicy == MonthEndPolicy.Reject)
             throw new ArgumentException("The target month does not contain the source day.", nameof(monthEndPolicy));
 
-        var afterMonths = new CivilDate(year, month, Math.Min(date.Day, lastDay));
+        var afterMonths = new CivilDate(year, month, global::System.Math.Min(date.Day, lastDay));
         // No elapsed-seconds projection, and no cancellation of an invalid intermediate date.
         return afterMonths.AddDays(Days);
     }
