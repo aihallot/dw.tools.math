@@ -119,7 +119,15 @@ string Verify(string cache)
     string folder = Path.Combine(cache, "nodatime", "3.3.7");
     string cached = Path.Combine(folder, packageName);
     Need(Hash(cached) == archiveSha && Hash(Path.Combine(folder, "lib", "net8.0", "NodaTime.dll")) == dllSha, "Cached archive or selected DLL differs");
-    Need(File.ReadAllText(cached + ".sha512").Trim() == contentHash, "Cache content hash mismatch");
+    // NuGet stores two distinct hashes for signed packages: raw archive bytes and unsigned content.
+    using var metadata = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, ".nupkg.metadata")));
+    Need(Value(metadata.RootElement, "contentHash") == contentHash, "Cache metadata content hash mismatch");
+    Need(contentHash == "4Rc3zup1sZqtlcgkWZOsjoVbhm+RkDvxrFDJfIxi7nr32ZgzVW+zCTBr827+KG/4r5owpchUjqx8tO4K2ZtpOw==", "RS789 verified package content hash mismatch");
+    string archiveSha512;
+    using (var stream = File.OpenRead(cached))
+        archiveSha512 = Convert.ToBase64String(SHA512.HashData(stream));
+    Need(File.ReadAllText(cached + ".sha512").Trim() == archiveSha512, "Cache raw archive SHA-512 mismatch");
+    Console.WriteLine($"rawArchiveSha512={archiveSha512}; metadataContentHash={contentHash}; verifiedRS789ContentHash=true");
     Console.WriteLine($"cache={cache}; package={packageKey}; dependencies=0; compile={asset}; runtime={asset}; contentHash={contentHash}; archiveSha256={archiveSha}; dllSha256={dllSha}");
     return contentHash;
 }
