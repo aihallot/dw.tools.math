@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "RS791",
+  "title": "Observe exact NodaTime runtime identity and independent non-zone temporal oracles",
+  "state": "prepared",
+  "commitMessage": "test: observe independent NodaTime runtime temporal boundaries",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Observe the exact loaded NodaTime candidate and 32 independent non-zone temporal oracle rows in a locked isolated consumer.",
+    "value": "Establish candidate semantics, precision/loss and range evidence, plus actual TZDB identity before zone observations.",
+    "debtChanges": [
+      "T06 synthetic/named-zone mapping, clock policy, unsupported time scales and provider decision remain open.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, pin reported TZDB release and qualify independent gap/fold and named-zone observations.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-runtime-oracles-rs791.md",
+    "docs/engineering/ObserveM14NodaTimeCandidate.cs",
+    "docs/engineering/fixtures/M14NodaTimeRuntime.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs791-pinned-temporal-runtime-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "33ffcb1130f39fcf2294028ac99feeac6116e454",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS790/attempt-002.json",
+        ".workflow/runs/RS790/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-nodatime-runtime-oracles-rs791.md",
+        ":(exclude)docs/engineering/ObserveM14NodaTimeCandidate.cs",
+        ":(exclude)docs/engineering/fixtures/M14NodaTimeRuntime.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs791-independent-nodatime-runtime",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
