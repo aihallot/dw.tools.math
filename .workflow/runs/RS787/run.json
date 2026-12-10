@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "RS787",
+  "title": "Freeze independent temporal oracle rows and observe bounded BCL behavior",
+  "state": "prepared",
+  "commitMessage": "test: freeze independent temporal oracles and observe BCL boundaries",
+  "timeoutSeconds": 900,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Observe 30 independent bounded BCL rows, keeping raw leap parsing informational and existing physical/financial regression separate.",
+    "value": "Establish exact observed distinctions between calendar arithmetic, instant equality, signed differences, tick granularity and explicit synthetic zone mapping.",
+    "debtChanges": [
+      "T09 regression replay, candidate archive custody and NodaTime observation remain open; no named-zone or public temporal contract admission.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, reconcile BCL outcomes and replay existing physical Duration, kinematics and dated financial boundary before isolated candidate custody.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-bcl-temporal-observation-rs787.md",
+    "docs/engineering/ObserveM14BclTemporal.cs",
+    "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json"
+  ],
+  "validations": [
+    {
+      "id": "math-rs787-pinned-source-and-observation",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "8d06a0c344cbbcae11ac393ce3b2d534ba435463",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS786/attempt-002.json",
+        ".workflow/runs/RS786/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-bcl-temporal-observation-rs787.md",
+        ":(exclude)docs/engineering/ObserveM14BclTemporal.cs",
+        ":(exclude)docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs787-independent-bcl-oracles",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14BclTemporal.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
