@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.462 (RS783): [M16 scientific registry hold and M14 temporal Question readiness](docs/planning/decisions/m16-scientific-registry-hold-and-m14-temporal-question-readiness-rs783.md) preserves all qualified scientific phases and readies only independent temporal provider/contract Question under the existing dependency plan. M13/M15/M16 terminal gates remain held; no provider, registry or publication admission.
+Current roadmap revision 0.1.463 (RS784): [M14 temporal provider and contract Question](docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md) activates only the independent temporal Question, pins the physical and dated-finance source inventory, the candidate comparison and finite observation criteria. M13/M15/M16 terminal gates remain held; no provider, registry or publication admission.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 

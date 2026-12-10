@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.462",
+  "plan_version": "0.1.463",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -358,7 +358,7 @@
       "version": "1.9.0-preview",
       "title": "Temporal computation, calendars and academic years",
       "outcome": "Deliver provider-neutral explicit temporal semantics, representations, zone-aware calendars and configurable academic/fiscal/business policies.",
-      "status": "ready",
+      "status": "in_progress",
       "gate": "G-M14",
       "required_chunks": [
         "M14-W01-C01",
@@ -981,7 +981,7 @@
       "id": "M14-W01",
       "release": "M14",
       "title": "Temporal foundations and interop",
-      "status": "ready",
+      "status": "in_progress",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -13048,7 +13048,7 @@
       "title": "Temporal provider and contract admission",
       "kind": "spike",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -13088,7 +13088,21 @@
         "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
         "Directory.Packages.props",
         "global.json",
-        "docs/planning/ValidatePlan.cs"
+        "docs/planning/ValidatePlan.cs",
+        "docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md",
+        "src/projects/dw.quantities/NominalQuantityContract.cs",
+        "src/projects/dw.tools.math.scientific/ExactKinematics.cs",
+        "src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.scientific/packages.lock.json",
+        "tests/projects/dw.tools.math.scientific.tests/M16KinematicsGreenTests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "Directory.Build.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS783/attempt-001.json",
+        ".workflow/runs/RS783/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
@@ -13100,14 +13114,14 @@
           "title": "Temporal provider and contract admission",
           "behavior": "Compare existing Time dimension, DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider and Noda Time; qualify candidate provider versions/licenses, ranges and time scales.",
           "test_case": "Produce ADR and finite oracle corpus for instant vs duration vs period vs local/offset/zoned dates, invalid transitions and provider limits; no provider types leaking into public contracts.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -13127,8 +13141,8 @@
           ]
         }
       ],
-      "readiness": "RS783 preserves the M16 registry gate and readies M14-W01-C01/T1/Question only under the accepted RS632 independent-domain plan. Start from the existing nonnegative exact physical Duration and Time dimension; pin temporal meanings, reusable substrate, candidate provider alternatives and independent decision criteria before observation or implementation.",
-      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance."
+      "readiness": "RS784 activates M14-W01-C01-T1-A only, pins the actual physical and dated-finance substrate, a documentary NodaTime 3.3.7 comparison candidate, and finite independent observation criteria. No provider, API or dependency is admitted.",
+      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance. RS784 specifies the source inventory, the BCL and NodaTime 3.3.7 comparison candidate, mathematical oracles, and exact evidence/refusal requirements. Observation must use a separately prepared isolated executable corpus and pinned package/runtime/zone authorities; package acquisition, audit, restore, measurements and provider decision have not occurred."
     },
     {
       "id": "M14-W01-C02",
