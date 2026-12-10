@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "RS805",
+  "title": "Implement the explicit exact physical-duration bridge",
+  "state": "prepared",
+  "commitMessage": "feat: add explicit exact physical duration bridge",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M14-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Introduce named exact conversions between signed elapsed seconds and retained nonnegative physical duration.",
+    "value": "Reuse both existing admission contracts without implicit kind coercion or precision loss; preserve the physical value domain.",
+    "debtChanges": [
+      "Actual compiled civil/calendar/interval and bridge refusals remain open.",
+      "Provider, publication and other milestone gates unchanged."
+    ],
+    "nextAction": "After durable delivery, qualify actual compiled civil, calendar, interval and explicit bridge contracts.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "src/projects/dw.tools.math.temporal/PhysicalDurationBridge.cs",
+    "tests/projects/dw.tools.math.temporal.tests/M14PhysicalDurationBridgeTests.cs",
+    "docs/planning/decisions/m14-physical-duration-bridge-green-rs805.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs805-pinned-retained-temporal-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "fc839fb82195e1159c7e9877a2a733a0e36ccd3f",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS804/attempt-001.json",
+        ".workflow/runs/RS804/preparation-proof.json",
+        ":(exclude)src/projects/dw.tools.math.temporal/PhysicalDurationBridge.cs",
+        ":(exclude)tests/projects/dw.tools.math.temporal.tests/M14PhysicalDurationBridgeTests.cs",
+        ":(exclude)docs/planning/decisions/m14-physical-duration-bridge-green-rs805.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs805-physical-bridge-and-retained-temporal-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14PhysicalDurationBridgeTests|FullyQualifiedName~M14InstantIntervalTests|FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14ExactCivilOffsetTests|FullyQualifiedName~M14ExactElapsedInstantTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "exact"
+      ]
+    },
+    {
+      "id": "math-rs805-retained-duration-and-rational",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14TemporalPhysicalDurationTests|FullyQualifiedName~M14TemporalRationalSubstrateRedTests|FullyQualifiedName~M16KinematicsNominalGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
