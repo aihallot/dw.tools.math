@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "RS789",
+  "title": "Acquire and inspect the exact isolated NodaTime candidate archive",
+  "state": "prepared",
+  "commitMessage": "test: retain exact NodaTime candidate archive and metadata",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Acquire exact NodaTime 3.3.7 from the declared source, inspect metadata and retain signature-verified archive bytes without overwrite.",
+    "value": "Establish exact local archive identity and candidate assets before isolated restore and independent temporal runtime observation.",
+    "debtChanges": [
+      "Actual locked restore, audit, selected assets, runtime/TZDB observation and provider decision remain open.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, use only the retained exact archive for isolated net11 locked restore and audit; verify selected asset and dependency graph before runtime probes.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-candidate-custody-rs789.md",
+    "docs/engineering/AcquireM14NodaTimeCandidate.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs789-pinned-candidate-custody-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "f79bcc7c9619ba41a496883bfa1e54ee328131df",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS788/attempt-001.json",
+        ".workflow/runs/RS788/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-nodatime-candidate-custody-rs789.md",
+        ":(exclude)docs/engineering/AcquireM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs789-exact-nodatime-custody",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/AcquireM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
