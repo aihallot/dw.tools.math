@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.467",
+  "plan_version": "0.1.468",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13048,7 +13048,7 @@
       "title": "Temporal provider and contract admission",
       "kind": "spike",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -13142,7 +13142,10 @@
         "docs/planning/decisions/m14-temporal-observation-closure-rs793.md",
         "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
         ".aura/workflow/reports/RS793/attempt-001.json",
-        ".workflow/runs/RS793/preparation-proof.json"
+        ".workflow/runs/RS793/preparation-proof.json",
+        ".aura/workflow/reports/RS794/attempt-001.json",
+        ".workflow/runs/RS794/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13155,15 +13158,95 @@
         "dotnet test tests/projects/dw.quantities.tests/dw.quantities.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14TemporalPhysicalDurationTests|FullyQualifiedName~M16KinematicsNominalGreenTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true",
         "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M16KinematicsGreenTests|FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md",
+        ".aura/workflow/reports/RS784/attempt-001.json",
+        ".workflow/runs/RS784/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-observation-protocol-rs785.md",
+        "docs/planning/decisions/m14-temporal-source-inventory-rs786.md",
+        ".aura/workflow/reports/RS786/attempt-002.json",
+        ".workflow/runs/RS786/preparation-proof.json",
+        "docs/planning/decisions/m14-bcl-temporal-observation-rs787.md",
+        ".aura/workflow/reports/RS787/attempt-001.json",
+        ".workflow/runs/RS787/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+        ".aura/workflow/reports/RS788/attempt-001.json",
+        ".workflow/runs/RS788/preparation-proof.json",
+        "docs/planning/decisions/m14-nodatime-candidate-custody-rs789.md",
+        ".aura/workflow/reports/RS789/attempt-001.json",
+        ".workflow/runs/RS789/preparation-proof.json",
+        "docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md",
+        ".aura/workflow/reports/RS790/attempt-002.json",
+        ".workflow/runs/RS790/preparation-proof.json",
+        "docs/planning/decisions/m14-nodatime-runtime-oracles-rs791.md",
+        ".aura/workflow/reports/RS791/attempt-001.json",
+        ".workflow/runs/RS791/preparation-proof.json",
+        "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+        ".aura/workflow/reports/RS792/attempt-001.json",
+        ".workflow/runs/RS792/preparation-proof.json",
+        "docs/engineering/ObserveM14BclTemporal.cs",
+        "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json",
+        "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs",
+        "docs/engineering/AcquireM14NodaTimeCandidate.cs",
+        "docs/engineering/RestoreM14NodaTimeCandidate.cs",
+        "docs/engineering/ObserveM14NodaTimeCandidate.cs",
+        "docs/engineering/fixtures/M14NodaTimeRuntime.cs",
+        "docs/engineering/ObserveM14NodaTimeZones.cs",
+        "docs/engineering/fixtures/M14NodaTimeZones.cs",
+        "docs/planning/decisions/m14-temporal-observation-closure-rs793.md",
+        "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+        ".aura/workflow/reports/RS794/attempt-001.json",
+        ".workflow/runs/RS794/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md"
+      ],
       "tasks": [
         {
           "id": "M14-W01-C01-T1",
           "title": "Temporal provider and contract admission",
           "behavior": "Compare existing Time dimension, DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider and Noda Time; qualify candidate provider versions/licenses, ranges and time scales.",
           "test_case": "Produce ADR and finite oracle corpus for instant vs duration vs period vs local/offset/zoned dates, invalid transitions and provider limits; no provider types leaking into public contracts.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md",
+            ".aura/workflow/reports/RS784/attempt-001.json",
+            ".workflow/runs/RS784/preparation-proof.json",
+            "docs/planning/decisions/m14-temporal-observation-protocol-rs785.md",
+            "docs/planning/decisions/m14-temporal-source-inventory-rs786.md",
+            ".aura/workflow/reports/RS786/attempt-002.json",
+            ".workflow/runs/RS786/preparation-proof.json",
+            "docs/planning/decisions/m14-bcl-temporal-observation-rs787.md",
+            ".aura/workflow/reports/RS787/attempt-001.json",
+            ".workflow/runs/RS787/preparation-proof.json",
+            "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+            ".aura/workflow/reports/RS788/attempt-001.json",
+            ".workflow/runs/RS788/preparation-proof.json",
+            "docs/planning/decisions/m14-nodatime-candidate-custody-rs789.md",
+            ".aura/workflow/reports/RS789/attempt-001.json",
+            ".workflow/runs/RS789/preparation-proof.json",
+            "docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md",
+            ".aura/workflow/reports/RS790/attempt-002.json",
+            ".workflow/runs/RS790/preparation-proof.json",
+            "docs/planning/decisions/m14-nodatime-runtime-oracles-rs791.md",
+            ".aura/workflow/reports/RS791/attempt-001.json",
+            ".workflow/runs/RS791/preparation-proof.json",
+            "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+            ".aura/workflow/reports/RS792/attempt-001.json",
+            ".workflow/runs/RS792/preparation-proof.json",
+            "docs/engineering/ObserveM14BclTemporal.cs",
+            "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json",
+            "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs",
+            "docs/engineering/AcquireM14NodaTimeCandidate.cs",
+            "docs/engineering/RestoreM14NodaTimeCandidate.cs",
+            "docs/engineering/ObserveM14NodaTimeCandidate.cs",
+            "docs/engineering/fixtures/M14NodaTimeRuntime.cs",
+            "docs/engineering/ObserveM14NodaTimeZones.cs",
+            "docs/engineering/fixtures/M14NodaTimeZones.cs",
+            "docs/planning/decisions/m14-temporal-observation-closure-rs793.md",
+            "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+            ".aura/workflow/reports/RS794/attempt-001.json",
+            ".workflow/runs/RS794/preparation-proof.json",
+            "docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md"
+          ],
           "subtasks": [
             {
               "id": "M14-W01-C01-T1-A",
@@ -13220,14 +13303,19 @@
               "id": "M14-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+                ".aura/workflow/reports/RS794/attempt-001.json",
+                ".workflow/runs/RS794/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "RS794 activates Decision and selects provider-neutral exact/BCL core semantics, with NodaTime 3.3.7 only a conditional, isolated C04 zone-adapter candidate. No production dependency, API or implementation admitted. Close Decision and refine C02 RED from the actual source before readiness.",
-      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance. RS784 specifies the source inventory, the BCL and NodaTime 3.3.7 comparison candidate, mathematical oracles, and exact evidence/refusal requirements. Observation must use a separately prepared isolated executable corpus and pinned package/runtime/zone authorities; package acquisition, audit, restore, measurements and provider decision have not occurred. RS785 freezes the observation sequence, exact commands to refine, literal row expectations, source/zone evidence and acquisition boundaries. A local BCL result is not provider admission; missing or inconsistent candidate custody remains explicit and blocks a candidate decision. RS786 compares tracked path inventory to RS785, records checkout byte SHA-256, path/line/identifier candidates, project and lock witnesses, and runtime identity; classifications are lexical hints, not API or semantic admission. Next: finite independent BCL oracle rows. RS793 reconciles the seven successful observation receipts and preparation proofs, including correction/pre-attempt provenance; closes Observation on finite evidence, records all unqualified scopes explicitly, and readies Decision only. The previous statements of pending observations describe historical milestones, not current status. RS794 records the internal architectural selection: preserve exact rational time and provider-neutral civil contracts; keep named-zone engines isolated, with NodaTime 3.3.7 conditionally selected for C04 qualification, not admitted to production. Explicit scales, precision loss, range/budget, zone versions and gap/fold policy; preserve existing physical/financial contracts. C02 RED must refine exact source/test boundaries and independent oracles before implementation."
+      "readiness": "RS795 closes the bounded temporal provider and contract Decision, task and phase from delivered RS794 ADR and RS786\u2013RS793 evidence. Select provider-neutral exact/BCL core and NodaTime only as a conditional isolated C04 candidate; no production dependency admission.",
+      "refinement": "Question: inventory the actual exact quantity/time substrate and existing temporal use sites, project/lock/provider authorities and previous admitted semantics. Preserve the nonnegative physical Duration and explicit exact quantity bridge; do not broaden it to signed elapsed differences or calendar periods. Compare provider-neutral instant, signed elapsed duration, calendar period, local date/time, offset date/time and explicitly zone-resolved representations. Compare .NET DateOnly/TimeOnly/DateTimeOffset/TimeZoneInfo/TimeProvider, existing exact rational arithmetic and a separately version-pinned Noda Time candidate; no dependency or provider choice in readiness. Record ranges, resolutions, offset bounds, zone-rule source/version, platform behavior, license and dependency footprint, deterministic behavior and loss/refusal policies. Separate civil/calendar arithmetic from elapsed time, clock acquisition from pure computation, time scale and leap-second support from UTC-like epoch conversion. Define finite independent oracle criteria before Observation: Gregorian leap 2000 versus 1900, month-end and negative interval cases, UTC/offset equality versus local identity, 100-ns CLR tick granularity, DST gap/fold with explicit policy and version-pinned rules, out-of-range/overflow and unsupported leap-second/scale refusal. Use synthetic rules where possible; named-zone observations must record source/version/platform or explicitly state the limitation. No new public contract, production project, provider admission, ambient system clock/zone, public package or registry mutation. Question is documentary and evidence-bound; Observation requires separately refined executable commands and pinned source references, and Decision must follow actual evidence. M14 precedes M17 because the irregular-series bridge consumes temporal C03; no alteration to any dependency edge or original acceptance. RS784 specifies the source inventory, the BCL and NodaTime 3.3.7 comparison candidate, mathematical oracles, and exact evidence/refusal requirements. Observation must use a separately prepared isolated executable corpus and pinned package/runtime/zone authorities; package acquisition, audit, restore, measurements and provider decision have not occurred. RS785 freezes the observation sequence, exact commands to refine, literal row expectations, source/zone evidence and acquisition boundaries. A local BCL result is not provider admission; missing or inconsistent candidate custody remains explicit and blocks a candidate decision. RS786 compares tracked path inventory to RS785, records checkout byte SHA-256, path/line/identifier candidates, project and lock witnesses, and runtime identity; classifications are lexical hints, not API or semantic admission. Next: finite independent BCL oracle rows. RS793 reconciles the seven successful observation receipts and preparation proofs, including correction/pre-attempt provenance; closes Observation on finite evidence, records all unqualified scopes explicitly, and readies Decision only. The previous statements of pending observations describe historical milestones, not current status. RS794 records the internal architectural selection: preserve exact rational time and provider-neutral civil contracts; keep named-zone engines isolated, with NodaTime 3.3.7 conditionally selected for C04 qualification, not admitted to production. Explicit scales, precision loss, range/budget, zone versions and gap/fold policy; preserve existing physical/financial contracts. C02 RED must refine exact source/test boundaries and independent oracles before implementation. RS795 closes the documentary Decision and C01 against the delivered ADR and finite evidence. The decision is architectural, not a production dependency qualification. C02 RED is ready for source/reuse observation and independent oracle freeze; all implementation and distribution gates remain held."
     },
     {
       "id": "M14-W01-C02",
@@ -13237,7 +13325,7 @@
       "title": "Instants, duration, local/offset dates and intervals",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M14-W01-C01"
       ],
@@ -13266,8 +13354,42 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md",
+        "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+        "docs/planning/decisions/m14-temporal-observation-closure-rs793.md",
+        ".aura/workflow/reports/RS794/attempt-001.json",
+        ".workflow/runs/RS794/preparation-proof.json",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "src/projects/dw.quantities/Duration.cs",
+        "src/projects/dw.quantities/DimensionVector.cs",
+        "src/projects/dw.quantities/Quantity.cs",
+        "src/projects/dw.quantities/NominalQuantityContract.cs",
+        "src/projects/dw.quantities/dw.quantities.csproj",
+        "src/projects/dw.quantities/packages.lock.json",
+        "src/projects/dw.tools.math.scientific/ExactKinematics.cs",
+        "src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs",
+        "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.scientific/packages.lock.json",
+        "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs",
+        "tests/projects/dw.quantities.tests/M16KinematicsNominalGreenTests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/M16KinematicsGreenTests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "global.json",
+        "docs/engineering/ObserveM14TemporalSourceInventory.cs",
+        "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -13275,14 +13397,14 @@
           "title": "Instants, duration, local/offset dates and intervals",
           "behavior": "Implement bounded distinct temporal values and calendar periods with explicit interval boundaries, comparisons, arithmetic, age, leap years, months and weeks.",
           "test_case": "Golden leap, month end, negative duration, exact interval intersection/union/difference, ISO week 53 and overflow examples; no implicit month-as-30-days or local-day-as-24h.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13302,7 +13424,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS795 readies only C02 phase/task/RED after C01 closure. RS796 first observes the pinned existing source/value/interval surface and freezes independent literal oracles; the exact reusable implementation/project boundary and compiler profile follow from that evidence. No production code, project creation, NodaTime reference or GREEN readiness.",
+      "refinement": "Bounded RED sequence: adapt the existing C# source inventory into docs/engineering/ObserveM14TemporalValueSurface.cs (planned, not yet present), with literal independent corpus docs/planning/evidence/m14-temporal-core-oracles-rs796.json (planned). Pin the delivered RS795 source tree; use tracked src/tests C# and project/lock/config paths, distinguish lexical candidates from actual APIs, inspect interval/period/calendar/time primitives, exact arithmetic and existing physical/financial tests before selecting ownership. First focused command: dotnet run --file docs/engineering/ObserveM14TemporalValueSurface.cs. Record literal inputs and outputs/refusals for signed rational seconds, explicit common epoch/scale, Gregorian leap and month-end/age, local/offset distinctions, exact half-open intervals and disjoint union/difference, ISO week 53 and finite range/bit budgets; cover all accepted C02 criteria without claiming implementations exist. Later RED refinement identifies actual compiler/API gaps and targeted locked test commands. GREEN, VERIFY, C03 and C04 remain planned; no new public API or production dependency in RED observation."
     },
     {
       "id": "M14-W01-C03",
