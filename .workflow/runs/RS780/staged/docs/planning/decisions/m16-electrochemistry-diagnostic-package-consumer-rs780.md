@@ -1,0 +1,13 @@
+# M16 W02 C03 — Isolated electrochemistry diagnostic package consumer (RS780)
+
+RS779 delivered at `9094f0c147f63ce259584991de8549f5dca78c23`, attempt 001, first-pass success, executor 0.1.82. Actual four focused reference/Discovery methods, 27 scoped ledger pins, 24 historical pins (23 retained), five independent evidence pins, three historical Discovery identities and four existing AgentCallable IDs; four structural rehearsals, no boundary violations. VERIFY remains active.
+
+Reuse the qualified RS767 isolation protocol on the unchanged Core/Scientific project graph. Copy protected sources into a fresh ignored diagnostic workspace. Select the actual stable SDK 11.0.1xx, net11/C#15. Allocate collision-checked calendar diagnostic versions with -rs780 suffix, not release reservations. Core has no dependencies, Scientific pins Core exactly, and the consumer references Scientific only. Use two fresh audited locked-restore caches per producer/consumer, nuget.org audit-only, exact nuspec graph, NuGet content hash, producer/packed/cached/loaded DLL SHA-256, original lock bytes and candidate-identities.json. NUGET_LOCAL is read-only and its relevant archives must remain unchanged. The RS771 oracle and RS776 disposition are copied and hashed independently of production source.
+
+Package-only consumer replays six exact Faraday rows both directions and ten finite Nernst potentials (1e-12 V row tolerance, unity and near-unity signs). Exercise 23 public runtime/nominal refusal identities, including literal provenance construction, resource/zero/derived conversion, closed quotient envelope and cancellation. The three typed refusal identities are verified against two retained RS775 compiler cases in the immutable disposition: these are documentary attestations, not new runtime or package compilation refusals. Total 42 categorized records, not independent unit tests. Verify six Scientific types, rosters 81/120 and three historical mechanics/electrical controls. No guaranteed error enclosure or physical reaction claim.
+
+Expected aggregate: `M16-C03-BINARY|assemblies=2|faradayRows=6|forward=6|inverse=6|nernstRows=10|runtimeRefusals=23|typedAttestations=3|records=42|historical=3|budget=true|PASS`
+
+Local command: `dotnet run --file docs/engineering/ProbeM16ElectrochemistryPackageCandidates.cs -- --check`
+
+Actual archive and consumer evidence remains pending. Independent retained-byte acquisition refusal and same-identity recovery without rebuild remain necessary before VERIFY closure. No production mutation, shared feed write, package reservation, promotion or publication, registry admission or broader platform claim. M13/M15 stay blocked. Roadmap target revision 0.1.459.
