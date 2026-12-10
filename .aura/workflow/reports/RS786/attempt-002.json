@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS786",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-10T11:03:23.7024894+00:00",
+  "completedAtUtc": "2026-12-10T11:03:38.6915639+00:00",
+  "durationMilliseconds": 14989,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m14-temporal-source-inventory-rs786.md",
+    "docs/engineering/ObserveM14TemporalSourceInventory.cs"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M14.md",
+    "docs/engineering/ObserveM14TemporalSourceInventory.cs",
+    "docs/planning/decisions/m14-temporal-source-inventory-rs786.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261210T093756Z-1517d0ccb4083647"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261210T093756Z-1517d0ccb4083647",
+        "runId": "RS786",
+        "scope": "rs786",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs786-temporal-source-inventory",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs786/run-next-20261210T093756Z-1517d0ccb4083647"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS786/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-aeecd8e818134802885789050df2bc16\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 2692,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS785/attempt-001.json run=RS785 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS785/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS785/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=target\r\n[files.replace-from-staged] NOCHANGE path=README.md staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=docs/planning/decisions/m14-temporal-source-inventory-rs786.md staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ObserveM14TemporalSourceInventory.cs bytes=9159\r\n[json.edit-object] NOCHANGE path=docs/planning/backlog.json semantic content already matches\r\n[project-plan.transition-node] NOCHANGE path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=in-progress already-applied\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\nplanning valid: 0.1.465 | 130 chunks | 5eace622bb544406e113b2a972efd5fbff92a673c8dc52264d056418226d44cc | mode --write\r\n\n\r\n[payload] OK operations=52 changed=1 no-change=4 verified=47 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS786/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS785/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS785 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "d96839f26908a56ecad8de8beaaac03c322ab1791ee4441402c133fe22f16578",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS785/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS785/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-C state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=target",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "15bb48456e19a14bd0b068c39ad9632e2119fd49514ea129458457b60010ca1f",
+        "AfterSha256": "15bb48456e19a14bd0b068c39ad9632e2119fd49514ea129458457b60010ca1f",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m14-temporal-source-inventory-rs786.md",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "b379c1ae94fe09350ee6a77dd7429832fc778fb427dcac4502347063c3429301",
+        "AfterSha256": "b379c1ae94fe09350ee6a77dd7429832fc778fb427dcac4502347063c3429301",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ObserveM14TemporalSourceInventory.cs",
+        "Status": 1,
+        "Summary": "bytes=9159",
+        "Details": null,
+        "BeforeSha256": "2a72b3a1b4668732945d5b2e44f1d7c1dca7575ab7592b27e98406989a447a9b",
+        "AfterSha256": "a83255ccfaf183e4f1bd6d549ec65810d55bdc99427a26bda505c0c61a0f979c",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 2,
+        "Summary": "semantic content already matches",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 2,
+        "Summary": "node=M14-W01-C01-T1-B state=in-progress already-applied",
+        "Details": null,
+        "BeforeSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-B state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-C state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 59733,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/ObserveM14TemporalSourceInventory.cs"
+    ],
+    "validations": [
+      {
+        "id": "math-rs786-pinned-temporal-source",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs786-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs786-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 5,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs786-temporal-source-inventory",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14TemporalSourceInventory.cs"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 11881,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=11881\r\n{\u0022path\u0022:\u0022Directory.Build.props\u0022,\u0022sha256\u0022:\u00223591aa5392ceaa87778758c2a9a4d7bebfe06f960a11310d33eb7ac599cb0887\u0022,\u0022byteCount\u0022:643,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022Directory.Packages.props\u0022,\u0022sha256\u0022:\u002222304f74f6728ecb3cf64eef6dd84251cf585c0f045c1b580d436331f0e8d434\u0022,\u0022byteCount\u0022:463,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022NuGet.config\u0022,\u0022sha256\u0022:\u0022f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948\u0022,\u0022byteCount\u0022:217,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022global.json\u0022,\u0022sha256\u0022:\u0022c2959c5ec1a0098bc9dd86d272371acec0b10cde1a4d6cc1f9c59993795290f9\u0022,\u0022byteCount\u0022:109,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities.expression/dw.quantities.expression.csproj\u0022,\u0022sha256\u0022:\u0022c9bdd28d8f1502c6423018c3838c5de7ffd0f7f2b2447986c939fb7a7279d531\u0022,\u0022byteCount\u0022:640,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities.expression/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b23a6aefc2afb063effe6318ac6e380f79e6110d1594c24438d0632f42fb56dc\u0022,\u0022byteCount\u0022:126,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities.standard/dw.quantities.standard.csproj\u0022,\u0022sha256\u0022:\u0022d20d71997dae2eaa9e0f1e34eed5f697eda1af72dea94c75f726c2dcf9e951c7\u0022,\u0022byteCount\u0022:747,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities.standard/packages.lock.json\u0022,\u0022sha256\u0022:\u0022d88efbac810dcb79920225d5442804e1a81dbb4dbdc9c79ad20bbb73970e6e78\u0022,\u0022byteCount\u0022:283,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities/Duration.cs\u0022,\u0022sha256\u0022:\u00228ef17854e343aa7a5f481e663b339b02812b14e1328923b86a32816b8c7b43f0\u0022,\u0022byteCount\u0022:1087,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:4,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:9,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:12,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:24,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022sha256\u0022:\u00229f36cb3214bd7caa77271ff6421a00f881a88d4c482030b9f2f5fb3daf14eba8\u0022,\u0022byteCount\u0022:595,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.quantities/packages.lock.json\u0022,\u0022sha256\u0022:\u002243db74eec805a02a5184ad281fc41e169e3f40c0551ee457fbd7f9a851d6f1c2\u0022,\u0022byteCount\u0022:62,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj\u0022,\u0022sha256\u0022:\u0022f92d0bf06704bb4b153fa976e6e19aca04c744fb89d81884dc5451205c6a3da7\u0022,\u0022byteCount\u0022:551,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.analysis/packages.lock.json\u0022,\u0022sha256\u0022:\u002243db74eec805a02a5184ad281fc41e169e3f40c0551ee457fbd7f9a851d6f1c2\u0022,\u0022byteCount\u0022:62,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj\u0022,\u0022sha256\u0022:\u002296d72f1420ecdce3b5e69e0c5eb25e293e3a703e68c6beadee1a7ccc8c8e483b\u0022,\u0022byteCount\u0022:688,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.codecs/packages.lock.json\u0022,\u0022sha256\u0022:\u00224e459436ce7e5fbf69ac19b796800b2b4bf9ecf843c23599f63113e7a5c35ad5\u0022,\u0022byteCount\u0022:275,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022sha256\u0022:\u002265a8928fdef6f75db77010bbbe150f7cc55e8e57bc1e3de4ca781de8329cd8ca\u0022,\u0022byteCount\u0022:724,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.composition/packages.lock.json\u0022,\u0022sha256\u0022:\u00224e459436ce7e5fbf69ac19b796800b2b4bf9ecf843c23599f63113e7a5c35ad5\u0022,\u0022byteCount\u0022:275,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.distribution/dw.tools.math.distribution.csproj\u0022,\u0022sha256\u0022:\u0022d820a7e8b0504cb6d08b2d2fd461099d2bf690251662db360e30465e007f69e3\u0022,\u0022byteCount\u0022:1427,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.distribution/packages.lock.json\u0022,\u0022sha256\u0022:\u00224329ecfb4445cea8709fbc5cb84e7907ab5ce76a32ac1b4b63335dc36a8b0d03\u0022,\u0022byteCount\u0022:959,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.foundation/dw.tools.math.foundation.csproj\u0022,\u0022sha256\u0022:\u0022372911f791264d41e2b65f89913c06aff8d18baa74dc09d10c7bdd5fbd648c54\u0022,\u0022byteCount\u0022:628,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.foundation/packages.lock.json\u0022,\u0022sha256\u0022:\u002243db74eec805a02a5184ad281fc41e169e3f40c0551ee457fbd7f9a851d6f1c2\u0022,\u0022byteCount\u0022:62,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022,\u0022sha256\u0022:\u0022c5cc62555ee4a86eb48db21f0d2fad64ee02799bcf8f2b881d4ac264f119732f\u0022,\u0022byteCount\u0022:598,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.ir/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b23a6aefc2afb063effe6318ac6e380f79e6110d1594c24438d0632f42fb56dc\u0022,\u0022byteCount\u0022:126,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022,\u0022sha256\u0022:\u00229fc83068c901d4f1373a04094087473a7646c2bf6aac76e130e87cd9f41758ab\u0022,\u0022byteCount\u0022:655,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.numerics/packages.lock.json\u0022,\u0022sha256\u0022:\u00224e459436ce7e5fbf69ac19b796800b2b4bf9ecf843c23599f63113e7a5c35ad5\u0022,\u0022byteCount\u0022:275,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/BoundedFinancialMath64.cs\u0022,\u0022sha256\u0022:\u002288065077240a6d4abfdd39ef464253471c6b9f69864bea23a4e836351f777028\u0022,\u0022byteCount\u0022:1801,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:24,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:28,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:29,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:34,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:36,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/ExactDcElectrical.cs\u0022,\u0022sha256\u0022:\u00227ee8aef233194bdf758978386fa6fcbefb6cbbd808bf39bd54371b755d6c1c8e\u0022,\u0022byteCount\u0022:4204,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:60,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:67,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:74,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/ExactElectricalStorage.cs\u0022,\u0022sha256\u0022:\u0022cffb5df57418f9d3c3ea482baeb318211973be4b293ccbc5a6031a3facc305c5\u0022,\u0022byteCount\u0022:7213,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:13,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:20,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:27,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:85,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:93,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:100,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/ExactElectromagneticRelations.cs\u0022,\u0022sha256\u0022:\u002209b59f71a423ce9a81e890b40d85d91145dc11a04c547778089db5ab3f06bd5a\u0022,\u0022byteCount\u0022:5595,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:73,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:80,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:87,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/ExactFluidRelations.cs\u0022,\u0022sha256\u0022:\u00228cfc6ad90bcd145993812c05981d3b58531f2d2f7a810e79fd2c35956c763481\u0022,\u0022byteCount\u0022:4783,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:55,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:62,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:69,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/ExactKinematics.cs\u0022,\u0022sha256\u0022:\u00223ce7e7e854caa89e71067fbe30055bdce92145b32beff7e723730e0e4fe7c48c\u0022,\u0022byteCount\u0022:3694,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:13,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:20,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:27,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:31,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:38,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:45,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:49,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:56,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:63,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/FiniteElectricalTransient64.cs\u0022,\u0022sha256\u0022:\u002296ff21840511a6afc37b17f37c1bd7c88c80320b94419b082f449ff5ee9e05a8\u0022,\u0022byteCount\u0022:20344,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:31,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:71,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:134,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:169,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:234,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs\u0022,\u0022sha256\u0022:\u0022df2ce1460020743df127c19377e99b85b65a4e1fd57104db54bf833ea3357b60\u0022,\u0022byteCount\u0022:11240,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:9,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:12,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:49,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:58,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:76,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:77,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:114,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:116,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:208,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:209,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:237,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:238,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:238,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:239,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:241,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:242,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:245,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:249,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj\u0022,\u0022sha256\u0022:\u0022eabdf3c88b9febb343fb15ca6fdb47dcd8a4292b5f90c70d11a83fd5c36a538e\u0022,\u0022byteCount\u0022:743,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.scientific/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b23a6aefc2afb063effe6318ac6e380f79e6110d1594c24438d0632f42fb56dc\u0022,\u0022byteCount\u0022:126,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022,\u0022sha256\u0022:\u0022988e2f3b3c9046c664aa56f40c6d6304bef1486ecca2debd2aba2abc8511760f\u0022,\u0022byteCount\u0022:676,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.statistics/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b23a6aefc2afb063effe6318ac6e380f79e6110d1594c24438d0632f42fb56dc\u0022,\u0022byteCount\u0022:126,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.symbolics/SymbolicBoundedExecution.cs\u0022,\u0022sha256\u0022:\u0022ff4ee32c9e69f7bedd810e53e4c57c2a12d32c36766be74b102914dd85e0b0ac\u0022,\u0022byteCount\u0022:10423,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:36,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:44,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:45,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:56,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:64,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:82,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:113,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj\u0022,\u0022sha256\u0022:\u00226b5d11b4e42bc2fb3d7aa3384153d95b49a73bda2c700ad132ca08a1414898f2\u0022,\u0022byteCount\u0022:656,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022src/projects/dw.tools.math.symbolics/packages.lock.json\u0022,\u0022sha256\u0022:\u00224e459436ce7e5fbf69ac19b796800b2b4bf9ecf843c23599f63113e7a5c35ad5\u0022,\u0022byteCount\u0022:275,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/electrochemical-published-readback/NuGet.Config\u0022,\u0022sha256\u0022:\u002292c7d9fe7b93d80ad751aa7d9b924d323fe37c638cf8effee96e9b71c0c95e02\u0022,\u0022byteCount\u0022:515,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/electrochemical-published-readback/electrochemical-published-readback.csproj\u0022,\u0022sha256\u0022:\u0022c81765885280c53b07681d020780e3c700b76787372c1751c6fdb2ce8cb8a718\u0022,\u0022byteCount\u0022:596,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/exact-math-smoke/NuGet.Config\u0022,\u0022sha256\u0022:\u00223dcbdee3d0ba59c605e9bbdb77d7b165721a53e5c355723cd9839709cc8bac85\u0022,\u0022byteCount\u0022:213,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/exact-math-smoke/exact-math-smoke.csproj\u0022,\u0022sha256\u0022:\u00229989169820248b471a0b028ceab8238867275ace5ab25d7ba22e5f6e75979b9b\u0022,\u0022byteCount\u0022:685,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/foundation-smoke/Directory.Build.props\u0022,\u0022sha256\u0022:\u0022a867e084e90e15790324ebb9e401ddf56b782380ac39b7630782d82013d906b5\u0022,\u0022byteCount\u0022:273,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/foundation-smoke/Directory.Packages.props\u0022,\u0022sha256\u0022:\u002217284cb74605517cbec8a8153505da71a685b28694b67b5ef80608cd79b1c0ea\u0022,\u0022byteCount\u0022:12,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/foundation-smoke/foundation-smoke.csproj\u0022,\u0022sha256\u0022:\u0022969e9ca646e6eb9d211e254d8677dc112e15bbb85ebbe6a825a9dcaffe456850\u0022,\u0022byteCount\u0022:346,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj\u0022,\u0022sha256\u0022:\u0022a11267607275c2e28297c8a98081a0e0b38933e9b4e99acadb4478f50accadfe\u0022,\u0022byteCount\u0022:487,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj\u0022,\u0022sha256\u0022:\u0022a11267607275c2e28297c8a98081a0e0b38933e9b4e99acadb4478f50accadfe\u0022,\u0022byteCount\u0022:487,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m2-gate/M2GateConsumer.csproj\u0022,\u0022sha256\u0022:\u00225ad6057f44a4dbf2c0152f2c2b2d9234ea4997e2da8c1fbe4722bba6830fd836\u0022,\u0022byteCount\u0022:485,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m3-gate/NuGet.Config\u0022,\u0022sha256\u0022:\u0022759cc4bef354f630e182115187de138e2492b430a10b0a6d8721143183020641\u0022,\u0022byteCount\u0022:218,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m3-gate/m3-gate-consumer.csproj\u0022,\u0022sha256\u0022:\u002287e0c398ff259b88fc36f1262c11753b352a770fab40129e566b2986692acf13\u0022,\u0022byteCount\u0022:610,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m3-w02-c04/NuGet.Config\u0022,\u0022sha256\u0022:\u00221f3f6ae161878e024f094427b3c7a57fb10363855da1feb02a346e60cd28a226\u0022,\u0022byteCount\u0022:222,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m3-w02-c04/c04-consumer.csproj\u0022,\u0022sha256\u0022:\u0022b8aa06d153f031569541649ebdc0974c51d7963d2684ba38c8d0ffb60816a55c\u0022,\u0022byteCount\u0022:598,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-gate/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-gate/m4-gate-consumer.csproj\u0022,\u0022sha256\u0022:\u0022e82e7d9f35294836124dbbfb4f7e85c7b96f7a651190d7e15f165b37610555ef\u0022,\u0022byteCount\u0022:524,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c02-t1/m4-bridge-consumer.csproj\u0022,\u0022sha256\u0022:\u0022b5660d31cd0b2f92e2375851ed51238a3356a760304c4819d43f0a1781713c7f\u0022,\u0022byteCount\u0022:525,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c02-t2/m4-provider-admission-consumer.csproj\u0022,\u0022sha256\u0022:\u002273dec581e268ba6fa504065af73118e56f34fc14eac35e4c928e0d31ecc1383f\u0022,\u0022byteCount\u0022:536,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c03-t1/m4-exact-transform-consumer.csproj\u0022,\u0022sha256\u0022:\u0022543251e3d19fb8a94a3c1aeca50dcdfa99f207483577e5324647ddb253bc8a2e\u0022,\u0022byteCount\u0022:534,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c03-t2/Program.cs\u0022,\u0022sha256\u0022:\u002239bd41dd25e5b3711ba5cbb29f17546b27a768bdea690bddd55223e54e52a5c5\u0022,\u0022byteCount\u0022:4868,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:69,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w01-c03-t2/m4-symbolic-budget-consumer.csproj\u0022,\u0022sha256\u0022:\u0022b654a9c17c6ac80d9ef5957d0e1312800a5ad7ba93ec07d6bfa42cc0d8f07d46\u0022,\u0022byteCount\u0022:536,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c01-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c01-t1/m4-exact-derivative-consumer.csproj\u0022,\u0022sha256\u0022:\u0022286c80ec3795bf0ab064a97c5ba56cb9a2c2694b68c892d57a439e6cb77ca9db\u0022,\u0022byteCount\u0022:534,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c01-t2/m4-pointwise-derivative-consumer.csproj\u0022,\u0022sha256\u0022:\u00226b41c941e83631247f95f5d6d0600b9b45c88cd9f8353ebceb41b34fe4f5350a\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c02-t1/m4-exact-real-solving-consumer.csproj\u0022,\u0022sha256\u0022:\u0022a77135da9ed4e64025644848565d0c8f37e19c69b1e47a100290e67933872c2e\u0022,\u0022byteCount\u0022:535,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c02-t2/m4-original-root-audit-consumer.csproj\u0022,\u0022sha256\u0022:\u0022a619e93cc9302e993cf0c83e6c0a83861357664d327a91446035d50f2f71ddd7\u0022,\u0022byteCount\u0022:536,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c03-t1/m4-exact-polynomial-calculus-consumer.csproj\u0022,\u0022sha256\u0022:\u002234ff15feff6f317e211b36a645fbe4726f1e92076fcc0ae56c4e9082ccccf1da\u0022,\u0022byteCount\u0022:542,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00225256a7e3e07d2c5c94f7a1e6c45f39aab011c659c5e2d53e452dea525ce04575\u0022,\u0022byteCount\u0022:125,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m4-w02-c03-t2/m4-calculus-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u00226880471b6334265359f94e6b8e783ffbba8ee088a13851f6e7885635f1b2afef\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c01-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c01-t1/m5-canonical-text-consumer.csproj\u0022,\u0022sha256\u0022:\u0022edac1cf49fb150e4c88c0e01f7c27c2a90d35c822e9c264860fa822b42507f6d\u0022,\u0022byteCount\u0022:529,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c01-t2/m5-display-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u00224f111b701a0fc475b40d6a3e922857477eaa09e6ae1567640ebb3457b0930166\u0022,\u0022byteCount\u0022:531,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c02-t1/m5-latex-import-consumer.csproj\u0022,\u0022sha256\u0022:\u00224a253ab0a8278aa7d8752c87b780cc8c01c6b325196e53563d81a22aa8bc2531\u0022,\u0022byteCount\u0022:527,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c02-t2/m5-latex-loss-consumer.csproj\u0022,\u0022sha256\u0022:\u002236995c84ac435779548268e59c8688b40888472fefde4bbd43f943986f85b737\u0022,\u0022byteCount\u0022:525,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c03-t1/m5-mathml-consumer.csproj\u0022,\u0022sha256\u0022:\u00222eed950378f61f4f419f250e383f7ebaa0870729b86950e51f0a9f8aaf2cf10c\u0022,\u0022byteCount\u0022:522,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c03-t2/m5-mathml-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u00223fe7cb2d8e0bd8db2ccbc727cc4d3b0bab17fa399f26d54e3ebc073e21b256a4\u0022,\u0022byteCount\u0022:530,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c04-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c04-t1/m5-markdown-omml-consumer.csproj\u0022,\u0022sha256\u0022:\u0022a1fe12a10fd319e6ebd48420d7b07cfd93b787009f8f5b638de3d0c2185230d0\u0022,\u0022byteCount\u0022:528,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c04-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w01-c04-t2/m5-math-display-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022334159b782f24748d77c9f4aa72229c4482b9bc799a1a96611b71b02cf466317\u0022,\u0022byteCount\u0022:531,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c01-t2/m5-exact-vertical-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022ef7144a2f26f67dbc60f21b067340c859e15a11ba7f3ab4a6892a8e93e7a45ec\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c02-t1/m5-clean-package-consumer.csproj\u0022,\u0022sha256\u0022:\u00224de9a227fdb9458ae41f267ab7763f41d4482109fc724d6ba9c7a171c18693ae\u0022,\u0022byteCount\u0022:534,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u0022964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97\u0022,\u0022byteCount\u0022:117,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m5-w02-c02-t2/m5-managed-api-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022f1dbb473f40eeadf07a14221345e313d38772acf1ed168954e47229344bad99a\u0022,\u0022byteCount\u0022:542,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c01-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c01-t1/m6-curve-analysis-consumer.csproj\u0022,\u0022sha256\u0022:\u00221b40dec71664f0d4ee56fca9f2fb47e438d7a66442ae6b1d4e0a0991d983f5c3\u0022,\u0022byteCount\u0022:531,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c01-t2/m6-curve-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u002249e218e000daa151dd7e8a8bd4d8fcd3dd2149f0db40ade9d8b9fffe29285067\u0022,\u0022byteCount\u0022:531,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c02-t1/m6-univariate-consumer.csproj\u0022,\u0022sha256\u0022:\u00223a4932517029a92f092b0a185e61406ca986572cd888398d0300f70e5b8b29e2\u0022,\u0022byteCount\u0022:528,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c02-t2/m6-univariate-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022defc086b19e62cf9197e7a97c9a4bf0b83529ba038938609a0de207e498b87c9\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c03-t1/m6-differential-consumer.csproj\u0022,\u0022sha256\u0022:\u0022b83dbc9e7f49da625e91f378c3f7d68373c1c0ed2a26dcdc7a39d09d40d0044a\u0022,\u0022byteCount\u0022:530,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w01-c03-t2/m6-differential-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022908a155139f592dce55a477d3f295f33fc1b1caeafda538f09a93974caf69118\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c01-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c01-t1/m6-exact-science-consumer.csproj\u0022,\u0022sha256\u0022:\u0022ec20c3c7a1ee5e5be2728ca854830cd793f4f5483ddde83b46ecf2ffb7a556ae\u0022,\u0022byteCount\u0022:538,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c01-t2/m6-exact-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u002292c07eab44cfddef4f137c7b3009e1a28b7918fa30a1462b9672e7ba5a3dd625\u0022,\u0022byteCount\u0022:540,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c02-t1/m6-special-functions-consumer.csproj\u0022,\u0022sha256\u0022:\u0022f1fba04e478e1d259881c4f45f2a954f9078ad67b1cc645bdd6fa4b83d71a9f6\u0022,\u0022byteCount\u0022:536,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c02-t2/m6-special-function-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022e5b0958eda73b8636865be20eec84299e3a8f60c2a563ef181450964c9c8fb61\u0022,\u0022byteCount\u0022:546,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s01-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s01-t1/m6-finite-geometry-consumer.csproj\u0022,\u0022sha256\u0022:\u00221a96dc82949227354ee2fd32a600adf7233dfb9e6328b3dc09b3580ef12a23f8\u0022,\u0022byteCount\u0022:534,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s01-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s01-t2/m6-finite-geometry-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022018bfb456935bf0e83f1d7a50da11c594f935302e2a71a037c87707e629a3489\u0022,\u0022byteCount\u0022:545,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s02-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s02-t1/m6-direct-signal-consumer.csproj\u0022,\u0022sha256\u0022:\u0022cb5d9554f2e6046be655799b1f8255087277a41352292649873c087a38f334de\u0022,\u0022byteCount\u0022:533,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s02-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s02-t2/m6-direct-signal-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022276ab3d4c51ada36287fb3b2b2a5dd638989eba4129ed455f7b355cd78041bac\u0022,\u0022byteCount\u0022:543,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s03-t1/m6-uniform-series-consumer.csproj\u0022,\u0022sha256\u0022:\u00220c113a104263d1e8d8be90524376984474115484e8bfa3b253d58b3e85b1d7f4\u0022,\u0022byteCount\u0022:534,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-s03-t2/m6-uniform-series-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u00223495a507a889a5538770c86db79bccca1412ac3ab8a9dbc8a120acd15638700f\u0022,\u0022byteCount\u0022:544,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-t1/m6-scientific-families-consumer.csproj\u0022,\u0022sha256\u0022:\u0022c92586e9a00aea69465d28276b1965d9758a708d6bab8132f1c1ef5b0bce3007\u0022,\u0022byteCount\u0022:539,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c03-t2/m6-scientific-boundary-consumer.csproj\u0022,\u0022sha256\u0022:\u0022b50231fbaf74cc6c3bb525ae24953e1d2c5c760bf2e0ee57d92176536f183ce7\u0022,\u0022byteCount\u0022:541,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c04-t1/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c04-t1/m6-effective-finance-consumer.csproj\u0022,\u0022sha256\u0022:\u0022915dfc5e9f8c08584fdf2df3992290adf5e3d15ea95cda336335dc6c407ed488\u0022,\u0022byteCount\u0022:537,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c04-t2/NuGet.Config\u0022,\u0022sha256\u0022:\u00222142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef\u0022,\u0022byteCount\u0022:113,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c04-t2/Program.cs\u0022,\u0022sha256\u0022:\u0022f7cdd21f53d1f65defe799880a510224c71545a47a81c143f3c1f3fdac840763\u0022,\u0022byteCount\u0022:8335,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:37,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:52,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:56,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:58,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:77,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:129,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:138,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/consumers/m6-w02-c04-t2/m6-dated-finance-consumer.csproj\u0022,\u0022sha256\u0022:\u00227e7faffe1e1807fcd12f701416c4a8c5c7966f6fac5cdd12dc284b5ba7034093\u0022,\u0022byteCount\u0022:533,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/consumers/m8-discovery-clr-seed/m8-discovery-clr-seed.csproj\u0022,\u0022sha256\u0022:\u0022df4792af1dc3a67b3e11e9bd46bbca0427b4d2a856604c824a8f71d8b716cab1\u0022,\u0022byteCount\u0022:587,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs\u0022,\u0022sha256\u0022:\u00223005a220a6baadf4761f69d076ef7e88a92ad3ff015cc651bc2c05108ceccd08\u0022,\u0022byteCount\u0022:26578,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:35,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M16ElectricalRedTests.cs\u0022,\u0022sha256\u0022:\u00225f58a002217d3ab765542f923dbcbb02d9ffd1d8d4ab2244e32d6b4c3c488ba4\u0022,\u0022byteCount\u0022:6131,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:57,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:87,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs\u0022,\u0022sha256\u0022:\u0022099442836409f5294cee0725ed1099fb1575b1f28500a9e37b3d3a21dc033ac0\u0022,\u0022byteCount\u0022:15213,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:30,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M16KinematicsNominalGreenTests.cs\u0022,\u0022sha256\u0022:\u0022a507083f051d06bb97e77dcd4f89cbf6899bd475f97d7bf102421d1077530d93\u0022,\u0022byteCount\u0022:7826,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:24,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:25,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:40,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:56,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:65,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:78,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:88,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs\u0022,\u0022sha256\u0022:\u0022fb60c7f000675e98b022cc60dd483430c09a5c5cb097a52fa016f56a4fa3584e\u0022,\u0022byteCount\u0022:7583,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:109,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs\u0022,\u0022sha256\u0022:\u00228ecd800605888a044804661852b25cb9d0ea11328f4f849dadf3f51daa1332d0\u0022,\u0022byteCount\u0022:7519,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:98,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/dw.quantities.tests.csproj\u0022,\u0022sha256\u0022:\u002202888906614665658b628f82a9a4546f9e5374d8c6ed43ffbe4f560dbbf9ce72\u0022,\u0022byteCount\u0022:1173,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.quantities.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u002298f33956a1e225e3ebb03da1f325531287000c9544639421820481a68c3294c7\u0022,\u0022byteCount\u0022:4391,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj\u0022,\u0022sha256\u0022:\u00227e3a35c44dfb31ea6fc86a9890a985176e497116afc209aca85f79e8ec7f26a6\u0022,\u0022byteCount\u0022:687,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.analysis.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u002260afe83a63ff9d5d633c8aad37b3744ca1ab6cf9d06c586f6fbc494143256557\u0022,\u0022byteCount\u0022:3878,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj\u0022,\u0022sha256\u0022:\u00228c912db875e698e37c47c6dbe7debc7e2785d4cf5ad57ca5934e5860bd611fbc\u0022,\u0022byteCount\u0022:869,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.codecs.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u00222080fc113804f313bd489274abab57ce03e7575346343a194e2dcc8124fbc363\u0022,\u0022byteCount\u0022:4174,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.composition.tests/dw.tools.math.composition.tests.csproj\u0022,\u0022sha256\u0022:\u00220790fa7e21e4a5a5bd56ad29d825ce9dcbf36db95dd9a97e09f6625b7946397c\u0022,\u0022byteCount\u0022:699,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.composition.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022677fda71f89589faf7a94ed3832e28a55cc7625f7e7bc684e92832cb06d9f291\u0022,\u0022byteCount\u0022:4229,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.distribution.tests/dw.tools.math.distribution.tests.csproj\u0022,\u0022sha256\u0022:\u002294210bb115dd1af2e2d573fe90dde063cae6344ee001401d6150323fe1c60342\u0022,\u0022byteCount\u0022:893,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.distribution.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u002229db75501307f066b1f054fa8e5267451983540b8afbe1ae1afa2090055d9d48\u0022,\u0022byteCount\u0022:5153,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.foundation.tests/dw.tools.math.foundation.tests.csproj\u0022,\u0022sha256\u0022:\u00222b9456237f502f8ea7e663bd6317303a8f8f58b22a610d7bdef5e10b0b35bbae\u0022,\u0022byteCount\u0022:695,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.foundation.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022d7893b930d7c93a59caed4c4193d1b755283dda0ad32866d046417d50411ff09\u0022,\u0022byteCount\u0022:3880,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj\u0022,\u0022sha256\u0022:\u0022723f525265da85f442256fab3cc6effbc2918b52f69ffacf70953a212543592e\u0022,\u0022byteCount\u0022:755,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.ir.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022c8c2154cd1c3d44c74bdaea4e4c3b20314dafc9a6f2dbdc5b3ec78efa1dea5f6\u0022,\u0022byteCount\u0022:4018,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj\u0022,\u0022sha256\u0022:\u002278534330fc5bd6f60a2619b013b26e12e880f4dbfa66be1c332bb0c9b5aa1601\u0022,\u0022byteCount\u0022:785,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.numerics.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022888a191e526e8d9a18478723f955e763279fef5ee9d63c72f5d92fc477f0cb5f\u0022,\u0022byteCount\u0022:4176,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs\u0022,\u0022sha256\u0022:\u002214c544cec7b56a641c807765f8d7a2ac014b4fa02ec5b834bc6c684fe7f01561\u0022,\u0022byteCount\u0022:4397,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:9,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:10,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:11,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:11,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:52,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:53,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:54,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:54,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:56,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:65,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:67,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:69,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:71,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:72,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:75,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16DcElectricalGreenTests.cs\u0022,\u0022sha256\u0022:\u00222b3c705565bcc7c90d3381a9c94eb7d3cd40bf03c82bc95aaf99af8d7724a1f0\u0022,\u0022byteCount\u0022:14335,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:103,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:149,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:150,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:178,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:179,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:199,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:200,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:201,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16ElectricalStorageGreenTests.cs\u0022,\u0022sha256\u0022:\u0022bc130e3694527df18a4027b74a9ef19b4cd604f513457af3ff8301602ed75fd8\u0022,\u0022byteCount\u0022:19567,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:23,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:104,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:151,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:193,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:194,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:205,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:206,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:207,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:221,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:222,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:234,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:235,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:236,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:246,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:247,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:248,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16ElectromagneticRelationsGreenTests.cs\u0022,\u0022sha256\u0022:\u0022bc36cadc52980163f71363231c95e94bc7c8d0ea03530d7ce9b42201af4e7c44\u0022,\u0022byteCount\u0022:18384,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:109,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:142,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:164,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:165,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:182,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:195,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:196,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:221,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:222,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:223,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16FiniteElectricalTransientGreenTests.cs\u0022,\u0022sha256\u0022:\u002259fa93f9593d875e6b9492674594978430308dfe4e8864e2aedc55596641deb4\u0022,\u0022byteCount\u0022:19094,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:69,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:242,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:243,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:244,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:245,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:287,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:292,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16FluidRelationsGreenTests.cs\u0022,\u0022sha256\u0022:\u0022646ffbb200f24ec1ed2c715a119aeffc60c1ec9635ed758824fe36f4fd3b299b\u0022,\u0022byteCount\u0022:12980,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:65,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:123,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:145,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:158,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:175,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:196,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:197,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:198,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalNumericalTests.cs\u0022,\u0022sha256\u0022:\u002234f4968512428c5cd89fdb2b049fb9a1f6e156f4acda0a8ba466d5707d9c5c88\u0022,\u0022byteCount\u0022:17498,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:16,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:43,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:53,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:87,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:215,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:219,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:223,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:227,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16IndependentMechanicsTests.cs\u0022,\u0022sha256\u0022:\u00224b75436cf8ad982728226fe748eb1322b48f3a0a54f4ba895e552af80fcb9d16\u0022,\u0022byteCount\u0022:23008,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:20,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:72,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:73,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:74,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:75,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:76,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:77,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:78,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:79,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:80,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:100,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:101,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:102,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:129,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:182,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:224,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:239,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:240,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:242,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs\u0022,\u0022sha256\u0022:\u0022c3752aff9db9d6183d081c0fee7af96a430d171a0fa058791b0ff5a622ffa041\u0022,\u0022byteCount\u0022:19512,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:20,\u0022token\u0022:\u0022BoundedDatedFinancialMath64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:20,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16KinematicsGreenTests.cs\u0022,\u0022sha256\u0022:\u00229b31fcdeffdff39bb8eba7bdc93bb85f8531b04088c31c6c5dc77fe76c987f87\u0022,\u0022byteCount\u0022:13671,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:23,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:44,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:65,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:93,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:97,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:101,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:125,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:132,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:150,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:152,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:163,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:164,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:165,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:166,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:167,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:168,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:169,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:170,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:183,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:184,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:185,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:186,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:187,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:188,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:189,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:190,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022},{\u0022line\u0022:191,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022physical-duration-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16RlcRemainingRegimeContractTests.cs\u0022,\u0022sha256\u0022:\u00224f9959256b2aef9e0c01667fb43d57a1607130cc5882600bb4e27a8f9f39e044\u0022,\u0022byteCount\u0022:9541,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:147,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16RlcRemainingRegimeGreenTests.cs\u0022,\u0022sha256\u0022:\u00229cfcd18f7e9c271ceb57561c340f4ec317001a839a19f7876df649fbf0bd7e41\u0022,\u0022byteCount\u0022:15192,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:210,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:215,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M16TransientResponseContractTests.cs\u0022,\u0022sha256\u0022:\u00229cf6655c4f761ab3a0c50efded054ce4fdf02ece9f065238d53cd496b7d02632\u0022,\u0022byteCount\u0022:6557,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:67,\u0022token\u0022:\u0022Duration\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/M6W02C04T2Tests.cs\u0022,\u0022sha256\u0022:\u00224454a45e8234ddbd2c9421aad7be6cc64cc6c260deeff384a12c87e396e815e0\u0022,\u0022byteCount\u0022:19665,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:9,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:10,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:11,\u0022token\u0022:\u0022Actual365Fixed\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:11,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:12,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:13,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:15,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:20,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:43,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:54,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:57,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:105,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:108,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:144,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:195,\u0022token\u0022:\u0022DateOnly\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:210,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:213,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022},{\u0022line\u0022:309,\u0022token\u0022:\u0022FinancialDayCountConvention64\u0022,\u0022hint\u0022:\u0022financial-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj\u0022,\u0022sha256\u0022:\u00222fd2d837ccb4b28796576692f09dd8f62b0465187a8a0aa564e65d87f69a2d84\u0022,\u0022byteCount\u0022:695,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u00225ba1227c44ba15632816e7f9db0594f4aeeb213ffd53bdb3c80b7948ea6ac8d3\u0022,\u0022byteCount\u0022:4026,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj\u0022,\u0022sha256\u0022:\u0022b45f3767f9f67be9c4226dc5d9320f862f298d915be6f619eeda0018cbfac8f1\u0022,\u0022byteCount\u0022:787,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.statistics.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b0e2b6a09034512c521433d01f72dd09baafe5648e8977192965f3bbef7ded95\u0022,\u0022byteCount\u0022:4026,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.symbolics.tests/M4W01C03T2Tests.cs\u0022,\u0022sha256\u0022:\u00221eaae600765bd557ac5a5f8bf324eed017cd0ad82199ab9b97a4727725fe4668\u0022,\u0022byteCount\u0022:13313,\u0022authority\u0022:false,\u0022rows\u0022:[{\u0022line\u0022:69,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:238,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:248,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:283,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022},{\u0022line\u0022:285,\u0022token\u0022:\u0022TimeSpan\u0022,\u0022hint\u0022:\u0022unclassified-lexical-candidate\u0022}]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj\u0022,\u0022sha256\u0022:\u00222decfafca3b0800fc31e89210b0d9ed4a9936e292e939632045f59af0f5d8014\u0022,\u0022byteCount\u0022:881,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/projects/dw.tools.math.symbolics.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022e806ac8643259f67cf29745bf450083ba6b09385f487c1c8c428334a1e32ed1f\u0022,\u0022byteCount\u0022:4177,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m3-w01-c01/MathNetSmoke.csproj\u0022,\u0022sha256\u0022:\u00224ae710ff78f33cc254105823ca45fa7d4e245a0a334cd41e37f26f3dd9161d6c\u0022,\u0022byteCount\u0022:643,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m3-w01-c02/MathNetInteropSmoke.csproj\u0022,\u0022sha256\u0022:\u002274987b2cc879a8482c4232749e77e383922386667e2fa12c60c4293a4b403875\u0022,\u0022byteCount\u0022:647,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m3-w01-c03/ManagedLinearAlgebraSmoke.csproj\u0022,\u0022sha256\u0022:\u002274987b2cc879a8482c4232749e77e383922386667e2fa12c60c4293a4b403875\u0022,\u0022byteCount\u0022:647,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m3-w02-c01/ManagedStatisticsSmoke.csproj\u0022,\u0022sha256\u0022:\u0022baa8ce7df684eb95f10cfe92e1dd872447af5e73c1bbc052375a9811c5a143e9\u0022,\u0022byteCount\u0022:651,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m4-w01-c01-angouri/m4-angouri-smoke.csproj\u0022,\u0022sha256\u0022:\u002296f6ca033f2927be9b3d9135d9d894efcccd42ddac2da163651d4ef58efbd61c\u0022,\u0022byteCount\u0022:509,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m4-w01-c01-boundaries/m4-provider-boundaries.csproj\u0022,\u0022sha256\u0022:\u0022db6275998855ca12a482be921a26fefc07f27ba9f75ba18ad5147a8f0e4ed768\u0022,\u0022byteCount\u0022:644,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022path\u0022:\u0022tests/providers/m4-w01-c01-mathnet/m4-mathnet-smoke.csproj\u0022,\u0022sha256\u0022:\u0022f16d6c5e07d9fe188893a7de58b34ffde441381d904f29035544eccbadbbfcdb\u0022,\u0022byteCount\u0022:516,\u0022authority\u0022:true,\u0022rows\u0022:[]}\r\n{\u0022baseline\u0022:\u00224d7d445fb4c8d1de42123a42bf5ce28a3253c651\u0022,\u0022scope\u0022:\u0022tracked src/tests C# and project/props/targets/lock/config authorities plus root configs\u0022,\u0022digestKind\u0022:\u0022sha256 of ordinal path-tab-checkout-byte-sha256-LF rows; checkout line endings may differ by platform\u0022,\u0022manifestSha256\u0022:\u00227aac569a6e79c6284124e1e96bc6f131fee1c8d09f1865db81b59141c65b23a2\u0022,\u0022sdk\u0022:\u002211.0.101\u0022,\u0022runtime\u0022:\u0022.NET 11.0.1\u0022,\u0022os\u0022:\u0022Microsoft Windows 10.0.26100\u0022,\u0022architecture\u0022:\u0022X64\u0022,\u0022trackedPaths\u0022:687,\u0022selectedPaths\u0022:687,\u0022sources\u0022:529,\u0022authorities\u0022:158,\u0022matchedFiles\u0022:33,\u0022rows\u0022:237,\u0022counts\u0022:{\u0022DateTime\u0022:0,\u0022DateTimeOffset\u0022:0,\u0022DateOnly\u0022:16,\u0022TimeOnly\u0022:0,\u0022TimeSpan\u0022:13,\u0022TimeZoneInfo\u0022:0,\u0022TimeProvider\u0022:0,\u0022Duration\u0022:154,\u0022NodaTime\u0022:0,\u0022FinancialDayCountConvention64\u0022:38,\u0022BoundedDatedFinancialMath64\u0022:10,\u0022Actual365Fixed\u0022:6},\u0022limitation\u0022:\u0022Lexical candidates only, one row per line and token; no proof of semantic usage or absence outside scope.\u0022}\r\nRS786 temporal source inventory PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261210T110156Z-857d49fa5d490d6e",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "8368e0b556b8c17da8096545931992d667a8e8fe",
+  "invocationStartedAtUtc": "2026-12-10T11:01:56.0556484+00:00",
+  "invocationDurationMilliseconds": 102635,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS786",
+      "title": "Activate Observation and inventory pinned temporal source and dependencies",
+      "projectNodes": [
+        "M14-W01-C01-T1-B"
+      ]
+    },
+    "declared": {
+      "summary": "Activate Observation and locally inventory pinned temporal source and dependency authority without provider admission.",
+      "value": "Discover actual reuse and dependency boundaries before independent temporal runtime qualification.",
+      "debtChanges": [
+        "Lexical inventory is not semantic API accounting. BCL arithmetic, exact candidate custody and provider runtime evidence remain open.",
+        "M13/M15/M16 gates unchanged."
+      ],
+      "nextAction": "After durable delivery, freeze independent BCL expected rows and execute the isolated bounded BCL observations.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "README.md",
+        "docs/engineering/ObserveM14TemporalSourceInventory.cs",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m14-temporal-source-inventory-rs786.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json",
+        "docs/planning/versions/M14.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs786-pinned-temporal-source",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs786-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs786-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs786-temporal-source-inventory",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M14-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M14-W01-C01-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M14-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M14-W01-C01-T1",
+        "beforeState": "ready",
+        "afterState": "in-progress",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS786",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS786",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "8368e0b556b8c17da8096545931992d667a8e8fe",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "75c0510cebccf0e2e2d10a143f334772e4d8914d064f07e1aa0bc38ae14e3539"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: observe pinned temporal source and dependency inventory",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
