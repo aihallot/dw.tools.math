@@ -30,8 +30,8 @@ public sealed class M14ExactElapsedInstantTests
     [TestMethod]
     public void UniformScaleInstantsPreserveEpochFractionsAndDifferenceDirection()
     {
-        Assert.AreEqual(Scale, TemporalInstant.UniformUnixSecondsScaleId);
-        var origin = new TemporalInstant(Scale, ExactRational.Zero);
+        // Exercise the public scale constant through actual construction, then check against the independent literal.
+        var origin = new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId, ExactRational.Zero);
         var before = new TemporalInstant(Scale, new ExactRational(-1, 1));
         var after = origin.Add(new SignedElapsedDuration(new ExactRational(1, 3)));
         Assert.AreEqual(Scale, origin.ScaleId);
