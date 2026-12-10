@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "RS792",
+  "title": "Observe independent synthetic and version-pinned named-zone mappings",
+  "state": "prepared",
+  "commitMessage": "test: observe synthetic and version-pinned NodaTime zone boundaries",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Observe independent synthetic and TZDB 2026f Brussels gap/fold boundaries, strict refusal and explicit mapping against 46 literal rows.",
+    "value": "Establish finite version-pinned zone mapping evidence and distinguish offsets, skipped local values and ambiguous local values.",
+    "debtChanges": [
+      "Clock/time-scale and broader zone/calendar scope remain unqualified; observation reconciliation and provider decision remain open.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, reconcile all temporal observation receipts and explicitly dispose deferred semantics before readying Decision.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+    "docs/engineering/ObserveM14NodaTimeZones.cs",
+    "docs/engineering/fixtures/M14NodaTimeZones.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs792-pinned-temporal-zone-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "fff0e900696445c6d9401d219e8335567eb0c0fb",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS791/attempt-001.json",
+        ".workflow/runs/RS791/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+        ":(exclude)docs/engineering/ObserveM14NodaTimeZones.cs",
+        ":(exclude)docs/engineering/fixtures/M14NodaTimeZones.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs792-independent-nodatime-zones",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14NodaTimeZones.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}
