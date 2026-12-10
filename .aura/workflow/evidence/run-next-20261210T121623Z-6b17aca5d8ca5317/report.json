@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS790",
+  "attempt": 1,
+  "outcome": "failed",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": ".aura/workflow/local/corrections/RS790.json",
+  "startedAtUtc": "2026-12-10T12:17:11.253777\u002B00:00",
+  "completedAtUtc": "2026-12-10T12:17:17.9047507\u002B00:00",
+  "durationMilliseconds": 6650,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md",
+    "docs/engineering/RestoreM14NodaTimeCandidate.cs"
+  ],
+  "changedPaths": [
+    "docs/engineering/RestoreM14NodaTimeCandidate.cs",
+    "docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS790/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1500,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-35d51723d6fd47eb85cbe6676a60de55\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1500000,
+      "DurationMilliseconds": 549,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS789/attempt-001.json run=RS789 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS789/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS789/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS789/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS789/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md bytes=1934\r\n[files.replace-from-staged] CHANGED path=docs/engineering/RestoreM14NodaTimeCandidate.cs bytes=9049\r\n[payload] OK operations=29 changed=2 no-change=0 verified=27 artifacts=0\r\n",
+      "StandardError": "",
+      "StandardOutputOriginalBytes": 3356,
+      "StandardOutputSha256": "083f3c63b848118ba0eee0f803c00aef9ed01f1e51836b70baed4a16b3c6b5c1",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 0,
+      "StandardErrorSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "StandardErrorTruncated": false
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/local/reports/RS790/attempt-001.md",
+    "ArtifactRootPath": ".aura/workflow/local/reports/RS790/attempt-001-artifacts"
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs790-pinned-isolated-restore-surface",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs790-isolated-locked-nodatime-restore",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/RestoreM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": -532462766,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1200000,
+      "DurationMilliseconds": 5777,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=true nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=-532462766 workflowExitCode=-532462766 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=1200000 durationMilliseconds=5777\r\n11.0.101\r\n\r\n\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m14-rs790-nodatime-3debe81e585f4dfc929db9e89986784f\\m14-rs790-candidate.csproj (in 391 ms).\r\n\r\n\r\n",
+      "StandardError": "Unhandled exception. System.InvalidOperationException: Cache content hash mismatch\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Need|0_0(Boolean condition, String message) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\RestoreM14NodaTimeCandidate.cs:line 16\r\n   at Program.\u003C\u003CMain\u003E$\u003Eg__Verify|0_6(String cache, \u003C\u003Ec__DisplayClass0_0\u0026) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\RestoreM14NodaTimeCandidate.cs:line 122\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\docs\\engineering\\RestoreM14NodaTimeCandidate.cs:line 127\r\n   at Program.\u003CMain\u003E(String[] args)\r\n",
+      "StandardOutputOriginalBytes": 585,
+      "StandardOutputSha256": "9b37eb0ba36bbeff148baf191779e74e702bebb92982c1703d0c8f5ea697d116",
+      "StandardOutputTruncated": false,
+      "StandardErrorOriginalBytes": 625,
+      "StandardErrorSha256": "22310610f8cff7a1d819f496f1d10515f04440be1ecb56e3f8af3009d31b0470",
+      "StandardErrorTruncated": false
+    }
+  ],
+  "invocationId": "run-next-20261210T121623Z-6b17aca5d8ca5317",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "3243376600027c1134eb11cb74cb84e33ab2003d",
+  "invocationStartedAtUtc": "2026-12-10T12:16:23.9299601\u002B00:00",
+  "invocationDurationMilliseconds": 53974,
+  "git": {
+    "commitMessage": null,
+    "commitEligible": false,
+    "deliveryIntent": "none",
+    "deliveryStateAtReportWrite": "not-applicable"
+  },
+  "attemptAllocated": true,
+  "failureStage": "validation math-rs790-isolated-locked-nodatime-restore",
+  "failureClassification": "attempt-failed",
+  "localDiagnosticReport": ".aura/workflow/local/reports/RS790/attempt-001.json",
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/rs790/run-next-20261210T121623Z-6b17aca5d8ca5317"
+}
