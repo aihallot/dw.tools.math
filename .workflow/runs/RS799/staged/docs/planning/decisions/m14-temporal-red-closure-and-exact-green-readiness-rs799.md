@@ -1,0 +1,19 @@
+# M14 C02 — Bounded RED closure and first exact GREEN readiness (RS799)
+
+RS798 delivered at `652737fe4e190b814c3d71bad7a1ab32544611c1`, attempt 001, first-pass success, executor 0.1.82. The three delivered RED runs and four structural rehearsals per run establish the finite source, arithmetic and compiler baseline. Roadmap 0.1.472 closes only M14-W01-C02-T1-R and readies M14-W01-C02-T1-G. Phase and task stay in progress; VERIFY is not ready.
+
+| Run | Delivered commit | Observed result |
+| --- | --- | --- |
+| [RS796](../../../.aura/workflow/reports/RS796/attempt-001.json) | `425b455296ab7d997a2de881d3b94ed57d37e348` | 688 pinned source/config files, 3852 lexical rows; 44 independent proposed rows structurally checked, zero product-oracle executions. |
+| [RS797](../../../.aura/workflow/reports/RS797/attempt-001.json) | `d29fef7a2d1678110461ff934621ac3b4c1ab8eb` | Three passing tests cover six existing exact-rational witnesses; 27 supplemental rows bind the proposed exact limits and explicit civil/interval policies. |
+| [RS798](../../../.aura/workflow/reports/RS798/attempt-001.json) | `652737fe4e190b814c3d71bad7a1ab32544611c1` | Four positive runtime witnesses, three retained compiler refusals and one scoped missing temporal namespace; both real assemblies and locks verified. |
+
+The [RS798 preparation proof](../../../.workflow/runs/RS798/preparation-proof.json) and compiler result preserve two actual rebuilt retained assemblies: dw.quantities SHA-256 `7951c646777a34e26edb0f29e5600112ef096349233b4711807ab032ba2421c0` and dw.tools.math.scientific SHA-256 `7ac04837568f1970669816c837263aa03de9f09aa8cee02d82ed7092f9e59332`. The compiler report SHA-256 is `c56fa025a7991acbd234f990b75938ce5c0406176fa57e6633dd32e7af8e02f1`. Its local artifact is not a committed or separately backed-up binary. The exact diagnostics CS0029, CS0019 and CS0234 were observed; CS0234 establishes a scoped missing namespace, not future temporal type-safety evidence. Existing source and locks remained unchanged. No mutation-boundary violations.
+
+## Ready only the first GREEN slice
+
+Use the [bound first GREEN API and exact mutation paths](m14-temporal-compiled-red-and-first-green-contract-rs798.md), [concrete policy](m14-temporal-core-contract-refinement-rs797.md) and immutable [44 original](../evidence/m14-temporal-core-oracles-rs796.json) / [27 supplemental](../evidence/m14-temporal-core-limits-rs797.json) oracle rows. The six existing arithmetic rows are substrate evidence; the remaining temporal rows have not been executed against a product implementation.
+
+Implement only the proposed standalone temporal project and its first signed elapsed/instant contracts in the next separate controlled run. Reuse ExactRational and ExactRationalBudget; 2048-bit normalized numerator/denominator admission and 4096-bit intermediate/comparison ceiling; immutable distinct kinds, explicit uniform-unix-seconds-v1 scale and no implicit clock, rounding or physical-duration coercion. No NodaTime or external production package. Follow the nine proposed project/solution/source/test/lock paths in RS798. Locally generate the new lock files against the actual project graph, preserve existing locks, replay locked restore and audit, and exercise the exact literal/refusal cases. Bind lock generation and preservation to the actual workflow mechanism before execution. This readiness does not claim that any new project or implementation exists.
+
+Follow with compiled type-safety evidence against real new and retained assemblies, then civil/offset, calendar/age/week and interval-set implementation and verification. Keep every accepted C02 criterion including exact fractional intervals, explicit policies, range/overflow and physical/financial regression preservation. C03 representations, C04 versioned zones, broader clock/scale work, publication, Discovery and M13/M15/M16 gates remain unchanged. No production mutation or remote execution in RS799.
