@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.467 (RS794): [M14 temporal architecture Decision](docs/planning/decisions/m14-temporal-architecture-decision-rs794.md) selects provider-neutral exact/BCL core contracts and an isolated conditional NodaTime zone-adapter candidate. Decision active; no production provider admission. M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.468 (RS795): [M14 temporal Decision closure and core RED readiness](docs/planning/decisions/m14-temporal-decision-closure-and-core-red-readiness-rs795.md) closes C01 and readies C02 RED only. Provider-neutral exact/BCL core, conditional isolated zone-adapter candidate; no production dependency admission. M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
