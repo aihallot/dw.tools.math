@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.458 (RS779): [M16 electrochemistry reference and read-only Discovery verification](docs/planning/decisions/m16-electrochemistry-reference-and-discovery-verification-rs779.md) reconciles measured references, refusal and corrected-attempt evidence, and historical Discovery pins without new admissions. VERIFY remains active; diagnostic package-only and retained-byte recovery remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.459 (RS780): [M16 electrochemistry isolated diagnostic package consumer](docs/planning/decisions/m16-electrochemistry-diagnostic-package-consumer-rs780.md) qualifies two diagnostic archives, exact dependency and package-only replay of references/refusal identities. VERIFY remains active; measured package delivery and independent retained-byte recovery remain open. M13 and M15 stay blocked; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
