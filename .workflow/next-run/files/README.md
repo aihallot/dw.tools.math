@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.464 (RS785): [M14 temporal observation protocol](docs/planning/decisions/m14-temporal-observation-protocol-rs785.md) closes the bounded Question and readies independent source inventory and BCL observation only; the exact candidate remains unadmitted and M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.465 (RS786): [M14 pinned temporal source inventory](docs/planning/decisions/m14-temporal-source-inventory-rs786.md) activates only Observation and measures lexical source/dependency authority locally; BCL oracle and candidate comparison remain pending. M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
