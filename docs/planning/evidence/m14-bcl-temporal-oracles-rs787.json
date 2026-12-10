@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "baseline": "8d06a0c344cbbcae11ac393ce3b2d534ba435463",
+  "authority": "RS784 T01–T09; independent Gregorian arithmetic, integer ticks, signed epoch differences and literal synthetic zone offsets. No BCL outputs used to produce expected values.",
+  "scope": "T01–T07 fixed rows; T08 raw parse observation only, T09 existing physical/finance regressions deferred. No public contract or provider admission.",
+  "syntheticZone": {
+    "baseOffsetMinutes": 60,
+    "daylightDeltaMinutes": 60,
+    "startLocal": "2024-03-31T02:00:00",
+    "endLocal": "2024-10-27T03:00:00"
+  },
+  "rows": [
+    {
+      "id": "T01a",
+      "input": "Gregorian 2000-02-29 exists",
+      "expected": "2000-02-29"
+    },
+    {
+      "id": "T01b",
+      "input": "Gregorian 1900-02-29 invalid",
+      "expected": "refused"
+    },
+    {
+      "id": "T01c",
+      "input": "2000-02-28 plus one day",
+      "expected": "2000-02-29"
+    },
+    {
+      "id": "T02a",
+      "input": "2024-01-31 plus one calendar month, clamped",
+      "expected": "2024-02-29"
+    },
+    {
+      "id": "T02b",
+      "input": "2023-01-31 plus one calendar month, clamped",
+      "expected": "2023-02-28"
+    },
+    {
+      "id": "T03a",
+      "input": "1970-01-01T00:00:00Z in Unix seconds",
+      "expected": "0"
+    },
+    {
+      "id": "T03b",
+      "input": "1969-12-31T23:59:59Z in Unix seconds",
+      "expected": "-1"
+    },
+    {
+      "id": "T03c",
+      "input": "1969-12-31T23:59:59Z minus 1970-01-01T00:00:00Z, ticks",
+      "expected": "-10000000"
+    },
+    {
+      "id": "T04a",
+      "input": "2024-01-01T00:00:00+02:00 equals 2023-12-31T22:00:00Z as instant",
+      "expected": "true"
+    },
+    {
+      "id": "T04b",
+      "input": "Same pair, exact local fields and offset equality",
+      "expected": "false"
+    },
+    {
+      "id": "T04c",
+      "input": "First member of same pair, offset in minutes",
+      "expected": "120"
+    },
+    {
+      "id": "T05a",
+      "input": "One second represented in TimeSpan ticks",
+      "expected": "10000000"
+    },
+    {
+      "id": "T05b",
+      "input": "Positive one-tick round trip",
+      "expected": "1"
+    },
+    {
+      "id": "T05c",
+      "input": "Negative one-tick round trip",
+      "expected": "-1"
+    },
+    {
+      "id": "T05d",
+      "input": "One nanosecond in integral 100 ns ticks, mathematical representability only",
+      "expected": "false"
+    },
+    {
+      "id": "T06a",
+      "input": "Synthetic local 2024-03-31 02:30 gap",
+      "expected": "true"
+    },
+    {
+      "id": "T06b",
+      "input": "Synthetic local 2024-10-27 02:30 fold",
+      "expected": "true"
+    },
+    {
+      "id": "T06c",
+      "input": "Fold candidates UTC, ordinal sorted",
+      "expected": "2024-10-27T00:30:00Z;2024-10-27T01:30:00Z"
+    },
+    {
+      "id": "T06d",
+      "input": "Synthetic gap converted without mapping policy",
+      "expected": "refused"
+    },
+    {
+      "id": "T06e",
+      "input": "Explicit fixed offset +02:00 for local 2024-10-27 02:30",
+      "expected": "2024-10-27T00:30:00Z"
+    },
+    {
+      "id": "T07a",
+      "input": "DateOnly minimum",
+      "expected": "0001-01-01"
+    },
+    {
+      "id": "T07b",
+      "input": "DateOnly maximum",
+      "expected": "9999-12-31"
+    },
+    {
+      "id": "T07c",
+      "input": "DateOnly minimum minus one day",
+      "expected": "refused"
+    },
+    {
+      "id": "T07d",
+      "input": "DateOnly maximum plus one day",
+      "expected": "refused"
+    },
+    {
+      "id": "T07e",
+      "input": "Interior date offset +14:00, minutes",
+      "expected": "840"
+    },
+    {
+      "id": "T07f",
+      "input": "Interior date offset +14:01",
+      "expected": "refused"
+    },
+    {
+      "id": "T07g",
+      "input": "Minimum local date offset +14:00 creates UTC underflow",
+      "expected": "refused"
+    },
+    {
+      "id": "T07h",
+      "input": "Maximum local date offset -14:00 creates UTC overflow",
+      "expected": "refused"
+    },
+    {
+      "id": "T07i",
+      "input": "TimeSpan minimum ticks",
+      "expected": "-9223372036854775808"
+    },
+    {
+      "id": "T07j",
+      "input": "TimeSpan maximum ticks",
+      "expected": "9223372036854775807"
+    }
+  ]
+}
