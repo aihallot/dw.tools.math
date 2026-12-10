@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS786",2,"test: observe pinned temporal source and dependency inventory","0.1.82",1,0,1,false);
+p.Workflow.RequirePriorSuccess("RS786",2,"test: observe pinned temporal source and dependency inventory","0.1.82",1,0,1,false, expectedCorrectionMode: true, expectedCorrectionSourceAttempt: 1);
 p.Require.JsonValueEquals(".aura/workflow/reports/RS786/attempt-002.json","/boundaryViolations",new JsonArray());
 p.Require.JsonValueEquals(".aura/workflow/reports/RS786/attempt-002.json","/validations/0/Id",JsonValue.Create("math-rs786-temporal-source-inventory"));
 p.Require.JsonValueEquals(".aura/workflow/reports/RS786/attempt-002.json","/validations/0/ExitCode",JsonValue.Create(0));
