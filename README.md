@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.469 (RS796): [M14 pinned temporal core RED observation](docs/planning/decisions/m14-temporal-core-red-observation-rs796.md) activates C02 RED and freezes 44 proposed independent oracle rows with local source inventory. No production provider admission or GREEN readiness. M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.470 (RS797): [M14 bounded temporal core contract and reuse refinement](docs/planning/decisions/m14-temporal-core-contract-refinement-rs797.md) selects a proposed isolated exact temporal core boundary, freezes concrete RED policies and exercises existing rational substrate only. No temporal implementation, GREEN readiness or provider admission. M13/M15/M16 gates remain held.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
