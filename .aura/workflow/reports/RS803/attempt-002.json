@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS803",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-10T17:23:07.3875295+00:00",
+  "completedAtUtc": "2026-12-10T17:23:12.7105752+00:00",
+  "durationMilliseconds": 5323,
+  "projectNodes": [
+    "M14-W01-C02-T1-G"
+  ],
+  "mutationPaths": [
+    "src/projects/dw.tools.math.temporal/CalendarPeriod.cs",
+    "src/projects/dw.tools.math.temporal/MonthEndPolicy.cs",
+    "src/projects/dw.tools.math.temporal/LeapBirthdayPolicy.cs",
+    "src/projects/dw.tools.math.temporal/IsoWeekDate.cs",
+    "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs",
+    "tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs",
+    "docs/planning/decisions/m14-gregorian-period-age-iso-week-green-rs803.md"
+  ],
+  "changedPaths": [
+    "docs/planning/decisions/m14-gregorian-period-age-iso-week-green-rs803.md",
+    "src/projects/dw.tools.math.temporal/CalendarPeriod.cs",
+    "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs",
+    "src/projects/dw.tools.math.temporal/IsoWeekDate.cs",
+    "src/projects/dw.tools.math.temporal/LeapBirthdayPolicy.cs",
+    "src/projects/dw.tools.math.temporal/MonthEndPolicy.cs",
+    "tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261210T171856Z-482ccc1d63e4a02e"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261210T171856Z-482ccc1d63e4a02e",
+        "runId": "RS803",
+        "scope": "rs803",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs803-gregorian-calendar-and-retained-temporal-contracts",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs803/run-next-20261210T171856Z-482ccc1d63e4a02e"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS803/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1500,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-888281e9c54241a18074516a6166bdcc\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1500000,
+      "DurationMilliseconds": 545,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS802/attempt-001.json run=RS802 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS802/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS802/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS802/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS802/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02-T1-G state=in-progress\r\n[files.replace-from-staged] CHANGED path=src/projects/dw.tools.math.temporal/CalendarPeriod.cs bytes=1779\r\n[files.replace-from-staged] NOCHANGE path=src/projects/dw.tools.math.temporal/MonthEndPolicy.cs staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=src/projects/dw.tools.math.temporal/LeapBirthdayPolicy.cs staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=src/projects/dw.tools.math.temporal/IsoWeekDate.cs staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs staged content already installed\r\n[files.replace-from-staged] NOCHANGE path=docs/planning/decisions/m14-gregorian-period-age-iso-week-green-rs803.md staged content already installed\r\n[payload] OK operations=38 changed=1 no-change=6 verified=31 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS803/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS802/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS802 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "ec8a61e4acdbc37a2d5f8598256f16599e53a3db3d1165aef18f9122ee5a5e0b",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS802/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS802/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS802/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS802/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-B state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-C state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02-T1-G state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "96e9edac7c377e0b9e74082ce90faba40a2f323e7abd07b303056c28cf3e5fa1",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "src/projects/dw.tools.math.temporal/CalendarPeriod.cs",
+        "Status": 1,
+        "Summary": "bytes=1779",
+        "Details": null,
+        "BeforeSha256": "24ab7a0d5a8fd50233371405e35cfd3106622358424e02513093690b9fc4fd6d",
+        "AfterSha256": "acd86ddfa54a0359c8dfdd96320a55441877d13485a0ae312a1fea24dc6c042d",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "src/projects/dw.tools.math.temporal/MonthEndPolicy.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "27fc9b3d145264ff61650e11f287033ab22900e7df4c70c3179881a411981221",
+        "AfterSha256": "27fc9b3d145264ff61650e11f287033ab22900e7df4c70c3179881a411981221",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "src/projects/dw.tools.math.temporal/LeapBirthdayPolicy.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "cb29649d77d421f6ca0948a7cdbfc6beeaf019e403cb7db5d7730aae8cb0ca90",
+        "AfterSha256": "cb29649d77d421f6ca0948a7cdbfc6beeaf019e403cb7db5d7730aae8cb0ca90",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "src/projects/dw.tools.math.temporal/IsoWeekDate.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "ece33e3ce75f67804eb09d54442083060d98415fe8bbb25b0bd11914612ca9fd",
+        "AfterSha256": "ece33e3ce75f67804eb09d54442083060d98415fe8bbb25b0bd11914612ca9fd",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "f0b0b1b2a327304926ad742d3c50cd7b0acc5ae96866605642e5b97bfec75eda",
+        "AfterSha256": "f0b0b1b2a327304926ad742d3c50cd7b0acc5ae96866605642e5b97bfec75eda",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "dc3c4212863d8763605f2fd41e6a08134f6b0356129e2722d615631fe26f090b",
+        "AfterSha256": "dc3c4212863d8763605f2fd41e6a08134f6b0356129e2722d615631fe26f090b",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m14-gregorian-period-age-iso-week-green-rs803.md",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "31851f3f642e95de234a0bc4113b594ca0129f83246aac7eb2323f71322ba9f6",
+        "AfterSha256": "31851f3f642e95de234a0bc4113b594ca0129f83246aac7eb2323f71322ba9f6",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 25782,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "src/projects/dw.tools.math.temporal/CalendarPeriod.cs"
+    ],
+    "validations": [
+      {
+        "id": "math-rs803-pinned-retained-temporal-surface",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs803-gregorian-calendar-and-retained-temporal-contracts",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary",
+        "exact"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14ExactCivilOffsetTests|FullyQualifiedName~M14ExactElapsedInstantTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 4454,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=4454\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.temporal.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.tests\\Release\\net11.0\\dw.tools.math.temporal.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.tests\\Release\\net11.0\\dw.tools.math.temporal.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.tests\\Release\\net11.0\\dw.tools.math.temporal.tests.dll\r\n  Passed GregorianDatesAdmitLeapYearAndRefuseInvalidDatesAndOverflow [10 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-DATE|C01-C02=PASS|L01-L04=PASS\r\n\r\n\r\n  Passed CivilTimeUsesExactHalfOpenCoordinateAndScalarBudget [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-TIME|halfOpen=true|fractionExact=true|budget=true|PASS\r\n\r\n\r\n  Passed FixedOffsetsAreSecondGranularAndHaveExplicitLimits [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-OFFSET|L08-L08c=PASS|defaultZero=true\r\n\r\n\r\n  Passed DistinctOffsetRepresentationsCanDenoteSameExactInstant [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-REPRESENTATION|I06=PASS|structuralDistinct=true\r\n\r\n\r\n  Passed FractionBeforeEpochUsesFloorAndPreservesSecondOffset [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-FRACTION|I08-I09=PASS|floor=true\r\n\r\n\r\n  Passed CivilProjectionRangeDoesNotNarrowInstantRange [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-CIVIL-RANGE|I10=PASS|upperBoundary=true\r\n\r\n\r\n  Passed OffsetProjectionRefusesUnsupportedScaleNullAndUnrepresentableResult [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS802-REFUSALS|scale=true|null=true|resultBudget=true|PASS\r\n\r\n\r\n  Passed SignedElapsedLiteralsAndDefaultAreExact [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS800-ELAPSED|D01-D06=PASS|default=true|comparison=true\r\n\r\n\r\n  Passed UniformScaleInstantsPreserveEpochFractionsAndDifferenceDirection [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS800-INSTANT|I01-I03=PASS|signedDifference=true|scale=true\r\n\r\n\r\n  Passed UnsupportedScaleAndNullOperandsRefuseWithoutConstructingAnAlternateScale [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS800-SCALE|I04-I05=unsupported-scale-refused-at-construction|null=true|PASS\r\n\r\n\r\n  Passed NormalizedValueBudgetAdmitsBoundaryAndRefusesBothOversizedComponents [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS800-VALUE-LIMIT|L05a-L05c=PASS|normalizedBits=2048\r\n\r\n\r\n  Passed ArithmeticRefusesOversizedReturnedValuesAndConservativeIntermediates [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS800-OPERATION-LIMIT|L06a-L06b=PASS|intermediateBits=4096|noCancellationBypass=true\r\n\r\n\r\n  Passed MonthEndClampAndRejectAreExplicit [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-MONTH|C03-C04-C10=PASS|explicitPolicy=true\r\n\r\n\r\n  Passed CalendarComponentsAreSignedAndApplyMonthsBeforeDays [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-PERIOD|C09=PASS|signed=true|monthsFirst=true\r\n\r\n\r\n  Passed PeriodConversionAndCivilDomainOverflowRefuse [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-PERIOD-REFUSAL|checkedComponents=true|civilRange=true|noCancellation=true|PASS\r\n\r\n\r\n  Passed CompletedYearsUseTheExplicitAsOfDate [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-AGE|C06-C07-C11=PASS|explicitAsOf=true\r\n\r\n\r\n  Passed LeapBirthdayPolicyDeterminesNonLeapAnniversary [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-LEAP-AGE|C08-C08c=PASS|explicitPolicy=true\r\n\r\n\r\n  Passed IsoWeekYearIsDistinctFromGregorianYear [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS803-ISO-WEEK|W01-W03=PASS|boundaryYears=true\r\n\r\n\r\n\r\nTest Run Successful.\r\nTotal tests: 18\r\n     Passed: 18\r\n Total time: 0,7485 Seconds\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261210T172218Z-22bd64d966e8b808",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "3490db124546b89339667a1cccc51a704c3ec87f",
+  "invocationStartedAtUtc": "2026-12-10T17:22:18.090493+00:00",
+  "invocationDurationMilliseconds": 54620,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS803",
+      "title": "Implement explicit Gregorian periods completed age and ISO weeks",
+      "projectNodes": [
+        "M14-W01-C02-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Introduce signed calendar periods, explicit month-end and leap-anniversary policies, completed years and ISO week labels, with independent tests.",
+      "value": "Reuse civil dates and Gregorian/ISO primitives without conflating periods with elapsed time or embedding ambient policy.",
+      "debtChanges": [
+        "Exact intervals, explicit physical bridge and actual civil/calendar compiled refusals remain open.",
+        "NodaTime production adapter, publication and other gates unchanged."
+      ],
+      "nextAction": "After durable delivery, implement bounded half-open exact interval set operations, then qualify compiled civil/calendar/interval boundaries.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/planning/decisions/m14-gregorian-period-age-iso-week-green-rs803.md",
+        "src/projects/dw.tools.math.temporal/CalendarPeriod.cs",
+        "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs",
+        "src/projects/dw.tools.math.temporal/IsoWeekDate.cs",
+        "src/projects/dw.tools.math.temporal/LeapBirthdayPolicy.cs",
+        "src/projects/dw.tools.math.temporal/MonthEndPolicy.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs"
+      ],
+      "validations": [
+        {
+          "id": "math-rs803-pinned-retained-temporal-surface",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs803-gregorian-calendar-and-retained-temporal-contracts",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary",
+            "exact"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M14-W01-C02-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M14-W01-C02-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS803",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS803",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "3490db124546b89339667a1cccc51a704c3ec87f",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "826214e000a43a11eb2818203e153557e56e14480b7af56c2110bea5db1570a6"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "feat: add explicit Gregorian calendar periods age and ISO weeks",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
