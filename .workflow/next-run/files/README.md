@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.473 (RS800): [M14 first exact elapsed and instant GREEN slice](docs/planning/decisions/m14-first-exact-elapsed-instant-green-rs800.md) activates GREEN and introduces the provider-neutral temporal project with exact signed elapsed/instant contracts and local locked-restore tests. Remaining C02 slices and provider admission stay open. M13/M15/M16 gates remain held.
+Current roadmap revision 0.1.474 (RS807): [M14 bounded temporal GREEN closure and VERIFY readiness](docs/planning/decisions/m14-temporal-green-closure-and-verification-readiness-rs807.md) reconciles all 71 frozen oracle rows, 27 temporal and nine retained tests, and 12 positive/37 negative actual compiler cases. Fourteen temporal types are Documented-only; independent VERIFY is ready. C03/C04, provider admission and M13/M15/M16 gates remain unchanged.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
