@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.460 (RS781): [M16 electrochemistry independent retained diagnostic package verification](docs/planning/decisions/m16-electrochemistry-retained-package-verification-rs781.md) qualifies exact retained package readback, refusal and same-identity recovery without producer rebuild. VERIFY remains active; measured recovery and final reconciliation remain open. M13 and M15 stay blocked; no registry admission or publication.
+Current roadmap revision 0.1.461 (RS782): [M16 bounded electrochemistry closure and scientific registry dependency disposition](docs/planning/decisions/m16-electrochemistry-closure-and-scientific-registry-dependency-disposition-rs782.md) closes the qualified C03 VERIFY, task and phase from independent reference, compiler, Discovery and retained-byte evidence. C04 remains planned pending M13/M15 prerequisites; no registry admission or publication.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
