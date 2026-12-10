@@ -27,6 +27,18 @@ static string Run(string name, params string[] arguments)
 }
 static string[] Paths(string output) => output.Split('\0', StringSplitOptions.RemoveEmptyEntries).Order(StringComparer.Ordinal).ToArray();
 static string Sha(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+static void EmitJson(Action<Utf8JsonWriter> write)
+{
+    using var stream = new MemoryStream();
+    using (var writer = new Utf8JsonWriter(stream))
+    {
+        writer.WriteStartObject();
+        write(writer);
+        writer.WriteEndObject();
+        writer.Flush();
+    }
+    Console.WriteLine(Encoding.UTF8.GetString(stream.ToArray()));
+}
 static bool Authority(string path)
 {
     string name = Path.GetFileName(path);
@@ -84,7 +96,7 @@ foreach (string path in selected)
     string hash = Sha(bytes);
     bool authority = Authority(path);
     if (authority) authorities++; else sources++;
-    var rows = new List<object>();
+    var rows = new List<(int Line, string Token, string Hint)>();
     using var reader = new StreamReader(new MemoryStream(bytes, writable: false), new UTF8Encoding(false, true), detectEncodingFromByteOrderMarks: true);
     int lineNumber = 0;
     while (reader.ReadLine() is string line)
@@ -92,24 +104,52 @@ foreach (string path in selected)
         lineNumber++;
         foreach (string token in matcher.Matches(line).Select(match => match.Value).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
         {
-            rows.Add(new { line = lineNumber, token, hint = Hint(path, line) });
+            rows.Add((lineNumber, token, Hint(path, line)));
             counts[token]++; rowCount++;
         }
     }
     manifest.Append(path).Append('\t').Append(hash).Append('\n');
     if (rows.Count != 0) matchedFiles++;
     if (authority || rows.Count != 0)
-        Console.WriteLine(JsonSerializer.Serialize(new { path, sha256 = hash, byteCount = bytes.Length, authority, rows }));
+        EmitJson(writer =>
+        {
+            writer.WriteString("path", path);
+            writer.WriteString("sha256", hash);
+            writer.WriteNumber("byteCount", bytes.Length);
+            writer.WriteBoolean("authority", authority);
+            writer.WriteStartArray("rows");
+            foreach (var row in rows)
+            {
+                writer.WriteStartObject();
+                writer.WriteNumber("line", row.Line);
+                writer.WriteString("token", row.Token);
+                writer.WriteString("hint", row.Hint);
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+        });
 }
 foreach (string token in new[] { "Duration", "DateOnly", "FinancialDayCountConvention64" })
     if (counts[token] == 0) throw new InvalidOperationException("Missing expected lexical witness " + token);
-Console.WriteLine(JsonSerializer.Serialize(new {
-    baseline, scope = "tracked src/tests C# and project/props/targets/lock/config authorities plus root configs",
-    digestKind = "sha256 of ordinal path-tab-checkout-byte-sha256-LF rows; checkout line endings may differ by platform",
-    manifestSha256 = Sha(Encoding.UTF8.GetBytes(manifest.ToString())),
-    sdk = Run("dotnet", "--version").Trim(), runtime = RuntimeInformation.FrameworkDescription,
-    os = RuntimeInformation.OSDescription, architecture = RuntimeInformation.ProcessArchitecture.ToString(),
-    trackedPaths = tracked.Length, selectedPaths = selected.Length, sources, authorities, matchedFiles, rows = rowCount, counts,
-    limitation = "Lexical candidates only, one row per line and token; no proof of semantic usage or absence outside scope."
-}));
+EmitJson(writer =>
+{
+    writer.WriteString("baseline", baseline);
+    writer.WriteString("scope", "tracked src/tests C# and project/props/targets/lock/config authorities plus root configs");
+    writer.WriteString("digestKind", "sha256 of ordinal path-tab-checkout-byte-sha256-LF rows; checkout line endings may differ by platform");
+    writer.WriteString("manifestSha256", Sha(Encoding.UTF8.GetBytes(manifest.ToString())));
+    writer.WriteString("sdk", Run("dotnet", "--version").Trim());
+    writer.WriteString("runtime", RuntimeInformation.FrameworkDescription);
+    writer.WriteString("os", RuntimeInformation.OSDescription);
+    writer.WriteString("architecture", RuntimeInformation.ProcessArchitecture.ToString());
+    writer.WriteNumber("trackedPaths", tracked.Length);
+    writer.WriteNumber("selectedPaths", selected.Length);
+    writer.WriteNumber("sources", sources);
+    writer.WriteNumber("authorities", authorities);
+    writer.WriteNumber("matchedFiles", matchedFiles);
+    writer.WriteNumber("rows", rowCount);
+    writer.WriteStartObject("counts");
+    foreach (string token in tokens) writer.WriteNumber(token, counts[token]);
+    writer.WriteEndObject();
+    writer.WriteString("limitation", "Lexical candidates only, one row per line and token; no proof of semantic usage or absence outside scope.");
+});
 Console.WriteLine("RS786 temporal source inventory PASS");
