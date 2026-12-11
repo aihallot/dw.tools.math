@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.474 (RS807): [M14 bounded temporal GREEN closure and VERIFY readiness](docs/planning/decisions/m14-temporal-green-closure-and-verification-readiness-rs807.md) reconciles all 71 frozen oracle rows, 27 temporal and nine retained tests, and 12 positive/37 negative actual compiler cases. Fourteen temporal types are Documented-only; independent VERIFY is ready. C03/C04, provider admission and M13/M15/M16 gates remain unchanged.
+Current roadmap revision 0.1.475 (RS808): [Independent temporal runtime verification](docs/planning/decisions/m14-independent-temporal-runtime-verification-rs808.md) activates bounded VERIFY and independently replays 61 frozen runtime rows, including exact R13 ordering. Compiler-only rows, retained regressions, compiled member accounting and Discovery remain open; no registry admission or publication.
+
+Prior roadmap revision 0.1.474 (RS807): [M14 bounded temporal GREEN closure and VERIFY readiness](docs/planning/decisions/m14-temporal-green-closure-and-verification-readiness-rs807.md) reconciles all 71 frozen oracle rows, 27 temporal and nine retained tests, and 12 positive/37 negative actual compiler cases. Fourteen temporal types are Documented-only; independent VERIFY is ready. C03/C04, provider admission and M13/M15/M16 gates remain unchanged.
 
 Independent .NET 11 mathematical computation and representation libraries for applications, scientific consumers and agents. **Math does not depend on AURA, Decision or MCDM.**
 
