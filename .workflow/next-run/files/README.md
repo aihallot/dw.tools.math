@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.477 (RS810): [Retained temporal regression and Discovery verification](docs/planning/decisions/m14-temporal-retained-regression-and-discovery-verification-rs810.md) replays six independent substrate rows, reconciles the runtime/compiler evidence, and verifies retained physical and financial profiles and read-only Discovery. VERIFY closure remains open; no publication.
+Current roadmap revision 0.1.478 (RS811): [Bounded temporal VERIFY closure and representation RED readiness](docs/planning/decisions/m14-temporal-core-verify-closure-and-representation-red-readiness-rs811.md) closes C02 from the 71 reconciled oracle identities, 14 compiled type rosters and retained regression/Discovery evidence; C03 RED ready. No provider, distribution or registry admission.
+
+Prior roadmap revision 0.1.477 (RS810): [Retained temporal regression and Discovery verification](docs/planning/decisions/m14-temporal-retained-regression-and-discovery-verification-rs810.md) replays six independent substrate rows, reconciles the runtime/compiler evidence, and verifies retained physical and financial profiles and read-only Discovery. VERIFY closure remains open; no publication.
 
 Prior roadmap revision 0.1.476 (RS809): [Independent compiled temporal API verification](docs/planning/decisions/m14-independent-temporal-compiled-api-verification-rs809.md) checks the fourteen-type public member roster and replays actual-binary compiler contracts. Retained substrate/physical/financial regression, Discovery registry parity and VERIFY closure remain open; no publication.
 
