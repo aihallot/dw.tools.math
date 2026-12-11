@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.480 (RS813): [Exact Unix representation RED refinement](docs/planning/decisions/m14-uniform-unix-exact-contract-refinement-rs813.md) selects a proposed typed uniform Unix Int64 facade using existing checked rational scaling and observes actual compiler gaps. Other representation families and rounding/loss remain RED work; no implementation or publication.
+Current roadmap revision 0.1.481 (RS814): [Temporal rounding and loss RED refinement](docs/planning/decisions/m14-temporal-rounding-loss-contract-refinement-rs814.md) proposes a shared bounded numeric rounding helper and explicit Unix rounded result with exact signed loss; observes retained formatter/reporting and compiler gaps. Other families remain RED work; no production admission.
+
+Prior roadmap revision 0.1.480 (RS813): [Exact Unix representation RED refinement](docs/planning/decisions/m14-uniform-unix-exact-contract-refinement-rs813.md) selects a proposed typed uniform Unix Int64 facade using existing checked rational scaling and observes actual compiler gaps. Other representation families and rounding/loss remain RED work; no implementation or publication.
 
 Prior roadmap revision 0.1.479 (RS812): [Temporal representation RED observation](docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md) activates C03 RED and freezes 76 proposed conversion/resolution/refusal references across nine families with a pinned lexical source inventory. No product oracle execution or provider/registry admission.
 
