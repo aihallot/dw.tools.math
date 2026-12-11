@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.478",
+  "plan_version": "0.1.479",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13765,7 +13765,7 @@
       "title": "Representation conversions and resolution",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M14-W01-C02"
       ],
@@ -13813,7 +13813,10 @@
         "src/projects/dw.tools.math.temporal/packages.lock.json",
         "tests/projects/dw.tools.math.temporal.tests/M14IndependentTemporalReferenceTests.cs",
         "docs/engineering/ObserveM14TemporalRepresentationSurface.cs",
-        "docs/planning/evidence/m14-temporal-representation-oracles.json"
+        "docs/planning/evidence/m14-temporal-representation-oracles.json",
+        ".aura/workflow/reports/RS811/attempt-001.json",
+        ".workflow/runs/RS811/preparation-proof.json",
+        "docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13826,14 +13829,14 @@
           "title": "Representation conversions and resolution",
           "behavior": "Qualify ISO8601/RFC3339, Unix seconds/ms/us/ns, CLR ticks, OLE, Excel 1900/1904, Julian/MJD, NTP and GPS/TAI/UTC through explicitly admitted scale-specific adapters.",
           "test_case": "Independent epoch, resolution, rounding, Excel phantom day, range and leap-second fixtures; refuse unsupported scales and ambiguous precision; loss recorded.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -13853,8 +13856,8 @@
           ]
         }
       ],
-      "readiness": "Ready for bounded C03 RED source/contract observation only; freeze independent conversion, range, resolution, ambiguity and refusal oracles before any production change. GREEN and VERIFY remain planned.",
-      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes."
+      "readiness": "RS812 activates C03 RED and freezes 76 proposed representation conversion, resolution and refusal rows across nine families. Pinned lexical source/authority observation only; actual compiled gap, standards/profile boundaries and adapter admission remain RED work.",
+      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes. RS812 freezes 76 independently authored proposed rows and introduces the pinned read-only representation source inventory. Exact epoch/reference arithmetic is distinct from standards conformance, product behavior and future API selection. Preserve all family rows and refine precise scopes, bounds, syntax and loss contracts before GREEN; no historical oracle rewrite."
     },
     {
       "id": "M14-W01-C04",
