@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.478 (RS811): [Bounded temporal VERIFY closure and representation RED readiness](docs/planning/decisions/m14-temporal-core-verify-closure-and-representation-red-readiness-rs811.md) closes C02 from the 71 reconciled oracle identities, 14 compiled type rosters and retained regression/Discovery evidence; C03 RED ready. No provider, distribution or registry admission.
+Current roadmap revision 0.1.479 (RS812): [Temporal representation RED observation](docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md) activates C03 RED and freezes 76 proposed conversion/resolution/refusal references across nine families with a pinned lexical source inventory. No product oracle execution or provider/registry admission.
+
+Prior roadmap revision 0.1.478 (RS811): [Bounded temporal VERIFY closure and representation RED readiness](docs/planning/decisions/m14-temporal-core-verify-closure-and-representation-red-readiness-rs811.md) closes C02 from the 71 reconciled oracle identities, 14 compiled type rosters and retained regression/Discovery evidence; C03 RED ready. No provider, distribution or registry admission.
 
 Prior roadmap revision 0.1.477 (RS810): [Retained temporal regression and Discovery verification](docs/planning/decisions/m14-temporal-retained-regression-and-discovery-verification-rs810.md) replays six independent substrate rows, reconciles the runtime/compiler evidence, and verifies retained physical and financial profiles and read-only Discovery. VERIFY closure remains open; no publication.
 
