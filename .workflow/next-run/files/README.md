@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.479 (RS812): [Temporal representation RED observation](docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md) activates C03 RED and freezes 76 proposed conversion/resolution/refusal references across nine families with a pinned lexical source inventory. No product oracle execution or provider/registry admission.
+Current roadmap revision 0.1.480 (RS813): [Exact Unix representation RED refinement](docs/planning/decisions/m14-uniform-unix-exact-contract-refinement-rs813.md) selects a proposed typed uniform Unix Int64 facade using existing checked rational scaling and observes actual compiler gaps. Other representation families and rounding/loss remain RED work; no implementation or publication.
+
+Prior roadmap revision 0.1.479 (RS812): [Temporal representation RED observation](docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md) activates C03 RED and freezes 76 proposed conversion/resolution/refusal references across nine families with a pinned lexical source inventory. No product oracle execution or provider/registry admission.
 
 Prior roadmap revision 0.1.478 (RS811): [Bounded temporal VERIFY closure and representation RED readiness](docs/planning/decisions/m14-temporal-core-verify-closure-and-representation-red-readiness-rs811.md) closes C02 from the 71 reconciled oracle identities, 14 compiled type rosters and retained regression/Discovery evidence; C03 RED ready. No provider, distribution or registry admission.
 
