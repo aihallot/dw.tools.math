@@ -19,3 +19,7 @@ Literal epoch arithmetic, explicit resolution, signed rounding error (represente
 The read-only C# inventory adapts the retained C02 source inventory to the immutable RS811 baseline; it enumerates tracked C# and dependency authorities, hashes checkout bytes, records lexical candidates and validates oracle identity, family counts and unique rows. It is not proof of actual compiled API presence or absence. Local artifact stays ignored; durable report records summary and digest. Follow-up RED must inspect the observed candidates, qualify actual compiler/API gaps, settle exact adapter-specific admission/refusal, ranges, syntax and rounding contracts, and select bounded focused tests before GREEN.
 
 Roadmap 0.1.479; no production, project/lock, Discovery registry, provider or publication mutation. C03 GREEN/VERIFY and C04 remain not-ready.
+
+## Same-run correction after attempt 001
+
+The focused inventory failed on an invalid positive lexical-witness assertion for `DateTimeOffset` (durable failure publication `979d18c295f8967b3ebd1f863a07491d4c670683`). This was an observation-authoring error: RS786 already recorded zero matches for that token in the scoped inventory; RS787's BCL probe resides outside `src/tests`. Retain the six delivered core positive witnesses, the full original token search scope and counts, and explicitly report zero-match candidates. A zero lexical count is neither a failure nor proof of semantic absence. No oracle, acceptance criterion, validation selection, mutation boundary or roadmap transition changes.

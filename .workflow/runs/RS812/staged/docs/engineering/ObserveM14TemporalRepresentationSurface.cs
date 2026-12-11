@@ -180,8 +180,12 @@ foreach (string path in selected)
             writer.WriteEndArray();
         }));
 }
-foreach (string token in new[] { "TemporalInstant", "SignedElapsedDuration", "OffsetCivilDateTime", "CivilDate", "ExactRational", "ExactRationalBudget", "DateTimeOffset", "TimeSpan" })
-    if (counts[token] == 0) throw new InvalidOperationException("Missing expected lexical witness " + token);
+// Only the delivered core identities are mandatory positive witnesses.
+// BCL and representation candidates are observations, including zero matches.
+// RS786 already observed zero DateTimeOffset matches in its scoped source inventory;
+// RS787 separately executed BCL engineering probes outside src/tests.
+foreach (string token in new[] { "TemporalInstant", "SignedElapsedDuration", "OffsetCivilDateTime", "CivilDate", "ExactRational", "ExactRationalBudget" })
+    if (counts[token] == 0) throw new InvalidOperationException("Missing delivered core lexical witness " + token);
 string summary = EmitJson(writer =>
 {
     writer.WriteString("baseline", baseline);
@@ -202,6 +206,9 @@ string summary = EmitJson(writer =>
     foreach (string token in tokens) writer.WriteNumber(token, counts[token]);
     writer.WriteNumber("distinctMatchedIdentifiers", counts.Count(pair => pair.Value > 0));
     writer.WriteEndObject();
+    writer.WriteStartArray("zeroMatchTokens");
+    foreach (string token in tokens.Where(token => counts[token] == 0)) writer.WriteStringValue(token);
+    writer.WriteEndArray();
     writer.WriteString("oracleSha256", Sha(oracleBytes));
     writer.WriteNumber("frozenRows", 76);
     writer.WriteNumber("oracleFamilies", 9);
