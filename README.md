@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.476 (RS809): [Independent compiled temporal API verification](docs/planning/decisions/m14-independent-temporal-compiled-api-verification-rs809.md) checks the fourteen-type public member roster and replays actual-binary compiler contracts. Retained substrate/physical/financial regression, Discovery registry parity and VERIFY closure remain open; no publication.
+Current roadmap revision 0.1.477 (RS810): [Retained temporal regression and Discovery verification](docs/planning/decisions/m14-temporal-retained-regression-and-discovery-verification-rs810.md) replays six independent substrate rows, reconciles the runtime/compiler evidence, and verifies retained physical and financial profiles and read-only Discovery. VERIFY closure remains open; no publication.
+
+Prior roadmap revision 0.1.476 (RS809): [Independent compiled temporal API verification](docs/planning/decisions/m14-independent-temporal-compiled-api-verification-rs809.md) checks the fourteen-type public member roster and replays actual-binary compiler contracts. Retained substrate/physical/financial regression, Discovery registry parity and VERIFY closure remain open; no publication.
 
 Prior roadmap revision 0.1.475 (RS808): [Independent temporal runtime verification](docs/planning/decisions/m14-independent-temporal-runtime-verification-rs808.md) activates bounded VERIFY and independently replays 61 frozen runtime rows, including exact R13 ordering. Compiler-only rows, retained regressions, compiled member accounting and Discovery remain open; no registry admission or publication.
 
