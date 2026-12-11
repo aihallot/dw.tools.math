@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "baseline": "5ead590b5c2b5eecbddbbb1e96c6ca93a1c0b66f",
+  "scope": "M14-W01-C03 bounded RED: independent proposed literal/policy witnesses; not executed against a product adapter and not a standards conformance assertion.",
+  "authority": [
+    "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+    "docs/planning/decisions/m14-temporal-core-verify-closure-and-representation-red-readiness-rs811.md",
+    "docs/planning/evidence/m14-bcl-temporal-oracles-rs787.json"
+  ],
+  "conventions": {
+    "epoch": "uniform-unix-seconds-v1, only where explicitly declared",
+    "exact": "normalized rational seconds or civil labels; exact default",
+    "rounding": "candidate signed error = represented minus source; no admission yet",
+    "representation": "civil-only OLE/Excel until explicit offset/scale projection",
+    "limitations": "Literal arithmetic and proposed policy fixtures, not a normative grammar/range specification. Standards, adapter scope, provider behaviors and compile-time gaps require further RED refinement."
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T00:00:00Z in explicitly declared uniform Unix-seconds model",
+      "expected": "0/1 s",
+      "basis": "epoch identity; Z label is not leap-second-aware UTC authority",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S02",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1969-12-31T23:59:59.999999999Z in the same model",
+      "expected": "-1/1000000000 s",
+      "basis": "negative fractional coordinate",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S03",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "2024-01-01T00:00:00+02:00",
+      "expected": "1704060000/1 s",
+      "basis": "explicit offset subtraction",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S04",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T00:00:00.000000001Z",
+      "expected": "1/1000000000 s",
+      "basis": "finite decimal exactness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S05",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T00:00:00 without offset or zone",
+      "expected": "refuse instant projection",
+      "basis": "no implied instant",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S06",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T00:00:00-00:00 in strict RFC3339 instant profile",
+      "expected": "refuse unknown-offset-as-known-UTC",
+      "basis": "preserve unknown offset semantics; profile subject to standards review",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S07",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "2016-12-31T23:59:60Z in uniform-seconds model",
+      "expected": "refuse unsupported leap literal",
+      "basis": "no leap fidelity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S08",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1900-02-29T00:00:00Z",
+      "expected": "refuse invalid civil date",
+      "basis": "Gregorian range/date validation",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S09",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "format epoch +1/3 second as exact finite decimal fractional seconds",
+      "expected": "refuse exact decimal format",
+      "basis": "no finite base-10 expansion",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S10",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T00:00:00+18:01 under existing Math fixed offset bound",
+      "expected": "refuse offset outside +/-64800 s",
+      "basis": "Math bound, not general syntax limit",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S11",
+      "family": "ISO8601/RFC3339 strict candidate",
+      "input": "1970-01-01T24:00:00Z in proposed strict hour 00..23 subset",
+      "expected": "refuse in this subset",
+      "basis": "do not assert blanket ISO8601 prohibition",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U01",
+      "family": "Unix counts and explicit resolution",
+      "input": "integer 0 seconds since uniform Unix epoch",
+      "expected": "0/1 s",
+      "basis": "epoch",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U02",
+      "family": "Unix counts and explicit resolution",
+      "input": "integer -1 seconds",
+      "expected": "-1/1 s",
+      "basis": "signed count",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U03",
+      "family": "Unix counts and explicit resolution",
+      "input": "integer -1 milliseconds",
+      "expected": "-1/1000 s",
+      "basis": "signed fractional coordinate",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U04",
+      "family": "Unix counts and explicit resolution",
+      "input": "integer -1 microseconds",
+      "expected": "-1/1000000 s",
+      "basis": "signed fractional coordinate",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U05",
+      "family": "Unix counts and explicit resolution",
+      "input": "integer -1 nanoseconds",
+      "expected": "-1/1000000000 s",
+      "basis": "signed fractional coordinate",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U06",
+      "family": "Unix counts and explicit resolution",
+      "input": "epoch +1/2 s to integer milliseconds exactly",
+      "expected": "500",
+      "basis": "exact scaling",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U07",
+      "family": "Unix counts and explicit resolution",
+      "input": "epoch -1/2 s to integer seconds exactly",
+      "expected": "refuse nonintegral count",
+      "basis": "no silent truncation",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U08",
+      "family": "Unix counts and explicit resolution",
+      "input": "epoch +1/3 s to integer nanoseconds exactly",
+      "expected": "refuse nonintegral count",
+      "basis": "exact rational not representable",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U09",
+      "family": "Unix counts and explicit resolution",
+      "input": "untyped integer 1000 with no seconds/ms/us/ns identity",
+      "expected": "refuse ambiguous unit",
+      "basis": "unit required",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U10",
+      "family": "Unix counts and explicit resolution",
+      "input": "explicit Int64 export of count 9223372036854775807",
+      "expected": "9223372036854775807",
+      "basis": "bounded export candidate",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U11",
+      "family": "Unix counts and explicit resolution",
+      "input": "explicit Int64 export of count 9223372036854775808",
+      "expected": "refuse range overflow",
+      "basis": "does not bound all Math exact instants",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U12",
+      "family": "Unix counts and explicit resolution",
+      "input": "explicit Int64 export of count -9223372036854775808",
+      "expected": "-9223372036854775808",
+      "basis": "signed minimum",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "U13",
+      "family": "Unix counts and explicit resolution",
+      "input": "explicit Int64 export of count -9223372036854775809",
+      "expected": "refuse range overflow",
+      "basis": "signed underflow",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q01",
+      "family": "Resolution and rounding policy candidates",
+      "input": "floor -1/2 s to whole seconds",
+      "expected": "count=-1; represented=-1/1 s; error=represented-source=-1/2 s",
+      "basis": "floor toward negative infinity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q02",
+      "family": "Resolution and rounding policy candidates",
+      "input": "truncate -1/2 s to whole seconds",
+      "expected": "count=0; represented=0/1 s; error=+1/2 s",
+      "basis": "toward zero",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q03",
+      "family": "Resolution and rounding policy candidates",
+      "input": "ceiling +1/3 s to whole seconds",
+      "expected": "count=1; represented=1/1 s; error=+2/3 s",
+      "basis": "toward positive infinity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q04",
+      "family": "Resolution and rounding policy candidates",
+      "input": "nearest ties-to-even +1/2 s to whole seconds",
+      "expected": "count=0; represented=0/1 s; error=-1/2 s",
+      "basis": "explicit tie policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q05",
+      "family": "Resolution and rounding policy candidates",
+      "input": "nearest ties-to-even +3/2 s to whole seconds",
+      "expected": "count=2; represented=2/1 s; error=+1/2 s",
+      "basis": "explicit tie policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q06",
+      "family": "Resolution and rounding policy candidates",
+      "input": "nearest ties-to-even -3/2 s to whole seconds",
+      "expected": "count=-2; represented=-2/1 s; error=-1/2 s",
+      "basis": "negative tie",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q07",
+      "family": "Resolution and rounding policy candidates",
+      "input": "nearest ties-to-even -1/2 s to whole seconds",
+      "expected": "count=0; represented=0/1 s; error=+1/2 s",
+      "basis": "negative tie to zero",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "Q08",
+      "family": "Resolution and rounding policy candidates",
+      "input": "round +1/3 s without named mode and resolution",
+      "expected": "refuse unspecified policy",
+      "basis": "exact default; no implicit lossy conversion",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K01",
+      "family": "CLR ticks",
+      "input": "DateTime-like civil tick count 621355968000000000 in explicitly defined UTC-like uniform mapping",
+      "expected": "0/1 s",
+      "basis": "0001-01-01 origin, 100 ns ticks",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K02",
+      "family": "CLR ticks",
+      "input": "civil tick count 621355967999999999 with same authority",
+      "expected": "-1/10000000 s",
+      "basis": "pre-epoch tick",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K03",
+      "family": "CLR ticks",
+      "input": "civil tick count 0 with same authority",
+      "expected": "-62135596800/1 s",
+      "basis": "minimum civil tick",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K04",
+      "family": "CLR ticks",
+      "input": "civil tick count 3155378975999999999 with same authority",
+      "expected": "2534023007999999999/10000000 s",
+      "basis": "maximum civil tick",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K05",
+      "family": "CLR ticks",
+      "input": "civil tick count -1",
+      "expected": "refuse civil range",
+      "basis": "different from signed elapsed ticks",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K06",
+      "family": "CLR ticks",
+      "input": "civil tick count 3155378976000000000",
+      "expected": "refuse civil range",
+      "basis": "maximum plus one",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K07",
+      "family": "CLR ticks",
+      "input": "epoch +1 ns to civil ticks exactly",
+      "expected": "refuse resolution loss",
+      "basis": "one tick=100 ns",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K08",
+      "family": "CLR ticks",
+      "input": "TimeSpan-like signed elapsed ticks -1",
+      "expected": "-1/10000000 s elapsed, not instant",
+      "basis": "kind distinction",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "K09",
+      "family": "CLR ticks",
+      "input": "civil ticks without explicit kind/epoch/offset authority",
+      "expected": "refuse instant projection",
+      "basis": "no ambient local conversion",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O01",
+      "family": "OLE Automation date candidate",
+      "input": "OLE serial 0 under explicit 1899-12-30 origin",
+      "expected": "1899-12-30T00:00:00 civil",
+      "basis": "OLE label only",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O02",
+      "family": "OLE Automation date candidate",
+      "input": "OLE serial +1/4",
+      "expected": "1899-12-30T06:00:00 civil",
+      "basis": "fractional day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O03",
+      "family": "OLE Automation date candidate",
+      "input": "OLE serial -1/4",
+      "expected": "1899-12-30T06:00:00 civil",
+      "basis": "OLE negative fractional convention, not linear signed days",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O04",
+      "family": "OLE Automation date candidate",
+      "input": "OLE serial -5/4",
+      "expected": "1899-12-29T06:00:00 civil",
+      "basis": "negative integer day and absolute fractional clock",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O05",
+      "family": "OLE Automation date candidate",
+      "input": "exact reverse serial selection for origin day 06:00 without canonicalization policy",
+      "expected": "refuse ambiguous serial choice or require explicit canonical rule",
+      "basis": "two serials represent same civil label",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "O06",
+      "family": "OLE Automation date candidate",
+      "input": "OLE civil label without explicit offset/scale",
+      "expected": "refuse instant projection",
+      "basis": "no implied zone",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E01",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 1",
+      "expected": "1900-01-01 civil",
+      "basis": "1900 system",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E02",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 59",
+      "expected": "1900-02-28 civil",
+      "basis": "before phantom day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E03",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 60",
+      "expected": "refuse phantom 1900-02-29",
+      "basis": "not Gregorian civil date",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E04",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 61",
+      "expected": "1900-03-01 civil",
+      "basis": "after phantom day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E05",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 121/2",
+      "expected": "refuse phantom-day fraction",
+      "basis": "60.5 remains fictional day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E06",
+      "family": "Excel date system candidate",
+      "input": "Excel 1904 serial 0",
+      "expected": "1904-01-01 civil",
+      "basis": "1904 system",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E07",
+      "family": "Excel date system candidate",
+      "input": "Excel 1904 serial 1/2",
+      "expected": "1904-01-01T12:00:00 civil",
+      "basis": "fractional day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E08",
+      "family": "Excel date system candidate",
+      "input": "Excel 1900 serial 1462 versus Excel 1904 serial 0",
+      "expected": "same civil date 1904-01-01",
+      "basis": "date-system shift",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E09",
+      "family": "Excel date system candidate",
+      "input": "Excel serial 1 without date-system declaration",
+      "expected": "refuse ambiguous epoch",
+      "basis": "no inferred workbook setting",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E10",
+      "family": "Excel date system candidate",
+      "input": "Excel civil label without explicit offset/scale",
+      "expected": "refuse instant projection",
+      "basis": "civil representation not instant",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J01",
+      "family": "Julian and modified Julian day candidate",
+      "input": "JD 4881175/2 with explicit uniform day and Unix-origin convention",
+      "expected": "0/1 s",
+      "basis": "JD 2440587.5",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J02",
+      "family": "Julian and modified Julian day candidate",
+      "input": "MJD 40587 under same convention",
+      "expected": "0/1 s",
+      "basis": "MJD=JD-2400000.5",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J03",
+      "family": "Julian and modified Julian day candidate",
+      "input": "JD 2440588 under same convention",
+      "expected": "43200/1 s",
+      "basis": "noon offset",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J04",
+      "family": "Julian and modified Julian day candidate",
+      "input": "MJD 81173/2 under same convention",
+      "expected": "-43200/1 s",
+      "basis": "half day before epoch",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J05",
+      "family": "Julian and modified Julian day candidate",
+      "input": "JD 2451545 under same convention",
+      "expected": "946728000/1 s",
+      "basis": "2000-01-01 noon computational reference",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "J06",
+      "family": "Julian and modified Julian day candidate",
+      "input": "JD/MJD without scale and day convention",
+      "expected": "refuse ambiguous time authority",
+      "basis": "astronomical scales not implied",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N01",
+      "family": "NTP era and fractional wire candidate",
+      "input": "era 0, seconds field 2208988800, fraction field 0, explicitly uniform mapping",
+      "expected": "0/1 s",
+      "basis": "1900-01-01 origin",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N02",
+      "family": "NTP era and fractional wire candidate",
+      "input": "era 0, seconds field 2208988799, fraction field 2147483648",
+      "expected": "-1/2 s",
+      "basis": "binary fraction 2^31/2^32",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N03",
+      "family": "NTP era and fractional wire candidate",
+      "input": "era 0, seconds field 2208988800, fraction field 1",
+      "expected": "1/4294967296 s",
+      "basis": "exact 32-bit fractional resolution",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N04",
+      "family": "NTP era and fractional wire candidate",
+      "input": "era 1, seconds field 0, fraction field 0",
+      "expected": "2085978496/1 s",
+      "basis": "2^32 rollover in uniform model",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N05",
+      "family": "NTP era and fractional wire candidate",
+      "input": "seconds field 0 without era or independent era authority",
+      "expected": "refuse ambiguous era",
+      "basis": "no current-clock inference",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N06",
+      "family": "NTP era and fractional wire candidate",
+      "input": "fraction field 4294967296",
+      "expected": "refuse unsigned 32-bit field overflow",
+      "basis": "field range",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "N07",
+      "family": "NTP era and fractional wire candidate",
+      "input": "epoch +1/3 s to exact NTP fractional field",
+      "expected": "refuse nonintegral field",
+      "basis": "no implicit rounding",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X01",
+      "family": "Unsupported scale and provenance",
+      "input": "GPS epoch 1980-01-06 with GPS time count 0 to uniform instant without scale adapter",
+      "expected": "refuse unsupported scale conversion",
+      "basis": "GPS scale identity and offset authority required",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X02",
+      "family": "Unsupported scale and provenance",
+      "input": "TAI seconds to uniform instant without a qualified scale adapter",
+      "expected": "refuse unsupported scale conversion",
+      "basis": "no implicit TAI-UTC relation",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X03",
+      "family": "Unsupported scale and provenance",
+      "input": "leap-aware UTC count to uniform instant without a versioned leap authority",
+      "expected": "refuse unsupported scale conversion",
+      "basis": "UTC-like civil syntax is not leap-aware UTC",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X04",
+      "family": "Unsupported scale and provenance",
+      "input": "convert named-zone local label without zone rules and explicit mapping policy",
+      "expected": "refuse/defer to C04",
+      "basis": "fixed offset is not a named zone",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X05",
+      "family": "Unsupported scale and provenance",
+      "input": "use current clock to choose NTP era or resolve unspecified local offset",
+      "expected": "refuse ambient dependency",
+      "basis": "pure reproducible conversion",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "X06",
+      "family": "Unsupported scale and provenance",
+      "input": "lossy result with no source/target resolution, explicit policy or signed error",
+      "expected": "refuse incomplete loss provenance",
+      "basis": "candidate loss report contract",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
