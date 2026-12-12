@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "baseline": "da8ba1b771f1e664074181adf9e554e15df7bfc2",
+  "receipt": ".aura/workflow/reports/RS839/attempt-001.json",
+  "preparationProof": ".workflow/runs/RS839/preparation-proof.json",
+  "scope": "Exact observed candidate identity; not production admission. Existing 89 proposed Math oracle rows remain immutable.",
+  "candidate": {
+    "packageId": "NodaTime",
+    "packageVersion": "3.3.7",
+    "asset": "lib/net8.0/NodaTime.dll",
+    "archiveSha256": "19a0721939061e86911c01efb044a148d5ad40558fe46fe5fd02bf5baf81d243",
+    "dllSha256": "65ac20e37ed7c2dcd058588ffa36d50ad26ea22a25eb46c416f7b7a6021867ac",
+    "lockSha256": "414be04465c2c633728aa22f2de7e087b853e7d211a7600fe6dc266a48e912b3",
+    "fixtureSha256": "d9f431eef5353a4601edd5fe7595d22a456b3ed74b20a4596727510c19d0c6ba",
+    "nugetContentHash": "4Rc3zup1sZqtlcgkWZOsjoVbhm+RkDvxrFDJfIxi7nr32ZgzVW+zCTBr827+KG/4r5owpchUjqx8tO4K2ZtpOw==",
+    "audit": true
+  },
+  "ruleset": {
+    "datasetId": "iana-tzdb-nzd",
+    "version": "2026f",
+    "contentSha256": "b17c31650e9163761b50645b4ab3806649deb24be55c790857fdd004b5611be3",
+    "resourceName": "NodaTime.TimeZones.Tzdb.nzd",
+    "byteLength": 132773,
+    "aliasEntries": 597
+  },
+  "windowsMapping": {
+    "projectionId": "cldr-windows-mapping-v1",
+    "version": "49",
+    "mappingTzdbVersion": "2021a",
+    "contentSha256": "03428be03201686ee7fceb73a8eda7c68f1dec81325ab53176fbf6d1c602bb76",
+    "rowCount": 505,
+    "encoding": "RS839 schemaVersion=1 UTF-8 compact JSON; property order schemaVersion, version, mappingTzdbVersion, rows; ordinal WindowsId then territory sorting; row property order windowsId, territory, tzdbIds; original candidate order; no newline",
+    "identityLimit": "Digest of the extracted mapping projection, not the upstream XML nor the complete NZD bytes."
+  },
+  "observations": {
+    "candidateOracleIds": [
+      "D01",
+      "D02",
+      "D03",
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "W01",
+      "W02",
+      "W03",
+      "W07"
+    ],
+    "sourceInstances": 3,
+    "sameDataBytes": true,
+    "productOraclesExecuted": 0,
+    "environment": {
+      "runtime": ".NET 11.0.1",
+      "os": "Microsoft Windows 10.0.26100",
+      "architecture": "X64"
+    },
+    "localArtifacts": {
+      "nzd": "build/artifacts/m14-rs839-nodatime-9af9c9270fa84dd4a5e9fe723535d070/tzdb.nzd",
+      "mapping": "build/artifacts/m14-rs839-nodatime-9af9c9270fa84dd4a5e9fe723535d070/windows-mapping.json"
+    },
+    "artifactCustody": "Local ignored workspace only; not a distribution or backup."
+  },
+  "proposedAdmission": {
+    "exactPairOnly": true,
+    "openMethod": "VersionedZoneSource.Open(ZoneRulesetIdentity ruleset, WindowsZoneMappingIdentity mapping)",
+    "verifyBeforePublish": true,
+    "defaultOrLatest": false,
+    "hostFallback": false,
+    "versionMismatch": "NotSupportedException",
+    "missingZoneOrMapping": "KeyNotFoundException",
+    "dataIdentityMismatch": "InvalidDataException",
+    "arbitraryCallerProvider": false
+  },
+  "pending": [
+    "provider-neutral product implementation and actual compiled contracts",
+    "exact bridge and finite refusal qualification",
+    "independent synthetic old/new rule contrast and version-pinned replay or refusal",
+    "locked package consumer qualification",
+    "actual Windows/Linux parity",
+    "independent Math verification and bounded provider admission"
+  ]
+}
