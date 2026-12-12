@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.486 (RS819): [Uniform NTP fields RED refinement](docs/planning/decisions/m14-ntp-fields-exact-contract-refinement-rs819.md) proposes explicit era and exact binary fractional coordinate conversions under the uniform scale, with checked arithmetic, protocol sentinel separation and actual compiled gap observation. Scale disposition remains RED; no production admission.
+Current roadmap revision 0.1.487 (RS820): [Unsupported temporal scale refusal RED refinement](docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md) preserves the sole admitted uniform scale, real core refusal contracts and explicit provenance obligations, deferring GPS/TAI/leap-aware UTC pending qualified authority. Bounded RED closure remains outstanding; no production admission.
+
+Prior roadmap revision 0.1.486 (RS819): [Uniform NTP fields RED refinement](docs/planning/decisions/m14-ntp-fields-exact-contract-refinement-rs819.md) proposes explicit era and exact binary fractional coordinate conversions under the uniform scale, with checked arithmetic, protocol sentinel separation and actual compiled gap observation. Scale disposition remains RED; no production admission.
 
 Prior roadmap revision 0.1.485 (RS818): [Uniform Julian day RED refinement](docs/planning/decisions/m14-julian-day-exact-contract-refinement-rs818.md) proposes exact rational Julian and modified Julian day coordinates under an explicit uniform scale and fixed day, with checked arithmetic and actual compiled gap observation. Other representation families remain RED; no production admission.
 
