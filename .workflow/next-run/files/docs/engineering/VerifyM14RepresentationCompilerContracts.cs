@@ -9,11 +9,11 @@ const string sdkBaseline="11.0.100";
 const string scientificProject="src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj";
 const string temporalProject="src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj";
 var repo=Path.GetFullPath(".");
-var root=Path.Combine(repo,"build","artifacts","m14-rs829-representation-ntp-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
+var root=Path.Combine(repo,"build","artifacts","m14-rs830-representation-boundary-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
 Directory.CreateDirectory(root);
 void Need(bool condition,string reason)
 {
-    if(!condition)throw new InvalidDataException("MATH-RS829: "+reason);
+    if(!condition)throw new InvalidDataException("MATH-RS830: "+reason);
 }
 string Hash(string path)=>Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 void Write(string name,string value)=>File.WriteAllText(Path.Combine(root,name),value);
@@ -81,7 +81,7 @@ foreach(var name in assemblies)
     var hash=Hash(original);
     Need(Hash(copy)==hash,"reference byte identity "+name);
     binaryHashes.Add(name,hash);
-    Console.WriteLine("MATH-RS829-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
+    Console.WriteLine("MATH-RS830-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
 }
 
 // Independent consumer: real rebuilt binary references, no linked source,
@@ -299,8 +299,31 @@ bool ntpResolutionRefused=false,ntpScaleRefused=false;
 try { _=ntpExport(new TemporalInstant(scale,new ExactRational(1,3))); } catch(ArithmeticException e) { ntpResolutionRefused=e.GetType()==typeof(ArithmeticException); }
 try { _=ntpImport(new UniformNtpFields(0,0,0),"utc"); } catch(ArgumentException e) { ntpScaleRefused=e.GetType()==typeof(ArgumentException)&&e.ParamName=="scaleId"; }
 Check(ntpResolutionRefused&&ntpScaleRefused,"actual-ntp-resolution-and-scale-refusals");
+static bool BoundaryRefusesScale(Action action, Type expectedType)
+{
+    try { action(); return false; }
+    catch (ArgumentException error) { return error.GetType()==expectedType&&error.ParamName=="scaleId"; }
+}
+var boundaryCivil=new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero));
+var boundaryFixed=new OffsetCivilDateTime(boundaryCivil,new FixedUtcOffset(0));
+var boundaryImports=new Func<string,TemporalInstant>[]
+{
+    authority=>new TemporalInstant(authority,ExactRational.Zero),
+    authority=>boundaryFixed.ToInstant(authority),
+    authority=>ClrTickConversions.FromUniformCivilTicks(621355968000000000L,authority),
+    authority=>UniformTimestampText.ParseExact("1970-01-01T00:00:00Z",authority),
+    authority=>JulianDayConversions.FromUniformJulianDayExact(new ExactRational(4881175,2),authority),
+    authority=>JulianDayConversions.FromUniformModifiedJulianDayExact(new ExactRational(40587,1),authority),
+    authority=>NtpFieldConversions.FromUniformNtpExact(new UniformNtpFields(0,2208988800U,0),authority)
+};
+Check(boundaryImports.All(call=>call(scale)==new TemporalInstant(scale,ExactRational.Zero)),"actual-cross-family-uniform-scale-identity");
+Check(boundaryImports.All(call=>new[]{"gps","tai","utc","",scale+" ",scale.ToUpperInvariant()}.All(authority=>BoundaryRefusesScale(()=>{_=call(authority);},typeof(ArgumentException)))&&BoundaryRefusesScale(()=>{_=call(null!);},typeof(ArgumentNullException))),"actual-cross-family-unsupported-and-null-scale-refusal");
+var boundaryGpsLabel=new OffsetCivilDateTime(new CivilDateTime(new CivilDate(1980,1,6),new CivilTime(ExactRational.Zero)),new FixedUtcOffset(0));
+Check(Scalar(boundaryGpsLabel.ToInstant(scale).EpochSeconds,315964800,1)&&BoundaryRefusesScale(()=>{_=boundaryGpsLabel.ToInstant("gps");},typeof(ArgumentException)),"actual-uniform-civil-label-not-gps");
+var boundaryEast=new OffsetCivilDateTime(boundaryCivil,new FixedUtcOffset(3600)).ToInstant(scale);
+Check(Scalar(boundaryEast.EpochSeconds,-3600,1)&&Scalar(boundaryEast.DifferenceFrom(boundaryFixed.ToInstant(scale)).Seconds,-3600,1),"actual-explicit-fixed-offset-not-zone-rules");
 """;
-string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals","actual-text-static-facade-roster","actual-text-signatures","actual-text-negative-nanosecond","actual-text-offset-canonicalization","actual-text-exactness-and-negative-zero-refusals","actual-text-unsupported-scale-refusal","actual-excel-date-system-roster","actual-serial-static-facade-roster","actual-serial-signatures","actual-ole-negative-fraction","actual-ole-canonical-inverse","actual-excel-system-identity","actual-excel-phantom-and-system-refusal","actual-julian-static-facade-roster","actual-julian-signatures","actual-julian-epoch-identity","actual-julian-computational-noon","actual-julian-exact-fraction-inverses","actual-julian-unsupported-scale-refusal","actual-ntp-field-constructor","actual-ntp-immutable-fields","actual-ntp-static-facade-roster","actual-ntp-signatures","actual-ntp-epoch-identity","actual-ntp-exact-binary-quantum","actual-ntp-negative-era-and-rollover","actual-ntp-resolution-and-scale-refusals"];
+string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals","actual-text-static-facade-roster","actual-text-signatures","actual-text-negative-nanosecond","actual-text-offset-canonicalization","actual-text-exactness-and-negative-zero-refusals","actual-text-unsupported-scale-refusal","actual-excel-date-system-roster","actual-serial-static-facade-roster","actual-serial-signatures","actual-ole-negative-fraction","actual-ole-canonical-inverse","actual-excel-system-identity","actual-excel-phantom-and-system-refusal","actual-julian-static-facade-roster","actual-julian-signatures","actual-julian-epoch-identity","actual-julian-computational-noon","actual-julian-exact-fraction-inverses","actual-julian-unsupported-scale-refusal","actual-ntp-field-constructor","actual-ntp-immutable-fields","actual-ntp-static-facade-roster","actual-ntp-signatures","actual-ntp-epoch-identity","actual-ntp-exact-binary-quantum","actual-ntp-negative-era-and-rollover","actual-ntp-resolution-and-scale-refusals","actual-cross-family-uniform-scale-identity","actual-cross-family-unsupported-and-null-scale-refusal","actual-uniform-civil-label-not-gps","actual-explicit-fixed-offset-not-zone-rules"];
 var cases=new (string Id,string? Diagnostic,string Body)[]
 {
     ("positive",null,positive),
@@ -354,6 +377,13 @@ var cases=new (string Id,string? Diagnostic,string Body)[]
     ("ntp-fields-not-instant","CS0029","TemporalInstant value=new UniformNtpFields(0,0U,0U); GC.KeepAlive(value);"),
     ("ntp-raw-count-not-fields","CS1503","_=NtpFieldConversions.FromUniformNtpExact(0L,TemporalInstant.UniformUnixSecondsScaleId);"),
     ("ntp-era-readonly","CS0200","var value=new UniformNtpFields(0,0U,0U); value.Era=1;"),
+    ("instant-requires-scale","CS7036","_=new TemporalInstant(epochSeconds:ExactRational.Zero);"),
+    ("civil-projection-requires-scale","CS7036","_=new OffsetCivilDateTime(new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero)),new FixedUtcOffset(0)).ToInstant();"),
+    ("bcl-instant-not-implicit","CS0029","TemporalInstant value=DateTimeOffset.UnixEpoch; GC.KeepAlive(value);"),
+    ("named-zone-not-fixed-offset","CS0029","FixedUtcOffset value=TimeZoneInfo.Utc; GC.KeepAlive(value);"),
+    ("civil-projection-requires-offset","CS7036","_=new OffsetCivilDateTime(new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero)));"),
+    ("local-civil-not-instant","CS0029","TemporalInstant value=new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero)); GC.KeepAlive(value);"),
+    ("named-zone-not-offset-argument","CS1503","_=new OffsetCivilDateTime(new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero)),TimeZoneInfo.Utc);"),
 };
 var rows=new List<string>();
 const string diagnosticPattern=@"(?m)^.*Program\.cs\((\d+),(\d+)\):\s*error\s+(CS\d{4})\s*:";
@@ -380,7 +410,7 @@ foreach(var item in cases)
             .Where(x=>x.StartsWith("TEMPORAL-POSITIVE|",StringComparison.Ordinal)).ToArray();
         Need(observed.SequenceEqual(positiveIds.Select(x=>"TEMPORAL-POSITIVE|"+x+"|PASS"),StringComparer.Ordinal),
             "positive runtime markers\n"+runtime);
-        foreach(var marker in observed)Console.WriteLine("MATH-RS829-"+marker);
+        foreach(var marker in observed)Console.WriteLine("MATH-RS830-"+marker);
     }
     else
     {
@@ -395,17 +425,18 @@ foreach(var item in cases)
         "\nexit="+build.Exit+"\ndiagnostics="+string.Join(",",diagnostics)+
         "\nlocations="+string.Join(";",locations.Select(x=>x.Line+":"+x.Column+":"+x.Code))+
         "\nbuildOutput:\n"+build.Output+"\nruntimeOutput:\n"+runtime);
-    Console.WriteLine("MATH-RS829-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
+    Console.WriteLine("MATH-RS830-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
 }
-Console.WriteLine("MATH-RS829-ORACLE|id=U09|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=Q08|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=K09|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=O06|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=E09|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=E10|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=J06|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=N05|PASS");
-Console.WriteLine("MATH-RS829-ORACLE|id=N06|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=U09|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=Q08|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=K09|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=O06|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=E09|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=E10|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=J06|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=N05|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=N06|PASS");
+Console.WriteLine("MATH-RS830-ORACLE|id=X04|disposition=deferred-C04|separation=PASS");
 Need(SourceFiles().SequenceEqual(sourcePaths,StringComparer.Ordinal)&&
     sourceHashes.All(x=>Hash(x.Key)==x.Value)&&Hash(lockPath)==lockHash,
     "source graph, policy files and locks unchanged");
@@ -432,4 +463,4 @@ string evidence=string.Join("\n",evidenceLines)+"\n";
 var evidencePath=Path.Combine(root,"compiler-report.txt");
 Need(System.Text.Encoding.UTF8.GetByteCount(evidence)<=2097152,"report bound");
 File.WriteAllText(evidencePath,evidence,new System.Text.UTF8Encoding(false));
-Console.WriteLine("MATH-RS829-NTP-GREEN-COMPILER|positive=47|compileNegatives=50|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");
+Console.WriteLine("MATH-RS830-BOUNDARY-GREEN-COMPILER|positive=51|compileNegatives=57|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");
