@@ -9,11 +9,11 @@ const string sdkBaseline="11.0.100";
 const string scientificProject="src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj";
 const string temporalProject="src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj";
 var repo=Path.GetFullPath(".");
-var root=Path.Combine(repo,"build","artifacts","m14-rs827-representation-serial-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
+var root=Path.Combine(repo,"build","artifacts","m14-rs828-representation-julian-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
 Directory.CreateDirectory(root);
 void Need(bool condition,string reason)
 {
-    if(!condition)throw new InvalidDataException("MATH-RS827: "+reason);
+    if(!condition)throw new InvalidDataException("MATH-RS828: "+reason);
 }
 string Hash(string path)=>Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 void Write(string name,string value)=>File.WriteAllText(Path.Combine(root,name),value);
@@ -81,7 +81,7 @@ foreach(var name in assemblies)
     var hash=Hash(original);
     Need(Hash(copy)==hash,"reference byte identity "+name);
     binaryHashes.Add(name,hash);
-    Console.WriteLine("MATH-RS827-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
+    Console.WriteLine("MATH-RS828-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
 }
 
 // Independent consumer: real rebuilt binary references, no linked source,
@@ -244,8 +244,32 @@ bool phantomRefused=false,systemRefused=false;
 try { _=excelImport(new ExactRational(121,2),ExcelDateSystem.Excel1900); } catch(ArgumentOutOfRangeException e) { phantomRefused=e.ParamName=="serial"; }
 try { _=excelImport(ExactRational.One,default); } catch(ArgumentOutOfRangeException e) { systemRefused=e.ParamName=="system"; }
 Check(phantomRefused&&systemRefused,"actual-excel-phantom-and-system-refusal");
+var julianFacade=typeof(JulianDayConversions);
+var julianMethods=julianFacade.GetMethods(flags);
+Check(julianFacade.IsPublic&&julianFacade.IsAbstract&&julianFacade.IsSealed&&julianFacade.GetConstructors().Length==0&&
+    julianMethods.Length==4&&julianMethods.All(x=>!x.IsGenericMethod&&x.GetParameters().All(p=>!p.IsOptional&&!p.HasDefaultValue)),"actual-julian-static-facade-roster");
+var jdImportMethod=julianFacade.GetMethod("FromUniformJulianDayExact",flags,null,new[]{typeof(ExactRational),typeof(string)},null);
+var jdExportMethod=julianFacade.GetMethod("ToUniformJulianDayExact",flags,null,new[]{typeof(TemporalInstant)},null);
+var mjdImportMethod=julianFacade.GetMethod("FromUniformModifiedJulianDayExact",flags,null,new[]{typeof(ExactRational),typeof(string)},null);
+var mjdExportMethod=julianFacade.GetMethod("ToUniformModifiedJulianDayExact",flags,null,new[]{typeof(TemporalInstant)},null);
+Check(jdImportMethod is not null&&jdImportMethod.ReturnType==typeof(TemporalInstant)&&jdImportMethod.GetParameters().Select(x=>x.Name).SequenceEqual(new[]{"julianDay","scaleId"})&&
+    jdExportMethod is not null&&jdExportMethod.ReturnType==typeof(ExactRational)&&mjdImportMethod is not null&&mjdImportMethod.ReturnType==typeof(TemporalInstant)&&
+    mjdImportMethod.GetParameters().Select(x=>x.Name).SequenceEqual(new[]{"modifiedJulianDay","scaleId"})&&mjdExportMethod is not null&&mjdExportMethod.ReturnType==typeof(ExactRational),"actual-julian-signatures");
+Func<ExactRational,string,TemporalInstant> jdImport=JulianDayConversions.FromUniformJulianDayExact;
+Func<TemporalInstant,ExactRational> jdExport=JulianDayConversions.ToUniformJulianDayExact;
+Func<ExactRational,string,TemporalInstant> mjdImport=JulianDayConversions.FromUniformModifiedJulianDayExact;
+Func<TemporalInstant,ExactRational> mjdExport=JulianDayConversions.ToUniformModifiedJulianDayExact;
+var jdOrigin=jdImport(new ExactRational(4881175,2),scale);
+Check(jdOrigin.ScaleId==scale&&Scalar(jdOrigin.EpochSeconds,0,1)&&jdOrigin==mjdImport(new ExactRational(40587,1),scale),"actual-julian-epoch-identity");
+var jdNoon=jdImport(new ExactRational(2451545,1),scale);
+Check(Scalar(jdNoon.EpochSeconds,946728000,1)&&Scalar(jdExport(jdNoon),2451545,1)&&Scalar(mjdExport(jdNoon),103089,2),"actual-julian-computational-noon");
+var jdFraction=new TemporalInstant(scale,new ExactRational(-1,7));
+Check(jdImport(jdExport(jdFraction),scale)==jdFraction&&mjdImport(mjdExport(jdFraction),scale)==jdFraction&&Scalar(jdExport(jdFraction)-mjdExport(jdFraction),4800001,2),"actual-julian-exact-fraction-inverses");
+bool julianScaleRefused=false;
+try { _=jdImport(ExactRational.Zero,"tt"); } catch(ArgumentException e) { julianScaleRefused=e.GetType()==typeof(ArgumentException)&&e.ParamName=="scaleId"; }
+Check(julianScaleRefused,"actual-julian-unsupported-scale-refusal");
 """;
-string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals","actual-text-static-facade-roster","actual-text-signatures","actual-text-negative-nanosecond","actual-text-offset-canonicalization","actual-text-exactness-and-negative-zero-refusals","actual-text-unsupported-scale-refusal","actual-excel-date-system-roster","actual-serial-static-facade-roster","actual-serial-signatures","actual-ole-negative-fraction","actual-ole-canonical-inverse","actual-excel-system-identity","actual-excel-phantom-and-system-refusal"];
+string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals","actual-text-static-facade-roster","actual-text-signatures","actual-text-negative-nanosecond","actual-text-offset-canonicalization","actual-text-exactness-and-negative-zero-refusals","actual-text-unsupported-scale-refusal","actual-excel-date-system-roster","actual-serial-static-facade-roster","actual-serial-signatures","actual-ole-negative-fraction","actual-ole-canonical-inverse","actual-excel-system-identity","actual-excel-phantom-and-system-refusal","actual-julian-static-facade-roster","actual-julian-signatures","actual-julian-epoch-identity","actual-julian-computational-noon","actual-julian-exact-fraction-inverses","actual-julian-unsupported-scale-refusal"];
 var cases=new (string Id,string? Diagnostic,string Body)[]
 {
     ("positive",null,positive),
@@ -285,6 +309,12 @@ var cases=new (string Id,string? Diagnostic,string Body)[]
     ("excel-civil-label-not-instant","CS0029","TemporalInstant value=CivilSerialConversions.FromExcelExact(ExactRational.One,ExcelDateSystem.Excel1900); GC.KeepAlive(value);"),
     ("instant-not-ole-civil-label","CS1503","_=CivilSerialConversions.ToOleCanonicalExact(new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId,ExactRational.Zero));"),
     ("instant-not-excel-civil-label","CS1503","_=CivilSerialConversions.ToExcelExact(new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId,ExactRational.Zero),ExcelDateSystem.Excel1900);"),
+    ("julian-scale-required","CS7036","_=JulianDayConversions.FromUniformJulianDayExact(ExactRational.Zero);"),
+    ("modified-julian-scale-required","CS7036","_=JulianDayConversions.FromUniformModifiedJulianDayExact(ExactRational.Zero);"),
+    ("julian-binary64-not-exact-rational","CS1503","_=JulianDayConversions.FromUniformJulianDayExact(2440587.5d,TemporalInstant.UniformUnixSecondsScaleId);"),
+    ("julian-elapsed-not-instant","CS1503","_=JulianDayConversions.ToUniformJulianDayExact(new SignedElapsedDuration(ExactRational.Zero));"),
+    ("julian-day-not-implicit-instant","CS0029","TemporalInstant value=JulianDayConversions.ToUniformJulianDayExact(new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId,ExactRational.Zero)); GC.KeepAlive(value);"),
+    ("modified-julian-instant-not-untyped-day","CS0029","ExactRational value=JulianDayConversions.FromUniformModifiedJulianDayExact(ExactRational.Zero,TemporalInstant.UniformUnixSecondsScaleId); GC.KeepAlive(value);"),
 };
 var rows=new List<string>();
 const string diagnosticPattern=@"(?m)^.*Program\.cs\((\d+),(\d+)\):\s*error\s+(CS\d{4})\s*:";
@@ -311,7 +341,7 @@ foreach(var item in cases)
             .Where(x=>x.StartsWith("TEMPORAL-POSITIVE|",StringComparison.Ordinal)).ToArray();
         Need(observed.SequenceEqual(positiveIds.Select(x=>"TEMPORAL-POSITIVE|"+x+"|PASS"),StringComparer.Ordinal),
             "positive runtime markers\n"+runtime);
-        foreach(var marker in observed)Console.WriteLine("MATH-RS827-"+marker);
+        foreach(var marker in observed)Console.WriteLine("MATH-RS828-"+marker);
     }
     else
     {
@@ -326,14 +356,15 @@ foreach(var item in cases)
         "\nexit="+build.Exit+"\ndiagnostics="+string.Join(",",diagnostics)+
         "\nlocations="+string.Join(";",locations.Select(x=>x.Line+":"+x.Column+":"+x.Code))+
         "\nbuildOutput:\n"+build.Output+"\nruntimeOutput:\n"+runtime);
-    Console.WriteLine("MATH-RS827-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
+    Console.WriteLine("MATH-RS828-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
 }
-Console.WriteLine("MATH-RS827-ORACLE|id=U09|PASS");
-Console.WriteLine("MATH-RS827-ORACLE|id=Q08|PASS");
-Console.WriteLine("MATH-RS827-ORACLE|id=K09|PASS");
-Console.WriteLine("MATH-RS827-ORACLE|id=O06|PASS");
-Console.WriteLine("MATH-RS827-ORACLE|id=E09|PASS");
-Console.WriteLine("MATH-RS827-ORACLE|id=E10|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=U09|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=Q08|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=K09|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=O06|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=E09|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=E10|PASS");
+Console.WriteLine("MATH-RS828-ORACLE|id=J06|PASS");
 Need(SourceFiles().SequenceEqual(sourcePaths,StringComparer.Ordinal)&&
     sourceHashes.All(x=>Hash(x.Key)==x.Value)&&Hash(lockPath)==lockHash,
     "source graph, policy files and locks unchanged");
@@ -360,4 +391,4 @@ string evidence=string.Join("\n",evidenceLines)+"\n";
 var evidencePath=Path.Combine(root,"compiler-report.txt");
 Need(System.Text.Encoding.UTF8.GetByteCount(evidence)<=2097152,"report bound");
 File.WriteAllText(evidencePath,evidence,new System.Text.UTF8Encoding(false));
-Console.WriteLine("MATH-RS827-SERIAL-GREEN-COMPILER|positive=33|compileNegatives=36|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");
+Console.WriteLine("MATH-RS828-JULIAN-GREEN-COMPILER|positive=39|compileNegatives=42|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");

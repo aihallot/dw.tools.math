@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.494 (RS827): [Exact OLE and Excel civil serial GREEN](docs/planning/decisions/m14-exact-civil-serial-conversions-green-rs827.md) implements bounded exact rational civil coordinates with explicit Excel date system, canonical OLE inverse, phantom-day refusal and no implicit instant mapping. Julian/MJD and remaining representation slices stay open.
+Current roadmap revision 0.1.495 (RS828): [Exact uniform Julian and modified Julian day GREEN](docs/planning/decisions/m14-exact-uniform-julian-day-conversions-green-rs828.md) implements bounded exact rational day coordinates under explicit uniform scale and origin, preserving broad signed coordinates, fractional exactness and refusal limits. NTP and cross-family acceptance stay open.
+
+Prior roadmap revision 0.1.494 (RS827): [Exact OLE and Excel civil serial GREEN](docs/planning/decisions/m14-exact-civil-serial-conversions-green-rs827.md) implements bounded exact rational civil coordinates with explicit Excel date system, canonical OLE inverse, phantom-day refusal and no implicit instant mapping. Julian/MJD and remaining representation slices stay open.
 
 Prior roadmap revision 0.1.493 (RS826): [Strict exact uniform timestamp text GREEN](docs/planning/decisions/m14-exact-uniform-timestamp-text-green-rs826.md) implements bounded ASCII timestamp parsing and canonical zero-coordinate formatting with explicit scale and exact fractional resolution. Civil serial and remaining representation slices stay open.
 
