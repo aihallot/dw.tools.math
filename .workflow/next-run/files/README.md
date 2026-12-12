@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.501 (RS834): [Representation retained regression and Discovery verification](docs/planning/decisions/m14-representation-retained-regression-and-discovery-verification-rs834.md) reconciles all 76 frozen identities and 29 compiled type rosters, preserves historical Discovery and verifies bounded temporal/numeric/scientific regressions. VERIFY closure remains separate; no admission or publication.
+Current roadmap revision 0.1.502 (RS835): [Bounded representation VERIFY closure and zone RED readiness](docs/planning/decisions/m14-representation-verify-closure-and-zone-red-readiness-rs835.md) closes C03 from 76 reconciled identities, 29 compiled type rosters and 235 retained regression tests. C04 RED ready; versioned zone provider admission remains conditional. No registry or publication admission.
+
+Prior roadmap revision 0.1.501 (RS834): [Representation retained regression and Discovery verification](docs/planning/decisions/m14-representation-retained-regression-and-discovery-verification-rs834.md) reconciles all 76 frozen identities and 29 compiled type rosters, preserves historical Discovery and verifies bounded temporal/numeric/scientific regressions. VERIFY closure remains separate; no admission or publication.
 
 Prior roadmap revision 0.1.500 (RS833): [Independent representation compiled API verification](docs/planning/decisions/m14-independent-representation-compiled-api-verification-rs833.md) reconciles the 24 temporal types, scoped numeric public delta and historical C02 member assertions; replays the ten actual compiled identities. Retained regression, Discovery parity and VERIFY closure remain open; no admission or publication.
 
