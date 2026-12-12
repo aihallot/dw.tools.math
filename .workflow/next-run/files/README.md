@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.504 (RS837): [Versioned zone authority and local mapping contract refinement](docs/planning/decisions/m14-versioned-zone-contract-refinement-rs837.md) selects a separate provider-neutral zone project, bounded exact identity/mapping/bridge contracts and 18 supplemental proposed references. Existing core remains unchanged; actual compiled gaps and isolated candidate identity qualification remain RED work.
+Current roadmap revision 0.1.505 (RS838): [Actual compiled zone RED observation](docs/planning/decisions/m14-versioned-zone-compiled-red-rs838.md) binds the first value/mapping implementation paths and observes the retained binary boundary and missing zone namespace. Candidate custody, rules/mapping identity and provider-neutral facade remain RED work; no product zone execution.
+
+Prior roadmap revision 0.1.504 (RS837): [Versioned zone authority and local mapping contract refinement](docs/planning/decisions/m14-versioned-zone-contract-refinement-rs837.md) selects a separate provider-neutral zone project, bounded exact identity/mapping/bridge contracts and 18 supplemental proposed references. Existing core remains unchanged; actual compiled gaps and isolated candidate identity qualification remain RED work.
 
 Prior roadmap revision 0.1.503 (RS836): [Versioned zone RED observation](docs/planning/decisions/m14-versioned-zone-red-observation-rs836.md) activates C04 RED and freezes 71 proposed independent zone/mapping/version/refusal references; pinned lexical source observation only. No Math zone adapter execution or provider admission.
 
