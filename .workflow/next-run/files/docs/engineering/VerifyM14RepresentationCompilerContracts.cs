@@ -9,11 +9,11 @@ const string sdkBaseline="11.0.100";
 const string scientificProject="src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj";
 const string temporalProject="src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj";
 var repo=Path.GetFullPath(".");
-var root=Path.Combine(repo,"build","artifacts","m14-rs825-representation-clr-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
+var root=Path.Combine(repo,"build","artifacts","m14-rs826-representation-text-compiled-contracts-"+Guid.NewGuid().ToString("N")[..12]);
 Directory.CreateDirectory(root);
 void Need(bool condition,string reason)
 {
-    if(!condition)throw new InvalidDataException("MATH-RS825: "+reason);
+    if(!condition)throw new InvalidDataException("MATH-RS826: "+reason);
 }
 string Hash(string path)=>Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 void Write(string name,string value)=>File.WriteAllText(Path.Combine(root,name),value);
@@ -81,7 +81,7 @@ foreach(var name in assemblies)
     var hash=Hash(original);
     Need(Hash(copy)==hash,"reference byte identity "+name);
     binaryHashes.Add(name,hash);
-    Console.WriteLine("MATH-RS825-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
+    Console.WriteLine("MATH-RS826-ASSEMBLY|name="+name+"|sha256="+hash+"|PASS");
 }
 
 // Independent consumer: real rebuilt binary references, no linked source,
@@ -191,8 +191,31 @@ bool civilFractionRefused=false;
 try { _=civilTickExport(fractionalTickInstant); } catch(ArithmeticException e) { civilFractionRefused=e.GetType()==typeof(ArithmeticException); }
 var elapsedFractionRefused=elapsedTickExport(new SignedElapsedDuration(new ExactRational(1,1000000000)));
 Check(civilFractionRefused&&elapsedFractionRefused.Status==ExactInt64ScaleStatus.NonIntegral&&elapsedFractionRefused.Value is null,"actual-clr-exact-resolution-refusals");
+var textFacade=typeof(UniformTimestampText);
+var textMethods=textFacade.GetMethods(flags);
+Check(textFacade.IsPublic&&textFacade.IsAbstract&&textFacade.IsSealed&&textFacade.GetConstructors().Length==0&&
+    textMethods.Length==2&&textMethods.All(x=>!x.IsGenericMethod&&x.GetParameters().All(p=>!p.IsOptional&&!p.HasDefaultValue)),"actual-text-static-facade-roster");
+var parseTextMethod=textFacade.GetMethod("ParseExact",flags,null,new[]{typeof(string),typeof(string)},null);
+var formatTextMethod=textFacade.GetMethod("FormatExact",flags,null,new[]{typeof(TemporalInstant)},null);
+Check(parseTextMethod is not null&&parseTextMethod.ReturnType==typeof(TemporalInstant)&&
+    parseTextMethod.GetParameters().Select(x=>x.Name).SequenceEqual(new[]{"text","scaleId"})&&
+    formatTextMethod is not null&&formatTextMethod.ReturnType==typeof(string),"actual-text-signatures");
+Func<string,string,TemporalInstant> parseText=UniformTimestampText.ParseExact;
+Func<TemporalInstant,string> formatText=UniformTimestampText.FormatExact;
+var negativeTextInstant=parseText("1969-12-31T23:59:59.999999999Z",scale);
+Check(negativeTextInstant.ScaleId==scale&&Scalar(negativeTextInstant.EpochSeconds,-1,1000000000)&&
+    formatText(negativeTextInstant)=="1969-12-31T23:59:59.999999999Z","actual-text-negative-nanosecond");
+var canonicalTextInstant=parseText("2024-01-01T00:00:00.125000000+02:00",scale);
+Check(formatText(canonicalTextInstant)=="2023-12-31T22:00:00.125Z"&&parseText(formatText(canonicalTextInstant),scale)==canonicalTextInstant,"actual-text-offset-canonicalization");
+bool repeatTextRefused=false,negativeZeroTextRefused=false;
+try { _=formatText(new TemporalInstant(scale,new ExactRational(1,3))); } catch(ArithmeticException e) { repeatTextRefused=e.GetType()==typeof(ArithmeticException); }
+try { _=parseText("1970-01-01T00:00:00-00:00",scale); } catch(FormatException) { negativeZeroTextRefused=true; }
+Check(repeatTextRefused&&negativeZeroTextRefused,"actual-text-exactness-and-negative-zero-refusals");
+bool textScaleRefused=false;
+try { _=parseText("1970-01-01T00:00:00Z","utc"); } catch(ArgumentException e) { textScaleRefused=e.GetType()==typeof(ArgumentException)&&e.ParamName=="scaleId"; }
+Check(textScaleRefused,"actual-text-unsupported-scale-refusal");
 """;
-string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals"];
+string[] positiveIds=["actual-unit-roster","actual-static-facade-roster","actual-import-signature","actual-export-signature","actual-typed-negative-nanosecond-import","actual-typed-exact-export","actual-nonintegral-refusal","actual-overflow-refusal","actual-default-unit-refusal","actual-numeric-rounding-signature","actual-numeric-rounding-consumer","actual-rounded-export-signature","actual-immutable-loss-result-roster","actual-typed-rounded-loss-provenance","actual-clr-static-facade-roster","actual-clr-signatures","actual-clr-civil-epoch","actual-clr-civil-bounds","actual-clr-elapsed-signed-range","actual-clr-exact-resolution-refusals","actual-text-static-facade-roster","actual-text-signatures","actual-text-negative-nanosecond","actual-text-offset-canonicalization","actual-text-exactness-and-negative-zero-refusals","actual-text-unsupported-scale-refusal"];
 var cases=new (string Id,string? Diagnostic,string Body)[]
 {
     ("positive",null,positive),
@@ -219,6 +242,11 @@ var cases=new (string Id,string? Diagnostic,string Body)[]
     ("instant-not-elapsed-duration","CS1503","_=ClrTickConversions.ToElapsedTicksExact(new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId,ExactRational.Zero));"),
     ("elapsed-import-not-instant","CS0029","TemporalInstant value=ClrTickConversions.FromElapsedTicks(1L); GC.KeepAlive(value);"),
     ("civil-import-not-elapsed","CS0029","SignedElapsedDuration value=ClrTickConversions.FromUniformCivilTicks(621355968000000000L,TemporalInstant.UniformUnixSecondsScaleId); GC.KeepAlive(value);"),
+    ("text-scale-required","CS7036","_=UniformTimestampText.ParseExact(\"1970-01-01T00:00:00Z\");"),
+    ("civil-label-not-text","CS1503","_=UniformTimestampText.ParseExact(new CivilDateTime(new CivilDate(1970,1,1),new CivilTime(ExactRational.Zero)),TemporalInstant.UniformUnixSecondsScaleId);"),
+    ("elapsed-not-formattable-instant","CS1503","_=UniformTimestampText.FormatExact(new SignedElapsedDuration(ExactRational.Zero));"),
+    ("parsed-instant-not-string","CS0029","string value=UniformTimestampText.ParseExact(\"1970-01-01T00:00:00Z\",TemporalInstant.UniformUnixSecondsScaleId); GC.KeepAlive(value);"),
+    ("formatted-text-not-instant","CS0029","TemporalInstant value=UniformTimestampText.FormatExact(new TemporalInstant(TemporalInstant.UniformUnixSecondsScaleId,ExactRational.Zero)); GC.KeepAlive(value);"),
 };
 var rows=new List<string>();
 const string diagnosticPattern=@"(?m)^.*Program\.cs\((\d+),(\d+)\):\s*error\s+(CS\d{4})\s*:";
@@ -245,7 +273,7 @@ foreach(var item in cases)
             .Where(x=>x.StartsWith("TEMPORAL-POSITIVE|",StringComparison.Ordinal)).ToArray();
         Need(observed.SequenceEqual(positiveIds.Select(x=>"TEMPORAL-POSITIVE|"+x+"|PASS"),StringComparer.Ordinal),
             "positive runtime markers\n"+runtime);
-        foreach(var marker in observed)Console.WriteLine("MATH-RS825-"+marker);
+        foreach(var marker in observed)Console.WriteLine("MATH-RS826-"+marker);
     }
     else
     {
@@ -260,11 +288,11 @@ foreach(var item in cases)
         "\nexit="+build.Exit+"\ndiagnostics="+string.Join(",",diagnostics)+
         "\nlocations="+string.Join(";",locations.Select(x=>x.Line+":"+x.Column+":"+x.Code))+
         "\nbuildOutput:\n"+build.Output+"\nruntimeOutput:\n"+runtime);
-    Console.WriteLine("MATH-RS825-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
+    Console.WriteLine("MATH-RS826-CASE|id="+item.Id+"|diagnostics="+string.Join(",",diagnostics)+"|PASS");
 }
-Console.WriteLine("MATH-RS825-ORACLE|id=U09|PASS");
-Console.WriteLine("MATH-RS825-ORACLE|id=Q08|PASS");
-Console.WriteLine("MATH-RS825-ORACLE|id=K09|PASS");
+Console.WriteLine("MATH-RS826-ORACLE|id=U09|PASS");
+Console.WriteLine("MATH-RS826-ORACLE|id=Q08|PASS");
+Console.WriteLine("MATH-RS826-ORACLE|id=K09|PASS");
 Need(SourceFiles().SequenceEqual(sourcePaths,StringComparer.Ordinal)&&
     sourceHashes.All(x=>Hash(x.Key)==x.Value)&&Hash(lockPath)==lockHash,
     "source graph, policy files and locks unchanged");
@@ -291,4 +319,4 @@ string evidence=string.Join("\n",evidenceLines)+"\n";
 var evidencePath=Path.Combine(root,"compiler-report.txt");
 Need(System.Text.Encoding.UTF8.GetByteCount(evidence)<=2097152,"report bound");
 File.WriteAllText(evidencePath,evidence,new System.Text.UTF8Encoding(false));
-Console.WriteLine("MATH-RS825-CLR-GREEN-COMPILER|positive=20|compileNegatives=23|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");
+Console.WriteLine("MATH-RS826-TEXT-GREEN-COMPILER|positive=26|compileNegatives=28|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|reportSha256="+Hash(evidencePath)+"|artifact="+Path.GetRelativePath(repo,evidencePath).Replace('\\','/')+"|PASS");

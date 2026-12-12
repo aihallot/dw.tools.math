@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.492 (RS825): [Exact CLR civil and elapsed ticks GREEN](docs/planning/decisions/m14-exact-clr-tick-conversions-green-rs825.md) implements distinct exact civil and signed elapsed tick conversions, preserving explicit scale, bounded civil range and existing exact scaling refusal semantics. Strict text and remaining slices stay open.
+Current roadmap revision 0.1.493 (RS826): [Strict exact uniform timestamp text GREEN](docs/planning/decisions/m14-exact-uniform-timestamp-text-green-rs826.md) implements bounded ASCII timestamp parsing and canonical zero-coordinate formatting with explicit scale and exact fractional resolution. Civil serial and remaining representation slices stay open.
+
+Prior roadmap revision 0.1.492 (RS825): [Exact CLR civil and elapsed ticks GREEN](docs/planning/decisions/m14-exact-clr-tick-conversions-green-rs825.md) implements distinct exact civil and signed elapsed tick conversions, preserving explicit scale, bounded civil range and existing exact scaling refusal semantics. Strict text and remaining slices stay open.
 
 Prior roadmap revision 0.1.491 (RS824): [Bounded rounding and explicit Unix loss GREEN](docs/planning/decisions/m14-bounded-rounding-and-unix-loss-green-rs824.md) implements shared numeric rounding and the explicit immutable rounded Unix result, with focused runtime, retained reporting and actual compiled qualification. Other representation slices stay open.
 

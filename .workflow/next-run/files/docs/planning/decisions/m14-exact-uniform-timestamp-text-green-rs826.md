@@ -1,0 +1,13 @@
+# M14 C03 — Strict exact uniform timestamp text GREEN (RS826)
+
+RS825 delivered at `53c509e8ff1f842c495f92c2d2aba1e586b20735`, attempt 001, first-pass success, executor 0.1.82. The receipt attests 14 temporal tests and six retained scaling tests, 20 actual compiled positive controls and 23 isolated compiler refusals. K09, U09 and Q08 passed. All four structural rehearsals passed and no mutation boundary was violated.
+
+Implement the fourth bounded representation slice selected by RS816 and RS821. UniformTimestampText.ParseExact requires explicit supported scale and a strict ASCII civil timestamp with mandatory Z or numeric minute offset. The admitted profile is ISO 8601/RFC 3339-inspired, not full standards conformance or leap-aware UTC. Use existing CivilDate, CivilTime, CivilDateTime, FixedUtcOffset, OffsetCivilDateTime and exact invariant decimal parsing. Reject invalid syntax/date/offset as FormatException, with explicit null and scale refusal. No DateTimeOffset parser, floating point, ambient culture, clock or zone inference. Negative zero is a deliberate restricted profile refusal, not a claim that the RFC coordinate is unknowable.
+
+FormatExact projects through the existing zero-offset civil bridge and checks that the normalized fractional denominator divides one billion before using ExactDecimalFormatter. Canonical output omits zero fractional parts and trims redundant trailing zeros. No rounding, leap fidelity, or lexical/offset/measurement-precision preservation is promised. A valid local label with offset may produce a coordinate outside the canonical civil range; parsing can succeed while formatting explicitly refuses. Core instant range is unchanged.
+
+Six focused test methods exercise all eleven frozen S01–S11 runtime references, strict grammar, explicit offsets and scale, asymmetric civil range, culture independence, nanosecond exactness and canonicalization. Retain the Unix, rounding and CLR test classes and civil offset/elapsed core regressions. Extend the incremental actual-binary harness by six positive and five negative cases, retaining all prior compiled cases; the compiled roster and actual omission/wrong-kind refusals cover the implemented text facade. All actual outcomes remain pending local execution.
+
+Preserve the historical text RED missing-type probe and its delivered receipt; remove its command from the active recipe. No numerical substrate, prior adapter, project/lock/dependency graph, Discovery, provider or distribution mutation.
+
+Roadmap 0.1.493. GREEN remains in progress; the OLE/Excel exact civil serial slice follows durable qualification.
