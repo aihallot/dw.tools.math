@@ -77,7 +77,12 @@ Need(kernel == "Linux", "Expected actual Linux kernel.");
 string machine = (await Wsl(60, "machine", "--exec", "uname", "-m")).Trim();
 Need(machine.Length > 0 && !machine.Contains('\n'), "Missing Linux machine observation.");
 await Wsl(60, "kernel details", "--exec", "uname", "-sr");
-await Wsl(60, "distribution", "--exec", "cat", "/etc/os-release");
+string distribution = await Wsl(60, "distribution", "--exec", "cat", "/etc/os-release");
+string prettyNameLine = distribution.Split('\n').Select(line => line.Trim())
+    .SingleOrDefault(line => line.StartsWith("PRETTY_NAME=", StringComparison.Ordinal))
+    ?? throw new InvalidOperationException("Missing Linux distribution PRETTY_NAME.");
+string distributionName = prettyNameLine["PRETTY_NAME=".Length..].Trim().Trim('"');
+Need(distributionName.Length > 0, "Empty Linux distribution PRETTY_NAME.");
 
 // Same positional shell route as the previously qualified M8 WSL probe.
 // The outer file-app cache is local to this new workspace. Each unchanged
@@ -96,7 +101,11 @@ Task<string> Dotnet(int seconds, string label, params string[] arguments)
 string sdk = (await Dotnet(60, "SDK", "--version")).Trim();
 Need(Version.TryParse(sdk, out var version) && version.Major == 11 && version.Minor == 0 &&
     version.Build >= 100 && version.Build < 200, "Default WSL must have stable SDK 11.0.1xx; no installation authorized.");
-await Dotnet(60, "runtime information", "--info");
+string runtimeInfo = await Dotnet(60, "runtime information", "--info");
+Need(runtimeInfo.Split('\n').Select(line => line.Trim())
+    .Any(line => line.StartsWith("OS Platform:", StringComparison.Ordinal) &&
+        line["OS Platform:".Length..].Trim() == "Linux"),
+    "Expected dotnet runtime platform Linux inside WSL.");
 int total = 0;
 foreach (var probe in probes)
 {
@@ -110,11 +119,21 @@ foreach (var probe in probes)
         "Linux/Windows semantic marker mismatch: " + probe.Id);
     string[] environment = output.Split('\n').Select(x => x.Trim()).Where(x =>
         x.StartsWith(prefix + "ENVIRONMENT|", StringComparison.Ordinal)).ToArray();
-    Need(environment.Length == 1 && environment[0].Contains("|os=", StringComparison.Ordinal) &&
-        environment[0].Contains("|architecture=", StringComparison.Ordinal) &&
-        !environment[0].Contains("Microsoft Windows", StringComparison.OrdinalIgnoreCase) &&
-        environment[0].Contains("Linux", StringComparison.OrdinalIgnoreCase),
-        "Expected actual Linux candidate runtime observation: " + probe.Id);
+    // RuntimeInformation.OSDescription commonly returns the distro PRETTY_NAME
+    // (for example Ubuntu 24.04.5 LTS), not the kernel name. The explicit Linux
+    // kernel and dotnet OS Platform checks above remain mandatory.
+    Need(environment.Length == 1, "Missing or duplicate candidate environment: " + probe.Id);
+    string[] environmentFields = environment[0].Split('|');
+    string osField = environmentFields.SingleOrDefault(field => field.StartsWith("os=", StringComparison.Ordinal))
+        ?? throw new InvalidOperationException("Missing candidate OS description: " + probe.Id);
+    string architectureField = environmentFields.SingleOrDefault(field => field.StartsWith("architecture=", StringComparison.Ordinal))
+        ?? throw new InvalidOperationException("Missing candidate architecture: " + probe.Id);
+    Need(environmentFields.Any(field => field.StartsWith("runtime=.NET ", StringComparison.Ordinal)) &&
+        architectureField.Length > "architecture=".Length &&
+        !osField.Contains("Windows", StringComparison.OrdinalIgnoreCase) &&
+        (osField == "os=" + distributionName || osField == "os=Linux" ||
+            osField.StartsWith("os=Linux ", StringComparison.Ordinal)),
+        "Candidate OS description differs from actual WSL Linux distribution: " + probe.Id + ": " + osField);
     int count = observed.Count(x => x.StartsWith(prefix + "ORACLE|", StringComparison.Ordinal));
     total += count;
     Need(Exact(retained) && Exact(recovered), "Archive identity changed: " + probe.Id);
