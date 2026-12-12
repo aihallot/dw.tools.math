@@ -1,0 +1,7 @@
+# M14 C04 — Verified versioned source and Windows mapping (RS848)
+
+RS847 delivered at `fdae48a6a8619f662fcc1fab13acf0120887ab5e`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS847/attempt-001.json) records 13 positive and 19 isolated compiler-negative controls against three actual locked binaries, no boundary violations. GREEN remains in progress.
+
+Implement the RS840 exact pair opening, source identity, explicit ordinal alias canonicalization and raw territorial Windows mapping in the separate zone project. Pin NodaTime [3.3.7] centrally, generate and verify only the two affected locks with exact candidate content hash and audited locked replay. Verify the selected DLL in focused tests. Explicitly load only the exact 132773-byte NZD with pinned SHA-256, metadata and the RS839 canonical Windows projection digest; no default provider, fallback, caller registration, or public provider types.
+
+Five focused tests cover exact identity and asset, tamper/refusal, ordinal aliases, independent W01/W02/W03/W07 literal references, no fallback, immutable raw results and malformed arguments. Retain the six existing value/mapping tests. No claim of full product qualification. AtInstant and MapLocal exact bridge operations are the next bounded GREEN slice; full compiler, 89-row acceptance, package consumer, Discovery and platform qualification remain open. No registry or publication admission. Roadmap 0.1.515.
