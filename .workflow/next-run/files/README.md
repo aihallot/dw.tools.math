@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.509 (RS842): [Candidate identity and synthetic version replay](docs/planning/decisions/m14-versioned-zone-replay-observation-rs842.md) stages seven frozen replay references, exact A/B contrast and unavailable identity refusal. Candidate-only observation; immutable recovery, real platform and product qualification remain open.
+Current roadmap revision 0.1.510 (RS843): [Exact candidate reacquisition and isolated replay recovery](docs/planning/decisions/m14-versioned-zone-candidate-recovery-rs843.md) stages fresh-workspace signed exact acquisition and locked replay, preserving historical custody. Same-host simulation; real platform and product qualification remain open.
+
+Prior roadmap revision 0.1.509 (RS842): [Candidate identity and synthetic version replay](docs/planning/decisions/m14-versioned-zone-replay-observation-rs842.md) stages seven frozen replay references, exact A/B contrast and unavailable identity refusal. Candidate-only observation; immutable recovery, real platform and product qualification remain open.
 
 Prior roadmap revision 0.1.508 (RS841): [Isolated exact candidate zone bridge observation](docs/planning/decisions/m14-versioned-zone-exact-bridge-observation-rs841.md) stages the pinned nanosecond bridge hypothesis, 11 frozen bridge identities and two extra controls. Probe-policy refusals are not product execution; replay and portability remain open.
 
