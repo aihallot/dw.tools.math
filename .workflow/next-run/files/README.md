@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.512 (RS845): [Bounded versioned-zone RED closure and GREEN readiness](docs/planning/decisions/m14-versioned-zone-red-closure-and-green-readiness-rs845.md) reconciles RS836–RS844, including 33 exact candidate references on Windows and WSL Linux, and readies the first five provider-neutral value and mapping types. The 89 product references and later qualification gates remain open.
+Current roadmap revision 0.1.513 (RS846): [First provider-neutral versioned zone GREEN slice](docs/planning/decisions/m14-first-provider-neutral-zone-green-rs846.md) stages five bounded identity, representation, policy and mapping types, separate zone/test projects and locally generated audited locks. Verified source, actual provider behavior, compiled contracts and independent qualification remain open.
+
+Prior roadmap revision 0.1.512 (RS845): [Bounded versioned-zone RED closure and GREEN readiness](docs/planning/decisions/m14-versioned-zone-red-closure-and-green-readiness-rs845.md) reconciles RS836–RS844, including 33 exact candidate references on Windows and WSL Linux, and readies the first five provider-neutral value and mapping types. The 89 product references and later qualification gates remain open.
 
 Prior roadmap revision 0.1.511 (RS844): [Locked Linux WSL candidate zone parity](docs/planning/decisions/m14-versioned-zone-wsl-parity-rs844.md) stages actual default WSL Linux locked replay of 33 retained candidate references using the exact recovered archive. Product and general platform qualification remain separate.
 
