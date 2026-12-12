@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.503 (RS836): [Versioned zone RED observation](docs/planning/decisions/m14-versioned-zone-red-observation-rs836.md) activates C04 RED and freezes 71 proposed independent zone/mapping/version/refusal references; pinned lexical source observation only. No Math zone adapter execution or provider admission.
+Current roadmap revision 0.1.504 (RS837): [Versioned zone authority and local mapping contract refinement](docs/planning/decisions/m14-versioned-zone-contract-refinement-rs837.md) selects a separate provider-neutral zone project, bounded exact identity/mapping/bridge contracts and 18 supplemental proposed references. Existing core remains unchanged; actual compiled gaps and isolated candidate identity qualification remain RED work.
+
+Prior roadmap revision 0.1.503 (RS836): [Versioned zone RED observation](docs/planning/decisions/m14-versioned-zone-red-observation-rs836.md) activates C04 RED and freezes 71 proposed independent zone/mapping/version/refusal references; pinned lexical source observation only. No Math zone adapter execution or provider admission.
 
 Prior roadmap revision 0.1.502 (RS835): [Bounded representation VERIFY closure and zone RED readiness](docs/planning/decisions/m14-representation-verify-closure-and-zone-red-readiness-rs835.md) closes C03 from 76 reconciled identities, 29 compiled type rosters and 235 retained regression tests. C04 RED ready; versioned zone provider admission remains conditional. No registry or publication admission.
 

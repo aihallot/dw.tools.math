@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.503",
+  "plan_version": "0.1.504",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -14296,11 +14296,24 @@
         "docs/planning/evidence/m14-versioned-zone-oracles.json",
         ".aura/workflow/reports/RS835/attempt-001.json",
         ".workflow/runs/RS835/preparation-proof.json",
-        "docs/planning/decisions/m14-versioned-zone-red-observation-rs836.md"
+        "docs/planning/decisions/m14-versioned-zone-red-observation-rs836.md",
+        ".aura/workflow/reports/RS836/attempt-001.json",
+        ".workflow/runs/RS836/preparation-proof.json",
+        "docs/planning/decisions/m14-versioned-zone-contract-refinement-rs837.md",
+        "docs/planning/evidence/m14-versioned-zone-contract-limits-rs837.json",
+        "src/projects/dw.tools.math.temporal/CivilDate.cs",
+        "src/projects/dw.tools.math.temporal/CivilTime.cs",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.quantities/ExactRationalBudget.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14ExactCivilOffsetTests.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14IndependentTemporalReferenceTests.cs",
+        "src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj",
+        "tests/projects/dw.tools.math.temporal.zones.tests/dw.tools.math.temporal.zones.tests.csproj"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet run --file docs/engineering/ObserveM14VersionedZoneSurface.cs"
+        "dotnet run --file docs/engineering/ObserveM14VersionedZoneSurface.cs",
+        "dotnet test tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14ExactCivilOffsetTests|FullyQualifiedName~M14IndependentTemporalReferenceTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
       ],
       "evidence": [],
       "tasks": [
@@ -14336,8 +14349,8 @@
           ]
         }
       ],
-      "readiness": "RS836 activates C04 RED and freezes 71 proposed independent zone references across 9 families with a pinned lexical source inventory. Exact public shape, provider identity and actual compiled gaps remain RED work; no product execution.",
-      "refinement": "Start from the RS794 separate versioned zone adapter decision, RS789\u2013RS792 exact NodaTime 3.3.7 / TZDB 2026f mapping 49 candidate observations and the delivered provider-neutral temporal contracts. Reuse the read-only tracked-source inventory and existing candidate probes; planned docs/engineering/ObserveM14VersionedZoneSurface.cs and docs/planning/evidence/m14-versioned-zone-oracles.json are not yet present or qualified. Pin the delivered RS835 source tree, inspect src/tests/project/lock/config paths and distinguish lexical candidates, compiled public surfaces and historical provider-only observations. Freeze independent literal and policy references for Brussels/synthetic fold and gap boundaries, 23/25-hour local days, explicit earlier/later fold choices and strict gap refusal, historical second-level and fractional-hour offsets, IANA identifiers, Windows mapping with territory and pinned mapping identity, explicit ruleset/version replay and unavailable-version refusal, finite exact-to-provider range and nanosecond resolution refusal, and cross-platform/ambient-clock or host-zone independence. Use independent IANA/CLDR and civil-time authorities where needed, not provider outputs as expectations. Begin with the source observation command dotnet run --file docs/engineering/ObserveM14VersionedZoneSurface.cs; later RED refinements must establish exact ownership, compiled gaps, mutation paths, locked candidate/replay and platform qualification recipes, cost and failure boundaries before GREEN. Split into bounded runs. NodaTime remains an isolated candidate only; no provider types in Math public contracts, no dependency in the temporal core, no implicit OS-zone lookup, lenient gap normalization, version fallback, silent rounding, leap-aware UTC/TAI/GPS, registry or distribution admission. Preserve all accepted C04 criteria including historical/fractional offsets, Windows mapping, exact version replay and cross-platform evidence. RS836 stages the pinned zone source inventory and freezes 71 independent proposed literal/policy references across 9 families, including historical IANA 2026f and CLDR 49 rows. Historical observations remain provider-only; bind actual public contract, exact data identities, compiled gaps, finite ranges and locked qualification before GREEN."
+      "readiness": "RS837 binds the first proposed provider-neutral zone identity/local mapping contract and exact nanosecond/UTC bridge profile in a separate future project, freezes 18 supplemental references and replays retained core controls. Actual compiled gaps, source identity/mapping and candidate/replay qualification remain RED work.",
+      "refinement": "Start from the RS794 separate versioned zone adapter decision, RS789\u2013RS792 exact NodaTime 3.3.7 / TZDB 2026f mapping 49 candidate observations and the delivered provider-neutral temporal contracts. Reuse the read-only tracked-source inventory and existing candidate probes; planned docs/engineering/ObserveM14VersionedZoneSurface.cs and docs/planning/evidence/m14-versioned-zone-oracles.json are not yet present or qualified. Pin the delivered RS835 source tree, inspect src/tests/project/lock/config paths and distinguish lexical candidates, compiled public surfaces and historical provider-only observations. Freeze independent literal and policy references for Brussels/synthetic fold and gap boundaries, 23/25-hour local days, explicit earlier/later fold choices and strict gap refusal, historical second-level and fractional-hour offsets, IANA identifiers, Windows mapping with territory and pinned mapping identity, explicit ruleset/version replay and unavailable-version refusal, finite exact-to-provider range and nanosecond resolution refusal, and cross-platform/ambient-clock or host-zone independence. Use independent IANA/CLDR and civil-time authorities where needed, not provider outputs as expectations. Begin with the source observation command dotnet run --file docs/engineering/ObserveM14VersionedZoneSurface.cs; later RED refinements must establish exact ownership, compiled gaps, mutation paths, locked candidate/replay and platform qualification recipes, cost and failure boundaries before GREEN. Split into bounded runs. NodaTime remains an isolated candidate only; no provider types in Math public contracts, no dependency in the temporal core, no implicit OS-zone lookup, lenient gap normalization, version fallback, silent rounding, leap-aware UTC/TAI/GPS, registry or distribution admission. Preserve all accepted C04 criteria including historical/fractional offsets, Windows mapping, exact version replay and cross-platform evidence. RS836 stages the pinned zone source inventory and freezes 71 independent proposed literal/policy references across 9 families, including historical IANA 2026f and CLDR 49 rows. Historical observations remain provider-only; bind actual public contract, exact data identities, compiled gaps, finite ranges and locked qualification before GREEN. RS837 selects separate dw.tools.math.temporal.zones project ownership without a core dependency on NodaTime, binds five proposed public identity/result/policy types, complete 0/1/2 mapping invariants, explicit strict/earlier/later resolution and finite exact nanosecond bridge profile. Original 71 plus 18 supplemental proposed references remain immutable; existing core/fixed-offset tests are retained controls only. Actual compiler gap, concrete verified rule-source facade, Windows mapping identity and isolated provider/replay/portability qualification remain RED work."
     },
     {
       "id": "M14-W02-C01",

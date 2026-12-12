@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "baseline": "8a20ce9d5ef3e1549da9caf153d25bc1838d4ff6",
+  "extends": "docs/planning/evidence/m14-versioned-zone-oracles.json",
+  "scope": "C04 bounded RED contract refinement, original 71 rows unchanged; these 18 supplemental references bind authority, local mapping and finite exact bridge decisions. No zone adapter execution.",
+  "ownership": {
+    "project": "src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj",
+    "testProject": "tests/projects/dw.tools.math.temporal.zones.tests/dw.tools.math.temporal.zones.tests.csproj",
+    "namespace": "Dw.Tools.Math.Temporal.Zones",
+    "firstSliceDependencies": [
+      "dw.tools.math.temporal"
+    ],
+    "candidateDependency": "NodaTime 3.3.7 only after separate controlled candidate qualification; no dependency in the core"
+  },
+  "identity": {
+    "datasetIdMaximumLength": 128,
+    "versionMaximumLength": 128,
+    "sha256": "exactly 64 lowercase hexadecimal characters; identity of exact immutable rule data, not package version or display label",
+    "zoneIdMaximumLength": 255,
+    "comparison": "ordinal; no normalization or fallback",
+    "windowsMapping": "separate explicit mapping identity, territory and ordered candidate result to refine in another bounded RED"
+  },
+  "bridge": {
+    "scale": "uniform-unix-seconds-v1",
+    "civilYears": [
+      1,
+      9999
+    ],
+    "minimumInclusiveEpochSeconds": "-62135596800",
+    "maximumExclusiveEpochSeconds": "253402300800",
+    "providerResolutionSeconds": "1/1000000000",
+    "criterion": "normalized denominator divides 1000000000; both source and output must be exact; no rounding",
+    "offsetSeconds": [
+      -64800,
+      64800
+    ],
+    "limitations": "selected bounded Math zone profile; not a claim that the provider has exactly this native range"
+  },
+  "policies": {
+    "Strict": 1,
+    "Earlier": 2,
+    "Later": 3,
+    "default": "no optional policy; zero/unknown enum rejected",
+    "gap": "refuse for every admitted policy",
+    "fold": "strict refusal or explicit earlier/later in instant order"
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "family": "Authority identity",
+      "input": "same dataset id, version and lowercase content SHA-256 supplied twice",
+      "expected": "structurally equal identities; syntactic identity is not provider admission",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "A02",
+      "family": "Authority identity",
+      "input": "same dataset id and version with two distinct valid 64-character lowercase SHA-256 strings",
+      "expected": "distinct identities; exact lookup cannot substitute the other digest",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "A03",
+      "family": "Authority identity",
+      "input": "empty version, missing digest, non-hex digest, uppercase digest or digest length other than 64",
+      "expected": "refuse invalid identity; no normalization",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "A04",
+      "family": "Authority identity",
+      "input": "zone IDs Europe/Brussels and europe/brussels with the same ruleset",
+      "expected": "distinct ordinal identities; recognition is a separate exact provider lookup",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "A05",
+      "family": "Authority identity",
+      "input": "zone ID containing whitespace, empty slash segment, dot or dot-dot segment, or more than 255 characters",
+      "expected": "refuse malformed identifier; no host lookup",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "A06",
+      "family": "Authority identity",
+      "input": "Windows ID and territory passed as a named IANA zone identity",
+      "expected": "no implicit Windows mapping; separately versioned mapping contract required",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L01",
+      "family": "Local mapping invariant",
+      "input": "zero local candidates",
+      "expected": "Count=0, First=null, Second=null; all three admitted resolution policies refuse",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L02",
+      "family": "Local mapping invariant",
+      "input": "one exact candidate",
+      "expected": "Count=1, First=candidate, Second=null; Strict, Earlier and Later return the same candidate",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L03",
+      "family": "Local mapping invariant",
+      "input": "Brussels fold 2024-10-27 02:30, offsets 7200 and 3600",
+      "expected": "Count=2, First=2024-10-27T00:30:00Z, Second=2024-10-27T01:30:00Z; Strict refuses",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L04",
+      "family": "Local mapping invariant",
+      "input": "candidate from another ruleset or another civil label, equal instant pair, or more than two candidates",
+      "expected": "refuse invalid construction; no partial or forged mapping",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L05",
+      "family": "Local mapping invariant",
+      "input": "unknown policy value 0 or 2147483647 on unique, gap or fold",
+      "expected": "ArgumentOutOfRangeException; no policy default or resolution",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L06",
+      "family": "Local mapping invariant",
+      "input": "one of two otherwise matching candidates lies outside the admitted zone profile",
+      "expected": "refuse the complete mapping; never reduce two candidates to one",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R07",
+      "family": "Bounded zone bridge",
+      "input": "uniform coordinate -62135596800/1 s with synthetic zero offset",
+      "expected": "admit 0001-01-01T00:00:00 at zero offset",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R08",
+      "family": "Bounded zone bridge",
+      "input": "uniform coordinate -62135596800000000001/1000000000 s",
+      "expected": "refuse below the selected UTC profile; core value remains unchanged",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R09",
+      "family": "Bounded zone bridge",
+      "input": "uniform coordinate 253402300799999999999/1000000000 s with synthetic zero offset",
+      "expected": "admit 9999-12-31T23:59:59.999999999 at zero offset",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R10",
+      "family": "Bounded zone bridge",
+      "input": "uniform coordinate 253402300800/1 s",
+      "expected": "refuse exclusive upper UTC profile boundary",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R11",
+      "family": "Bounded zone bridge",
+      "input": "0001-01-01T00:00:00 local with synthetic +3600 offset",
+      "expected": "core projection=-62135600400/1 s; zone profile refuses rather than clamps",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R12",
+      "family": "Bounded zone bridge",
+      "input": "normalized rational coordinates 1/1000000000, -1/2, 1/3 and 1/10000000000 seconds",
+      "expected": "first two exactly nanosecond representable; latter two refuse at zone provider bridge; core remains exact",
+      "basis": "RS837 proposed bounded provider-neutral contract; independently selected literal or policy control, not a product test result",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
