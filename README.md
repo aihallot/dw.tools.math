@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.487 (RS820): [Unsupported temporal scale refusal RED refinement](docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md) preserves the sole admitted uniform scale, real core refusal contracts and explicit provenance obligations, deferring GPS/TAI/leap-aware UTC pending qualified authority. Bounded RED closure remains outstanding; no production admission.
+Current roadmap revision 0.1.488 (RS821): [Bounded temporal representation RED closure and exact GREEN readiness](docs/planning/decisions/m14-representation-red-closure-and-exact-green-readiness-rs821.md) reconciles 76 frozen references across nine families and binds the bounded implementation sequence. Exact Unix counts are first; no product representation adapter or provider is admitted by RED closure.
+
+Prior roadmap revision 0.1.487 (RS820): [Unsupported temporal scale refusal RED refinement](docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md) preserves the sole admitted uniform scale, real core refusal contracts and explicit provenance obligations, deferring GPS/TAI/leap-aware UTC pending qualified authority. Bounded RED closure remains outstanding; no production admission.
 
 Prior roadmap revision 0.1.486 (RS819): [Uniform NTP fields RED refinement](docs/planning/decisions/m14-ntp-fields-exact-contract-refinement-rs819.md) proposes explicit era and exact binary fractional coordinate conversions under the uniform scale, with checked arithmetic, protocol sentinel separation and actual compiled gap observation. Scale disposition remains RED; no production admission.
 

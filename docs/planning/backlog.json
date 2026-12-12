@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.487",
+  "plan_version": "0.1.488",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13854,7 +13854,10 @@
         ".aura/workflow/reports/RS819/attempt-001.json",
         ".workflow/runs/RS819/preparation-proof.json",
         "docs/engineering/ObserveM14TemporalScaleRefusals.cs",
-        "docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md"
+        "docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md",
+        ".aura/workflow/reports/RS820/attempt-001.json",
+        ".workflow/runs/RS820/preparation-proof.json",
+        "docs/planning/decisions/m14-representation-red-closure-and-exact-green-readiness-rs821.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -13882,14 +13885,44 @@
               "id": "M14-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/evidence/m14-temporal-representation-oracles.json",
+                ".aura/workflow/reports/RS812/attempt-002.json",
+                ".workflow/runs/RS812/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-representation-red-observation-rs812.md",
+                ".aura/workflow/reports/RS813/attempt-001.json",
+                ".workflow/runs/RS813/preparation-proof.json",
+                "docs/planning/decisions/m14-uniform-unix-exact-contract-refinement-rs813.md",
+                ".aura/workflow/reports/RS814/attempt-001.json",
+                ".workflow/runs/RS814/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-rounding-loss-contract-refinement-rs814.md",
+                ".aura/workflow/reports/RS815/attempt-001.json",
+                ".workflow/runs/RS815/preparation-proof.json",
+                "docs/planning/decisions/m14-clr-ticks-exact-contract-refinement-rs815.md",
+                ".aura/workflow/reports/RS816/attempt-001.json",
+                ".workflow/runs/RS816/preparation-proof.json",
+                "docs/planning/decisions/m14-uniform-timestamp-text-contract-refinement-rs816.md",
+                ".aura/workflow/reports/RS817/attempt-001.json",
+                ".workflow/runs/RS817/preparation-proof.json",
+                "docs/planning/decisions/m14-civil-serial-exact-contract-refinement-rs817.md",
+                ".aura/workflow/reports/RS818/attempt-001.json",
+                ".workflow/runs/RS818/preparation-proof.json",
+                "docs/planning/decisions/m14-julian-day-exact-contract-refinement-rs818.md",
+                ".aura/workflow/reports/RS819/attempt-001.json",
+                ".workflow/runs/RS819/preparation-proof.json",
+                "docs/planning/decisions/m14-ntp-fields-exact-contract-refinement-rs819.md",
+                ".aura/workflow/reports/RS820/attempt-001.json",
+                ".workflow/runs/RS820/preparation-proof.json",
+                "docs/planning/decisions/m14-temporal-scale-refusal-contract-rs820.md",
+                "docs/planning/decisions/m14-representation-red-closure-and-exact-green-readiness-rs821.md"
+              ]
             },
             {
               "id": "M14-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -13902,8 +13935,8 @@
           ]
         }
       ],
-      "readiness": "RS820 refines explicit unsupported GPS/TAI/leap-aware UTC scale refusal and X01\u2013X06 provenance dispositions, reusing actual core contracts and preserving adapter obligations. Bounded RED closure must bind all frozen rows, implementation paths and focused acceptance before GREEN.",
-      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes. RS812 freezes 76 independently authored proposed rows and introduces the pinned read-only representation source inventory. Exact epoch/reference arithmetic is distinct from standards conformance, product behavior and future API selection. Preserve all family rows and refine precise scopes, bounds, syntax and loss contracts before GREEN; no historical oracle rewrite. RS813 binds the proposed first exact Unix Int64 unit/facade signatures, mandatory scale/unit semantics, exact import and existing TryScaleToInt64 result/refusal reuse. Actual binary missing-type and untyped conversion observations precede implementation; nine retained substrate/core controls are not product Unix adapter results. Remaining 63 frozen rows, rounding/loss and all other representation families remain RED obligations. RS814 binds the proposed generic bounded RoundToInteger extraction (reuse existing formatter rounding decision, preserve five modes) and explicit Unix rounded result with exact source/represented coordinates, unit resolution, policy and signed error. No text round-trip numeric kernel or scientific dependency. Q01\u2013Q08 and X06 remain frozen, with actual product acceptance and other family refinement pending. RS815 binds the proposed ClrTickConversions facade for exact uniform civil and signed elapsed ticks, independent civil range, 100 ns resolution and explicit scale/refusal semantics. Reuse existing checked scaling and retain the original nine K rows without treating BCL behavior as product acceptance. Strict text and other representation families remain RED. RS816 proposes UniformTimestampText exact instant projection and canonical zero-coordinate rendering, with strict ASCII grammar, explicit uniform scale, nine fractional digits, explicit negative-zero policy, RFC 3339/RFC 9557 scope distinction, and exact finite-decimal proof before reusing the formatter. Preserve S01\u2013S11; the actual compiler gap is not future adapter acceptance. Other representation families remain RED. RS817 proposes CivilSerialConversions with explicit ExcelDateSystem, OLE negative fraction and named canonical inverse, Excel phantom-day refusal and exact rational civil fractions within existing budgets. Preserve O01\u2013O06 and E01\u2013E10 without treating BCL behavior as product acceptance. Julian/MJD, NTP and GPS/TAI/UTC remain RED. RS818 proposes JulianDayConversions with explicit uniform scale, named JD/MJD origins and exact bounded rational affine operations, preserving J01\u2013J06 without claiming astronomical scale conversion or civil calendar restrictions. Actual compiled RED gaps are not adapter acceptance. NTP and GPS/TAI/UTC remain RED. RS819 proposes UniformNtpFields and NtpFieldConversions with explicit signed era, UInt32 seconds/fraction, exact binary fraction and checked wide coordinate arithmetic; preserves N01\u2013N07 and distinguishes numeric origin from RFC packet sentinel. Actual compiled RED gaps are not adapter acceptance. GPS/TAI/UTC scale disposition remains RED. RS820 retains the sole admitted uniform scale, observes real core scale refusals and required-authority compiler contracts, defers GPS/TAI/leap-aware UTC pending independently qualified authority, preserves X04 C04 handoff and X05/X06 actual adapter obligations. All representation families now have proposed scope dispositions; a separate bounded RED closure must reconcile the full frozen oracle and exact GREEN paths without claiming implementation."
+      "readiness": "RS821 closes bounded representation RED from RS812\u2013RS820 durable evidence and readies exact GREEN only. All 76 frozen rows have explicit acceptance/refusal/defer obligations; implement exact Unix count first, followed by bounded rounding, CLR, text, civil serial, Julian/MJD, NTP and cross-family refusal slices.",
+      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes. RS812 freezes 76 independently authored proposed rows and introduces the pinned read-only representation source inventory. Exact epoch/reference arithmetic is distinct from standards conformance, product behavior and future API selection. Preserve all family rows and refine precise scopes, bounds, syntax and loss contracts before GREEN; no historical oracle rewrite. RS813 binds the proposed first exact Unix Int64 unit/facade signatures, mandatory scale/unit semantics, exact import and existing TryScaleToInt64 result/refusal reuse. Actual binary missing-type and untyped conversion observations precede implementation; nine retained substrate/core controls are not product Unix adapter results. Remaining 63 frozen rows, rounding/loss and all other representation families remain RED obligations. RS814 binds the proposed generic bounded RoundToInteger extraction (reuse existing formatter rounding decision, preserve five modes) and explicit Unix rounded result with exact source/represented coordinates, unit resolution, policy and signed error. No text round-trip numeric kernel or scientific dependency. Q01\u2013Q08 and X06 remain frozen, with actual product acceptance and other family refinement pending. RS815 binds the proposed ClrTickConversions facade for exact uniform civil and signed elapsed ticks, independent civil range, 100 ns resolution and explicit scale/refusal semantics. Reuse existing checked scaling and retain the original nine K rows without treating BCL behavior as product acceptance. Strict text and other representation families remain RED. RS816 proposes UniformTimestampText exact instant projection and canonical zero-coordinate rendering, with strict ASCII grammar, explicit uniform scale, nine fractional digits, explicit negative-zero policy, RFC 3339/RFC 9557 scope distinction, and exact finite-decimal proof before reusing the formatter. Preserve S01\u2013S11; the actual compiler gap is not future adapter acceptance. Other representation families remain RED. RS817 proposes CivilSerialConversions with explicit ExcelDateSystem, OLE negative fraction and named canonical inverse, Excel phantom-day refusal and exact rational civil fractions within existing budgets. Preserve O01\u2013O06 and E01\u2013E10 without treating BCL behavior as product acceptance. Julian/MJD, NTP and GPS/TAI/UTC remain RED. RS818 proposes JulianDayConversions with explicit uniform scale, named JD/MJD origins and exact bounded rational affine operations, preserving J01\u2013J06 without claiming astronomical scale conversion or civil calendar restrictions. Actual compiled RED gaps are not adapter acceptance. NTP and GPS/TAI/UTC remain RED. RS819 proposes UniformNtpFields and NtpFieldConversions with explicit signed era, UInt32 seconds/fraction, exact binary fraction and checked wide coordinate arithmetic; preserves N01\u2013N07 and distinguishes numeric origin from RFC packet sentinel. Actual compiled RED gaps are not adapter acceptance. GPS/TAI/UTC scale disposition remains RED. RS820 retains the sole admitted uniform scale, observes real core scale refusals and required-authority compiler contracts, defers GPS/TAI/leap-aware UTC pending independently qualified authority, preserves X04 C04 handoff and X05/X06 actual adapter obligations. All representation families now have proposed scope dispositions; a separate bounded RED closure must reconcile the full frozen oracle and exact GREEN paths without claiming implementation. RS821 reconciles all nine RED receipts and all 76 frozen references, records exact planned source/test paths and focused locked/audited acceptance in docs/planning/decisions/m14-representation-red-closure-and-exact-green-readiness-rs821.md. First GREEN implements only UnixTimeUnit and UniformUnixTimeConversions exact count operations with M14ExactUnixTimeConversionTests, retaining Int64 scale status semantics. Later slices follow the closure sequence; actual compiler/adapter and independent VERIFY acceptance remain pending. No premature registry, provider or distribution admission."
     },
     {
       "id": "M14-W01-C04",
