@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.511 (RS844): [Locked Linux WSL candidate zone parity](docs/planning/decisions/m14-versioned-zone-wsl-parity-rs844.md) stages actual default WSL Linux locked replay of 33 retained candidate references using the exact recovered archive. Product and general platform qualification remain separate.
+Current roadmap revision 0.1.512 (RS845): [Bounded versioned-zone RED closure and GREEN readiness](docs/planning/decisions/m14-versioned-zone-red-closure-and-green-readiness-rs845.md) reconciles RS836–RS844, including 33 exact candidate references on Windows and WSL Linux, and readies the first five provider-neutral value and mapping types. The 89 product references and later qualification gates remain open.
+
+Prior roadmap revision 0.1.511 (RS844): [Locked Linux WSL candidate zone parity](docs/planning/decisions/m14-versioned-zone-wsl-parity-rs844.md) stages actual default WSL Linux locked replay of 33 retained candidate references using the exact recovered archive. Product and general platform qualification remain separate.
 
 Prior roadmap revision 0.1.510 (RS843): [Exact candidate reacquisition and isolated replay recovery](docs/planning/decisions/m14-versioned-zone-candidate-recovery-rs843.md) stages fresh-workspace signed exact acquisition and locked replay, preserving historical custody. Same-host simulation; real platform and product qualification remain open.
 
