@@ -91,6 +91,28 @@ public static class ExactRationalBudget
         return new(ExactInt64ScaleStatus.Success, (long)result);
     }
 
+    /// <summary>
+    /// Rounds a normalized exact rational to an integer with an explicit mode and bit budget.
+    /// The budget covers both normalized input components and the returned magnitude.
+    /// </summary>
+    public static BigInteger RoundToInteger(ExactRational value, DecimalRoundingMode rounding, int maxBits)
+    {
+        Validate(maxBits);
+        if (!Enum.IsDefined(rounding))
+            throw new ArgumentOutOfRangeException(nameof(rounding));
+
+        RequireWithin(value, maxBits);
+        var negative = value.Numerator.Sign < 0;
+        var quotient = BigInteger.DivRem(BigInteger.Abs(value.Numerator), value.Denominator, out var remainder);
+        if (ExactRoundingDecision.ShouldIncrement(quotient, remainder, value.Denominator, negative, rounding))
+            quotient += BigInteger.One;
+
+        // A nonzero remainder requires a denominator of at least two, so incrementing
+        // the magnitude cannot exceed the admitted numerator magnitude.
+        RequireWithin(quotient, maxBits);
+        return negative ? BigInteger.Negate(quotient) : quotient;
+    }
+
     private static void Validate(int bits)
     {
         if (bits < 2)

@@ -34,7 +34,7 @@ public static class ExactDecimalFormatter
             BigInteger.Abs(value.Numerator) * scale,
             value.Denominator,
             out var remainder);
-        if (ShouldIncrement(quotient, remainder, value.Denominator, negative, rounding))
+        if (ExactRoundingDecision.ShouldIncrement(quotient, remainder, value.Denominator, negative, rounding))
         {
             quotient += BigInteger.One;
         }
@@ -61,7 +61,12 @@ public static class ExactDecimalFormatter
         return negative ? $"-{result}" : result;
     }
 
-    private static bool ShouldIncrement(
+}
+
+// One exact signed rounding decision shared by numeric rounding and decimal presentation.
+internal static class ExactRoundingDecision
+{
+    internal static bool ShouldIncrement(
         BigInteger quotient,
         BigInteger remainder,
         BigInteger denominator,
@@ -73,14 +78,16 @@ public static class ExactDecimalFormatter
             return false;
         }
 
+        // Compare with the complementary remainder, avoiding an extra-width 2 * remainder.
+        var halfComparison = remainder.CompareTo(denominator - remainder);
         return rounding switch
         {
             DecimalRoundingMode.TowardZero => false,
             DecimalRoundingMode.Floor => negative,
             DecimalRoundingMode.Ceiling => !negative,
-            DecimalRoundingMode.HalfAwayFromZero => remainder * 2 >= denominator,
-            DecimalRoundingMode.HalfEven => remainder * 2 > denominator ||
-                (remainder * 2 == denominator && !quotient.IsEven),
+            DecimalRoundingMode.HalfAwayFromZero => halfComparison >= 0,
+            DecimalRoundingMode.HalfEven => halfComparison > 0 ||
+                (halfComparison == 0 && !quotient.IsEven),
             _ => throw new InvalidOperationException("Unknown decimal rounding mode."),
         };
     }
