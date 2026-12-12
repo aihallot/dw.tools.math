@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.507 (RS840): [Verified zone source and Windows mapping contracts](docs/planning/decisions/m14-versioned-zone-source-and-mapping-contract-rs840.md) pins the exact observed 2026f NZD and CLDR 49 mapping projection (origin 2021a) identities, binds explicit source opening, alias lookup and territorial mapping. Exact bridge/replay/portability gates remain RED work; no product/provider admission.
+Current roadmap revision 0.1.508 (RS841): [Isolated exact candidate zone bridge observation](docs/planning/decisions/m14-versioned-zone-exact-bridge-observation-rs841.md) stages the pinned nanosecond bridge hypothesis, 11 frozen bridge identities and two extra controls. Probe-policy refusals are not product execution; replay and portability remain open.
+
+Prior roadmap revision 0.1.507 (RS840): [Verified zone source and Windows mapping contracts](docs/planning/decisions/m14-versioned-zone-source-and-mapping-contract-rs840.md) pins the exact observed 2026f NZD and CLDR 49 mapping projection (origin 2021a) identities, binds explicit source opening, alias lookup and territorial mapping. Exact bridge/replay/portability gates remain RED work; no product/provider admission.
 
 Prior roadmap revision 0.1.506 (RS839): [Exact candidate zone data and mapping observation](docs/planning/decisions/m14-versioned-zone-candidate-data-observation-rs839.md) stages embedded NZD identity extraction, explicit same-data reload and 15 independent candidate reference rows. No Math zone adapter or production provider admission; exact identities and replay gates remain RED work.
 
