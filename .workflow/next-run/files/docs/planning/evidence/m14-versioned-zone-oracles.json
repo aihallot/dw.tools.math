@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "baseline": "3d5868a39ed19f87bf06cd75dbb46f07571d8934",
+  "scope": "M14-W01-C04 bounded RED: independent proposed literal and policy references, not executed product oracles or provider qualification",
+  "authority": [
+    "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+    "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+    "docs/planning/decisions/m14-representation-verify-closure-and-zone-red-readiness-rs835.md",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52021XC0427%2801%29",
+    "https://data.iana.org/time-zones/tzdb-2026f/europe",
+    "https://data.iana.org/time-zones/tzdb-2026f/asia",
+    "https://www.unicode.org/cldr/charts/49/supplemental/zone_tzid.html"
+  ],
+  "conventions": {
+    "epoch": "uniform-unix-seconds-v1; Z labels are computational coordinates, not leap-aware UTC",
+    "mapping": "0 gap, 1 unique, 2 ordered candidates by instant; strict gap/fold refusal, explicit fold choice only",
+    "versions": "TZDB 2026f and CLDR 49 independent reference tables inspected 2026-12-12; historical NodaTime candidate version and mapping label still require exact embedded data identity qualification",
+    "historical": "pre-1970 values are published TZDB model observations, not universal historical truth",
+    "limits": "R05 is a policy boundary to refine against exact candidate range; portability and unavailable-version behavior require actual qualification",
+    "status": "No row has been executed against Math zone adapter; no production provider admission"
+  },
+  "families": {
+    "Brussels DST boundaries": 14,
+    "Synthetic DST boundaries": 14,
+    "Civil day elapsed": 4,
+    "Explicit local mapping policy": 7,
+    "Historical and fractional offsets": 8,
+    "Windows mapping": 7,
+    "Ruleset identity and replay": 7,
+    "Exact adapter resolution and range": 6,
+    "Environment and portability": 4
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T01:59:59 local",
+      "expected": "1|2024-03-31T00:59:59Z|offset=3600",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B02",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T02:00:00 local",
+      "expected": "0|gap",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B03",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T02:30:00 local",
+      "expected": "0|gap",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B04",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T02:59:59 local",
+      "expected": "0|gap",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B05",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T03:00:00 local",
+      "expected": "1|2024-03-31T01:00:00Z|offset=7200",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B06",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T01:59:59 local",
+      "expected": "1|2024-10-26T23:59:59Z|offset=7200",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B07",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T02:00:00 local",
+      "expected": "2|2024-10-27T00:00:00Z(+7200)|2024-10-27T01:00:00Z(+3600)",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B08",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T02:30:00 local",
+      "expected": "2|2024-10-27T00:30:00Z(+7200)|2024-10-27T01:30:00Z(+3600)",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B09",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T02:59:59 local",
+      "expected": "2|2024-10-27T00:59:59Z(+7200)|2024-10-27T01:59:59Z(+3600)",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B10",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T03:00:00 local",
+      "expected": "1|2024-10-27T02:00:00Z|offset=3600",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B11",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T00:59:59Z instant",
+      "expected": "offset=3600",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B12",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-03-31T01:00:00Z instant",
+      "expected": "offset=7200",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B13",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T00:59:59Z instant",
+      "expected": "offset=7200",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B14",
+      "family": "Brussels DST boundaries",
+      "input": "Europe/Brussels under TZDB 2026f; 2024-10-27T01:00:00Z instant",
+      "expected": "offset=3600",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S01",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T01:59:59 local",
+      "expected": "1|2024-03-31T00:59:59Z|offset=3600",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S02",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T02:00:00 local",
+      "expected": "0|gap",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S03",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T02:30:00 local",
+      "expected": "0|gap",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S04",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T02:59:59 local",
+      "expected": "0|gap",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S05",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T03:00:00 local",
+      "expected": "1|2024-03-31T01:00:00Z|offset=7200",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S06",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T01:59:59 local",
+      "expected": "1|2024-10-26T23:59:59Z|offset=7200",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S07",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T02:00:00 local",
+      "expected": "2|2024-10-27T00:00:00Z(+7200)|2024-10-27T01:00:00Z(+3600)",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S08",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T02:30:00 local",
+      "expected": "2|2024-10-27T00:30:00Z(+7200)|2024-10-27T01:30:00Z(+3600)",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S09",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T02:59:59 local",
+      "expected": "2|2024-10-27T00:59:59Z(+7200)|2024-10-27T01:59:59Z(+3600)",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S10",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T03:00:00 local",
+      "expected": "1|2024-10-27T02:00:00Z|offset=3600",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S11",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T00:59:59Z instant",
+      "expected": "offset=3600",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S12",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-03-31T01:00:00Z instant",
+      "expected": "offset=7200",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S13",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T00:59:59Z instant",
+      "expected": "offset=7200",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "S14",
+      "family": "Synthetic DST boundaries",
+      "input": "synthetic version A; 2024-10-27T01:00:00Z instant",
+      "expected": "offset=3600",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D01",
+      "family": "Civil day elapsed",
+      "input": "Europe/Brussels 2024-03-31 midnight to 2024-04-01 midnight",
+      "expected": "2024-03-30T23:00:00Z to 2024-03-31T22:00:00Z; 82800/1 s",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D02",
+      "family": "Civil day elapsed",
+      "input": "Europe/Brussels 2024-10-27 midnight to 2024-10-28 midnight",
+      "expected": "2024-10-26T22:00:00Z to 2024-10-27T23:00:00Z; 90000/1 s",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D03",
+      "family": "Civil day elapsed",
+      "input": "Europe/Brussels 2024-02-01 midnight to 2024-02-02 midnight",
+      "expected": "86400/1 s",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D04",
+      "family": "Civil day elapsed",
+      "input": "Fixed offset +3600 on 2024-03-31 midnight to next midnight",
+      "expected": "86400/1 s; not named-zone day",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P01",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-03-31 02:30 strict",
+      "expected": "refuse gap",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P02",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-10-27 02:30 strict",
+      "expected": "refuse ambiguous fold",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P03",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-10-27 02:30 explicit earlier instant",
+      "expected": "2024-10-27T00:30:00Z; offset=7200",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P04",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-10-27 02:30 explicit later instant",
+      "expected": "2024-10-27T01:30:00Z; offset=3600",
+      "basis": "European Commission 2021/C 149/01 and RS792 independent transition reference; uniform coordinate arithmetic",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P05",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-03-31 02:30 earlier-fold policy",
+      "expected": "refuse gap",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P06",
+      "family": "Explicit local mapping policy",
+      "input": "Brussels 2024-03-31 02:30 later-fold policy",
+      "expected": "refuse gap",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "P07",
+      "family": "Explicit local mapping policy",
+      "input": "request implicit lenient gap normalization",
+      "expected": "refuse unsupported policy",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H01",
+      "family": "Historical and fractional offsets",
+      "input": "Europe/Paris 1900-01-01T00:00:00Z under 2026f",
+      "expected": "offset=561 s; local 1900-01-01T00:09:21",
+      "basis": "IANA TZDB 2026f europe, Zone Europe/Paris, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H02",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu 1900-01-01T00:00:00Z under 2026f",
+      "expected": "offset=20476 s; local 1900-01-01T05:41:16",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H03",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu 1985-12-31T18:29:59Z under 2026f",
+      "expected": "offset=19800 s; local 1985-12-31T23:59:59",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H04",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu 1985-12-31T18:30:00Z under 2026f",
+      "expected": "offset=20700 s; local 1986-01-01T00:15:00",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H05",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu local 1986-01-01T00:00:00 under 2026f",
+      "expected": "0|gap",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H06",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu local 1986-01-01T00:14:59 under 2026f",
+      "expected": "0|gap",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H07",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu local 1986-01-01T00:15:00 under 2026f",
+      "expected": "1|1985-12-31T18:30:00Z|offset=20700",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "H08",
+      "family": "Historical and fractional offsets",
+      "input": "Asia/Kathmandu 2024-01-01T00:00:00Z under 2026f",
+      "expected": "offset=20700 s; local 2024-01-01T05:45:00",
+      "basis": "IANA TZDB 2026f asia, Nepal Zone Asia/Kathmandu, published rules (not adapter output)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W01",
+      "family": "Windows mapping",
+      "input": "Romance Standard Time, territory BE, CLDR 49",
+      "expected": "Europe/Brussels",
+      "basis": "Unicode CLDR 49 Zone to Tzid chart; exact territory row",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W02",
+      "family": "Windows mapping",
+      "input": "Romance Standard Time, explicit territory 001, CLDR 49",
+      "expected": "Europe/Paris",
+      "basis": "Unicode CLDR 49 Zone to Tzid chart; exact territory row",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W03",
+      "family": "Windows mapping",
+      "input": "Romance Standard Time, territory ES, CLDR 49",
+      "expected": "ordered candidates Europe/Madrid, Africa/Ceuta; no implicit selection",
+      "basis": "Unicode CLDR 49 Zone to Tzid chart; exact territory row; candidate policy preserves ambiguity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W04",
+      "family": "Windows mapping",
+      "input": "Romance Standard Time without explicit territory",
+      "expected": "refuse missing authority; no implicit 001",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W05",
+      "family": "Windows mapping",
+      "input": "unknown Windows ID, territory BE, pinned mapping",
+      "expected": "refuse unknown mapping",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W06",
+      "family": "Windows mapping",
+      "input": "Romance Standard Time, BE, unavailable mapping identity",
+      "expected": "refuse; do not silently select current mapping",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W07",
+      "family": "Windows mapping",
+      "input": "Nepal Standard Time, NP, CLDR 49",
+      "expected": "raw CLDR ID Asia/Katmandu; canonicalization requires explicit pinned TZDB alias authority",
+      "basis": "Unicode CLDR 49 Zone to Tzid chart; exact territory row",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V01",
+      "family": "Ruleset identity and replay",
+      "input": "Europe/Brussels, explicitly requested TZDB 2026f, candidate identity mapping 49",
+      "expected": "rule identity retained with result; same finite inputs replay same coordinate",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V02",
+      "family": "Ruleset identity and replay",
+      "input": "request missing ruleset version",
+      "expected": "refuse; no implicit current version",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V03",
+      "family": "Ruleset identity and replay",
+      "input": "request unavailable historical version",
+      "expected": "refuse or use exact retained data only; never substitute newer data",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V04",
+      "family": "Ruleset identity and replay",
+      "input": "synthetic version A maps 2024-03-31 02:30 to gap; version B fixed +3600",
+      "expected": "A=0|gap; B=1|2024-03-31T01:30:00Z; identities remain distinct",
+      "basis": "Literal synthetic transitions at 2024-03-31 01:00Z and 2024-10-27 01:00Z, offsets +3600/+7200 seconds; B defined as constant +3600",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V05",
+      "family": "Ruleset identity and replay",
+      "input": "replay A after B becomes available",
+      "expected": "A still 0|gap if retained, else explicit unavailable-version refusal",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V06",
+      "family": "Ruleset identity and replay",
+      "input": "unknown zone ID with otherwise valid authority",
+      "expected": "refuse; no fallback to UTC or host zone",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "V07",
+      "family": "Ruleset identity and replay",
+      "input": "same local label and offset but different zone/ruleset IDs",
+      "expected": "representation identity remains distinct; equality policy to refine",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R01",
+      "family": "Exact adapter resolution and range",
+      "input": "Brussels uniform instant 1970-01-01T00:00:00.000000001Z",
+      "expected": "retain exact 1/1000000000 s coordinate; no 100 ns narrowing",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R02",
+      "family": "Exact adapter resolution and range",
+      "input": "instant epoch +1/3 s presented to nanosecond-limited zone candidate",
+      "expected": "refuse unrepresentable resolution; no rounding",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R03",
+      "family": "Exact adapter resolution and range",
+      "input": "local civil seconds of day 1/10000000000",
+      "expected": "refuse unrepresentable subnanosecond input",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R04",
+      "family": "Exact adapter resolution and range",
+      "input": "uniform instant far outside candidate civil range, e.g. 2^2047 seconds",
+      "expected": "explicit range/budget refusal; source unchanged",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R05",
+      "family": "Exact adapter resolution and range",
+      "input": "year 1 local coordinate and positive fixed/zone offset projecting outside candidate range",
+      "expected": "explicit boundary refusal if not exactly representable; no clamp",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R06",
+      "family": "Exact adapter resolution and range",
+      "input": "GPS/TAI/leap-aware UTC scale presented to uniform zone adapter",
+      "expected": "refuse unsupported scale; not a time-scale conversion",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E01",
+      "family": "Environment and portability",
+      "input": "same pinned Brussels fold input with different host local zone and cultures",
+      "expected": "identical ordered two candidates; no host fallback",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E02",
+      "family": "Environment and portability",
+      "input": "same locked rule data and exact input on Windows and Linux",
+      "expected": "same mapping identities, offsets, coordinates and refusal semantics; requires actual platform evidence",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E03",
+      "family": "Environment and portability",
+      "input": "missing zone ID with current system clock or local zone available",
+      "expected": "refuse missing authority; no ambient clock or zone",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "E04",
+      "family": "Environment and portability",
+      "input": "fixed offset supplied where named-zone identity required",
+      "expected": "refuse implicit reinterpretation; retain distinct types",
+      "basis": "RS794 and RS835 provider-neutral explicit authority/refusal contract; proposed RED witness",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
