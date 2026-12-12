@@ -15,14 +15,14 @@ p.ProjectPlan.RequireNodeState("M14-W01-C04-T1-R","done");
 p.ProjectPlan.RequireNodeState("M14-W01-C04-T1-G","in-progress");
 
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.514"),JsonValue.Create("0.1.515"));
-foreach(var path in new string[]{"src/projects/dw.tools.math.temporal.zones/WindowsZoneMappingIdentity.cs","src/projects/dw.tools.math.temporal.zones/WindowsZoneMappingResult.cs","src/projects/dw.tools.math.temporal.zones/VersionedZoneSource.cs","Directory.Packages.props","src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj","tests/projects/dw.tools.math.temporal.zones.tests/M14VersionedZoneSourceTests.cs","docs/planning/decisions/m14-verified-zone-source-and-windows-mapping-rs848.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+foreach(var path in new string[]{"src/projects/dw.tools.math.temporal.zones/WindowsZoneMappingIdentity.cs","src/projects/dw.tools.math.temporal.zones/WindowsZoneMappingResult.cs","src/projects/dw.tools.math.temporal.zones/VersionedZoneSource.cs","Directory.Packages.props","src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj","tests/projects/dw.tools.math.temporal.zones.tests/M14VersionedZoneSourceTests.cs","docs/planning/decisions/m14-verified-zone-source-and-windows-mapping-rs848.md","README.md","tests/projects/dw.tools.math.temporal.zones.tests/dw.tools.math.temporal.zones.tests.csproj"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 using(var lockTool=new Process{StartInfo=new ProcessStartInfo{FileName="dotnet",WorkingDirectory=p.RepositoryRoot,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true}})
 {
     foreach(var arg in new[]{"run","--file",Path.Combine(p.RunRoot,"staged","helpers","RestoreM14VerifiedZoneSourceLocks.cs")})lockTool.StartInfo.ArgumentList.Add(arg);
     if(!lockTool.Start())throw new InvalidOperationException("Lock helper unavailable.");
     var stdout=lockTool.StandardOutput.ReadToEndAsync();var stderr=lockTool.StandardError.ReadToEndAsync();
     if(!lockTool.WaitForExit(1080000)){lockTool.Kill(entireProcessTree:true);throw new TimeoutException("Lock helper timed out.");}
-    var output=stdout.GetAwaiter().GetResult()+"\n"+stderr.GetAwaiter().GetResult();
+    var output=stderr.GetAwaiter().GetResult()+"\n"+stdout.GetAwaiter().GetResult();
     Console.WriteLine(output);
     if(lockTool.ExitCode!=0)throw new InvalidOperationException("Lock helper failed: "+output);
 }
