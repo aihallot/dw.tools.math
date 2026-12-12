@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.481",
+  "plan_version": "0.1.482",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -13827,13 +13827,19 @@
         ".workflow/runs/RS813/preparation-proof.json",
         "src/projects/dw.tools.math.scientific/MeasurementReporting.cs",
         "docs/engineering/ObserveM14TemporalRoundingCompilerRed.cs",
-        "docs/planning/decisions/m14-temporal-rounding-loss-contract-refinement-rs814.md"
+        "docs/planning/decisions/m14-temporal-rounding-loss-contract-refinement-rs814.md",
+        ".aura/workflow/reports/RS814/attempt-001.json",
+        ".workflow/runs/RS814/preparation-proof.json",
+        "docs/engineering/ObserveM14BclTemporal.cs",
+        "docs/engineering/ObserveM14ClrTicksCompilerRed.cs",
+        "docs/planning/decisions/m14-clr-ticks-exact-contract-refinement-rs815.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs",
         "dotnet run --file docs/engineering/ObserveM14UnixRepresentationCompilerRed.cs -- --check",
-        "dotnet run --file docs/engineering/ObserveM14TemporalRoundingCompilerRed.cs -- --check"
+        "dotnet run --file docs/engineering/ObserveM14TemporalRoundingCompilerRed.cs -- --check",
+        "dotnet run --file docs/engineering/ObserveM14ClrTicksCompilerRed.cs -- --check"
       ],
       "evidence": [],
       "tasks": [
@@ -13869,8 +13875,8 @@
           ]
         }
       ],
-      "readiness": "RS814 refines explicit numeric rounding and signed loss provenance for Unix counts through a proposed shared bounded rational rounding helper and immutable result. Actual compiled baseline and retained formatter/reporting witnesses are observed; remaining representation families and RED closure stay open.",
-      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes. RS812 freezes 76 independently authored proposed rows and introduces the pinned read-only representation source inventory. Exact epoch/reference arithmetic is distinct from standards conformance, product behavior and future API selection. Preserve all family rows and refine precise scopes, bounds, syntax and loss contracts before GREEN; no historical oracle rewrite. RS813 binds the proposed first exact Unix Int64 unit/facade signatures, mandatory scale/unit semantics, exact import and existing TryScaleToInt64 result/refusal reuse. Actual binary missing-type and untyped conversion observations precede implementation; nine retained substrate/core controls are not product Unix adapter results. Remaining 63 frozen rows, rounding/loss and all other representation families remain RED obligations. RS814 binds the proposed generic bounded RoundToInteger extraction (reuse existing formatter rounding decision, preserve five modes) and explicit Unix rounded result with exact source/represented coordinates, unit resolution, policy and signed error. No text round-trip numeric kernel or scientific dependency. Q01\u2013Q08 and X06 remain frozen, with actual product acceptance and other family refinement pending."
+      "readiness": "RS815 refines distinct exact CLR civil and signed elapsed tick conversions with explicit uniform scale, civil range and resolution refusal. Actual BCL/core/substrate and compiled gap observation precedes implementation; strict text and remaining representation families stay RED work.",
+      "refinement": "Start with the exact provider-neutral core and RS794 conversion decision. Adapt the existing read-only C# inventory to the planned docs/engineering/ObserveM14TemporalRepresentationSurface.cs; inspect tracked src/tests and relevant project/lock/config paths, distinguish lexical candidates from compiled API and observed BCL behavior. Freeze independent literal rows in planned docs/planning/evidence/m14-temporal-representation-oracles.json for ISO8601/RFC3339 (explicit offset/scale, ambiguous precision and leap literals), Unix s/ms/us/ns including negative epoch fractions, CLR ticks (100 ns), OLE, Excel 1900/1904 including phantom day, Julian/MJD, NTP (era and fractional resolution), GPS/TAI/UTC unsupported scale/refusal unless independently qualified. Specify exact rational expected values, finite bounds, loss/refusal and explicit rounding policy candidates; do not assume interchangeability or admission. Initial observation command dotnet run --file docs/engineering/ObserveM14TemporalRepresentationSurface.cs; this file and oracle are planned, not present or qualified. Later RED refinement must establish actual compiler/API gaps, adapter-specific acceptance, exact mutation paths and focused locked tests before GREEN. Split representation families into bounded runs; preserve all accepted families with explicit admit/refuse/defer decisions. No production NodaTime, zone, registry or publication changes. RS812 freezes 76 independently authored proposed rows and introduces the pinned read-only representation source inventory. Exact epoch/reference arithmetic is distinct from standards conformance, product behavior and future API selection. Preserve all family rows and refine precise scopes, bounds, syntax and loss contracts before GREEN; no historical oracle rewrite. RS813 binds the proposed first exact Unix Int64 unit/facade signatures, mandatory scale/unit semantics, exact import and existing TryScaleToInt64 result/refusal reuse. Actual binary missing-type and untyped conversion observations precede implementation; nine retained substrate/core controls are not product Unix adapter results. Remaining 63 frozen rows, rounding/loss and all other representation families remain RED obligations. RS814 binds the proposed generic bounded RoundToInteger extraction (reuse existing formatter rounding decision, preserve five modes) and explicit Unix rounded result with exact source/represented coordinates, unit resolution, policy and signed error. No text round-trip numeric kernel or scientific dependency. Q01\u2013Q08 and X06 remain frozen, with actual product acceptance and other family refinement pending. RS815 binds the proposed ClrTickConversions facade for exact uniform civil and signed elapsed ticks, independent civil range, 100 ns resolution and explicit scale/refusal semantics. Reuse existing checked scaling and retain the original nine K rows without treating BCL behavior as product acceptance. Strict text and other representation families remain RED."
     },
     {
       "id": "M14-W01-C04",
