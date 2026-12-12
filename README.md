@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.483 (RS816): [Uniform timestamp text RED refinement](docs/planning/decisions/m14-uniform-timestamp-text-contract-refinement-rs816.md) proposes a bounded exact ISO8601/RFC3339-inspired text profile with explicit uniform scale, exact fraction resolution and RFC 9557 offset semantics; actual compiled gaps precede implementation. Other representation families remain RED; no production admission.
+Current roadmap revision 0.1.484 (RS817): [OLE and Excel civil serial RED refinement](docs/planning/decisions/m14-civil-serial-exact-contract-refinement-rs817.md) proposes exact rational civil conversions with explicit date-system and OLE canonicalization rules, phantom-day refusal and bounded dates; actual compiled gaps precede implementation. Other representation families remain RED; no production admission.
+
+Prior roadmap revision 0.1.483 (RS816): [Uniform timestamp text RED refinement](docs/planning/decisions/m14-uniform-timestamp-text-contract-refinement-rs816.md) proposes a bounded exact ISO8601/RFC3339-inspired text profile with explicit uniform scale, exact fraction resolution and RFC 9557 offset semantics; actual compiled gaps precede implementation. Other representation families remain RED; no production admission.
 
 Prior roadmap revision 0.1.482 (RS815): [CLR tick representation RED refinement](docs/planning/decisions/m14-clr-ticks-exact-contract-refinement-rs815.md) proposes distinct exact uniform civil and signed elapsed tick conversions, reusing checked rational scaling and observing actual compiled gaps. Other representation families remain RED; no production admission.
 
