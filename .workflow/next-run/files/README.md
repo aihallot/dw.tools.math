@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.490 (RS823): [Actual compiled exact Unix count contracts](docs/planning/decisions/m14-exact-unix-compiled-contracts-rs823.md) qualifies mandatory unit authority and actual typed/refusal cases against rebuilt binary references. Rounding and the remaining representation slices stay open; no production API change.
+Current roadmap revision 0.1.491 (RS824): [Bounded rounding and explicit Unix loss GREEN](docs/planning/decisions/m14-bounded-rounding-and-unix-loss-green-rs824.md) implements shared numeric rounding and the explicit immutable rounded Unix result, with focused runtime, retained reporting and actual compiled qualification. Other representation slices stay open.
+
+Prior roadmap revision 0.1.490 (RS823): [Actual compiled exact Unix count contracts](docs/planning/decisions/m14-exact-unix-compiled-contracts-rs823.md) qualifies mandatory unit authority and actual typed/refusal cases against rebuilt binary references. Rounding and the remaining representation slices stay open; no production API change.
 
 Prior roadmap revision 0.1.489 (RS822): [First exact Unix count GREEN slice](docs/planning/decisions/m14-first-exact-unix-green-rs822.md) implements explicit signed Int64 uniform count conversion with exact rational scaling and focused runtime/retained substrate qualification. Actual compiler unit authority and remaining representation slices stay open.
 
