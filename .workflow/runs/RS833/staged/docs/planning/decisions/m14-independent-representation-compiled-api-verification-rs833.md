@@ -1,0 +1,11 @@
+# M14 C03 — Independent representation compiled API verification (RS833)
+
+RS832 delivered at `1c79b94ea7ec3934fe447c95b604f00885eb9adf`, attempt 001, first-pass success, executor 0.1.82. Eleven independent tests and all 66 frozen runtime identities passed. No boundary violations. VERIFY remains in progress.
+
+The source delta against the retained C02 compiled baseline RS806 (`69593b437a4caabb099c523d9a87862f8e5a0663`) is ten added temporal types and the two modified numeric files ExactRationalBudget.cs and ExactDecimalFormatter.cs. The latter introduces only an internal rounding decision helper; the former adds exactly RoundToInteger to its retained public method roster. Pin all other source paths to RS806, and the complete current production tree and evidence to RS832.
+
+Extend the existing independent C02 reflection fixture rather than create a competing roster or leave its historical 14-type whole-assembly assertion stale. Preserve all literal C02 member assertions and its historical immutable RS807 ledger; reconcile the full current 24-type exported roster with RS831, including all declared public constructors, getters, operators, methods, fields and enum values (including record-synthesized public members), plus the five public numeric types declared in the two changed files and the internal helper boundary. The five scoped tests remain pending local execution.
+
+Replay the unchanged actual-binary compiler harness VerifyM14RepresentationCompilerContracts.cs against locked real assemblies. Expected 51 positive and 57 negative controls and all ten frozen compiled identities U09, Q08, K09, O06, E09, E10, J06, N05, N06 and X04. X04 is type separation and deferred named-zone resolution, not zone qualification. This reproduces the retained compiler suite; it is not a new independent negative harness. The reflection rosters are independent literal signature assertions. No source, package, provider, registry or distribution change.
+
+Next: reconcile 66 runtime and ten compiled receipts, run retained temporal-core, numeric/formatting/reporting and Discovery regression profiles, then separately close bounded VERIFY. Roadmap 0.1.500; no broader portfolio API or publication claim.
