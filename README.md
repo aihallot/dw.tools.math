@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.510 (RS843): [Exact candidate reacquisition and isolated replay recovery](docs/planning/decisions/m14-versioned-zone-candidate-recovery-rs843.md) stages fresh-workspace signed exact acquisition and locked replay, preserving historical custody. Same-host simulation; real platform and product qualification remain open.
+Current roadmap revision 0.1.511 (RS844): [Locked Linux WSL candidate zone parity](docs/planning/decisions/m14-versioned-zone-wsl-parity-rs844.md) stages actual default WSL Linux locked replay of 33 retained candidate references using the exact recovered archive. Product and general platform qualification remain separate.
+
+Prior roadmap revision 0.1.510 (RS843): [Exact candidate reacquisition and isolated replay recovery](docs/planning/decisions/m14-versioned-zone-candidate-recovery-rs843.md) stages fresh-workspace signed exact acquisition and locked replay, preserving historical custody. Same-host simulation; real platform and product qualification remain open.
 
 Prior roadmap revision 0.1.509 (RS842): [Candidate identity and synthetic version replay](docs/planning/decisions/m14-versioned-zone-replay-observation-rs842.md) stages seven frozen replay references, exact A/B contrast and unavailable identity refusal. Candidate-only observation; immutable recovery, real platform and product qualification remain open.
 
