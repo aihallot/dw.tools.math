@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.505 (RS838): [Actual compiled zone RED observation](docs/planning/decisions/m14-versioned-zone-compiled-red-rs838.md) binds the first value/mapping implementation paths and observes the retained binary boundary and missing zone namespace. Candidate custody, rules/mapping identity and provider-neutral facade remain RED work; no product zone execution.
+Current roadmap revision 0.1.506 (RS839): [Exact candidate zone data and mapping observation](docs/planning/decisions/m14-versioned-zone-candidate-data-observation-rs839.md) stages embedded NZD identity extraction, explicit same-data reload and 15 independent candidate reference rows. No Math zone adapter or production provider admission; exact identities and replay gates remain RED work.
+
+Prior roadmap revision 0.1.505 (RS838): [Actual compiled zone RED observation](docs/planning/decisions/m14-versioned-zone-compiled-red-rs838.md) binds the first value/mapping implementation paths and observes the retained binary boundary and missing zone namespace. Candidate custody, rules/mapping identity and provider-neutral facade remain RED work; no product zone execution.
 
 Prior roadmap revision 0.1.504 (RS837): [Versioned zone authority and local mapping contract refinement](docs/planning/decisions/m14-versioned-zone-contract-refinement-rs837.md) selects a separate provider-neutral zone project, bounded exact identity/mapping/bridge contracts and 18 supplemental proposed references. Existing core remains unchanged; actual compiled gaps and isolated candidate identity qualification remain RED work.
 
