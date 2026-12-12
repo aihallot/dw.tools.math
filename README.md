@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.489 (RS822): [First exact Unix count GREEN slice](docs/planning/decisions/m14-first-exact-unix-green-rs822.md) implements explicit signed Int64 uniform count conversion with exact rational scaling and focused runtime/retained substrate qualification. Actual compiler unit authority and remaining representation slices stay open.
+Current roadmap revision 0.1.490 (RS823): [Actual compiled exact Unix count contracts](docs/planning/decisions/m14-exact-unix-compiled-contracts-rs823.md) qualifies mandatory unit authority and actual typed/refusal cases against rebuilt binary references. Rounding and the remaining representation slices stay open; no production API change.
+
+Prior roadmap revision 0.1.489 (RS822): [First exact Unix count GREEN slice](docs/planning/decisions/m14-first-exact-unix-green-rs822.md) implements explicit signed Int64 uniform count conversion with exact rational scaling and focused runtime/retained substrate qualification. Actual compiler unit authority and remaining representation slices stay open.
 
 Prior roadmap revision 0.1.488 (RS821): [Bounded temporal representation RED closure and exact GREEN readiness](docs/planning/decisions/m14-representation-red-closure-and-exact-green-readiness-rs821.md) reconciles 76 frozen references across nine families and binds the bounded implementation sequence. Exact Unix counts are first; no product representation adapter or provider is admitted by RED closure.
 
