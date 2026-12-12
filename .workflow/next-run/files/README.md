@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.493 (RS826): [Strict exact uniform timestamp text GREEN](docs/planning/decisions/m14-exact-uniform-timestamp-text-green-rs826.md) implements bounded ASCII timestamp parsing and canonical zero-coordinate formatting with explicit scale and exact fractional resolution. Civil serial and remaining representation slices stay open.
+Current roadmap revision 0.1.494 (RS827): [Exact OLE and Excel civil serial GREEN](docs/planning/decisions/m14-exact-civil-serial-conversions-green-rs827.md) implements bounded exact rational civil coordinates with explicit Excel date system, canonical OLE inverse, phantom-day refusal and no implicit instant mapping. Julian/MJD and remaining representation slices stay open.
+
+Prior roadmap revision 0.1.493 (RS826): [Strict exact uniform timestamp text GREEN](docs/planning/decisions/m14-exact-uniform-timestamp-text-green-rs826.md) implements bounded ASCII timestamp parsing and canonical zero-coordinate formatting with explicit scale and exact fractional resolution. Civil serial and remaining representation slices stay open.
 
 Prior roadmap revision 0.1.492 (RS825): [Exact CLR civil and elapsed ticks GREEN](docs/planning/decisions/m14-exact-clr-tick-conversions-green-rs825.md) implements distinct exact civil and signed elapsed tick conversions, preserving explicit scale, bounded civil range and existing exact scaling refusal semantics. Strict text and remaining slices stay open.
 
