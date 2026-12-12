@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -10,13 +11,22 @@ namespace Dw.Tools.Math.Temporal.Tests;
 public sealed class M14IndependentTemporalApiTests
 {
     private const BindingFlags DeclaredPublic = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
-    private const string Disposition = "docs/discovery/qualification/m14-temporal-api-disposition-rs807.json";
-    private static readonly Type[] ExpectedTypes =
+    private const string CoreDisposition = "docs/discovery/qualification/m14-temporal-api-disposition-rs807.json";
+    private const string RepresentationDisposition = "docs/discovery/qualification/m14-temporal-representation-api-disposition-rs831.json";
+    private static readonly Type[] CoreTypes =
     [
         typeof(SignedElapsedDuration), typeof(TemporalInstant), typeof(CivilDate), typeof(CivilTime),
         typeof(CivilDateTime), typeof(FixedUtcOffset), typeof(OffsetCivilDateTime), typeof(CalendarPeriod),
         typeof(MonthEndPolicy), typeof(LeapBirthdayPolicy), typeof(IsoWeekDate),
         typeof(GregorianCalendarOperations), typeof(InstantInterval), typeof(PhysicalDurationBridge)
+    ];
+
+    private static readonly Type[] RepresentationTypes =
+    [
+        typeof(CivilSerialConversions), typeof(ClrTickConversions), typeof(ExcelDateSystem),
+        typeof(JulianDayConversions), typeof(NtpFieldConversions), typeof(UniformNtpFields),
+        typeof(UniformTimestampText), typeof(UniformUnixTimeConversions),
+        typeof(UnixTimeRoundedResult), typeof(UnixTimeUnit)
     ];
 
     private static string Parameters(IEnumerable<Type> types) => string.Join(",", types.Select(t => t.ToString()));
@@ -26,7 +36,7 @@ public sealed class M14IndependentTemporalApiTests
         Method(method.Name, method.ReturnType, method.IsStatic, method.GetParameters().Select(p => p.ParameterType).ToArray());
 
     private static void Shape(Type type, Type[]? constructor, (string Name, Type Type)[] properties,
-        string[] namedMethods, bool record, string[] fields)
+        string[] namedMethods, bool record, string[] fields, bool sealedResult = false)
     {
         Assert.IsTrue(type.IsPublic && !type.IsGenericType, type.Name);
         var constructors = type.GetConstructors(DeclaredPublic);
@@ -65,6 +75,8 @@ public sealed class M14IndependentTemporalApiTests
                 Method("op_Inequality", typeof(bool), true, type, type)
             });
         }
+        else if (sealedResult)
+            Assert.IsTrue(type.IsClass && type.IsSealed && !type.IsAbstract, type.Name);
         else
             Assert.IsTrue(type.IsAbstract && type.IsSealed && !type.IsValueType, type.Name);
         var methods = type.GetMethods(DeclaredPublic);
@@ -73,25 +85,25 @@ public sealed class M14IndependentTemporalApiTests
         CollectionAssert.AreEquivalent(fields, type.GetFields(DeclaredPublic).Select(f => f.Name).ToArray(), type.Name);
         Assert.AreEqual(0, type.GetEvents(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetNestedTypes(BindingFlags.Public).Length, type.Name);
-        Console.WriteLine($"MATH-RS809-API|type={type.Name}|ctors={constructors.Length}|properties={properties.Length}|methods={methods.Length}|fields={fields.Length}|PASS");
+        Console.WriteLine($"MATH-RS833-API|type={type.Name}|ctors={constructors.Length}|properties={properties.Length}|methods={methods.Length}|fields={fields.Length}|PASS");
     }
 
-    private static void EnumShape(Type type, string first, string second)
+    private static void EnumShape(Type type, int firstValue, params string[] names)
     {
         Assert.IsTrue(type.IsPublic && type.IsEnum && !type.IsGenericType, type.Name);
         Assert.AreEqual(typeof(int), Enum.GetUnderlyingType(type), type.Name);
-        CollectionAssert.AreEqual(new[] { first, second }, Enum.GetNames(type), type.Name);
-        CollectionAssert.AreEqual(new[] { 1, 2 }, Enum.GetValues(type).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray(), type.Name);
+        CollectionAssert.AreEqual(names, Enum.GetNames(type), type.Name);
+        CollectionAssert.AreEqual(Enumerable.Range(firstValue, names.Length).ToArray(), Enum.GetValues(type).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray(), type.Name);
         Assert.AreEqual(0, type.GetConstructors(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetMethods(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetProperties(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetEvents(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetNestedTypes(BindingFlags.Public).Length, type.Name);
         var fields = type.GetFields(DeclaredPublic);
-        CollectionAssert.AreEquivalent(new[] { "value__", first, second }, fields.Select(f => f.Name).ToArray(), type.Name);
+        CollectionAssert.AreEquivalent(new[] { "value__" }.Concat(names).ToArray(), fields.Select(f => f.Name).ToArray(), type.Name);
         Assert.AreEqual(typeof(int), type.GetField("value__", DeclaredPublic)!.FieldType, type.Name);
         Assert.IsTrue(fields.Where(f => f.Name != "value__").All(f => f.IsStatic && f.IsLiteral && f.FieldType == type), type.Name);
-        Console.WriteLine($"MATH-RS809-API|type={type.Name}|ctors=0|properties=0|methods=0|fields=3|PASS");
+        Console.WriteLine($"MATH-RS833-API|type={type.Name}|ctors=0|properties=0|methods=0|fields={fields.Length}|PASS");
     }
 
     [TestMethod]
@@ -136,8 +148,8 @@ public sealed class M14IndependentTemporalApiTests
     [TestMethod]
     public void CompiledPolicyEnumsAndFacadesMatchIndependentLiteralSignatures()
     {
-        EnumShape(typeof(MonthEndPolicy), "Clamp", "Reject");
-        EnumShape(typeof(LeapBirthdayPolicy), "February28", "March1");
+        EnumShape(typeof(MonthEndPolicy), 1, "Clamp", "Reject");
+        EnumShape(typeof(LeapBirthdayPolicy), 1, "February28", "March1");
         Shape(typeof(GregorianCalendarOperations), null, [],
             [Method("CompletedYears", typeof(int), true, typeof(CivilDate), typeof(CivilDate), typeof(LeapBirthdayPolicy)),
              Method("GetIsoWeekDate", typeof(IsoWeekDate), true, typeof(CivilDate))], false, []);
@@ -147,16 +159,108 @@ public sealed class M14IndependentTemporalApiTests
     }
 
     [TestMethod]
-    public void DocumentaryDispositionMatchesTheActualFourteenTypeRoster()
+    public void CompiledRepresentationMembersMatchIndependentLiteralSignatures()
     {
+        var rational = typeof(ExactRational);
+        var instant = typeof(TemporalInstant);
+        var elapsed = typeof(SignedElapsedDuration);
+        var local = typeof(CivilDateTime);
+        var unit = typeof(UnixTimeUnit);
+        var mode = typeof(DecimalRoundingMode);
+        var count = typeof(ExactInt64ScaleResult);
+        var ntp = typeof(UniformNtpFields);
+        EnumShape(unit, 1, "Seconds", "Milliseconds", "Microseconds", "Nanoseconds");
+        EnumShape(typeof(ExcelDateSystem), 1, "Excel1900", "Excel1904");
+        Shape(typeof(UniformUnixTimeConversions), null, [],
+            [Method("FromCount", instant, true, typeof(long), unit),
+             Method("ToCountExact", count, true, instant, unit),
+             Method("ToCountRounded", typeof(UnixTimeRoundedResult), true, instant, unit, mode)], false, []);
+        Shape(typeof(UnixTimeRoundedResult), null,
+            [("Count", typeof(long)), ("Unit", unit), ("Rounding", mode), ("Source", instant),
+             ("Represented", instant), ("Error", elapsed), ("ResolutionSeconds", rational), ("IsExact", typeof(bool))],
+            [], false, [], sealedResult: true);
+        Shape(typeof(ClrTickConversions), null, [],
+            [Method("FromUniformCivilTicks", instant, true, typeof(long), typeof(string)),
+             Method("ToUniformCivilTicksExact", typeof(long), true, instant),
+             Method("FromElapsedTicks", elapsed, true, typeof(long)),
+             Method("ToElapsedTicksExact", count, true, elapsed)], false, []);
+        Shape(typeof(UniformTimestampText), null, [],
+            [Method("ParseExact", instant, true, typeof(string), typeof(string)),
+             Method("FormatExact", typeof(string), true, instant)], false, []);
+        Shape(typeof(CivilSerialConversions), null, [],
+            [Method("FromOleExact", local, true, rational),
+             Method("ToOleCanonicalExact", rational, true, local),
+             Method("FromExcelExact", local, true, rational, typeof(ExcelDateSystem)),
+             Method("ToExcelExact", rational, true, local, typeof(ExcelDateSystem))], false, []);
+        Shape(typeof(JulianDayConversions), null, [],
+            [Method("FromUniformJulianDayExact", instant, true, rational, typeof(string)),
+             Method("ToUniformJulianDayExact", rational, true, instant),
+             Method("FromUniformModifiedJulianDayExact", instant, true, rational, typeof(string)),
+             Method("ToUniformModifiedJulianDayExact", rational, true, instant)], false, []);
+        Shape(ntp, [typeof(int), typeof(uint), typeof(uint)],
+            [("Era", typeof(int)), ("Seconds", typeof(uint)), ("Fraction", typeof(uint))], [], true, []);
+        Shape(typeof(NtpFieldConversions), null, [],
+            [Method("FromUniformNtpExact", instant, true, ntp, typeof(string)),
+             Method("ToUniformNtpExact", ntp, true, instant)], false, []);
+    }
+
+    [TestMethod]
+    public void CompiledNumericSubstrateDeltaIsOnePublicRoundingMember()
+    {
+        var rational = typeof(ExactRational);
+        var rounding = typeof(DecimalRoundingMode);
+        var budget = typeof(ExactRationalBudget);
+        var formatter = typeof(ExactDecimalFormatter);
+        var result = typeof(ExactInt64ScaleResult);
+        var status = typeof(ExactInt64ScaleStatus);
+        Shape(budget, null, [],
+            [Method("Add", rational, true, rational, rational, typeof(int)),
+             Method("Multiply", rational, true, rational, rational, typeof(int)),
+             Method("TryScaleToInt64", result, true, rational, typeof(BigInteger), typeof(int)),
+             Method("RoundToInteger", typeof(BigInteger), true, rational, rounding, typeof(int))], false, []);
+        Shape(formatter, null, [],
+            [Method("Format", typeof(string), true, rational, typeof(int), rounding)], false, ["MaximumDecimalPlaces"]);
+        var maximum = formatter.GetField("MaximumDecimalPlaces", DeclaredPublic)!;
+        Assert.IsTrue(maximum.IsStatic && maximum.IsLiteral);
+        Assert.AreEqual(typeof(int), maximum.FieldType);
+        Assert.AreEqual(100, (int)maximum.GetRawConstantValue()!);
+        Shape(result, null, [("Status", status), ("Value", typeof(long?))], [], false, [], sealedResult: true);
+        EnumShape(status, 0, "Success", "NonIntegral", "Overflow", "ResourceLimit");
+        EnumShape(rounding, 0, "HalfEven", "HalfAwayFromZero", "TowardZero", "Floor", "Ceiling");
+        Assert.IsFalse(budget.Assembly.GetType("dw.quantities.ExactRoundingDecision", throwOnError: true)!.IsVisible);
+        Console.WriteLine("MATH-RS833-NUMERIC-DELTA|addedPublicMembers=1|retainedTypes=5|internalHelper=true|PASS");
+    }
+
+    [TestMethod]
+    public void DocumentaryDispositionMatchesCompleteTemporalRosterAndNumericDelta()
+    {
+        var expected = CoreTypes.Concat(RepresentationTypes).ToArray();
         var assembly = typeof(TemporalInstant).Assembly;
         Assert.AreEqual("dw.tools.math.temporal", assembly.GetName().Name);
-        CollectionAssert.AreEquivalent(ExpectedTypes, assembly.GetExportedTypes());
+        CollectionAssert.AreEquivalent(expected, assembly.GetExportedTypes());
         Assert.IsFalse(assembly.GetType("Dw.Tools.Math.Temporal.TemporalExactPolicy", throwOnError: true)!.IsVisible);
-        using var ledger = JsonDocument.Parse(File.ReadAllText(FindDisposition()));
-        var root = ledger.RootElement;
+
+        // RS807 describes the historical C02 boundary, not the current whole assembly.
+        using var coreLedger = JsonDocument.Parse(File.ReadAllText(FindDisposition(CoreDisposition)));
+        CheckLedger(coreLedger.RootElement, CoreTypes);
+        using var currentLedger = JsonDocument.Parse(File.ReadAllText(FindDisposition(RepresentationDisposition)));
+        var root = currentLedger.RootElement;
+        CheckLedger(root, expected);
+        var substrate = root.GetProperty("substrateEntries").EnumerateArray().ToArray();
+        Assert.AreEqual(1, substrate.Length);
+        Assert.AreEqual(typeof(ExactRationalBudget).FullName, substrate[0].GetProperty("type").GetString());
+        Assert.AreEqual("dw.quantities", substrate[0].GetProperty("assembly").GetString());
+        Assert.AreEqual("public static System.Numerics.BigInteger RoundToInteger(ExactRational value, DecimalRoundingMode rounding, int maxBits)", substrate[0].GetProperty("member").GetString());
+        Assert.AreEqual("Documented", substrate[0].GetProperty("exposure").GetString());
+        Assert.IsFalse(substrate[0].GetProperty("agentCallable").GetBoolean());
+        Assert.IsFalse(substrate[0].GetProperty("brokerReady").GetBoolean());
+        Console.WriteLine("MATH-RS833-DISPOSITION|retainedTemporal=14|addedTemporal=10|totalTemporal=24|addedNumericMembers=1|documentedOnly=true|PASS");
+    }
+
+    private static void CheckLedger(JsonElement root, Type[] expected)
+    {
         var entries = root.GetProperty("entries").EnumerateArray().ToArray();
-        CollectionAssert.AreEquivalent(ExpectedTypes.Select(t => t.FullName!).ToArray(),
+        CollectionAssert.AreEquivalent(expected.Select(t => t.FullName!).ToArray(),
             entries.Select(e => e.GetProperty("type").GetString()!).ToArray());
         foreach (var entry in entries)
         {
@@ -169,19 +273,18 @@ public sealed class M14IndependentTemporalApiTests
         Assert.AreEqual(0, root.GetProperty("addedBrokerReady").GetArrayLength());
         Assert.IsFalse(root.GetProperty("completeApiAccounting").GetBoolean());
         Assert.IsFalse(root.GetProperty("publication").GetBoolean());
-        Console.WriteLine("MATH-RS809-DISPOSITION|types=14|documentedOnly=true|PASS");
     }
 
-    private static string FindDisposition()
+    private static string FindDisposition(string relativePath)
     {
         DirectoryInfo? directory = new(AppContext.BaseDirectory);
         while (directory is not null)
         {
-            var candidate = Path.Combine(directory.FullName, Disposition);
+            var candidate = Path.Combine(directory.FullName, relativePath);
             if (File.Exists(Path.Combine(directory.FullName, "global.json")) && File.Exists(candidate))
                 return candidate;
             directory = directory.Parent;
         }
-        throw new InvalidOperationException("The retained temporal disposition is required.");
+        throw new InvalidOperationException("The retained temporal disposition is required: " + relativePath);
     }
 }

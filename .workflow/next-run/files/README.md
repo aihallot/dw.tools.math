@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.499 (RS832): [Independent representation runtime verification](docs/planning/decisions/m14-independent-representation-runtime-verification-rs832.md) activates VERIFY with 66 frozen runtime references, literal exact coordinates and refusal/provenance checks. Actual compiler, public API accounting, retained regression and Discovery verification remain separate; no admission or publication.
+Current roadmap revision 0.1.500 (RS833): [Independent representation compiled API verification](docs/planning/decisions/m14-independent-representation-compiled-api-verification-rs833.md) reconciles the 24 temporal types, scoped numeric public delta and historical C02 member assertions; replays the ten actual compiled identities. Retained regression, Discovery parity and VERIFY closure remain open; no admission or publication.
+
+Prior roadmap revision 0.1.499 (RS832): [Independent representation runtime verification](docs/planning/decisions/m14-independent-representation-runtime-verification-rs832.md) activates VERIFY with 66 frozen runtime references, literal exact coordinates and refusal/provenance checks. Actual compiler, public API accounting, retained regression and Discovery verification remain separate; no admission or publication.
 
 Prior roadmap revision 0.1.498 (RS831): [Bounded representation GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-representation-green-closure-and-verification-readiness-rs831.md) reconciles 76 frozen identities (66 runtime, ten actual compiler), including explicit scale and named-zone deferrals; 52 temporal tests and 51 positive/57 negative compiler cases retained. GREEN closes and independent VERIFY is ready. Source-qualified Documented-only disposition is not compiled API accounting, registry or publication admission.
 
