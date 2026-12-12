@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.482 (RS815): [CLR tick representation RED refinement](docs/planning/decisions/m14-clr-ticks-exact-contract-refinement-rs815.md) proposes distinct exact uniform civil and signed elapsed tick conversions, reusing checked rational scaling and observing actual compiled gaps. Other representation families remain RED; no production admission.
+Current roadmap revision 0.1.483 (RS816): [Uniform timestamp text RED refinement](docs/planning/decisions/m14-uniform-timestamp-text-contract-refinement-rs816.md) proposes a bounded exact ISO8601/RFC3339-inspired text profile with explicit uniform scale, exact fraction resolution and RFC 9557 offset semantics; actual compiled gaps precede implementation. Other representation families remain RED; no production admission.
+
+Prior roadmap revision 0.1.482 (RS815): [CLR tick representation RED refinement](docs/planning/decisions/m14-clr-ticks-exact-contract-refinement-rs815.md) proposes distinct exact uniform civil and signed elapsed tick conversions, reusing checked rational scaling and observing actual compiled gaps. Other representation families remain RED; no production admission.
 
 Prior roadmap revision 0.1.481 (RS814): [Temporal rounding and loss RED refinement](docs/planning/decisions/m14-temporal-rounding-loss-contract-refinement-rs814.md) proposes a shared bounded numeric rounding helper and explicit Unix rounded result with exact signed loss; observes retained formatter/reporting and compiler gaps. Other families remain RED work; no production admission.
 
