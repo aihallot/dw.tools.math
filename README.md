@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.498 (RS831): [Bounded representation GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-representation-green-closure-and-verification-readiness-rs831.md) reconciles 76 frozen identities (66 runtime, ten actual compiler), including explicit scale and named-zone deferrals; 52 temporal tests and 51 positive/57 negative compiler cases retained. GREEN closes and independent VERIFY is ready. Source-qualified Documented-only disposition is not compiled API accounting, registry or publication admission.
+Current roadmap revision 0.1.499 (RS832): [Independent representation runtime verification](docs/planning/decisions/m14-independent-representation-runtime-verification-rs832.md) activates VERIFY with 66 frozen runtime references, literal exact coordinates and refusal/provenance checks. Actual compiler, public API accounting, retained regression and Discovery verification remain separate; no admission or publication.
+
+Prior roadmap revision 0.1.498 (RS831): [Bounded representation GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-representation-green-closure-and-verification-readiness-rs831.md) reconciles 76 frozen identities (66 runtime, ten actual compiler), including explicit scale and named-zone deferrals; 52 temporal tests and 51 positive/57 negative compiler cases retained. GREEN closes and independent VERIFY is ready. Source-qualified Documented-only disposition is not compiled API accounting, registry or publication admission.
 
 Prior roadmap revision 0.1.497 (RS830): [Cross-family representation boundary GREEN qualification](docs/planning/decisions/m14-cross-family-representation-boundaries-green-rs830.md) qualifies explicit scale, offset and era authority and immutable exact loss provenance without expanding the supported model. Bounded GREEN closure and independent VERIFY remain open.
 
