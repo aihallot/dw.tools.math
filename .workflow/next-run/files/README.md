@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.500 (RS833): [Independent representation compiled API verification](docs/planning/decisions/m14-independent-representation-compiled-api-verification-rs833.md) reconciles the 24 temporal types, scoped numeric public delta and historical C02 member assertions; replays the ten actual compiled identities. Retained regression, Discovery parity and VERIFY closure remain open; no admission or publication.
+Current roadmap revision 0.1.501 (RS834): [Representation retained regression and Discovery verification](docs/planning/decisions/m14-representation-retained-regression-and-discovery-verification-rs834.md) reconciles all 76 frozen identities and 29 compiled type rosters, preserves historical Discovery and verifies bounded temporal/numeric/scientific regressions. VERIFY closure remains separate; no admission or publication.
+
+Prior roadmap revision 0.1.500 (RS833): [Independent representation compiled API verification](docs/planning/decisions/m14-independent-representation-compiled-api-verification-rs833.md) reconciles the 24 temporal types, scoped numeric public delta and historical C02 member assertions; replays the ten actual compiled identities. Retained regression, Discovery parity and VERIFY closure remain open; no admission or publication.
 
 Prior roadmap revision 0.1.499 (RS832): [Independent representation runtime verification](docs/planning/decisions/m14-independent-representation-runtime-verification-rs832.md) activates VERIFY with 66 frozen runtime references, literal exact coordinates and refusal/provenance checks. Actual compiler, public API accounting, retained regression and Discovery verification remain separate; no admission or publication.
 
