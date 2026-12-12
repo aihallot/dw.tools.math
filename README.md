@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.495 (RS828): [Exact uniform Julian and modified Julian day GREEN](docs/planning/decisions/m14-exact-uniform-julian-day-conversions-green-rs828.md) implements bounded exact rational day coordinates under explicit uniform scale and origin, preserving broad signed coordinates, fractional exactness and refusal limits. NTP and cross-family acceptance stay open.
+Current roadmap revision 0.1.496 (RS829): [Exact uniform NTP era and fractional field GREEN](docs/planning/decisions/m14-exact-uniform-ntp-field-conversions-green-rs829.md) implements explicit signed era and exact binary fields without implicit rounding, clock-based era inference or protocol admission. Cross-family refusal and independent VERIFY remain open.
+
+Prior roadmap revision 0.1.495 (RS828): [Exact uniform Julian and modified Julian day GREEN](docs/planning/decisions/m14-exact-uniform-julian-day-conversions-green-rs828.md) implements bounded exact rational day coordinates under explicit uniform scale and origin, preserving broad signed coordinates, fractional exactness and refusal limits. NTP and cross-family acceptance stay open.
 
 Prior roadmap revision 0.1.494 (RS827): [Exact OLE and Excel civil serial GREEN](docs/planning/decisions/m14-exact-civil-serial-conversions-green-rs827.md) implements bounded exact rational civil coordinates with explicit Excel date system, canonical OLE inverse, phantom-day refusal and no implicit instant mapping. Julian/MJD and remaining representation slices stay open.
 
