@@ -159,6 +159,111 @@ public sealed class M14IndependentTemporalRetainedTests
         Console.WriteLine("MATH-RS810-DISCOVERY|documented=14|admitted=4|brokerReady=0|historicalPins=3|noAdmission=true|PASS");
     }
 
+    private const string RepresentationDispositionPath = "docs/discovery/qualification/m14-temporal-representation-api-disposition-rs831.json";
+    private static readonly Dictionary<string, string> RepresentationPins = new(StringComparer.Ordinal)
+    {
+        ["docs/planning/evidence/m14-temporal-representation-oracles.json"] = "421af7f75c73d38875b5171dbac426abee1b1019",
+        ["docs/planning/evidence/m14-representation-green-coverage-rs831.json"] = "9c63bf85658c8456878d3975c3cf616595526728",
+        ["docs/discovery/qualification/m14-temporal-representation-api-disposition-rs831.json"] = "0f42d5afc22b932bc63aa32137f613a23b4c8c43",
+        [".aura/workflow/reports/RS832/attempt-001.json"] = "201ef07fd7967fda12601fede7e801add360aae0",
+        [".workflow/runs/RS832/preparation-proof.json"] = "1db9d6370576b11d1d9c1723b84b3ac72320ea26",
+        [".aura/workflow/reports/RS833/attempt-001.json"] = "52bd3220a662b90088e898f2ad8857d8453caf33",
+        [".workflow/runs/RS833/preparation-proof.json"] = "6cfe5e55eee2d7c8b0284f44a16a2575c4184736",
+        ["src/projects/dw.quantities/ExactRationalBudget.cs"] = "8cf5af610b4bc17ad2491de2d17a47085f4cbbb1",
+        ["src/projects/dw.quantities/ExactDecimalFormatter.cs"] = "c059fecef9dc088d3fed0f3c4c17c65d16172b3a",
+    };
+
+    [TestMethod]
+    public void RepresentationRuntimeAndActualCompilerReceiptsCoverExactlyTheFrozenCorpus()
+    {
+        var root = FindRepository();
+        using var frozen = Read(root, "docs/planning/evidence/m14-temporal-representation-oracles.json");
+        using var coverage = Read(root, "docs/planning/evidence/m14-representation-green-coverage-rs831.json");
+        using var runtime = Read(root, ".aura/workflow/reports/RS832/attempt-001.json");
+        using var compiler = Read(root, ".aura/workflow/reports/RS833/attempt-001.json");
+        using var runtimeProof = Read(root, ".workflow/runs/RS832/preparation-proof.json");
+        using var compilerProof = Read(root, ".workflow/runs/RS833/preparation-proof.json");
+        var ids = frozen.RootElement.GetProperty("rows").EnumerateArray().Select(e => Text(e, "id")).ToArray();
+        var rows = coverage.RootElement.GetProperty("rows").EnumerateArray().ToArray();
+        Assert.AreEqual(76, ids.Length);
+        Assert.AreEqual(76, ids.Distinct(StringComparer.Ordinal).Count());
+        CollectionAssert.AreEqual(ids, rows.Select(e => Text(e, "id")).ToArray());
+        var runtimeIds = rows.Where(e => Text(e, "mode") == "executed-runtime-reference").Select(e => Text(e, "id")).ToArray();
+        var compilerIds = rows.Where(e => Text(e, "mode") is "actual-compiler-contract" or "actual-compiler-separation-deferred-C04").Select(e => Text(e, "id")).ToArray();
+        Assert.AreEqual(66, runtimeIds.Length);
+        CollectionAssert.AreEquivalent(new[] { "U09", "Q08", "K09", "O06", "E09", "E10", "J06", "N05", "N06", "X04" }, compilerIds);
+        Assert.AreEqual(0, runtimeIds.Intersect(compilerIds, StringComparer.Ordinal).Count());
+        CollectionAssert.AreEquivalent(ids, runtimeIds.Concat(compilerIds).ToArray());
+        Assert.AreEqual("X04", Text(rows.Single(e => Text(e, "mode") == "actual-compiler-separation-deferred-C04"), "id"));
+
+        var runtimeLines = SuccessfulOutput(runtime.RootElement, "RS832", 1, 0, "math-rs832-independent-representation-runtime-references");
+        var apiLines = SuccessfulOutput(compiler.RootElement, "RS833", 2, 0, "math-rs833-independent-temporal-and-numeric-compiled-members");
+        var compilerLines = SuccessfulOutput(compiler.RootElement, "RS833", 2, 1, "math-rs833-retained-actual-representation-compiler-contracts");
+        Assert.IsTrue(runtimeProof.RootElement.GetProperty("payloadCompiled").GetBoolean());
+        Assert.AreEqual(4, runtimeProof.RootElement.GetProperty("rehearsedValidationCount").GetInt32());
+        Assert.IsTrue(compilerProof.RootElement.GetProperty("payloadCompiled").GetBoolean());
+        Assert.AreEqual(5, compilerProof.RootElement.GetProperty("rehearsedValidationCount").GetInt32());
+        CollectionAssert.AreEquivalent(runtimeIds.Select(id => "MATH-RS832-ORACLE|id=" + id + "|PASS").ToArray(),
+            runtimeLines.Where(x => x.StartsWith("MATH-RS832-ORACLE|", StringComparison.Ordinal)).ToArray());
+        CollectionAssert.AreEquivalent(compilerIds.Select(id => id == "X04"
+            ? "MATH-RS830-ORACLE|id=X04|disposition=deferred-C04|separation=PASS"
+            : "MATH-RS830-ORACLE|id=" + id + "|PASS").ToArray(),
+            compilerLines.Where(x => x.StartsWith("MATH-RS830-ORACLE|", StringComparison.Ordinal)).ToArray());
+        Assert.IsTrue(compilerLines.Any(x => x.StartsWith("MATH-RS830-BOUNDARY-GREEN-COMPILER|positive=51|compileNegatives=57|actualAssemblies=3|sourceLocks=3|consumerLock=1|sourceUnchanged=true|", StringComparison.Ordinal)
+            && x.EndsWith("|PASS", StringComparison.Ordinal)));
+
+        using var disposition = Read(root, RepresentationDispositionPath);
+        var temporalNames = disposition.RootElement.GetProperty("entries").EnumerateArray()
+            .Select(e => Text(e, "type").Split('.').Last()).ToArray();
+        Assert.AreEqual(24, temporalNames.Length);
+        var numericNames = new[] { "ExactRationalBudget", "ExactDecimalFormatter", "ExactInt64ScaleResult", "ExactInt64ScaleStatus", "DecimalRoundingMode" };
+        var apiNames = apiLines.Where(x => x.StartsWith("MATH-RS833-API|type=", StringComparison.Ordinal) && x.EndsWith("|PASS", StringComparison.Ordinal))
+            .Select(x => x.Split('|')[1]["type=".Length..]).ToArray();
+        CollectionAssert.AreEquivalent(temporalNames.Concat(numericNames).ToArray(), apiNames);
+        Assert.IsTrue(apiLines.Contains("MATH-RS833-NUMERIC-DELTA|addedPublicMembers=1|retainedTypes=5|internalHelper=true|PASS", StringComparer.Ordinal));
+        Assert.IsTrue(apiLines.Contains("MATH-RS833-DISPOSITION|retainedTemporal=14|addedTemporal=10|totalTemporal=24|addedNumericMembers=1|documentedOnly=true|PASS", StringComparer.Ordinal));
+        Console.WriteLine("MATH-RS834-RECEIPTS|runtimeRows=66|compilerRows=10|total=76|temporalTypes=24|numericTypes=5|attestationOnly=true|PASS");
+    }
+
+    [TestMethod]
+    public void RepresentationDocumentedDispositionAndPinnedSourcesPreserveAdmission()
+    {
+        var root = FindRepository();
+        foreach (var (path, sha) in RepresentationPins)
+            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+        Assert.AreEqual("", Git(root, ["diff", "--exit-code", "HEAD", "--", .. RepresentationPins.Keys]).Trim());
+        using var disposition = Read(root, RepresentationDispositionPath);
+        var doc = disposition.RootElement;
+        var entries = doc.GetProperty("entries").EnumerateArray().ToArray();
+        Assert.AreEqual(24, entries.Length);
+        Assert.AreEqual(24, entries.Select(e => Text(e, "type")).Distinct(StringComparer.Ordinal).Count());
+        foreach (var entry in entries)
+        {
+            Assert.AreEqual("dw.tools.math.temporal", Text(entry, "assembly"));
+            Assert.AreEqual("Documented", Text(entry, "exposure"));
+            Assert.IsFalse(entry.GetProperty("agentCallable").GetBoolean());
+            Assert.IsFalse(entry.GetProperty("brokerReady").GetBoolean());
+            var path = Text(entry, "source");
+            var sha = Text(entry, "sourceGitBlob");
+            Assert.AreEqual(sha, Git(root, "rev-parse", Text(doc, "sourceResultCommit") + ":" + path).Trim(), path);
+            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+        }
+        var numeric = doc.GetProperty("substrateEntries").EnumerateArray().ToArray();
+        Assert.AreEqual(1, numeric.Length);
+        var member = numeric.Single();
+        Assert.AreEqual("dw.quantities.ExactRationalBudget", Text(member, "type"));
+        Assert.AreEqual("dw.quantities", Text(member, "assembly"));
+        Assert.AreEqual("public static System.Numerics.BigInteger RoundToInteger(ExactRational value, DecimalRoundingMode rounding, int maxBits)", Text(member, "member"));
+        Assert.AreEqual("Documented", Text(member, "exposure"));
+        Assert.IsFalse(member.GetProperty("agentCallable").GetBoolean());
+        Assert.IsFalse(member.GetProperty("brokerReady").GetBoolean());
+        Assert.AreEqual(0, doc.GetProperty("addedAgentCallable").GetArrayLength());
+        Assert.AreEqual(0, doc.GetProperty("addedBrokerReady").GetArrayLength());
+        Assert.IsFalse(doc.GetProperty("completeApiAccounting").GetBoolean());
+        Assert.IsFalse(doc.GetProperty("publication").GetBoolean());
+        Console.WriteLine("MATH-RS834-DISCOVERY|documentedTemporal=24|documentedNumericMembers=1|noAdmission=true|PASS");
+    }
+
     private static string[] SuccessfulOutput(JsonElement report, string run, int count, int index, string validationId)
     {
         Assert.AreEqual(run, Text(report, "runId"));
