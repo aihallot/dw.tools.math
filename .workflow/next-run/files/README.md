@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.506 (RS839): [Exact candidate zone data and mapping observation](docs/planning/decisions/m14-versioned-zone-candidate-data-observation-rs839.md) stages embedded NZD identity extraction, explicit same-data reload and 15 independent candidate reference rows. No Math zone adapter or production provider admission; exact identities and replay gates remain RED work.
+Current roadmap revision 0.1.507 (RS840): [Verified zone source and Windows mapping contracts](docs/planning/decisions/m14-versioned-zone-source-and-mapping-contract-rs840.md) pins the exact observed 2026f NZD and CLDR 49 mapping projection (origin 2021a) identities, binds explicit source opening, alias lookup and territorial mapping. Exact bridge/replay/portability gates remain RED work; no product/provider admission.
+
+Prior roadmap revision 0.1.506 (RS839): [Exact candidate zone data and mapping observation](docs/planning/decisions/m14-versioned-zone-candidate-data-observation-rs839.md) stages embedded NZD identity extraction, explicit same-data reload and 15 independent candidate reference rows. No Math zone adapter or production provider admission; exact identities and replay gates remain RED work.
 
 Prior roadmap revision 0.1.505 (RS838): [Actual compiled zone RED observation](docs/planning/decisions/m14-versioned-zone-compiled-red-rs838.md) binds the first value/mapping implementation paths and observes the retained binary boundary and missing zone namespace. Candidate custody, rules/mapping identity and provider-neutral facade remain RED work; no product zone execution.
 
