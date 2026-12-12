@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.508 (RS841): [Isolated exact candidate zone bridge observation](docs/planning/decisions/m14-versioned-zone-exact-bridge-observation-rs841.md) stages the pinned nanosecond bridge hypothesis, 11 frozen bridge identities and two extra controls. Probe-policy refusals are not product execution; replay and portability remain open.
+Current roadmap revision 0.1.509 (RS842): [Candidate identity and synthetic version replay](docs/planning/decisions/m14-versioned-zone-replay-observation-rs842.md) stages seven frozen replay references, exact A/B contrast and unavailable identity refusal. Candidate-only observation; immutable recovery, real platform and product qualification remain open.
+
+Prior roadmap revision 0.1.508 (RS841): [Isolated exact candidate zone bridge observation](docs/planning/decisions/m14-versioned-zone-exact-bridge-observation-rs841.md) stages the pinned nanosecond bridge hypothesis, 11 frozen bridge identities and two extra controls. Probe-policy refusals are not product execution; replay and portability remain open.
 
 Prior roadmap revision 0.1.507 (RS840): [Verified zone source and Windows mapping contracts](docs/planning/decisions/m14-versioned-zone-source-and-mapping-contract-rs840.md) pins the exact observed 2026f NZD and CLDR 49 mapping projection (origin 2021a) identities, binds explicit source opening, alias lookup and territorial mapping. Exact bridge/replay/portability gates remain RED work; no product/provider admission.
 
