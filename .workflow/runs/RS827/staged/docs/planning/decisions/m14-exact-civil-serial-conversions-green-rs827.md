@@ -11,3 +11,7 @@ Six focused test methods exercise thirteen runtime O/E reference rows, both date
 Preserve the historical serial RED probe and its delivered receipt; remove its command from the active recipe. No changes to the numerical substrate, prior adapters, project/lock/dependency graphs, Discovery, provider or distribution policy.
 
 Roadmap 0.1.494. GREEN remains in progress; exact uniform Julian/MJD conversions follow durable qualification.
+
+## Same-run correction after attempt 001
+
+The first allocated attempt failed during test compilation on MSTEST0032 at the two constant enum-value assertions (durable failure publication `43da2e7953309c04d1355dda9853341b382ce1f2`). This is a test-authoring defect, not an observed numerical or adapter failure. Replace constant-folded assertions with checks of the actual enum names and numeric values obtained from the compiled enum. Preserve the analyzer, all frozen references, existing runtime and compiler checks, production code, validation selection and mutation scope. No later run is selected; actual test execution remains pending the corrected attempt.

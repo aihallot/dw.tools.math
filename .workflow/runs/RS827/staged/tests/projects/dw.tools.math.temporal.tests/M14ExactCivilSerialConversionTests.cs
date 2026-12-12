@@ -102,8 +102,8 @@ public sealed class M14ExactCivilSerialConversionTests
     [TestMethod]
     public void InvalidAuthorityAndNormalizedResourceRefusalsAreExplicit()
     {
-        Assert.AreEqual(1, (int)E1900);
-        Assert.AreEqual(2, (int)E1904);
+        CollectionAssert.AreEqual(new[] { "Excel1900", "Excel1904" }, Enum.GetNames<ExcelDateSystem>());
+        CollectionAssert.AreEqual(new[] { 1, 2 }, Enum.GetValues<ExcelDateSystem>().Select(value => (int)value).ToArray());
         foreach (var system in new[] { default(ExcelDateSystem), (ExcelDateSystem)(-1), (ExcelDateSystem)3, (ExcelDateSystem)int.MaxValue })
         {
             Assert.AreEqual("system", Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => CivilSerialConversions.FromExcelExact(R(1, 1), system)).ParamName);
