@@ -316,6 +316,126 @@ public sealed class M14IndependentTemporalRetainedTests
         Console.WriteLine("MATH-RS882-SOURCE-PINS|entries=10|noAdmission=true|PASS");
     }
 
+
+    private static readonly Dictionary<string, string> CalendarRecurrencePins = new(StringComparer.Ordinal)
+    {
+        ["docs/planning/evidence/m14-calendar-recurrence-oracles.json"] = "2ff326402fc18ee4148f11c639d4b5ae097e5c6d",
+        ["docs/planning/evidence/m14-calendar-label-contract-limits-rs867.json"] = "66b3ff8a83167bf455a2a5e526e2bde40ffd51e1",
+        ["docs/planning/evidence/m14-anchored-recurrence-limits-rs869.json"] = "027b8f2c141f71c7a3a0e747892aa9146cc4ff6d",
+        ["docs/planning/evidence/m14-business-day-limits-rs870.json"] = "7d3eaf5a88a4ef1e33210f9e71811e7f585393c6",
+        ["docs/discovery/qualification/m14-calendar-recurrence-api-disposition-rs882.json"] = "e0ec319d96f02b45619d6503a8d1276f21e16e26",
+        [".aura/workflow/reports/RS877/attempt-001.json"] = "8326797e7f56c30e12143a6e4dff03b7ac0b424c",
+        [".workflow/runs/RS877/preparation-proof.json"] = "6df2b40bdded84609b72c6cb703d05a6eabbad01",
+        [".aura/workflow/reports/RS878/attempt-001.json"] = "63683a7995150cf27928e997af90d188fb5358a8",
+        [".workflow/runs/RS878/preparation-proof.json"] = "57e9618a5437dda7c4a34c4095c73c6f3bf2fa8a",
+        [".aura/workflow/reports/RS879/attempt-001.json"] = "03ce419760a4d8648bdf7f2a9d3c979129575ad1",
+        [".workflow/runs/RS879/preparation-proof.json"] = "e33ac0871340eb411f7261292184bb495f8a1bfc",
+        [".aura/workflow/reports/RS880/attempt-001.json"] = "622154eca8ddc48b230b61ea8575525d09afc893",
+        [".workflow/runs/RS880/preparation-proof.json"] = "9a909d521a27ceb211e2008dafd2db6acf1deabb",
+        [".aura/workflow/reports/RS881/attempt-001.json"] = "b7d585ebf372db4512de866f1db57f10acce0cd3",
+        [".workflow/runs/RS881/preparation-proof.json"] = "12194f26fed7c27131254a944ac3332f1d116efc",
+        [".aura/workflow/reports/RS882/attempt-001.json"] = "aface1a897ab709e577817173801971c286fbff2",
+        [".workflow/runs/RS882/preparation-proof.json"] = "83d2fc1fcdcd98979dbab840665d47b70db67288",
+    };
+
+    [TestMethod]
+    public void CalendarRecurrenceFrozenReferencesAndIndependentReceiptsReconcileExactly()
+    {
+        var root = FindRepository();
+        foreach (var (path, sha) in CalendarRecurrencePins)
+            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+        Assert.AreEqual("", Git(root, ["diff", "--exit-code", "HEAD", "--", .. CalendarRecurrencePins.Keys]).Trim());
+
+        var frozen = new List<string>();
+        foreach (var (path, count) in new (string, int)[]
+        {
+            ("docs/planning/evidence/m14-calendar-recurrence-oracles.json", 38),
+            ("docs/planning/evidence/m14-calendar-label-contract-limits-rs867.json", 10),
+            ("docs/planning/evidence/m14-anchored-recurrence-limits-rs869.json", 10),
+            ("docs/planning/evidence/m14-business-day-limits-rs870.json", 10),
+        })
+        {
+            using var doc = Read(root, path);
+            var ids = doc.RootElement.GetProperty("rows").EnumerateArray().Select(e => Text(e, "id")).ToArray();
+            Assert.AreEqual(count, ids.Length, path);
+            frozen.AddRange(ids);
+        }
+        var calendarIds = Enumerable.Range(1, 23).Select(n => $"C{n:D2}").ToArray();
+        var recurrenceIds = Enumerable.Range(1, 25).Select(n => $"R{n:D2}").ToArray();
+        var businessIds = Enumerable.Range(1, 20).Select(n => $"B{n:D2}").ToArray();
+        CollectionAssert.AreEquivalent(calendarIds.Concat(recurrenceIds).Concat(businessIds).ToArray(), frozen.ToArray());
+        Assert.AreEqual(68, frozen.Distinct(StringComparer.Ordinal).Count());
+
+        string[] Receipt(int run, int count, int index, string id)
+        {
+            using var report = Read(root, $".aura/workflow/reports/RS{run}/attempt-001.json");
+            var lines = SuccessfulOutput(report.RootElement, $"RS{run}", count, index, id);
+            foreach (var validation in report.RootElement.GetProperty("validations").EnumerateArray())
+                Assert.AreEqual(0, validation.GetProperty("ExitCode").GetInt32(), Text(validation, "Id"));
+            using var proof = Read(root, $".workflow/runs/RS{run}/preparation-proof.json");
+            Assert.AreEqual($"RS{run}", Text(proof.RootElement, "runId"));
+            Assert.IsTrue(proof.RootElement.GetProperty("payloadCompiled").GetBoolean());
+            Assert.AreEqual(4, proof.RootElement.GetProperty("rehearsedValidationCount").GetInt32());
+            return lines;
+        }
+
+        string[] ReferenceRows(string[] lines, int run, string[] ids)
+        {
+            var prefix = $"MATH-RS{run}-REFERENCE|id=";
+            var rows = lines.Where(x => x.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
+            CollectionAssert.AreEquivalent(ids.Select(id => prefix + id + "|PASS").ToArray(), rows);
+            return ids;
+        }
+
+        var c = Receipt(877, 7, 0, "math-rs877-independent-calendar-references");
+        var r = Receipt(878, 8, 0, "math-rs878-independent-recurrence-references");
+        var b = Receipt(879, 9, 0, "math-rs879-independent-business-day-references");
+        var compiler = Receipt(880, 10, 0, "math-rs880-actual-calendar-recurrence-compiler");
+        var qualified = ReferenceRows(c, 877, calendarIds.Where(x => x != "C13").ToArray())
+            .Concat(ReferenceRows(r, 878, recurrenceIds.Where(x => x != "R11").ToArray()))
+            .Concat(ReferenceRows(b, 879, businessIds))
+            .Concat(ReferenceRows(compiler, 880, ["C13", "R11"])).ToArray();
+        CollectionAssert.AreEquivalent(frozen.ToArray(), qualified);
+        Assert.AreEqual(68, qualified.Distinct(StringComparer.Ordinal).Count());
+        Assert.IsTrue(c.Contains("MATH-RS877-SWEEP|calendar=39996|iso=19998|PASS", StringComparer.Ordinal));
+        Assert.IsTrue(r.Contains("MATH-RS878-SWEEP|scenarios=432|PASS", StringComparer.Ordinal));
+        Assert.IsTrue(b.Contains("MATH-RS879-SWEEP|scenarios=5120|masks=128|PASS", StringComparer.Ordinal));
+        foreach (var marker in new[]
+        {
+            "C13-label-as-coordinate|diagnostics=CS1503", "C13-label-to-rational|diagnostics=CS0029",
+            "R11-no-bounds|diagnostics=CS7036", "R11-no-end|diagnostics=CS7036", "R11-no-budgets|diagnostics=CS7036"
+        })
+            Assert.IsTrue(compiler.Contains("MATH-RS880-CASE|id=" + marker + "|PASS", StringComparer.Ordinal), marker);
+        foreach (var marker in new[] { "C13-label-control", "C13-coordinate-control", "R11-finite-control" })
+            Assert.IsTrue(compiler.Contains("MATH-RS880-TEMPORAL-POSITIVE|" + marker + "|PASS", StringComparer.Ordinal), marker);
+        Assert.IsTrue(compiler.Any(x => x.StartsWith("MATH-RS880-TEMPORAL-COMPILER|positive=3|compileNegatives=5|actualAssemblies=2|sourceLocks=2|consumerLock=1|sourceUnchanged=true|", StringComparison.Ordinal) && x.EndsWith("|PASS", StringComparison.Ordinal)));
+
+        var regression = new (string Id, int Count)[]
+        {
+            ("math-rs881-retained-temporal-and-current-calendar-regression", 122),
+            ("math-rs881-retained-zone-regression", 117),
+            ("math-rs881-retained-rational-rounding-physical-nominal", 25),
+            ("math-rs881-retained-reporting-kinematics-dated-finance", 118)
+        };
+        for (int i = 0; i < regression.Length; i++)
+        {
+            var lines = Receipt(881, 4, i, regression[i].Id);
+            Assert.IsTrue(lines.Contains($"Total tests: {regression[i].Count}", StringComparer.Ordinal));
+            Assert.IsTrue(lines.Any(x => x.StartsWith("Passed:", StringComparison.Ordinal) &&
+                x["Passed:".Length..].Trim() == regression[i].Count.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        }
+        var api = Receipt(882, 1, 0, "math-rs882-independent-compiled-calendar-recurrence-api-disposition");
+        foreach (var marker in new[]
+        {
+            "MATH-RS882-API|newTypes=9|addedMember=1|nullableSearch=true|explicitBounds=true|PASS",
+            "MATH-RS882-DISPOSITION|newTypes=9|addedMember=1|documentedOnly=true|PASS",
+            "MATH-RS882-SOURCE-PINS|entries=10|noAdmission=true|PASS",
+            "Total tests: 13"
+        })
+            Assert.IsTrue(api.Contains(marker, StringComparer.Ordinal), marker);
+        Console.WriteLine("MATH-RS883-RECONCILIATION|frozen=68|runtime=66|compiler=2|calendar=23|recurrence=25|business=20|retainedTests=382|apiTests=13|attestationOnly=true|PASS");
+    }
+
     private static string[] SuccessfulOutput(JsonElement report, string run, int count, int index, string validationId)
     {
         Assert.AreEqual(run, Text(report, "runId"));
