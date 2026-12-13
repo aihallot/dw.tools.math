@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.535 (RS868): [Compiled calendar gap and candidate arithmetic RED](docs/planning/decisions/m14-calendar-compiled-candidate-red-rs868.md) stages exact compiled temporal gap observation and bounded independent Julian/ISO candidate tests. Results remain pending local execution; recurrence/business-day refinement remains RED.
+Current roadmap revision 0.1.536 (RS869): [Bounded anchored recurrence contract](docs/planning/decisions/m14-anchored-recurrence-contract-rs869.md) binds the proposed finite Gregorian recurrence, explicit invalid-date policy and exact expansion budgets with ten supplemental independent witnesses; business-day refinement remains RED.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
