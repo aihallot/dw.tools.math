@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.526 (RS859): [Independent versioned zone runtime verification](docs/planning/decisions/m14-independent-versioned-zone-runtime-verification-rs859.md) activates VERIFY, replays 85 frozen executable reference tests and adds eight literal-derived exact nanosecond composition and gap witnesses. Environmental, compiled API, package and Discovery verification remain open.
+Current roadmap revision 0.1.527 (RS860): [Independent versioned zone compiler and Discovery verification](docs/planning/decisions/m14-independent-versioned-zone-compiler-discovery-verification-rs860.md) stages exact compiled record signature and nullability checks, retained actual compiler cases and read-only Discovery replay. Environment and package verification remain open.
+
+Prior roadmap revision 0.1.526 (RS859): [Independent versioned zone runtime verification](docs/planning/decisions/m14-independent-versioned-zone-runtime-verification-rs859.md) activates VERIFY, replays 85 frozen executable reference tests and adds eight literal-derived exact nanosecond composition and gap witnesses. Environmental, compiled API, package and Discovery verification remain open.
 
 Prior roadmap revision 0.1.525 (RS858): [Bounded versioned zone GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-versioned-zone-green-closure-and-verification-readiness-rs858.md) reconciles 89 frozen reference identities, 103 focused tests, eight Documented-only public types and retained compiler, platform and package recovery evidence. GREEN closes and independent VERIFY is ready. No registry or publication admission.
 
