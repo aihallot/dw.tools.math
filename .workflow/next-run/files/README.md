@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.527 (RS860): [Independent versioned zone compiler and Discovery verification](docs/planning/decisions/m14-independent-versioned-zone-compiler-discovery-verification-rs860.md) stages exact compiled record signature and nullability checks, retained actual compiler cases and read-only Discovery replay. Environment and package verification remain open.
+Current roadmap revision 0.1.528 (RS861): [Independent versioned zone environment and package verification](docs/planning/decisions/m14-independent-versioned-zone-environment-package-verification-rs861.md) stages fresh Windows/WSL semantic parity and exact retained diagnostic package recovery through the existing locked runners. Final regression and bounded VERIFY closure remain open.
+
+Prior roadmap revision 0.1.527 (RS860): [Independent versioned zone compiler and Discovery verification](docs/planning/decisions/m14-independent-versioned-zone-compiler-discovery-verification-rs860.md) stages exact compiled record signature and nullability checks, retained actual compiler cases and read-only Discovery replay. Environment and package verification remain open.
 
 Prior roadmap revision 0.1.526 (RS859): [Independent versioned zone runtime verification](docs/planning/decisions/m14-independent-versioned-zone-runtime-verification-rs859.md) activates VERIFY, replays 85 frozen executable reference tests and adds eight literal-derived exact nanosecond composition and gap witnesses. Environmental, compiled API, package and Discovery verification remain open.
 
