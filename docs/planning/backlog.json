@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.533",
+  "plan_version": "0.1.534",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -14877,7 +14877,14 @@
         ".workflow/runs/RS865/preparation-proof.json",
         "docs/engineering/ObserveM14CalendarRecurrenceSurface.cs",
         "docs/planning/evidence/m14-calendar-recurrence-oracles.json",
-        "docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md"
+        "docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md",
+        ".aura/workflow/reports/RS866/attempt-001.json",
+        ".workflow/runs/RS866/preparation-proof.json",
+        "src/projects/dw.tools.math.temporal/JulianDayConversions.cs",
+        "src/projects/dw.tools.math.temporal/MonthEndPolicy.cs",
+        "src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj",
+        "docs/planning/evidence/m14-calendar-label-contract-limits-rs867.json",
+        "docs/planning/decisions/m14-calendar-label-contract-refinement-rs867.md"
       ],
       "commands": [
         "dotnet test tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14IndependentTemporalReferenceTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
@@ -14918,8 +14925,8 @@
           ]
         }
       ],
-      "readiness": "RED active: pinned calendar/recurrence lexical inventory, 38 proposed independent reference identities across three families and retained Gregorian/ISO baseline checks. Exact API ownership, range, compiled gaps and refined acceptance remain open.",
-      "refinement": "M14-W01 is durably closed by RS864. Start with a read-only tracked-source inventory and the existing retained Gregorian/ISO tests. Distinguish proleptic Gregorian labels, ISO week dates and Julian calendar labels from uniform Julian Day coordinates and elapsed durations. Preserve CivilDate semantics; do not silently reinterpret labels or make a provider type public. Freeze independent leap-century, cross-calendar alignment, ISO week-year, range and unsupported-calendar witnesses. Refine recurrence semantics before implementation: explicit anchor and invalid-date policy, finite half-open query interval, exclusions, deterministic ordering, maximum candidate/iteration and output budgets, refusal of unbounded or non-progressing rules and no partial result on budget failure. Distinguish anchored month-end recurrence from iterative clamping. Business-day calculations consume explicit caller-provided weekdays and exclusion dates, not administrative calendars. Stage bounded RED source/test/evidence paths and actual validation commands in the next run; use existing locked audited retained tests and independent exact witnesses. Split subsequent GREEN and VERIFY by calendar conversion, recurrence and caller-data business-day scope; no new dependency, holiday authority, provider admission, publication or implicit ambient time policy. C02-C04 remain planned; M13 dependency of final Discovery gate remains intact. RS865 delivered readiness. RS866 activates RED and stages 38 proposed literal/policy references across calendar labels/alignment, anchored recurrence and caller-data business days. The source inventory is lexical only, not proof of missing functionality; retain actual Gregorian/ISO baseline tests. Refine explicit calendar identity, finite range, recurrence policy and budget contract against real source before GREEN."
+      "readiness": "RED active: first provider-neutral calendar-label and ISO inverse contracts bound, with ten supplemental range, equality and refusal references. Existing Gregorian/ISO controls retained. Actual compiled gaps, calendar candidate qualification and recurrence/business-day contract refinement remain open.",
+      "refinement": "M14-W01 is durably closed by RS864. Start with a read-only tracked-source inventory and the existing retained Gregorian/ISO tests. Distinguish proleptic Gregorian labels, ISO week dates and Julian calendar labels from uniform Julian Day coordinates and elapsed durations. Preserve CivilDate semantics; do not silently reinterpret labels or make a provider type public. Freeze independent leap-century, cross-calendar alignment, ISO week-year, range and unsupported-calendar witnesses. Refine recurrence semantics before implementation: explicit anchor and invalid-date policy, finite half-open query interval, exclusions, deterministic ordering, maximum candidate/iteration and output budgets, refusal of unbounded or non-progressing rules and no partial result on budget failure. Distinguish anchored month-end recurrence from iterative clamping. Business-day calculations consume explicit caller-provided weekdays and exclusion dates, not administrative calendars. Stage bounded RED source/test/evidence paths and actual validation commands in the next run; use existing locked audited retained tests and independent exact witnesses. Split subsequent GREEN and VERIFY by calendar conversion, recurrence and caller-data business-day scope; no new dependency, holiday authority, provider admission, publication or implicit ambient time policy. C02-C04 remain planned; M13 dependency of final Discovery gate remains intact. RS865 delivered readiness. RS866 activates RED and stages 38 proposed literal/policy references across calendar labels/alignment, anchored recurrence and caller-data business days. The source inventory is lexical only, not proof of missing functionality; retain actual Gregorian/ISO baseline tests. Refine explicit calendar identity, finite range, recurrence policy and budget contract against real source before GREEN. RS866 delivered 758 tracked paths, 591 C# sources, 3930 lexical rows and ten retained passing tests. RS867 binds the first calendar-label contract in the existing temporal project: explicit Gregorian/Julian identity, validated immutable label, conversion through the existing Gregorian CivilDate day coordinate and exact inverse ISO week-date operation. Both labels use years 1\u20139999, Gregorian conversion requires the existing day range; Julian labels outside the common range may be constructed but cannot convert to CivilDate. No reinterpretation of Julian Day or existing CivilDate, CalendarPeriod and IsoWeekDate. Ten supplemental references refine range, structural equality and refusal. Recurrence remains Gregorian CivilDate-based initially, with finite explicit budgets; refine exact candidate charging, skip/clamp/reject and caller-data business-day shapes before GREEN. Actual compiled gaps and candidate calendar arithmetic qualification follow in RED."
     },
     {
       "id": "M14-W02-C02",
