@@ -1,0 +1,7 @@
+# M14 C04 — Independent versioned zone runtime verification (RS859)
+
+RS858 delivered at `5523480d2f433ab5332d2227da7399821bb1536d`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS858/attempt-001.json) closes GREEN and readies VERIFY without boundary violations. Its preparation proof attests four structural rehearsals.
+
+Activate the independent VERIFY leaf. Replay the 33 real transition/policy, 35 authority/mapping/profile and 17 synthetic/partial-fold frozen reference tests. Add eight independent composition witnesses derived from the exact frozen transition coordinates: nanosecond-before/after Brussels spring and fall boundaries, Paris and Kathmandu historical second offsets, and fractional gap refusal in Brussels and Kathmandu. Construct both inputs and expected labels from literal coordinates, open the exact source independently for the inverse, require complete ordered folds and exact 3600-second separation, retain strict refusal, and verify both sides against literal instants. These eight witnesses do not extend or rewrite the 89 original reference identities. Synthetic fixtures remain test-only.
+
+The focused validation selects only the four named reference/composition test classes; expected 93 executions if all pass. The four environmental references, actual compiled contract, retained package/recovery and read-only Discovery assessment remain open VERIFY work. No product, provider, registry, lock, historical evidence or publication mutation. Roadmap 0.1.526.
