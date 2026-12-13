@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "baseline": "31d5164a03040b2a957eb1a6427443ec0090045f",
+  "original": "docs/planning/evidence/m14-academic-fiscal-oracles.json",
+  "originalCount": 34,
+  "priorSupplemental": [
+    "docs/planning/evidence/m14-academic-fiscal-year-contract-limits-rs886.json",
+    "docs/planning/evidence/m14-academic-fiscal-period-contract-limits-rs887.json"
+  ],
+  "priorSupplementalCount": 22,
+  "supplementalCount": 12,
+  "scope": "Proposed exact teaching eligibility, week count modes and aggregate query budgets; not product execution.",
+  "rows": [
+    {
+      "id": "D01",
+      "family": "Explicit teaching count contract limits",
+      "input": "Academic teaching [2024-09-02,2024-09-04), [2024-09-05,2024-09-09); query [2024-09-02,2024-09-09), Mon-Fri, no exclusions",
+      "expected": "4 days",
+      "basis": "Mon Tue Thu Fri; Wednesday gap",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D02",
+      "family": "Explicit teaching count contract limits",
+      "input": "D01 plus Session on 2024-09-04; no Teaching on that date",
+      "expected": "4 days",
+      "basis": "session does not create teaching",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D03",
+      "family": "Explicit teaching count contract limits",
+      "input": "D01 with exclusion 2024-09-05",
+      "expected": "3 days",
+      "basis": "eligible Thursday removed",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D04",
+      "family": "Explicit teaching count contract limits",
+      "input": "Teaching [2024-12-30,2025-01-01) in Y1; [2025-01-01,2025-01-06) in adjacent Y2; query covers both, Mon-Fri",
+      "expected": "5 days; 1 distinct Monday week; 1 complete five-day block",
+      "basis": "Mon 30 through Fri 3, same week across year",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D05",
+      "family": "Explicit teaching count contract limits",
+      "input": "Teaching [2024-12-30,2025-01-07), Mon-Fri, no exclusions; query equals teaching interval",
+      "expected": "6 days; 2 distinct Monday weeks; 1 complete five-day block",
+      "basis": "Mon 30 to Fri 3 plus Mon 6",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D06",
+      "family": "Explicit teaching count contract limits",
+      "input": "Two disjoint Teaching periods [2024-09-02,2024-09-03), [2024-09-06,2024-09-07); query [2024-09-02,2024-09-09)",
+      "expected": "2 days; 1 distinct Monday week; 0 complete blocks",
+      "basis": "two eligible dates in same week",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D07",
+      "family": "Explicit teaching count contract limits",
+      "input": "D01 with candidate budget 6; then budget 7",
+      "expected": "atomic refusal; then 4 days",
+      "basis": "charge entire seven-day query, no reset per period",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D08",
+      "family": "Explicit teaching count contract limits",
+      "input": "Empty teaching roster, seven-day query, maxCandidates=6; then maxCandidates=7",
+      "expected": "atomic refusal; then 0 days and 0 weeks",
+      "basis": "budget independent of eligibility",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D09",
+      "family": "Explicit teaching count contract limits",
+      "input": "Equal endpoints, valid academic policy and budget 1; reversed endpoints; unknown mode on empty query",
+      "expected": "0; refusal; refusal",
+      "basis": "validation before empty result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D10",
+      "family": "Explicit teaching count contract limits",
+      "input": "Fiscal policy passed to either count operation, even on equal endpoints",
+      "expected": "refuse",
+      "basis": "academic domain only",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D11",
+      "family": "Explicit teaching count contract limits",
+      "input": "Teaching [0001-01-01,0001-01-02), all weekdays; same query",
+      "expected": "1 day; 1 distinct Monday week; 0 complete blocks",
+      "basis": "civil day zero Monday",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D12",
+      "family": "Explicit teaching count contract limits",
+      "input": "Teaching [9999-12-30,9999-12-31), all weekdays; same query",
+      "expected": "1 day; 1 distinct Monday week; 0 complete blocks",
+      "basis": "no out-of-range week endpoint constructed",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
