@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.522 (RS855): [Isolated versioned zone diagnostic package consumer](docs/planning/decisions/m14-versioned-zone-diagnostic-package-consumer-rs855.md) stages three diagnostic Math archives and the exact retained provider, with independent package-only consumption and fresh audited locks. Recovery, Discovery and closure remain open.
+Current roadmap revision 0.1.523 (RS856): [Independent retained versioned zone package recovery](docs/planning/decisions/m14-versioned-zone-retained-package-verification-rs856.md) stages exact readback, missing-provider and changed-content refusal and recovery without rebuilding the four retained packages. Discovery and closure remain open.
+
+Prior roadmap revision 0.1.522 (RS855): [Isolated versioned zone diagnostic package consumer](docs/planning/decisions/m14-versioned-zone-diagnostic-package-consumer-rs855.md) stages three diagnostic Math archives and the exact retained provider, with independent package-only consumption and fresh audited locks. Recovery, Discovery and closure remain open.
 
 Prior roadmap revision 0.1.521 (RS854): [Actual environment and platform parity](docs/planning/decisions/m14-versioned-zone-environment-parity-rs854.md) stages four environmental references across Windows and WSL Linux cultures and process-local zones with actual locked product binaries. Package-only and Discovery qualification remain open.
 
