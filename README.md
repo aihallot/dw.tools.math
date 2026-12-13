@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.551 (RS884): [Calendar recurrence VERIFY closure and academic/fiscal RED readiness](docs/planning/decisions/m14-calendar-recurrence-verify-closure-and-academic-fiscal-red-readiness-rs884.md) closes bounded C01 from 68 reconciled independent references, retained regression and compiled API/Discovery evidence; C02 RED only is ready. No admission or publication.
+Current roadmap revision 0.1.552 (RS885): [Academic and fiscal RED observation](docs/planning/decisions/m14-academic-fiscal-red-observation-rs885.md) activates bounded C02 RED with 34 proposed synthetic references, pinned lexical inventory and retained independent C01 controls; local results pending. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 

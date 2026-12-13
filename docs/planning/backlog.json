@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.551",
+  "plan_version": "0.1.552",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -15260,7 +15260,7 @@
       "title": "Academic and fiscal years",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M14-W02-C01"
       ],
@@ -15309,11 +15309,15 @@
         "tests/projects/dw.tools.math.temporal.tests/M14IndependentRecurrenceTests.cs",
         "tests/projects/dw.tools.math.temporal.tests/M14IndependentBusinessDayTests.cs",
         "docs/engineering/ObserveM14AcademicFiscalSurface.cs",
-        "docs/planning/evidence/m14-academic-fiscal-oracles.json"
+        "docs/planning/evidence/m14-academic-fiscal-oracles.json",
+        ".aura/workflow/reports/RS884/attempt-001.json",
+        ".workflow/runs/RS884/preparation-proof.json",
+        "docs/planning/decisions/m14-academic-fiscal-red-observation-rs885.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet run --file docs/engineering/ObserveM14AcademicFiscalSurface.cs"
+        "dotnet run --file docs/engineering/ObserveM14AcademicFiscalSurface.cs",
+        "dotnet test tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14IndependentCalendarLabelTests|FullyQualifiedName~M14IndependentRecurrenceTests|FullyQualifiedName~M14IndependentBusinessDayTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
       ],
       "evidence": [],
       "tasks": [
@@ -15322,14 +15326,14 @@
           "title": "Academic and fiscal years",
           "behavior": "Deliver policy-versioned arbitrary academic/fiscal boundaries, teaching periods, sessions, holidays, transitions, teaching-day/week counts and academic year labels.",
           "test_case": "Independent synthetic policies with cross-year and nonstandard dates, overlap/gap/refusal, date-to-year and period lookup, teaching counts; no assumptions about an actual university or country.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -15349,8 +15353,8 @@
           ]
         }
       ],
-      "readiness": "Ready for bounded C02 RED source/contract observation only; freeze independent synthetic academic and fiscal policy references. GREEN and VERIFY remain planned.",
-      "refinement": "Start from the delivered provider-neutral CivilDate, calendar labels, anchored finite recurrence and caller-data business-day contracts. Reuse the read-only tracked-source inventory and inspect temporal, scientific and test consumers before proposing a new API. Planned docs/engineering/ObserveM14AcademicFiscalSurface.cs and docs/planning/evidence/m14-academic-fiscal-oracles.json are not yet present or qualified. Pin the delivered C01 source and distinguish lexical observations, actual compiled surfaces and independent reference expectations. Freeze literal synthetic policies for arbitrary versioned cross-year/nonstandard academic and fiscal boundaries, explicit year labels, half-open date-to-year and period lookup, teaching periods, sessions, caller holidays/exclusions and transitions, explicit overlap/gap and unsupported-policy refusal, leap/end-of-range handling, teaching-day and teaching-week counts with explicit counting policy, finite budgets and deterministic replay. No embedded institutional/country policy, implicit clock, holiday provider, automatic policy fallback or assumptions about academic/fiscal year labels. Preserve all accepted C02 criteria; establish exact source/test paths and focused locked/audited recipes, failure behavior and split into bounded slices before GREEN. C03/C04 remain planned, including the M13-dependent final Discovery gate. No provider, registry or distribution admission."
+      "readiness": "RED active: pinned academic/fiscal lexical inventory, 34 proposed independent synthetic references and retained C01 controls. Exact compiled gaps, policy shape and boundaries remain open.",
+      "refinement": "Start from the delivered provider-neutral CivilDate, calendar labels, anchored finite recurrence and caller-data business-day contracts. Reuse the read-only tracked-source inventory and inspect temporal, scientific and test consumers before proposing a new API. Planned docs/engineering/ObserveM14AcademicFiscalSurface.cs and docs/planning/evidence/m14-academic-fiscal-oracles.json are not yet present or qualified. Pin the delivered C01 source and distinguish lexical observations, actual compiled surfaces and independent reference expectations. Freeze literal synthetic policies for arbitrary versioned cross-year/nonstandard academic and fiscal boundaries, explicit year labels, half-open date-to-year and period lookup, teaching periods, sessions, caller holidays/exclusions and transitions, explicit overlap/gap and unsupported-policy refusal, leap/end-of-range handling, teaching-day and teaching-week counts with explicit counting policy, finite budgets and deterministic replay. No embedded institutional/country policy, implicit clock, holiday provider, automatic policy fallback or assumptions about academic/fiscal year labels. Preserve all accepted C02 criteria; establish exact source/test paths and focused locked/audited recipes, failure behavior and split into bounded slices before GREEN. C03/C04 remain planned, including the M13-dependent final Discovery gate. No provider, registry or distribution admission. RS885 activates RED and stages 34 proposed independent references across academic years/periods/sessions, fiscal years/periods and teaching counts/budgets. The inventory is lexical only; actual compiled capability and exact policy contracts remain open. Local results pending."
     },
     {
       "id": "M14-W02-C03",
