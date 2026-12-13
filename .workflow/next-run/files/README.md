@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.560 (RS893): [Teaching count GREEN](docs/planning/decisions/m14-teaching-count-green-rs893.md) records RS892 success and stages two explicit teaching count types with typed tests and retained compiled controls. Local results pending; GREEN closure and independent VERIFY remain open. No admission or publication.
+Current roadmap revision 0.1.561 (RS894): [Bounded academic/fiscal GREEN closure](docs/planning/decisions/m14-academic-fiscal-green-closure-rs894.md) records RS891–RS893 success, nine delivered types and 33 passing focused controls. Independent VERIFY is ready; no admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
