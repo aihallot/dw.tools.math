@@ -88,12 +88,15 @@ public sealed class M14IndependentTemporalApiTests
         Console.WriteLine($"MATH-RS833-API|type={type.Name}|ctors={constructors.Length}|properties={properties.Length}|methods={methods.Length}|fields={fields.Length}|PASS");
     }
 
-    private static void EnumShape(Type type, int firstValue, params string[] names)
+    private static void EnumShape(Type type, int firstValue, params string[] names) =>
+        EnumShape(type, Enumerable.Range(firstValue, names.Length).ToArray(), names);
+
+    private static void EnumShape(Type type, int[] values, params string[] names)
     {
         Assert.IsTrue(type.IsPublic && type.IsEnum && !type.IsGenericType, type.Name);
         Assert.AreEqual(typeof(int), Enum.GetUnderlyingType(type), type.Name);
         CollectionAssert.AreEqual(names, Enum.GetNames(type), type.Name);
-        CollectionAssert.AreEqual(Enumerable.Range(firstValue, names.Length).ToArray(), Enum.GetValues(type).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray(), type.Name);
+        CollectionAssert.AreEqual(values, Enum.GetValues(type).Cast<object>().Select(v => Convert.ToInt32(v)).ToArray(), type.Name);
         Assert.AreEqual(0, type.GetConstructors(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetMethods(DeclaredPublic).Length, type.Name);
         Assert.AreEqual(0, type.GetProperties(DeclaredPublic).Length, type.Name);
@@ -258,6 +261,64 @@ public sealed class M14IndependentTemporalApiTests
         Assert.IsFalse(substrate[0].GetProperty("agentCallable").GetBoolean());
         Assert.IsFalse(substrate[0].GetProperty("brokerReady").GetBoolean());
         Console.WriteLine("MATH-RS881-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|currentTemporal=33|historicalLedgersUnchanged=true|PASS");
+    }
+
+
+    [TestMethod]
+    public void CompiledCalendarRecurrenceAndBusinessDayMembersMatchLiteralSignatures()
+    {
+        var date = typeof(CivilDate);
+        var dates = typeof(IReadOnlyList<CivilDate>);
+        var calendar = typeof(CalendarDate);
+        var system = typeof(CalendarSystem);
+        var rule = typeof(CivilRecurrence);
+        var frequency = typeof(RecurrenceFrequency);
+        var policy = typeof(RecurrenceInvalidDatePolicy);
+        var weekdays = typeof(BusinessWeekdays);
+        var business = typeof(BusinessDayCalendar);
+        EnumShape(system, 1, "Gregorian", "Julian");
+        EnumShape(frequency, 1, "Daily", "Weekly", "Monthly", "Yearly");
+        EnumShape(policy, 1, "Clamp", "Skip", "Reject");
+        EnumShape(weekdays, [0, 1, 2, 4, 8, 16, 32, 64, 127], "None", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "All");
+        Assert.IsNotNull(weekdays.GetCustomAttribute<FlagsAttribute>());
+        foreach (var type in new[] { system, frequency, policy })
+            Assert.IsNull(type.GetCustomAttribute<FlagsAttribute>());
+        Shape(calendar, [system, typeof(int), typeof(int), typeof(int)],
+            [("Calendar", system), ("Year", typeof(int)), ("Month", typeof(int)), ("Day", typeof(int))],
+            [Method("ToCivilDate", date, false), Method("FromCivilDate", calendar, true, date, system)], true, []);
+        Shape(rule, [date, frequency, typeof(int), policy],
+            [("Anchor", date), ("Frequency", frequency), ("Step", typeof(int)), ("InvalidDatePolicy", policy)], [], true, []);
+        Shape(typeof(CivilRecurrenceOperations), null, [],
+            [Method("Expand", dates, true, rule, date, date, dates, typeof(int), typeof(int), typeof(int))], false, []);
+        Shape(business, [weekdays, dates, typeof(int)], [("Weekdays", weekdays)],
+            [Method("IsBusinessDay", typeof(bool), false, date)], false, [], sealedResult: true);
+        Shape(typeof(BusinessDayOperations), null, [],
+            [Method("Count", typeof(int), true, business, date, date, typeof(int)),
+             Method("FindFirst", date, true, business, date, date, typeof(int))], false, []);
+        var find = typeof(BusinessDayOperations).GetMethod("FindFirst", [business, date, date, typeof(int)])!;
+        Assert.AreEqual(NullabilityState.Nullable, new NullabilityInfoContext().Create(find.ReturnParameter).ReadState);
+        var expand = typeof(CivilRecurrenceOperations).GetMethod("Expand", [rule, date, date, dates, typeof(int), typeof(int), typeof(int)])!;
+        var result = new NullabilityInfoContext().Create(expand.ReturnParameter);
+        Assert.AreEqual(NullabilityState.NotNull, result.ReadState);
+        Assert.AreEqual(NullabilityState.NotNull, result.GenericTypeArguments.Single().ReadState);
+        Console.WriteLine("MATH-RS882-API|newTypes=9|addedMember=1|nullableSearch=true|explicitBounds=true|PASS");
+    }
+
+    [TestMethod]
+    public void CalendarRecurrenceDocumentaryDeltaMatchesCompiledRoster()
+    {
+        Type[] expected = [typeof(CalendarSystem), typeof(CalendarDate), typeof(RecurrenceFrequency), typeof(RecurrenceInvalidDatePolicy), typeof(CivilRecurrence), typeof(CivilRecurrenceOperations), typeof(BusinessWeekdays), typeof(BusinessDayCalendar), typeof(BusinessDayOperations), typeof(GregorianCalendarOperations)];
+        using var ledger = JsonDocument.Parse(File.ReadAllText(FindDisposition("docs/discovery/qualification/m14-calendar-recurrence-api-disposition-rs882.json")));
+        var root = ledger.RootElement;
+        CheckLedger(root, expected);
+        var entries = root.GetProperty("entries").EnumerateArray().ToArray();
+        var member = entries.Single(e => e.GetProperty("type").GetString() == typeof(GregorianCalendarOperations).FullName);
+        Assert.AreEqual("public static CivilDate FromIsoWeekDate(int weekYear, int week, int weekday)", member.GetProperty("scope").GetString());
+        var inverse = typeof(GregorianCalendarOperations).GetMethod("FromIsoWeekDate", [typeof(int), typeof(int), typeof(int)])!;
+        Assert.AreEqual(typeof(CivilDate), inverse.ReturnType);
+        Assert.IsTrue(inverse.IsStatic && inverse.IsPublic);
+        Assert.IsFalse(inverse.GetParameters().Any(p => p.IsOptional));
+        Console.WriteLine("MATH-RS882-DISPOSITION|newTypes=9|addedMember=1|documentedOnly=true|PASS");
     }
 
     private static void CheckLedger(JsonElement root, Type[] expected)
