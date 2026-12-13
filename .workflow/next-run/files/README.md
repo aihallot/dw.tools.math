@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.517 (RS850): [Actual compiled versioned zone source contracts](docs/planning/decisions/m14-versioned-zone-source-compiler-contracts-rs850.md) stages twenty positive controls and thirty-four isolated compiler refusals against real rebuilt binaries and the exact provider dependency. Independent product qualification remains open.
+Current roadmap revision 0.1.518 (RS851): [Independent real zone transition references](docs/planning/decisions/m14-independent-zone-transition-oracles-rs851.md) stages thirty-three frozen literal and policy references with sixteen retained zone tests. Synthetic, authority, package and platform qualification remain open.
+
+Prior roadmap revision 0.1.517 (RS850): [Actual compiled versioned zone source contracts](docs/planning/decisions/m14-versioned-zone-source-compiler-contracts-rs850.md) stages twenty positive controls and thirty-four isolated compiler refusals against real rebuilt binaries and the exact provider dependency. Independent product qualification remains open.
 
 Prior roadmap revision 0.1.516 (RS849): [Exact versioned zone instant and local mapping bridge](docs/planning/decisions/m14-exact-versioned-zone-bridge-rs849.md) stages exact nanosecond projection, complete local mappings, explicit resolution and bounded profile refusals against the verified source. Independent qualification remains open.
 
