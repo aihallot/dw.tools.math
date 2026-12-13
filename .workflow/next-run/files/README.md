@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.547 (RS880): [Actual calendar and recurrence compiler VERIFY](docs/planning/decisions/m14-calendar-recurrence-compiler-verify-rs880.md) stages C13/R11 against rebuilt binary references; 66 independent behavioral references delivered. Compiler results, historical compatibility, Discovery and final reconciliation pending.
+Current roadmap revision 0.1.548 (RS881): [Retained temporal compatibility](docs/planning/decisions/m14-calendar-recurrence-retained-compatibility-rs881.md) stages bounded historical and current regression profiles after all 68 reference identities were independently qualified. C01 API/Discovery disposition and final reconciliation pending.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 

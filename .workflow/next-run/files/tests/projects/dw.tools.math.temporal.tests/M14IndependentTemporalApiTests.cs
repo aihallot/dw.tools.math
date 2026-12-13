@@ -152,7 +152,8 @@ public sealed class M14IndependentTemporalApiTests
         EnumShape(typeof(LeapBirthdayPolicy), 1, "February28", "March1");
         Shape(typeof(GregorianCalendarOperations), null, [],
             [Method("CompletedYears", typeof(int), true, typeof(CivilDate), typeof(CivilDate), typeof(LeapBirthdayPolicy)),
-             Method("GetIsoWeekDate", typeof(IsoWeekDate), true, typeof(CivilDate))], false, []);
+             Method("GetIsoWeekDate", typeof(IsoWeekDate), true, typeof(CivilDate)),
+             Method("FromIsoWeekDate", typeof(CivilDate), true, typeof(int), typeof(int), typeof(int))], false, []);
         Shape(typeof(PhysicalDurationBridge), null, [],
             [Method("ToPhysicalDuration", typeof(Duration), true, typeof(SignedElapsedDuration)),
              Method("FromPhysicalDuration", typeof(SignedElapsedDuration), true, typeof(Duration))], false, []);
@@ -237,7 +238,9 @@ public sealed class M14IndependentTemporalApiTests
         var expected = CoreTypes.Concat(RepresentationTypes).ToArray();
         var assembly = typeof(TemporalInstant).Assembly;
         Assert.AreEqual("dw.tools.math.temporal", assembly.GetName().Name);
-        CollectionAssert.AreEquivalent(expected, assembly.GetExportedTypes());
+        // Historical C02/C03 ledgers remain immutable; C01 adds exactly nine types.
+        Type[] calendarRecurrenceTypes = [typeof(CalendarSystem), typeof(CalendarDate), typeof(RecurrenceFrequency), typeof(RecurrenceInvalidDatePolicy), typeof(CivilRecurrence), typeof(CivilRecurrenceOperations), typeof(BusinessWeekdays), typeof(BusinessDayCalendar), typeof(BusinessDayOperations)];
+        CollectionAssert.AreEquivalent(expected.Concat(calendarRecurrenceTypes).ToArray(), assembly.GetExportedTypes());
         Assert.IsFalse(assembly.GetType("Dw.Tools.Math.Temporal.TemporalExactPolicy", throwOnError: true)!.IsVisible);
 
         // RS807 describes the historical C02 boundary, not the current whole assembly.
@@ -254,7 +257,7 @@ public sealed class M14IndependentTemporalApiTests
         Assert.AreEqual("Documented", substrate[0].GetProperty("exposure").GetString());
         Assert.IsFalse(substrate[0].GetProperty("agentCallable").GetBoolean());
         Assert.IsFalse(substrate[0].GetProperty("brokerReady").GetBoolean());
-        Console.WriteLine("MATH-RS833-DISPOSITION|retainedTemporal=14|addedTemporal=10|totalTemporal=24|addedNumericMembers=1|documentedOnly=true|PASS");
+        Console.WriteLine("MATH-RS881-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|currentTemporal=33|historicalLedgersUnchanged=true|PASS");
     }
 
     private static void CheckLedger(JsonElement root, Type[] expected)
