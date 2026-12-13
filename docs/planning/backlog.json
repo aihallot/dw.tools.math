@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.532",
+  "plan_version": "0.1.533",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -1008,7 +1008,7 @@
       "id": "M14-W02",
       "release": "M14",
       "title": "Calendar policies and consumer use",
-      "status": "ready",
+      "status": "in_progress",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -14831,7 +14831,7 @@
       "title": "Calendar systems and recurrence",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M14-W01-C04"
       ],
@@ -14872,11 +14872,17 @@
         "docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md",
         ".aura/workflow/reports/RS864/attempt-001.json",
         ".workflow/runs/RS864/preparation-proof.json",
-        "docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md"
+        "docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md",
+        ".aura/workflow/reports/RS865/attempt-001.json",
+        ".workflow/runs/RS865/preparation-proof.json",
+        "docs/engineering/ObserveM14CalendarRecurrenceSurface.cs",
+        "docs/planning/evidence/m14-calendar-recurrence-oracles.json",
+        "docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md"
       ],
       "commands": [
         "dotnet test tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14IndependentTemporalReferenceTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
-        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet run --file docs/engineering/ObserveM14CalendarRecurrenceSurface.cs"
       ],
       "evidence": [],
       "tasks": [
@@ -14885,14 +14891,14 @@
           "title": "Calendar systems and recurrence",
           "behavior": "Qualify Gregorian, Julian, ISO and other explicitly admitted calendars, recurrence expansion with finite budgets and business-day calculation from caller data.",
           "test_case": "Leap and end-of-month recurrence, exclusions, interval boundaries, unsupported calendar and unbounded recurrence refusal; no embedded administrative rules.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W02-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -14912,8 +14918,8 @@
           ]
         }
       ],
-      "readiness": "RED ready only. Reuse the delivered Gregorian/ISO civil primitives and explicit month-end policy. Inspect tracked calendar, recurrence and business-day candidates, freeze independent literal and refusal witnesses, and establish actual bounded gaps before any GREEN implementation. The listed commands are existing retained baseline/plan checks; the new observation runner and exact oracle recipe must be authored and qualified in RED.",
-      "refinement": "M14-W01 is durably closed by RS864. Start with a read-only tracked-source inventory and the existing retained Gregorian/ISO tests. Distinguish proleptic Gregorian labels, ISO week dates and Julian calendar labels from uniform Julian Day coordinates and elapsed durations. Preserve CivilDate semantics; do not silently reinterpret labels or make a provider type public. Freeze independent leap-century, cross-calendar alignment, ISO week-year, range and unsupported-calendar witnesses. Refine recurrence semantics before implementation: explicit anchor and invalid-date policy, finite half-open query interval, exclusions, deterministic ordering, maximum candidate/iteration and output budgets, refusal of unbounded or non-progressing rules and no partial result on budget failure. Distinguish anchored month-end recurrence from iterative clamping. Business-day calculations consume explicit caller-provided weekdays and exclusion dates, not administrative calendars. Stage bounded RED source/test/evidence paths and actual validation commands in the next run; use existing locked audited retained tests and independent exact witnesses. Split subsequent GREEN and VERIFY by calendar conversion, recurrence and caller-data business-day scope; no new dependency, holiday authority, provider admission, publication or implicit ambient time policy. C02-C04 remain planned; M13 dependency of final Discovery gate remains intact."
+      "readiness": "RED active: pinned calendar/recurrence lexical inventory, 38 proposed independent reference identities across three families and retained Gregorian/ISO baseline checks. Exact API ownership, range, compiled gaps and refined acceptance remain open.",
+      "refinement": "M14-W01 is durably closed by RS864. Start with a read-only tracked-source inventory and the existing retained Gregorian/ISO tests. Distinguish proleptic Gregorian labels, ISO week dates and Julian calendar labels from uniform Julian Day coordinates and elapsed durations. Preserve CivilDate semantics; do not silently reinterpret labels or make a provider type public. Freeze independent leap-century, cross-calendar alignment, ISO week-year, range and unsupported-calendar witnesses. Refine recurrence semantics before implementation: explicit anchor and invalid-date policy, finite half-open query interval, exclusions, deterministic ordering, maximum candidate/iteration and output budgets, refusal of unbounded or non-progressing rules and no partial result on budget failure. Distinguish anchored month-end recurrence from iterative clamping. Business-day calculations consume explicit caller-provided weekdays and exclusion dates, not administrative calendars. Stage bounded RED source/test/evidence paths and actual validation commands in the next run; use existing locked audited retained tests and independent exact witnesses. Split subsequent GREEN and VERIFY by calendar conversion, recurrence and caller-data business-day scope; no new dependency, holiday authority, provider admission, publication or implicit ambient time policy. C02-C04 remain planned; M13 dependency of final Discovery gate remains intact. RS865 delivered readiness. RS866 activates RED and stages 38 proposed literal/policy references across calendar labels/alignment, anchored recurrence and caller-data business days. The source inventory is lexical only, not proof of missing functionality; retain actual Gregorian/ISO baseline tests. Refine explicit calendar identity, finite range, recurrence policy and budget contract against real source before GREEN."
     },
     {
       "id": "M14-W02-C02",
