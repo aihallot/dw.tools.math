@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.550 (RS883): [Independent calendar recurrence VERIFY reconciliation](docs/planning/decisions/m14-calendar-recurrence-independent-reconciliation-rs883.md) stages exact receipt reconciliation for all 68 reference identities, historical regression and compiled API/Discovery evidence. Closure pending local verification.
+Current roadmap revision 0.1.551 (RS884): [Calendar recurrence VERIFY closure and academic/fiscal RED readiness](docs/planning/decisions/m14-calendar-recurrence-verify-closure-and-academic-fiscal-red-readiness-rs884.md) closes bounded C01 from 68 reconciled independent references, retained regression and compiled API/Discovery evidence; C02 RED only is ready. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
