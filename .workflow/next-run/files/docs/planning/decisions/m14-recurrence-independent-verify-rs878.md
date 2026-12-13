@@ -1,0 +1,7 @@
+# M14 W02 C01 — Independent recurrence VERIFY (RS878)
+
+RS877 delivered at `3af5695ae8d08ad1e7092385e82136e8faeb6a1d`, attempt 001, first-pass success, executor 0.1.82. The independent calendar report records 22 individual reference markers, 39,996 civil samples and 19,998 ISO slots; all 34 focused tests passed. C13 remains for actual compiler qualification.
+
+This run stages three independent recurrence tests: literal and refusal checks for R01–R10 and R12–R25 (24 identities), plus a deterministic 432-scenario finite day-scan oracle. The oracle enumerates civil days rather than recurrence indices, uses modular day/month distances and Gregorian month lengths, and compares whole results or exact refusal types across four anchors, four frequencies, three invalid-date policies, three steps and three budget profiles. It does not call CalendarPeriod or the product expansion to derive expectations. The shared BCL civil primitives are not claimed independently qualified by this test. R11 remains for actual compiler qualification of the mandatory finite invocation contract.
+
+Preserve prior calendar and GREEN focused tests, source, frozen references, registry and distribution gates. Local execution is the actual qualification. Business-day independent rows, C13/R11 compiler cases, historical compatibility and read-only Discovery disposition remain open. No product mutation or provider admission. Roadmap 0.1.545.
