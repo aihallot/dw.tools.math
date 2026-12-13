@@ -27,13 +27,9 @@ public sealed class M14AcademicFiscalRedTests
         Assert.IsTrue(exported.Contains(typeof(CivilYearPeriodKind)));
         Assert.IsTrue(exported.Contains(typeof(CivilYearPeriod)));
         Assert.IsTrue(exported.Contains(typeof(CivilYearPeriodPolicy)));
-        string[] names = ["Dw.Tools.Math.Temporal.TeachingWeekCountMode", "Dw.Tools.Math.Temporal.TeachingDayOperations"];
-        foreach (string name in names)
-        {
-            Assert.IsFalse(exported.Any(type => type.FullName == name), name);
-            Console.WriteLine("MATH-RS892-COMPILED-GAP|type=" + name + "|PASS");
-        }
-        Console.WriteLine("MATH-RS892-COMPILED|yearTypes=4|periodTypes=3|remainingGaps=2|PASS");
+        Assert.IsTrue(exported.Contains(typeof(TeachingWeekCountMode)));
+        Assert.IsTrue(exported.Contains(typeof(TeachingDayOperations)));
+        Console.WriteLine("MATH-RS893-COMPILED|yearTypes=4|periodTypes=3|teachingTypes=2|remainingGaps=0|PASS");
     }
 
     [TestMethod]
