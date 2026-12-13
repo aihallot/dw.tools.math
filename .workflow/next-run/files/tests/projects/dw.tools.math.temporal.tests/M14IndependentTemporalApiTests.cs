@@ -243,7 +243,8 @@ public sealed class M14IndependentTemporalApiTests
         Assert.AreEqual("dw.tools.math.temporal", assembly.GetName().Name);
         // Historical C02/C03 ledgers remain immutable; C01 adds exactly nine types.
         Type[] calendarRecurrenceTypes = [typeof(CalendarSystem), typeof(CalendarDate), typeof(RecurrenceFrequency), typeof(RecurrenceInvalidDatePolicy), typeof(CivilRecurrence), typeof(CivilRecurrenceOperations), typeof(BusinessWeekdays), typeof(BusinessDayCalendar), typeof(BusinessDayOperations)];
-        CollectionAssert.AreEquivalent(expected.Concat(calendarRecurrenceTypes).ToArray(), assembly.GetExportedTypes());
+        Type[] yearPolicyTypes = [typeof(CivilYearPolicyKind), typeof(CivilYearPolicyIdentity), typeof(CivilYearBoundary), typeof(CivilYearPolicy)];
+        CollectionAssert.AreEquivalent(expected.Concat(calendarRecurrenceTypes).Concat(yearPolicyTypes).ToArray(), assembly.GetExportedTypes());
         Assert.IsFalse(assembly.GetType("Dw.Tools.Math.Temporal.TemporalExactPolicy", throwOnError: true)!.IsVisible);
 
         // RS807 describes the historical C02 boundary, not the current whole assembly.
@@ -260,7 +261,7 @@ public sealed class M14IndependentTemporalApiTests
         Assert.AreEqual("Documented", substrate[0].GetProperty("exposure").GetString());
         Assert.IsFalse(substrate[0].GetProperty("agentCallable").GetBoolean());
         Assert.IsFalse(substrate[0].GetProperty("brokerReady").GetBoolean());
-        Console.WriteLine("MATH-RS881-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|currentTemporal=33|historicalLedgersUnchanged=true|PASS");
+        Console.WriteLine("MATH-RS891-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|yearPolicyDelta=4|currentTemporal=37|historicalLedgersUnchanged=true|PASS");
     }
 
 

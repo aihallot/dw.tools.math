@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.557 (RS890): [Academic/fiscal RED closure](docs/planning/decisions/m14-academic-fiscal-red-closure-rs890.md) closes bounded RED from 68 proposed references and nine compiled gap observations with retained primitive controls; only GREEN is ready, starting with explicit year-policy contracts. No admission or publication.
+Current roadmap revision 0.1.558 (RS891): [Civil year policy GREEN](docs/planning/decisions/m14-civil-year-policy-green-rs891.md) activates GREEN and stages four explicit year-policy types with typed tests and retained compiled controls. Local results pending; periods and teaching counts remain open. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 

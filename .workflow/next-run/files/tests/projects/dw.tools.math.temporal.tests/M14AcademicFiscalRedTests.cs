@@ -20,13 +20,17 @@ public sealed class M14AcademicFiscalRedTests
         Assert.IsTrue(exported.Contains(typeof(BusinessDayCalendar)));
         Assert.IsTrue(exported.Contains(typeof(BusinessDayOperations)));
         Assert.IsTrue(exported.Contains(typeof(GregorianCalendarOperations)));
-        string[] names = ["Dw.Tools.Math.Temporal.CivilYearPolicyKind", "Dw.Tools.Math.Temporal.CivilYearPolicyIdentity", "Dw.Tools.Math.Temporal.CivilYearBoundary", "Dw.Tools.Math.Temporal.CivilYearPolicy", "Dw.Tools.Math.Temporal.CivilYearPeriodKind", "Dw.Tools.Math.Temporal.CivilYearPeriod", "Dw.Tools.Math.Temporal.CivilYearPeriodPolicy", "Dw.Tools.Math.Temporal.TeachingWeekCountMode", "Dw.Tools.Math.Temporal.TeachingDayOperations"];
+        Assert.IsTrue(exported.Contains(typeof(CivilYearPolicyKind)));
+        Assert.IsTrue(exported.Contains(typeof(CivilYearPolicyIdentity)));
+        Assert.IsTrue(exported.Contains(typeof(CivilYearBoundary)));
+        Assert.IsTrue(exported.Contains(typeof(CivilYearPolicy)));
+        string[] names = ["Dw.Tools.Math.Temporal.CivilYearPeriodKind", "Dw.Tools.Math.Temporal.CivilYearPeriod", "Dw.Tools.Math.Temporal.CivilYearPeriodPolicy", "Dw.Tools.Math.Temporal.TeachingWeekCountMode", "Dw.Tools.Math.Temporal.TeachingDayOperations"];
         foreach (string name in names)
         {
             Assert.IsFalse(exported.Any(type => type.FullName == name), name);
-            Console.WriteLine("MATH-RS889-COMPILED-GAP|type=" + name + "|PASS");
+            Console.WriteLine("MATH-RS891-COMPILED-GAP|type=" + name + "|PASS");
         }
-        Console.WriteLine("MATH-RS889-COMPILED|proposedTypes=9|scope=temporalExportedTypes|PASS");
+        Console.WriteLine("MATH-RS891-COMPILED|yearTypes=4|remainingGaps=5|PASS");
     }
 
     [TestMethod]
