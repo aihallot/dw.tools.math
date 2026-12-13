@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.531",
+  "plan_version": "0.1.532",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -1008,7 +1008,7 @@
       "id": "M14-W02",
       "release": "M14",
       "title": "Calendar policies and consumer use",
-      "status": "planned",
+      "status": "ready",
       "paths": [
         "src/projects",
         "tests/projects",
@@ -14831,7 +14831,7 @@
       "title": "Calendar systems and recurrence",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M14-W01-C04"
       ],
@@ -14860,8 +14860,24 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "src/projects/dw.tools.math.temporal/CivilDate.cs",
+        "src/projects/dw.tools.math.temporal/CalendarPeriod.cs",
+        "src/projects/dw.tools.math.temporal/IsoWeekDate.cs",
+        "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14GregorianCalendarTests.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14IndependentTemporalReferenceTests.cs",
+        "docs/engineering/ObserveM14TemporalSourceInventory.cs",
+        "docs/planning/decisions/m14-temporal-architecture-decision-rs794.md",
+        "docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md",
+        ".aura/workflow/reports/RS864/attempt-001.json",
+        ".workflow/runs/RS864/preparation-proof.json",
+        "docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md"
+      ],
+      "commands": [
+        "dotnet test tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14IndependentTemporalReferenceTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -14869,14 +14885,14 @@
           "title": "Calendar systems and recurrence",
           "behavior": "Qualify Gregorian, Julian, ISO and other explicitly admitted calendars, recurrence expansion with finite budgets and business-day calculation from caller data.",
           "test_case": "Leap and end-of-month recurrence, exclusions, interval boundaries, unsupported calendar and unbounded recurrence refusal; no embedded administrative rules.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W02-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -14896,7 +14912,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RED ready only. Reuse the delivered Gregorian/ISO civil primitives and explicit month-end policy. Inspect tracked calendar, recurrence and business-day candidates, freeze independent literal and refusal witnesses, and establish actual bounded gaps before any GREEN implementation. The listed commands are existing retained baseline/plan checks; the new observation runner and exact oracle recipe must be authored and qualified in RED.",
+      "refinement": "M14-W01 is durably closed by RS864. Start with a read-only tracked-source inventory and the existing retained Gregorian/ISO tests. Distinguish proleptic Gregorian labels, ISO week dates and Julian calendar labels from uniform Julian Day coordinates and elapsed durations. Preserve CivilDate semantics; do not silently reinterpret labels or make a provider type public. Freeze independent leap-century, cross-calendar alignment, ISO week-year, range and unsupported-calendar witnesses. Refine recurrence semantics before implementation: explicit anchor and invalid-date policy, finite half-open query interval, exclusions, deterministic ordering, maximum candidate/iteration and output budgets, refusal of unbounded or non-progressing rules and no partial result on budget failure. Distinguish anchored month-end recurrence from iterative clamping. Business-day calculations consume explicit caller-provided weekdays and exclusion dates, not administrative calendars. Stage bounded RED source/test/evidence paths and actual validation commands in the next run; use existing locked audited retained tests and independent exact witnesses. Split subsequent GREEN and VERIFY by calendar conversion, recurrence and caller-data business-day scope; no new dependency, holiday authority, provider admission, publication or implicit ambient time policy. C02-C04 remain planned; M13 dependency of final Discovery gate remains intact."
     },
     {
       "id": "M14-W02-C02",

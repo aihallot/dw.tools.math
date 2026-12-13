@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.531 (RS864): [Temporal foundations and interop work package closure](docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md) reconciles the four durable M14-W01 phase closures and closes the work package. M14-W02 readiness remains separate; no registry or publication admission.
+Current roadmap revision 0.1.532 (RS865): [Bounded calendar and recurrence RED readiness](docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md) readies M14-W02 and its first RED scope after durable temporal foundations closure. Existing Gregorian/ISO contracts are retained; calendar conversion, finite recurrence and caller-data business-day contracts require independent RED qualification before implementation.
+
+Prior roadmap revision 0.1.531 (RS864): [Temporal foundations and interop work package closure](docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md) reconciles the four durable M14-W01 phase closures and closes the work package. M14-W02 readiness remains separate; no registry or publication admission.
 
 Prior roadmap revision 0.1.530 (RS863): [Bounded versioned zone VERIFY closure](docs/planning/decisions/m14-versioned-zone-verify-closure-rs863.md) closes C04 from 89 reconciled frozen identities, eight supplementary witnesses, eight Documented-only types, retained actual compiler and environment/package evidence and 352 passing regression executions. M14-W01 closure remains a separate gate; no registry or publication admission.
 
