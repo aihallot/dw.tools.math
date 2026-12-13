@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "baseline": "23546fa2dca8b34e2844029291e0680015e3ac8e",
+  "original": "docs/planning/evidence/m14-calendar-recurrence-oracles.json",
+  "originalCount": 38,
+  "supplementalCount": 10,
+  "scope": "Proposed finite calendar label and ISO inverse contract boundaries, not product execution.",
+  "rows": [
+    {
+      "id": "C14",
+      "family": "Calendar label contract limits",
+      "input": "Julian 0001-01-03",
+      "expected": "Gregorian 0001-01-01",
+      "basis": "JDN 1721426; common lower day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C15",
+      "family": "Calendar label contract limits",
+      "input": "Julian 0001-01-02",
+      "expected": "refuse conversion; outside CivilDate domain",
+      "basis": "JDN 1721425",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C16",
+      "family": "Calendar label contract limits",
+      "input": "Julian 9999-10-19",
+      "expected": "Gregorian 9999-12-31",
+      "basis": "JDN 5373484; common upper day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C17",
+      "family": "Calendar label contract limits",
+      "input": "Julian 9999-10-20",
+      "expected": "refuse conversion; outside CivilDate domain",
+      "basis": "JDN 5373485",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C18",
+      "family": "Calendar label contract limits",
+      "input": "ISO 0001-W01-1",
+      "expected": "Gregorian 0001-01-01",
+      "basis": "Proleptic Gregorian Monday, first Thursday",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C19",
+      "family": "Calendar label contract limits",
+      "input": "ISO 9999-W52-5",
+      "expected": "Gregorian 9999-12-31",
+      "basis": "Proleptic Gregorian Friday, ISO week 52",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C20",
+      "family": "Calendar label contract limits",
+      "input": "ISO 9999-W52-6",
+      "expected": "refuse inverse outside CivilDate domain",
+      "basis": "Next day is Gregorian year 10000",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C21",
+      "family": "Calendar label contract limits",
+      "input": "CalendarDate Gregorian 2024-01-01 and Julian 2023-12-19",
+      "expected": "distinct labels; same Gregorian CivilDate after explicit conversion",
+      "basis": "JDN 2460311; structural equality distinct from day equivalence",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C22",
+      "family": "Calendar label contract limits",
+      "input": "Calendar identity zero or undefined enum value",
+      "expected": "refuse at construction and conversion factory",
+      "basis": "No implicit calendar fallback",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C23",
+      "family": "Calendar label contract limits",
+      "input": "ISO 2024-W01 weekday 0 or 8",
+      "expected": "refuse invalid weekday",
+      "basis": "Monday=1 to Sunday=7",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
