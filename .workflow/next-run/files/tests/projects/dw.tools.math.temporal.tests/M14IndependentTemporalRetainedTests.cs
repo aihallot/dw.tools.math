@@ -469,6 +469,132 @@ public sealed class M14IndependentTemporalRetainedTests
         Console.WriteLine("MATH-RS899-SOURCE-PINS|entries=9|noAdmission=true|PASS");
     }
 
+    private static readonly Dictionary<string, string> AcademicFiscalPins = new(StringComparer.Ordinal)
+    {
+        ["docs/planning/evidence/m14-academic-fiscal-oracles.json"] = "1d3f5fef8e4e1c39194609eaa84fb34eabc02f48",
+        ["docs/planning/evidence/m14-academic-fiscal-year-contract-limits-rs886.json"] = "4afdb902dc5e78e213690b89b83b05c00ae4054c",
+        ["docs/planning/evidence/m14-academic-fiscal-period-contract-limits-rs887.json"] = "8ada1dc8dc09ea887ec3d7123bd1abc15d4c1f74",
+        ["docs/planning/evidence/m14-academic-teaching-count-contract-limits-rs888.json"] = "4788aedda130986a9b02e2d5d7a4717f87c7a7d3",
+        ["docs/discovery/qualification/m14-academic-fiscal-api-disposition-rs899.json"] = "c3f1fb0e973991dc218cb199d88b6f1f979dc211",
+        [".aura/workflow/reports/RS895/attempt-001.json"] = "83714a59512ac79d621889300b8a1771f344423f",
+        [".aura/workflow/reports/RS896/attempt-001.json"] = "797cc126e2c0fe10fd36bc87645283f62f2179ac",
+        [".aura/workflow/reports/RS897/attempt-001.json"] = "7dbc832826384cda8e6d9aee7dc84018e2ba74e1",
+        [".aura/workflow/reports/RS898/attempt-001.json"] = "566c4d48b635f06828ba85ff202e9f94b33aeb16",
+        [".aura/workflow/reports/RS899/attempt-001.json"] = "fbd867bec22bc2ccc1a6fecdcbefb8bd12d7995c",
+        [".workflow/runs/RS895/preparation-proof.json"] = "6b3b3af7f20039d032b17b16c2c238b3ecda44ad",
+        [".workflow/runs/RS896/preparation-proof.json"] = "1f7cc8696d8d9273d7b25abd77e668c28737f678",
+        [".workflow/runs/RS897/preparation-proof.json"] = "a3e92e39210f9e4f05df728690b7f76536db7a7f",
+        [".workflow/runs/RS898/preparation-proof.json"] = "ed0159c92573f77922e61adf45ca376e2e53647a",
+        [".workflow/runs/RS899/preparation-proof.json"] = "72f8ea2953a3025477dc5d846d71e770d1d3cd27",
+    };
+
+    [TestMethod]
+    public void AcademicFiscalFrozenReferencesAndIndependentReceiptsReconcileExactly()
+    {
+        var root = FindRepository();
+        foreach (var (path, sha) in AcademicFiscalPins)
+        {
+            Assert.AreEqual(sha, Git(root, "rev-parse", "d1e828e7491ea2dbb28998cc2c2ac81716ca3598:" + path).Trim(), path);
+            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+        }
+        Assert.AreEqual("", Git(root, ["diff", "--exit-code", "HEAD", "--", .. AcademicFiscalPins.Keys]).Trim());
+
+        var frozen = new List<string>();
+        foreach (var (path, count) in new (string, int)[]
+        {
+            ("docs/planning/evidence/m14-academic-fiscal-oracles.json", 34),
+            ("docs/planning/evidence/m14-academic-fiscal-year-contract-limits-rs886.json", 10),
+            ("docs/planning/evidence/m14-academic-fiscal-period-contract-limits-rs887.json", 12),
+            ("docs/planning/evidence/m14-academic-teaching-count-contract-limits-rs888.json", 12)
+        })
+        {
+            using var doc = Read(root, path);
+            var ids = doc.RootElement.GetProperty("rows").EnumerateArray().Select(e => Text(e, "id")).ToArray();
+            Assert.AreEqual(count, ids.Length, path);
+            frozen.AddRange(ids);
+        }
+        Assert.AreEqual(68, frozen.Count);
+        Assert.AreEqual(68, frozen.Distinct(StringComparer.Ordinal).Count());
+
+        string[] Receipt(int run, int count, int index, string id)
+        {
+            using var report = Read(root, $".aura/workflow/reports/RS{run}/attempt-001.json");
+            var lines = SuccessfulOutput(report.RootElement, $"RS{run}", count, index, id);
+            foreach (var validation in report.RootElement.GetProperty("validations").EnumerateArray())
+                Assert.AreEqual(0, validation.GetProperty("ExitCode").GetInt32(), Text(validation, "Id"));
+            using var proof = Read(root, $".workflow/runs/RS{run}/preparation-proof.json");
+            Assert.AreEqual($"RS{run}", Text(proof.RootElement, "runId"));
+            Assert.IsTrue(proof.RootElement.GetProperty("payloadCompiled").GetBoolean());
+            Assert.AreEqual(4, proof.RootElement.GetProperty("rehearsedValidationCount").GetInt32());
+            return lines;
+        }
+
+        static string[] Range(string prefix, int count) =>
+            Enumerable.Range(1, count).Select(i => $"{prefix}{i:D2}").ToArray();
+
+        static string[] CheckRows(string[] lines, int run, string category, string[] ids)
+        {
+            var prefix = $"MATH-RS{run}-{category}|id=";
+            var rows = lines.Where(x => x.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
+            CollectionAssert.AreEquivalent(ids.Select(id => prefix + id + "|PASS").ToArray(), rows);
+            return ids;
+        }
+
+        var year = Receipt(895, 1, 0, "math-rs895-independent-year-references");
+        var period = Receipt(896, 1, 0, "math-rs896-independent-period-references");
+        var teaching = Receipt(897, 1, 0, "math-rs897-independent-teaching-references");
+        string[] yearDirect = ["A01", "A02", "A03", "A06", "A07", "F01", "F02", "F03", "F04", "F08", "F10", .. Range("Y", 10)];
+        string[] periodDirect = ["A04", "A05", "A09", "A10", "A11", "A12", "F05", "F06", "F07", .. Range("P", 12)];
+        string[] teachingDirect = [.. Range("T", 12), .. Range("D", 12)];
+        var direct = CheckRows(year, 895, "REFERENCE", yearDirect)
+            .Concat(CheckRows(period, 896, "REFERENCE", periodDirect))
+            .Concat(CheckRows(teaching, 897, "REFERENCE", teachingDirect)).ToArray();
+        var boundary = CheckRows(year, 895, "BOUNDARY", ["A08", "F09"]);
+        Assert.IsFalse(period.Any(x => x.StartsWith("MATH-RS896-BOUNDARY|", StringComparison.Ordinal)));
+        Assert.IsFalse(teaching.Any(x => x.StartsWith("MATH-RS897-BOUNDARY|", StringComparison.Ordinal)));
+        Assert.AreEqual(66, direct.Distinct(StringComparer.Ordinal).Count());
+        Assert.AreEqual(2, boundary.Distinct(StringComparer.Ordinal).Count());
+        Assert.IsFalse(direct.Intersect(boundary, StringComparer.Ordinal).Any());
+        CollectionAssert.AreEquivalent(frozen.ToArray(), direct.Concat(boundary).ToArray());
+
+        foreach (var (lines, marker, count) in new (string[], string, int)[]
+        {
+            (year, "MATH-RS895-INDEPENDENT-SCAN|comparisons=131|PASS", 37),
+            (period, "MATH-RS896-INDEPENDENT-SCAN|comparisons=81|PASS", 41),
+            (teaching, "MATH-RS897-INDEPENDENT-SCAN|scenarios=1012|PASS", 45)
+        })
+        {
+            Assert.IsTrue(lines.Contains(marker, StringComparer.Ordinal), marker);
+            CheckCount(lines, count);
+        }
+
+        static void CheckCount(string[] lines, int count)
+        {
+            Assert.IsTrue(lines.Contains($"Total tests: {count}", StringComparer.Ordinal));
+            Assert.IsTrue(lines.Any(x => x.StartsWith("Passed:", StringComparison.Ordinal) &&
+                x["Passed:".Length..].Trim() == count.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
+        var preliminary = Receipt(898, 5, 0, "math-rs898-compiled-member-controls");
+        CheckCount(preliminary, 2);
+        Assert.IsTrue(preliminary.Contains("MATH-RS898-API|newTypes=9|nullableSearch=true|explicitBounds=true|PASS", StringComparer.Ordinal));
+        var profiles = new (string Id, int Count)[]
+        {
+            ("math-rs898-retained-temporal", 161),
+            ("math-rs898-retained-zones", 117),
+            ("math-rs898-retained-quantities", 25),
+            ("math-rs898-retained-scientific", 118)
+        };
+        for (int i = 0; i < profiles.Length; i++)
+            CheckCount(Receipt(898, 5, i + 1, profiles[i].Id), profiles[i].Count);
+        Assert.AreEqual(421, profiles.Sum(x => x.Count));
+        var api = Receipt(899, 1, 0, "math-rs899-independent-academic-fiscal-api-disposition");
+        CheckCount(api, 17);
+        Assert.IsTrue(api.Contains("MATH-RS899-DISPOSITION|newTypes=9|currentTemporal=42|documentedOnly=true|PASS", StringComparer.Ordinal));
+        Assert.IsTrue(api.Contains("MATH-RS899-SOURCE-PINS|entries=9|noAdmission=true|PASS", StringComparer.Ordinal));
+        Console.WriteLine("MATH-RS900-RECONCILIATION|frozen=68|direct=66|callerBoundary=2|year=23|period=21|teaching=24|retainedTests=421|apiTests=17|attestationOnly=true|PASS");
+    }
+
     private static string[] SuccessfulOutput(JsonElement report, string run, int count, int index, string validationId)
     {
         Assert.AreEqual(run, Text(report, "runId"));
