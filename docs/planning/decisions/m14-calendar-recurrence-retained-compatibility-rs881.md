@@ -1,0 +1,7 @@
+# M14 W02 C01 — Retained temporal compatibility (RS881)
+
+RS880 delivered at `8ce885e0fe19e7fa6b4b6d8642b88ab7d3f5ca61`, attempt 001, first-pass success, executor 0.1.82. Actual binary consumer evidence reports three positive controls, five separate compiler refusals, C13/R11 PASS and unchanged source/consumer locks. The 68 frozen references now have individual independent evidence; 40 focused regression tests passed.
+
+Replay the four existing RS862 bounded regression profiles, beginning with the temporal profile. Advance the exact current compiled roster to 33 (24 historical plus nine C01 types) and require the additional FromIsoWeekDate(int,int,int) member; all prior member checks remain. Keep both historical disposition ledgers at their original 14/24 scopes. Retain historical source-result blob assertions and exact current source checks for every historical type; the single changed source GregorianCalendarOperations is pinned to its delivered C01 blob 0a022d3b365a000b590def29c4471e0d11d7ad4b rather than the historical da40b17c731e09dbc358bbeeeaef51772e140349. Neither ledger nor old report is rewritten.
+
+These are scoped regression profiles (temporal, zones, quantities, scientific), not a whole-solution suite or renewed package qualification. Local execution establishes compatibility. Full C01 member accounting, Discovery disposition and final receipt reconciliation remain open. No product mutation, provider, registry or distribution admission. Roadmap 0.1.548.

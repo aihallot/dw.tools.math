@@ -150,7 +150,17 @@ public sealed class M14IndependentTemporalRetainedTests
             var path = Text(entry, "source");
             var sha = Text(entry, "sourceGitBlob");
             Assert.AreEqual(sha, Git(root, "rev-parse", Text(doc, "sourceResultCommit") + ":" + path).Trim(), path);
-            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+            // Preserve historical source pins; require the exact delivered additive C01 source.
+            if (path == "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs")
+            {
+                Assert.AreEqual("da40b17c731e09dbc358bbeeeaef51772e140349", sha, path);
+                Assert.AreEqual("0a022d3b365a000b590def29c4471e0d11d7ad4b", Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+                Assert.AreEqual("", Git(root, "diff", "--exit-code", "HEAD", "--", path).Trim());
+            }
+            else
+            {
+                Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+            }
         }
         Assert.AreEqual(0, doc.GetProperty("addedAgentCallable").GetArrayLength());
         Assert.AreEqual(0, doc.GetProperty("addedBrokerReady").GetArrayLength());
@@ -246,7 +256,17 @@ public sealed class M14IndependentTemporalRetainedTests
             var path = Text(entry, "source");
             var sha = Text(entry, "sourceGitBlob");
             Assert.AreEqual(sha, Git(root, "rev-parse", Text(doc, "sourceResultCommit") + ":" + path).Trim(), path);
-            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+            // Preserve historical source pins; require the exact delivered additive C01 source.
+            if (path == "src/projects/dw.tools.math.temporal/GregorianCalendarOperations.cs")
+            {
+                Assert.AreEqual("da40b17c731e09dbc358bbeeeaef51772e140349", sha, path);
+                Assert.AreEqual("0a022d3b365a000b590def29c4471e0d11d7ad4b", Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+                Assert.AreEqual("", Git(root, "diff", "--exit-code", "HEAD", "--", path).Trim());
+            }
+            else
+            {
+                Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+            }
         }
         var numeric = doc.GetProperty("substrateEntries").EnumerateArray().ToArray();
         Assert.AreEqual(1, numeric.Length);
