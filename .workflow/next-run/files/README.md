@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.555 (RS888): [Teaching count contract refinement](docs/planning/decisions/m14-academic-teaching-count-contract-refinement-rs888.md) records RS887 success and proposes explicit academic teaching eligibility, two named week count modes and aggregate finite candidate budgets with twelve supplemental references. RED remains active; local checks pending. No admission or publication.
+Current roadmap revision 0.1.556 (RS889): [Academic/fiscal compiled RED](docs/planning/decisions/m14-academic-fiscal-compiled-red-rs889.md) records RS888 success and stages nine exact compiled type gap observations with retained civil, business-day and week-label controls. RED remains active; local results pending. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
