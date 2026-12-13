@@ -1,4 +1,7 @@
+using System.Numerics;
 using System.Security.Cryptography;
+using dw.quantities;
+using Dw.Tools.Math.Temporal;
 using System.Text.Json;
 using NodaTime;
 using NodaTime.TimeZones;
@@ -87,14 +90,7 @@ public sealed class VersionedZoneSource
 
     public VersionedZoneId Canonicalize(VersionedZoneId zone)
     {
-        ArgumentNullException.ThrowIfNull(zone);
-        if (zone.Ruleset != Ruleset) throw new NotSupportedException("Zone ruleset differs from the opened source.");
-        if (!canonicalIds.TryGetValue(zone.ZoneId, out var canonical))
-            throw new KeyNotFoundException("Unrecognized ordinal zone identifier.");
-        // The private provider instance is the exact verified source, never the default or host provider.
-        if (source.ForId(canonical).Id != canonical)
-            throw new InvalidDataException("Canonical rule identifier differs from the verified alias map.");
-        return new VersionedZoneId(Ruleset, canonical);
+        return new VersionedZoneId(Ruleset, RequireCanonical(zone));
     }
 
     public WindowsZoneMappingResult MapWindows(WindowsZoneMappingIdentity mapping, string windowsId, string territory)
@@ -105,6 +101,92 @@ public sealed class VersionedZoneSource
         if (!windowsRows.TryGetValue((windowsId, territory), out var ids))
             throw new KeyNotFoundException("No exact Windows identifier and territory mapping.");
         return new WindowsZoneMappingResult(Ruleset, WindowsMapping, windowsId, territory, ids);
+    }
+
+    /// <summary>Project an exact instant using only this verified rule source; retain the requested zone identity.</summary>
+    public ZonedTemporalValue AtInstant(VersionedZoneId zone, TemporalInstant instant)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        ArgumentNullException.ThrowIfNull(instant);
+        var canonical = RequireCanonical(zone);
+        ZonedTemporalValue.RequireInstantProfile(instant);
+        var providerZone = source.ForId(canonical);
+        var native = ImportInstant(instant);
+        // Check the civil range in the existing exact core before provider local projection.
+        var offset = new FixedUtcOffset(providerZone.GetUtcOffset(native).Seconds);
+        var label = OffsetCivilDateTime.FromInstant(instant, offset);
+        var candidate = ConvertCandidate(zone, native.InZone(providerZone));
+        if (candidate.Instant != instant || candidate.OffsetLabel != label)
+            throw new InvalidDataException("Provider instant projection differs from the exact core.");
+        return candidate;
+    }
+
+    /// <summary>Return the complete ordered gap, unique mapping, or fold. No implicit resolution.</summary>
+    public ZoneLocalMapping MapLocal(VersionedZoneId zone, CivilDateTime localDateTime)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        ArgumentNullException.ThrowIfNull(localDateTime);
+        var canonical = RequireCanonical(zone);
+        ZonedTemporalValue.RequireLocalProfile(localDateTime);
+        var native = ImportLocal(localDateTime);
+        var mapping = source.ForId(canonical).MapLocal(native);
+        ZonedTemporalValue Candidate(ZonedDateTime value)
+        {
+            var candidate = ConvertCandidate(zone, value);
+            if (candidate.OffsetLabel.LocalDateTime != localDateTime)
+                throw new InvalidDataException("Provider mapping did not retain the requested civil label.");
+            return candidate;
+        }
+        // Both candidates must pass before any fold result can escape.
+        return mapping.Count switch
+        {
+            0 => new ZoneLocalMapping(zone, localDateTime, null, null),
+            1 => new ZoneLocalMapping(zone, localDateTime, Candidate(mapping.Single()), null),
+            2 => new ZoneLocalMapping(zone, localDateTime, Candidate(mapping.First()), Candidate(mapping.Last())),
+            _ => throw new InvalidDataException("Provider mapping cardinality differs from the bounded contract.")
+        };
+    }
+
+    private string RequireCanonical(VersionedZoneId zone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        if (zone.Ruleset != Ruleset) throw new NotSupportedException("Zone ruleset differs from the opened source.");
+        if (!canonicalIds.TryGetValue(zone.ZoneId, out var canonical))
+            throw new KeyNotFoundException("Unrecognized ordinal zone identifier.");
+        if (source.ForId(canonical).Id != canonical)
+            throw new InvalidDataException("Canonical rule identifier differs from the verified alias map.");
+        return canonical;
+    }
+
+    private static BigInteger ExactNanoseconds(ExactRational seconds)
+    {
+        var nanos = BigInteger.DivRem(seconds.Numerator * 1000000000, seconds.Denominator, out var remainder);
+        if (!remainder.IsZero) throw new ArithmeticException("Not exactly representable in nanoseconds.");
+        return nanos;
+    }
+
+    private static Instant ImportInstant(TemporalInstant instant)
+    {
+        var seconds = BigInteger.DivRem(ExactNanoseconds(instant.EpochSeconds), 1000000000, out var fraction);
+        if (fraction.Sign < 0) { seconds -= BigInteger.One; fraction += 1000000000; }
+        return Instant.FromUnixTimeSeconds(checked((long)seconds)).PlusNanoseconds(checked((long)fraction));
+    }
+
+    private static LocalDateTime ImportLocal(CivilDateTime label) =>
+        new LocalDate(label.Date.Year, label.Date.Month, label.Date.Day)
+            .At(LocalTime.FromNanosecondsSinceMidnight(checked((long)ExactNanoseconds(label.Time.SecondsOfDay))));
+
+    private static ZonedTemporalValue ConvertCandidate(VersionedZoneId zone, ZonedDateTime native)
+    {
+        var local = native.LocalDateTime;
+        var label = new CivilDateTime(new CivilDate(local.Year, local.Month, local.Day),
+            new CivilTime(new ExactRational(local.TimeOfDay.NanosecondOfDay, 1000000000)));
+        var candidate = new ZonedTemporalValue(zone, new OffsetCivilDateTime(label, new FixedUtcOffset(native.Offset.Seconds)));
+        var (seconds, nanos) = native.ToInstant().ToUnixTimeSecondsAndNanoseconds();
+        if (nanos is < 0 or >= 1000000000 ||
+            candidate.Instant.EpochSeconds != new ExactRational((BigInteger)seconds * 1000000000 + nanos, 1000000000))
+            throw new InvalidDataException("Provider candidate coordinate differs from the exact core.");
+        return candidate;
     }
 
     private static void RequireSupported(ZoneRulesetIdentity ruleset, WindowsZoneMappingIdentity mapping)
