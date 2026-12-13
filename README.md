@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.553 (RS886): [Academic/fiscal year contract refinement](docs/planning/decisions/m14-academic-fiscal-year-contract-refinement-rs886.md) records RS885 observation and proposes explicit versioned year identities, finite immutable civil boundaries and lookup with ten supplemental references. RED remains active; local checks pending. No admission or publication.
+Current roadmap revision 0.1.554 (RS887): [Academic/fiscal period contract refinement](docs/planning/decisions/m14-academic-fiscal-period-contract-refinement-rs887.md) records RS886 success and proposes explicit kind-specific bounded periods, sessions and transitions with twelve supplemental references. RED remains active; local checks pending. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
