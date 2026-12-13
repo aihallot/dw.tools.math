@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.523 (RS856): [Independent retained versioned zone package recovery](docs/planning/decisions/m14-versioned-zone-retained-package-verification-rs856.md) stages exact readback, missing-provider and changed-content refusal and recovery without rebuilding the four retained packages. Discovery and closure remain open.
+Current roadmap revision 0.1.524 (RS857): [Bounded zone disposition and reference reconciliation](docs/planning/decisions/m14-versioned-zone-disposition-and-evidence-rs857.md) stages the eight-type Documented-only roster and all 89 frozen reference attributions, with retained Discovery and package evidence. GREEN closure remains pending.
+
+Prior roadmap revision 0.1.523 (RS856): [Independent retained versioned zone package recovery](docs/planning/decisions/m14-versioned-zone-retained-package-verification-rs856.md) stages exact readback, missing-provider and changed-content refusal and recovery without rebuilding the four retained packages. Discovery and closure remain open.
 
 Prior roadmap revision 0.1.522 (RS855): [Isolated versioned zone diagnostic package consumer](docs/planning/decisions/m14-versioned-zone-diagnostic-package-consumer-rs855.md) stages three diagnostic Math archives and the exact retained provider, with independent package-only consumption and fresh audited locks. Recovery, Discovery and closure remain open.
 
