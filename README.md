@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.543 (RS876): [Bounded calendar recurrence GREEN closure](docs/planning/decisions/m14-calendar-recurrence-green-closure-rs876.md) closes GREEN from RS873–RS875 implementation evidence and readies independent VERIFY; all 68 frozen identities and Discovery obligations remain subject to independent qualification.
+Current roadmap revision 0.1.544 (RS877): [Independent calendar VERIFY](docs/planning/decisions/m14-calendar-independent-verify-rs877.md) stages independent integer-coordinate calendar and ISO checks, 22 reference identities and bounded every-year samples. Actual results and remaining qualification pending.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
