@@ -41,4 +41,18 @@ public static class GregorianCalendarOperations
         int weekday = ((int)value.DayOfWeek + 6) % 7 + 1;
         return new IsoWeekDate(ISOWeek.GetYear(value), ISOWeek.GetWeekOfYear(value), weekday);
     }
+
+    /// <summary>Convert a validated ISO week-date label to its exact Gregorian civil day.</summary>
+    public static CivilDate FromIsoWeekDate(int weekYear, int week, int weekday)
+    {
+        if (weekYear is < 1 or > 9999)
+            throw new ArgumentOutOfRangeException(nameof(weekYear));
+        if (week < 1 || week > ISOWeek.GetWeeksInYear(weekYear))
+            throw new ArgumentOutOfRangeException(nameof(week));
+        if (weekday is < 1 or > 7)
+            throw new ArgumentOutOfRangeException(nameof(weekday));
+
+        var value = ISOWeek.ToDateTime(weekYear, week, (DayOfWeek)(weekday % 7));
+        return new CivilDate(value.Year, value.Month, value.Day);
+    }
 }

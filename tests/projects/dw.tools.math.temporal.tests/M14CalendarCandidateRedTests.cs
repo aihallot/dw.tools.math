@@ -8,7 +8,7 @@ namespace Dw.Tools.Math.Temporal.Tests;
 public sealed class M14CalendarCandidateRedTests
 {
     [TestMethod]
-    public void ObserveCompiledTemporalCalendarGaps()
+    public void ObserveCompiledTemporalCalendarContracts()
     {
         Assembly assembly = typeof(CivilDate).Assembly;
         Assert.AreEqual("dw.tools.math.temporal", assembly.GetName().Name);
@@ -16,12 +16,14 @@ public sealed class M14CalendarCandidateRedTests
         Assert.IsTrue(exported.Contains(typeof(CivilDate)));
         Assert.IsTrue(exported.Contains(typeof(IsoWeekDate)));
         Assert.IsTrue(exported.Contains(typeof(GregorianCalendarOperations)));
-        Assert.IsNull(assembly.GetType("Dw.Tools.Math.Temporal.CalendarSystem"));
-        Assert.IsNull(assembly.GetType("Dw.Tools.Math.Temporal.CalendarDate"));
-        Assert.IsNull(typeof(GregorianCalendarOperations).GetMethod("FromIsoWeekDate",
-            BindingFlags.Public | BindingFlags.Static, null, [typeof(int), typeof(int), typeof(int)], null));
-        Console.WriteLine("MATH-RS868-COMPILED|assembly=" + assembly.GetName().Name +
-            "|exported=" + exported.Length + "|CalendarSystem=absent|CalendarDate=absent|FromIsoWeekDate(int,int,int)=absent|PASS");
+        Assert.IsTrue(exported.Contains(typeof(CalendarSystem)));
+        Assert.IsTrue(exported.Contains(typeof(CalendarDate)));
+        var inverse = typeof(GregorianCalendarOperations).GetMethod("FromIsoWeekDate",
+            BindingFlags.Public | BindingFlags.Static, null, [typeof(int), typeof(int), typeof(int)], null);
+        Assert.IsNotNull(inverse);
+        Assert.AreEqual(typeof(CivilDate), inverse.ReturnType);
+        Console.WriteLine("MATH-RS873-COMPILED|assembly=" + assembly.GetName().Name +
+            "|exported=" + exported.Length + "|CalendarSystem=present|CalendarDate=present|FromIsoWeekDate(int,int,int)=present|PASS");
     }
 
     [TestMethod]
@@ -82,6 +84,6 @@ public sealed class M14CalendarCandidateRedTests
         Assert.AreEqual(53, ISOWeek.GetWeeksInYear(2020));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => ISOWeek.ToDateTime(9999, 52, DayOfWeek.Saturday));
         // Week-count and numeric weekday validation remain explicit Math policy.
-        Console.WriteLine("MATH-RS868-ISO-CANDIDATE|C10=weekCountPASS|C20=rangeRefusalPASS|C23=productPolicyPending");
+        Console.WriteLine("MATH-RS868-ISO-CANDIDATE|C10=weekCountPASS|C20=rangeRefusalPASS|C23=notCandidatePolicy");
     }
 }
