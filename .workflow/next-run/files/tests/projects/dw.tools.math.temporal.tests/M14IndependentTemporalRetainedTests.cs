@@ -436,6 +436,39 @@ public sealed class M14IndependentTemporalRetainedTests
         Console.WriteLine("MATH-RS883-RECONCILIATION|frozen=68|runtime=66|compiler=2|calendar=23|recurrence=25|business=20|retainedTests=382|apiTests=13|attestationOnly=true|PASS");
     }
 
+    [TestMethod]
+    public void AcademicFiscalDeltaPinsSourcesAndPreservesHistoricalAdmission()
+    {
+        var root = FindRepository();
+        using var disposition = Read(root, "docs/discovery/qualification/m14-academic-fiscal-api-disposition-rs899.json");
+        var doc = disposition.RootElement;
+        Assert.AreEqual("7da1798d8f1ec26fbf715a7a3fd7d67a59daa80e", Text(doc, "sourceResultCommit"));
+        Assert.AreEqual("docs/discovery/qualification/m14-calendar-recurrence-api-disposition-rs882.json", Text(doc, "retainedAuthority"));
+        var entries = doc.GetProperty("entries").EnumerateArray().ToArray();
+        Assert.HasCount(9, entries);
+        Assert.AreEqual(9, entries.Select(e => Text(e, "type")).Distinct(StringComparer.Ordinal).Count());
+        foreach (var entry in entries)
+        {
+            var path = Text(entry, "source");
+            var sha = Text(entry, "sourceGitBlob");
+            Assert.AreEqual("src/projects/dw.tools.math.temporal/" + Text(entry, "type").Split('.').Last() + ".cs", path);
+            Assert.AreEqual(sha, Git(root, "rev-parse", "7da1798d8f1ec26fbf715a7a3fd7d67a59daa80e:" + path).Trim(), path);
+            Assert.AreEqual(sha, Git(root, "rev-parse", "HEAD:" + path).Trim(), path);
+            Assert.AreEqual("", Git(root, "diff", "--exit-code", "HEAD", "--", path).Trim());
+            Assert.AreEqual("Documented", Text(entry, "exposure"));
+            Assert.IsFalse(entry.GetProperty("agentCallable").GetBoolean());
+            Assert.IsFalse(entry.GetProperty("brokerReady").GetBoolean());
+        }
+        Assert.AreEqual(0, doc.GetProperty("addedAgentCallable").GetArrayLength());
+        Assert.AreEqual(0, doc.GetProperty("addedBrokerReady").GetArrayLength());
+        Assert.IsFalse(doc.GetProperty("publication").GetBoolean());
+        using var manifest = Read(root, ManifestPath);
+        using var bindings = Read(root, BindingsPath);
+        Assert.AreEqual(0, manifest.RootElement.GetProperty("brokerCandidateIds").GetArrayLength());
+        Assert.AreEqual(0, bindings.RootElement.GetProperty("brokerReadyCount").GetInt32());
+        Console.WriteLine("MATH-RS899-SOURCE-PINS|entries=9|noAdmission=true|PASS");
+    }
+
     private static string[] SuccessfulOutput(JsonElement report, string run, int count, int index, string validationId)
     {
         Assert.AreEqual(run, Text(report, "runId"));
