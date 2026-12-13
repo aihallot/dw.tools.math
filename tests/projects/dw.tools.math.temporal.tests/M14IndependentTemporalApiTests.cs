@@ -324,6 +324,53 @@ public sealed class M14IndependentTemporalApiTests
         Console.WriteLine("MATH-RS882-DISPOSITION|newTypes=9|addedMember=1|documentedOnly=true|PASS");
     }
 
+    [TestMethod]
+    public void CompiledAcademicFiscalAndTeachingMembersMatchLiteralSignatures()
+    {
+        var date = typeof(CivilDate);
+        var yearKind = typeof(CivilYearPolicyKind);
+        var identity = typeof(CivilYearPolicyIdentity);
+        var year = typeof(CivilYearBoundary);
+        var years = typeof(CivilYearPolicy);
+        var periodKind = typeof(CivilYearPeriodKind);
+        var period = typeof(CivilYearPeriod);
+        var periods = typeof(CivilYearPeriodPolicy);
+        var weekMode = typeof(TeachingWeekCountMode);
+        var calendar = typeof(BusinessDayCalendar);
+        var yearList = typeof(IReadOnlyList<CivilYearBoundary>);
+        var periodList = typeof(IReadOnlyList<CivilYearPeriod>);
+        EnumShape(yearKind, 1, "Academic", "Fiscal");
+        EnumShape(periodKind, 1, "Teaching", "Session", "Transition", "Fiscal");
+        EnumShape(weekMode, 1, "DistinctMondayWeeks", "CompleteFiveTeachingDayBlocks");
+        foreach (var type in new[] { yearKind, periodKind, weekMode })
+            Assert.IsNull(type.GetCustomAttribute<FlagsAttribute>());
+        Shape(identity, [yearKind, typeof(string), typeof(string)],
+            [("Kind", yearKind), ("PolicyId", typeof(string)), ("Version", typeof(string))], [], true, []);
+        Shape(year, [typeof(string), date, date],
+            [("Label", typeof(string)), ("StartInclusive", date), ("EndExclusive", date), ("DayCount", typeof(int))], [], true, []);
+        Shape(years, [identity, yearList, typeof(int)], [("Identity", identity), ("Years", yearList)],
+            [Method("FindYear", year, false, date)], false, [], sealedResult: true);
+        Shape(period, [typeof(string), typeof(string), periodKind, date, date],
+            [("YearLabel", typeof(string)), ("Label", typeof(string)), ("Kind", periodKind),
+             ("StartInclusive", date), ("EndExclusive", date), ("DayCount", typeof(int))], [], true, []);
+        Shape(periods, [years, periodList, typeof(int)], [("Years", years), ("Periods", periodList)],
+            [Method("FindPeriod", period, false, date, periodKind)], false, [], sealedResult: true);
+        Shape(typeof(TeachingDayOperations), null, [],
+            [Method("CountDays", typeof(int), true, periods, calendar, date, date, typeof(int)),
+             Method("CountWeeks", typeof(int), true, periods, calendar, date, date, weekMode, typeof(int))], false, []);
+        var nullability = new NullabilityInfoContext();
+        Assert.AreEqual(NullabilityState.Nullable, nullability.Create(years.GetMethod("FindYear", [date])!.ReturnParameter).ReadState);
+        Assert.AreEqual(NullabilityState.Nullable, nullability.Create(periods.GetMethod("FindPeriod", [date, periodKind])!.ReturnParameter).ReadState);
+        foreach (var type in new[] { years, periods })
+        {
+            var list = type.GetProperty(type == years ? "Years" : "Periods")!;
+            var info = nullability.Create(list);
+            Assert.AreEqual(NullabilityState.NotNull, info.ReadState);
+            Assert.AreEqual(NullabilityState.NotNull, info.GenericTypeArguments.Single().ReadState);
+        }
+        Console.WriteLine("MATH-RS898-API|newTypes=9|nullableSearch=true|explicitBounds=true|PASS");
+    }
+
     private static void CheckLedger(JsonElement root, Type[] expected)
     {
         var entries = root.GetProperty("entries").EnumerateArray().ToArray();
