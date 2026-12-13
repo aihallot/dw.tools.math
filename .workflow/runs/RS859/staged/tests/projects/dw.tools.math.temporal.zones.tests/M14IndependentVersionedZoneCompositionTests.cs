@@ -32,11 +32,11 @@ public sealed class M14IndependentVersionedZoneCompositionTests
         var zone = new VersionedZoneId(Rules, zoneName);
         var instant = Point(epoch, nanos);
         var label = Label(year, month, day, localSeconds, nanos);
-        var actual = VersionedZoneSource.Open(Rules, Mapping).AtInstant(zone, instant);
-        Assert.AreEqual(zone, actual.Zone, id);
-        Assert.AreEqual(instant, actual.Instant, id);
-        Assert.AreEqual(label, actual.OffsetLabel.LocalDateTime, id);
-        Assert.AreEqual(offset, actual.OffsetLabel.Offset.Seconds, id);
+        var forwardProjection = VersionedZoneSource.Open(Rules, Mapping).AtInstant(zone, instant);
+        Assert.AreEqual(zone, forwardProjection.Zone, id);
+        Assert.AreEqual(instant, forwardProjection.Instant, id);
+        Assert.AreEqual(label, forwardProjection.OffsetLabel.LocalDateTime, id);
+        Assert.AreEqual(offset, forwardProjection.OffsetLabel.Offset.Seconds, id);
         var inverseSource = VersionedZoneSource.Open(Rules, Mapping);
         var inverse = inverseSource.MapLocal(zone, label);
         Assert.AreEqual(zone, inverse.Zone, id);
@@ -45,14 +45,14 @@ public sealed class M14IndependentVersionedZoneCompositionTests
         {
             Assert.AreEqual(1, inverse.Count, id);
             Assert.IsNull(inverse.Second, id);
-            Assert.AreEqual(actual, inverse.Resolve(ZoneLocalResolutionPolicy.Strict), id);
+            Assert.AreEqual(expected: forwardProjection, actual: inverse.Resolve(ZoneLocalResolutionPolicy.Strict), message: id);
             return;
         }
         Assert.AreEqual(2, inverse.Count, id);
         Assert.ThrowsExactly<InvalidOperationException>(() => inverse.Resolve(ZoneLocalResolutionPolicy.Strict), id);
         var selected = inverse.Resolve(foldPosition == 1 ? ZoneLocalResolutionPolicy.Earlier : ZoneLocalResolutionPolicy.Later);
         var other = inverse.Resolve(foldPosition == 1 ? ZoneLocalResolutionPolicy.Later : ZoneLocalResolutionPolicy.Earlier);
-        Assert.AreEqual(actual, selected, id);
+        Assert.AreEqual(expected: forwardProjection, actual: selected, message: id);
         Assert.AreEqual(Point(otherEpoch, nanos), other.Instant, id);
         Assert.AreEqual(otherOffset, other.OffsetLabel.Offset.Seconds, id);
         Assert.AreEqual(label, other.OffsetLabel.LocalDateTime, id);
