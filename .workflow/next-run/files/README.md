@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.515 (RS848): [Verified versioned zone source and Windows mapping](docs/planning/decisions/m14-verified-zone-source-and-windows-mapping-rs848.md) stages explicit exact source opening, alias canonicalization and raw territorial mapping, with pinned candidate package and audited locks. Exact instant/local bridge and independent qualification remain open.
+Current roadmap revision 0.1.516 (RS849): [Exact versioned zone instant and local mapping bridge](docs/planning/decisions/m14-exact-versioned-zone-bridge-rs849.md) stages exact nanosecond projection, complete local mappings, explicit resolution and bounded profile refusals against the verified source. Independent qualification remains open.
+
+Prior roadmap revision 0.1.515 (RS848): [Verified versioned zone source and Windows mapping](docs/planning/decisions/m14-verified-zone-source-and-windows-mapping-rs848.md) stages explicit exact source opening, alias canonicalization and raw territorial mapping, with pinned candidate package and audited locks. Exact instant/local bridge and independent qualification remain open.
 
 Prior roadmap revision 0.1.514 (RS847): [Actual compiled provider-neutral zone value contracts](docs/planning/decisions/m14-versioned-zone-value-compiler-contracts-rs847.md) stages three locked real binary references, 13 positive controls and 19 compiler refusals. Source/bridge and independent qualification remain open.
 
