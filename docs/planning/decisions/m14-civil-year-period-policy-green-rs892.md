@@ -1,0 +1,7 @@
+# M14 W02 C02 — Explicit civil year period policy GREEN (RS892)
+
+RS891 delivered at `1c89159453a4c4e78006f2a94c96c568026cc326`, attempt 001, first-pass success, executor 0.1.82. Twenty-one focused tests passed, with four positive year types, five remaining gaps and exact 37-type temporal roster. All RED evidence and historical ledgers remain immutable.
+
+Stage three additive types implementing RS887 in the existing temporal project. Reuse CivilYearPolicy.FindYear and CivilDate coordinates. Snapshot periods in year-start/kind/start order; group by ordinal year label and explicit kind; reject incompatible kinds, duplicate composite identities, containment violations and same-kind overlaps. Teaching and transition are disjoint by an ordered two-pointer check; sessions remain independent. Binary lookup within each validated group returns null on gaps. No implied fiscal quarters, institution or new provider.
+
+Six typed tests exercise classified academic lookup, fiscal boundaries, composite identity/snapshot ordering, overlap/containment, kind and budget refusals, and civil value validation. Replace only the three period absence assertions with positive compiled observations; preserve two teaching gaps. Advance the retained exact temporal roster to 40 without rewriting historical ledgers. Execute focused period/year/RED/C01 controls and the retained roster/ledger test locally, locked and audited. Teaching counts and independent VERIFY remain open. No new dependency or admission. Roadmap 0.1.559.
