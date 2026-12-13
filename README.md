@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.525 (RS858): [Bounded versioned zone GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-versioned-zone-green-closure-and-verification-readiness-rs858.md) reconciles 89 frozen reference identities, 103 focused tests, eight Documented-only public types and retained compiler, platform and package recovery evidence. GREEN closes and independent VERIFY is ready. No registry or publication admission.
+Current roadmap revision 0.1.526 (RS859): [Independent versioned zone runtime verification](docs/planning/decisions/m14-independent-versioned-zone-runtime-verification-rs859.md) activates VERIFY, replays 85 frozen executable reference tests and adds eight literal-derived exact nanosecond composition and gap witnesses. Environmental, compiled API, package and Discovery verification remain open.
+
+Prior roadmap revision 0.1.525 (RS858): [Bounded versioned zone GREEN closure and independent VERIFY readiness](docs/planning/decisions/m14-versioned-zone-green-closure-and-verification-readiness-rs858.md) reconciles 89 frozen reference identities, 103 focused tests, eight Documented-only public types and retained compiler, platform and package recovery evidence. GREEN closes and independent VERIFY is ready. No registry or publication admission.
 
 Prior roadmap revision 0.1.524 (RS857): [Bounded zone disposition and reference reconciliation](docs/planning/decisions/m14-versioned-zone-disposition-and-evidence-rs857.md) stages the eight-type Documented-only roster and all 89 frozen reference attributions, with retained Discovery and package evidence. GREEN closure remains pending.
 
