@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.532 (RS865): [Bounded calendar and recurrence RED readiness](docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md) readies M14-W02 and its first RED scope after durable temporal foundations closure. Existing Gregorian/ISO contracts are retained; calendar conversion, finite recurrence and caller-data business-day contracts require independent RED qualification before implementation.
+Current roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
+
+Prior roadmap revision 0.1.532 (RS865): [Bounded calendar and recurrence RED readiness](docs/planning/decisions/m14-calendar-recurrence-red-readiness-rs865.md) readies M14-W02 and its first RED scope after durable temporal foundations closure. Existing Gregorian/ISO contracts are retained; calendar conversion, finite recurrence and caller-data business-day contracts require independent RED qualification before implementation.
 
 Prior roadmap revision 0.1.531 (RS864): [Temporal foundations and interop work package closure](docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md) reconciles the four durable M14-W01 phase closures and closes the work package. M14-W02 readiness remains separate; no registry or publication admission.
 

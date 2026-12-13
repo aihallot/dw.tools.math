@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d15ab9ad9c9879fe826b52da3856345870fba040",
+  "scope": "Proposed independent literal and policy references; not product execution. Calendar range, recurrence policy roster and exact API remain subject to RED refinement.",
+  "rows": [
+    {
+      "id": "C01",
+      "family": "Calendar labels and alignment",
+      "input": "Gregorian 1900-02-29",
+      "expected": "refuse invalid date",
+      "basis": "Gregorian century rule: divisible by 100 but not 400",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C02",
+      "family": "Calendar labels and alignment",
+      "input": "Gregorian 2000-02-29",
+      "expected": "valid",
+      "basis": "Gregorian century rule: divisible by 400",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C03",
+      "family": "Calendar labels and alignment",
+      "input": "Julian 1900-02-29",
+      "expected": "valid; Gregorian 1900-03-13",
+      "basis": "Julian leap rule and independent integer day-number alignment",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C04",
+      "family": "Calendar labels and alignment",
+      "input": "Julian 1582-10-04",
+      "expected": "Gregorian 1582-10-14 (proleptic)",
+      "basis": "Integer Julian/Gregorian day-number alignment, no historical cutover",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C05",
+      "family": "Calendar labels and alignment",
+      "input": "Gregorian 1582-10-15",
+      "expected": "Julian 1582-10-05",
+      "basis": "Integer day-number alignment, inverse of explicit calendar mapping",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C06",
+      "family": "Calendar labels and alignment",
+      "input": "Julian 2000-02-29",
+      "expected": "Gregorian 2000-03-13",
+      "basis": "Julian/Gregorian day-number alignment",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C07",
+      "family": "Calendar labels and alignment",
+      "input": "Julian 2100-02-29",
+      "expected": "Gregorian 2100-03-14",
+      "basis": "Julian century leap and alignment",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C08",
+      "family": "Calendar labels and alignment",
+      "input": "Gregorian 2024-01-01",
+      "expected": "ISO 2024-W01-1",
+      "basis": "ISO Monday and first-Thursday rule",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C09",
+      "family": "Calendar labels and alignment",
+      "input": "Gregorian 2021-01-01",
+      "expected": "ISO 2020-W53-5",
+      "basis": "ISO week-year boundary",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C10",
+      "family": "Calendar labels and alignment",
+      "input": "ISO 2021-W53-1",
+      "expected": "refuse nonexistent week 53",
+      "basis": "ISO 2021 has 52 weeks",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C11",
+      "family": "Calendar labels and alignment",
+      "input": "unknown calendar identity",
+      "expected": "refuse; no Gregorian fallback",
+      "basis": "Explicit authority policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C12",
+      "family": "Calendar labels and alignment",
+      "input": "calendar conversion outside admitted finite range",
+      "expected": "refuse; no clamping",
+      "basis": "Finite range policy; exact range to refine in RED",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C13",
+      "family": "Calendar labels and alignment",
+      "input": "Julian civil date label passed as uniform Julian Day number",
+      "expected": "refuse or distinct typed contract",
+      "basis": "Calendar label and representation separation",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R01",
+      "family": "Anchored recurrence",
+      "input": "monthly anchor Gregorian 2024-01-31; clamp; [2024-01-01,2024-05-01)",
+      "expected": "2024-01-31,2024-02-29,2024-03-31,2024-04-30",
+      "basis": "Independent anchor-relative month lengths; no iterative drift",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R02",
+      "family": "Anchored recurrence",
+      "input": "monthly anchor Gregorian 2023-01-31; clamp; [2023-01-01,2023-04-01)",
+      "expected": "2023-01-31,2023-02-28,2023-03-31",
+      "basis": "Non-leap month lengths, anchor-relative",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R03",
+      "family": "Anchored recurrence",
+      "input": "annual anchor Gregorian 2024-02-29; clamp; through 2028 inclusive",
+      "expected": "2024-02-29,2025-02-28,2026-02-28,2027-02-28,2028-02-29",
+      "basis": "Leap cycle, anchored year displacement",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R04",
+      "family": "Anchored recurrence",
+      "input": "monthly anchor 2024-01-31; reject invalid date; interval includes February",
+      "expected": "refuse entire expansion",
+      "basis": "Proposed explicit invalid-date rejection, no partial result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R05",
+      "family": "Anchored recurrence",
+      "input": "monthly anchor 2024-01-31; skip invalid date; [2024-01-01,2024-05-01)",
+      "expected": "2024-01-31,2024-03-31",
+      "basis": "Proposed explicit skip policy; no clamping",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R06",
+      "family": "Anchored recurrence",
+      "input": "weekly anchor 2024-01-01; [2024-01-08,2024-01-22)",
+      "expected": "2024-01-08,2024-01-15",
+      "basis": "Seven-day arithmetic and half-open boundaries",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R07",
+      "family": "Anchored recurrence",
+      "input": "daily anchor 2024-01-01; [2024-01-01,2024-01-04); exclude 2024-01-02",
+      "expected": "2024-01-01,2024-01-03",
+      "basis": "Set exclusion and ascending order",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R08",
+      "family": "Anchored recurrence",
+      "input": "daily anchor 2024-01-01; empty query [2024-01-02,2024-01-02)",
+      "expected": "empty",
+      "basis": "Half-open interval identity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R09",
+      "family": "Anchored recurrence",
+      "input": "daily anchor 2024-01-01; query end precedes start",
+      "expected": "refuse",
+      "basis": "Reversed interval policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R10",
+      "family": "Anchored recurrence",
+      "input": "zero or negative recurrence step",
+      "expected": "refuse",
+      "basis": "Explicit positive progress policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R11",
+      "family": "Anchored recurrence",
+      "input": "no finite expansion bound",
+      "expected": "refuse",
+      "basis": "Finite expansion policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R12",
+      "family": "Anchored recurrence",
+      "input": "daily rule produces 3 dates with output budget 2",
+      "expected": "refuse; no partial result",
+      "basis": "Explicit output budget",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R13",
+      "family": "Anchored recurrence",
+      "input": "three candidates all excluded, candidate budget 2",
+      "expected": "refuse even though output empty",
+      "basis": "Candidate budget distinct from output budget",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R14",
+      "family": "Anchored recurrence",
+      "input": "duplicate exclusion dates",
+      "expected": "same set of results as unique exclusions",
+      "basis": "Proposed set semantics",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R15",
+      "family": "Anchored recurrence",
+      "input": "query with no eligible occurrence after anchor",
+      "expected": "empty",
+      "basis": "Anchor and half-open query semantics",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B01",
+      "family": "Caller-data business days",
+      "input": "[2024-01-01,2024-01-08); Monday-Friday allowed; no exclusions",
+      "expected": "5",
+      "basis": "Independent weekday enumeration",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B02",
+      "family": "Caller-data business days",
+      "input": "same interval; exclude 2024-01-03",
+      "expected": "4",
+      "basis": "Caller exclusion on allowed weekday",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B03",
+      "family": "Caller-data business days",
+      "input": "same interval; exclude Saturday 2024-01-06",
+      "expected": "5",
+      "basis": "Exclusion of already disallowed weekday",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B04",
+      "family": "Caller-data business days",
+      "input": "same interval; Saturday/Sunday allowed only",
+      "expected": "2",
+      "basis": "Caller-specified nonstandard week",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B05",
+      "family": "Caller-data business days",
+      "input": "same interval; Monday-Friday allowed; exclude Jan 1 twice",
+      "expected": "4",
+      "basis": "Proposed exclusion set semantics",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B06",
+      "family": "Caller-data business days",
+      "input": "empty interval; Monday-Friday allowed",
+      "expected": "0",
+      "basis": "Half-open interval identity",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B07",
+      "family": "Caller-data business days",
+      "input": "reversed interval",
+      "expected": "refuse",
+      "basis": "Explicit interval order",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B08",
+      "family": "Caller-data business days",
+      "input": "all weekdays disallowed; seek next business day",
+      "expected": "refuse or bounded no-result; never loop",
+      "basis": "No-progress and finite search policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B09",
+      "family": "Caller-data business days",
+      "input": "no caller holiday data; 2024-01-01 Monday allowed",
+      "expected": "eligible; no implicit public holiday",
+      "basis": "No embedded administrative rules",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "B10",
+      "family": "Caller-data business days",
+      "input": "candidate budget exceeded in business-day search",
+      "expected": "refuse; no partial result",
+      "basis": "Finite candidate budget",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}
