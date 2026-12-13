@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.549 (RS882): [Compiled calendar recurrence API and Discovery disposition](docs/planning/decisions/m14-calendar-recurrence-api-disposition-rs882.md) stages nine new public type rosters and one additive member after all 382 retained tests passed. Final reference reconciliation pending.
+Current roadmap revision 0.1.550 (RS883): [Independent calendar recurrence VERIFY reconciliation](docs/planning/decisions/m14-calendar-recurrence-independent-reconciliation-rs883.md) stages exact receipt reconciliation for all 68 reference identities, historical regression and compiled API/Discovery evidence. Closure pending local verification.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
