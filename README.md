@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.563 (RS896): [Independent period-policy VERIFY](docs/planning/decisions/m14-academic-fiscal-period-independent-verify-rs896.md) records RS895 success and stages 21 direct period witnesses and a finite independent kind-specific scan. Local checks pending; teaching and API/Discovery qualification open. No admission or publication.
+Current roadmap revision 0.1.564 (RS897): [Independent teaching-count VERIFY](docs/planning/decisions/m14-academic-teaching-independent-verify-rs897.md) records RS896 success and stages the final 24 teaching witnesses with an independent finite count scan. Local checks pending; retained compatibility and API/Discovery qualification open. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
