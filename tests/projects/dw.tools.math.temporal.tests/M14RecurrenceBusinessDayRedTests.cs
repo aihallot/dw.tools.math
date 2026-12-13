@@ -6,7 +6,7 @@ namespace Dw.Tools.Math.Temporal.Tests;
 public sealed class M14RecurrenceBusinessDayRedTests
 {
     [TestMethod]
-    public void ObserveCompiledRecurrenceContractsAndBusinessDayTypeGaps()
+    public void ObserveCompiledRecurrenceAndBusinessDayContracts()
     {
         var assembly = typeof(CivilDate).Assembly;
         Assert.AreEqual("dw.tools.math.temporal", assembly.GetName().Name);
@@ -18,13 +18,10 @@ public sealed class M14RecurrenceBusinessDayRedTests
         Assert.IsTrue(exported.Contains(typeof(RecurrenceInvalidDatePolicy)));
         Assert.IsTrue(exported.Contains(typeof(CivilRecurrence)));
         Assert.IsTrue(exported.Contains(typeof(CivilRecurrenceOperations)));
-        string[] names = ["BusinessWeekdays",
-            "BusinessDayCalendar", "BusinessDayOperations"];
-        foreach (string name in names)
-        {
-            Assert.IsNull(assembly.GetType("Dw.Tools.Math.Temporal." + name), name);
-            Console.WriteLine("MATH-RS874-BUSINESS-GAP|type=" + name + "|absent=PASS");
-        }
+        Assert.IsTrue(exported.Contains(typeof(BusinessWeekdays)));
+        Assert.IsTrue(exported.Contains(typeof(BusinessDayCalendar)));
+        Assert.IsTrue(exported.Contains(typeof(BusinessDayOperations)));
+        Console.WriteLine("MATH-RS875-COMPILED|recurrenceAndBusinessDayTypes=present|PASS");
     }
 
     [TestMethod]

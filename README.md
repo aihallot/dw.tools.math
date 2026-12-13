@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.541 (RS874): [Bounded anchored civil recurrence GREEN](docs/planning/decisions/m14-anchored-recurrence-green-rs874.md) stages finite Gregorian recurrence with exact budget and invalid-date policies. Business-day implementation and independent VERIFY remain open.
+Current roadmap revision 0.1.542 (RS875): [Bounded caller-data business-day GREEN](docs/planning/decisions/m14-business-day-green-rs875.md) stages explicit weekday/exclusion membership and finite count/search with exact budgets. GREEN closure and independent VERIFY remain open.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
