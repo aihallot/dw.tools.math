@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.538 (RS871): [Compiled recurrence and business-day RED observation](docs/planning/decisions/m14-recurrence-business-day-compiled-red-rs871.md) stages exact compiled type-gap and retained anchor-relative/civil-day arithmetic controls. Actual observations remain pending local execution.
+Current roadmap revision 0.1.539 (RS872): [Bounded calendar recurrence RED closure](docs/planning/decisions/m14-calendar-recurrence-red-closure-rs872.md) closes RED from 68 proposed reference identities and actual compiled gap/candidate controls; GREEN ready for explicit calendar labels and inverse ISO first. No product implementation claimed.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
