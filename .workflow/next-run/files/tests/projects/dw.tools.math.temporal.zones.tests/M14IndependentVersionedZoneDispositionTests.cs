@@ -141,17 +141,75 @@ public sealed class M14IndependentVersionedZoneDispositionTests
         Console.WriteLine("MATH-RS857-EVIDENCE|references=89|partitions=33,35,17,4|packageReadbacks=4|replays=2|attestationOnly=true|PASS");
     }
 
-    private static string[] SuccessfulOutput(string root, string run, string id, int index)
+    [TestMethod]
+    public void FreshVerifyReceiptsReconcileFrozenIdentitiesAndRetainedBoundaries()
     {
-        using var report = Read(root, ".aura/workflow/reports/" + run + "/attempt-001.json");
+        var root = FindRepository();
+        using var ledger = Read(root, Coverage);
+        var frozen = ledger.RootElement.GetProperty("rows").EnumerateArray().Select(e => Text(e, "id")).ToArray();
+        Assert.AreEqual(89, frozen.Length);
+        Assert.AreEqual(89, frozen.Distinct(StringComparer.Ordinal).Count());
+        var runtime = SuccessfulOutput(root, "RS859", "math-rs859-independent-zone-runtime-and-composition", 0, 2);
+        var observed = runtime.Select(l => Regex.Match(l, "^Passed .+ \\(\"([A-Z][0-9]{2}(?:-ns)?)\""))
+            .Where(m => m.Success).Select(m => m.Groups[1].Value).ToArray();
+        var expectedRuntime = frozen.Where(id => !id.StartsWith("E", StringComparison.Ordinal)).ToArray();
+        string[] extra = ["B11-ns", "B12-ns", "B13-ns", "B14-ns", "H01-ns", "H02-ns", "B02-ns", "H06-ns"];
+        Assert.AreEqual(85, expectedRuntime.Length);
+        CollectionAssert.AreEquivalent(expectedRuntime.Concat(extra).ToArray(), observed);
+        Assert.IsTrue(runtime.Contains("Total tests: 93", StringComparer.Ordinal));
+
+        var metadata = SuccessfulOutput(root, "RS860", "math-rs860-independent-zone-metadata-and-discovery", 0);
+        Assert.IsTrue(metadata.Contains("Total tests: 7", StringComparer.Ordinal));
+        Assert.IsTrue(metadata.Contains("MATH-RS857-DISCOVERY|documented=8|agentCallable=4|brokerReady=0|noAdmission=true|PASS", StringComparer.Ordinal));
+        Assert.AreEqual(8, metadata.Count(l => l.StartsWith("MATH-RS857-API|", StringComparison.Ordinal) && l.EndsWith("|PASS", StringComparison.Ordinal)));
+        var compiler = SuccessfulOutput(root, "RS860", "math-rs860-retained-actual-zone-compiler-contracts", 1);
+        var historicalCompiler = SuccessfulOutput(root, "RS853", "math-rs853-retained-actual-zone-source-compiler-contracts", 1);
+        CollectionAssert.AreEqual(Markers(historicalCompiler, "MATH-RS850-CASE|"), Markers(compiler, "MATH-RS850-CASE|"));
+        CollectionAssert.AreEqual(Markers(historicalCompiler, "MATH-RS850-TEMPORAL-POSITIVE|"), Markers(compiler, "MATH-RS850-TEMPORAL-POSITIVE|"));
+        Assert.IsTrue(compiler.Any(l => l.StartsWith("MATH-RS850-ZONE-SOURCE-COMPILER|positive=20|compileNegatives=34|", StringComparison.Ordinal) && l.EndsWith("|PASS", StringComparison.Ordinal)));
+
+        var environment = SuccessfulOutput(root, "RS861", "math-rs861-independent-zone-environment-replay", 0);
+        var historicalEnvironment = SuccessfulOutput(root, "RS854", "math-rs854-actual-zone-environment-parity", 0);
+        var semantics = Markers(environment, "MATH-RS854-SEMANTIC|");
+        CollectionAssert.AreEquivalent(frozen.Where(id => id.StartsWith("E", StringComparison.Ordinal)).ToArray(),
+            semantics.Select(l => l.Split('|')[1][3..]).ToArray());
+        CollectionAssert.AreEqual(Markers(historicalEnvironment, "MATH-RS854-SEMANTIC|"), semantics);
+        CollectionAssert.AreEqual(Markers(historicalEnvironment, "MATH-RS854-COMPILER|"), Markers(environment, "MATH-RS854-COMPILER|"));
+        Assert.AreEqual(3, environment.Count(l => l.StartsWith("MATH-RS854-ENV|", StringComparison.Ordinal)));
+        Assert.IsTrue(environment.Any(l => l.StartsWith("MATH-RS854-ENVIRONMENT-PARITY|references=4|runtimeContexts=3|platforms=2|lockedAudit=true|exactProvider=true|semanticParity=true|originalUnchanged=true|", StringComparison.Ordinal) && l.EndsWith("|PASS", StringComparison.Ordinal)));
+
+        var recovery = SuccessfulOutput(root, "RS861", "math-rs861-independent-exact-zone-package-recovery", 1);
+        var historicalRecovery = SuccessfulOutput(root, "RS856", "math-rs856-independent-retained-zone-package-recovery", 0);
+        foreach (var prefix in new[] { "MATH-RS856-READBACK|", "MATH-RS856-MANIFEST|", "MATH-RS856-LOCK|", "MATH-RS855-SEMANTIC|", "MATH-RS855-LOADED|", "MATH-RS856-REPLAY|", "MATH-RS856-REFUSAL|" })
+            CollectionAssert.AreEqual(Markers(historicalRecovery, prefix), Markers(recovery, prefix), prefix);
+        Assert.AreEqual(4, Markers(recovery, "MATH-RS856-READBACK|").Length);
+        Assert.AreEqual(2, Markers(recovery, "MATH-RS856-REPLAY|").Length);
+        Assert.AreEqual(2, Markers(recovery, "MATH-RS856-REFUSAL|").Length);
+        Assert.IsTrue(recovery.Any(l => l.StartsWith("MATH-RS856-VERIFY|", StringComparison.Ordinal) &&
+            l.EndsWith("|audit=true|originalsUnchanged=true|sharedFeedUnchanged=true|rebuild=false|publication=false|reservation=false|PASS", StringComparison.Ordinal)));
+        Console.WriteLine("MATH-RS862-VERIFY|frozen=89|runtime=85|environment=4|composition=8|metadataTests=7|compilerPositive=20|compilerNegative=34|packageReadbacks=4|replays=2|refusals=2|attestationOnly=true|PASS");
+    }
+
+    private static string[] Markers(string[] lines, string prefix) =>
+        lines.Where(l => l.StartsWith(prefix, StringComparison.Ordinal) && l.EndsWith("|PASS", StringComparison.Ordinal)).ToArray();
+
+    private static string[] SuccessfulOutput(string root, string run, string id, int index, int attempt = 1)
+    {
+        using var report = Read(root, ".aura/workflow/reports/" + run + "/attempt-" + attempt.ToString("D3", System.Globalization.CultureInfo.InvariantCulture) + ".json");
         using var proof = Read(root, ".workflow/runs/" + run + "/preparation-proof.json");
         var doc = report.RootElement;
         Assert.AreEqual(run, Text(doc, "runId"));
         Assert.AreEqual("succeeded", Text(doc, "outcome"));
-        Assert.AreEqual(1, doc.GetProperty("attempt").GetInt32());
+        Assert.AreEqual(attempt, doc.GetProperty("attempt").GetInt32());
         Assert.AreEqual("0.1.82", Text(doc.GetProperty("executor"), "toolVersion"));
         Assert.AreEqual(0, doc.GetProperty("boundaryViolations").GetArrayLength());
-        Assert.IsTrue(doc.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean());
+        Assert.AreEqual(attempt == 1, doc.GetProperty("priorInvocationFailures").GetProperty("firstPassSucceeded").GetBoolean());
+        if (attempt == 2)
+        {
+            Assert.IsTrue(doc.GetProperty("correctionMode").GetBoolean());
+            Assert.AreEqual(1, doc.GetProperty("correctionSourceAttempt").GetInt32());
+            Assert.AreEqual(1, doc.GetProperty("priorInvocationFailures").GetProperty("allocatedAttemptFailureCount").GetInt32());
+        }
         Assert.IsTrue(proof.RootElement.GetProperty("payloadCompiled").GetBoolean());
         var validation = doc.GetProperty("validations")[index];
         Assert.AreEqual(id, Text(validation, "Id"));
