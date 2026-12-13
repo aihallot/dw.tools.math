@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.529 (RS862): [Retained zone regression and independent VERIFY reconciliation](docs/planning/decisions/m14-versioned-zone-retained-regression-and-verify-reconciliation-rs862.md) stages reconciliation of the 89 frozen reference identities, eight supplemental witnesses and fresh compiler, Discovery, environment and package evidence, with bounded zone and retained temporal/numeric/scientific regressions. Final VERIFY closure remains pending.
+Current roadmap revision 0.1.530 (RS863): [Bounded versioned zone VERIFY closure](docs/planning/decisions/m14-versioned-zone-verify-closure-rs863.md) closes C04 from 89 reconciled frozen identities, eight supplementary witnesses, eight Documented-only types, retained actual compiler and environment/package evidence and 352 passing regression executions. M14-W01 closure remains a separate gate; no registry or publication admission.
+
+Prior roadmap revision 0.1.529 (RS862): [Retained zone regression and independent VERIFY reconciliation](docs/planning/decisions/m14-versioned-zone-retained-regression-and-verify-reconciliation-rs862.md) stages reconciliation of the 89 frozen reference identities, eight supplemental witnesses and fresh compiler, Discovery, environment and package evidence, with bounded zone and retained temporal/numeric/scientific regressions. Final VERIFY closure remains pending.
 
 Prior roadmap revision 0.1.528 (RS861): [Independent versioned zone environment and package verification](docs/planning/decisions/m14-independent-versioned-zone-environment-package-verification-rs861.md) stages fresh Windows/WSL semantic parity and exact retained diagnostic package recovery through the existing locked runners. Final regression and bounded VERIFY closure remain open.
 
