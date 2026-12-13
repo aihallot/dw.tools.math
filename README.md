@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.562 (RS895): [Independent year-policy VERIFY](docs/planning/decisions/m14-academic-fiscal-year-independent-verify-rs895.md) activates VERIFY with 21 direct year witnesses, two caller-selection boundary witnesses and a finite independent scan. Local checks pending; remaining witnesses and API/Discovery qualification open. No admission or publication.
+Current roadmap revision 0.1.563 (RS896): [Independent period-policy VERIFY](docs/planning/decisions/m14-academic-fiscal-period-independent-verify-rs896.md) records RS895 success and stages 21 direct period witnesses and a finite independent kind-specific scan. Local checks pending; teaching and API/Discovery qualification open. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
