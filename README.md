@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.521 (RS854): [Actual environment and platform parity](docs/planning/decisions/m14-versioned-zone-environment-parity-rs854.md) stages four environmental references across Windows and WSL Linux cultures and process-local zones with actual locked product binaries. Package-only and Discovery qualification remain open.
+Current roadmap revision 0.1.522 (RS855): [Isolated versioned zone diagnostic package consumer](docs/planning/decisions/m14-versioned-zone-diagnostic-package-consumer-rs855.md) stages three diagnostic Math archives and the exact retained provider, with independent package-only consumption and fresh audited locks. Recovery, Discovery and closure remain open.
+
+Prior roadmap revision 0.1.521 (RS854): [Actual environment and platform parity](docs/planning/decisions/m14-versioned-zone-environment-parity-rs854.md) stages four environmental references across Windows and WSL Linux cultures and process-local zones with actual locked product binaries. Package-only and Discovery qualification remain open.
 
 Prior roadmap revision 0.1.520 (RS853): [Independent synthetic zone bridge references](docs/planning/decisions/m14-independent-synthetic-zone-bridge-rs853.md) stages seventeen synthetic transition, version replay and complete fold refusal references through the actual internal Math bridge. Environmental, package and Discovery qualification remain open.
 
