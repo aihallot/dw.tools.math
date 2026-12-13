@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.530 (RS863): [Bounded versioned zone VERIFY closure](docs/planning/decisions/m14-versioned-zone-verify-closure-rs863.md) closes C04 from 89 reconciled frozen identities, eight supplementary witnesses, eight Documented-only types, retained actual compiler and environment/package evidence and 352 passing regression executions. M14-W01 closure remains a separate gate; no registry or publication admission.
+Current roadmap revision 0.1.531 (RS864): [Temporal foundations and interop work package closure](docs/planning/decisions/m14-temporal-foundations-work-package-closure-rs864.md) reconciles the four durable M14-W01 phase closures and closes the work package. M14-W02 readiness remains separate; no registry or publication admission.
+
+Prior roadmap revision 0.1.530 (RS863): [Bounded versioned zone VERIFY closure](docs/planning/decisions/m14-versioned-zone-verify-closure-rs863.md) closes C04 from 89 reconciled frozen identities, eight supplementary witnesses, eight Documented-only types, retained actual compiler and environment/package evidence and 352 passing regression executions. M14-W01 closure remains a separate gate; no registry or publication admission.
 
 Prior roadmap revision 0.1.529 (RS862): [Retained zone regression and independent VERIFY reconciliation](docs/planning/decisions/m14-versioned-zone-retained-regression-and-verify-reconciliation-rs862.md) stages reconciliation of the 89 frozen reference identities, eight supplemental witnesses and fresh compiler, Discovery, environment and package evidence, with bounded zone and retained temporal/numeric/scientific regressions. Final VERIFY closure remains pending.
 
