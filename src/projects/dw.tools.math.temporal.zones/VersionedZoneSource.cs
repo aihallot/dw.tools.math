@@ -109,8 +109,17 @@ public sealed class VersionedZoneSource
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(instant);
         var canonical = RequireCanonical(zone);
+        return ProjectResolvedZone(zone, instant, source.ForId(canonical));
+    }
+
+    // Shared conversion boundary. Only the public facade above establishes verified
+    // rule authority; the internal bridge also permits isolated friend-test fixtures.
+    internal static ZonedTemporalValue ProjectResolvedZone(VersionedZoneId zone, TemporalInstant instant, DateTimeZone providerZone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        ArgumentNullException.ThrowIfNull(instant);
+        ArgumentNullException.ThrowIfNull(providerZone);
         ZonedTemporalValue.RequireInstantProfile(instant);
-        var providerZone = source.ForId(canonical);
         var native = ImportInstant(instant);
         // Check the civil range in the existing exact core before provider local projection.
         var offset = new FixedUtcOffset(providerZone.GetUtcOffset(native).Seconds);
@@ -127,9 +136,19 @@ public sealed class VersionedZoneSource
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(localDateTime);
         var canonical = RequireCanonical(zone);
+        return MapResolvedZone(zone, localDateTime, source.ForId(canonical));
+    }
+
+    // No public resolver or synthetic source admission. Both public and fixture
+    // execution use this same complete-candidate conversion and refusal path.
+    internal static ZoneLocalMapping MapResolvedZone(VersionedZoneId zone, CivilDateTime localDateTime, DateTimeZone providerZone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        ArgumentNullException.ThrowIfNull(localDateTime);
+        ArgumentNullException.ThrowIfNull(providerZone);
         ZonedTemporalValue.RequireLocalProfile(localDateTime);
         var native = ImportLocal(localDateTime);
-        var mapping = source.ForId(canonical).MapLocal(native);
+        var mapping = providerZone.MapLocal(native);
         ZonedTemporalValue Candidate(ZonedDateTime value)
         {
             var candidate = ConvertCandidate(zone, value);
