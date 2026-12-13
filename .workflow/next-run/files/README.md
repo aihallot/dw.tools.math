@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.519 (RS852): [Independent authority and exact profile references](docs/planning/decisions/m14-independent-zone-authority-and-precision-rs852.md) stages thirty-five individual authority, mapping and precision references with forty-nine retained tests. Synthetic and environment qualification remain open.
+Current roadmap revision 0.1.520 (RS853): [Independent synthetic zone bridge references](docs/planning/decisions/m14-independent-synthetic-zone-bridge-rs853.md) stages seventeen synthetic transition, version replay and complete fold refusal references through the actual internal Math bridge. Environmental, package and Discovery qualification remain open.
+
+Prior roadmap revision 0.1.519 (RS852): [Independent authority and exact profile references](docs/planning/decisions/m14-independent-zone-authority-and-precision-rs852.md) stages thirty-five individual authority, mapping and precision references with forty-nine retained tests. Synthetic and environment qualification remain open.
 
 Prior roadmap revision 0.1.518 (RS851): [Independent real zone transition references](docs/planning/decisions/m14-independent-zone-transition-oracles-rs851.md) stages thirty-three frozen literal and policy references with sixteen retained zone tests. Synthetic, authority, package and platform qualification remain open.
 
