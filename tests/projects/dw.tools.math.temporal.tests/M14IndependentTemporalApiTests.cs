@@ -371,6 +371,22 @@ public sealed class M14IndependentTemporalApiTests
         Console.WriteLine("MATH-RS898-API|newTypes=9|nullableSearch=true|explicitBounds=true|PASS");
     }
 
+    [TestMethod]
+    public void AcademicFiscalDocumentaryDeltaMatchesCompiledRoster()
+    {
+        Type[] expected = [typeof(CivilYearBoundary), typeof(CivilYearPeriod), typeof(CivilYearPeriodKind), typeof(CivilYearPeriodPolicy), typeof(CivilYearPolicy), typeof(CivilYearPolicyIdentity), typeof(CivilYearPolicyKind), typeof(TeachingDayOperations), typeof(TeachingWeekCountMode)];
+        using var ledger = JsonDocument.Parse(File.ReadAllText(FindDisposition("docs/discovery/qualification/m14-academic-fiscal-api-disposition-rs899.json")));
+        var root = ledger.RootElement;
+        CheckLedger(root, expected);
+        var assembly = typeof(CivilDate).Assembly;
+        foreach (var type in expected)
+            Assert.AreSame(type, assembly.GetType(type.FullName!, throwOnError: true));
+        Assert.HasCount(42, assembly.GetExportedTypes());
+        foreach (var entry in root.GetProperty("entries").EnumerateArray())
+            Assert.AreEqual("all declared public members including compiler-synthesized public members", entry.GetProperty("scope").GetString());
+        Console.WriteLine("MATH-RS899-DISPOSITION|newTypes=9|currentTemporal=42|documentedOnly=true|PASS");
+    }
+
     private static void CheckLedger(JsonElement root, Type[] expected)
     {
         var entries = root.GetProperty("entries").EnumerateArray().ToArray();
