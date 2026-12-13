@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.545 (RS878): [Independent recurrence VERIFY](docs/planning/decisions/m14-recurrence-independent-verify-rs878.md) stages 24 individual recurrence references and a bounded 432-scenario day-scan oracle. Actual results and remaining qualification pending.
+Current roadmap revision 0.1.546 (RS879): [Independent business-day VERIFY](docs/planning/decisions/m14-business-day-independent-verify-rs879.md) stages twenty individual references and 5,120 bounded scenarios across all weekday masks. Actual results and remaining qualification pending.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
