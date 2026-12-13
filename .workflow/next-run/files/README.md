@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.539 (RS872): [Bounded calendar recurrence RED closure](docs/planning/decisions/m14-calendar-recurrence-red-closure-rs872.md) closes RED from 68 proposed reference identities and actual compiled gap/candidate controls; GREEN ready for explicit calendar labels and inverse ISO first. No product implementation claimed.
+Current roadmap revision 0.1.540 (RS873): [Explicit calendar label GREEN](docs/planning/decisions/m14-calendar-label-green-rs873.md) stages Gregorian/Julian labels and inverse ISO with typed contract tests. Recurrence, business-day implementation and independent VERIFY remain open.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
