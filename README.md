@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.571 (RS904): [Explicit versioned calendar-window contract refinement](docs/planning/decisions/m14-calendar-window-contract-refinement-rs904.md) stages finite ordered civil boundaries, exact half-open instant windows and 18 supplemental independent references. Local controls pending; irregular aggregation and compiled gaps remain RED. No admission.
+Current roadmap revision 0.1.572 (RS905): [Explicit irregular series aggregation contract refinement](docs/planning/decisions/m14-irregular-series-aggregation-contract-refinement-rs905.md) stages exact window assignment, reuse of existing descriptive statistics and 20 supplemental independent references. Local controls pending; compiled gaps and RED closure remain open. No admission.
+
+Prior roadmap revision 0.1.571 (RS904): [Explicit versioned calendar-window contract refinement](docs/planning/decisions/m14-calendar-window-contract-refinement-rs904.md) stages finite ordered civil boundaries, exact half-open instant windows and 18 supplemental independent references. Local controls pending; irregular aggregation and compiled gaps remain RED. No admission.
 
 Prior roadmap revision 0.1.570 (RS903): [Exact financial day-count contract refinement](docs/planning/decisions/m14-financial-day-count-contract-refinement-rs903.md) stages five explicit bounded exact civil-date conventions and 18 supplemental independent references. Local checks pending; compiled gaps, calendar windows and irregular aggregation remain RED. No admission.
 
