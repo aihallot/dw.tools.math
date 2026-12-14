@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.572 (RS905): [Explicit irregular series aggregation contract refinement](docs/planning/decisions/m14-irregular-series-aggregation-contract-refinement-rs905.md) stages exact window assignment, reuse of existing descriptive statistics and 20 supplemental independent references. Local controls pending; compiled gaps and RED closure remain open. No admission.
+Current roadmap revision 0.1.573 (RS906): [Compiled financial series RED observation](docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md) stages local binary metadata and tracked project/lock topology observation; no dependency mutation, product change, registry or distribution admission. Local observation and RED closure remain open.
+
+Prior roadmap revision 0.1.572 (RS905): [Explicit irregular series aggregation contract refinement](docs/planning/decisions/m14-irregular-series-aggregation-contract-refinement-rs905.md) stages exact window assignment, reuse of existing descriptive statistics and 20 supplemental independent references. Local controls pending; compiled gaps and RED closure remain open. No admission.
 
 Prior roadmap revision 0.1.571 (RS904): [Explicit versioned calendar-window contract refinement](docs/planning/decisions/m14-calendar-window-contract-refinement-rs904.md) stages finite ordered civil boundaries, exact half-open instant windows and 18 supplemental independent references. Local controls pending; irregular aggregation and compiled gaps remain RED. No admission.
 
