@@ -50,7 +50,9 @@ public static class ZonedCalendarWindowOperations
 
     private static int CompareCivil(CivilDateTime left, CivilDateTime right)
     {
-        int date = left.Date.DayNumber.CompareTo(right.Date.DayNumber);
+        // Compare validated Gregorian labels using only the public temporal contract.
+        int date = (left.Date.Year, left.Date.Month, left.Date.Day)
+            .CompareTo((right.Date.Year, right.Date.Month, right.Date.Day));
         if (date != 0) return date;
         var a = left.Time.SecondsOfDay;
         var b = right.Time.SecondsOfDay;
