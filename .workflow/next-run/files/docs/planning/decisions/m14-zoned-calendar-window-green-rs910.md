@@ -1,0 +1,9 @@
+# M14 W02 C03 — Explicit versioned calendar-window GREEN slice (RS910)
+
+RS909 delivered at `d3c9c5485b08e65a31870db8cfae6366a06c3e0f`, attempt 001, first-pass success, executor 0.1.82. The 34 focused day-count and compiled API tests and 94 retained dated-finance tests passed; no warnings or mutation-boundary violations. GREEN is in progress.
+
+Implement the RS904 caller-supplied boundary contract in the existing temporal.zones project. Add exactly ZonedCalendarWindow (read-only Start, End and Interval with internal construction) and ZonedCalendarWindowOperations.Build. Require explicit source, versioned zone, ordered civil boundaries, Strict/Earlier/Later policy and a budget of 1..4096 windows. Validate count before allocating the snapshot; reject null and non-increasing civil labels before mapping. Map once per boundary with VersionedZoneSource.MapLocal and ZoneLocalMapping.Resolve, retain exact requested zone and offset provenance, refuse non-increasing instants and return only complete positive adjacent half-open intervals through InstantInterval. No implicit calendar generation, time zone, clock, gap shifting, sorting or precision rounding.
+
+Focused tests exercise CW01–CW18 and the corresponding W01–W08 boundaries, with literal Brussels transition endpoints, fold/gap cases, exact nanoseconds, maximum budget, snapshot and API signature witnesses. Re-run the 33 retained zone-transition controls and historical zone disposition checks. The eight historical documented zone types and immutable Discovery ledgers remain intact; actual compiled zone roster extends to ten and the two new types await C03 VERIFY disposition. No provider, dependency, lock or publication change. Day-count evidence and all 84 frozen identities are preserved.
+
+Local locked/audited validation pending. GREEN remains incomplete; the additive temporal.statistics bridge is next, then independent VERIFY. C04 and other HOLDs unchanged. Roadmap 0.1.577.
