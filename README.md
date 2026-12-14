@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.580 (RS913): [Independent financial day-count VERIFY](docs/planning/decisions/m14-financial-day-count-independent-verify-rs913.md) stages 30 frozen financial identities, independent comparison of 475 convention/interval pairs and retained legacy controls. Local results pending; no admission.
+Current roadmap revision 0.1.581 (RS914): [Independent versioned calendar-window VERIFY](docs/planning/decisions/m14-calendar-window-independent-verify-rs914.md) stages 26 frozen calendar-window identities and a 366-window independent midnight scan. Local results pending; no admission.
+
+Prior roadmap revision 0.1.580 (RS913): [Independent financial day-count VERIFY](docs/planning/decisions/m14-financial-day-count-independent-verify-rs913.md) delivered 30 frozen financial identities, 475 independent comparisons and 152 passing tests on its first attempt.
 
 Prior roadmap revision 0.1.579 (RS912): [Bounded financial and time-series GREEN closure](docs/planning/decisions/m14-financial-series-green-closure-rs912.md) delivered GREEN closure and readied independent VERIFY on its first attempt.
 
