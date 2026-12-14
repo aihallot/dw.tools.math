@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.569 (RS902): [Financial and time-series RED observation](docs/planning/decisions/m14-financial-series-red-observation-rs902.md) activates C03 RED, stages pinned lexical observation and 28 proposed independent references. Local results pending; exact convention, window and aggregation boundaries remain open. No admission.
+Current roadmap revision 0.1.570 (RS903): [Exact financial day-count contract refinement](docs/planning/decisions/m14-financial-day-count-contract-refinement-rs903.md) stages five explicit bounded exact civil-date conventions and 18 supplemental independent references. Local checks pending; compiled gaps, calendar windows and irregular aggregation remain RED. No admission.
+
+Prior roadmap revision 0.1.569 (RS902): [Financial and time-series RED observation](docs/planning/decisions/m14-financial-series-red-observation-rs902.md) activates C03 RED, stages pinned lexical observation and 28 proposed independent references. Local results pending; exact convention, window and aggregation boundaries remain open. No admission.
 
 Prior roadmap revision 0.1.568 (RS901): [Bounded academic/fiscal VERIFY closure and financial/time-series RED readiness](docs/planning/decisions/m14-academic-fiscal-verify-closure-and-financial-series-red-readiness-rs901.md) closes C02 from delivered independent reconciliation and readies C03 RED only. No provider, registry or distribution admission.
 

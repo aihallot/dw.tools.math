@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f42f84cfb0cf0cd7dc42f704cc4106b7f8e803e7",
+  "original": "docs/planning/evidence/m14-financial-series-oracles.json",
+  "originalCount": 28,
+  "supplementalCount": 18,
+  "scope": "Proposed exact nonnegative civil-date year-fraction contract, not product execution. DC18 is a caller selection boundary.",
+  "reference": "https://strata.opengamma.io/day_counts/",
+  "rows": [
+    {
+      "id": "DC01",
+      "family": "Exact financial day-count contract limits",
+      "input": "Actual360; 2024-02-29 to 2024-03-01",
+      "expected": "1/360",
+      "basis": "one actual civil day",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC02",
+      "family": "Exact financial day-count contract limits",
+      "input": "Actual365Fixed; 2024-01-01 to 2025-01-01",
+      "expected": "366/365",
+      "basis": "fixed denominator, leap year",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC03",
+      "family": "Exact financial day-count contract limits",
+      "input": "ActualActualIsda; 2023-12-31 to 2024-01-02",
+      "expected": "731/133590",
+      "basis": "1/365 + 1/366",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC04",
+      "family": "Exact financial day-count contract limits",
+      "input": "ActualActualIsda; 2024-12-31 to 2025-01-02",
+      "expected": "731/133590",
+      "basis": "leap-to-common split",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC05",
+      "family": "Exact financial day-count contract limits",
+      "input": "ActualActualIsda; 2023-07-01 to 2025-07-01",
+      "expected": "2",
+      "basis": "184/365 + 366/366 + 181/365",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC06",
+      "family": "Exact financial day-count contract limits",
+      "input": "Thirty360BondBasis; 2024-01-29 to 2024-01-31",
+      "expected": "2/360",
+      "basis": "second 31 unchanged when start day below 30",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC07",
+      "family": "Exact financial day-count contract limits",
+      "input": "ThirtyE360; same dates",
+      "expected": "1/360",
+      "basis": "second 31 capped at 30",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC08",
+      "family": "Exact financial day-count contract limits",
+      "input": "Thirty360BondBasis; 2024-02-29 to 2024-03-31",
+      "expected": "32/360",
+      "basis": "no February EOM adjustment; second 31 unchanged",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC09",
+      "family": "Exact financial day-count contract limits",
+      "input": "ThirtyE360; same dates",
+      "expected": "31/360",
+      "basis": "second 31 capped, February unchanged",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC10",
+      "family": "Exact financial day-count contract limits",
+      "input": "ThirtyE360; 2024-01-30 to 2024-01-31",
+      "expected": "0",
+      "basis": "distinct civil dates can have zero synthetic day count",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC11",
+      "family": "Exact financial day-count contract limits",
+      "input": "All five supported conventions; equal valid endpoints",
+      "expected": "0/1",
+      "basis": "zero span, explicit valid convention still mandatory",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC12",
+      "family": "Exact financial day-count contract limits",
+      "input": "Any supported convention; reversed endpoints",
+      "expected": "ArgumentException; no result",
+      "basis": "nonnegative interval profile, no implicit signed normalization",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC13",
+      "family": "Exact financial day-count contract limits",
+      "input": "Zero or unknown enum value, including equal endpoints",
+      "expected": "ArgumentOutOfRangeException; no result",
+      "basis": "validate convention before zero result",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC14",
+      "family": "Exact financial day-count contract limits",
+      "input": "Null start or end",
+      "expected": "ArgumentNullException; no result",
+      "basis": "required civil endpoints",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC15",
+      "family": "Exact financial day-count contract limits",
+      "input": "Actual360; start=0001-01-01, end=start.AddDays(36500)",
+      "expected": "36500/360 = 1825/18",
+      "basis": "inclusive fixed span limit",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC16",
+      "family": "Exact financial day-count contract limits",
+      "input": "Any supported convention; elapsed civil days=36501",
+      "expected": "ArgumentOutOfRangeException; no result",
+      "basis": "fixed span budget before synthetic adjustment",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC17",
+      "family": "Exact financial day-count contract limits",
+      "input": "ActualActualIsda; 9999-12-30 to 9999-12-31",
+      "expected": "1/365",
+      "basis": "no construction of year 10000",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "DC18",
+      "family": "Exact financial day-count contract limits",
+      "input": "ACT/ACT ICMA, ACT/365L, 30E/360 ISDA or unspecified 30/360",
+      "expected": "not admitted by the five-value enum; no fallback",
+      "basis": "schedule/variant requirements deliberately deferred",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}

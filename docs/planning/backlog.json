@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.569",
+  "plan_version": "0.1.570",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -15710,7 +15710,14 @@
         "docs/planning/decisions/m14-financial-series-red-observation-rs902.md",
         "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
         "tests/projects/dw.tools.math.temporal.zones.tests/M14IndependentVersionedZoneTransitionTests.cs",
-        "tests/projects/dw.tools.math.temporal.tests/M14IndependentCivilYearPolicyTests.cs"
+        "tests/projects/dw.tools.math.temporal.tests/M14IndependentCivilYearPolicyTests.cs",
+        ".aura/workflow/reports/RS902/attempt-001.json",
+        ".workflow/runs/RS902/preparation-proof.json",
+        "docs/planning/decisions/m14-financial-day-count-contract-refinement-rs903.md",
+        "docs/planning/evidence/m14-financial-day-count-contract-limits-rs903.json",
+        "src/projects/dw.quantities/ExactRational.cs",
+        "src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -15751,8 +15758,8 @@
           ]
         }
       ],
-      "readiness": "RED active: pinned finance/time-series lexical inventory, 28 proposed independent references and retained dated-finance controls. Exact compiled gaps, convention variants and window/aggregation boundaries remain open.",
-      "refinement": "Inspect existing CivilDate, exact intervals, versioned zone mapping, academic/fiscal policies, BoundedFinancialMath64, FiniteUniformSeries64 and scientific aggregation before proposing any API. The observation script and reference corpus are staged in RS902. Distinguish ACT/ACT variants (including schedule-dependent conventions), ACT/360, ACT/365 variants and 30/360 variants; require explicit convention identity, endpoint rules, leap handling, signed/reversed and zero intervals, exact fractions where applicable, and explicit refusal of missing schedule or unsupported variants. Freeze independent literal day-count examples and explicit finite calendar windows, DST-aware boundaries with pinned zone identity, irregular timestamps, empty/missing/duplicate/order policies and aggregation/resampling semantics. Preserve existing finance defaults and uniform-series contracts; no implicit timezone, imputation, convention selection or provider policy. Establish exact paths, targeted locked/audited recipes, failure behavior and bounded slices before GREEN. C04 and all other HOLDs remain unchanged. RS902 activates RED and stages 28 independent proposed references (12 day count, eight calendar windows, eight irregular series). Existing ACT/365 Fixed and ACT/360 binary64 finance already exist, with explicit DateOnly dates, reverse-date refusal and no ACT/ACT. FiniteUniformSeries64 is explicitly uniform-only and excludes resampling/interpolation; InstantInterval and VersionedZoneSource are reusable. Lexical evidence is not compiled capability evidence. Local results pending; refine variants and separate exact day counts, window construction and aggregation before GREEN."
+      "readiness": "RED active: exact bounded financial day-count contract proposed; compiled gap, calendar windows and irregular aggregation remain open.",
+      "refinement": "Inspect existing CivilDate, exact intervals, versioned zone mapping, academic/fiscal policies, BoundedFinancialMath64, FiniteUniformSeries64 and scientific aggregation before proposing any API. The observation script and reference corpus are staged in RS902. Distinguish ACT/ACT variants (including schedule-dependent conventions), ACT/360, ACT/365 variants and 30/360 variants; require explicit convention identity, endpoint rules, leap handling, signed/reversed and zero intervals, exact fractions where applicable, and explicit refusal of missing schedule or unsupported variants. Freeze independent literal day-count examples and explicit finite calendar windows, DST-aware boundaries with pinned zone identity, irregular timestamps, empty/missing/duplicate/order policies and aggregation/resampling semantics. Preserve existing finance defaults and uniform-series contracts; no implicit timezone, imputation, convention selection or provider policy. Establish exact paths, targeted locked/audited recipes, failure behavior and bounded slices before GREEN. C04 and all other HOLDs remain unchanged. RS902 activates RED and stages 28 independent proposed references (12 day count, eight calendar windows, eight irregular series). Existing ACT/365 Fixed and ACT/360 binary64 finance already exist, with explicit DateOnly dates, reverse-date refusal and no ACT/ACT. FiniteUniformSeries64 is explicitly uniform-only and excludes resampling/interpolation; InstantInterval and VersionedZoneSource are reusable. Lexical evidence is not compiled capability evidence. Local results pending; refine variants and separate exact day counts, window construction and aggregation before GREEN. RS902 delivered 791 tracked files (624 C# sources, 167 authorities), 5945 lexical rows, 28 proposed reference identities and 94 retained finance tests. RS903 stages a bounded provider-neutral exact year-fraction contract in the existing temporal project using CivilDate and ExactRational, with five explicitly named conventions, nonnegative ordered spans up to 36500 actual days, zero and refusal precedence, Gregorian leap split and distinct synthetic month rules. Eighteen supplemental witnesses; no schedule-dependent variants, legacy enum changes, new package dependency or product implementation. Local checks pending; calendar windows and irregular aggregation remain RED."
     },
     {
       "id": "M14-W02-C04",
