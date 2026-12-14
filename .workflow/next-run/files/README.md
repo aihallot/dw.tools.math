@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.577 (RS910): [Explicit versioned calendar-window GREEN slice](docs/planning/decisions/m14-zoned-calendar-window-green-rs910.md) stages exact positive half-open windows from ordered caller-supplied civil boundaries, explicit pinned zone and resolution policy, with focused tests and retained zone controls. Local tests pending; additive bridge and VERIFY remain incomplete. No admission.
+Current roadmap revision 0.1.578 (RS911): [Additive temporal/statistics GREEN bridge](docs/planning/decisions/m14-windowed-series-green-rs911.md) stages bounded exact interval assignment with unweighted finite binary64 statistics, explicit empty/excluded accounting, four new types and additive production/test lock topology. Local locked/audited tests pending; GREEN review and VERIFY remain incomplete. No admission.
+
+Prior roadmap revision 0.1.577 (RS910): [Explicit versioned calendar-window GREEN slice](docs/planning/decisions/m14-zoned-calendar-window-green-rs910.md) delivered 62 calendar-window/retained zone tests and 34 retained day-count/API tests after same-run correction.
 
 Prior roadmap revision 0.1.576 (RS909): [First exact financial day-count GREEN slice](docs/planning/decisions/m14-financial-day-count-green-rs909.md) delivered five exact conventions, 34 focused and 94 retained finance tests. GREEN remains in progress.
 
