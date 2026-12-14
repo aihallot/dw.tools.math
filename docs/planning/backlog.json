@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.568",
+  "plan_version": "0.1.569",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -15659,7 +15659,7 @@
       "title": "Financial and time-series calendar bridge",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M14-W02-C02"
       ],
@@ -15704,11 +15704,18 @@
         "tests/projects/dw.tools.math.scientific.tests/BoundedFinancialMath64AliasTests.cs",
         "tests/projects/dw.tools.math.temporal.tests/M14InstantIntervalTests.cs",
         "docs/engineering/ObserveM14FinancialSeriesSurface.cs",
-        "docs/planning/evidence/m14-financial-series-oracles.json"
+        "docs/planning/evidence/m14-financial-series-oracles.json",
+        ".aura/workflow/reports/RS901/attempt-001.json",
+        ".workflow/runs/RS901/preparation-proof.json",
+        "docs/planning/decisions/m14-financial-series-red-observation-rs902.md",
+        "src/projects/dw.tools.math.scientific/M6W02C04Boundary64.cs",
+        "tests/projects/dw.tools.math.temporal.zones.tests/M14IndependentVersionedZoneTransitionTests.cs",
+        "tests/projects/dw.tools.math.temporal.tests/M14IndependentCivilYearPolicyTests.cs"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet run --file docs/engineering/ObserveM14FinancialSeriesSurface.cs"
+        "dotnet run --file docs/engineering/ObserveM14FinancialSeriesSurface.cs",
+        "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
       ],
       "evidence": [],
       "tasks": [
@@ -15717,14 +15724,14 @@
           "title": "Financial and time-series calendar bridge",
           "behavior": "Integrate ACT/ACT, ACT/360, ACT/365, 30/360 and explicit calendar windows, resampling/aggregation with existing scientific engines.",
           "test_case": "Independent day-count conventions, DST-aware windows and irregular dates; preserve old finance defaults, no new implicit conventions.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M14-W02-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -15744,8 +15751,8 @@
           ]
         }
       ],
-      "readiness": "Ready for bounded C03 RED source/contract observation only; freeze independent financial day-count and calendar-window references. GREEN and VERIFY remain planned.",
-      "refinement": "Inspect existing CivilDate, exact intervals, versioned zone mapping, academic/fiscal policies, BoundedFinancialMath64, FiniteUniformSeries64 and scientific aggregation before proposing any API. The planned observation script and reference corpus do not yet exist. Distinguish ACT/ACT variants (including schedule-dependent conventions), ACT/360, ACT/365 variants and 30/360 variants; require explicit convention identity, endpoint rules, leap handling, signed/reversed and zero intervals, exact fractions where applicable, and explicit refusal of missing schedule or unsupported variants. Freeze independent literal day-count examples and explicit finite calendar windows, DST-aware boundaries with pinned zone identity, irregular timestamps, empty/missing/duplicate/order policies and aggregation/resampling semantics. Preserve existing finance defaults and uniform-series contracts; no implicit timezone, imputation, convention selection or provider policy. Establish exact paths, targeted locked/audited recipes, failure behavior and bounded slices before GREEN. C04 and all other HOLDs remain unchanged."
+      "readiness": "RED active: pinned finance/time-series lexical inventory, 28 proposed independent references and retained dated-finance controls. Exact compiled gaps, convention variants and window/aggregation boundaries remain open.",
+      "refinement": "Inspect existing CivilDate, exact intervals, versioned zone mapping, academic/fiscal policies, BoundedFinancialMath64, FiniteUniformSeries64 and scientific aggregation before proposing any API. The observation script and reference corpus are staged in RS902. Distinguish ACT/ACT variants (including schedule-dependent conventions), ACT/360, ACT/365 variants and 30/360 variants; require explicit convention identity, endpoint rules, leap handling, signed/reversed and zero intervals, exact fractions where applicable, and explicit refusal of missing schedule or unsupported variants. Freeze independent literal day-count examples and explicit finite calendar windows, DST-aware boundaries with pinned zone identity, irregular timestamps, empty/missing/duplicate/order policies and aggregation/resampling semantics. Preserve existing finance defaults and uniform-series contracts; no implicit timezone, imputation, convention selection or provider policy. Establish exact paths, targeted locked/audited recipes, failure behavior and bounded slices before GREEN. C04 and all other HOLDs remain unchanged. RS902 activates RED and stages 28 independent proposed references (12 day count, eight calendar windows, eight irregular series). Existing ACT/365 Fixed and ACT/360 binary64 finance already exist, with explicit DateOnly dates, reverse-date refusal and no ACT/ACT. FiniteUniformSeries64 is explicitly uniform-only and excludes resampling/interpolation; InstantInterval and VersionedZoneSource are reusable. Lexical evidence is not compiled capability evidence. Local results pending; refine variants and separate exact day counts, window construction and aggregation before GREEN."
     },
     {
       "id": "M14-W02-C04",
