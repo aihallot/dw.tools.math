@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "RS902",
+  "title": "Freeze financial series references and observe existing surface",
+  "state": "prepared",
+  "commitMessage": "test: freeze financial series references and observe existing surface",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M14-W02-C03",
+    "M14-W02-C03-T1",
+    "M14-W02-C03-T1-R"
+  ],
+  "contribution": {
+    "summary": "Activate C03 RED, stage pinned lexical observation and 28 proposed independent references with retained finance controls.",
+    "value": "Identify reuse and missing qualification without prematurely inventing new APIs or changing existing conventions.",
+    "debtChanges": [
+      "Exact convention variants, compiled gaps, calendar windows and irregular aggregation remain RED.",
+      "No provider, registry or distribution admission."
+    ],
+    "nextAction": "After durable observation, refine bounded exact day-count convention contracts and then calendar window and irregular-series boundaries."
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/state.json",
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "docs/planning/decisions/m14-financial-series-red-observation-rs902.md",
+    "docs/engineering/ObserveM14FinancialSeriesSurface.cs",
+    "docs/planning/evidence/m14-financial-series-oracles.json"
+  ],
+  "validations": [
+    {
+      "id": "math-rs902-pinned-temporal-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "b88266c96838f903da5000a0dac4fbd254dd2bdc",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        ".agents/skills/dw-tools-math",
+        "docs/planning/evidence",
+        "docs/distribution",
+        "docs/planning/decisions",
+        ".aura/workflow/reports/RS901/attempt-001.json",
+        ".workflow/runs/RS901/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-financial-series-red-observation-rs902.md",
+        ":(exclude)docs/engineering/ObserveM14FinancialSeriesSurface.cs",
+        ":(exclude)docs/planning/evidence/m14-financial-series-oracles.json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs902-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs902-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs902-financial-series-source-observation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14FinancialSeriesSurface.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "math-rs902-retained-dated-finance-controls",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600
+    }
+  ]
+}
