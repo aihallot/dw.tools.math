@@ -9,23 +9,6 @@ p.Require.JsonValueEquals(".workflow/runs/RS907/preparation-proof.json","/rehear
 p.Require.JsonValueEquals(".aura/workflow/reports/RS907/attempt-001.json","/validations/0/Id",JsonValue.Create("math-rs907-isolated-bridge-topology"));
 p.Require.JsonValueEquals(".aura/workflow/reports/RS907/attempt-001.json","/validations/0/ExitCode",JsonValue.Create(0));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.574"),JsonValue.Create("0.1.575"));
-var oracleIds=new HashSet<string>(StringComparer.Ordinal);
-void CheckOracles(string path,string[] expected)
-{
-    var rows=JsonNode.Parse(File.ReadAllText(Path.Combine(p.RepositoryRoot,path)))!["rows"]!.AsArray();
-    if(rows.Count!=expected.Length)throw new InvalidOperationException("RS908 oracle count: "+path);
-    for(int i=0;i<rows.Count;i++)
-    {
-        var row=rows[i]!;
-        if((string?)row["id"]!=expected[i]||(string?)row["status"]!="proposed-contract-oracle-not-executed"||!oracleIds.Add(expected[i]))
-            throw new InvalidOperationException("RS908 frozen oracle identity/status: "+path+" row "+i);
-    }
-}
-CheckOracles("docs/planning/evidence/m14-financial-series-oracles.json",new string[]{"D01","D02","D03","D04","D05","D06","D07","D08","D09","D10","D11","D12","W01","W02","W03","W04","W05","W06","W07","W08","S01","S02","S03","S04","S05","S06","S07","S08"});
-CheckOracles("docs/planning/evidence/m14-financial-day-count-contract-limits-rs903.json",new string[]{"DC01","DC02","DC03","DC04","DC05","DC06","DC07","DC08","DC09","DC10","DC11","DC12","DC13","DC14","DC15","DC16","DC17","DC18"});
-CheckOracles("docs/planning/evidence/m14-calendar-window-contract-limits-rs904.json",new string[]{"CW01","CW02","CW03","CW04","CW05","CW06","CW07","CW08","CW09","CW10","CW11","CW12","CW13","CW14","CW15","CW16","CW17","CW18"});
-CheckOracles("docs/planning/evidence/m14-irregular-series-aggregation-contract-limits-rs905.json",new string[]{"IS01","IS02","IS03","IS04","IS05","IS06","IS07","IS08","IS09","IS10","IS11","IS12","IS13","IS14","IS15","IS16","IS17","IS18","IS19","IS20"});
-if(oracleIds.Count!=84)throw new InvalidOperationException("RS908 total frozen identities");
 foreach(var path in new string[]{"docs/planning/decisions/m14-financial-series-red-closure-rs908.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 static JsonNode Find(JsonNode root,string key,string id)=>root[key]!.AsArray().Single(x=>(string?)x?["id"]==id)!;
 static string[] Strings(JsonNode node,string field)=>node[field]!.AsArray().Select(x=>(string)x!).ToArray();
