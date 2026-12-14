@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.567 (RS900): [Independent academic/fiscal evidence reconciliation](docs/planning/decisions/m14-academic-fiscal-evidence-reconciliation-rs900.md) records the delivered nine-type Documented-only disposition and stages exact reference/receipt reconciliation. Local results pending; formal VERIFY closure remains open. No admission or publication.
+Current roadmap revision 0.1.568 (RS901): [Bounded academic/fiscal VERIFY closure and financial/time-series RED readiness](docs/planning/decisions/m14-academic-fiscal-verify-closure-and-financial-series-red-readiness-rs901.md) closes C02 from delivered independent reconciliation and readies C03 RED only. No provider, registry or distribution admission.
+
+Prior roadmap revision 0.1.567 (RS900): [Independent academic/fiscal evidence reconciliation](docs/planning/decisions/m14-academic-fiscal-evidence-reconciliation-rs900.md) records the delivered nine-type Documented-only disposition and stages exact reference/receipt reconciliation. Local results pending; formal VERIFY closure remains open. No admission or publication.
 
 Prior roadmap revision 0.1.533 (RS866): [Calendar and recurrence RED observation](docs/planning/decisions/m14-calendar-recurrence-red-observation-rs866.md) activates RED, stages pinned lexical inventory and 38 proposed independent calendar, recurrence and caller-data business-day references. Existing Gregorian/ISO tests remain retained controls; exact contracts and compiled gaps remain open.
 
