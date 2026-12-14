@@ -246,7 +246,8 @@ public sealed class M14IndependentTemporalApiTests
         Type[] yearPolicyTypes = [typeof(CivilYearPolicyKind), typeof(CivilYearPolicyIdentity), typeof(CivilYearBoundary), typeof(CivilYearPolicy)];
         Type[] periodPolicyTypes = [typeof(CivilYearPeriodKind), typeof(CivilYearPeriod), typeof(CivilYearPeriodPolicy)];
         Type[] teachingTypes = [typeof(TeachingWeekCountMode), typeof(TeachingDayOperations)];
-        CollectionAssert.AreEquivalent(expected.Concat(calendarRecurrenceTypes).Concat(yearPolicyTypes).Concat(periodPolicyTypes).Concat(teachingTypes).ToArray(), assembly.GetExportedTypes());
+        Type[] financialDayCountTypes = [typeof(FinancialDayCountConvention), typeof(FinancialDayCountOperations)];
+        CollectionAssert.AreEquivalent(expected.Concat(calendarRecurrenceTypes).Concat(yearPolicyTypes).Concat(periodPolicyTypes).Concat(teachingTypes).Concat(financialDayCountTypes).ToArray(), assembly.GetExportedTypes());
         Assert.IsFalse(assembly.GetType("Dw.Tools.Math.Temporal.TemporalExactPolicy", throwOnError: true)!.IsVisible);
 
         // RS807 describes the historical C02 boundary, not the current whole assembly.
@@ -263,7 +264,7 @@ public sealed class M14IndependentTemporalApiTests
         Assert.AreEqual("Documented", substrate[0].GetProperty("exposure").GetString());
         Assert.IsFalse(substrate[0].GetProperty("agentCallable").GetBoolean());
         Assert.IsFalse(substrate[0].GetProperty("brokerReady").GetBoolean());
-        Console.WriteLine("MATH-RS893-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|yearPolicyDelta=4|periodPolicyDelta=3|teachingDelta=2|currentTemporal=42|historicalLedgersUnchanged=true|PASS");
+        Console.WriteLine("MATH-RS893-RETAINED-API|historicalCore=14|historicalRepresentation=10|calendarRecurrenceDelta=9|yearPolicyDelta=4|periodPolicyDelta=3|teachingDelta=2|financialDayCountGreenDelta=2|currentTemporal=44|historicalLedgersUnchanged=true|PASS");
     }
 
 
@@ -381,10 +382,21 @@ public sealed class M14IndependentTemporalApiTests
         var assembly = typeof(CivilDate).Assembly;
         foreach (var type in expected)
             Assert.AreSame(type, assembly.GetType(type.FullName!, throwOnError: true));
-        Assert.HasCount(42, assembly.GetExportedTypes());
+        Assert.HasCount(44, assembly.GetExportedTypes());
         foreach (var entry in root.GetProperty("entries").EnumerateArray())
             Assert.AreEqual("all declared public members including compiler-synthesized public members", entry.GetProperty("scope").GetString());
-        Console.WriteLine("MATH-RS899-DISPOSITION|newTypes=9|currentTemporal=42|documentedOnly=true|PASS");
+        Console.WriteLine("MATH-RS899-DISPOSITION|newTypes=9|financialDayCountGreenDelta=2|currentTemporal=44|documentedOnly=true|PASS");
+    }
+
+    [TestMethod]
+    public void CompiledFinancialDayCountMembersMatchExplicitGreenSignatures()
+    {
+        var convention = typeof(FinancialDayCountConvention);
+        EnumShape(convention, 1, "Actual360", "Actual365Fixed", "ActualActualIsda", "Thirty360BondBasis", "ThirtyE360");
+        Assert.IsNull(convention.GetCustomAttribute<FlagsAttribute>());
+        Shape(typeof(FinancialDayCountOperations), null, [],
+            [Method("YearFraction", typeof(ExactRational), true, typeof(CivilDate), typeof(CivilDate), convention)], false, []);
+        Console.WriteLine("MATH-RS909-API|newTypes=2|greenOnly=true|exactFraction=true|PASS");
     }
 
     private static void CheckLedger(JsonElement root, Type[] expected)

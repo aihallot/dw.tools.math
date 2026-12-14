@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.575 (RS908): [Bounded financial series RED closure](docs/planning/decisions/m14-financial-series-red-closure-rs908.md) consolidates the 84 frozen proposed identities, compiled gaps and isolated bridge topology and readies exact financial day-count GREEN. No product oracle pass or provider, registry or distribution admission is claimed.
+Current roadmap revision 0.1.576 (RS909): [First exact financial day-count GREEN slice](docs/planning/decisions/m14-financial-day-count-green-rs909.md) stages five explicit bounded conventions with exact rational results and focused tests, preserving legacy finance and historical Discovery ledgers. Local tests pending; calendar windows, bridge and VERIFY remain incomplete. No admission.
+
+Prior roadmap revision 0.1.575 (RS908): [Bounded financial series RED closure](docs/planning/decisions/m14-financial-series-red-closure-rs908.md) consolidates the 84 frozen proposed identities, compiled gaps and isolated bridge topology and readies exact financial day-count GREEN. No product oracle pass or provider, registry or distribution admission is claimed.
 
 Prior roadmap revision 0.1.574 (RS907): [Isolated temporal/statistics bridge topology](docs/planning/decisions/m14-temporal-statistics-bridge-topology-rs907.md) selects an additive bridge instead of changing the historical statistics dependency boundary. Disposable locked graph and composition rehearsal pending locally; no product mutation or admission.
 
