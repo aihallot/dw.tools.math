@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.578 (RS911): [Additive temporal/statistics GREEN bridge](docs/planning/decisions/m14-windowed-series-green-rs911.md) stages bounded exact interval assignment with unweighted finite binary64 statistics, explicit empty/excluded accounting, four new types and additive production/test lock topology. Local locked/audited tests pending; GREEN review and VERIFY remain incomplete. No admission.
+Current roadmap revision 0.1.579 (RS912): [Bounded financial and time-series GREEN closure](docs/planning/decisions/m14-financial-series-green-closure-rs912.md) reconciles the three delivered implementation slices, closes GREEN and readies independent VERIFY only. No admission.
+
+Prior roadmap revision 0.1.578 (RS911): [Additive temporal/statistics GREEN bridge](docs/planning/decisions/m14-windowed-series-green-rs911.md) delivered 28 aggregation/API/lock tests and 19 retained descriptive-statistics tests at first pass, including the dedicated four-type assembly and locked audited dependency closure.
 
 Prior roadmap revision 0.1.577 (RS910): [Explicit versioned calendar-window GREEN slice](docs/planning/decisions/m14-zoned-calendar-window-green-rs910.md) delivered 62 calendar-window/retained zone tests and 34 retained day-count/API tests after same-run correction.
 
