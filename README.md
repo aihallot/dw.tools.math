@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.576 (RS909): [First exact financial day-count GREEN slice](docs/planning/decisions/m14-financial-day-count-green-rs909.md) stages five explicit bounded conventions with exact rational results and focused tests, preserving legacy finance and historical Discovery ledgers. Local tests pending; calendar windows, bridge and VERIFY remain incomplete. No admission.
+Current roadmap revision 0.1.577 (RS910): [Explicit versioned calendar-window GREEN slice](docs/planning/decisions/m14-zoned-calendar-window-green-rs910.md) stages exact positive half-open windows from ordered caller-supplied civil boundaries, explicit pinned zone and resolution policy, with focused tests and retained zone controls. Local tests pending; additive bridge and VERIFY remain incomplete. No admission.
+
+Prior roadmap revision 0.1.576 (RS909): [First exact financial day-count GREEN slice](docs/planning/decisions/m14-financial-day-count-green-rs909.md) delivered five exact conventions, 34 focused and 94 retained finance tests. GREEN remains in progress.
 
 Prior roadmap revision 0.1.575 (RS908): [Bounded financial series RED closure](docs/planning/decisions/m14-financial-series-red-closure-rs908.md) consolidates the 84 frozen proposed identities, compiled gaps and isolated bridge topology and readies exact financial day-count GREEN. No product oracle pass or provider, registry or distribution admission is claimed.
 
