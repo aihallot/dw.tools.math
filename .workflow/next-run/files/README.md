@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.595 (RS928): [Bounded exponential GREEN sampling](docs/planning/decisions/m17-exponential-sampling-green-rs928.md) stages explicit versioned sampling and replay; local qualification pending.
+Current roadmap revision 0.1.596 (RS929): [Bounded binomial GREEN evaluation](docs/planning/decisions/m17-binomial-evaluation-green-rs929.md) stages mass and direct tails with explicit table-work limits; local qualification pending.
+
+Prior roadmap revision 0.1.595 (RS928): [Bounded exponential GREEN sampling](docs/planning/decisions/m17-exponential-sampling-green-rs928.md) delivered 110 tests first pass, without new admission.
 
 Prior roadmap revision 0.1.594 (RS927): [First exponential GREEN evaluation](docs/planning/decisions/m17-exponential-evaluation-green-rs927.md) delivered 104 passing tests after one pre-allocation correction; no new admission.
 
