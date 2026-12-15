@@ -108,6 +108,34 @@ public sealed class NormalDistribution64
         throw new ArithmeticException("Inverse convergence not established.");
     }
 
+    public const string SamplingTransformId = "splitmix64-normal-box-muller/v1";
+
+    /// <summary>Two raw words, one Box-Muller evaluation, no cached spare.
+    /// The first uniform is open; the second is half-open. Sampling is not
+    /// truncated to the evaluation domain. Unrepresentable projections refuse.
+    /// </summary>
+    public double Sample(SplitMix64Random generator, string transformId,
+        int maxRawDraws, int maxNumericalSteps)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported normal sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 2 or > 65536)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        if (maxNumericalSteps is < 1 or > 65536)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        double u = ((generator.NextUInt64() >> 12) + 0.5d) / 4503599627370496d;
+        double v = generator.NextUnitInterval();
+        double z = global::System.Math.Sqrt(-2d * global::System.Math.Log(u)) *
+            global::System.Math.Cos(2d * global::System.Math.PI * v);
+        double offset = StandardDeviation * z;
+        double result = Mean + offset;
+        if (!double.IsFinite(result) || !double.IsFinite(offset) ||
+            (z != 0d && (offset == 0d || result == Mean)))
+            throw new ArithmeticException("Normal sample projection not representable.");
+        return result;
+    }
+
     public double CumulativeProbability(double value)
     {
         double z = Standardize(value);
