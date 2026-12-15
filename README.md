@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.607 (RS940): [Bounded Gamma sampling GREEN](docs/planning/decisions/m17-gamma-sampling-green-rs940.md) stages one-word sampling and checkpoint replay; local qualification pending.
+Current roadmap revision 0.1.608 (RS941): [Bounded beta evaluation GREEN](docs/planning/decisions/m17-beta-evaluation-green-rs941.md) stages density and direct tails; local qualification pending.
+
+Prior roadmap revision 0.1.607 (RS940): [Bounded Gamma sampling GREEN](docs/planning/decisions/m17-gamma-sampling-green-rs940.md) delivered 169 tests first pass.
 
 Prior roadmap revision 0.1.606 (RS939): [Bounded Gamma inverse GREEN](docs/planning/decisions/m17-gamma-quantile-green-rs939.md) delivered 164 tests first pass.
 
