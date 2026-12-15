@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.584 (RS917): [Bounded financial-series VERIFY closure](docs/planning/decisions/m14-financial-series-verify-closure-rs917.md) stages C03 closure from 84 reconciled identities and eight Documented-only types; C04 remains not-ready pending M13-W02-C05. Local structural qualification pending.
+Current roadmap revision 0.1.585 (RS918): [M14 temporal gate hold and M17 distribution RED readiness](docs/planning/decisions/m14-temporal-gate-hold-and-m17-distribution-red-readiness-rs918.md) stages M14 hold at the existing Discovery dependency and readies only independent M17-W01-C01 RED. No admission.
+
+Prior roadmap revision 0.1.584 (RS917): [Bounded financial-series VERIFY closure](docs/planning/decisions/m14-financial-series-verify-closure-rs917.md) closed C03 on its first attempt; C04 remains not-ready pending M13-W02-C05.
 
 Prior roadmap revision 0.1.583 (RS916): [Bounded financial-series API and Discovery disposition](docs/planning/decisions/m14-financial-series-api-disposition-rs916.md) delivered 19 passing tests, eight source-pinned Documented-only types and reconciled 84 frozen identities without admission.
 
