@@ -1,0 +1,3 @@
+# First bounded exponential GREEN evaluation (RS927)
+
+RS926 closed RED with 102 passing tests. This slice stages a finite positive-rate binary64 exponential law with density, direct survival, stable CDF and quantile. The scaled coordinate is bounded by 700; nonfinite inputs, positive underflow and unsupported results refuse. Quantile one refuses. The independent decimal RED fixtures remain, with the absence assertion replaced by product checks. No sampler, dependency, Discovery admission or publication. Remaining distributions and VERIFY stay open. Local compilation and numerical checks are pending.

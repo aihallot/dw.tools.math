@@ -8,10 +8,41 @@ namespace Dw.Tools.Math.Statistics.Tests;
 public sealed class M17ExponentialRedTests
 {
     [TestMethod]
-    public void ObserveExponentialTypeAbsentBeforeGreen()
+    public void ExponentialProductMatchesIndependentMedian()
     {
-        Assert.IsNull(typeof(BernoulliDistribution64).Assembly.GetType(
-            "Dw.Tools.Math.Statistics.ExponentialDistribution64"));
+        var law = new ExponentialDistribution64(2d);
+        Assert.AreEqual(2d, law.Rate);
+        Assert.AreEqual((double)(LnTwo() / 2m), law.Quantile(0.5d), 1e-14);
+        Assert.AreEqual(0.5d, law.CumulativeProbability((double)(LnTwo() / 2m)), 1e-14);
+        Assert.AreEqual(1d, law.ProbabilityDensity((double)(LnTwo() / 2m)), 1e-14);
+    }
+
+    [TestMethod]
+    public void ExponentialProductPreservesSmallCdfAndDirectTail()
+    {
+        var law = new ExponentialDistribution64(1d);
+        Assert.AreEqual((double)SmallCdf(0.000000000001m), law.CumulativeProbability(1e-12), 1e-24);
+        Assert.AreEqual(4.248354255291589e-18, law.SurvivalProbability(40d), 1e-30);
+        Assert.AreEqual(1.0000000000005e-12, law.Quantile(1e-12), 1e-24);
+    }
+
+    [TestMethod]
+    public void ExponentialProductSupportAndRefusals()
+    {
+        var law = new ExponentialDistribution64(2d);
+        Assert.AreEqual(0d, law.ProbabilityDensity(-1d));
+        Assert.AreEqual(0d, law.CumulativeProbability(-1d));
+        Assert.AreEqual(1d, law.SurvivalProbability(-1d));
+        Assert.AreEqual(2d, law.ProbabilityDensity(0d));
+        Assert.AreEqual(0d, law.Quantile(0d));
+        Assert.IsTrue(law.SurvivalProbability(350d) > 0d);
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new ExponentialDistribution64(0d));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new ExponentialDistribution64(double.NaN));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => law.Quantile(1d));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => law.CumulativeProbability(double.PositiveInfinity));
+        Assert.ThrowsException<ArithmeticException>(() => law.SurvivalProbability(351d));
+        Assert.ThrowsException<ArithmeticException>(() => new ExponentialDistribution64(1e-300).ProbabilityDensity(700e300));
+        Assert.ThrowsException<ArithmeticException>(() => new ExponentialDistribution64(double.Epsilon).Quantile(0.5d));
     }
 
     private static decimal LnTwo()
