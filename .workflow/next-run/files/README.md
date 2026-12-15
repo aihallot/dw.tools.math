@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.608 (RS941): [Bounded beta evaluation GREEN](docs/planning/decisions/m17-beta-evaluation-green-rs941.md) stages density and direct tails; local qualification pending.
+Current roadmap revision 0.1.609 (RS942): [Bounded beta inverse GREEN](docs/planning/decisions/m17-beta-quantile-green-rs942.md) stages finite inverse; local qualification pending.
+
+Prior roadmap revision 0.1.608 (RS941): [Bounded beta evaluation GREEN](docs/planning/decisions/m17-beta-evaluation-green-rs941.md) delivered 174 tests first pass.
 
 Prior roadmap revision 0.1.607 (RS940): [Bounded Gamma sampling GREEN](docs/planning/decisions/m17-gamma-sampling-green-rs940.md) delivered 169 tests first pass.
 
