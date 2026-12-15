@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.591 (RS924): [Distribution algorithm selection RED](docs/planning/decisions/m17-distribution-algorithm-selection-rs924.md) documents candidate numerical algorithms and acceptance boundaries; local controls pending. No admission.
+Current roadmap revision 0.1.592 (RS925): [Exponential RED fixtures](docs/planning/decisions/m17-exponential-red-fixtures-rs925.md) stages independent executable references and absence observation; local controls pending. No admission.
+
+Prior roadmap revision 0.1.591 (RS924): [Distribution algorithm selection RED](docs/planning/decisions/m17-distribution-algorithm-selection-rs924.md) documents candidate numerical algorithms and acceptance boundaries; 97 retained tests delivered first pass. No admission.
 
 Prior roadmap revision 0.1.590 (RS923): [Distribution sampling and replay RED](docs/planning/decisions/m17-distribution-sampling-replay-rs923.md) proposes explicit draw budgets and replay contracts; 97 retained tests delivered first pass. No admission.
 
