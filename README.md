@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.601 (RS934): [Bounded Poisson sampling GREEN](docs/planning/decisions/m17-poisson-sampling-green-rs934.md) stages versioned sampling; local qualification pending.
+Current roadmap revision 0.1.602 (RS935): [Bounded normal evaluation GREEN](docs/planning/decisions/m17-normal-evaluation-green-rs935.md) stages density and direct tails; local qualification pending.
+
+Prior roadmap revision 0.1.601 (RS934): [Bounded Poisson sampling GREEN](docs/planning/decisions/m17-poisson-sampling-green-rs934.md) delivered 143 tests first pass.
 
 Prior roadmap revision 0.1.600 (RS933): [Bounded Poisson inverse GREEN](docs/planning/decisions/m17-poisson-quantile-green-rs933.md) delivered 138 tests first pass.
 
