@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.592 (RS925): [Exponential RED fixtures](docs/planning/decisions/m17-exponential-red-fixtures-rs925.md) stages independent executable references and absence observation; local controls pending. No admission.
+Current roadmap revision 0.1.593 (RS926): [Bounded distribution RED closure](docs/planning/decisions/m17-distribution-red-closure-rs926.md) stages readiness for the first exponential GREEN slice; all other distribution qualification and HOLDs retained. No admission.
+
+Prior roadmap revision 0.1.592 (RS925): [Exponential RED fixtures](docs/planning/decisions/m17-exponential-red-fixtures-rs925.md) delivered 102 tests first pass; exponential absence and independent analytic fixture identities observed, not product qualification.
 
 Prior roadmap revision 0.1.591 (RS924): [Distribution algorithm selection RED](docs/planning/decisions/m17-distribution-algorithm-selection-rs924.md) documents candidate numerical algorithms and acceptance boundaries; 97 retained tests delivered first pass. No admission.
 
