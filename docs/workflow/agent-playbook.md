@@ -1,13 +1,13 @@
 ---
 schemaVersion: 1
 documentId: "dw.tools.workflow.guidance.agent-playbook"
-documentVersion: 15
+documentVersion: 16
 kind: "guidance"
 title: "Agent Playbook"
 owner: "dw.tools.workflow"
 status: "generated"
 managedBy: "dw.tools.workflow/guidance-pack-v2"
-sourceOfTruth: "src/dw.tools.workflow/GuidancePackV032Draft.cs#AgentPlaybook"
+sourceOfTruth: "src/dw.tools.workflow/GuidancePackV033Draft.cs#AgentPlaybook"
 ---
 # Agent Playbook
 
@@ -110,6 +110,20 @@ Author the thinnest coherent roadmap that preserves known product direction. Kee
 A repeated one-run -> one-milestone -> one-work-package -> one-phase -> one-task chain is a planning smell, not an automatic schema error. Use it only when the product outcome is genuinely atomic and the structure adds durable meaning. Never create upper-level nodes solely because the next RS needs somewhere to attach.
 
 When a newly accepted request does not fit the current roadmap, do not implement it as untracked work. Map it to existing authority, refine lower-level work, or explicitly defer or replan it. Do not invent a second backlog store; repository-owned backlog representation and projection are separate capabilities.
+## Stop when the objective is sufficient for this stage
+
+Before decomposing more tasks or preparing another refinement run, compare the actual observable outcome with the agreed current-stage success or sufficient criteria. Use the existing completion condition when no strategic target is authored; do not impose a strategic schema or extra planning ceremony.
+
+- Prefer a usable vertical slice that connects the necessary domain, persistence and user interface (or the relevant observable CLI, API or service outcome). A deliberately scoped foundation may be sufficient for its own stage, but foundation tests alone do not prove a promised user-facing result.
+- When the agreed criteria are met and no material blocker remains, record factual evidence, state that the current-stage objective is sufficient, and close or deliberately pause the stage through the existing planning authority. Stop optional refinement and choose the next needed capability explicitly.
+- Defer optional polish, hardening, research or additional maturity to the existing backlog or explicit revisit criteria. Do not invent mandatory subtasks merely because further technical improvement is possible.
+- Continue the smallest coherent slice when acceptance, correctness, security, integration, rollback or an owner gate remains unmet. Explain the user impact or record an explicit HOLD; sufficiency never waives a legitimate gate.
+- Reuse authored strategic sufficient criteria, steering, revisit and the existing no-movement review when applicable. The agent and owner judge product value; no arbitrary run count proves sufficiency or authorizes automatic stopping, priority selection or release.
+
+Illustrative examples, not claims about any consumer: an agreed inventory browsing slice is sufficient when a user can actually browse persisted inventory and the agreed acceptance checks pass; optional sorting polish can wait. If only inventory model tests pass and the promised browsing interface is absent, do not claim that slice is delivered. A foundation-only stage may be closed against its own explicit criteria without claiming end-user functionality.
+
+Source guidance and synthetic examples are not evidence of installed guidance or natural consumer adoption. Keep those claims tied to separately observed evidence; do not manufacture dogfood or add an operator command.
+
 ## Optional .NET NuGet local-feed inspection and planning
 
 Only when the executing tool supports the `nuget` CLI and the repository voluntarily develops .NET packages, an agent may inspect an explicitly selected local feed or preview calendar versions. This is not a requirement for non-.NET repositories and not an additional step before normal `dwf run next`.
