@@ -6,7 +6,7 @@ p.Workflow.RequirePriorSuccess("RS941",1,"feat: add bounded beta density and dir
 p.Require.JsonValueEquals(".workflow/runs/RS941/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
 p.Require.JsonValueEquals(".workflow/runs/RS941/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.608"),JsonValue.Create("0.1.609"));
-foreach(var path in new string[]{"tests/projects/dw.tools.math.statistics.tests/M17BetaQuantileTests.cs","docs/planning/decisions/m17-beta-quantile-green-rs942.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+foreach(var path in new string[]{"src/projects/dw.tools.math.statistics/BetaDistribution64.cs","tests/projects/dw.tools.math.statistics.tests/M17BetaQuantileTests.cs","docs/planning/decisions/m17-beta-quantile-green-rs942.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C01")!;
  var green=chunk["tasks"]!.AsArray()[0]!["subtasks"]!.AsArray()[1]!;
