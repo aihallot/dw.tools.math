@@ -108,4 +108,23 @@ public sealed class BetaDistribution64
             if(stable==3)return h;
         }
     }
+    public const string SamplingTransformId = "splitmix64-beta-inverse-cdf/v1";
+
+    /// <summary>Consumes exactly one raw word for a valid request. The explicit
+    /// total numerical budget and the constructor tail budget bound inverse work.
+    /// Zero maps to zero. Numerical refusal leaves the word consumed; no cache,
+    /// redraw, rollback or clipping. Bitwise replay is runtime-profile scoped.</summary>
+    public double Sample(SplitMix64Random generator, string transformId,
+        int maxRawDraws, int maxNumericalSteps)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported Beta sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 1 or > 65536)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        if (maxNumericalSteps is < 1 or > MaximumNumericalSteps)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        return Quantile(generator.NextUnitInterval(), maxNumericalSteps);
+    }
+
 }
