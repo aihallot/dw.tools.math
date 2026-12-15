@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.590",
+  "plan_version": "0.1.591",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -19671,7 +19671,10 @@
         ".workflow/runs/RS921/preparation-proof.json",
         "docs/planning/decisions/m17-distribution-sampling-replay-rs923.md",
         ".aura/workflow/reports/RS922/attempt-001.json",
-        ".workflow/runs/RS922/preparation-proof.json"
+        ".workflow/runs/RS922/preparation-proof.json",
+        "docs/planning/decisions/m17-distribution-algorithm-selection-rs924.md",
+        ".aura/workflow/reports/RS923/attempt-001.json",
+        ".workflow/runs/RS923/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -19714,8 +19717,8 @@
           ]
         }
       ],
-      "readiness": "RED active: sampling and replay candidate contracts documented; remaining algorithm selection and closure open.",
-      "refinement": "Inspect actual compiled public distribution contracts and candidate reusable special-function or distribution implementations across existing Math projects before proposing APIs. Existing BernoulliDistribution64, ContinuousUniformDistribution64, SplitMix64Random, position codec and bounded rejection transform provide finite support, replay and counter/word-consumption semantics that must not change. Distinguish discrete mass versus continuous density, CDF and tail/complement, generalized inverse and endpoint choices, degenerate/support/domain refusal, floating overflow/underflow and cancellation, and explicit raw-draw/iteration budgets. Freeze independent exact small binomial and Poisson reference cases and independently sourced analytic/reference normal, exponential, Gamma and beta values; qualify tail and inverse behavior against stated bounded error scopes, not a universal bound. Distinguish exact deterministic raw words from approximate distribution transforms; require explicit algorithm/version, seed/counter replay and budget exhaustion behavior per sampler; avoid implicit RNG, hidden state, ambient randomness, global provider choice or new third-party dependencies. Observe current compiled roster, retain historical distribution and bounded-sampling vectors with locked/audited tests before selecting bounded GREEN slices. No code change in readiness, no provider, registry or distribution admission. All original acceptance retained; C02 and subsequent M17 phases remain planned. RS919 stages eighteen analytic references and retained compiled observation; local qualification pending. RS919 delivered 72 passing tests after one preparation and one allocated failure. RS920 stages sixteen supplemental domain and tail references; no product execution claimed. RS920 delivered 72 retained tests after one pre-attempt correction. RS921 stages eight supplemental analytic references and candidate numerical bounds; no product execution claimed. RS921 delivered 72 retained tests on first pass. RS922 documents the existing exact combinatorial, bounded Gamma and univariate kernel reuse limits; no new distribution qualification claimed. RS922 delivered 97 retained tests first pass. RS923 proposes bounded sampling and replay contracts; no new product qualification."
+      "readiness": "RED active: numerical algorithm candidates documented; reference coverage and executable RED tests pending.",
+      "refinement": "Inspect actual compiled public distribution contracts and candidate reusable special-function or distribution implementations across existing Math projects before proposing APIs. Existing BernoulliDistribution64, ContinuousUniformDistribution64, SplitMix64Random, position codec and bounded rejection transform provide finite support, replay and counter/word-consumption semantics that must not change. Distinguish discrete mass versus continuous density, CDF and tail/complement, generalized inverse and endpoint choices, degenerate/support/domain refusal, floating overflow/underflow and cancellation, and explicit raw-draw/iteration budgets. Freeze independent exact small binomial and Poisson reference cases and independently sourced analytic/reference normal, exponential, Gamma and beta values; qualify tail and inverse behavior against stated bounded error scopes, not a universal bound. Distinguish exact deterministic raw words from approximate distribution transforms; require explicit algorithm/version, seed/counter replay and budget exhaustion behavior per sampler; avoid implicit RNG, hidden state, ambient randomness, global provider choice or new third-party dependencies. Observe current compiled roster, retain historical distribution and bounded-sampling vectors with locked/audited tests before selecting bounded GREEN slices. No code change in readiness, no provider, registry or distribution admission. All original acceptance retained; C02 and subsequent M17 phases remain planned. RS919 stages eighteen analytic references and retained compiled observation; local qualification pending. RS919 delivered 72 passing tests after one preparation and one allocated failure. RS920 stages sixteen supplemental domain and tail references; no product execution claimed. RS920 delivered 72 retained tests after one pre-attempt correction. RS921 stages eight supplemental analytic references and candidate numerical bounds; no product execution claimed. RS921 delivered 72 retained tests on first pass. RS922 documents the existing exact combinatorial, bounded Gamma and univariate kernel reuse limits; no new distribution qualification claimed. RS922 delivered 97 retained tests first pass. RS923 proposes bounded sampling and replay contracts; no new product qualification. RS923 delivered 97 retained tests first pass. RS924 selects numerical algorithm candidates; no new product qualification."
     },
     {
       "id": "M17-W01-C02",
