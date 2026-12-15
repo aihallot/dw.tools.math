@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.588",
+  "plan_version": "0.1.589",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -19649,12 +19649,33 @@
         "docs/planning/decisions/m17-distribution-numerical-refinement-rs921.md",
         "docs/planning/evidence/m17-distribution-numerical-oracles-rs921.json",
         ".aura/workflow/reports/RS920/attempt-001.json",
-        ".workflow/runs/RS920/preparation-proof.json"
+        ".workflow/runs/RS920/preparation-proof.json",
+        "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+        "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+        "src/projects/dw.tools.math.scientific/SpecialFunctionBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.scientific/BoundedExactScientific.cs",
+        "src/projects/dw.tools.math.scientific/ExactScientificContracts.cs",
+        "src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj",
+        "src/projects/dw.tools.math.scientific/packages.lock.json",
+        "src/projects/dw.tools.math.analysis/BoundedUnivariateAnalysis64.cs",
+        "src/projects/dw.tools.math.analysis/UnivariateBoundaryAudit64.cs",
+        "src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj",
+        "src/projects/dw.tools.math.analysis/packages.lock.json",
+        "tests/projects/dw.tools.math.scientific.tests/M6W02C01T1Tests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/M6W02C02T1Tests.cs",
+        "tests/projects/dw.tools.math.scientific.tests/M6W02C02T2Tests.cs",
+        "tests/projects/dw.tools.math.analysis.tests/M6W01C02T1Tests.cs",
+        "tests/projects/dw.tools.math.analysis.tests/M6W01C02T2Tests.cs",
+        "docs/planning/decisions/m17-distribution-kernel-reuse-rs922.md",
+        ".aura/workflow/reports/RS921/attempt-001.json",
+        ".workflow/runs/RS921/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
-        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
+        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
+        "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W02C01T1Tests.FiveChooseTwoIsTen|FullyQualifiedName~M6W02C01T1Tests.FiftyTwoChooseFiveIndependentOracle|FullyQualifiedName~M6W02C01T1Tests.BinomialArgumentOverHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.FactorialBeyondHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialOutputBudgetRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialStepBudgetRefuses|FullyQualifiedName~M6W02C02T1Tests.GammaAtTwentyMatchesIndependentFactorialReference|FullyQualifiedName~M6W02C02T1Tests.GammaBelowHalfOutsideQualifiedSubsetRefuses|FullyQualifiedName~M6W02C02T1Tests.AboveHardRealPolicyLimitRefuses|FullyQualifiedName~M6W02C02T1Tests.NoRealApproximationClaimsProvenErrorBound|FullyQualifiedName~M6W02C02T1Tests.ExponentialAboveRealHardBoundRefuses|FullyQualifiedName~M6W02C02T2Tests.GammaAboveTwentyOutsideRange|FullyQualifiedName~M6W02C02T2Tests.GammaResultUncertified|FullyQualifiedName~M6W02C02T2Tests.ExpOutsideLimit\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
+        "dotnet test tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W01C02T1Tests.RootReportsActualIterationAndFunctionBudgets|FullyQualifiedName~M6W01C02T1Tests.RootNeverCertifiesUnprovedErrorBound|FullyQualifiedName~M6W01C02T1Tests.MissingBracketProducesTypedNonpartialRefusal|FullyQualifiedName~M6W01C02T1Tests.IterationLimitIsNonconvergenceNotPartialRoot|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsObservedEstimationNotRigorousBound|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsBoundedEvaluationCount|FullyQualifiedName~M6W01C02T1Tests.SimpsonRejectsBudgetExhaustionWithoutPartialIntegral|FullyQualifiedName~M6W01C02T2Tests.NarrowBracketIsNotSufficientIfResidualIsLarge|FullyQualifiedName~M6W01C02T2Tests.LegacyBisectionRetainsItsUncertifiedWidthSuccess|FullyQualifiedName~M6W01C02T2Tests.QuadratureWithoutRegularityAssumptionRefuses|FullyQualifiedName~M6W01C02T2Tests.StrongToleranceWithTinyBudgetRefuses\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
       ],
       "evidence": [],
       "tasks": [
@@ -19690,8 +19711,8 @@
           ]
         }
       ],
-      "readiness": "RED active: candidate numerical profile staged; kernel observation and sampling remain open.",
-      "refinement": "Inspect actual compiled public distribution contracts and candidate reusable special-function or distribution implementations across existing Math projects before proposing APIs. Existing BernoulliDistribution64, ContinuousUniformDistribution64, SplitMix64Random, position codec and bounded rejection transform provide finite support, replay and counter/word-consumption semantics that must not change. Distinguish discrete mass versus continuous density, CDF and tail/complement, generalized inverse and endpoint choices, degenerate/support/domain refusal, floating overflow/underflow and cancellation, and explicit raw-draw/iteration budgets. Freeze independent exact small binomial and Poisson reference cases and independently sourced analytic/reference normal, exponential, Gamma and beta values; qualify tail and inverse behavior against stated bounded error scopes, not a universal bound. Distinguish exact deterministic raw words from approximate distribution transforms; require explicit algorithm/version, seed/counter replay and budget exhaustion behavior per sampler; avoid implicit RNG, hidden state, ambient randomness, global provider choice or new third-party dependencies. Observe current compiled roster, retain historical distribution and bounded-sampling vectors with locked/audited tests before selecting bounded GREEN slices. No code change in readiness, no provider, registry or distribution admission. All original acceptance retained; C02 and subsequent M17 phases remain planned. RS919 stages eighteen analytic references and retained compiled observation; local qualification pending. RS919 delivered 72 passing tests after one preparation and one allocated failure. RS920 stages sixteen supplemental domain and tail references; no product execution claimed. RS920 delivered 72 retained tests after one pre-attempt correction. RS921 stages eight supplemental analytic references and candidate numerical bounds; no product execution claimed."
+      "readiness": "RED active: existing numerical kernel boundaries observed; sampling and final bounded slice selection remain open.",
+      "refinement": "Inspect actual compiled public distribution contracts and candidate reusable special-function or distribution implementations across existing Math projects before proposing APIs. Existing BernoulliDistribution64, ContinuousUniformDistribution64, SplitMix64Random, position codec and bounded rejection transform provide finite support, replay and counter/word-consumption semantics that must not change. Distinguish discrete mass versus continuous density, CDF and tail/complement, generalized inverse and endpoint choices, degenerate/support/domain refusal, floating overflow/underflow and cancellation, and explicit raw-draw/iteration budgets. Freeze independent exact small binomial and Poisson reference cases and independently sourced analytic/reference normal, exponential, Gamma and beta values; qualify tail and inverse behavior against stated bounded error scopes, not a universal bound. Distinguish exact deterministic raw words from approximate distribution transforms; require explicit algorithm/version, seed/counter replay and budget exhaustion behavior per sampler; avoid implicit RNG, hidden state, ambient randomness, global provider choice or new third-party dependencies. Observe current compiled roster, retain historical distribution and bounded-sampling vectors with locked/audited tests before selecting bounded GREEN slices. No code change in readiness, no provider, registry or distribution admission. All original acceptance retained; C02 and subsequent M17 phases remain planned. RS919 stages eighteen analytic references and retained compiled observation; local qualification pending. RS919 delivered 72 passing tests after one preparation and one allocated failure. RS920 stages sixteen supplemental domain and tail references; no product execution claimed. RS920 delivered 72 retained tests after one pre-attempt correction. RS921 stages eight supplemental analytic references and candidate numerical bounds; no product execution claimed. RS921 delivered 72 retained tests on first pass. RS922 documents the existing exact combinatorial, bounded Gamma and univariate kernel reuse limits; no new distribution qualification claimed."
     },
     {
       "id": "M17-W01-C02",
