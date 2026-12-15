@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.586 (RS919): [Distribution RED observation](docs/planning/decisions/m17-distribution-red-observation-rs919.md) stages compiled observation and eighteen proposed analytic references. Local qualification pending; no admission.
+Current roadmap revision 0.1.587 (RS920): [Distribution domain and tail RED refinement](docs/planning/decisions/m17-distribution-domain-refinement-rs920.md) stages sixteen supplemental proposed references and explicit evaluation boundaries. No admission.
+
+Prior roadmap revision 0.1.586 (RS919): [Distribution RED observation](docs/planning/decisions/m17-distribution-red-observation-rs919.md) stages compiled observation and eighteen proposed analytic references. Local qualification pending; no admission.
 
 Prior roadmap revision 0.1.585 (RS918): [M14 temporal gate hold and M17 distribution RED readiness](docs/planning/decisions/m14-temporal-gate-hold-and-m17-distribution-red-readiness-rs918.md) stages M14 hold at the existing Discovery dependency and readies only independent M17-W01-C01 RED. No admission.
 
