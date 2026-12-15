@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.581 (RS914): [Independent versioned calendar-window VERIFY](docs/planning/decisions/m14-calendar-window-independent-verify-rs914.md) stages 26 frozen calendar-window identities and a 366-window independent midnight scan. Local results pending; no admission.
+Current roadmap revision 0.1.582 (RS915): [Independent irregular-series VERIFY](docs/planning/decisions/m14-irregular-series-independent-verify-rs915.md) stages 28 frozen identities and 432 independent bucket comparisons across 108 rational-coordinate scenarios. Local results pending; no admission.
+
+Prior roadmap revision 0.1.581 (RS914): [Independent versioned calendar-window VERIFY](docs/planning/decisions/m14-calendar-window-independent-verify-rs914.md) delivered 26 frozen calendar-window identities, 366 independent midnight windows and 75 passing tests on its first attempt.
 
 Prior roadmap revision 0.1.580 (RS913): [Independent financial day-count VERIFY](docs/planning/decisions/m14-financial-day-count-independent-verify-rs913.md) delivered 30 frozen financial identities, 475 independent comparisons and 152 passing tests on its first attempt.
 
