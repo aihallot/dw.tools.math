@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "invocationId": "run-next-20261215T144521Z-49b4f9f35ee4b688",
+  "runId": "RS931",
+  "commandMode": "run-next",
+  "outcome": "failed",
+  "failureStage": "pre-attempt",
+  "failureClassification": "workflow-refusal",
+  "attemptAllocated": false,
+  "authorityBaselineCommit": "a50e143aca162d266fac04ffb83bbd5de81bb395",
+  "startedAtUtc": "2026-12-15T14:45:21.5232136\u002B00:00",
+  "completedAtUtc": "2026-12-15T14:45:45.7071377\u002B00:00",
+  "durationMilliseconds": 24183,
+  "workingTreeChanged": false,
+  "changedPaths": [],
+  "error": "Run preparation gate RS931 failed before attempt allocation. classification=payload-compilation. The pending C# payload failed compilation preflight before attempt allocation. No attempt was started, no payload was executed, and no repository mutation was authorized.\r\nProcess status: timedOut=false cancelled=false exitCode=1 workflowExitCode=1 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=300000 durationMilliseconds=1506\r\nStandard output:\r\n  Determining projects to restore...\r\n  Restored E:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-a33b9b40f89a4a9f960a7786dfc592ee\\repository\\.workflow\\runs\\RS931\\payload.cs.csproj (in 193 ms).\r\nE:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-a33b9b40f89a4a9f960a7786dfc592ee\\repository\\.workflow\\runs\\RS931\\payload.cs(16,269): error IL2026: Using member \u0027System.Text.Json.Nodes.JsonArray.Add\u003CT\u003E(T)\u0027 which has \u0027RequiresUnreferencedCodeAttribute\u0027 can break functionality when trimming application code. Creating JsonValue instances with non-primitive types is not compatible with trimming. It can result in non-primitive types being serialized, which may have their members trimmed.\r\nE:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-a33b9b40f89a4a9f960a7786dfc592ee\\repository\\.workflow\\runs\\RS931\\payload.cs(16,269): error IL3050: Using member \u0027System.Text.Json.Nodes.JsonArray.Add\u003CT\u003E(T)\u0027 which has \u0027RequiresDynamicCodeAttribute\u0027 can break functionality when AOT compiling. Creating JsonValue instances with non-primitive types requires generating code at runtime.\r\nStandard error:\r\n\u003Cempty\u003E\r\nPayload SDK AOT-safe JSON array hint:\r\n  Avoid JsonArray.Add\u003CT\u003E(T) for payload-authored arrays; it can trigger IL2026/IL3050 under the strict compilation gate.\r\n  JsonArray Json.StringArray(String[] values)\r\n  JsonArray Json.Array(JsonNode[] nodes) The source repository remains unchanged and no durable attempt was created.",
+  "errorOriginalBytes": 1922,
+  "errorSha256": "ca0d1c0f353d9872ce4d84935844229b9db154d83681e7b2931af04cb012b3ae",
+  "errorTruncated": false,
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/preselection-rs931/run-next-20261215T144521Z-49b4f9f35ee4b688",
+  "preselectionProducerEventAnchor": {
+    "schemaVersion": 1,
+    "kind": "local-prospective-producer-event-anchor",
+    "captureStatus": "captured",
+    "runId": "RS931",
+    "invocationId": "run-next-20261215T144521Z-49b4f9f35ee4b688",
+    "sourceHead": "a50e143aca162d266fac04ffb83bbd5de81bb395",
+    "committedRequestSha256": "5c24eca119017219aedd74fd46e04bdf76a70de0d6ef9865f6f91f45c499a23f",
+    "events": [
+      {
+        "file": "0001.json",
+        "sha256": "b8cf34b55bc0bd29f0f7b9770a009cfa16f0dbffd152b766f99fe8f54fb19b24",
+        "directory": "."
+      },
+      {
+        "file": "0002.json",
+        "sha256": "d0ff8729d7046f85ae1377fd5f313aff3f33133626579d0ce125a5b571697005",
+        "directory": "staged"
+      },
+      {
+        "file": "0003.json",
+        "sha256": "d155ae207dc935d598afa9da28a3b2321b023a171ac8e072075ed6e72a7e468f",
+        "directory": "staged/docs"
+      },
+      {
+        "file": "0004.json",
+        "sha256": "f658a14328f2ea68b7fdcf847dce42e7b17c0a98b7475d6be44d08373b405c75",
+        "directory": "staged/docs/planning"
+      },
+      {
+        "file": "0005.json",
+        "sha256": "19c98fcd6b26418715197cb8ff7ac86e576814e5db6bfcde9ae12fdce732b5c4",
+        "directory": "staged/docs/planning/decisions"
+      },
+      {
+        "file": "0006.json",
+        "sha256": "0cca1722c0e74068bc77c8791ccba7022a45541c45c2e5cc4e18408cd632d944",
+        "directory": "staged/src"
+      },
+      {
+        "file": "0007.json",
+        "sha256": "5f14ffde61be7fac6659c4ed2da0e59edaee47ec1ff3509bb6fd74ee131b8932",
+        "directory": "staged/src/projects"
+      },
+      {
+        "file": "0008.json",
+        "sha256": "6a104f581f0dca116502f17fe68b798d596779ce216141fb7600541f700889cf",
+        "directory": "staged/src/projects/dw.tools.math.statistics"
+      },
+      {
+        "file": "0009.json",
+        "sha256": "71028fdf88ffb4ffeb8ef5995a523267e625d17d84c19cc0975d3c199c0fcbbc",
+        "directory": "staged/tests"
+      },
+      {
+        "file": "0010.json",
+        "sha256": "0095e56d63ea6163b75296c8d5b31847879f9d9f6bf90c73264605ac7015de3f",
+        "directory": "staged/tests/projects"
+      },
+      {
+        "file": "0011.json",
+        "sha256": "093b0147f5842736a356f3b113e7e9072ce7541e95f6349b41f2d031aaa73f23",
+        "directory": "staged/tests/projects/dw.tools.math.statistics.tests"
+      }
+    ],
+    "producerOriginIndependentlyAuthenticated": false,
+    "quarantineAuthorized": false
+  }
+}
