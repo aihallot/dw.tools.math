@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.583 (RS916): [Bounded financial-series API and Discovery disposition](docs/planning/decisions/m14-financial-series-api-disposition-rs916.md) stages eight Documented-only types and reconciles 84 frozen reference identities against delivered local receipts. Local compiled qualification pending; no admission.
+Current roadmap revision 0.1.584 (RS917): [Bounded financial-series VERIFY closure](docs/planning/decisions/m14-financial-series-verify-closure-rs917.md) stages C03 closure from 84 reconciled identities and eight Documented-only types; C04 remains not-ready pending M13-W02-C05. Local structural qualification pending.
+
+Prior roadmap revision 0.1.583 (RS916): [Bounded financial-series API and Discovery disposition](docs/planning/decisions/m14-financial-series-api-disposition-rs916.md) delivered 19 passing tests, eight source-pinned Documented-only types and reconciled 84 frozen identities without admission.
 
 Prior roadmap revision 0.1.582 (RS915): [Independent irregular-series VERIFY](docs/planning/decisions/m14-irregular-series-independent-verify-rs915.md) delivered 28 frozen identities, 108 scenarios, 432 independent bucket comparisons and 59 passing tests on its first attempt.
 
