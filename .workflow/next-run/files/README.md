@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.582 (RS915): [Independent irregular-series VERIFY](docs/planning/decisions/m14-irregular-series-independent-verify-rs915.md) stages 28 frozen identities and 432 independent bucket comparisons across 108 rational-coordinate scenarios. Local results pending; no admission.
+Current roadmap revision 0.1.583 (RS916): [Bounded financial-series API and Discovery disposition](docs/planning/decisions/m14-financial-series-api-disposition-rs916.md) stages eight Documented-only types and reconciles 84 frozen reference identities against delivered local receipts. Local compiled qualification pending; no admission.
+
+Prior roadmap revision 0.1.582 (RS915): [Independent irregular-series VERIFY](docs/planning/decisions/m14-irregular-series-independent-verify-rs915.md) delivered 28 frozen identities, 108 scenarios, 432 independent bucket comparisons and 59 passing tests on its first attempt.
 
 Prior roadmap revision 0.1.581 (RS914): [Independent versioned calendar-window VERIFY](docs/planning/decisions/m14-calendar-window-independent-verify-rs914.md) delivered 26 frozen calendar-window identities, 366 independent midnight windows and 75 passing tests on its first attempt.
 
