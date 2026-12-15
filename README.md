@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.600 (RS933): [Bounded Poisson inverse GREEN](docs/planning/decisions/m17-poisson-quantile-green-rs933.md) stages guarded inverse crossing; local qualification pending.
+Current roadmap revision 0.1.601 (RS934): [Bounded Poisson sampling GREEN](docs/planning/decisions/m17-poisson-sampling-green-rs934.md) stages versioned sampling; local qualification pending.
+
+Prior roadmap revision 0.1.600 (RS933): [Bounded Poisson inverse GREEN](docs/planning/decisions/m17-poisson-quantile-green-rs933.md) delivered 138 tests first pass.
 
 Prior roadmap revision 0.1.599 (RS932): [Bounded Poisson evaluation GREEN](docs/planning/decisions/m17-poisson-evaluation-green-rs932.md) delivered 134 tests first pass.
 
