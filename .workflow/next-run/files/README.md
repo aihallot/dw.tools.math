@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.602 (RS935): [Bounded normal evaluation GREEN](docs/planning/decisions/m17-normal-evaluation-green-rs935.md) stages density and direct tails; local qualification pending.
+Current roadmap revision 0.1.603 (RS936): [Bounded normal inverse GREEN](docs/planning/decisions/m17-normal-quantile-green-rs936.md) stages inverse crossing; local qualification pending.
+
+Prior roadmap revision 0.1.602 (RS935): [Bounded normal evaluation GREEN](docs/planning/decisions/m17-normal-evaluation-green-rs935.md) delivered 147 tests first pass.
 
 Prior roadmap revision 0.1.601 (RS934): [Bounded Poisson sampling GREEN](docs/planning/decisions/m17-poisson-sampling-green-rs934.md) delivered 143 tests first pass.
 
