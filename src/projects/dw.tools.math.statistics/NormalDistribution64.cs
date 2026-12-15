@@ -66,6 +66,48 @@ public sealed class NormalDistribution64
         return result;
     }
 
+    /// <summary>Bounded inverse with a separate total kernel-evaluation budget.
+    /// Both standardized bracket width and relative tail residual must pass.
+    /// </summary>
+    public double Quantile(double probability, int maxTotalKernelEvaluations)
+    {
+        if (!double.IsFinite(probability) || probability <= 0d || probability >= 1d)
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        if (maxTotalKernelEvaluations is < 1 or > 262144)
+            throw new ArgumentOutOfRangeException(nameof(maxTotalKernelEvaluations));
+        if (probability == 0.5d) return Mean;
+        int remaining = maxTotalKernelEvaluations;
+        double Evaluate(double z)
+        {
+            if (remaining < RequiredTailPanels + 1)
+                throw new ArithmeticException("Inverse work budget exhausted.");
+            remaining -= RequiredTailPanels + 1;
+            return SmallTail(z);
+        }
+        double target = probability < 0.5d ? probability : 1d - probability;
+        double lo = 0d, hi = 8d;
+        if (target < Evaluate(hi))
+            throw new ArithmeticException("Outside bounded inverse profile.");
+        for (int i = 0; i < 48; i++)
+        {
+            double mid = lo + (hi - lo) / 2d;
+            double tail = Evaluate(mid);
+            if (tail > target) lo = mid;
+            else hi = mid;
+            if (hi - lo <= 1e-10 && global::System.Math.Abs(tail - target) <= target * 2e-8)
+            {
+                double signed = probability < 0.5d ? -mid : mid;
+                double result = Mean + StandardDeviation * signed;
+                double projected = Standardize(result);
+                if (global::System.Math.Abs(projected - signed) > 1e-10 ||
+                    global::System.Math.Abs(Evaluate(global::System.Math.Abs(projected)) - target) > target * 2e-8)
+                    throw new ArithmeticException("Inverse projection loses required accuracy.");
+                return result;
+            }
+        }
+        throw new ArithmeticException("Inverse convergence not established.");
+    }
+
     public double CumulativeProbability(double value)
     {
         double z = Standardize(value);
