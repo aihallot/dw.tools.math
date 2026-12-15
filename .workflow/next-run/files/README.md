@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.611 (RS944): [Distribution GREEN closure](docs/planning/decisions/m17-distribution-green-closure-rs944.md) readies independent VERIFY; local qualification pending.
+Current roadmap revision 0.1.612 (RS945): [Distribution reference VERIFY](docs/planning/decisions/m17-distribution-reference-verify-rs945.md) stages 42 direct checks; local qualification pending.
+
+Prior roadmap revision 0.1.611 (RS944): [Distribution GREEN closure](docs/planning/decisions/m17-distribution-green-closure-rs944.md) readies independent VERIFY; local qualification pending.
 
 Prior roadmap revision 0.1.610 (RS943): [Bounded beta sampling GREEN](docs/planning/decisions/m17-beta-sampling-green-rs943.md) delivered 183 tests after preselection correction.
 
