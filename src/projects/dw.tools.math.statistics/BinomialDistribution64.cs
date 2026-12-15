@@ -7,7 +7,7 @@ namespace Dw.Tools.Math.Statistics;
 /// <summary>
 /// Bounded approximate binary64 binomial mass and direct tails.
 /// Exact bounded inverse crossing is separate from approximate evaluation.
-/// Sampling is not yet admitted.
+/// Sampling uses a separate versioned finite-grid transformation.
 /// </summary>
 public sealed class BinomialDistribution64
 {
@@ -162,6 +162,32 @@ public sealed class BinomialDistribution64
                 throw new ArithmeticException("Exact binomial recurrence was not integral.");
         }
         throw new ArithmeticException("Exact binomial crossing not found.");
+    }
+
+    /// <summary>Fixed-cost high-53-bit Bernoulli sequence transformation.</summary>
+    public const string SamplingTransformId = "splitmix64-binomial-bernoulli/v1";
+
+    /// <summary>
+    /// Consume exactly Trials raw words and comparisons, including p=0 or 1.
+    /// The finite uniform grid implies success probability ceil(p*2^53)/2^53
+    /// under ideal uniform words, not exact arbitrary dyadic Bernoulli sampling.
+    /// Invalid requests and insufficient budgets refuse before drawing.
+    /// Counter exhaustion retains already consumed words, without partial result.
+    /// </summary>
+    public int Sample(SplitMix64Random generator, string transformId,
+        int maxRawDraws, int maxNumericalSteps)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported binomial sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 1 or > 65_536 || maxRawDraws < Trials)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        if (maxNumericalSteps is < 1 or > MaximumNumericalSteps || maxNumericalSteps < Trials)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        int count = 0;
+        for (int i = 0; i < Trials; i++)
+            if (generator.NextUnitInterval() < ProbabilityOfSuccess) count++;
+        return count;
     }
 
     private static double AddCompensated(double term, ref double sum, ref double correction)

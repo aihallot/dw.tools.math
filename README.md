@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.597 (RS930): [Bounded exact binomial quantile GREEN](docs/planning/decisions/m17-binomial-quantile-green-rs930.md) stages exact crossing with work and bit budgets; local qualification pending.
+Current roadmap revision 0.1.598 (RS931): [Bounded binomial sampling GREEN](docs/planning/decisions/m17-binomial-sampling-green-rs931.md) stages fixed-cost sampling and replay; local qualification pending.
+
+Prior roadmap revision 0.1.597 (RS930): [Bounded exact binomial quantile GREEN](docs/planning/decisions/m17-binomial-quantile-green-rs930.md) delivered 124 tests first pass.
 
 Prior roadmap revision 0.1.596 (RS929): [Bounded binomial GREEN evaluation](docs/planning/decisions/m17-binomial-evaluation-green-rs929.md) delivered 117 tests first pass, without new admission.
 
