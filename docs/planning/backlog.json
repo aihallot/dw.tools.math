@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.584",
+  "plan_version": "0.1.585",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -358,7 +358,7 @@
       "version": "1.9.0-preview",
       "title": "Temporal computation, calendars and academic years",
       "outcome": "Deliver provider-neutral explicit temporal semantics, representations, zone-aware calendars and configurable academic/fiscal/business policies.",
-      "status": "in_progress",
+      "status": "blocked",
       "gate": "G-M14",
       "required_chunks": [
         "M14-W01-C01",
@@ -373,7 +373,8 @@
       "depends_on": [
         "M12"
       ],
-      "evidence": []
+      "evidence": [],
+      "blocker": "M14-W02-C04 awaits M13-W02-C05 continuous Discovery generation. All seven preceding M14 phases are done. Resume the planned C04 only when the independent prerequisite is qualified; no registry admission or publication."
     },
     {
       "id": "M15",
@@ -423,7 +424,7 @@
       "version": "1.12.0-preview",
       "title": "Advanced statistics, probabilities and time series",
       "outcome": "Extend reproducible statistics, finite stochastic primitives and calendar-aware signal/time-series operations without importing decision policy.",
-      "status": "planned",
+      "status": "ready",
       "gate": "G-M17",
       "required_chunks": [
         "M17-W01-C01",
@@ -1008,14 +1009,15 @@
       "id": "M14-W02",
       "release": "M14",
       "title": "Calendar policies and consumer use",
-      "status": "in_progress",
+      "status": "blocked",
       "paths": [
         "src/projects",
         "tests/projects",
         "docs/distribution"
       ],
       "path_policy": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
-      "evidence": []
+      "evidence": [],
+      "blocker": "M14-W02-C04 awaits M13-W02-C05 continuous Discovery generation. All seven preceding M14 phases are done. Resume the planned C04 only when the independent prerequisite is qualified; no registry admission or publication."
     },
     {
       "id": "M15-W01",
@@ -1071,7 +1073,7 @@
       "id": "M17-W01",
       "release": "M17",
       "title": "Statistics and stochastic primitives",
-      "status": "planned",
+      "status": "ready",
       "paths": [
         "src/projects/dw.tools.math.statistics",
         "src/projects",
@@ -19585,7 +19587,7 @@
       "title": "Distribution contracts and reproducible sampling",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [],
       "external_dependencies": [],
       "requirements": [
@@ -19613,8 +19615,33 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
-      "commands": [],
+      "files": [
+        "docs/planning/decisions/m14-temporal-gate-hold-and-m17-distribution-red-readiness-rs918.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/planning/decisions/m14-financial-series-verify-closure-rs917.md",
+        ".aura/workflow/reports/RS917/attempt-001.json",
+        ".workflow/runs/RS917/preparation-proof.json",
+        "src/projects/dw.tools.math.statistics/BernoulliDistribution64.cs",
+        "src/projects/dw.tools.math.statistics/ContinuousUniformDistribution64.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64Random.cs",
+        "src/projects/dw.tools.math.statistics/SplitMix64PositionCodec.cs",
+        "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+        "src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj",
+        "src/projects/dw.tools.math.statistics/packages.lock.json",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C03T1Tests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M3W02C03T2Tests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M9W01C01BoundedSamplingTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "tests/projects/dw.tools.math.statistics.tests/packages.lock.json",
+        "Directory.Packages.props",
+        "global.json",
+        "docs/planning/ValidatePlan.cs"
+      ],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -19622,14 +19649,14 @@
           "title": "Distribution contracts and reproducible sampling",
           "behavior": "Qualify normal, binomial, Poisson, exponential, Gamma and beta distribution functions and sampling with explicit tails/domain/budget and algorithm versioning; preserve SplitMix64 replay.",
           "test_case": "Independent analytic/reference CDF/PDF/quantile and seeded sampling fixtures, support/refusal and tail/overflow tests, historical deterministic vectors unchanged.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M17-W01-C01-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -19649,7 +19676,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS918 preserves the M14 temporal gate and readies M17-W01-C01/T1/RED only under the accepted RS632 independent-domain plan. Observe actual existing distribution and replay functionality, independent references and bounded policy gaps before GREEN.",
+      "refinement": "Inspect actual compiled public distribution contracts and candidate reusable special-function or distribution implementations across existing Math projects before proposing APIs. Existing BernoulliDistribution64, ContinuousUniformDistribution64, SplitMix64Random, position codec and bounded rejection transform provide finite support, replay and counter/word-consumption semantics that must not change. Distinguish discrete mass versus continuous density, CDF and tail/complement, generalized inverse and endpoint choices, degenerate/support/domain refusal, floating overflow/underflow and cancellation, and explicit raw-draw/iteration budgets. Freeze independent exact small binomial and Poisson reference cases and independently sourced analytic/reference normal, exponential, Gamma and beta values; qualify tail and inverse behavior against stated bounded error scopes, not a universal bound. Distinguish exact deterministic raw words from approximate distribution transforms; require explicit algorithm/version, seed/counter replay and budget exhaustion behavior per sampler; avoid implicit RNG, hidden state, ambient randomness, global provider choice or new third-party dependencies. Observe current compiled roster, retain historical distribution and bounded-sampling vectors with locked/audited tests before selecting bounded GREEN slices. No code change in readiness, no provider, registry or distribution admission. All original acceptance retained; C02 and subsequent M17 phases remain planned."
     },
     {
       "id": "M17-W01-C02",
