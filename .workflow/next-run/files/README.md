@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.585 (RS918): [M14 temporal gate hold and M17 distribution RED readiness](docs/planning/decisions/m14-temporal-gate-hold-and-m17-distribution-red-readiness-rs918.md) stages M14 hold at the existing Discovery dependency and readies only independent M17-W01-C01 RED. No admission.
+Current roadmap revision 0.1.586 (RS919): [Distribution RED observation](docs/planning/decisions/m17-distribution-red-observation-rs919.md) stages compiled observation and eighteen proposed analytic references. Local qualification pending; no admission.
+
+Prior roadmap revision 0.1.585 (RS918): [M14 temporal gate hold and M17 distribution RED readiness](docs/planning/decisions/m14-temporal-gate-hold-and-m17-distribution-red-readiness-rs918.md) stages M14 hold at the existing Discovery dependency and readies only independent M17-W01-C01 RED. No admission.
 
 Prior roadmap revision 0.1.584 (RS917): [Bounded financial-series VERIFY closure](docs/planning/decisions/m14-financial-series-verify-closure-rs917.md) closed C03 on its first attempt; C04 remains not-ready pending M13-W02-C05.
 
