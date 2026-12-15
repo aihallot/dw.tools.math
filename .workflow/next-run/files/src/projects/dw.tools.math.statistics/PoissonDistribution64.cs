@@ -2,7 +2,7 @@ using System;
 
 namespace Dw.Tools.Math.Statistics;
 
-/// <summary>Bounded Poisson mass and direct tails; inverse and sampling are separate.</summary>
+/// <summary>Bounded Poisson mass and direct tails; guarded inverse and versioned sampling.</summary>
 public sealed class PoissonDistribution64
 {
     public const int MaximumIndex = 512;
@@ -108,6 +108,22 @@ public sealed class PoissonDistribution64
             return k;
         }
         throw new ArithmeticException("Crossing outside bounded inverse profile.");
+    }
+
+    /// <summary>Versioned high-53-bit inverse transformation; unresolved crossings refuse.</summary>
+    public const string SamplingTransformId = "splitmix64-poisson-inverse-cdf/v1";
+
+    /// <summary>One raw word, with the constructor's shared inverse work budget.
+    /// Invalid transform or draw budget refuses before drawing. Inverse refusal
+    /// leaves the word consumed. No redraw, rollback or conditional resampling.</summary>
+    public int Sample(SplitMix64Random generator, string transformId, int maxRawDraws)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported Poisson sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 1 or > 65_536)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        return Quantile(generator.NextUnitInterval());
     }
 
     private bool Crosses(int index, double probability, ref int steps)
