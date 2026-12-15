@@ -1,0 +1,3 @@
+# Bounded distribution GREEN closure (RS944)
+
+RS943 delivered 183 tests on allocated attempt 1 after one preparation failure. RS942 delivered 178 on attempt 2. Six families now expose bounded evaluation, inverse and versioned sampling. Close GREEN only; independent VERIFY must reconcile all 42 immutable RED references, independently check numerical and replay boundaries, and review API and Discovery disposition. No universal precision, convergence, cross-runtime replay, admission or release claim. Preserve all HOLDs. The separate beta and Gamma normalization implementations require ownership/reuse review during VERIFY; no unqualified extraction here.
