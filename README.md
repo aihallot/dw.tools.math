@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.593 (RS926): [Bounded distribution RED closure](docs/planning/decisions/m17-distribution-red-closure-rs926.md) stages readiness for the first exponential GREEN slice; all other distribution qualification and HOLDs retained. No admission.
+Current roadmap revision 0.1.594 (RS927): [First exponential GREEN evaluation](docs/planning/decisions/m17-exponential-evaluation-green-rs927.md) stages bounded product evaluation; local qualification pending.
+
+Prior roadmap revision 0.1.593 (RS926): [Bounded distribution RED closure](docs/planning/decisions/m17-distribution-red-closure-rs926.md) stages readiness for the first exponential GREEN slice; all other distribution qualification and HOLDs retained. No admission.
 
 Prior roadmap revision 0.1.592 (RS925): [Exponential RED fixtures](docs/planning/decisions/m17-exponential-red-fixtures-rs925.md) delivered 102 tests first pass; exponential absence and independent analytic fixture identities observed, not product qualification.
 
