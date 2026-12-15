@@ -2365,29 +2365,6 @@
   ],
   "validations": [
     {
-      "id": "math-rs919-retained-distribution-and-observation",
-      "classification": "test",
-      "fileName": "dotnet",
-      "arguments": [
-        "test",
-        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
-        "--configuration",
-        "Release",
-        "--filter",
-        "FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests",
-        "--logger",
-        "console;verbosity=detailed",
-        "-p:RestoreLockedMode=true",
-        "-p:NuGetAudit=true",
-        "-p:NuGetAuditMode=all",
-        "-p:NuGetAuditLevel=low",
-        "-warnaserror"
-      ],
-      "workingDirectory": ".",
-      "timeoutSeconds": 600,
-      "packs": []
-    },
-    {
       "id": "math-rs919-pinned-temporal-statistics-authority",
       "classification": "structural",
       "fileName": "git",
@@ -2492,6 +2469,29 @@
       ],
       "workingDirectory": ".",
       "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs919-retained-distribution-and-observation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
       "packs": []
     }
   ]
