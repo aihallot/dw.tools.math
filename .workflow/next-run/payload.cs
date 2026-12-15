@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS919",2,"test: observe bounded distribution surface and freeze analytic references","0.1.82",2,1,1,false);
+p.Workflow.RequirePriorSuccess("RS919",2,"test: observe bounded distribution surface and freeze analytic references","0.1.82",2,1,1,false,true,1);
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.586"),JsonValue.Create("0.1.587"));
 foreach(var path in new string[]{"docs/planning/decisions/m17-distribution-domain-refinement-rs920.md","docs/planning/evidence/m17-distribution-domain-oracles-rs920.json","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
