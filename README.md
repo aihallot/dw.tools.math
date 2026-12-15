@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.598 (RS931): [Bounded binomial sampling GREEN](docs/planning/decisions/m17-binomial-sampling-green-rs931.md) stages fixed-cost sampling and replay; local qualification pending.
+Current roadmap revision 0.1.599 (RS932): [Bounded Poisson evaluation GREEN](docs/planning/decisions/m17-poisson-evaluation-green-rs932.md) stages mass and direct tails; local qualification pending.
+
+Prior roadmap revision 0.1.598 (RS931): [Bounded binomial sampling GREEN](docs/planning/decisions/m17-binomial-sampling-green-rs931.md) delivered 129 tests after preparation correction.
 
 Prior roadmap revision 0.1.597 (RS930): [Bounded exact binomial quantile GREEN](docs/planning/decisions/m17-binomial-quantile-green-rs930.md) delivered 124 tests first pass.
 
