@@ -37,7 +37,19 @@ public sealed class ExponentialDistribution64
     public double CumulativeProbability(double value)
     {
         double z = Scaled(value);
-        return z <= 0d ? 0d : -double.ExpM1(-z);
+        if (z <= 0d) return 0d;
+        if (z > 0.5d) return 1d - global::System.Math.Exp(-z);
+
+        // At z <= 1/2, 18 alternating terms avoid cancellation. The
+        // series truncation is bounded by the first omitted term.
+        double term = z;
+        double sum = z;
+        for (int k = 2; k <= 18; k++)
+        {
+            term *= -z / k;
+            sum += term;
+        }
+        return sum;
     }
 
     public double SurvivalProbability(double value)
@@ -51,7 +63,13 @@ public sealed class ExponentialDistribution64
         if (!double.IsFinite(probability) || probability < 0d || probability >= 1d)
             throw new ArgumentOutOfRangeException(nameof(probability));
         if (probability == 0d) return 0d;
-        double result = -double.LogP1(-probability) / Rate;
+        // Correct for rounding in 1-p, including the case where it rounds
+        // to one. For p >= 1/2, subtraction is exact in binary64.
+        double complement = 1d - probability;
+        double scaled = complement == 1d
+            ? probability
+            : -global::System.Math.Log(complement) * (probability / (1d - complement));
+        double result = scaled / Rate;
         if (!double.IsFinite(result) || result <= 0d)
             throw new ArithmeticException("Positive quantile is not representable.");
         return result;

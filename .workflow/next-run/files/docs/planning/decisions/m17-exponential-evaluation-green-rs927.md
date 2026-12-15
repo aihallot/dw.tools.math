@@ -1,3 +1,7 @@
 # First bounded exponential GREEN evaluation (RS927)
 
 RS926 closed RED with 102 passing tests. This slice stages a finite positive-rate binary64 exponential law with density, direct survival, stable CDF and quantile. The scaled coordinate is bounded by 700; nonfinite inputs, positive underflow and unsupported results refuse. Quantile one refuses. The independent decimal RED fixtures remain, with the absence assertion replaced by product checks. No sampler, dependency, Discovery admission or publication. Remaining distributions and VERIFY stay open. Local compilation and numerical checks are pending.
+
+## Same-run preparation correction
+
+The first RS927 invocation was refused before allocation (IL2026/IL3050 on generic JsonArray.Add); the source repository was unchanged. Use the existing payload Json.StringArray helper. The review also found that the pinned .NET 11 runtime Double.ExpM1 and Double.LogP1 implementations use Exp(x)-1 and Log(x+1) respectively; these are unsuitable for the frozen small-probability acceptance tests. The candidate uses a fixed 18-term alternating series for 0 < z <= 0.5 and direct complement above that boundary; the inverse uses a rounding correction for the subtraction 1-p and the limiting value when it rounds to one. Tail survival stays direct. This is bounded algorithm design, not an observed numerical certification. The test assertions use the existing MSTest 4 ThrowsExactly convention. Original run scope, references, and all HOLDs remain unchanged.

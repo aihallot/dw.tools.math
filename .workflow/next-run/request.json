@@ -9,7 +9,7 @@
   ],
   "contribution": {
     "summary": "Implement bounded exponential evaluation",
-    "value": "Add bounded density, CDF, direct survival and quantile with independent analytic product checks.",
+    "value": "Add bounded density, CDF, direct survival and quantile with independent analytic product checks; correct the pre-allocation AOT diagnostic without relaxing gates.",
     "debtChanges": [
       "Sampling, remaining distributions and VERIFY remain open."
     ],
@@ -2762,6 +2762,66 @@
       "repositoryPath": ".aura/workflow/plan/project.json",
       "jsonPointer": "/milestones/17/workPackages/0/phases/0/tasks/0/subtasks/2/state",
       "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS926/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS926/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS926/attempt-001.json",
+      "jsonPointer": "/boundaryViolations",
+      "expectedValue": []
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS926/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS926/preparation-proof.json",
+      "jsonPointer": "/payloadCompiled",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS926/preparation-proof.json",
+      "jsonPointer": "/rehearsedValidationCount",
+      "expectedValue": 4
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeMilestone",
+      "expectedValue": "M17"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeWorkPackage",
+      "expectedValue": "M17-W01"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activePhase",
+      "expectedValue": "M17-W01-C01"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeTask",
+      "expectedValue": "M17-W01-C01-T1"
     }
   ],
   "validations": [
@@ -2834,6 +2894,8 @@
         ".workflow/runs/RS924/preparation-proof.json",
         ".aura/workflow/reports/RS925/attempt-001.json",
         ".workflow/runs/RS925/preparation-proof.json",
+        ".aura/workflow/reports/RS926/attempt-001.json",
+        ".workflow/runs/RS926/preparation-proof.json",
         ":(exclude)src/projects/dw.tools.math.statistics/ExponentialDistribution64.cs",
         ":(exclude)tests/projects/dw.tools.math.statistics.tests/M17ExponentialRedTests.cs",
         ":(exclude)docs/planning/decisions/m17-exponential-evaluation-green-rs927.md"
