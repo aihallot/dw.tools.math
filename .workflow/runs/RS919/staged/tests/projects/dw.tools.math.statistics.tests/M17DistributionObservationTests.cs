@@ -1,17 +1,20 @@
 using System;
 using System.Linq;
 using Dw.Tools.Math.Statistics;
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+namespace Dw.Tools.Math.Statistics.Tests;
+
+[TestClass]
 public sealed class M17DistributionObservationTests
 {
-    [Fact]
+    [TestMethod]
     public void ObserveCompiledDistributionSurface()
     {
         var types = typeof(BernoulliDistribution64).Assembly.GetExportedTypes();
-        Assert.Contains(typeof(BernoulliDistribution64), types);
-        Assert.Contains(typeof(ContinuousUniformDistribution64), types);
-        Assert.Contains(typeof(SplitMix64Random), types);
+        CollectionAssert.Contains(types, typeof(BernoulliDistribution64));
+        CollectionAssert.Contains(types, typeof(ContinuousUniformDistribution64));
+        CollectionAssert.Contains(types, typeof(SplitMix64Random));
         foreach (var type in types.OrderBy(t => t.FullName, StringComparer.Ordinal))
             Console.WriteLine(type.FullName);
     }
