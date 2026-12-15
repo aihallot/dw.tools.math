@@ -2,7 +2,7 @@ using System;
 
 namespace Dw.Tools.Math.Statistics;
 
-/// <summary>Bounded approximate binary64 exponential law; no sampling contract yet.</summary>
+/// <summary>Bounded approximate binary64 exponential law with explicit versioned sampling.</summary>
 public sealed class ExponentialDistribution64
 {
     public ExponentialDistribution64(double rate)
@@ -73,5 +73,28 @@ public sealed class ExponentialDistribution64
         if (!double.IsFinite(result) || result <= 0d)
             throw new ArithmeticException("Positive quantile is not representable.");
         return result;
+    }
+
+    /// <summary>Versioned high-53-bit half-open inverse-CDF transformation.</summary>
+    public const string SamplingTransformId = "splitmix64-exponential-inverse-cdf/v1";
+
+    /// <summary>
+    /// Consume exactly one raw word and at most one noniterative inverse-CDF
+    /// evaluation (one numerical step). Both budgets must lie in [1,65536].
+    /// U=0 returns zero; U=1 is unreachable. Invalid requests do not draw.
+    /// A refusal after the draw leaves that draw consumed; no cache or retry.
+    /// Bitwise sample replay is scoped to the same numerical runtime profile.
+    /// </summary>
+    public double Sample(SplitMix64Random generator, string transformId,
+        int maxRawDraws, int maxNumericalSteps)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported exponential sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 1 or > 65_536)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        if (maxNumericalSteps is < 1 or > 65_536)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        return Quantile(generator.NextUnitInterval());
     }
 }

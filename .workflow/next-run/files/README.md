@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.594 (RS927): [First exponential GREEN evaluation](docs/planning/decisions/m17-exponential-evaluation-green-rs927.md) stages bounded product evaluation; local qualification pending.
+Current roadmap revision 0.1.595 (RS928): [Bounded exponential GREEN sampling](docs/planning/decisions/m17-exponential-sampling-green-rs928.md) stages explicit versioned sampling and replay; local qualification pending.
+
+Prior roadmap revision 0.1.594 (RS927): [First exponential GREEN evaluation](docs/planning/decisions/m17-exponential-evaluation-green-rs927.md) delivered 104 passing tests after one pre-allocation correction; no new admission.
 
 Prior roadmap revision 0.1.593 (RS926): [Bounded distribution RED closure](docs/planning/decisions/m17-distribution-red-closure-rs926.md) stages readiness for the first exponential GREEN slice; all other distribution qualification and HOLDs retained. No admission.
 
