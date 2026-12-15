@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.603 (RS936): [Bounded normal inverse GREEN](docs/planning/decisions/m17-normal-quantile-green-rs936.md) stages inverse crossing; local qualification pending.
+Current roadmap revision 0.1.604 (RS937): [Bounded normal sampling GREEN](docs/planning/decisions/m17-normal-sampling-green-rs937.md) stages versioned sampling; local qualification pending.
+
+Prior roadmap revision 0.1.603 (RS936): [Bounded normal inverse GREEN](docs/planning/decisions/m17-normal-quantile-green-rs936.md) delivered 151 tests first pass.
 
 Prior roadmap revision 0.1.602 (RS935): [Bounded normal evaluation GREEN](docs/planning/decisions/m17-normal-evaluation-green-rs935.md) delivered 147 tests first pass.
 
