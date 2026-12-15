@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.610 (RS943): [Bounded beta sampling GREEN](docs/planning/decisions/m17-beta-sampling-green-rs943.md) stages one-word sampling; local qualification pending.
+Current roadmap revision 0.1.611 (RS944): [Distribution GREEN closure](docs/planning/decisions/m17-distribution-green-closure-rs944.md) readies independent VERIFY; local qualification pending.
+
+Prior roadmap revision 0.1.610 (RS943): [Bounded beta sampling GREEN](docs/planning/decisions/m17-beta-sampling-green-rs943.md) delivered 183 tests after preselection correction.
 
 Prior roadmap revision 0.1.609 (RS942): [Bounded beta inverse GREEN](docs/planning/decisions/m17-beta-quantile-green-rs942.md) delivered 178 tests on attempt 2.
 
