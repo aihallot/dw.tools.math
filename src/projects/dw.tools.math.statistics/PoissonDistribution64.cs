@@ -61,10 +61,15 @@ public sealed class PoissonDistribution64
 
     public double CumulativeProbability(int value)
     {
+        int steps = 0;
+        return Lower(value, ref steps);
+    }
+
+    private double Lower(int value, ref int steps)
+    {
         CheckIndex(value);
         if (value < 0) return 0d;
         if (Lambda == 0d) return 1d;
-        int steps = 0;
         double term = Mass(0, ref steps), sum = term;
         for (int k = 1; k <= value; k++)
         {
@@ -79,10 +84,49 @@ public sealed class PoissonDistribution64
 
     public double SurvivalProbability(int value)
     {
+        int steps = 0;
+        return Survival(value, ref steps);
+    }
+
+    /// <summary>
+    /// Bounded inverse crossing using direct tails and a conservative empirical
+    /// comparison guard. Ambiguous comparisons refuse; no certified error bound.
+    /// The work budget is shared across all evaluations in this call.
+    /// </summary>
+    public int Quantile(double probability)
+    {
+        if (!double.IsFinite(probability) || probability < 0d || probability > 1d)
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        if (Lambda == 0d || probability == 0d) return 0;
+        if (probability == 1d) throw new ArithmeticException("Unbounded upper endpoint.");
+        int steps = 0;
+        for (int k = 0; k <= MaximumIndex; k++)
+        {
+            if (!Crosses(k, probability, ref steps)) continue;
+            if (k > 0 && Crosses(k - 1, probability, ref steps))
+                throw new ArithmeticException("Inconsistent neighboring crossing.");
+            return k;
+        }
+        throw new ArithmeticException("Crossing outside bounded inverse profile.");
+    }
+
+    private bool Crosses(int index, double probability, ref int steps)
+    {
+        Step(ref steps);
+        bool upper = probability > 0.5d;
+        double target = upper ? 1d - probability : probability;
+        double actual = upper ? Survival(index, ref steps) : Lower(index, ref steps);
+        double guard = 2e-8 * global::System.Math.Max(actual, target);
+        if (global::System.Math.Abs(actual - target) <= guard)
+            throw new ArithmeticException("Numerically unresolved Poisson threshold.");
+        return upper ? actual < target : actual > target;
+    }
+
+    private double Survival(int value, ref int steps)
+    {
         CheckIndex(value);
         if (value < 0) return 1d;
         if (Lambda == 0d) return 0d;
-        int steps = 0;
         int k = value + 1;
         double term = Mass(k, ref steps), sum = term;
         while (true)
