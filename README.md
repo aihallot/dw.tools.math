@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.604 (RS937): [Bounded normal sampling GREEN](docs/planning/decisions/m17-normal-sampling-green-rs937.md) stages versioned sampling; local qualification pending.
+Current roadmap revision 0.1.605 (RS938): [Bounded Gamma evaluation GREEN](docs/planning/decisions/m17-gamma-evaluation-green-rs938.md) stages density and direct tails; local qualification pending.
+
+Prior roadmap revision 0.1.604 (RS937): [Bounded normal sampling GREEN](docs/planning/decisions/m17-normal-sampling-green-rs937.md) delivered 155 tests first pass.
 
 Prior roadmap revision 0.1.603 (RS936): [Bounded normal inverse GREEN](docs/planning/decisions/m17-normal-quantile-green-rs936.md) delivered 151 tests first pass.
 
