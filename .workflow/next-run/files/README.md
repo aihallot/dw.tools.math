@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.596 (RS929): [Bounded binomial GREEN evaluation](docs/planning/decisions/m17-binomial-evaluation-green-rs929.md) stages mass and direct tails with explicit table-work limits; local qualification pending.
+Current roadmap revision 0.1.597 (RS930): [Bounded exact binomial quantile GREEN](docs/planning/decisions/m17-binomial-quantile-green-rs930.md) stages exact crossing with work and bit budgets; local qualification pending.
+
+Prior roadmap revision 0.1.596 (RS929): [Bounded binomial GREEN evaluation](docs/planning/decisions/m17-binomial-evaluation-green-rs929.md) delivered 117 tests first pass, without new admission.
 
 Prior roadmap revision 0.1.595 (RS928): [Bounded exponential GREEN sampling](docs/planning/decisions/m17-exponential-sampling-green-rs928.md) delivered 110 tests first pass, without new admission.
 

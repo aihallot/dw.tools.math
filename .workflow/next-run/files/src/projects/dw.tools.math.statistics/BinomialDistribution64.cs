@@ -1,10 +1,13 @@
 using System;
+using System.Numerics;
+using dw.quantities;
 
 namespace Dw.Tools.Math.Statistics;
 
 /// <summary>
 /// Bounded approximate binary64 binomial mass and direct tails.
-/// Quantile and sampling are separate, not yet admitted operations.
+/// Exact bounded inverse crossing is separate from approximate evaluation.
+/// Sampling is not yet admitted.
 /// </summary>
 public sealed class BinomialDistribution64
 {
@@ -93,6 +96,72 @@ public sealed class BinomialDistribution64
         if (_pointMass >= 0) return value < _pointMass ? 1d : 0d;
         double lower = _prefix[value], upper = _suffix[value + 1];
         return RequirePositiveNormal(upper / (lower + upper));
+    }
+
+    /// <summary>Maximum bit budget for the separate exact inverse profile.</summary>
+    public const int MaximumQuantileExactBits = 65_536;
+
+    /// <summary>
+    /// Least positive-mass support integer whose exact CDF is at least the
+    /// exact binary64 input probability. At zero, return the lowest positive
+    /// support point; at one, return the highest. No approximate threshold
+    /// decisions. The nondegenerate interior profile preflights n+2 work
+    /// steps (one initialization and at most n+1 mass/accumulation visits)
+    /// and a conservative intermediate bit bound for the recurrence and scaled
+    /// target. The two fixed-size binary64 conversions are preflight work.
+    /// Out-of-profile work refuses.
+    /// </summary>
+    public int Quantile(double cumulativeProbability, int maxNumericalSteps, int maxExactBits)
+    {
+        if (!double.IsFinite(cumulativeProbability) || cumulativeProbability < 0d || cumulativeProbability > 1d)
+            throw new ArgumentOutOfRangeException(nameof(cumulativeProbability));
+        if (maxNumericalSteps is < 1 or > MaximumNumericalSteps)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        if (maxExactBits is < 2 or > MaximumQuantileExactBits)
+            throw new ArgumentOutOfRangeException(nameof(maxExactBits));
+        if (_pointMass >= 0) return _pointMass;
+        if (cumulativeProbability == 0d) return 0;
+        if (cumulativeProbability == 1d) return Trials;
+
+        if (maxNumericalSteps < Trials + 2)
+            throw new ArithmeticException("Insufficient exact quantile work budget.");
+
+        // Reuse the repository's exact binary64 conversion. A reduced finite
+        // binary64 probability has power-of-two denominator.
+        var parameter = ExactBinaryNumber.FromDouble(ProbabilityOfSuccess);
+        var target = ExactBinaryNumber.FromDouble(cumulativeProbability);
+        int exponent = checked((int)parameter.Denominator.GetBitLength() - 1);
+        int scale = checked(exponent * Trials);
+        // Mass numerators are <= 2^scale; recurrence products add at most
+        // exponent+13 bits (Trials <= 4096), plus conservative headroom.
+        // The shifted target numerator and its denominator also fit the budget.
+        long bound = global::System.Math.Max(
+            (long)scale + exponent + 16,
+            global::System.Math.Max((long)scale + target.Numerator.GetBitLength(),
+                target.Denominator.GetBitLength()));
+        if (bound > maxExactBits)
+            throw new ArithmeticException("Exact quantile crossing exceeds the intermediate bit budget.");
+
+        // CDF(k) = integer cumulative numerator / 2^scale. Comparing with the
+        // binary64 target is equivalent to crossing ceil(target * 2^scale).
+        var threshold = BigInteger.DivRem(target.Numerator << scale, target.Denominator, out var remainder);
+        if (!remainder.IsZero) threshold += BigInteger.One;
+        var successes = parameter.Numerator;
+        var failures = parameter.Denominator - successes;
+        var mass = BigInteger.Pow(failures, Trials);
+        var cumulative = BigInteger.Zero;
+        for (int k = 0; k <= Trials; k++)
+        {
+            cumulative += mass;
+            if (cumulative >= threshold) return k;
+            if (k == Trials) break;
+            // Each term is the exact integer C(n,k)*a^k*(D-a)^(n-k).
+            mass = BigInteger.DivRem(mass * (Trials - k) * successes,
+                (k + 1) * failures, out var residual);
+            if (!residual.IsZero)
+                throw new ArithmeticException("Exact binomial recurrence was not integral.");
+        }
+        throw new ArithmeticException("Exact binomial crossing not found.");
     }
 
     private static double AddCompensated(double term, ref double sum, ref double correction)
