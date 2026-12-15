@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.587 (RS920): [Distribution domain and tail RED refinement](docs/planning/decisions/m17-distribution-domain-refinement-rs920.md) stages sixteen supplemental proposed references and explicit evaluation boundaries. No admission.
+Current roadmap revision 0.1.588 (RS921): [Numerical distribution RED refinement](docs/planning/decisions/m17-distribution-numerical-refinement-rs921.md) stages eight supplemental analytic references and candidate numerical limits; local validation pending. No admission.
+
+Prior roadmap revision 0.1.587 (RS920): [Distribution domain and tail RED refinement](docs/planning/decisions/m17-distribution-domain-refinement-rs920.md) stages sixteen supplemental proposed references and explicit evaluation boundaries. No admission.
 
 Prior roadmap revision 0.1.586 (RS919): [Distribution RED observation](docs/planning/decisions/m17-distribution-red-observation-rs919.md) stages compiled observation and eighteen proposed analytic references. Local qualification pending; no admission.
 
