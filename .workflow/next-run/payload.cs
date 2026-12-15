@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS942",2,"feat: add bounded beta quantile","0.1.83",0,1,0,false);
+p.Workflow.RequirePriorSuccess("RS942",2,"feat: add bounded beta quantile","0.1.83",1,0,1,false,true,1);
 p.Require.JsonValueEquals(".workflow/runs/RS942/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
 p.Require.JsonValueEquals(".workflow/runs/RS942/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.609"),JsonValue.Create("0.1.610"));
