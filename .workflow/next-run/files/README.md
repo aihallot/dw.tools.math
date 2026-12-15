@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.588 (RS921): [Numerical distribution RED refinement](docs/planning/decisions/m17-distribution-numerical-refinement-rs921.md) stages eight supplemental analytic references and candidate numerical limits; local validation pending. No admission.
+Current roadmap revision 0.1.589 (RS922): [Distribution kernel reuse RED observation](docs/planning/decisions/m17-distribution-kernel-reuse-rs922.md) documents bounded existing kernels and their gaps; local historical controls pending. No admission.
+
+Prior roadmap revision 0.1.588 (RS921): [Numerical distribution RED refinement](docs/planning/decisions/m17-distribution-numerical-refinement-rs921.md) stages eight supplemental analytic references and candidate numerical limits; 72 retained tests delivered. No admission.
 
 Prior roadmap revision 0.1.587 (RS920): [Distribution domain and tail RED refinement](docs/planning/decisions/m17-distribution-domain-refinement-rs920.md) stages sixteen supplemental proposed references and explicit evaluation boundaries. No admission.
 
