@@ -150,6 +150,26 @@ public sealed class GammaDistribution64
         throw new ArithmeticException("Gamma inverse convergence not established.");
     }
 
+    /// <summary>Versioned high-53-bit half-open Gamma inverse transform.</summary>
+    public const string SamplingTransformId = "splitmix64-gamma-inverse-cdf/v1";
+
+    /// <summary>Consumes exactly one raw word for a valid request. The explicit
+    /// total numerical budget and the constructor tail budget bound inverse work.
+    /// Zero maps to zero. Numerical refusal leaves the word consumed; no cache,
+    /// redraw, rollback or clipping. Bitwise replay is runtime-profile scoped.</summary>
+    public double Sample(SplitMix64Random generator, string transformId,
+        int maxRawDraws, int maxNumericalSteps)
+    {
+        ArgumentNullException.ThrowIfNull(generator);
+        if (!string.Equals(transformId, SamplingTransformId, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported Gamma sampling transform.", nameof(transformId));
+        if (maxRawDraws is < 1 or > 65536)
+            throw new ArgumentOutOfRangeException(nameof(maxRawDraws));
+        if (maxNumericalSteps is < 1 or > MaximumNumericalSteps)
+            throw new ArgumentOutOfRangeException(nameof(maxNumericalSteps));
+        return Quantile(generator.NextUnitInterval(), maxNumericalSteps);
+    }
+
     // Positive lower incomplete-Gamma series. Subsequent ratios decrease;
     // bound the omitted series mass by a geometric tail.
     private double LowerSeries(double z, ref int steps, int limit)

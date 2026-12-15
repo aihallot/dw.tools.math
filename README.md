@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.606 (RS939): [Bounded Gamma inverse GREEN](docs/planning/decisions/m17-gamma-quantile-green-rs939.md) stages finite inverse crossings; local qualification pending.
+Current roadmap revision 0.1.607 (RS940): [Bounded Gamma sampling GREEN](docs/planning/decisions/m17-gamma-sampling-green-rs940.md) stages one-word sampling and checkpoint replay; local qualification pending.
+
+Prior roadmap revision 0.1.606 (RS939): [Bounded Gamma inverse GREEN](docs/planning/decisions/m17-gamma-quantile-green-rs939.md) delivered 164 tests first pass.
 
 Prior roadmap revision 0.1.605 (RS938): [Bounded Gamma evaluation GREEN](docs/planning/decisions/m17-gamma-evaluation-green-rs938.md) delivered 160 tests first pass.
 
