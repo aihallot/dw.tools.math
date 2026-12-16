@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.625 (RS958): [Likelihood GREEN](docs/planning/decisions/m17-likelihood-green-rs958.md) stages bounded likelihood; local qualification pending.
+Current roadmap revision 0.1.626 (RS959): [Confidence interval GREEN](docs/planning/decisions/m17-confidence-interval-green-rs959.md) stages bounded normal mean intervals; local qualification pending.
+
+Prior roadmap revision 0.1.625 (RS958): [Likelihood GREEN](docs/planning/decisions/m17-likelihood-green-rs958.md) stages bounded likelihood; delivered successfully on attempt 1.
 
 Prior roadmap revision 0.1.624 (RS957): [Robust statistics GREEN](docs/planning/decisions/m17-robust-statistics-green-rs957.md) stages bounded median and raw MAD; delivered successfully after preparation correction.
 
