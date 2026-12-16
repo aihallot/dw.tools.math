@@ -1,10 +1,12 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.614 (RS947): [Distribution normalization ownership](docs/planning/decisions/m17-distribution-normalization-ownership-rs947.md) stages internal reuse; local qualification pending.
+Current roadmap revision 0.1.615 (RS948): [Distribution API and Discovery disposition](docs/planning/decisions/m17-distribution-api-disposition-rs948.md) stages six Documented-only types and compiled API accounting; local qualification pending.
 
-Prior roadmap revision 0.1.613 (RS946): [Distribution replay VERIFY](docs/planning/decisions/m17-distribution-replay-verify-rs946.md) stages cross-family replay and boundaries; local qualification pending.
+Prior roadmap revision 0.1.614 (RS947): [Distribution normalization ownership](docs/planning/decisions/m17-distribution-normalization-ownership-rs947.md) delivered 199 tests first pass.
 
-Prior roadmap revision 0.1.612 (RS945): [Distribution reference VERIFY](docs/planning/decisions/m17-distribution-reference-verify-rs945.md) stages 42 direct checks; local qualification pending.
+Prior roadmap revision 0.1.613 (RS946): [Distribution replay VERIFY](docs/planning/decisions/m17-distribution-replay-verify-rs946.md) delivered 197 tests first pass.
+
+Prior roadmap revision 0.1.612 (RS945): [Distribution reference VERIFY](docs/planning/decisions/m17-distribution-reference-verify-rs945.md) delivered 189 tests first pass.
 
 Prior roadmap revision 0.1.611 (RS944): [Distribution GREEN closure](docs/planning/decisions/m17-distribution-green-closure-rs944.md) readies independent VERIFY; local qualification pending.
 
