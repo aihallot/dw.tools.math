@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9a7bb82ed7c3b5e4475ee3bcb3369d014d983ec7",
+  "stage": "RED-contract-candidates",
+  "references": [
+    {
+      "model": "Bernoulli",
+      "p": 0.5,
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "likelihood": 0.125,
+      "logLikelihood": -2.0794415416798357
+    },
+    {
+      "model": "Bernoulli",
+      "p": 0.25,
+      "input": [
+        1,
+        0
+      ],
+      "likelihood": 0.1875,
+      "logLikelihood": -1.6739764335716716
+    },
+    {
+      "model": "Bernoulli",
+      "p": 0,
+      "input": [
+        0,
+        1
+      ],
+      "likelihood": 0,
+      "logLikelihood": "negative-infinity"
+    },
+    {
+      "model": "Bernoulli",
+      "p": 0.5,
+      "input": "4096 ones",
+      "likelihood": 0,
+      "logLikelihood": -2839.130851573536,
+      "reason": "binary64 exponential underflow, not zero mass"
+    },
+    {
+      "model": "Normal",
+      "mean": 0,
+      "sigma": 1,
+      "input": [
+        0,
+        1
+      ],
+      "logLikelihood": -2.3378770664093453
+    },
+    {
+      "model": "Normal",
+      "mean": 0,
+      "sigma": 0.1,
+      "input": [
+        0
+      ],
+      "likelihood": 3.989422804014327
+    }
+  ],
+  "refusals": [
+    "empty",
+    "null",
+    "4097 rows",
+    "Bernoulli observation outside {0,1}",
+    "nonfinite Normal observation",
+    "Normal standardized coordinate outside qualified range",
+    "unrepresentable density",
+    "likelihood overflow"
+  ],
+  "publication": false
+}
