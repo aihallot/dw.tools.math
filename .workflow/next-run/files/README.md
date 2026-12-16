@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.620 (RS953): [Likelihood RED contract](docs/planning/decisions/m17-likelihood-contract-rs953.md) stages bounded log-domain aggregation; local qualification pending.
+Current roadmap revision 0.1.621 (RS954): [Confidence interval RED contract](docs/planning/decisions/m17-confidence-interval-contract-rs954.md) stages explicit known-variance normal mean intervals; local qualification pending.
+
+Prior roadmap revision 0.1.620 (RS953): [Likelihood RED contract](docs/planning/decisions/m17-likelihood-contract-rs953.md) stages bounded log-domain aggregation; delivered successfully on attempt 1.
 
 Prior roadmap revision 0.1.619 (RS952): [Robust statistics RED contract](docs/planning/decisions/m17-robust-statistics-contract-rs952.md) stages explicit raw MAD, missingness and finite work boundaries; delivered successfully on attempt 1.
 
