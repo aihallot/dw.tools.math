@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.623 (RS956): [Estimation RED closure](docs/planning/decisions/m17-estimation-red-closure-rs956.md) stages GREEN readiness; local qualification pending.
+Current roadmap revision 0.1.624 (RS957): [Robust statistics GREEN](docs/planning/decisions/m17-robust-statistics-green-rs957.md) stages bounded median and raw MAD; local qualification pending.
+
+Prior roadmap revision 0.1.623 (RS956): [Estimation RED closure](docs/planning/decisions/m17-estimation-red-closure-rs956.md) stages GREEN readiness; delivered successfully after preparation correction.
 
 Prior roadmap revision 0.1.622 (RS955): [Comparison and Pearson RED contract](docs/planning/decisions/m17-comparison-pearson-contract-rs955.md) stages bounded comparison and Pearson references; delivered successfully on attempt 1.
 
