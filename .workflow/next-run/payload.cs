@@ -2,29 +2,26 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS950",1,"docs: ready bounded estimation and robust statistics RED","0.1.83",0,0,0,true);
-p.Require.JsonValueEquals(".workflow/runs/RS950/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS950/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.617"),JsonValue.Create("0.1.618"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-estimation-red-observation-rs951.md","docs/planning/evidence/m17-estimation-oracles-rs951.json","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS951",1,"test: freeze bounded estimation references and observe existing statistics","0.1.83",0,0,0,true);
+p.Require.JsonValueEquals(".workflow/runs/RS951/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS951/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.618"),JsonValue.Create("0.1.619"));
+foreach(var path in new string[]{"docs/planning/decisions/m17-robust-statistics-contract-rs952.md","docs/planning/evidence/m17-robust-statistics-oracles-rs952.json","tests/projects/dw.tools.math.statistics.tests/M17RobustStatisticsRedTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var current=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C01")!;
  var next=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C02")!;
  var task=next["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
- bool target=(string?)root["plan_version"]=="0.1.618";
- if((string?)current["status"]!="done"||new[]{next,task,red}.Any(n=>(string?)n["status"]!=(target?"in_progress":"ready")))throw new InvalidOperationException("C02 RED baseline mismatch.");
- if(!target){
- foreach(var n in new[]{next,task,red})n["status"]="in_progress";
- next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-estimation-red-observation-rs951.md","docs/planning/evidence/m17-estimation-oracles-rs951.json","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs",".aura/workflow/reports/RS950/attempt-001.json",".workflow/runs/RS950/preparation-proof.json","src/projects/dw.tools.math.statistics/BernoulliDistribution64.cs"}).Distinct(StringComparer.Ordinal).ToArray());
- next["commands"]=p.Json.StringArray(next["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17DistributionObservationTests","FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M17EstimationObservationTests")).ToArray());
- next["readiness"]="RED active: source-pinned reused kernels, compiled observation and independent analytic candidates staged.";
- next["refinement"]=(string?)next["refinement"]+" RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending.";
- root["plan_version"]="0.1.618";
+ if((string?)current["status"]!="done"||new[]{next,task,red}.Any(n=>(string?)n["status"]!="in_progress"))throw new InvalidOperationException("C02 RED baseline mismatch.");
+ if((string?)root["plan_version"]!="0.1.619"){
+ next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-robust-statistics-contract-rs952.md","docs/planning/evidence/m17-robust-statistics-oracles-rs952.json","tests/projects/dw.tools.math.statistics.tests/M17RobustStatisticsRedTests.cs",".aura/workflow/reports/RS951/attempt-001.json",".workflow/runs/RS951/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ next["commands"]=p.Json.StringArray(next["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17EstimationObservationTests","FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests")).ToArray());
+ next["readiness"]="RED active: explicit finite median/MAD, null policy and work boundaries staged; other estimation contracts remain open.";
+ next["refinement"]=(string?)next["refinement"]+" RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending.";
+ root["plan_version"]="0.1.619";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C01","done");
-foreach(var id in new string[]{"M17-W01-C02","M17-W01-C02-T1","M17-W01-C02-T1-R"})p.ProjectPlan.TransitionNode(id,"ready","in-progress");
 foreach(var id in new string[]{"M17-W01-C02","M17-W01-C02-T1","M17-W01-C02-T1-R"})p.ProjectPlan.RequireNodeState(id,"in-progress");
 p.ProjectPlan.RequireNodeState("M17-W01-C02-T1-G","not-ready");
 p.ProjectPlan.RequireNodeState("M17-W01-C02-T1-V","not-ready");
