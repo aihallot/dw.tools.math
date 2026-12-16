@@ -12,7 +12,9 @@ public sealed class M17EstimationObservationTests
     public void ObserveCompiledStatisticsRoster()
     {
         var types = typeof(QuantileStatistics64).Assembly.GetExportedTypes();
-        Assert.AreEqual(29, types.Length);
+        Assert.AreEqual(31, types.Length);
+        CollectionAssert.Contains(types, typeof(RobustStatistics64));
+        CollectionAssert.Contains(types, typeof(RobustDescriptiveResult64));
         foreach (var type in new[] { typeof(DescriptiveStatistics64), typeof(QuantileStatistics64),
             typeof(CorrelationStatistics64), typeof(FrequencyWeightedStatistics64), typeof(StreamingMoments64),
             typeof(BernoulliDistribution64), typeof(NormalDistribution64), typeof(GammaDistribution64) })
