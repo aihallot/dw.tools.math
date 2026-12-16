@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.616 (RS949): [Distribution VERIFY closure](docs/planning/decisions/m17-distribution-verify-closure-rs949.md) stages bounded C01 closure; local qualification pending.
+Current roadmap revision 0.1.617 (RS950): [Estimation RED readiness](docs/planning/decisions/m17-estimation-red-readiness-rs950.md) stages C02 readiness; local qualification pending.
+
+Prior roadmap revision 0.1.616 (RS949): [Distribution VERIFY closure](docs/planning/decisions/m17-distribution-verify-closure-rs949.md) delivered bounded C01 closure with 201 passing tests.
 
 Prior roadmap revision 0.1.615 (RS948): [Distribution API and Discovery disposition](docs/planning/decisions/m17-distribution-api-disposition-rs948.md) delivered 201 tests first pass and six Documented-only types.
 
