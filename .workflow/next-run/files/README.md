@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.617 (RS950): [Estimation RED readiness](docs/planning/decisions/m17-estimation-red-readiness-rs950.md) stages C02 readiness; local qualification pending.
+Current roadmap revision 0.1.618 (RS951): [Estimation RED observation](docs/planning/decisions/m17-estimation-red-observation-rs951.md) activates C02 RED and stages twelve analytic references and six observation tests; local qualification pending.
+
+Prior roadmap revision 0.1.617 (RS950): [Estimation RED readiness](docs/planning/decisions/m17-estimation-red-readiness-rs950.md) delivered C02 readiness with 201 passing tests on its first attempt.
 
 Prior roadmap revision 0.1.616 (RS949): [Distribution VERIFY closure](docs/planning/decisions/m17-distribution-verify-closure-rs949.md) delivered bounded C01 closure with 201 passing tests.
 
