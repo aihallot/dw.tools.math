@@ -20,15 +20,7 @@ public sealed class BetaDistribution64
         if (steps >= limit) throw new ArithmeticException("Beta work budget exhausted.");
         steps++;
     }
-    private double LogGamma(double x, ref int steps,int limit)
-    {
-        double shift=0d;
-        while(x<16d){Step(ref steps,limit);shift+=global::System.Math.Log(x);x+=1d;}
-        Step(ref steps,limit);
-        double t=1d/x, t2=t*t;
-        return (x-0.5d)*global::System.Math.Log(x)-x+0.5d*global::System.Math.Log(2d*global::System.Math.PI)+t*(1d/12d+t2*(-1d/360d+t2*(1d/1260d+t2*(-1d/1680d+t2/1188d))))-shift;
-    }
-    private double LogNorm(ref int steps,int limit) => LogGamma(Alpha+Beta,ref steps,limit)-LogGamma(Alpha,ref steps,limit)-LogGamma(Beta,ref steps,limit);
+    private double LogNorm(ref int steps,int limit) => BoundedDistributionLogGamma64.Evaluate(Alpha+Beta,ref steps,limit)-BoundedDistributionLogGamma64.Evaluate(Alpha,ref steps,limit)-BoundedDistributionLogGamma64.Evaluate(Beta,ref steps,limit);
     private static double Positive(double x)
     {
         if(!double.IsFinite(x)||x<=0d||double.IsSubnormal(x))throw new ArithmeticException("Beta result outside normal binary64 profile.");
