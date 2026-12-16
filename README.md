@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.624 (RS957): [Robust statistics GREEN](docs/planning/decisions/m17-robust-statistics-green-rs957.md) stages bounded median and raw MAD; local qualification pending.
+Current roadmap revision 0.1.625 (RS958): [Likelihood GREEN](docs/planning/decisions/m17-likelihood-green-rs958.md) stages bounded likelihood; local qualification pending.
+
+Prior roadmap revision 0.1.624 (RS957): [Robust statistics GREEN](docs/planning/decisions/m17-robust-statistics-green-rs957.md) stages bounded median and raw MAD; delivered successfully after preparation correction.
 
 Prior roadmap revision 0.1.623 (RS956): [Estimation RED closure](docs/planning/decisions/m17-estimation-red-closure-rs956.md) stages GREEN readiness; delivered successfully after preparation correction.
 
