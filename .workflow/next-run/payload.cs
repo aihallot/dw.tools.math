@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS956",1,"docs: close bounded estimation RED and ready GREEN","0.1.83",0,0,0,false);
+p.Workflow.RequirePriorSuccess("RS956",1,"docs: close bounded estimation RED and ready GREEN","0.1.83",1,1,0,false,false,null);
 p.Require.JsonValueEquals(".workflow/runs/RS956/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
 p.Require.JsonValueEquals(".workflow/runs/RS956/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.623"),JsonValue.Create("0.1.624"));
