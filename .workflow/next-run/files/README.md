@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.619 (RS952): [Robust statistics RED contract](docs/planning/decisions/m17-robust-statistics-contract-rs952.md) stages explicit raw MAD, missingness and finite work boundaries; local qualification pending.
+Current roadmap revision 0.1.620 (RS953): [Likelihood RED contract](docs/planning/decisions/m17-likelihood-contract-rs953.md) stages bounded log-domain aggregation; local qualification pending.
+
+Prior roadmap revision 0.1.619 (RS952): [Robust statistics RED contract](docs/planning/decisions/m17-robust-statistics-contract-rs952.md) stages explicit raw MAD, missingness and finite work boundaries; delivered successfully on attempt 1.
 
 Prior roadmap revision 0.1.618 (RS951): [Estimation RED observation](docs/planning/decisions/m17-estimation-red-observation-rs951.md) activated C02 RED with 207 passing tests on its first attempt.
 
