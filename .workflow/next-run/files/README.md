@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.622 (RS955): [Comparison and Pearson RED contract](docs/planning/decisions/m17-comparison-pearson-contract-rs955.md) stages bounded comparison and Pearson references; local qualification pending.
+Current roadmap revision 0.1.623 (RS956): [Estimation RED closure](docs/planning/decisions/m17-estimation-red-closure-rs956.md) stages GREEN readiness; local qualification pending.
+
+Prior roadmap revision 0.1.622 (RS955): [Comparison and Pearson RED contract](docs/planning/decisions/m17-comparison-pearson-contract-rs955.md) stages bounded comparison and Pearson references; delivered successfully on attempt 1.
 
 Prior roadmap revision 0.1.621 (RS954): [Confidence interval RED contract](docs/planning/decisions/m17-confidence-interval-contract-rs954.md) stages explicit known-variance normal mean intervals; delivered successfully on attempt 1.
 
