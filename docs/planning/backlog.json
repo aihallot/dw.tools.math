@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.622",
+  "plan_version": "0.1.623",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20063,7 +20063,10 @@
         "docs/planning/evidence/m17-comparison-pearson-oracles-rs955.json",
         "tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonRedTests.cs",
         ".aura/workflow/reports/RS954/attempt-001.json",
-        ".workflow/runs/RS954/preparation-proof.json"
+        ".workflow/runs/RS954/preparation-proof.json",
+        "docs/planning/decisions/m17-estimation-red-closure-rs956.md",
+        ".aura/workflow/reports/RS955/attempt-001.json",
+        ".workflow/runs/RS955/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20085,14 +20088,44 @@
               "id": "M17-W01-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m17-estimation-red-readiness-rs950.md",
+                "docs/planning/decisions/m17-estimation-red-observation-rs951.md",
+                "docs/planning/evidence/m17-estimation-oracles-rs951.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs",
+                ".aura/workflow/reports/RS950/attempt-001.json",
+                ".workflow/runs/RS950/preparation-proof.json",
+                "docs/planning/decisions/m17-robust-statistics-contract-rs952.md",
+                "docs/planning/evidence/m17-robust-statistics-oracles-rs952.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17RobustStatisticsRedTests.cs",
+                ".aura/workflow/reports/RS951/attempt-001.json",
+                ".workflow/runs/RS951/preparation-proof.json",
+                "docs/planning/decisions/m17-likelihood-contract-rs953.md",
+                "docs/planning/evidence/m17-likelihood-oracles-rs953.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17LikelihoodRedTests.cs",
+                ".aura/workflow/reports/RS952/attempt-001.json",
+                ".workflow/runs/RS952/preparation-proof.json",
+                "docs/planning/decisions/m17-confidence-interval-contract-rs954.md",
+                "docs/planning/evidence/m17-confidence-interval-oracles-rs954.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17ConfidenceIntervalRedTests.cs",
+                ".aura/workflow/reports/RS953/attempt-001.json",
+                ".workflow/runs/RS953/preparation-proof.json",
+                "docs/planning/decisions/m17-comparison-pearson-contract-rs955.md",
+                "docs/planning/evidence/m17-comparison-pearson-oracles-rs955.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonRedTests.cs",
+                ".aura/workflow/reports/RS954/attempt-001.json",
+                ".workflow/runs/RS954/preparation-proof.json",
+                ".aura/workflow/reports/RS955/attempt-001.json",
+                ".workflow/runs/RS955/preparation-proof.json",
+                "docs/planning/decisions/m17-estimation-red-closure-rs956.md"
+              ]
             },
             {
               "id": "M17-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -20105,8 +20138,8 @@
           ]
         }
       ],
-      "readiness": "RED active: bounded comparison and Pearson contracts staged; RED consolidation remains open.",
-      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending."
+      "readiness": "RED done; GREEN ready for bounded robust statistics first; VERIFY remains not-ready.",
+      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending. RS955 succeeded. RS956 consolidates RED evidence and readies GREEN only; no new API qualification."
     },
     {
       "id": "M17-W01-C03",
