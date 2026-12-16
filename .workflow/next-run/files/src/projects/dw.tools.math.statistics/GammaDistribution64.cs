@@ -43,22 +43,7 @@ public sealed class GammaDistribution64
 
     // Shift to the Stirling profile by the Gamma recurrence. The omitted
     // asymptotic term at x >= 16 is small; this is not a certified error bound.
-    private double LogNormalization(ref int steps, int limit)
-    {
-        double x = Shape, shift = 0d;
-        while (x < 16d)
-        {
-            Step(ref steps, limit);
-            shift += global::System.Math.Log(x);
-            x += 1d;
-        }
-        Step(ref steps, limit);
-        double t = 1d / x, t2 = t * t;
-        double correction = t * (1d / 12d + t2 * (-1d / 360d +
-            t2 * (1d / 1260d + t2 * (-1d / 1680d + t2 / 1188d))));
-        return (x - 0.5d) * global::System.Math.Log(x) - x +
-            0.5d * global::System.Math.Log(2d * global::System.Math.PI) + correction - shift;
-    }
+    private double LogNormalization(ref int steps, int limit) => BoundedDistributionLogGamma64.Evaluate(Shape,ref steps,limit);
 
     private static double Positive(double result)
     {
