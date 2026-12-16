@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.621 (RS954): [Confidence interval RED contract](docs/planning/decisions/m17-confidence-interval-contract-rs954.md) stages explicit known-variance normal mean intervals; local qualification pending.
+Current roadmap revision 0.1.622 (RS955): [Comparison and Pearson RED contract](docs/planning/decisions/m17-comparison-pearson-contract-rs955.md) stages bounded comparison and Pearson references; local qualification pending.
+
+Prior roadmap revision 0.1.621 (RS954): [Confidence interval RED contract](docs/planning/decisions/m17-confidence-interval-contract-rs954.md) stages explicit known-variance normal mean intervals; delivered successfully on attempt 1.
 
 Prior roadmap revision 0.1.620 (RS953): [Likelihood RED contract](docs/planning/decisions/m17-likelihood-contract-rs953.md) stages bounded log-domain aggregation; delivered successfully on attempt 1.
 
