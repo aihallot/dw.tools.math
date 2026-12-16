@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.615 (RS948): [Distribution API and Discovery disposition](docs/planning/decisions/m17-distribution-api-disposition-rs948.md) stages six Documented-only types and compiled API accounting; local qualification pending.
+Current roadmap revision 0.1.616 (RS949): [Distribution VERIFY closure](docs/planning/decisions/m17-distribution-verify-closure-rs949.md) stages bounded C01 closure; local qualification pending.
+
+Prior roadmap revision 0.1.615 (RS948): [Distribution API and Discovery disposition](docs/planning/decisions/m17-distribution-api-disposition-rs948.md) delivered 201 tests first pass and six Documented-only types.
 
 Prior roadmap revision 0.1.614 (RS947): [Distribution normalization ownership](docs/planning/decisions/m17-distribution-normalization-ownership-rs947.md) delivered 199 tests first pass.
 
