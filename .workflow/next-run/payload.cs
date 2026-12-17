@@ -15,6 +15,8 @@ p.Json.EditObject("docs/planning/backlog.json",root=>{
  if((string?)green["status"]!="done"||(string?)verify["status"]!="ready")throw new InvalidOperationException("VERIFY baseline mismatch.");
  verify["status"]="in_progress";
  chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"tests/projects/dw.tools.math.statistics.tests/M17EstimationReferenceVerifyTests.cs","docs/planning/decisions/m17-estimation-reference-verify-rs962.md",".aura/workflow/reports/RS961/attempt-001.json",".workflow/runs/RS961/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ var commands=chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>()).ToArray();
+ chunk["commands"]=p.Json.StringArray(commands.Select(command=>command.Contains("FullyQualifiedName~M17DistributionApiDispositionTests",StringComparison.Ordinal) ? command.Replace("FullyQualifiedName~M17DistributionApiDispositionTests","FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationReferenceVerifyTests",StringComparison.Ordinal) : command).ToArray());
  chunk["readiness"]="VERIFY active; first independent estimation references staged; API and Discovery disposition open.";
  chunk["refinement"]=(string?)chunk["refinement"]+" RS961 closed GREEN; RS962 activates VERIFY and stages independent references.";
  root["plan_version"]="0.1.629";

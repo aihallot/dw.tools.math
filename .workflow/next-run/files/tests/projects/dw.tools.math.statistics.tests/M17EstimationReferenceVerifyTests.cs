@@ -8,7 +8,7 @@ public sealed class M17EstimationReferenceVerifyTests
     [TestMethod] public void RobustTranslationAndReflection()
     {
         var a=RobustStatistics64.Analyze([1,4,8,10,20],MissingObservationPolicy64.Reject);
-        var b=RobustStatistics64.Analyze([30,42,44,48,51],MissingObservationPolicy64.Reject);
+        var b=RobustStatistics64.Analyze([32,42,44,48,51],MissingObservationPolicy64.Reject);
         Assert.AreEqual(8d,a.Median);Assert.AreEqual(4d,a.MedianAbsoluteDeviation);
         Assert.AreEqual(44d,b.Median);Assert.AreEqual(4d,b.MedianAbsoluteDeviation);
     }
