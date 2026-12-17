@@ -58,4 +58,21 @@ public sealed class M17RegressionQrRedTests
         Assert.IsNull(qr.Q);
         Assert.IsNull(qr.R);
     }
+    [TestMethod] public void ExistingWeightedQrAndSolveSupportFirstGroupedLogisticNewtonStep()
+    {
+        // At beta=0, p=1/2, sqrt(weight)=1/2, and (y-p)/sqrt(weight)=2y-1.
+        var increment=ObserveCoefficients(8,2,
+            [0.5,0,0.5,0,0.5,0,0.5,0,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],
+            [-1,-1,-1,1,-1,1,1,1]);
+        Coefficients([-1,2],increment);
+    }
+
+    [TestMethod] public void ExistingQrRejectsNonspanningMixedOutcomeDesign()
+    {
+        // Mixed outcomes only at x=0 cannot witness span for intercept plus slope.
+        var qr=BoundedLinearAlgebra64.FactorQr(FiniteMatrix64.Create(2,2,[1,0,1,0]),1e-12);
+        Assert.AreEqual(LinearAlgebraStatus64.RankDeficient,qr.Status);
+        Assert.IsNull(qr.Q);
+        Assert.IsNull(qr.R);
+    }
 }
