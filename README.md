@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.630 (RS963): [Independent estimation invariants and refusals](docs/planning/decisions/m17-estimation-invariant-verify-rs963.md) stages seven independent tests; local qualification pending.
+Current roadmap revision 0.1.631 (RS964): [Bounded estimation API disposition](docs/planning/decisions/m17-estimation-api-disposition-rs964.md) stages ten Documented-only types and compiled qualification; local verification pending.
+
+Prior roadmap revision 0.1.630 (RS963): [Independent estimation invariants and refusals](docs/planning/decisions/m17-estimation-invariant-verify-rs963.md) delivered 246 tests first pass.
 
 Prior roadmap revision 0.1.629 (RS962): [Independent estimation references](docs/planning/decisions/m17-estimation-reference-verify-rs962.md) delivered 239 tests after one preparation refusal.
 
