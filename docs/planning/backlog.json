@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.637",
+  "plan_version": "0.1.638",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20325,7 +20325,10 @@
         ".workflow/runs/RS968/preparation-proof.json",
         "docs/planning/decisions/m17-resampling-contract-rs970.md",
         ".aura/workflow/reports/RS969/attempt-001.json",
-        ".workflow/runs/RS969/preparation-proof.json"
+        ".workflow/runs/RS969/preparation-proof.json",
+        "docs/planning/decisions/m17-regression-resampling-red-closure-rs971.md",
+        ".aura/workflow/reports/RS970/attempt-001.json",
+        ".workflow/runs/RS970/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20348,14 +20351,36 @@
               "id": "M17-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md",
+                ".aura/workflow/reports/RS965/attempt-001.json",
+                ".workflow/runs/RS965/preparation-proof.json",
+                "docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md",
+                "docs/planning/evidence/m17-regression-resampling-oracles-rs967.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingObservationTests.cs",
+                ".aura/workflow/reports/RS966/attempt-001.json",
+                ".workflow/runs/RS966/preparation-proof.json",
+                "docs/planning/decisions/m17-regression-linear-polynomial-contract-rs968.md",
+                "tests/projects/dw.tools.math.numerics.tests/M17RegressionQrRedTests.cs",
+                ".aura/workflow/reports/RS967/attempt-001.json",
+                ".workflow/runs/RS967/preparation-proof.json",
+                "docs/planning/decisions/m17-logistic-regression-contract-rs969.md",
+                ".aura/workflow/reports/RS968/attempt-001.json",
+                ".workflow/runs/RS968/preparation-proof.json",
+                "docs/planning/decisions/m17-resampling-contract-rs970.md",
+                ".aura/workflow/reports/RS969/attempt-001.json",
+                ".workflow/runs/RS969/preparation-proof.json",
+                ".aura/workflow/reports/RS970/attempt-001.json",
+                ".workflow/runs/RS970/preparation-proof.json",
+                "docs/planning/decisions/m17-regression-resampling-red-closure-rs971.md"
+              ]
             },
             {
               "id": "M17-W01-C03-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -20368,8 +20393,8 @@
           ]
         }
       ],
-      "readiness": "RED active: regression and bounded resampling contracts staged; consolidated RED closure remains open.",
-      "refinement": "RS965 delivered C02 closure. RS966 bounds C03 RED to explicit finite design, rank and iteration limits and deterministic resampling; dependency and API observation precede GREEN. RS966 delivered 256 tests first pass; RS967 activates RED and stages six reference families and five observation tests. RS967 delivered 261 tests first pass; RS968 selects bounded internal QR reuse and stages fit reference/refusal checks. RS968 delivered 265 tests first pass; RS969 stages bounded logistic admission, iteration/refusal policy and weighted QR observations. RS969 delivered 267 tests first pass; RS970 stages bounded index batches, global budget and replay observations."
+      "readiness": "RED done; GREEN ready for internal Statistics-to-Numerics dependency reconciliation first; VERIFY remains not-ready.",
+      "refinement": "RS965 delivered C02 closure. RS966 bounds C03 RED to explicit finite design, rank and iteration limits and deterministic resampling; dependency and API observation precede GREEN. RS966 delivered 256 tests first pass; RS967 activates RED and stages six reference families and five observation tests. RS967 delivered 261 tests first pass; RS968 selects bounded internal QR reuse and stages fit reference/refusal checks. RS968 delivered 265 tests first pass; RS969 stages bounded logistic admission, iteration/refusal policy and weighted QR observations. RS969 delivered 267 tests first pass; RS970 stages bounded index batches, global budget and replay observations. RS970 delivered 270 tests first pass. RS971 consolidates RED evidence and readies GREEN only; no new API qualification."
     },
     {
       "id": "M17-W01-C04",
