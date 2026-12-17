@@ -106,4 +106,45 @@ public sealed class M17RegressionResamplingObservationTests
         Assert.AreEqual(r.GetProperty("counter").GetUInt64(),g.Counter);
         Assert.AreEqual(g.Snapshot(),continued.Snapshot());
     }
+    [TestMethod] public void ExistingBoundedDrawsSupportFrozenDescendingPermutationChoices()
+    {
+        var g=new SplitMix64Random(0UL);
+        Assert.AreEqual(1UL,g.NextBoundedUInt64(3UL,1));
+        var continued=SplitMix64Random.FromSnapshot(SplitMix64PositionCodec.Parse(SplitMix64PositionCodec.Format(g.Snapshot())));
+        Assert.AreEqual(0UL,g.NextBoundedUInt64(2UL,1));
+        Assert.AreEqual(0UL,continued.NextBoundedUInt64(2UL,1));
+        Assert.AreEqual(2UL,g.Counter);
+        Assert.AreEqual(g.Snapshot(),continued.Snapshot());
+    }
+
+    [TestMethod] public void ExhaustiveDescendingSwapChoicesMapBijectivelyToThreePositionPermutations()
+    {
+        var outcomes=new HashSet<string>(StringComparer.Ordinal);
+        for(int j2=0;j2<3;j2++)
+            for(int j1=0;j1<2;j1++)
+            {
+                int[] indexes=[0,1,2];
+                (indexes[2],indexes[j2])=(indexes[j2],indexes[2]);
+                (indexes[1],indexes[j1])=(indexes[j1],indexes[1]);
+                Assert.IsTrue(outcomes.Add(string.Concat(indexes.Select(i=>i.ToString(global::System.Globalization.CultureInfo.InvariantCulture)))));
+                if(j2==1 && j1==0)CollectionAssert.AreEqual(new[]{2,0,1},indexes);
+            }
+        CollectionAssert.AreEquivalent(new[]{"012","021","102","120","201","210"},outcomes.ToArray());
+    }
+
+    [TestMethod] public void SmallBoundRejectedWordCountsAgainstPrivateReplayBudget()
+    {
+        const ulong seed=0x61c8864680b583ebUL;
+        var start=new SplitMix64Random(seed).Snapshot();
+        var raw=SplitMix64Random.FromSnapshot(start);
+        Assert.AreEqual(0UL,raw.NextUInt64());
+        Assert.AreEqual(0xe220a8397b1dcdafUL,raw.NextUInt64());
+        var shortBudget=SplitMix64Random.FromSnapshot(start);
+        Assert.ThrowsExactly<InvalidOperationException>(()=>shortBudget.NextBoundedUInt64(3UL,1));
+        Assert.AreEqual(1UL,shortBudget.Counter);
+        var replay=SplitMix64Random.FromSnapshot(start);
+        Assert.AreEqual(1UL,replay.NextBoundedUInt64(3UL,2));
+        Assert.AreEqual(2UL,replay.Counter);
+        Assert.AreEqual(0UL,start.Counter);
+    }
 }

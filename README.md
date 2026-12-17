@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.636 (RS969): [Bounded binary logistic regression RED contract](docs/planning/decisions/m17-logistic-regression-contract-rs969.md) stages conservative mixed-outcome admission, weighted QR, and explicit convergence budgets; local qualification pending.
+Current roadmap revision 0.1.637 (RS970): [Bounded bootstrap and permutation RED contracts](docs/planning/decisions/m17-resampling-contract-rs970.md) stages exact index batches, global raw-draw budgets and checkpoint replay; local qualification pending.
+
+Prior roadmap revision 0.1.636 (RS969): [Bounded binary logistic regression RED contract](docs/planning/decisions/m17-logistic-regression-contract-rs969.md) delivered 267 tests first pass, including two new weighted QR observations.
 
 Prior roadmap revision 0.1.635 (RS968): [Bounded multiple and polynomial regression RED contracts](docs/planning/decisions/m17-regression-linear-polynomial-contract-rs968.md) delivered 265 tests first pass, including four QR observations.
 
