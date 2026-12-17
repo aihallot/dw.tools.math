@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.633",
+  "plan_version": "0.1.634",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20266,7 +20266,7 @@
       "title": "Regression and resampling",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M17-W01-C02"
       ],
@@ -20307,11 +20307,19 @@
         "docs/distribution/bounded-linear-algebra.md",
         "docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md",
         ".aura/workflow/reports/RS965/attempt-001.json",
-        ".workflow/runs/RS965/preparation-proof.json"
+        ".workflow/runs/RS965/preparation-proof.json",
+        "docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md",
+        "docs/planning/evidence/m17-regression-resampling-oracles-rs967.json",
+        "tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingObservationTests.cs",
+        ".aura/workflow/reports/RS966/attempt-001.json",
+        ".workflow/runs/RS966/preparation-proof.json",
+        "src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj",
+        "src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj",
+        "src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests|FullyQualifiedName~M17ExponentialRedTests|FullyQualifiedName~M17ExponentialSamplingTests|FullyQualifiedName~M17BinomialEvaluationTests|FullyQualifiedName~M17BinomialQuantileTests|FullyQualifiedName~M17BinomialSamplingTests|FullyQualifiedName~M17PoissonEvaluationTests|FullyQualifiedName~M17PoissonQuantileTests|FullyQualifiedName~M17PoissonSamplingTests|FullyQualifiedName~M17NormalEvaluationTests|FullyQualifiedName~M17NormalQuantileTests|FullyQualifiedName~M17NormalSamplingTests|FullyQualifiedName~M17GammaEvaluationTests|FullyQualifiedName~M17GammaQuantileTests|FullyQualifiedName~M17GammaSamplingTests|FullyQualifiedName~M17BetaEvaluationTests|FullyQualifiedName~M17BetaQuantileTests|FullyQualifiedName~M17BetaSamplingTests|FullyQualifiedName~M17DistributionReferenceVerifyTests|FullyQualifiedName~M17DistributionReplayVerifyTests|FullyQualifiedName~M17DistributionNormalizationVerifyTests|FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests|FullyQualifiedName~M17LikelihoodRedTests|FullyQualifiedName~M17ConfidenceIntervalRedTests|FullyQualifiedName~M17ComparisonPearsonRedTests|FullyQualifiedName~M17RobustStatisticsGreenTests|FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests|FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
+        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests|FullyQualifiedName~M17ExponentialRedTests|FullyQualifiedName~M17ExponentialSamplingTests|FullyQualifiedName~M17BinomialEvaluationTests|FullyQualifiedName~M17BinomialQuantileTests|FullyQualifiedName~M17BinomialSamplingTests|FullyQualifiedName~M17PoissonEvaluationTests|FullyQualifiedName~M17PoissonQuantileTests|FullyQualifiedName~M17PoissonSamplingTests|FullyQualifiedName~M17NormalEvaluationTests|FullyQualifiedName~M17NormalQuantileTests|FullyQualifiedName~M17NormalSamplingTests|FullyQualifiedName~M17GammaEvaluationTests|FullyQualifiedName~M17GammaQuantileTests|FullyQualifiedName~M17GammaSamplingTests|FullyQualifiedName~M17BetaEvaluationTests|FullyQualifiedName~M17BetaQuantileTests|FullyQualifiedName~M17BetaSamplingTests|FullyQualifiedName~M17DistributionReferenceVerifyTests|FullyQualifiedName~M17DistributionReplayVerifyTests|FullyQualifiedName~M17DistributionNormalizationVerifyTests|FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests|FullyQualifiedName~M17LikelihoodRedTests|FullyQualifiedName~M17ConfidenceIntervalRedTests|FullyQualifiedName~M17ComparisonPearsonRedTests|FullyQualifiedName~M17RobustStatisticsGreenTests|FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests|FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests|FullyQualifiedName~M17RegressionResamplingObservationTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W02C01T1Tests.FiveChooseTwoIsTen|FullyQualifiedName~M6W02C01T1Tests.FiftyTwoChooseFiveIndependentOracle|FullyQualifiedName~M6W02C01T1Tests.BinomialArgumentOverHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.FactorialBeyondHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialOutputBudgetRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialStepBudgetRefuses|FullyQualifiedName~M6W02C02T1Tests.GammaAtTwentyMatchesIndependentFactorialReference|FullyQualifiedName~M6W02C02T1Tests.GammaBelowHalfOutsideQualifiedSubsetRefuses|FullyQualifiedName~M6W02C02T1Tests.AboveHardRealPolicyLimitRefuses|FullyQualifiedName~M6W02C02T1Tests.NoRealApproximationClaimsProvenErrorBound|FullyQualifiedName~M6W02C02T1Tests.ExponentialAboveRealHardBoundRefuses|FullyQualifiedName~M6W02C02T2Tests.GammaAboveTwentyOutsideRange|FullyQualifiedName~M6W02C02T2Tests.GammaResultUncertified|FullyQualifiedName~M6W02C02T2Tests.ExpOutsideLimit\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W01C02T1Tests.RootReportsActualIterationAndFunctionBudgets|FullyQualifiedName~M6W01C02T1Tests.RootNeverCertifiesUnprovedErrorBound|FullyQualifiedName~M6W01C02T1Tests.MissingBracketProducesTypedNonpartialRefusal|FullyQualifiedName~M6W01C02T1Tests.IterationLimitIsNonconvergenceNotPartialRoot|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsObservedEstimationNotRigorousBound|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsBoundedEvaluationCount|FullyQualifiedName~M6W01C02T1Tests.SimpsonRejectsBudgetExhaustionWithoutPartialIntegral|FullyQualifiedName~M6W01C02T2Tests.NarrowBracketIsNotSufficientIfResidualIsLarge|FullyQualifiedName~M6W01C02T2Tests.LegacyBisectionRetainsItsUncertifiedWidthSuccess|FullyQualifiedName~M6W01C02T2Tests.QuadratureWithoutRegularityAssumptionRefuses|FullyQualifiedName~M6W01C02T2Tests.StrongToleranceWithTinyBudgetRefuses|FullyQualifiedName~M6W01C01T2Tests.FitZeroResidualStraightThreePointOracle|FullyQualifiedName~M6W01C01T2Tests.FitSymmetricNoisySseIsTwoThirds|FullyQualifiedName~M6W01C01T2Tests.FitDoesNotClaimCausalInference\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M3W01C03T2Tests.NearDependentQrIsControlledByDeclaredRankTolerance|FullyQualifiedName~M3W01C03T2Tests.HouseholderQrChecksReconstructionNotArbitraryColumnSigns|FullyQualifiedName~M3W01C03T2Tests.SixteenBySixteenDeclaredDimensionCapIsExecutable|FullyQualifiedName~M3W01C03T2Tests.ConsumerAssemblyHasNoImplicitMathNetOrAuraBinding\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
@@ -20323,14 +20331,14 @@
           "title": "Regression and resampling",
           "behavior": "Deliver multiple, polynomial and logistic regression plus bootstrap/permutation primitives with deterministic replay and finite iteration/sample budgets.",
           "test_case": "Synthetic known-coefficient/fit and resampling oracles, rank separation/convergence failures and numerical tolerances; no model-selection policy ownership.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M17-W01-C03-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -20350,8 +20358,8 @@
           ]
         }
       ],
-      "readiness": "RED ready: inspect existing simple regression, bounded QR and seeded draws; freeze independent multi-predictor, polynomial, logistic and resampling references before implementation.",
-      "refinement": "RS965 delivered C02 closure. RS966 bounds C03 RED to explicit finite design, rank and iteration limits and deterministic resampling; dependency and API observation precede GREEN."
+      "readiness": "RED active: pinned reusable sources and independent analytic and resampling candidates staged; dependency and exact API contracts remain open.",
+      "refinement": "RS965 delivered C02 closure. RS966 bounds C03 RED to explicit finite design, rank and iteration limits and deterministic resampling; dependency and API observation precede GREEN. RS966 delivered 256 tests first pass; RS967 activates RED and stages six reference families and five observation tests."
     },
     {
       "id": "M17-W01-C04",
