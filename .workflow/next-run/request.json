@@ -11,8 +11,9 @@
   ],
   "contribution": {
     "summary": "Activate C03 GREEN and reconcile the internal Statistics-to-Numerics source graph.",
-    "value": "One project reference and four source lock manifests; local tracked consumer inventory and locked restore. No new external package.",
+    "value": "One project reference and five source lock manifests; tracked consumer inventory, locked restore and benchmark build. No new external package.",
     "debtChanges": [
+      "Preselection refusal identified benchmark lock and historical net10 provider fixture; same run reconciles benchmark lock and retains historical fixture without activation.",
       "Isolated candidate package and source-free consumer qualification remains open before regression fit code."
     ],
     "nextAction": "Qualify the isolated net11 candidate package graph and source-free Statistics consumer before regression implementation.",
@@ -63,7 +64,8 @@
     "src/projects/dw.tools.math.statistics/packages.lock.json",
     "tests/projects/dw.tools.math.statistics.tests/packages.lock.json",
     "src/projects/dw.tools.math.temporal.statistics/packages.lock.json",
-    "tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json"
+    "tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json",
+    "tools/dw.tools.math.benchmarks/packages.lock.json"
   ],
   "stagedFiles": [
     {
@@ -97,6 +99,10 @@
     {
       "path": "README.md",
       "sourcePath": "files/README.md"
+    },
+    {
+      "path": "tools/dw.tools.math.benchmarks/packages.lock.json",
+      "sourcePath": "files/tools/dw.tools.math.benchmarks/packages.lock.json"
     }
   ],
   "preconditions": [
@@ -5405,7 +5411,8 @@
         ":(exclude)src/projects/dw.tools.math.temporal.statistics/packages.lock.json",
         ":(exclude)tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json",
         ".aura/workflow/reports/RS971/attempt-001.json",
-        ".workflow/runs/RS971/preparation-proof.json"
+        ".workflow/runs/RS971/preparation-proof.json",
+        ":(exclude)tools/dw.tools.math.benchmarks/packages.lock.json"
       ],
       "workingDirectory": ".",
       "timeoutSeconds": 120,
@@ -5432,6 +5439,25 @@
         "restore",
         "dw.tools.math.slnx",
         "--locked-mode",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": []
+    },
+    {
+      "id": "math-rs972-locked-benchmark-build",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "build",
+        "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+        "--configuration",
+        "Release",
+        "-p:RestoreLockedMode=true",
         "-p:NuGetAudit=true",
         "-p:NuGetAuditMode=all",
         "-p:NuGetAuditLevel=low",

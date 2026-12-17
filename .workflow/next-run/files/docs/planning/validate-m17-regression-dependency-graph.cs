@@ -23,7 +23,8 @@ var expected=new HashSet<string>(StringComparer.Ordinal){
     "src/projects/dw.tools.math.statistics/packages.lock.json",
     "tests/projects/dw.tools.math.statistics.tests/packages.lock.json",
     "src/projects/dw.tools.math.temporal.statistics/packages.lock.json",
-    "tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json"
+    "tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json",
+    "tools/dw.tools.math.benchmarks/packages.lock.json"
 };
 var observed=new HashSet<string>(StringComparer.Ordinal);
 var reverse=new HashSet<string>(StringComparer.Ordinal);
@@ -80,8 +81,15 @@ Need(expected.SetEquals(observed),"Source lock inventory mismatch.");
 Need(reverse.SetEquals(new[]{
     "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
     "src/projects/dw.tools.math.temporal.statistics/dw.tools.math.temporal.statistics.csproj",
-    "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj"
+    "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj",
+    "tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj",
+    "tests/providers/m3-w02-c01/ManagedStatisticsSmoke.csproj"
 }),"Source reverse-reference inventory mismatch; inspect reported declarations.");
+var historical=XDocument.Load("tests/providers/m3-w02-c01/ManagedStatisticsSmoke.csproj");
+Need(historical.Descendants().Any(x=>x.Name.LocalName=="TargetFramework"&&x.Value=="net10.0"),"Historical provider target drifted.");
+Need(historical.Descendants().Any(x=>x.Name.LocalName=="RestorePackagesWithLockFile"&&x.Value=="false"),"Historical provider lock policy drifted.");
+Need(historical.Descendants().Any(x=>x.Name.LocalName=="PackageReference"&&(string?)x.Attribute("Include")=="MathNet.Numerics"&&(string?)x.Attribute("Version")=="[5.0.0]"),"Historical provider pin drifted.");
+Console.WriteLine("Historical net10 Math.NET source fixture retained; not executed.");
 var statistics=XDocument.Load("src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj");
 var refs=statistics.Descendants().Where(x=>x.Name.LocalName=="ProjectReference").Select(x=>(string?)x.Attribute("Include")??"").OrderBy(x=>x,StringComparer.Ordinal).ToArray();
 Need(refs.SequenceEqual(new[]{"../dw.quantities/dw.quantities.csproj","../dw.tools.math.numerics/dw.tools.math.numerics.csproj"}),"Statistics direct references mismatch.");

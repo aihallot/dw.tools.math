@@ -1,6 +1,6 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.639 (RS972): [Statistics-to-Numerics source dependency reconciliation](docs/planning/decisions/m17-regression-dependency-graph-rs972.md) stages one internal project edge and four source locks; local qualification pending.
+Current roadmap revision 0.1.639 (RS972): [Statistics-to-Numerics source dependency reconciliation](docs/planning/decisions/m17-regression-dependency-graph-rs972.md) stages one internal project edge and five source locks; local qualification pending.
 
 Prior roadmap revision 0.1.638 (RS971): [Bounded regression and resampling RED closure](docs/planning/decisions/m17-regression-resampling-red-closure-rs971.md) delivered 270 tests first pass and closed RED.
 
