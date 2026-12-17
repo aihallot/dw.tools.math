@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.634 (RS967): [Regression and resampling RED observation](docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md) stages pinned references and activates RED; local qualification pending.
+Current roadmap revision 0.1.635 (RS968): [Bounded multiple and polynomial regression RED contracts](docs/planning/decisions/m17-regression-linear-polynomial-contract-rs968.md) stages the dependency decision and four QR observations; local qualification pending.
+
+Prior roadmap revision 0.1.634 (RS967): [Regression and resampling RED observation](docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md) delivered 261 tests first pass and activated RED.
 
 Prior roadmap revision 0.1.633 (RS966): [Regression and resampling RED readiness](docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md) delivered 256 tests first pass and readied RED.
 
