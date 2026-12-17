@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.629 (RS962): [Independent estimation references](docs/planning/decisions/m17-estimation-reference-verify-rs962.md) stages VERIFY activation; local qualification pending.
+Current roadmap revision 0.1.630 (RS963): [Independent estimation invariants and refusals](docs/planning/decisions/m17-estimation-invariant-verify-rs963.md) stages seven independent tests; local qualification pending.
+
+Prior roadmap revision 0.1.629 (RS962): [Independent estimation references](docs/planning/decisions/m17-estimation-reference-verify-rs962.md) delivered 239 tests after one preparation refusal.
 
 Prior roadmap revision 0.1.628 (RS961): [Estimation GREEN closure](docs/planning/decisions/m17-estimation-green-closure-rs961.md) stages GREEN closure and independent VERIFY readiness; local qualification pending.
 
