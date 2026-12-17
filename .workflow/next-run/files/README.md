@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.627 (RS960): [Comparison and Pearson GREEN](docs/planning/decisions/m17-comparison-pearson-green-rs960.md) stages bounded comparison and Pearson tests; local qualification pending.
+Current roadmap revision 0.1.628 (RS961): [Estimation GREEN closure](docs/planning/decisions/m17-estimation-green-closure-rs961.md) stages GREEN closure and independent VERIFY readiness; local qualification pending.
+
+Prior roadmap revision 0.1.627 (RS960): [Comparison and Pearson GREEN](docs/planning/decisions/m17-comparison-pearson-green-rs960.md) delivered 234 tests first pass.
 
 Prior roadmap revision 0.1.626 (RS959): [Confidence interval GREEN](docs/planning/decisions/m17-confidence-interval-green-rs959.md) delivered 229 tests on its first attempt.
 
