@@ -1,0 +1,3 @@
+# Bounded comparison and Pearson GREEN (RS960)
+
+RS959 succeeded first pass at f3edbae7dfa313204529b221612f9d3d1cb2c8d7. Implement only the RS955 comparison and Pearson contracts, using existing compensated accumulation and bounded direct Normal/Gamma tails. Use signed scaled-normal comparison and explicitly asymptotic Pearson probabilities; no decision threshold or fitted-parameter correction. Six frozen references, additional scaling/zero invariants, invalid shapes, count/total/margin, coordinate and budget refusals. Four new public types, current roster 39; historical ledger and Discovery retained. GREEN stays active pending separate closure and independent VERIFY; all HOLDs preserved.
