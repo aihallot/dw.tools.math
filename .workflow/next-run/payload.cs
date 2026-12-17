@@ -2,22 +2,22 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS968",1,"docs: bind bounded regression contracts to existing QR","0.1.83",0,0,0,true,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS968/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS968/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.635"),JsonValue.Create("0.1.636"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-logistic-regression-contract-rs969.md","tests/projects/dw.tools.math.numerics.tests/M17RegressionQrRedTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS969",1,"docs: bind bounded logistic regression convergence contract","0.1.83",0,0,0,true,false,null);
+p.Require.JsonValueEquals(".workflow/runs/RS969/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS969/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.636"),JsonValue.Create("0.1.637"));
+foreach(var path in new string[]{"docs/planning/decisions/m17-resampling-contract-rs970.md","tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingObservationTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var current=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C02")!;
  var next=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C03")!;
  var task=next["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  if((string?)current["status"]!="done"||new[]{next,task,red}.Any(x=>(string?)x["status"]!="in_progress"))throw new InvalidOperationException("C03 RED state mismatch.");
- if((string?)root["plan_version"]!="0.1.636"){
- next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-logistic-regression-contract-rs969.md","tests/projects/dw.tools.math.numerics.tests/M17RegressionQrRedTests.cs",".aura/workflow/reports/RS968/attempt-001.json",".workflow/runs/RS968/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- next["readiness"]="RED active: linear, polynomial and bounded logistic contracts staged; resampling refinement remains open.";
- next["refinement"]=(string?)next["refinement"]+" RS968 delivered 265 tests first pass; RS969 stages bounded logistic admission, iteration/refusal policy and weighted QR observations.";
- root["plan_version"]="0.1.636";
+ if((string?)root["plan_version"]!="0.1.637"){
+ next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-resampling-contract-rs970.md","tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingObservationTests.cs",".aura/workflow/reports/RS969/attempt-001.json",".workflow/runs/RS969/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ next["readiness"]="RED active: regression and bounded resampling contracts staged; consolidated RED closure remains open.";
+ next["refinement"]=(string?)next["refinement"]+" RS969 delivered 267 tests first pass; RS970 stages bounded index batches, global budget and replay observations.";
+ root["plan_version"]="0.1.637";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C02","done");
