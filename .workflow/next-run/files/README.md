@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.633 (RS966): [Regression and resampling RED readiness](docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md) stages C03 bounded readiness; local qualification pending.
+Current roadmap revision 0.1.634 (RS967): [Regression and resampling RED observation](docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md) stages pinned references and activates RED; local qualification pending.
+
+Prior roadmap revision 0.1.633 (RS966): [Regression and resampling RED readiness](docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md) delivered 256 tests first pass and readied RED.
 
 Prior roadmap revision 0.1.632 (RS965): [Bounded estimation VERIFY closure](docs/planning/decisions/m17-estimation-verify-closure-rs965.md) closed C02 with 249 tests first pass.
 
