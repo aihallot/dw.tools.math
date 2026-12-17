@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.632 (RS965): [Bounded estimation VERIFY closure](docs/planning/decisions/m17-estimation-verify-closure-rs965.md) stages C02 closure from qualified evidence; local closure verification pending.
+Current roadmap revision 0.1.633 (RS966): [Regression and resampling RED readiness](docs/planning/decisions/m17-regression-resampling-red-readiness-rs966.md) stages C03 bounded readiness; local qualification pending.
+
+Prior roadmap revision 0.1.632 (RS965): [Bounded estimation VERIFY closure](docs/planning/decisions/m17-estimation-verify-closure-rs965.md) closed C02 with 249 tests first pass.
 
 Prior roadmap revision 0.1.631 (RS964): [Bounded estimation API disposition](docs/planning/decisions/m17-estimation-api-disposition-rs964.md) delivered 249 tests first pass and ten Documented-only types.
 
