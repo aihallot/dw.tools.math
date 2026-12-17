@@ -2,26 +2,26 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS958",1,"feat: add bounded Bernoulli and Normal likelihood","0.1.83",0,0,0,true,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS958/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS958/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.625"),JsonValue.Create("0.1.626"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-confidence-interval-green-rs959.md","src/projects/dw.tools.math.statistics/ConfidenceIntervalStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17ConfidenceIntervalGreenTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS959",1,"feat: add bounded known variance normal mean confidence intervals","0.1.83",0,0,0,true,false,null);
+p.Require.JsonValueEquals(".workflow/runs/RS959/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS959/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.626"),JsonValue.Create("0.1.627"));
+foreach(var path in new string[]{"src/projects/dw.tools.math.statistics/ComparisonStatistics64.cs","src/projects/dw.tools.math.statistics/PearsonStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonGreenTests.cs","docs/planning/decisions/m17-comparison-pearson-green-rs960.md","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var current=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C01")!;
  var next=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C02")!;
  var task=next["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
- bool target=(string?)root["plan_version"]=="0.1.626";
+ bool target=(string?)root["plan_version"]=="0.1.627";
  if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("GREEN baseline mismatch.");
  if(!target){
  green["status"]="in_progress";
- next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-confidence-interval-green-rs959.md","src/projects/dw.tools.math.statistics/ConfidenceIntervalStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17ConfidenceIntervalGreenTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs",".aura/workflow/reports/RS958/attempt-001.json",".workflow/runs/RS958/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- next["commands"]=p.Json.StringArray(next["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17LikelihoodGreenTests","FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests")).ToArray());
- next["readiness"]="GREEN active: confidence interval slice staged; comparison remains open.";
- next["refinement"]=(string?)next["refinement"]+" RS958 succeeded first pass; RS959 stages confidence interval GREEN.";
- root["plan_version"]="0.1.626";
+ next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.statistics/ComparisonStatistics64.cs","src/projects/dw.tools.math.statistics/PearsonStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonGreenTests.cs","docs/planning/decisions/m17-comparison-pearson-green-rs960.md","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs",".aura/workflow/reports/RS959/attempt-001.json",".workflow/runs/RS959/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ next["commands"]=p.Json.StringArray(next["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17ConfidenceIntervalGreenTests","FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests")).ToArray());
+ next["readiness"]="GREEN active: comparison and Pearson slice staged; GREEN closure and independent VERIFY remain open.";
+ next["refinement"]=(string?)next["refinement"]+" RS959 succeeded first pass; RS960 stages comparison and Pearson GREEN.";
+ root["plan_version"]="0.1.627";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C01","done");

@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.626 (RS959): [Confidence interval GREEN](docs/planning/decisions/m17-confidence-interval-green-rs959.md) stages bounded normal mean intervals; local qualification pending.
+Current roadmap revision 0.1.627 (RS960): [Comparison and Pearson GREEN](docs/planning/decisions/m17-comparison-pearson-green-rs960.md) stages bounded comparison and Pearson tests; local qualification pending.
+
+Prior roadmap revision 0.1.626 (RS959): [Confidence interval GREEN](docs/planning/decisions/m17-confidence-interval-green-rs959.md) delivered 229 tests on its first attempt.
 
 Prior roadmap revision 0.1.625 (RS958): [Likelihood GREEN](docs/planning/decisions/m17-likelihood-green-rs958.md) stages bounded likelihood; delivered successfully on attempt 1.
 
