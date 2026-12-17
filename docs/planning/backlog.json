@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.627",
+  "plan_version": "0.1.628",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20088,7 +20088,10 @@
         "tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonGreenTests.cs",
         "docs/planning/decisions/m17-comparison-pearson-green-rs960.md",
         ".aura/workflow/reports/RS959/attempt-001.json",
-        ".workflow/runs/RS959/preparation-proof.json"
+        ".workflow/runs/RS959/preparation-proof.json",
+        ".aura/workflow/reports/RS960/attempt-001.json",
+        ".workflow/runs/RS960/preparation-proof.json",
+        "docs/planning/decisions/m17-estimation-green-closure-rs961.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20147,21 +20150,46 @@
               "id": "M17-W01-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs",
+                "docs/planning/decisions/m17-robust-statistics-green-rs957.md",
+                "src/projects/dw.tools.math.statistics/RobustStatistics64.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17RobustStatisticsGreenTests.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs",
+                "docs/planning/decisions/m17-likelihood-green-rs958.md",
+                "src/projects/dw.tools.math.statistics/LikelihoodStatistics64.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17LikelihoodGreenTests.cs",
+                "docs/planning/decisions/m17-confidence-interval-green-rs959.md",
+                "src/projects/dw.tools.math.statistics/ConfidenceIntervalStatistics64.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17ConfidenceIntervalGreenTests.cs",
+                "src/projects/dw.tools.math.statistics/ComparisonStatistics64.cs",
+                "src/projects/dw.tools.math.statistics/PearsonStatistics64.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17ComparisonPearsonGreenTests.cs",
+                "docs/planning/decisions/m17-comparison-pearson-green-rs960.md",
+                ".aura/workflow/reports/RS957/attempt-001.json",
+                ".workflow/runs/RS957/preparation-proof.json",
+                ".aura/workflow/reports/RS958/attempt-001.json",
+                ".workflow/runs/RS958/preparation-proof.json",
+                ".aura/workflow/reports/RS959/attempt-001.json",
+                ".workflow/runs/RS959/preparation-proof.json",
+                ".aura/workflow/reports/RS960/attempt-001.json",
+                ".workflow/runs/RS960/preparation-proof.json",
+                "docs/planning/decisions/m17-estimation-green-closure-rs961.md"
+              ]
             },
             {
               "id": "M17-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "GREEN active: comparison and Pearson slice staged; GREEN closure and independent VERIFY remain open.",
-      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending. RS955 succeeded. RS956 consolidates RED evidence and readies GREEN only; no new API qualification. RS956 succeeded after preparation correction; RS957 stages robust statistics GREEN. RS957 succeeded after two preparation corrections; RS958 stages likelihood GREEN. RS958 succeeded first pass; RS959 stages confidence interval GREEN. RS959 succeeded first pass; RS960 stages comparison and Pearson GREEN."
+      "readiness": "GREEN closed; independent VERIFY ready; no admission or release.",
+      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending. RS955 succeeded. RS956 consolidates RED evidence and readies GREEN only; no new API qualification. RS956 succeeded after preparation correction; RS957 stages robust statistics GREEN. RS957 succeeded after two preparation corrections; RS958 stages likelihood GREEN. RS958 succeeded first pass; RS959 stages confidence interval GREEN. RS959 succeeded first pass; RS960 stages comparison and Pearson GREEN. RS960 delivered 234 tests first pass; RS961 closes GREEN and readies independent VERIFY."
     },
     {
       "id": "M17-W01-C03",
