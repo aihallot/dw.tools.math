@@ -5,10 +5,23 @@
       "dw.quantities": {
         "type": "Project"
       },
-      "dw.tools.math.statistics": {
+      "dw.tools.math.ir": {
         "type": "Project",
         "dependencies": {
           "dw.quantities": "[0.2.0-preview.1, )"
+        }
+      },
+      "dw.tools.math.numerics": {
+        "type": "Project",
+        "dependencies": {
+          "dw.tools.math.ir": "[0.3.0-preview.1, )"
+        }
+      },
+      "dw.tools.math.statistics": {
+        "type": "Project",
+        "dependencies": {
+          "dw.quantities": "[0.2.0-preview.1, )",
+          "dw.tools.math.numerics": "[0.4.0-preview.4, )"
         }
       },
       "Microsoft.ApplicationInsights": {
