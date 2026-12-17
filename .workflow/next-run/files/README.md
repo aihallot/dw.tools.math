@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.637 (RS970): [Bounded bootstrap and permutation RED contracts](docs/planning/decisions/m17-resampling-contract-rs970.md) stages exact index batches, global raw-draw budgets and checkpoint replay; local qualification pending.
+Current roadmap revision 0.1.638 (RS971): [Bounded regression and resampling RED closure](docs/planning/decisions/m17-regression-resampling-red-closure-rs971.md) stages RED closure and GREEN readiness for dependency reconciliation; local qualification pending.
+
+Prior roadmap revision 0.1.637 (RS970): [Bounded bootstrap and permutation RED contracts](docs/planning/decisions/m17-resampling-contract-rs970.md) delivered 270 tests first pass, including three new replay and permutation observations.
 
 Prior roadmap revision 0.1.636 (RS969): [Bounded binary logistic regression RED contract](docs/planning/decisions/m17-logistic-regression-contract-rs969.md) delivered 267 tests first pass, including two new weighted QR observations.
 
