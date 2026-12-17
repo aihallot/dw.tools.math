@@ -6,7 +6,7 @@ p.Workflow.RequirePriorSuccess("RS971",1,"docs: close bounded regression and res
 p.Require.JsonValueEquals(".workflow/runs/RS971/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
 p.Require.JsonValueEquals(".workflow/runs/RS971/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.638"),JsonValue.Create("0.1.639"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-regression-dependency-graph-rs972.md","docs/planning/validate-m17-regression-dependency-graph.cs","src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj","src/projects/dw.tools.math.statistics/packages.lock.json","tests/projects/dw.tools.math.statistics.tests/packages.lock.json","src/projects/dw.tools.math.temporal.statistics/packages.lock.json","tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json","tools/dw.tools.math.benchmarks/packages.lock.json","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+foreach(var path in new string[]{"docs/planning/decisions/m17-regression-dependency-graph-rs972.md","docs/planning/validate-m17-regression-dependency-graph.cs","src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj","src/projects/dw.tools.math.statistics/packages.lock.json","tests/projects/dw.tools.math.statistics.tests/packages.lock.json","src/projects/dw.tools.math.temporal.statistics/packages.lock.json","tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json","tools/dw.tools.math.benchmarks/packages.lock.json","tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var current=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C02")!;
  var next=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C03")!;
@@ -22,6 +22,8 @@ p.Json.EditObject("docs/planning/backlog.json",root=>{
  next["refinement"]=(string?)next["refinement"]+" RS971 closed RED with 270 tests first pass. RS972 stages source dependency reconciliation only; preselection evidence identified the out-of-solution benchmark lock and retained historical provider fixture.";
  root["plan_version"]="0.1.639";
  }
+ // Same-run correction must account for the reconciled consumer contract even on retained-target re-entry.
+ next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Append("tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs").Distinct(StringComparer.Ordinal).ToArray());
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C02","done");
 foreach(var id in new string[]{"M17-W01-C03","M17-W01-C03-T1"})p.ProjectPlan.RequireNodeState(id,"in-progress");

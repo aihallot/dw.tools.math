@@ -15,7 +15,8 @@
     "value": "One project reference and five source lock manifests; tracked consumer inventory, locked restore and benchmark build. No new external package.",
     "debtChanges": [
       "Preselection refusal identified benchmark lock and historical net10 provider fixture; same run reconciles benchmark lock and retains historical fixture without activation.",
-      "Isolated candidate package and source-free consumer qualification remains open before regression fit code."
+      "Isolated candidate package and source-free consumer qualification remains open before regression fit code.",
+      "Attempt 1 exposed omitted live Temporal Statistics exact lock graph test; same-run correction extends the exact set and validates new transitive edges without weakening assertions."
     ],
     "nextAction": "Qualify the isolated net11 candidate package graph and source-free Statistics consumer before regression implementation.",
     "achievements": []
@@ -66,7 +67,8 @@
     "tests/projects/dw.tools.math.statistics.tests/packages.lock.json",
     "src/projects/dw.tools.math.temporal.statistics/packages.lock.json",
     "tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json",
-    "tools/dw.tools.math.benchmarks/packages.lock.json"
+    "tools/dw.tools.math.benchmarks/packages.lock.json",
+    "tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs"
   ],
   "validations": [
     {
@@ -227,7 +229,8 @@
         ":(exclude)tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json",
         ".aura/workflow/reports/RS971/attempt-001.json",
         ".workflow/runs/RS971/preparation-proof.json",
-        ":(exclude)tools/dw.tools.math.benchmarks/packages.lock.json"
+        ":(exclude)tools/dw.tools.math.benchmarks/packages.lock.json",
+        ":(exclude)tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs"
       ],
       "workingDirectory": ".",
       "timeoutSeconds": 120
@@ -318,6 +321,26 @@
       "timeoutSeconds": 120
     },
     {
+      "id": "math-rs972-temporal-statistics-consumer",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600
+    },
+    {
       "id": "math-rs972-retained-distribution-and-observation",
       "classification": "focused",
       "fileName": "dotnet",
@@ -394,26 +417,6 @@
         "Release",
         "--filter",
         "FullyQualifiedName~M3W01C03T2Tests.NearDependentQrIsControlledByDeclaredRankTolerance|FullyQualifiedName~M3W01C03T2Tests.HouseholderQrChecksReconstructionNotArbitraryColumnSigns|FullyQualifiedName~M3W01C03T2Tests.SixteenBySixteenDeclaredDimensionCapIsExecutable|FullyQualifiedName~M3W01C03T2Tests.ConsumerAssemblyHasNoImplicitMathNetOrAuraBinding|FullyQualifiedName~M17RegressionQrRedTests",
-        "--logger",
-        "console;verbosity=detailed",
-        "-p:RestoreLockedMode=true",
-        "-p:NuGetAudit=true",
-        "-p:NuGetAuditMode=all",
-        "-p:NuGetAuditLevel=low",
-        "-warnaserror"
-      ],
-      "workingDirectory": ".",
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "math-rs972-temporal-statistics-consumer",
-      "classification": "focused",
-      "fileName": "dotnet",
-      "arguments": [
-        "test",
-        "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj",
-        "--configuration",
-        "Release",
         "--logger",
         "console;verbosity=detailed",
         "-p:RestoreLockedMode=true",
