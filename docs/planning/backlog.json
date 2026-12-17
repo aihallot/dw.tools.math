@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.631",
+  "plan_version": "0.1.632",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -19994,7 +19994,7 @@
       "title": "Estimation, robust statistics and tests",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M17-W01-C01"
       ],
@@ -20104,7 +20104,10 @@
         "docs/planning/decisions/m17-estimation-api-disposition-rs964.md",
         "docs/discovery/qualification/m17-estimation-api-disposition-rs964.json",
         ".aura/workflow/reports/RS963/attempt-001.json",
-        ".workflow/runs/RS963/preparation-proof.json"
+        ".workflow/runs/RS963/preparation-proof.json",
+        ".aura/workflow/reports/RS964/attempt-001.json",
+        ".workflow/runs/RS964/preparation-proof.json",
+        "docs/planning/decisions/m17-estimation-verify-closure-rs965.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20112,15 +20115,49 @@
         "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W02C01T1Tests.FiveChooseTwoIsTen|FullyQualifiedName~M6W02C01T1Tests.FiftyTwoChooseFiveIndependentOracle|FullyQualifiedName~M6W02C01T1Tests.BinomialArgumentOverHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.FactorialBeyondHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialOutputBudgetRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialStepBudgetRefuses|FullyQualifiedName~M6W02C02T1Tests.GammaAtTwentyMatchesIndependentFactorialReference|FullyQualifiedName~M6W02C02T1Tests.GammaBelowHalfOutsideQualifiedSubsetRefuses|FullyQualifiedName~M6W02C02T1Tests.AboveHardRealPolicyLimitRefuses|FullyQualifiedName~M6W02C02T1Tests.NoRealApproximationClaimsProvenErrorBound|FullyQualifiedName~M6W02C02T1Tests.ExponentialAboveRealHardBoundRefuses|FullyQualifiedName~M6W02C02T2Tests.GammaAboveTwentyOutsideRange|FullyQualifiedName~M6W02C02T2Tests.GammaResultUncertified|FullyQualifiedName~M6W02C02T2Tests.ExpOutsideLimit\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W01C02T1Tests.RootReportsActualIterationAndFunctionBudgets|FullyQualifiedName~M6W01C02T1Tests.RootNeverCertifiesUnprovedErrorBound|FullyQualifiedName~M6W01C02T1Tests.MissingBracketProducesTypedNonpartialRefusal|FullyQualifiedName~M6W01C02T1Tests.IterationLimitIsNonconvergenceNotPartialRoot|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsObservedEstimationNotRigorousBound|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsBoundedEvaluationCount|FullyQualifiedName~M6W01C02T1Tests.SimpsonRejectsBudgetExhaustionWithoutPartialIntegral|FullyQualifiedName~M6W01C02T2Tests.NarrowBracketIsNotSufficientIfResidualIsLarge|FullyQualifiedName~M6W01C02T2Tests.LegacyBisectionRetainsItsUncertifiedWidthSuccess|FullyQualifiedName~M6W01C02T2Tests.QuadratureWithoutRegularityAssumptionRefuses|FullyQualifiedName~M6W01C02T2Tests.StrongToleranceWithTinyBudgetRefuses\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
       ],
-      "evidence": [],
+      "evidence": [
+        "tests/projects/dw.tools.math.statistics.tests/M17EstimationReferenceVerifyTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M17EstimationInvariantVerifyTests.cs",
+        "tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs",
+        "docs/discovery/qualification/m17-estimation-api-disposition-rs964.json",
+        "docs/planning/decisions/m17-estimation-reference-verify-rs962.md",
+        "docs/planning/decisions/m17-estimation-invariant-verify-rs963.md",
+        "docs/planning/decisions/m17-estimation-api-disposition-rs964.md",
+        ".aura/workflow/reports/RS961/attempt-001.json",
+        ".workflow/runs/RS961/preparation-proof.json",
+        ".aura/workflow/reports/RS962/attempt-001.json",
+        ".workflow/runs/RS962/preparation-proof.json",
+        ".aura/workflow/reports/RS963/attempt-001.json",
+        ".workflow/runs/RS963/preparation-proof.json",
+        ".aura/workflow/reports/RS964/attempt-001.json",
+        ".workflow/runs/RS964/preparation-proof.json",
+        "docs/planning/decisions/m17-estimation-verify-closure-rs965.md"
+      ],
       "tasks": [
         {
           "id": "M17-W01-C02-T1",
           "title": "Estimation, robust statistics and tests",
           "behavior": "Deliver bounded likelihood, confidence intervals, robust median/MAD and admitted comparison, independence and goodness-of-fit tests with explicit assumptions.",
           "test_case": "Known data/reference results, missing/degenerate input and small sample policies, error controls and refusal; no business decision interpretation.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "tests/projects/dw.tools.math.statistics.tests/M17EstimationReferenceVerifyTests.cs",
+            "tests/projects/dw.tools.math.statistics.tests/M17EstimationInvariantVerifyTests.cs",
+            "tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs",
+            "docs/discovery/qualification/m17-estimation-api-disposition-rs964.json",
+            "docs/planning/decisions/m17-estimation-reference-verify-rs962.md",
+            "docs/planning/decisions/m17-estimation-invariant-verify-rs963.md",
+            "docs/planning/decisions/m17-estimation-api-disposition-rs964.md",
+            ".aura/workflow/reports/RS961/attempt-001.json",
+            ".workflow/runs/RS961/preparation-proof.json",
+            ".aura/workflow/reports/RS962/attempt-001.json",
+            ".workflow/runs/RS962/preparation-proof.json",
+            ".aura/workflow/reports/RS963/attempt-001.json",
+            ".workflow/runs/RS963/preparation-proof.json",
+            ".aura/workflow/reports/RS964/attempt-001.json",
+            ".workflow/runs/RS964/preparation-proof.json",
+            "docs/planning/decisions/m17-estimation-verify-closure-rs965.md"
+          ],
           "subtasks": [
             {
               "id": "M17-W01-C02-T1-R",
@@ -20195,14 +20232,31 @@
               "id": "M17-W01-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "tests/projects/dw.tools.math.statistics.tests/M17EstimationReferenceVerifyTests.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17EstimationInvariantVerifyTests.cs",
+                "tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs",
+                "docs/discovery/qualification/m17-estimation-api-disposition-rs964.json",
+                "docs/planning/decisions/m17-estimation-reference-verify-rs962.md",
+                "docs/planning/decisions/m17-estimation-invariant-verify-rs963.md",
+                "docs/planning/decisions/m17-estimation-api-disposition-rs964.md",
+                ".aura/workflow/reports/RS961/attempt-001.json",
+                ".workflow/runs/RS961/preparation-proof.json",
+                ".aura/workflow/reports/RS962/attempt-001.json",
+                ".workflow/runs/RS962/preparation-proof.json",
+                ".aura/workflow/reports/RS963/attempt-001.json",
+                ".workflow/runs/RS963/preparation-proof.json",
+                ".aura/workflow/reports/RS964/attempt-001.json",
+                ".workflow/runs/RS964/preparation-proof.json",
+                "docs/planning/decisions/m17-estimation-verify-closure-rs965.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "VERIFY active; bounded estimation compiled API and Documented-only Discovery disposition staged; final closure open.",
-      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending. RS955 succeeded. RS956 consolidates RED evidence and readies GREEN only; no new API qualification. RS956 succeeded after preparation correction; RS957 stages robust statistics GREEN. RS957 succeeded after two preparation corrections; RS958 stages likelihood GREEN. RS958 succeeded first pass; RS959 stages confidence interval GREEN. RS959 succeeded first pass; RS960 stages comparison and Pearson GREEN. RS960 delivered 234 tests first pass; RS961 closes GREEN and readies independent VERIFY. RS961 closed GREEN; RS962 activates VERIFY and stages independent references. RS962 delivered 239 tests after one preparation refusal; RS963 stages seven independent invariant and refusal tests. RS963 delivered 246 tests first pass; RS964 stages compiled estimation API and Discovery disposition."
+      "readiness": "Bounded estimation VERIFY closed; C03 requires separate RED readiness refinement.",
+      "refinement": "RS949 delivered C01 closure. RS950 bounds RED to finite explicit assumptions, reusable kernels, analytic references and refusal policies. No product implementation or new admission. RS951 activates RED, stages twelve independent analytic references and six observation tests; local qualification pending. RS951 delivered 207 tests. RS952 stages robust reference and refusal contracts; local qualification pending. RS952 succeeded. RS953 stages likelihood reference and refusal contracts; local qualification pending. RS953 succeeded. RS954 stages interval reference and refusal contracts; local qualification pending. RS954 succeeded. RS955 stages comparison and Pearson reference and refusal contracts; local qualification pending. RS955 succeeded. RS956 consolidates RED evidence and readies GREEN only; no new API qualification. RS956 succeeded after preparation correction; RS957 stages robust statistics GREEN. RS957 succeeded after two preparation corrections; RS958 stages likelihood GREEN. RS958 succeeded first pass; RS959 stages confidence interval GREEN. RS959 succeeded first pass; RS960 stages comparison and Pearson GREEN. RS960 delivered 234 tests first pass; RS961 closes GREEN and readies independent VERIFY. RS961 closed GREEN; RS962 activates VERIFY and stages independent references. RS962 delivered 239 tests after one preparation refusal; RS963 stages seven independent invariant and refusal tests. RS963 delivered 246 tests first pass; RS964 stages compiled estimation API and Discovery disposition. RS964 delivered 249 tests first pass and ten Documented-only types; RS965 closes bounded C02 without new admission."
     },
     {
       "id": "M17-W01-C03",
