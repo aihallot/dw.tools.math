@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.635 (RS968): [Bounded multiple and polynomial regression RED contracts](docs/planning/decisions/m17-regression-linear-polynomial-contract-rs968.md) stages the dependency decision and four QR observations; local qualification pending.
+Current roadmap revision 0.1.636 (RS969): [Bounded binary logistic regression RED contract](docs/planning/decisions/m17-logistic-regression-contract-rs969.md) stages conservative mixed-outcome admission, weighted QR, and explicit convergence budgets; local qualification pending.
+
+Prior roadmap revision 0.1.635 (RS968): [Bounded multiple and polynomial regression RED contracts](docs/planning/decisions/m17-regression-linear-polynomial-contract-rs968.md) delivered 265 tests first pass, including four QR observations.
 
 Prior roadmap revision 0.1.634 (RS967): [Regression and resampling RED observation](docs/planning/decisions/m17-regression-resampling-red-observation-rs967.md) delivered 261 tests first pass and activated RED.
 
