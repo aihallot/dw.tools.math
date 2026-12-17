@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.628 (RS961): [Estimation GREEN closure](docs/planning/decisions/m17-estimation-green-closure-rs961.md) stages GREEN closure and independent VERIFY readiness; local qualification pending.
+Current roadmap revision 0.1.629 (RS962): [Independent estimation references](docs/planning/decisions/m17-estimation-reference-verify-rs962.md) stages VERIFY activation; local qualification pending.
+
+Prior roadmap revision 0.1.628 (RS961): [Estimation GREEN closure](docs/planning/decisions/m17-estimation-green-closure-rs961.md) stages GREEN closure and independent VERIFY readiness; local qualification pending.
 
 Prior roadmap revision 0.1.627 (RS960): [Comparison and Pearson GREEN](docs/planning/decisions/m17-comparison-pearson-green-rs960.md) delivered 234 tests first pass.
 
