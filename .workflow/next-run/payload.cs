@@ -2,23 +2,23 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS962",1,"test: independently verify bounded estimation references","0.1.83",1,1,0,false,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS962/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS962/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.629"),JsonValue.Create("0.1.630"));
-foreach(var path in new[]{ "tests/projects/dw.tools.math.statistics.tests/M17EstimationInvariantVerifyTests.cs","docs/planning/decisions/m17-estimation-invariant-verify-rs963.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS963",1,"test: verify bounded estimation invariants and refusals","0.1.83",0,0,0,true,false,null);
+p.Require.JsonValueEquals(".workflow/runs/RS963/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS963/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(4));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.630"),JsonValue.Create("0.1.631"));
+foreach(var path in new[]{ "tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs","docs/planning/decisions/m17-estimation-api-disposition-rs964.md","docs/discovery/qualification/m17-estimation-api-disposition-rs964.json","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C02")!;
  var green=chunk["tasks"]!.AsArray()[0]!["subtasks"]!.AsArray()[1]!;
  var verify=chunk["tasks"]!.AsArray()[0]!["subtasks"]!.AsArray()[2]!;
  if((string?)green["status"]!="done"||(string?)verify["status"]!="in_progress")throw new InvalidOperationException("VERIFY state mismatch.");
- if((string?)root["plan_version"]!="0.1.630"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"tests/projects/dw.tools.math.statistics.tests/M17EstimationInvariantVerifyTests.cs","docs/planning/decisions/m17-estimation-invariant-verify-rs963.md",".aura/workflow/reports/RS962/attempt-001.json",".workflow/runs/RS962/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ if((string?)root["plan_version"]!="0.1.631"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs","docs/planning/decisions/m17-estimation-api-disposition-rs964.md","docs/discovery/qualification/m17-estimation-api-disposition-rs964.json",".aura/workflow/reports/RS963/attempt-001.json",".workflow/runs/RS963/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
  var commands=chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>()).ToArray();
- chunk["commands"]=p.Json.StringArray(commands.Select(command=>command.Contains("FullyQualifiedName~M17EstimationReferenceVerifyTests",StringComparison.Ordinal) ? command.Replace("FullyQualifiedName~M17EstimationReferenceVerifyTests","FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests",StringComparison.Ordinal) : command).ToArray());
- chunk["readiness"]="VERIFY active; independent estimation invariants and refusal qualification staged; API and Discovery disposition open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS962 delivered 239 tests after one preparation refusal; RS963 stages seven independent invariant and refusal tests.";
- root["plan_version"]="0.1.630";
+ chunk["commands"]=p.Json.StringArray(commands.Select(command=>command.Contains("FullyQualifiedName~M17EstimationInvariantVerifyTests",StringComparison.Ordinal) ? command.Replace("FullyQualifiedName~M17EstimationInvariantVerifyTests","FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests",StringComparison.Ordinal) : command).ToArray());
+ chunk["readiness"]="VERIFY active; bounded estimation compiled API and Documented-only Discovery disposition staged; final closure open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS963 delivered 246 tests first pass; RS964 stages compiled estimation API and Discovery disposition.";
+ root["plan_version"]="0.1.631";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C02-T1-R","done");
