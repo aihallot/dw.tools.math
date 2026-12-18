@@ -6,7 +6,7 @@ p.Workflow.RequirePriorSuccess("RS973",1,"test: qualify isolated statistics nume
 p.Require.JsonValueEquals(".workflow/runs/RS973/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
 p.Require.JsonValueEquals(".workflow/runs/RS973/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.640"),JsonValue.Create("0.1.641"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-regression-linear-polynomial-green-rs974.md","src/projects/dw.tools.math.statistics/RegressionStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17RegressionLinearPolynomialGreenTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+foreach(var path in new string[]{"docs/planning/decisions/m17-regression-linear-polynomial-green-rs974.md","src/projects/dw.tools.math.statistics/RegressionStatistics64.cs","tests/projects/dw.tools.math.statistics.tests/M17RegressionLinearPolynomialGreenTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var next=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C03")!;
  var task=next["tasks"]!.AsArray()[0]!;
@@ -19,6 +19,8 @@ p.Json.EditObject("docs/planning/backlog.json",root=>{
  next["refinement"]=(string?)next["refinement"]+" RS973 qualified six candidate packages and two source-free consumers with locked replay and 313 retained tests first pass. RS974 stages the RS968 bounded QR/solve facade and its product/refusal controls.";
  root["plan_version"]="0.1.641";
  }
+ // Preserve the expanded test inventory even on retained-target correction entry.
+ next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Append("tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs").Distinct(StringComparer.Ordinal).ToArray());
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C02","done");
 foreach(var id in new string[]{"M17-W01-C03","M17-W01-C03-T1"})p.ProjectPlan.RequireNodeState(id,"in-progress");

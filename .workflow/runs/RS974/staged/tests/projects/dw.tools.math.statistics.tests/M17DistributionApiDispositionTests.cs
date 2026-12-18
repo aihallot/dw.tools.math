@@ -158,6 +158,6 @@ public sealed class M17DistributionApiDispositionTests
         Shape(typeof(BetaDistribution64), [[typeof(double), typeof(double), typeof(int)]], [("Alpha", typeof(double)), ("Beta", typeof(double))],
             [Signature("ProbabilityDensity", false, typeof(double), typeof(double)), Signature("CumulativeProbability", false, typeof(double), typeof(double)), Signature("SurvivalProbability", false, typeof(double), typeof(double)), Signature("Quantile", false, typeof(double), typeof(double), typeof(int)), Signature("Sample", false, typeof(double), typeof(SplitMix64Random), typeof(string), typeof(int), typeof(int))],
             [("MaximumNumericalSteps", typeof(int), 65536), ("SamplingTransformId", typeof(string), "splitmix64-beta-inverse-cdf/v1")]);
-        Console.WriteLine("MATH-RS948-ROSTER|publicTypes=39|historicalDocumented=6|internalHelper=1|PASS");
+        Console.WriteLine("MATH-RS948-ROSTER|publicTypes=41|historicalDocumented=6|internalHelper=1|PASS");
     }
 }
