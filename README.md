@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.645 (RS978): [Independent regression and resampling references](docs/planning/decisions/m17-regression-resampling-reference-verify-rs978.md) stages VERIFY activation and nine analytic/frozen-word checks; local qualification pending.
+Current roadmap revision 0.1.646 (RS979): [Independent regression invariants and resampling replay](docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md) stages seven independent metamorphic, refusal and checkpoint checks; local qualification pending.
+
+Prior roadmap revision 0.1.645 (RS978): [Independent regression and resampling references](docs/planning/decisions/m17-regression-resampling-reference-verify-rs978.md) activated VERIFY and qualified nine analytic/frozen-word checks; 352 tests first pass.
 
 Prior roadmap revision 0.1.644 (RS977): [Bounded regression and resampling GREEN closure](docs/planning/decisions/m17-regression-resampling-green-closure-rs977.md) closed GREEN and readied VERIFY; 343 tests first pass.
 
