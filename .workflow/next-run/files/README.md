@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.643 (RS976): [Bounded bootstrap and permutation index batches GREEN](docs/planning/decisions/m17-resampling-green-rs976.md) stages exact immutable index batches with global raw-word budget and portable replay; local qualification pending.
+Current roadmap revision 0.1.644 (RS977): [Bounded regression and resampling GREEN closure](docs/planning/decisions/m17-regression-resampling-green-closure-rs977.md) stages closure of GREEN and readiness for independent VERIFY; local qualification pending.
+
+Prior roadmap revision 0.1.643 (RS976): [Bounded bootstrap and permutation index batches GREEN](docs/planning/decisions/m17-resampling-green-rs976.md) qualified exact immutable index batches with global raw-word budget and portable replay; 343 tests first pass.
 
 Prior roadmap revision 0.1.642 (RS975): [Bounded binary logistic regression GREEN](docs/planning/decisions/m17-logistic-regression-green-rs975.md) qualified conservative mixed-outcome spanning admission, shared QR/solve and bounded likelihood/score iteration; 333 tests first pass.
 
