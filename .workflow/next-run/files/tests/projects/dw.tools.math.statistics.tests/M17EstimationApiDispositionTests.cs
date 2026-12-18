@@ -49,11 +49,13 @@ public sealed class M17EstimationApiDispositionTests
         Type[] expected=[typeof(RobustStatistics64),typeof(RobustDescriptiveResult64),typeof(LikelihoodStatistics64),typeof(LikelihoodResult64),typeof(ConfidenceIntervalStatistics64),typeof(NormalMeanConfidenceInterval64),typeof(ComparisonStatistics64),typeof(NormalMeanComparisonResult64),typeof(PearsonStatistics64),typeof(PearsonTestResult64)];
         CollectionAssert.AreEqual(expected.Select(t=>t.FullName!).ToArray(),entries.Select(e=>Text(e,"type")).ToArray());
         var assembly=typeof(RobustStatistics64).Assembly;
-        // The C02 ledger remains the historical 39-type snapshot. C03 has added exactly three types at GREEN.
-        Assert.AreEqual(42,assembly.GetExportedTypes().Length);
+        // The C02 ledger remains the historical 39-type snapshot. C03 has added exactly five types at GREEN.
+        Assert.AreEqual(44,assembly.GetExportedTypes().Length);
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(RegressionStatistics64));
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(RegressionFitResult64));
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(LogisticRegressionFitResult64));
+        CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(ResamplingStatistics64));
+        CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(ResamplingIndexBatch64));
         Assert.AreEqual(39,d.GetProperty("compiledRosters").GetProperty("dw.tools.math.statistics").GetInt32());
         string commit=Text(d,"sourceResultCommit");
         for(int i=0;i<entries.Length;i++)
@@ -75,7 +77,7 @@ public sealed class M17EstimationApiDispositionTests
         Assert.AreEqual(0,d.GetProperty("addedBrokerReady").GetArrayLength());
         Assert.IsFalse(d.GetProperty("completeApiAccounting").GetBoolean());
         Assert.IsFalse(d.GetProperty("publication").GetBoolean());
-        Console.WriteLine("MATH-RS964-API|documented=10|historicalPublicTypes=39|currentPublicTypes=42|newAgentCallable=0|newBrokerReady=0|PASS");
+        Console.WriteLine("MATH-RS964-API|documented=10|historicalPublicTypes=39|currentPublicTypes=44|newAgentCallable=0|newBrokerReady=0|PASS");
     }
 
     private static string Signature(MethodInfo m)=>m.Name+":"+m.ReturnType.FullName+"("+string.Join(",",m.GetParameters().Select(x=>x.ParameterType.FullName))+")";
