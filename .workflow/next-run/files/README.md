@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.641 (RS974): [Bounded multiple and polynomial regression GREEN](docs/planning/decisions/m17-regression-linear-polynomial-green-rs974.md) stages the immutable finite fit facade using qualified QR and solve; local qualification pending.
+Current roadmap revision 0.1.642 (RS975): [Bounded binary logistic regression GREEN](docs/planning/decisions/m17-logistic-regression-green-rs975.md) stages conservative mixed-outcome spanning admission, shared QR/solve and bounded likelihood/score iteration; local qualification pending.
+
+Prior roadmap revision 0.1.641 (RS974): [Bounded multiple and polynomial regression GREEN](docs/planning/decisions/m17-regression-linear-polynomial-green-rs974.md) qualified the immutable finite fit facade using QR and solve; 323 tests passed at attempt 2.
 
 Prior roadmap revision 0.1.640 (RS973): [Isolated regression dependency package graph gate](docs/planning/decisions/m17-regression-package-graph-rs973.md) qualified six local net11 candidate archives, two source-free consumers and locked replay; 313 tests first pass.
 
