@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.647 (RS980): [Current isolated regression and resampling candidate package verification](docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md) stages the six-package graph and two package-only consumers; local qualification pending.
+Current roadmap revision 0.1.648 (RS981): [Bounded regression and resampling API disposition](docs/planning/decisions/m17-regression-resampling-api-disposition-rs981.md) stages five Documented-only types and compiled surface checks; local qualification pending.
+
+Prior roadmap revision 0.1.647 (RS980): [Current isolated regression and resampling candidate package verification](docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md) delivered 359 tests, six candidate packages and two independent locked consumers first pass.
 
 Prior roadmap revision 0.1.646 (RS979): [Independent regression invariants and resampling replay](docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md) qualified seven metamorphic, refusal and checkpoint checks; 359 tests first pass.
 
