@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.648 (RS981): [Bounded regression and resampling API disposition](docs/planning/decisions/m17-regression-resampling-api-disposition-rs981.md) stages five Documented-only types and compiled surface checks; local qualification pending.
+Current roadmap revision 0.1.649 (RS982): [Bounded regression and resampling VERIFY closure](docs/planning/decisions/m17-regression-resampling-verify-closure-rs982.md) reconciles delivered evidence and closes C03; local execution pending.
+
+Prior roadmap revision 0.1.648 (RS981): [Bounded regression and resampling API disposition](docs/planning/decisions/m17-regression-resampling-api-disposition-rs981.md) delivered 364 tests first pass and five Documented-only types.
 
 Prior roadmap revision 0.1.647 (RS980): [Current isolated regression and resampling candidate package verification](docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md) delivered 359 tests, six candidate packages and two independent locked consumers first pass.
 
