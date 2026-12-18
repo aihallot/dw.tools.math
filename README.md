@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.642 (RS975): [Bounded binary logistic regression GREEN](docs/planning/decisions/m17-logistic-regression-green-rs975.md) stages conservative mixed-outcome spanning admission, shared QR/solve and bounded likelihood/score iteration; local qualification pending.
+Current roadmap revision 0.1.643 (RS976): [Bounded bootstrap and permutation index batches GREEN](docs/planning/decisions/m17-resampling-green-rs976.md) stages exact immutable index batches with global raw-word budget and portable replay; local qualification pending.
+
+Prior roadmap revision 0.1.642 (RS975): [Bounded binary logistic regression GREEN](docs/planning/decisions/m17-logistic-regression-green-rs975.md) qualified conservative mixed-outcome spanning admission, shared QR/solve and bounded likelihood/score iteration; 333 tests first pass.
 
 Prior roadmap revision 0.1.641 (RS974): [Bounded multiple and polynomial regression GREEN](docs/planning/decisions/m17-regression-linear-polynomial-green-rs974.md) qualified the immutable finite fit facade using QR and solve; 323 tests passed at attempt 2.
 

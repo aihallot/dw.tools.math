@@ -12,10 +12,12 @@ public sealed class M17EstimationObservationTests
     public void ObserveCompiledStatisticsRoster()
     {
         var types = typeof(QuantileStatistics64).Assembly.GetExportedTypes();
-        Assert.AreEqual(42, types.Length);
+        Assert.AreEqual(44, types.Length);
         CollectionAssert.Contains(types, typeof(RegressionStatistics64));
         CollectionAssert.Contains(types, typeof(RegressionFitResult64));
         CollectionAssert.Contains(types, typeof(LogisticRegressionFitResult64));
+        CollectionAssert.Contains(types, typeof(ResamplingStatistics64));
+        CollectionAssert.Contains(types, typeof(ResamplingIndexBatch64));
         CollectionAssert.Contains(types, typeof(ComparisonStatistics64));
         CollectionAssert.Contains(types, typeof(NormalMeanComparisonResult64));
         CollectionAssert.Contains(types, typeof(PearsonStatistics64));
