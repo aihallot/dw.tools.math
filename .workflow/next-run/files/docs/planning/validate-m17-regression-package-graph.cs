@@ -23,7 +23,13 @@ var packages = new (string Id, string Version, string[] Dependencies)[]
 var versions = packages.ToDictionary(p => p.Id, p => p.Version, StringComparer.Ordinal);
 var root = Directory.GetCurrentDirectory();
 Need(File.Exists(Path.Combine(root, "dw.tools.math.slnx")), "repository root required");
-var scratch = Path.Combine(root, "build", "artifacts", "rs973-package-graph", Guid.NewGuid().ToString("N"));
+bool verifyRegression = args.Length == 1 && args[0] == "--verify-regression";
+Need(args.Length == 0 || verifyRegression, "unknown qualification mode");
+var sdk = Dotnet(root, ["--version"]).Trim();
+Need(Version.TryParse(sdk, out var sdkVersion) && sdkVersion.Major == 11 && sdkVersion.Minor == 0 &&
+    sdkVersion.Build is >= 100 and < 200, "stable SDK 11.0.1xx required: " + sdk);
+Console.WriteLine("CANDIDATE-SDK=" + sdk);
+var scratch = Path.Combine(root, "build", "artifacts", verifyRegression ? "rs980-package-graph" : "rs973-package-graph", Guid.NewGuid().ToString("N"));
 var feed = Directory.CreateDirectory(Path.Combine(scratch, "feed")).FullName;
 var archives = new Dictionary<string, string>(StringComparer.Ordinal);
 var audit = new[] { "-p:NuGetAudit=true", "-p:NuGetAuditMode=all", "-p:NuGetAuditLevel=low", "-warnaserror" };
@@ -74,14 +80,62 @@ File.WriteAllText(Path.Combine(scratch, "Directory.Build.props"), """
 """);
 File.WriteAllText(Path.Combine(scratch, "Directory.Packages.props"), "<Project><PropertyGroup><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup></Project>");
 
-Consumer("statistics-probe", statistics, [quantities, ir, numerics, statistics], """
+var statisticsProgram = """
 using Dw.Tools.Math.Statistics;
 var result = DescriptiveStatistics64.Analyze(new double[] { 1, 2, 3, 4 });
 if (result.Count != 4 || result.Sum != 10 || result.Mean != 2.5 || result.PopulationVariance != 1.25)
     throw new InvalidOperationException("Statistics package oracle");
 Console.WriteLine("STATISTICS-PACKAGE-PASS");
-""");
-Consumer("temporal-statistics-probe", temporalStatistics, packages.Select(p => p.Id).ToArray(), """
+""";
+if (verifyRegression)
+    statisticsProgram += "\n" + """
+const double rank = 1e-12;
+static void Close(double expected, double observed, double tolerance)
+{
+    if (!double.IsFinite(observed) || System.Math.Abs(expected - observed) > tolerance)
+        throw new InvalidOperationException($"Regression package oracle: {expected} != {observed}");
+}
+var multiple = RegressionStatistics64.FitMultiple(new double[,] {{0,0},{1,0},{0,1},{1,1}}, [3,4,-3,2], true, rank);
+if (multiple.ObservationCount != 4 || multiple.Coefficients.Length != 3)
+    throw new InvalidOperationException("Multiple package shape");
+Close(2, multiple.Coefficients[0], 1e-9);
+Close(3, multiple.Coefficients[1], 1e-9);
+Close(-4, multiple.Coefficients[2], 1e-9);
+Close(4, multiple.ResidualSumOfSquares, 1e-9);
+var polynomial = RegressionStatistics64.FitPolynomial([-2,-1,0,1,2], [-6,-2,7,-2,18], 3, rank);
+double[] expectedPolynomial = [1,-2,1,2];
+if (polynomial.Coefficients.Length != expectedPolynomial.Length)
+    throw new InvalidOperationException("Polynomial package shape");
+for (int i = 0; i < expectedPolynomial.Length; ++i)
+    Close(expectedPolynomial[i], polynomial.Coefficients[i], 1e-9);
+Close(70, polynomial.ResidualSumOfSquares, 1e-9);
+var logistic = RegressionStatistics64.FitLogistic(new double[,] {{2},{2},{2},{2}}, [0,1,1,1], false, rank, 1e-10, 64);
+if (logistic.Coefficients.Length != 1 || !(logistic.ScoreInfinityNorm <= 1e-10))
+    throw new InvalidOperationException("Logistic package shape or score");
+Close(System.Math.Log(3)/2, logistic.Coefficients[0], 1e-8);
+Close(System.Math.Log(0.25)+3*System.Math.Log(0.75), logistic.LogLikelihood, 1e-9);
+var start = SplitMix64PositionCodec.Parse("splitmix64/v1|0000000000000000|0000000000000000");
+var batch = ResamplingStatistics64.BootstrapIndices(3,5,1,start,5);
+if (!batch.Indices.SequenceEqual(new int[]{1,0,1,1,1}) || batch.RawDrawCount != 5 ||
+    SplitMix64PositionCodec.Format(batch.End) != "splitmix64/v1|0000000000000000|0000000000000005")
+    throw new InvalidOperationException("Bootstrap package oracle");
+var first = ResamplingStatistics64.BootstrapIndices(2,1,1,start,1);
+var resumed = SplitMix64PositionCodec.Parse(SplitMix64PositionCodec.Format(first.End));
+var permutation = ResamplingStatistics64.PermutationIndices(2,1,resumed,1);
+if (first.At(0,0) != 1 || !permutation.Indices.SequenceEqual(new int[]{1,0}) ||
+    permutation.RawDrawCount != 1 ||
+    SplitMix64PositionCodec.Format(permutation.End) != "splitmix64/v1|0000000000000000|0000000000000002")
+    throw new InvalidOperationException("Permutation package replay");
+try
+{
+    _ = ResamplingStatistics64.BootstrapIndices(3,5,1,start,4);
+    throw new Exception("Insufficient budget accepted");
+}
+catch (InvalidOperationException) { }
+Console.WriteLine("REGRESSION-RESAMPLING-PACKAGE-PASS");
+""";
+Consumer("statistics-probe", statistics, [quantities, ir, numerics, statistics], statisticsProgram);
+var temporalProgram = """
 using dw.quantities;
 using Dw.Tools.Math.Temporal;
 using Dw.Tools.Math.Temporal.Statistics;
@@ -93,12 +147,23 @@ if (result.ProvidedCount != 3 || result.ExcludedCount != 1 || result.Buckets.Sin
     result.Buckets.Single().Statistics?.Mean != 3)
     throw new InvalidOperationException("Temporal Statistics package oracle");
 Console.WriteLine("TEMPORAL-STATISTICS-PACKAGE-PASS");
-""");
-Console.WriteLine("MATH-RS973:PACKAGES=6;SOURCE-FREE-CONSUMERS=2;LOCKED-REPLAY=PASS;PUBLICATION=false");
+""";
+if (verifyRegression)
+    temporalProgram += "\n" + """
+var transitiveFit = Dw.Tools.Math.Statistics.RegressionStatistics64.FitPolynomial([0,1,2], [1,3,5], 1, 1e-12);
+if (transitiveFit.Coefficients.Length != 2 || !double.IsFinite(transitiveFit.Coefficients[0]) ||
+    !double.IsFinite(transitiveFit.Coefficients[1]) || System.Math.Abs(transitiveFit.Coefficients[0]-1) > 1e-9 ||
+    System.Math.Abs(transitiveFit.Coefficients[1]-2) > 1e-9)
+    throw new InvalidOperationException("Transitive regression package oracle");
+Console.WriteLine("TRANSITIVE-REGRESSION-PACKAGE-PASS");
+""";
+Consumer("temporal-statistics-probe", temporalStatistics, packages.Select(p => p.Id).ToArray(), temporalProgram);
+Console.WriteLine((verifyRegression ? "MATH-RS980" : "MATH-RS973") + ":PACKAGES=6;SOURCE-FREE-CONSUMERS=2;LOCKED-REPLAY=PASS;PUBLICATION=false");
 
 void Consumer(string name, string direct, string[] expected, string program)
 {
     var directory = Directory.CreateDirectory(Path.Combine(scratch, name)).FullName;
+    Need(Dotnet(directory, ["--version"]).Trim() == sdk, "consumer SDK mismatch " + name);
     var cache = Directory.CreateDirectory(Path.Combine(directory, "cache")).FullName;
     var project = Path.Combine(directory, name + ".csproj");
     File.WriteAllText(project, $"""
@@ -147,23 +212,25 @@ void Consumer(string name, string direct, string[] expected, string program)
 static string Sha(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
 static void Need(bool condition, string message)
 {
-    if (!condition) throw new InvalidOperationException("RS973 " + message);
+    if (!condition) throw new InvalidOperationException("package graph " + message);
 }
-static void Dotnet(string directory, string[] args)
+static string Dotnet(string directory, string[] arguments)
 {
     using var process = new Process { StartInfo = new ProcessStartInfo
         { FileName = "dotnet", WorkingDirectory = directory, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true } };
     process.StartInfo.Environment["DOTNET_ADD_GLOBAL_TOOLS_TO_PATH"] = "false";
-    foreach (var arg in args) process.StartInfo.ArgumentList.Add(arg);
+    foreach (var arg in arguments) process.StartInfo.ArgumentList.Add(arg);
     Need(process.Start(), "cannot start dotnet");
     var stdout = process.StandardOutput.ReadToEndAsync();
     var stderr = process.StandardError.ReadToEndAsync();
     if (!process.WaitForExit(180000))
     {
         process.Kill(entireProcessTree: true);
-        throw new TimeoutException("RS973 dotnet " + args[0]);
+        throw new TimeoutException("package graph dotnet " + arguments[0]);
     }
-    Console.WriteLine(stdout.GetAwaiter().GetResult());
+    var output = stdout.GetAwaiter().GetResult();
+    Console.WriteLine(output);
     Console.WriteLine(stderr.GetAwaiter().GetResult());
-    Need(process.ExitCode == 0, "dotnet " + args[0] + " failed");
+    Need(process.ExitCode == 0, "dotnet " + arguments[0] + " failed");
+    return output;
 }

@@ -2,26 +2,26 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS978",1,"test: independently verify bounded regression and resampling references","0.1.83",0,0,0,true,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS978/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS978/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.645"),JsonValue.Create("0.1.646"));
-foreach(var path in new[]{ "tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingInvariantVerifyTests.cs","docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS979",1,"test: independently verify regression invariants and resampling replay","0.1.83",0,0,0,true,false,null);
+p.Require.JsonValueEquals(".workflow/runs/RS979/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS979/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.646"),JsonValue.Create("0.1.647"));
+foreach(var path in new[]{ "docs/planning/validate-m17-regression-package-graph.cs","docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C03")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
  var verify=task["subtasks"]!.AsArray()[2]!;
- bool target=(string?)root["plan_version"]=="0.1.646";
+ bool target=(string?)root["plan_version"]=="0.1.647";
  if((string?)chunk["status"]!="in_progress"||(string?)task["status"]!="in_progress"||(string?)red["status"]!="done"||(string?)green["status"]!="done"||(string?)verify["status"]!="in_progress")throw new InvalidOperationException("VERIFY baseline mismatch.");
  if(!target){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingInvariantVerifyTests.cs","docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md",".aura/workflow/reports/RS978/attempt-001.json",".workflow/runs/RS978/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/validate-m17-regression-package-graph.cs","docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md",".aura/workflow/reports/RS979/attempt-001.json",".workflow/runs/RS979/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
  var commands=chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>()).ToArray();
- chunk["commands"]=p.Json.StringArray(commands.Select(command=>command.Replace("FullyQualifiedName~M17RegressionResamplingReferenceVerifyTests","FullyQualifiedName~M17RegressionResamplingReferenceVerifyTests|FullyQualifiedName~M17RegressionResamplingInvariantVerifyTests",StringComparison.Ordinal)).ToArray());
- chunk["readiness"]="VERIFY active; analytic and frozen-word references qualified; independent invariants, refusals and replay staged; current package-only consumer and API/Discovery disposition open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS978 delivered 352 tests first pass. RS979 stages seven metamorphic, refusal and checkpoint replay controls.";
- root["plan_version"]="0.1.646";
+ chunk["commands"]=p.Json.StringArray(commands.Concat(new[]{"dotnet run --file docs/planning/validate-m17-regression-package-graph.cs -- --verify-regression"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="VERIFY active; independent analytic references and invariants qualified; current isolated candidate package verification staged; API/Discovery disposition open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS979 delivered 359 tests first pass. RS980 reuses the RS973 package gate for the delivered C03 public contracts.";
+ root["plan_version"]="0.1.647";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C02","done");

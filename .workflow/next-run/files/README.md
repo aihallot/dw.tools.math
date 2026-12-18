@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.646 (RS979): [Independent regression invariants and resampling replay](docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md) stages seven independent metamorphic, refusal and checkpoint checks; local qualification pending.
+Current roadmap revision 0.1.647 (RS980): [Current isolated regression and resampling candidate package verification](docs/planning/decisions/m17-regression-resampling-package-verify-rs980.md) stages the six-package graph and two package-only consumers; local qualification pending.
+
+Prior roadmap revision 0.1.646 (RS979): [Independent regression invariants and resampling replay](docs/planning/decisions/m17-regression-resampling-invariant-verify-rs979.md) qualified seven metamorphic, refusal and checkpoint checks; 359 tests first pass.
 
 Prior roadmap revision 0.1.645 (RS978): [Independent regression and resampling references](docs/planning/decisions/m17-regression-resampling-reference-verify-rs978.md) activated VERIFY and qualified nine analytic/frozen-word checks; 352 tests first pass.
 
