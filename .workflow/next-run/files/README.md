@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.649 (RS982): [Bounded regression and resampling VERIFY closure](docs/planning/decisions/m17-regression-resampling-verify-closure-rs982.md) reconciles delivered evidence and closes C03; local execution pending.
+Current roadmap revision 0.1.650 (RS983): [Streaming and stochastic process RED readiness](docs/planning/decisions/m17-streaming-stochastic-red-readiness-rs983.md) stages C04 readiness against retained streaming, quantile and replay contracts; local execution pending.
+
+Prior roadmap revision 0.1.649 (RS982): [Bounded regression and resampling VERIFY closure](docs/planning/decisions/m17-regression-resampling-verify-closure-rs982.md) delivered 364 tests first pass and closed C03.
 
 Prior roadmap revision 0.1.648 (RS981): [Bounded regression and resampling API disposition](docs/planning/decisions/m17-regression-resampling-api-disposition-rs981.md) delivered 364 tests first pass and five Documented-only types.
 
