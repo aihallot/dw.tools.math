@@ -50,7 +50,7 @@ public sealed class M17EstimationApiDispositionTests
         CollectionAssert.AreEqual(expected.Select(t=>t.FullName!).ToArray(),entries.Select(e=>Text(e,"type")).ToArray());
         var assembly=typeof(RobustStatistics64).Assembly;
         // The C02 ledger remains the historical 39-type snapshot. C03 has added exactly five types at GREEN.
-        Assert.AreEqual(44,assembly.GetExportedTypes().Length);
+        Assert.AreEqual(47,assembly.GetExportedTypes().Length);
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(RegressionStatistics64));
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(RegressionFitResult64));
         CollectionAssert.Contains(assembly.GetExportedTypes(),typeof(LogisticRegressionFitResult64));

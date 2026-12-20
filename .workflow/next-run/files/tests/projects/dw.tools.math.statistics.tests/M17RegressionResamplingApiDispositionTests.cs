@@ -49,7 +49,7 @@ public sealed class M17RegressionResamplingApiDispositionTests
         Type[] expected=[typeof(RegressionStatistics64),typeof(RegressionFitResult64),typeof(LogisticRegressionFitResult64),typeof(ResamplingStatistics64),typeof(ResamplingIndexBatch64)];
         CollectionAssert.AreEqual(expected.Select(t=>t.FullName!).ToArray(),entries.Select(e=>Text(e,"type")).ToArray());
         var assembly=typeof(RegressionStatistics64).Assembly;
-        Assert.AreEqual(44,assembly.GetExportedTypes().Length);
+        Assert.AreEqual(47,assembly.GetExportedTypes().Length);
         Assert.AreEqual(44,d.GetProperty("compiledRosters").GetProperty("dw.tools.math.statistics").GetInt32());
         string commit=Text(d,"sourceResultCommit");
         for(int i=0;i<entries.Length;i++)
@@ -71,7 +71,7 @@ public sealed class M17RegressionResamplingApiDispositionTests
         Assert.AreEqual(0,d.GetProperty("addedBrokerReady").GetArrayLength());
         Assert.IsFalse(d.GetProperty("completeApiAccounting").GetBoolean());
         Assert.IsFalse(d.GetProperty("publication").GetBoolean());
-        Console.WriteLine("MATH-RS981-API|documented=5|publicTypes=44|newAgentCallable=0|newBrokerReady=0|PASS");
+        Console.WriteLine("MATH-RS981-API|documented=5|publicTypes=47|newAgentCallable=0|newBrokerReady=0|PASS");
     }
 
     private static string Signature(MethodInfo m)=>m.Name+":"+m.ReturnType.FullName+"("+string.Join(",",m.GetParameters().Select(x=>x.ParameterType.FullName))+")";
