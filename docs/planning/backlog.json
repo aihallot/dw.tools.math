@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.664",
+  "plan_version": "0.1.665",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20552,7 +20552,7 @@
       "title": "Streaming and stochastic process extensions",
       "kind": "code",
       "size": "M",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M17-W01-C03"
       ],
@@ -20663,7 +20663,10 @@
         "docs/discovery/qualification/m17-streaming-stochastic-api-disposition-rs997.json",
         "docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md",
         ".aura/workflow/reports/RS996/attempt-001.json",
-        ".workflow/runs/RS996/preparation-proof.json"
+        ".workflow/runs/RS996/preparation-proof.json",
+        ".aura/workflow/reports/RS997/attempt-001.json",
+        ".workflow/runs/RS997/preparation-proof.json",
+        "docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20674,15 +20677,59 @@
         "dotnet test tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj --configuration Release --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet run --file docs/planning/validate-m17-regression-package-graph.cs -- --verify-streaming"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md",
+        "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticReferenceVerifyTests.cs",
+        "docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md",
+        ".aura/workflow/reports/RS993/attempt-001.json",
+        ".workflow/runs/RS993/preparation-proof.json",
+        "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticInvariantVerifyTests.cs",
+        "docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md",
+        ".aura/workflow/reports/RS994/attempt-001.json",
+        ".workflow/runs/RS994/preparation-proof.json",
+        "docs/planning/validate-m17-regression-package-graph.cs",
+        "docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md",
+        ".aura/workflow/reports/RS995/attempt-001.json",
+        ".workflow/runs/RS995/preparation-proof.json",
+        "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticApiDispositionTests.cs",
+        "docs/discovery/qualification/m17-streaming-stochastic-api-disposition-rs997.json",
+        "docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md",
+        ".aura/workflow/reports/RS996/attempt-001.json",
+        ".workflow/runs/RS996/preparation-proof.json",
+        ".aura/workflow/reports/RS997/attempt-001.json",
+        ".workflow/runs/RS997/preparation-proof.json",
+        "docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md"
+      ],
       "tasks": [
         {
           "id": "M17-W01-C04-T1",
           "title": "Streaming and stochastic process extensions",
           "behavior": "Deliver bounded approximate streaming quantiles, histograms, sliding windows, accumulator merge and generic finite Markov/process primitives.",
           "test_case": "Exact/reference comparison with error guarantees, merge/window/replay tests, invalid probability and budget refusals; preserve M9/M11 contracts.",
-          "status": "in_progress",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md",
+            "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticReferenceVerifyTests.cs",
+            "docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md",
+            ".aura/workflow/reports/RS993/attempt-001.json",
+            ".workflow/runs/RS993/preparation-proof.json",
+            "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticInvariantVerifyTests.cs",
+            "docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md",
+            ".aura/workflow/reports/RS994/attempt-001.json",
+            ".workflow/runs/RS994/preparation-proof.json",
+            "docs/planning/validate-m17-regression-package-graph.cs",
+            "docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md",
+            ".aura/workflow/reports/RS995/attempt-001.json",
+            ".workflow/runs/RS995/preparation-proof.json",
+            "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticApiDispositionTests.cs",
+            "docs/discovery/qualification/m17-streaming-stochastic-api-disposition-rs997.json",
+            "docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md",
+            ".aura/workflow/reports/RS996/attempt-001.json",
+            ".workflow/runs/RS996/preparation-proof.json",
+            ".aura/workflow/reports/RS997/attempt-001.json",
+            ".workflow/runs/RS997/preparation-proof.json",
+            "docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md"
+          ],
           "subtasks": [
             {
               "id": "M17-W01-C04-T1-R",
@@ -20749,14 +20796,36 @@
               "id": "M17-W01-C04-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md",
+                "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticReferenceVerifyTests.cs",
+                "docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md",
+                ".aura/workflow/reports/RS993/attempt-001.json",
+                ".workflow/runs/RS993/preparation-proof.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticInvariantVerifyTests.cs",
+                "docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md",
+                ".aura/workflow/reports/RS994/attempt-001.json",
+                ".workflow/runs/RS994/preparation-proof.json",
+                "docs/planning/validate-m17-regression-package-graph.cs",
+                "docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md",
+                ".aura/workflow/reports/RS995/attempt-001.json",
+                ".workflow/runs/RS995/preparation-proof.json",
+                "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticApiDispositionTests.cs",
+                "docs/discovery/qualification/m17-streaming-stochastic-api-disposition-rs997.json",
+                "docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md",
+                ".aura/workflow/reports/RS996/attempt-001.json",
+                ".workflow/runs/RS996/preparation-proof.json",
+                ".aura/workflow/reports/RS997/attempt-001.json",
+                ".workflow/runs/RS997/preparation-proof.json",
+                "docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md"
+              ]
             }
           ]
         }
       ],
-      "readiness": "VERIFY active; analytic and package qualification delivered; compiled API and Documented-only Discovery disposition staged; final closure open.",
-      "refinement": "RS982 delivered C03 closure. RS983 bounds RED to finite streaming and process contracts without automatic merge admission; preserve M11 ordered replay and M12 experimental rejection. Explicit error guarantees and scope disposition remain open. RS983 delivered 384 tests first pass; RS984 activates RED and stages five reference families and six observation tests. RS984 delivered 390 tests after one preselection refusal; RS985 stages independent rank certificate and histogram contract fixtures, without production admission. RS985 delivered 394 tests first pass; RS986 stages count window and merge reference fixtures without production admission. RS986 delivered 398 tests first pass; RS987 stages finite Markov reference fixtures without production admission. RS987 delivered 402 tests on attempt 2. RS988 consolidates RED evidence and readies GREEN only; no new API qualification. RS988 closed RED with 402 tests. RS989 stages histogram and rank certificate implementation. RS989 delivered 405 tests; RS990 stages count windows. RS990 delivered 408 tests; RS991 stages correctness-only moment combination. RS991 delivered 411 tests; RS992 stages finite Markov propagation and replay. RS992 delivered 414 tests first pass. RS993 closes GREEN on four durable implementation results and readies independent VERIFY. RS993 closed GREEN with 414 tests first pass. RS994 activates VERIFY and stages four independent reference families. RS994 delivered 418 tests first pass. RS995 stages five refusal and replay invariant families. RS995 delivered 423 tests first pass. RS996 extends the existing isolated package gate for streaming and finite processes. RS996 delivered 423 tests and six candidate packages through two isolated consumers first pass. RS997 stages seven Documented-only types."
+      "readiness": "Bounded streaming and stochastic VERIFY closed; separate work-package consolidation remains open.",
+      "refinement": "RS982 delivered C03 closure. RS983 bounds RED to finite streaming and process contracts without automatic merge admission; preserve M11 ordered replay and M12 experimental rejection. Explicit error guarantees and scope disposition remain open. RS983 delivered 384 tests first pass; RS984 activates RED and stages five reference families and six observation tests. RS984 delivered 390 tests after one preselection refusal; RS985 stages independent rank certificate and histogram contract fixtures, without production admission. RS985 delivered 394 tests first pass; RS986 stages count window and merge reference fixtures without production admission. RS986 delivered 398 tests first pass; RS987 stages finite Markov reference fixtures without production admission. RS987 delivered 402 tests on attempt 2. RS988 consolidates RED evidence and readies GREEN only; no new API qualification. RS988 closed RED with 402 tests. RS989 stages histogram and rank certificate implementation. RS989 delivered 405 tests; RS990 stages count windows. RS990 delivered 408 tests; RS991 stages correctness-only moment combination. RS991 delivered 411 tests; RS992 stages finite Markov propagation and replay. RS992 delivered 414 tests first pass. RS993 closes GREEN on four durable implementation results and readies independent VERIFY. RS993 closed GREEN with 414 tests first pass. RS994 activates VERIFY and stages four independent reference families. RS994 delivered 418 tests first pass. RS995 stages five refusal and replay invariant families. RS995 delivered 423 tests first pass. RS996 extends the existing isolated package gate for streaming and finite processes. RS996 delivered 423 tests and six candidate packages through two isolated consumers first pass. RS997 stages seven Documented-only types. RS997 delivered 425 tests first pass and seven Documented-only types; RS998 closes bounded C04 without new admission."
     },
     {
       "id": "M17-W02-C01",

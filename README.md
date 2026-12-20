@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.664 (RS997): [Streaming API disposition](docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md) stages seven Documented-only types; local execution pending.
+Current roadmap revision 0.1.665 (RS998): [Streaming VERIFY closure](docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md) stages C04 closure; local execution pending.
+
+Prior roadmap revision 0.1.664 (RS997): [Streaming API disposition](docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md) stages seven Documented-only types; 425 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.663 (RS996): [Streaming package qualification](docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md) stages isolated candidate consumers; 423 focused tests and isolated package qualification delivered first pass.
 
