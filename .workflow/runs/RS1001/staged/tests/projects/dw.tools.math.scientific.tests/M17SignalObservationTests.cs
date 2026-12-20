@@ -83,9 +83,11 @@ public sealed class M17SignalObservationTests
     [TestMethod]
     public void RetainedBoundAndNonpartialCancellationAreNotExtended()
     {
-        Assert.AreEqual(32, FiniteSignal64.MaxSamplesPerInput);
-        Assert.AreEqual(1e6d, FiniteSignal64.MaxAbsInputComponent);
-        Assert.AreEqual(4e13d, FiniteSignal64.MaxAbsResultComponent);
+        // Inspect the compiled public constants rather than comparing two compile-time literals.
+        var signalType = typeof(FiniteSignal64);
+        Assert.AreEqual(32, (int)signalType.GetField(nameof(FiniteSignal64.MaxSamplesPerInput))!.GetRawConstantValue()!);
+        Assert.AreEqual(1e6d, (double)signalType.GetField(nameof(FiniteSignal64.MaxAbsInputComponent))!.GetRawConstantValue()!);
+        Assert.AreEqual(4e13d, (double)signalType.GetField(nameof(FiniteSignal64.MaxAbsResultComponent))!.GetRawConstantValue()!);
         var oversized = FiniteSignal64.DirectDft(new Complex[33]);
         Assert.AreEqual(FiniteSignalStatus64.InvalidLength, oversized.Status);
         Assert.IsNull(oversized.Bins);
