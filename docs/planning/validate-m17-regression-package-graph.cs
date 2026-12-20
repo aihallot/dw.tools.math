@@ -24,12 +24,13 @@ var versions = packages.ToDictionary(p => p.Id, p => p.Version, StringComparer.O
 var root = Directory.GetCurrentDirectory();
 Need(File.Exists(Path.Combine(root, "dw.tools.math.slnx")), "repository root required");
 bool verifyRegression = args.Length == 1 && args[0] == "--verify-regression";
-Need(args.Length == 0 || verifyRegression, "unknown qualification mode");
+bool verifyStreaming = args.Length == 1 && args[0] == "--verify-streaming";
+Need(args.Length == 0 || verifyRegression || verifyStreaming, "unknown qualification mode");
 var sdk = Dotnet(root, ["--version"]).Trim();
 Need(Version.TryParse(sdk, out var sdkVersion) && sdkVersion.Major == 11 && sdkVersion.Minor == 0 &&
     sdkVersion.Build is >= 100 and < 200, "stable SDK 11.0.1xx required: " + sdk);
 Console.WriteLine("CANDIDATE-SDK=" + sdk);
-var scratch = Path.Combine(root, "build", "artifacts", verifyRegression ? "rs980-package-graph" : "rs973-package-graph", Guid.NewGuid().ToString("N"));
+var scratch = Path.Combine(root, "build", "artifacts", verifyStreaming ? "rs996-package-graph" : verifyRegression ? "rs980-package-graph" : "rs973-package-graph", Guid.NewGuid().ToString("N"));
 var feed = Directory.CreateDirectory(Path.Combine(scratch, "feed")).FullName;
 var archives = new Dictionary<string, string>(StringComparer.Ordinal);
 var audit = new[] { "-p:NuGetAudit=true", "-p:NuGetAuditMode=all", "-p:NuGetAuditLevel=low", "-warnaserror" };
@@ -134,6 +135,33 @@ try
 catch (InvalidOperationException) { }
 Console.WriteLine("REGRESSION-RESAMPLING-PACKAGE-PASS");
 """;
+if (verifyStreaming)
+    statisticsProgram += "\n" + """
+var histogram = new StreamingHistogram64(new[]{0d,2d,4d},7);
+foreach(double x in new[]{-1d,0,1,2,3,4,5}) histogram.Add(x);
+if (!histogram.GetResult().Counts.SequenceEqual(new[]{1,2,2,2}) ||
+    histogram.QueryRank(7,0).Representative != 5)
+    throw new InvalidOperationException("Histogram package oracle");
+var window = new StreamingCountWindow64(3,5);
+foreach(double x in new[]{1d,3,5,7,9}) window.Add(x);
+if (window.GetResult()?.Mean != 7 || window.GetResult()?.SampleVariance != 4)
+    throw new InvalidOperationException("Window package oracle");
+var left = new StreamingMoments64(2); left.Add(1); left.Add(3);
+var right = new StreamingMoments64(2); right.Add(5); right.Add(7);
+var merged = StreamingMomentCombination64.Combine(left.GetResult(),right.GetResult(),4);
+if (merged.Count != 4 || merged.Mean != 4 || merged.PopulationVariance != 5)
+    throw new InvalidOperationException("Moment combination package oracle");
+var chain = new FiniteMarkovChain64(new int[,]{{3,1},{2,2}},4);
+var probabilities = chain.Propagate(0,3);
+if (probabilities[0] != new dw.quantities.ExactRational(43,64) ||
+    probabilities[1] != new dw.quantities.ExactRational(21,64))
+    throw new InvalidOperationException("Markov package oracle");
+var start = new SplitMix64Random(0).Snapshot();
+var path = chain.Sample(0,2,start,2);
+if (!path.States.SequenceEqual(new[]{0,1,0}) || path.FinalPosition.Counter != 2)
+    throw new InvalidOperationException("Markov package replay");
+Console.WriteLine("STREAMING-STOCHASTIC-PACKAGE-PASS");
+""";
 Consumer("statistics-probe", statistics, [quantities, ir, numerics, statistics], statisticsProgram);
 var temporalProgram = """
 using dw.quantities;
@@ -157,8 +185,16 @@ if (transitiveFit.Coefficients.Length != 2 || !double.IsFinite(transitiveFit.Coe
     throw new InvalidOperationException("Transitive regression package oracle");
 Console.WriteLine("TRANSITIVE-REGRESSION-PACKAGE-PASS");
 """;
+if (verifyStreaming)
+    temporalProgram += "\n" + """
+var window = new Dw.Tools.Math.Statistics.StreamingCountWindow64(2,2);
+window.Add(2);window.Add(4);
+if (window.GetResult()?.Mean != 3)
+    throw new InvalidOperationException("Transitive streaming package oracle");
+Console.WriteLine("TRANSITIVE-STREAMING-PACKAGE-PASS");
+""";
 Consumer("temporal-statistics-probe", temporalStatistics, packages.Select(p => p.Id).ToArray(), temporalProgram);
-Console.WriteLine((verifyRegression ? "MATH-RS980" : "MATH-RS973") + ":PACKAGES=6;SOURCE-FREE-CONSUMERS=2;LOCKED-REPLAY=PASS;PUBLICATION=false");
+Console.WriteLine((verifyStreaming ? "MATH-RS996" : verifyRegression ? "MATH-RS980" : "MATH-RS973") + ":PACKAGES=6;SOURCE-FREE-CONSUMERS=2;LOCKED-REPLAY=PASS;PUBLICATION=false");
 
 void Consumer(string name, string direct, string[] expected, string program)
 {

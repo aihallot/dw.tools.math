@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.662 (RS995): [Streaming invariants](docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md) stages refusal and replay qualification; local execution pending.
+Current roadmap revision 0.1.663 (RS996): [Streaming package qualification](docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md) stages isolated candidate consumers; local execution pending.
+
+Prior roadmap revision 0.1.662 (RS995): [Streaming invariants](docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md) stages refusal and replay qualification; 423 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.661 (RS994): [Independent streaming references](docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md) stages VERIFY; 418 focused tests delivered first pass.
 
