@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.667 (RS1000): [Signal RED readiness](docs/planning/decisions/m17-signal-red-readiness-rs1000.md) stages M17-W02-C01 readiness; local execution pending.
+Current roadmap revision 0.1.668 (RS1001): [Signal RED observation](docs/planning/decisions/m17-signal-red-observation-rs1001.md) stages independent references and activates M17-W02-C01 RED; local execution pending.
+
+Prior roadmap revision 0.1.667 (RS1000): [Signal RED readiness](docs/planning/decisions/m17-signal-red-readiness-rs1000.md) stages M17-W02-C01 readiness; 552 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.666 (RS999): [M17-W01 consolidation](docs/planning/decisions/m17-statistics-stochastic-work-package-closure-rs999.md) stages work-package closure; 425 focused tests delivered.
 
