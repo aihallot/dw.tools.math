@@ -12,7 +12,7 @@ public sealed class M17EstimationObservationTests
     public void ObserveCompiledStatisticsRoster()
     {
         var types = typeof(QuantileStatistics64).Assembly.GetExportedTypes();
-        Assert.AreEqual(44, types.Length);
+        Assert.AreEqual(47, types.Length);
         CollectionAssert.Contains(types, typeof(RegressionStatistics64));
         CollectionAssert.Contains(types, typeof(RegressionFitResult64));
         CollectionAssert.Contains(types, typeof(LogisticRegressionFitResult64));
