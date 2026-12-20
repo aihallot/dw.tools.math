@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.650",
+  "plan_version": "0.1.651",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20552,7 +20552,7 @@
       "title": "Streaming and stochastic process extensions",
       "kind": "code",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M17-W01-C03"
       ],
@@ -20598,11 +20598,17 @@
         "tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs",
         "docs/planning/decisions/m17-streaming-stochastic-red-readiness-rs983.md",
         ".aura/workflow/reports/RS982/attempt-001.json",
-        ".workflow/runs/RS982/preparation-proof.json"
+        ".workflow/runs/RS982/preparation-proof.json",
+        "docs/planning/decisions/m17-streaming-stochastic-red-observation-rs984.md",
+        "docs/planning/evidence/m17-streaming-stochastic-oracles-rs984.json",
+        "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticObservationTests.cs",
+        ".aura/workflow/reports/RS983/attempt-001.json",
+        ".workflow/runs/RS983/preparation-proof.json",
+        "src/projects/dw.tools.math.temporal.statistics/WindowedSeriesOperations64.cs"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
-        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests|FullyQualifiedName~M17ExponentialRedTests|FullyQualifiedName~M17ExponentialSamplingTests|FullyQualifiedName~M17BinomialEvaluationTests|FullyQualifiedName~M17BinomialQuantileTests|FullyQualifiedName~M17BinomialSamplingTests|FullyQualifiedName~M17PoissonEvaluationTests|FullyQualifiedName~M17PoissonQuantileTests|FullyQualifiedName~M17PoissonSamplingTests|FullyQualifiedName~M17NormalEvaluationTests|FullyQualifiedName~M17NormalQuantileTests|FullyQualifiedName~M17NormalSamplingTests|FullyQualifiedName~M17GammaEvaluationTests|FullyQualifiedName~M17GammaQuantileTests|FullyQualifiedName~M17GammaSamplingTests|FullyQualifiedName~M17BetaEvaluationTests|FullyQualifiedName~M17BetaQuantileTests|FullyQualifiedName~M17BetaSamplingTests|FullyQualifiedName~M17DistributionReferenceVerifyTests|FullyQualifiedName~M17DistributionReplayVerifyTests|FullyQualifiedName~M17DistributionNormalizationVerifyTests|FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests|FullyQualifiedName~M17LikelihoodRedTests|FullyQualifiedName~M17ConfidenceIntervalRedTests|FullyQualifiedName~M17ComparisonPearsonRedTests|FullyQualifiedName~M17RobustStatisticsGreenTests|FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests|FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests|FullyQualifiedName~M17RegressionResamplingObservationTests|FullyQualifiedName~M17RegressionLinearPolynomialGreenTests|FullyQualifiedName~M17LogisticRegressionGreenTests|FullyQualifiedName~M17ResamplingGreenTests|FullyQualifiedName~M17RegressionResamplingReferenceVerifyTests|FullyQualifiedName~M17RegressionResamplingInvariantVerifyTests|FullyQualifiedName~M17RegressionResamplingApiDispositionTests|FullyQualifiedName~M11StreamingMomentsTests|FullyQualifiedName~M11StreamingMomentsVerificationTests|FullyQualifiedName~M11LargerSampleQuantilesTests|FullyQualifiedName~M11LargerSampleQuantilesVerificationTests|FullyQualifiedName~M12ExactQuantileSelectionIntegrationTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
+        "dotnet test tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests|FullyQualifiedName~M17ExponentialRedTests|FullyQualifiedName~M17ExponentialSamplingTests|FullyQualifiedName~M17BinomialEvaluationTests|FullyQualifiedName~M17BinomialQuantileTests|FullyQualifiedName~M17BinomialSamplingTests|FullyQualifiedName~M17PoissonEvaluationTests|FullyQualifiedName~M17PoissonQuantileTests|FullyQualifiedName~M17PoissonSamplingTests|FullyQualifiedName~M17NormalEvaluationTests|FullyQualifiedName~M17NormalQuantileTests|FullyQualifiedName~M17NormalSamplingTests|FullyQualifiedName~M17GammaEvaluationTests|FullyQualifiedName~M17GammaQuantileTests|FullyQualifiedName~M17GammaSamplingTests|FullyQualifiedName~M17BetaEvaluationTests|FullyQualifiedName~M17BetaQuantileTests|FullyQualifiedName~M17BetaSamplingTests|FullyQualifiedName~M17DistributionReferenceVerifyTests|FullyQualifiedName~M17DistributionReplayVerifyTests|FullyQualifiedName~M17DistributionNormalizationVerifyTests|FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests|FullyQualifiedName~M17LikelihoodRedTests|FullyQualifiedName~M17ConfidenceIntervalRedTests|FullyQualifiedName~M17ComparisonPearsonRedTests|FullyQualifiedName~M17RobustStatisticsGreenTests|FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests|FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests|FullyQualifiedName~M17RegressionResamplingObservationTests|FullyQualifiedName~M17RegressionLinearPolynomialGreenTests|FullyQualifiedName~M17LogisticRegressionGreenTests|FullyQualifiedName~M17ResamplingGreenTests|FullyQualifiedName~M17RegressionResamplingReferenceVerifyTests|FullyQualifiedName~M17RegressionResamplingInvariantVerifyTests|FullyQualifiedName~M17RegressionResamplingApiDispositionTests|FullyQualifiedName~M11StreamingMomentsTests|FullyQualifiedName~M11StreamingMomentsVerificationTests|FullyQualifiedName~M11LargerSampleQuantilesTests|FullyQualifiedName~M11LargerSampleQuantilesVerificationTests|FullyQualifiedName~M12ExactQuantileSelectionIntegrationTests|FullyQualifiedName~M17StreamingStochasticObservationTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W02C01T1Tests.FiveChooseTwoIsTen|FullyQualifiedName~M6W02C01T1Tests.FiftyTwoChooseFiveIndependentOracle|FullyQualifiedName~M6W02C01T1Tests.BinomialArgumentOverHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.FactorialBeyondHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialOutputBudgetRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialStepBudgetRefuses|FullyQualifiedName~M6W02C02T1Tests.GammaAtTwentyMatchesIndependentFactorialReference|FullyQualifiedName~M6W02C02T1Tests.GammaBelowHalfOutsideQualifiedSubsetRefuses|FullyQualifiedName~M6W02C02T1Tests.AboveHardRealPolicyLimitRefuses|FullyQualifiedName~M6W02C02T1Tests.NoRealApproximationClaimsProvenErrorBound|FullyQualifiedName~M6W02C02T1Tests.ExponentialAboveRealHardBoundRefuses|FullyQualifiedName~M6W02C02T2Tests.GammaAboveTwentyOutsideRange|FullyQualifiedName~M6W02C02T2Tests.GammaResultUncertified|FullyQualifiedName~M6W02C02T2Tests.ExpOutsideLimit\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M6W01C02T1Tests.RootReportsActualIterationAndFunctionBudgets|FullyQualifiedName~M6W01C02T1Tests.RootNeverCertifiesUnprovedErrorBound|FullyQualifiedName~M6W01C02T1Tests.MissingBracketProducesTypedNonpartialRefusal|FullyQualifiedName~M6W01C02T1Tests.IterationLimitIsNonconvergenceNotPartialRoot|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsObservedEstimationNotRigorousBound|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsBoundedEvaluationCount|FullyQualifiedName~M6W01C02T1Tests.SimpsonRejectsBudgetExhaustionWithoutPartialIntegral|FullyQualifiedName~M6W01C02T2Tests.NarrowBracketIsNotSufficientIfResidualIsLarge|FullyQualifiedName~M6W01C02T2Tests.LegacyBisectionRetainsItsUncertifiedWidthSuccess|FullyQualifiedName~M6W01C02T2Tests.QuadratureWithoutRegularityAssumptionRefuses|FullyQualifiedName~M6W01C02T2Tests.StrongToleranceWithTinyBudgetRefuses|FullyQualifiedName~M6W01C01T2Tests.FitZeroResidualStraightThreePointOracle|FullyQualifiedName~M6W01C01T2Tests.FitSymmetricNoisySseIsTwoThirds|FullyQualifiedName~M6W01C01T2Tests.FitDoesNotClaimCausalInference\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
         "dotnet test tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj --configuration Release --filter \u0022FullyQualifiedName~M3W01C03T2Tests.NearDependentQrIsControlledByDeclaredRankTolerance|FullyQualifiedName~M3W01C03T2Tests.HouseholderQrChecksReconstructionNotArbitraryColumnSigns|FullyQualifiedName~M3W01C03T2Tests.SixteenBySixteenDeclaredDimensionCapIsExecutable|FullyQualifiedName~M3W01C03T2Tests.ConsumerAssemblyHasNoImplicitMathNetOrAuraBinding|FullyQualifiedName~M17RegressionQrRedTests\u0022 --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror",
@@ -20615,14 +20621,14 @@
           "title": "Streaming and stochastic process extensions",
           "behavior": "Deliver bounded approximate streaming quantiles, histograms, sliding windows, accumulator merge and generic finite Markov/process primitives.",
           "test_case": "Exact/reference comparison with error guarantees, merge/window/replay tests, invalid probability and budget refusals; preserve M9/M11 contracts.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M17-W01-C04-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -20642,8 +20648,8 @@
           ]
         }
       ],
-      "readiness": "RED ready: inspect retained streaming moments, exact quantiles, replay and window contracts; freeze independent references, error and budget semantics, and finite stochastic process refusal policies before GREEN.",
-      "refinement": "RS982 delivered C03 closure. RS983 bounds RED to finite streaming and process contracts without automatic merge admission; preserve M11 ordered replay and M12 experimental rejection. Explicit error guarantees and scope disposition remain open."
+      "readiness": "RED active: pinned reusable sources and independent streaming and finite stochastic process reference candidates staged; guarantees, budgets and precise API contracts remain open.",
+      "refinement": "RS982 delivered C03 closure. RS983 bounds RED to finite streaming and process contracts without automatic merge admission; preserve M11 ordered replay and M12 experimental rejection. Explicit error guarantees and scope disposition remain open. RS983 delivered 384 tests first pass; RS984 activates RED and stages five reference families and six observation tests."
     },
     {
       "id": "M17-W02-C01",
