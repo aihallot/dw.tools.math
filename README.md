@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.661 (RS994): [Independent streaming references](docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md) stages VERIFY; local execution pending.
+Current roadmap revision 0.1.662 (RS995): [Streaming invariants](docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md) stages refusal and replay qualification; local execution pending.
+
+Prior roadmap revision 0.1.661 (RS994): [Independent streaming references](docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md) stages VERIFY; 418 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.660 (RS993): [Streaming and stochastic GREEN closure](docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md) stages independent VERIFY readiness; 414 focused tests delivered first pass.
 
