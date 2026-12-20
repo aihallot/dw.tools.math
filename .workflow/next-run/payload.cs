@@ -2,23 +2,23 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1001/attempt-002.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.668"),JsonValue.Create("0.1.669"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-fft-red-contract-rs1002.md","tests/projects/dw.tools.math.scientific.tests/M17FftRedContractTests.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1002/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.669"),JsonValue.Create("0.1.670"));
+foreach(var path in new string[]{"docs/planning/decisions/m17-filter-spectrum-correlation-red-rs1003.md","tests/projects/dw.tools.math.scientific.tests/M17FilterSpectrumCorrelationRedTests.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var wp=root["work_packages"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02")!;
  var prior=root["work_packages"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01")!;
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C01")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
- bool target=(string?)root["plan_version"]=="0.1.669";
+ bool target=(string?)root["plan_version"]=="0.1.670";
  if((string?)prior["status"]!="done"||new[]{wp,chunk,task,red}.Any(x=>(string?)x["status"]!="in_progress"))throw new InvalidOperationException("Signal RED baseline mismatch.");
  if(!target){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-fft-red-contract-rs1002.md","tests/projects/dw.tools.math.scientific.tests/M17FftRedContractTests.cs",".aura/workflow/reports/RS1001/attempt-002.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["commands"]=p.Json.StringArray(chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17SignalObservationTests","FullyQualifiedName~M17SignalObservationTests|FullyQualifiedName~M17FftRedContractTests",StringComparison.Ordinal)).ToArray());
- chunk["readiness"]="RED active: candidate radix-2 FFT contract and negative references; measurement and remaining signal contracts open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1001 passed 559 tests on attempt 2. RS1002 refines FFT candidate contract.";
- root["plan_version"]="0.1.669";
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-filter-spectrum-correlation-red-rs1003.md","tests/projects/dw.tools.math.scientific.tests/M17FilterSpectrumCorrelationRedTests.cs",".aura/workflow/reports/RS1002/attempt-001.json",".workflow/runs/RS1002/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["commands"]=p.Json.StringArray(chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17FftRedContractTests","FullyQualifiedName~M17FftRedContractTests|FullyQualifiedName~M17FilterSpectrumCorrelationRedTests",StringComparison.Ordinal)).ToArray());
+ chunk["readiness"]="RED active: bounded FFT, FIR, spectrum and autocorrelation candidate references; measurement protocol and closure review open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1002 passed 562 tests first pass. RS1003 refines FIR, raw spectrum and autocorrelation candidate contracts.";
+ root["plan_version"]="0.1.670";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
