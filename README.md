@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.665 (RS998): [Streaming VERIFY closure](docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md) stages C04 closure; local execution pending.
+Current roadmap revision 0.1.666 (RS999): [M17-W01 consolidation](docs/planning/decisions/m17-statistics-stochastic-work-package-closure-rs999.md) stages work-package closure; local execution pending.
+
+Prior roadmap revision 0.1.665 (RS998): [Streaming VERIFY closure](docs/planning/decisions/m17-streaming-stochastic-verify-closure-rs998.md) stages C04 closure; 425 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.664 (RS997): [Streaming API disposition](docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md) stages seven Documented-only types; 425 focused tests delivered first pass.
 
