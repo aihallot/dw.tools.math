@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.657 (RS990): [Count window GREEN](docs/planning/decisions/m17-streaming-window-green-rs990.md) stages bounded implementation; local execution pending.
+Current roadmap revision 0.1.658 (RS991): [Moment combination GREEN](docs/planning/decisions/m17-streaming-moment-combination-green-rs991.md) stages bounded correctness-only implementation; local execution pending.
+
+Prior roadmap revision 0.1.657 (RS990): [Count window GREEN](docs/planning/decisions/m17-streaming-window-green-rs990.md) stages bounded implementation; 408 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.656 (RS989): [Fixed-edge histogram GREEN](docs/planning/decisions/m17-streaming-histogram-green-rs989.md) stages bounded implementation; 405 focused tests delivered.
 
