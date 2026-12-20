@@ -21,7 +21,7 @@ public sealed class M17FiniteMarkovRedTests
     public void AbsorbingStateAndZeroWeightsPreserveMass()
     {
         BigInteger a=0,b=1;
-        for(int i=0;i<128;i++) (a,b)=(a,3*a+4*b);
+        for(int i=0;i<128;i++) (a,b)=(BigInteger.One*a,3*a+4*b);
         Assert.AreEqual(BigInteger.Zero,a);
         Assert.AreEqual(BigInteger.Pow(4,128),b);
     }
