@@ -2,26 +2,26 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS994",1,"test: independently verify bounded streaming stochastic references","0.1.83",0,0,0,true,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS994/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS994/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.661"),JsonValue.Create("0.1.662"));
-foreach(var path in new[]{ "tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticInvariantVerifyTests.cs","docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS995",1,"test: verify bounded streaming stochastic invariants","0.1.83",0,0,0,true,false,null);
+p.Require.JsonValueEquals(".workflow/runs/RS995/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS995/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.662"),JsonValue.Create("0.1.663"));
+foreach(var path in new[]{ "docs/planning/validate-m17-regression-package-graph.cs","docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md","README.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01-C04")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
  var verify=task["subtasks"]!.AsArray()[2]!;
- bool target=(string?)root["plan_version"]=="0.1.662";
+ bool target=(string?)root["plan_version"]=="0.1.663";
  if((string?)chunk["status"]!="in_progress"||(string?)task["status"]!="in_progress"||(string?)red["status"]!="done"||(string?)green["status"]!="done"||(string?)verify["status"]!="in_progress")throw new InvalidOperationException("VERIFY baseline mismatch.");
  if(!target){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"tests/projects/dw.tools.math.statistics.tests/M17StreamingStochasticInvariantVerifyTests.cs","docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md",".aura/workflow/reports/RS994/attempt-001.json",".workflow/runs/RS994/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/validate-m17-regression-package-graph.cs","docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md",".aura/workflow/reports/RS995/attempt-001.json",".workflow/runs/RS995/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
  var commands=chunk["commands"]!.AsArray().Select(x=>x!.GetValue<string>()).ToArray();
- chunk["commands"]=p.Json.StringArray(commands.Select(command=>command.Replace("FullyQualifiedName~M17StreamingStochasticReferenceVerifyTests","FullyQualifiedName~M17StreamingStochasticReferenceVerifyTests|FullyQualifiedName~M17StreamingStochasticInvariantVerifyTests",StringComparison.Ordinal)).ToArray());
- chunk["readiness"]="VERIFY active; boundary and replay invariants staged; package and API disposition remain open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS994 delivered 418 tests first pass. RS995 stages five refusal and replay invariant families.";
- root["plan_version"]="0.1.662";
+ chunk["commands"]=p.Json.StringArray(commands.Concat(new[]{"dotnet run --file docs/planning/validate-m17-regression-package-graph.cs -- --verify-streaming"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="VERIFY active; independent references and invariants qualified; isolated streaming candidate package verification staged; API disposition open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS995 delivered 423 tests first pass. RS996 extends the existing isolated package gate for streaming and finite processes.";
+ root["plan_version"]="0.1.663";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01-C03","done");
