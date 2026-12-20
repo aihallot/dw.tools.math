@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.654 (RS987): [Finite Markov RED refinement](docs/planning/decisions/m17-finite-markov-red-rs987.md) stages exact propagation and replay contracts; local execution pending.
+Current roadmap revision 0.1.655 (RS988): [Streaming and stochastic RED closure](docs/planning/decisions/m17-streaming-stochastic-red-closure-rs988.md) stages GREEN readiness; local execution pending.
+
+Prior roadmap revision 0.1.654 (RS987): [Finite Markov RED refinement](docs/planning/decisions/m17-finite-markov-red-rs987.md) stages exact propagation and replay contracts; 402 focused tests delivered on attempt 2.
 
 Prior roadmap revision 0.1.653 (RS986): [Count windows and merge RED refinement](docs/planning/decisions/m17-streaming-window-merge-red-rs986.md) stages bounded reference contracts; 398 focused tests delivered first pass.
 
