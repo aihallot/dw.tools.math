@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.660 (RS993): [Streaming and stochastic GREEN closure](docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md) stages independent VERIFY readiness; local execution pending.
+Current roadmap revision 0.1.661 (RS994): [Independent streaming references](docs/planning/decisions/m17-streaming-stochastic-reference-verify-rs994.md) stages VERIFY; local execution pending.
+
+Prior roadmap revision 0.1.660 (RS993): [Streaming and stochastic GREEN closure](docs/planning/decisions/m17-streaming-stochastic-green-closure-rs993.md) stages independent VERIFY readiness; 414 focused tests delivered first pass.
 
 Prior roadmap revision 0.1.659 (RS992): [Finite Markov GREEN](docs/planning/decisions/m17-finite-markov-green-rs992.md) stages bounded exact propagation and replay; 414 focused tests delivered first pass.
 
