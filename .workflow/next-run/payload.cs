@@ -19,7 +19,7 @@ p.Json.EditObject("docs/planning/backlog.json",root=>{
  green["status"]="in_progress";
  next["commands"]=p.Json.StringArray(next["commands"]!.AsArray().Select(x=>x!.GetValue<string>().Replace("FullyQualifiedName~M17FiniteMarkovRedTests","FullyQualifiedName~M17FiniteMarkovRedTests|FullyQualifiedName~M17StreamingHistogramGreenTests",StringComparison.Ordinal)).ToArray());
  next["files"]=p.Json.StringArray(next["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"docs/planning/decisions/m17-streaming-histogram-green-rs989.md","src/projects/dw.tools.math.statistics/StreamingHistogram64.cs","tests/projects/dw.tools.math.statistics.tests/M17StreamingHistogramGreenTests.cs","tests/projects/dw.tools.math.statistics.tests/M17DistributionApiDispositionTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationApiDispositionTests.cs","tests/projects/dw.tools.math.statistics.tests/M17EstimationObservationTests.cs","tests/projects/dw.tools.math.statistics.tests/M17RegressionResamplingApiDispositionTests.cs",".aura/workflow/reports/RS988/attempt-001.json",".workflow/runs/RS988/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- next["readiness"]="GREEN active: fixed-edge histogram and rank certificate staged; windows, merge and Markov remain open."; isolated package qualification remains open before fit implementation.";
+ next["readiness"]="GREEN active: fixed-edge histogram and rank certificate staged; windows, merge and Markov remain open.";
  next["refinement"]=(string?)next["refinement"]+" RS988 closed RED with 402 tests. RS989 stages histogram and rank certificate implementation."; 
  root["plan_version"]="0.1.656";
  }
