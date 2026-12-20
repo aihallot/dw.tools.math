@@ -1,6 +1,8 @@
 # dw.tools.math
 
-Current roadmap revision 0.1.663 (RS996): [Streaming package qualification](docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md) stages isolated candidate consumers; local execution pending.
+Current roadmap revision 0.1.664 (RS997): [Streaming API disposition](docs/planning/decisions/m17-streaming-stochastic-api-disposition-rs997.md) stages seven Documented-only types; local execution pending.
+
+Prior roadmap revision 0.1.663 (RS996): [Streaming package qualification](docs/planning/decisions/m17-streaming-stochastic-package-verify-rs996.md) stages isolated candidate consumers; 423 focused tests and isolated package qualification delivered first pass.
 
 Prior roadmap revision 0.1.662 (RS995): [Streaming invariants](docs/planning/decisions/m17-streaming-stochastic-invariant-verify-rs995.md) stages refusal and replay qualification; 423 focused tests delivered first pass.
 
