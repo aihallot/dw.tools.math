@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.671",
+  "plan_version": "0.1.672",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20934,7 +20934,12 @@
         ".workflow/runs/RS1002/preparation-proof.json",
         "docs/planning/decisions/m17-signal-red-closure-rs1004.md",
         ".aura/workflow/reports/RS1003/attempt-001.json",
-        ".workflow/runs/RS1003/preparation-proof.json"
+        ".workflow/runs/RS1003/preparation-proof.json",
+        "src/projects/dw.tools.math.scientific/FiniteRadix2Fft64.cs",
+        "tests/projects/dw.tools.math.scientific.tests/M17FftGreenTests.cs",
+        "docs/planning/decisions/m17-fft-green-rs1005.md",
+        ".aura/workflow/reports/RS1004/attempt-001.json",
+        ".workflow/runs/RS1004/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -20990,7 +20995,7 @@
               "id": "M17-W02-C01-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             },
             {
@@ -21003,8 +21008,8 @@
           ]
         }
       ],
-      "readiness": "GREEN ready: first bounded radix-2 FFT slice only; FIR, spectrum, autocorrelation and performance qualification remain open.",
-      "refinement": "RS999 closed W01. RS1000 establishes signal RED readiness only; existing direct limits and historical contracts retained; no larger sample admission without measured evidence. RS1000 delivered 552 focused tests first pass. RS1001 stages seven signal observation tests without production changes. RS1001 passed 559 tests on attempt 2. RS1002 refines FFT candidate contract. RS1002 passed 562 tests first pass. RS1003 refines FIR, raw spectrum and autocorrelation candidate contracts. RS1003 passed 566 tests first pass. RS1004 closes bounded RED and defines measurement protocol; first FFT GREEN slice ready."
+      "readiness": "GREEN active: bounded radix-2 FFT implementation staged; FIR, spectrum and autocorrelation remain open.",
+      "refinement": "RS999 closed W01. RS1000 establishes signal RED readiness only; existing direct limits and historical contracts retained; no larger sample admission without measured evidence. RS1000 delivered 552 focused tests first pass. RS1001 stages seven signal observation tests without production changes. RS1001 passed 559 tests on attempt 2. RS1002 refines FFT candidate contract. RS1002 passed 562 tests first pass. RS1003 refines FIR, raw spectrum and autocorrelation candidate contracts. RS1003 passed 566 tests first pass. RS1004 closes bounded RED and defines measurement protocol; first FFT GREEN slice ready. RS1004 passed 566 tests after one pre-attempt correction; RS1005 stages the first FFT GREEN slice, pending local qualification."
     },
     {
       "id": "M17-W02-C02",
