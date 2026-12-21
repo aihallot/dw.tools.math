@@ -2,25 +2,25 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1007/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1007/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1007/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1007/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.674"),JsonValue.Create("0.1.675"));
-foreach(var path in new string[]{"src/projects/dw.tools.math.scientific/FiniteRawAutocorrelation64.cs","tests/projects/dw.tools.math.scientific.tests/M17AutocorrelationGreenTests.cs","docs/planning/decisions/m17-autocorrelation-green-rs1008.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1008/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1008/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1008/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1008/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.675"),JsonValue.Create("0.1.676"));
+foreach(var path in new string[]{"tests/projects/dw.tools.math.scientific.tests/M17SignalMeasurementTests.cs","docs/planning/decisions/m17-signal-measurement-rs1009.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C01")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
- bool target=(string?)root["plan_version"]=="0.1.675";
- if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("Autocorrelation GREEN baseline mismatch.");
+ bool target=(string?)root["plan_version"]=="0.1.676";
+ if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("Measurement GREEN baseline mismatch.");
  if(!target){
 
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.scientific/FiniteRawAutocorrelation64.cs","tests/projects/dw.tools.math.scientific.tests/M17AutocorrelationGreenTests.cs","docs/planning/decisions/m17-autocorrelation-green-rs1008.md",".aura/workflow/reports/RS1007/attempt-001.json",".workflow/runs/RS1007/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="GREEN active: FFT, FIR and spectrum delivered; autocorrelation staged; performance remains open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1007 passed 584 tests first pass; RS1008 stages raw autocorrelation, pending local qualification.";
- root["plan_version"]="0.1.675";
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"tests/projects/dw.tools.math.scientific.tests/M17SignalMeasurementTests.cs","docs/planning/decisions/m17-signal-measurement-rs1009.md",".aura/workflow/reports/RS1008/attempt-001.json",".workflow/runs/RS1008/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="GREEN active: four signal slices delivered; comparative measurement staged.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1008 passed 589 tests first pass; RS1009 stages comparative measurement, pending local evidence.";
+ root["plan_version"]="0.1.676";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
