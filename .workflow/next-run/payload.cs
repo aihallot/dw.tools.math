@@ -2,25 +2,25 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1005/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1005/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1005/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1005/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.672"),JsonValue.Create("0.1.673"));
-foreach(var path in new string[]{"src/projects/dw.tools.math.scientific/FiniteFir64.cs","tests/projects/dw.tools.math.scientific.tests/M17FirGreenTests.cs","docs/planning/decisions/m17-fir-green-rs1006.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1006/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1006/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1006/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1006/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.673"),JsonValue.Create("0.1.674"));
+foreach(var path in new string[]{"src/projects/dw.tools.math.scientific/FiniteRawSpectrum64.cs","tests/projects/dw.tools.math.scientific.tests/M17SpectrumGreenTests.cs","docs/planning/decisions/m17-spectrum-green-rs1007.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C01")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
- bool target=(string?)root["plan_version"]=="0.1.673";
- if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("FIR GREEN baseline mismatch.");
+ bool target=(string?)root["plan_version"]=="0.1.674";
+ if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("Spectrum GREEN baseline mismatch.");
  if(!target){
 
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.scientific/FiniteFir64.cs","tests/projects/dw.tools.math.scientific.tests/M17FirGreenTests.cs","docs/planning/decisions/m17-fir-green-rs1006.md",".aura/workflow/reports/RS1005/attempt-001.json",".workflow/runs/RS1005/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="GREEN active: FFT delivered; causal FIR staged; spectrum and autocorrelation remain open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1005 passed 574 tests first pass; RS1006 stages causal FIR, pending local qualification.";
- root["plan_version"]="0.1.673";
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.scientific/FiniteRawSpectrum64.cs","tests/projects/dw.tools.math.scientific.tests/M17SpectrumGreenTests.cs","docs/planning/decisions/m17-spectrum-green-rs1007.md",".aura/workflow/reports/RS1006/attempt-001.json",".workflow/runs/RS1006/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="GREEN active: FFT and FIR delivered; raw spectrum staged; autocorrelation remains open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1006 passed 579 tests first pass; RS1007 stages raw spectrum, pending local qualification.";
+ root["plan_version"]="0.1.674";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
