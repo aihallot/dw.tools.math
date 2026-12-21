@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.676",
+  "plan_version": "0.1.677",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -20958,7 +20958,10 @@
         "tests/projects/dw.tools.math.scientific.tests/M17SignalMeasurementTests.cs",
         "docs/planning/decisions/m17-signal-measurement-rs1009.md",
         ".aura/workflow/reports/RS1008/attempt-001.json",
-        ".workflow/runs/RS1008/preparation-proof.json"
+        ".workflow/runs/RS1008/preparation-proof.json",
+        "docs/planning/decisions/m17-signal-green-closure-rs1010.md",
+        ".aura/workflow/reports/RS1009/attempt-001.json",
+        ".workflow/runs/RS1009/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21014,21 +21017,73 @@
               "id": "M17-W02-C01-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "src/projects/dw.tools.math.scientific/FiniteSignal64.cs",
+                "src/projects/dw.tools.math.scientific/FiniteSignalBoundaryAudit64.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M6W02C03S02T1Tests.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M6W02C03S02T2Tests.cs",
+                "docs/distribution/m6-direct-signals.md",
+                "docs/distribution/m6-direct-signal-boundaries.md",
+                "docs/planning/decisions/m17-signal-red-readiness-rs1000.md",
+                ".aura/workflow/reports/RS999/attempt-001.json",
+                ".workflow/runs/RS999/preparation-proof.json",
+                "docs/planning/decisions/m17-signal-red-observation-rs1001.md",
+                "docs/planning/evidence/m17-signal-oracles-rs1001.json",
+                "tests/projects/dw.tools.math.scientific.tests/M17SignalObservationTests.cs",
+                ".aura/workflow/reports/RS1000/attempt-001.json",
+                ".workflow/runs/RS1000/preparation-proof.json",
+                "docs/planning/decisions/m17-fft-red-contract-rs1002.md",
+                "tests/projects/dw.tools.math.scientific.tests/M17FftRedContractTests.cs",
+                ".aura/workflow/reports/RS1001/attempt-002.json",
+                "docs/planning/decisions/m17-filter-spectrum-correlation-red-rs1003.md",
+                "tests/projects/dw.tools.math.scientific.tests/M17FilterSpectrumCorrelationRedTests.cs",
+                ".aura/workflow/reports/RS1002/attempt-001.json",
+                ".workflow/runs/RS1002/preparation-proof.json",
+                "docs/planning/decisions/m17-signal-red-closure-rs1004.md",
+                ".aura/workflow/reports/RS1003/attempt-001.json",
+                ".workflow/runs/RS1003/preparation-proof.json",
+                "src/projects/dw.tools.math.scientific/FiniteRadix2Fft64.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M17FftGreenTests.cs",
+                "docs/planning/decisions/m17-fft-green-rs1005.md",
+                ".aura/workflow/reports/RS1004/attempt-001.json",
+                ".workflow/runs/RS1004/preparation-proof.json",
+                "src/projects/dw.tools.math.scientific/FiniteFir64.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M17FirGreenTests.cs",
+                "docs/planning/decisions/m17-fir-green-rs1006.md",
+                ".aura/workflow/reports/RS1005/attempt-001.json",
+                ".workflow/runs/RS1005/preparation-proof.json",
+                "src/projects/dw.tools.math.scientific/FiniteRawSpectrum64.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M17SpectrumGreenTests.cs",
+                "docs/planning/decisions/m17-spectrum-green-rs1007.md",
+                ".aura/workflow/reports/RS1006/attempt-001.json",
+                ".workflow/runs/RS1006/preparation-proof.json",
+                "src/projects/dw.tools.math.scientific/FiniteRawAutocorrelation64.cs",
+                "tests/projects/dw.tools.math.scientific.tests/M17AutocorrelationGreenTests.cs",
+                "docs/planning/decisions/m17-autocorrelation-green-rs1008.md",
+                ".aura/workflow/reports/RS1007/attempt-001.json",
+                ".workflow/runs/RS1007/preparation-proof.json",
+                "tests/projects/dw.tools.math.scientific.tests/M17SignalMeasurementTests.cs",
+                "docs/planning/decisions/m17-signal-measurement-rs1009.md",
+                ".aura/workflow/reports/RS1008/attempt-001.json",
+                ".workflow/runs/RS1008/preparation-proof.json",
+                "docs/planning/decisions/m17-signal-green-closure-rs1010.md",
+                ".aura/workflow/reports/RS1009/attempt-001.json",
+                ".workflow/runs/RS1009/preparation-proof.json"
+              ]
             },
             {
               "id": "M17-W02-C01-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "GREEN active: four signal slices delivered; comparative measurement staged.",
-      "refinement": "RS999 closed W01. RS1000 establishes signal RED readiness only; existing direct limits and historical contracts retained; no larger sample admission without measured evidence. RS1000 delivered 552 focused tests first pass. RS1001 stages seven signal observation tests without production changes. RS1001 passed 559 tests on attempt 2. RS1002 refines FFT candidate contract. RS1002 passed 562 tests first pass. RS1003 refines FIR, raw spectrum and autocorrelation candidate contracts. RS1003 passed 566 tests first pass. RS1004 closes bounded RED and defines measurement protocol; first FFT GREEN slice ready. RS1004 passed 566 tests after one pre-attempt correction; RS1005 stages the first FFT GREEN slice, pending local qualification. RS1005 passed 574 tests first pass; RS1006 stages causal FIR, pending local qualification. RS1006 passed 579 tests first pass; RS1007 stages raw spectrum, pending local qualification. RS1007 passed 584 tests first pass; RS1008 stages raw autocorrelation, pending local qualification. RS1008 passed 589 tests first pass; RS1009 stages comparative measurement, pending local evidence."
+      "readiness": "VERIFY ready: bounded signal GREEN closed; independent references and API disposition remain open.",
+      "refinement": "RS999 closed W01. RS1000 establishes signal RED readiness only; existing direct limits and historical contracts retained; no larger sample admission without measured evidence. RS1000 delivered 552 focused tests first pass. RS1001 stages seven signal observation tests without production changes. RS1001 passed 559 tests on attempt 2. RS1002 refines FFT candidate contract. RS1002 passed 562 tests first pass. RS1003 refines FIR, raw spectrum and autocorrelation candidate contracts. RS1003 passed 566 tests first pass. RS1004 closes bounded RED and defines measurement protocol; first FFT GREEN slice ready. RS1004 passed 566 tests after one pre-attempt correction; RS1005 stages the first FFT GREEN slice, pending local qualification. RS1005 passed 574 tests first pass; RS1006 stages causal FIR, pending local qualification. RS1006 passed 579 tests first pass; RS1007 stages raw spectrum, pending local qualification. RS1007 passed 584 tests first pass; RS1008 stages raw autocorrelation, pending local qualification. RS1008 passed 589 tests first pass; RS1009 stages comparative measurement, pending local evidence. RS1009 passed 590 tests after exceptional recovery. RS1010 reviews measurement evidence and closes bounded GREEN; VERIFY ready."
     },
     {
       "id": "M17-W02-C02",
