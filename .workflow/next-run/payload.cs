@@ -2,30 +2,30 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1004/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1004/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(1));
-p.Require.JsonValueEquals(".workflow/runs/RS1004/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1004/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.671"),JsonValue.Create("0.1.672"));
-foreach(var path in new string[]{"src/projects/dw.tools.math.scientific/FiniteRadix2Fft64.cs","tests/projects/dw.tools.math.scientific.tests/M17FftGreenTests.cs","docs/planning/decisions/m17-fft-green-rs1005.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1005/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1005/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1005/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1005/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.672"),JsonValue.Create("0.1.673"));
+foreach(var path in new string[]{"src/projects/dw.tools.math.scientific/FiniteFir64.cs","tests/projects/dw.tools.math.scientific.tests/M17FirGreenTests.cs","docs/planning/decisions/m17-fir-green-rs1006.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C01")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
- bool target=(string?)root["plan_version"]=="0.1.672";
- if((string?)red["status"]!="done"||(string?)green["status"]!=(target?"in_progress":"ready"))throw new InvalidOperationException("FFT GREEN baseline mismatch.");
+ bool target=(string?)root["plan_version"]=="0.1.673";
+ if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("FIR GREEN baseline mismatch.");
  if(!target){
- green["status"]="in_progress";
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.scientific/FiniteRadix2Fft64.cs","tests/projects/dw.tools.math.scientific.tests/M17FftGreenTests.cs","docs/planning/decisions/m17-fft-green-rs1005.md",".aura/workflow/reports/RS1004/attempt-001.json",".workflow/runs/RS1004/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="GREEN active: bounded radix-2 FFT implementation staged; FIR, spectrum and autocorrelation remain open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1004 passed 566 tests after one pre-attempt correction; RS1005 stages the first FFT GREEN slice, pending local qualification.";
- root["plan_version"]="0.1.672";
+
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.scientific/FiniteFir64.cs","tests/projects/dw.tools.math.scientific.tests/M17FirGreenTests.cs","docs/planning/decisions/m17-fir-green-rs1006.md",".aura/workflow/reports/RS1005/attempt-001.json",".workflow/runs/RS1005/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="GREEN active: FFT delivered; causal FIR staged; spectrum and autocorrelation remain open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1005 passed 574 tests first pass; RS1006 stages causal FIR, pending local qualification.";
+ root["plan_version"]="0.1.673";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
 foreach(var id in new[]{"M17-W02","M17-W02-C01","M17-W02-C01-T1"})p.ProjectPlan.RequireNodeState(id,"in-progress");
-p.ProjectPlan.TransitionNode("M17-W02-C01-T1-G","ready","in-progress");
+
 p.ProjectPlan.RequireNodeState("M17-W02-C01-T1-R","done");
 p.ProjectPlan.RequireNodeState("M17-W02-C01-T1-G","in-progress");
 foreach(var id in new[]{"M17-W02-C01-T1-V","M17-W02-C02","M17-W02-C03"})p.ProjectPlan.RequireNodeState(id,"not-ready");
