@@ -39,10 +39,13 @@ public sealed class M17IrregularSeriesRedContractTests
     [TestMethod]
     public void R03_PiecewiseLinearBracketReferences()
     {
-        // First segment y=4+4t; second segment y=11-3t.
-        Assert.AreEqual(6m, 4m + 4m * 0.5m);
-        Assert.AreEqual(8m, 11m - 3m);
-        Assert.AreEqual(5m, 11m - 3m * 2m);
+        // Independent analytic lines; coefficients and targets are evaluated per row.
+        decimal[] targets = [0.5m, 1m, 2m];
+        decimal[] intercepts = [4m, 11m, 11m];
+        decimal[] slopes = [4m, -3m, -3m];
+        decimal[] expected = [6m, 8m, 5m];
+        var actual = targets.Select((t, i) => intercepts[i] + slopes[i] * t).ToArray();
+        CollectionAssert.AreEqual(expected, actual);
     }
 
     [TestMethod]
