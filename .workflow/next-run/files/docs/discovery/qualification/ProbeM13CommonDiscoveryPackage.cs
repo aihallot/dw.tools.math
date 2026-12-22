@@ -50,7 +50,8 @@ static string Run(string directory, string? workspace, string? cache, params str
     if (!string.IsNullOrWhiteSpace(errors)) Console.WriteLine(errors);
     return output;
 }
-Need(args is ["--observe"], "Expected --observe.");
+Need(args is ["--observe"] or ["--visibility"], "Expected --observe or --visibility.");
+var visibilityFixture=args is ["--visibility"];
 var repo = Path.GetFullPath(".");
 Need(Version.TryParse(Run(repo,null,null,"--version").Trim(),out var sdk) && sdk.Major==11 && sdk.Minor==0 && sdk.Build>=100 && sdk.Build<200, "SDK feature band.");
 var authority = JsonNode.Parse(File.ReadAllText("docs/discovery/qualification/m13-common-attribute-authority-rs619.json"))!["releaseRecord"]!;
@@ -124,6 +125,7 @@ File.WriteAllText(project,"""
 <ItemGroup><PackageReference Include="dw.discovery" /></ItemGroup></Project>
 """);
 File.Copy("docs/discovery/qualification/fixtures/M13CommonDiscoveryAttributeConsumer.cs",Path.Combine(consumer,"Program.cs"));
+if(visibilityFixture) File.Copy("docs/discovery/qualification/fixtures/M13Xr009VisibilityFixture.cs",Path.Combine(consumer,"Visibility.cs"));
 string[] Restore(string cache) => ["restore",project,"--configfile",config,"--packages",cache,"--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all"];
 Run(consumer,workspace,firstCache,Restore(firstCache));
 var lockPath = Path.Combine(consumer,"packages.lock.json");

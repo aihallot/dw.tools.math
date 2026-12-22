@@ -80,7 +80,7 @@ foreach (var entry in expected)
 }
 Need(witnesses.Select(x=>x.Token).Distinct().Count()==8 &&
     witnesses.Count(x=>x.AttributeRow.HasValue)==5 &&
-    md.CustomAttributes.Count(h=>IsCommon(md.GetCustomAttribute(h)))==5,
+    md.CustomAttributes.Count(h=>IsCommon(md.GetCustomAttribute(h)))==8,
     "Exact fixture roster: five annotations, three unselected methods.");
 Console.WriteLine("MATH-RS621-PHYSICAL-ORACLE|methods=8|attributes=5|unselected=3|overloadIdentity=true|duplicateOptInId=true|constructorScope=true|argumentParity=true|PASS");
 
@@ -104,7 +104,7 @@ foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibil
     var selected=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with { Visibility=visibility },selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Selector refused.");
     var typed=selected.Inventory;
     var facts=typed.MethodAttributeFacts ?? throw new InvalidDataException("Missing typed facts.");
-    Need(facts.Count==5 && typed.SourceSha256==inventory.SourceSha256 && typed.ModuleVersionId==inventory.ModuleVersionId && !typed.IsComplete,"Exact selected inventory.");
+    Need(facts.Count==8 && typed.SourceSha256==inventory.SourceSha256 && typed.ModuleVersionId==inventory.ModuleVersionId && !typed.IsComplete,"Exact selected inventory.");
     Need(typed.Methods.SequenceEqual(inventory.Methods),"Legacy declaration parity.");
     var changedRows=witnesses.Where(x=>x.AttributeRow.HasValue).Select(x=>x.AttributeRow!.Value).ToHashSet();
     Need(typed.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row)).SequenceEqual(inventory.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row))),"Unrelated ledger parity.");
@@ -174,6 +174,32 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(refused,"Valid fixture pre-cancellation.");
 }
 Console.WriteLine("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS");
+var vt=md.TypeDefinitions.Single(h=>md.GetString(md.GetTypeDefinition(h).Name)=="Rs1034Visibility");
+var visibilityWitnesses=new[]{("Read","20010808","math.rs1034.public",false),("Read","20010A0A","math.rs1034.overload",false),("Hidden","20010808","math.rs1034.protected",true)}.Select(entry=>{
+    var mh=md.GetTypeDefinition(vt).GetMethods().Single(h=>md.GetString(md.GetMethodDefinition(h).Name)==entry.Item1 && Convert.ToHexString(md.GetBlobBytes(md.GetMethodDefinition(h).Signature))==entry.Item2);
+    var m=md.GetMethodDefinition(mh);
+    Need((m.Attributes & MethodAttributes.MemberAccessMask)==(entry.Item4?MethodAttributes.Family:MethodAttributes.Public),"Physical visibility.");
+    var ah=m.GetCustomAttributes().Single(h=>IsCommon(md.GetCustomAttribute(h)));
+    var blob=md.GetBlobReader(md.GetCustomAttribute(ah).Value);
+    Need(blob.ReadUInt16()==1 && blob.ReadSerializedString()==entry.Item3 && blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Physical arguments.");
+    return (Token:MetadataTokens.GetToken(mh),Row:MetadataTokens.GetRowNumber(ah),Id:entry.Item3,Protected:entry.Item4);
+}).ToArray();
+foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+{
+    var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with {Visibility=visibility},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Visibility accounting refused.");
+    var facts=result.Inventory.MethodAttributeFacts!;
+    foreach(var witness in visibilityWitnesses)
+    {
+        var fact=facts.Single(x=>x.Row==witness.Row);
+        var excluded=witness.Protected && visibility==DotNetApiVisibility.PublicOnly;
+        Need(fact.OwnerToken==witness.Token && fact.Disposition==(excluded?DotNetApiRowDisposition.Excluded:DotNetApiRowDisposition.Included),"Visibility disposition.");
+        Need(excluded?fact.FirstArgument is null && fact.SecondArgument is null && fact.Reason=="attribute-owner-excluded":fact.FirstArgument==witness.Id && fact.SecondArgument=="arithmetic" && fact.OwnerCanonicalKey==result.Inventory.Methods.Single(x=>x.MetadataToken==witness.Token).CanonicalKey,"Visibility arguments and key.");
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==witness.Row);
+        Need(row.Disposition==fact.Disposition && row.Reason==fact.Reason,"Visibility ledger parity.");
+    }
+    Need(facts.Where(x=>visibilityWitnesses.Any(w=>!w.Protected&&w.Row==x.Row)).Select(x=>x.OwnerCanonicalKey).Distinct().Count()==2,"Distinct overload keys.");
+}
+Console.WriteLine("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");

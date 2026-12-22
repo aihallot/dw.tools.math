@@ -151,7 +151,7 @@ string? fixture=null;
 if(semantic)
 {
     var before=Directory.EnumerateDirectories(artifacts,"m13-rs620-discovery-*").ToHashSet(StringComparer.OrdinalIgnoreCase);
-    Run(repo,null,null,"run","--file","docs/discovery/qualification/ProbeM13CommonDiscoveryPackage.cs","--","--observe");
+    Run(repo,null,null,"run","--file","docs/discovery/qualification/ProbeM13CommonDiscoveryPackage.cs","--","--visibility");
     var fresh=Directory.EnumerateDirectories(artifacts,"m13-rs620-discovery-*").Where(x=>!before.Contains(x)).Single();
     fixture=Path.Combine(fresh,"out","bin","consumer","Release","net11.0","consumer.dll");
     Need(File.Exists(fixture),"Fresh RS620 fixture.");
@@ -183,6 +183,7 @@ Need(deps["recipient/1.0.0"] is not null && deps.Where(x=>x.Key!="recipient/1.0.
 Need(lockHash=="b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd" && closure.Count==6,"RS1031 recipient lock identity.");
 var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture]);
 Need(result.Contains(semantic?"MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS":"MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact consumer marker.");
+if(semantic) Need(result.Contains("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS",StringComparison.Ordinal),"Visibility marker.");
 if(semantic) Need(result.Contains("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS",StringComparison.Ordinal),"Negative reference marker.");
 Need(Hash(original)==archiveSha&&Hash(copy)==archiveSha&&Hash(producerLock)==producerLockSha&&Hash(lockPath)==lockHash,"Original archive or lock drift.");
 Console.WriteLine("MATH-RS1031-CUSTODY|id="+id+"|version="+version+"|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|producerLockSha256="+producerLockSha+"|recipientLockSha256="+lockHash+"|sdk="+sdk+"|packages="+closure.Count+"|audit=true|freshLockedCache=true|semanticQualification=false|publication=false|PASS");
