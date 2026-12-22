@@ -213,6 +213,39 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(facts.Where(x=>visibilityWitnesses.Any(w=>!w.Protected&&w.Row==x.Row)).Select(x=>x.OwnerCanonicalKey).Distinct().Count()==2,"Distinct overload keys.");
 }
 Console.WriteLine("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS");
+// Isolated physical variants of the validated fixture; never change the baseline bytes.
+var target=witnesses.Single(x=>x.Id=="math.rs620.sum");
+var handle=MetadataTokens.CustomAttributeHandle(target.AttributeRow!.Value);
+var originalBlob=md.GetBlobBytes(md.GetCustomAttribute(handle).Value);
+var matches=new List<int>();
+for(int i=0;i<=bytes.Length-originalBlob.Length;i++)
+    if(bytes.AsSpan(i,originalBlob.Length).SequenceEqual(originalBlob)) matches.Add(i);
+Need(matches.Count==1,"Unique physical blob witness.");
+var offset=matches.Single();
+Need(originalBlob[0]==1 && originalBlob[1]==0 && originalBlob[2]==14 && originalBlob[^2]==0 && originalBlob[^1]==0,"Frozen literal blob shape.");
+foreach(var variant in new[]{("null",2,(byte)255),("invalid-utf8",3,(byte)255),("named",originalBlob.Length-2,(byte)1),("truncated-string",2,(byte)127)})
+{
+    var altered=(byte[])bytes.Clone();
+    altered[offset+variant.Item2]=variant.Item3;
+    using var changedPe=new PEReader(new MemoryStream(altered,writable:false));
+    var changedMd=changedPe.GetMetadataReader();
+    var changedBlob=changedMd.GetBlobBytes(changedMd.GetCustomAttribute(handle).Value);
+    Need(changedBlob.Length==originalBlob.Length && changedBlob[variant.Item2]==variant.Item3 && !changedBlob.SequenceEqual(originalBlob),"Physical mutation witness.");
+    foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+    {
+        var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+        var result=DotNetAssemblyMetadataReader.ReadApiAccounting(altered,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Malformed blob accounting refused.");
+        var facts=result.Inventory.MethodAttributeFacts!;
+        Need(facts.Count==8 && result.Inventory.SourceSha256.Equals(Hash(altered),StringComparison.OrdinalIgnoreCase),"Malformed inventory identity.");
+        var fact=facts.Single(x=>x.Row==target.AttributeRow);
+        Need(fact.OwnerToken==target.Token && fact.MetadataToken==target.AttributeToken && fact.Disposition==DotNetApiRowDisposition.Unsupported && fact.Reason=="method-attribute-blob-unsupported" && fact.FirstArgument is null && fact.SecondArgument is null,"Malformed blob refusal: "+variant.Item1);
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+        Need(row.Disposition==fact.Disposition && row.Reason==fact.Reason && row.OwnerToken==fact.OwnerToken,"Malformed ledger parity.");
+        var baseline=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Baseline refused.");
+        Need(facts.Where(x=>x.Row!=fact.Row).SequenceEqual(baseline.Inventory.MethodAttributeFacts!.Where(x=>x.Row!=fact.Row)),"Unrelated facts unchanged.");
+    }
+}
+Console.WriteLine("MATH-RS1035-MALFORMED|variants=4|policies=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
