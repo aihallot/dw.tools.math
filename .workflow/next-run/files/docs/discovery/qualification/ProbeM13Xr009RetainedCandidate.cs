@@ -183,6 +183,7 @@ Need(deps["recipient/1.0.0"] is not null && deps.Where(x=>x.Key!="recipient/1.0.
 Need(lockHash=="b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd" && closure.Count==6,"RS1031 recipient lock identity.");
 var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture]);
 Need(result.Contains(semantic?"MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS":"MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact consumer marker.");
+if(semantic) Need(result.Contains("MATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS",StringComparison.Ordinal),"Duplicate physical rows marker.");
 if(semantic) Need(result.Contains("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS",StringComparison.Ordinal),"Constructor marker.");
 if(semantic) Need(result.Contains("MATH-RS1035-MALFORMED|variants=4|policies=2|PASS",StringComparison.Ordinal),"Malformed marker.");
 if(semantic) Need(result.Contains("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS",StringComparison.Ordinal),"Visibility marker.");
