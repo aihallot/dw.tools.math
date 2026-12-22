@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.691",
+  "plan_version": "0.1.692",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21396,7 +21396,11 @@
         ".workflow/runs/RS1022/preparation-proof.json",
         "docs/planning/decisions/m17-irregular-series-green-closure-rs1024.md",
         ".aura/workflow/reports/RS1023/attempt-001.json",
-        ".workflow/runs/RS1023/preparation-proof.json"
+        ".workflow/runs/RS1023/preparation-proof.json",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/M17IrregularSeriesReferenceVerifyTests.cs",
+        "docs/planning/decisions/m17-irregular-series-reference-verify-rs1025.md",
+        ".aura/workflow/reports/RS1024/attempt-001.json",
+        ".workflow/runs/RS1024/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21515,14 +21519,14 @@
               "id": "M17-W02-C02-T1-V",
               "title": "Verify and document",
               "description": "Independently verify the stated acceptance, historical compatibility, API disposition, generated Discovery and durable evidence.",
-              "status": "ready",
+              "status": "in_progress",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "VERIFY ready: bounded irregular series GREEN closed; independent references and API disposition remain open.",
-      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API. RS1018 passed 627 tests first pass. RS1019 closes bounded RED and readies exact point resampling GREEN. RS1019 passed 627 tests first pass; RS1020 stages exact point resampling, pending local qualification. RS1020 passed 633 tests first pass; RS1021 stages explicit linear interpolation, pending local qualification. RS1021 passed 639 tests first pass; RS1022 stages aligned distances, pending local qualification. RS1022 passed 645 tests first pass; RS1023 stages additive seasonal decomposition, pending local qualification. RS1023 passed 651 tests first pass. RS1024 reviews all four implementation slices and closes bounded GREEN; VERIFY ready."
+      "readiness": "VERIFY active: independent irregular resampling and distance references staged.",
+      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API. RS1018 passed 627 tests first pass. RS1019 closes bounded RED and readies exact point resampling GREEN. RS1019 passed 627 tests first pass; RS1020 stages exact point resampling, pending local qualification. RS1020 passed 633 tests first pass; RS1021 stages explicit linear interpolation, pending local qualification. RS1021 passed 639 tests first pass; RS1022 stages aligned distances, pending local qualification. RS1022 passed 645 tests first pass; RS1023 stages additive seasonal decomposition, pending local qualification. RS1023 passed 651 tests first pass. RS1024 reviews all four implementation slices and closes bounded GREEN; VERIFY ready. RS1024 passed 651 tests first pass; RS1025 stages independent irregular series references."
     },
     {
       "id": "M17-W02-C03",
