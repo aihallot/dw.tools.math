@@ -282,6 +282,82 @@ using(var ctorPe=new PEReader(new MemoryStream(wrongConstructor,writable:false))
     }
 }
 Console.WriteLine("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS");
+
+// A physical same-owner pair is different from the same capability ID on two methods.
+// Move one retained row to the preceding selected owner and keep the table sorted.
+var attributeRowSize=md.GetTableRowSize(TableIndex.CustomAttribute);
+var attributeTableOffset=checked(pe.PEHeaders.MetadataStartOffset+md.GetTableMetadataOffset(TableIndex.CustomAttribute));
+Need(attributeRowSize==6 && attributeTableOffset>=0 && checked(attributeTableOffset+attributeRowSize*md.GetTableRowCount(TableIndex.CustomAttribute))<=bytes.Length,"Bounded fixture attribute table layout.");
+foreach(var pair in new[]{("identical","Rs620Duplicate.A","Rs620Duplicate.B"),("conflicting","Rs620Annotated.Sum","Rs620Annotated.Square")})
+{
+    var members=witnesses.Where(w=>w.AttributeRow.HasValue && (w.Method==pair.Item2||w.Method==pair.Item3)).OrderBy(w=>w.AttributeRow).ToArray();
+    Need(members.Length==2,"Exact physical pair.");
+    var destination=members[0]; var donor=members[1];
+    int firstRow=destination.AttributeRow!.Value, lastRow=donor.AttributeRow!.Value;
+    int firstOffset=checked(attributeTableOffset+(firstRow-1)*attributeRowSize);
+    int lastOffset=checked(attributeTableOffset+(lastRow-1)*attributeRowSize);
+    // HasCustomAttribute MethodDef tag is zero; 5 tag bits in this fixture.
+    Need(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(firstOffset,2))==((destination.Token&0x00ffffff)<<5) &&
+        System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(lastOffset,2))==((donor.Token&0x00ffffff)<<5),"Physical coded parent indices.");
+    var duplicateBytes=(byte[])bytes.Clone();
+    var moved=bytes.AsSpan(lastOffset,attributeRowSize).ToArray();
+    bytes.AsSpan(firstOffset,2).CopyTo(moved.AsSpan(0,2));
+    Array.Copy(duplicateBytes,firstOffset+attributeRowSize,duplicateBytes,firstOffset+2*attributeRowSize,lastOffset-firstOffset-attributeRowSize);
+    moved.CopyTo(duplicateBytes,firstOffset+attributeRowSize);
+    using var duplicatePe=new PEReader(new MemoryStream(duplicateBytes,writable:false));
+    var duplicateMd=duplicatePe.GetMetadataReader();
+    Need(duplicateMd.GetTableRowCount(TableIndex.CustomAttribute)==md.GetTableRowCount(TableIndex.CustomAttribute),"Physical count unchanged.");
+    var pairRows=new[]{firstRow,firstRow+1};
+    var destinationHandle=MetadataTokens.MethodDefinitionHandle(destination.Token&0x00ffffff);
+    var donorHandle=MetadataTokens.MethodDefinitionHandle(donor.Token&0x00ffffff);
+    Need(pairRows.All(r=>duplicateMd.GetCustomAttribute(MetadataTokens.CustomAttributeHandle(r)).Parent==destinationHandle),"Two physical rows on one owner.");
+    Need(duplicateMd.GetMethodDefinition(destinationHandle).GetCustomAttributes().Select(h=>MetadataTokens.GetRowNumber(h)).Intersect(pairRows).Count()==2 &&
+        !duplicateMd.GetMethodDefinition(donorHandle).GetCustomAttributes().Any(h=>IsCommon(duplicateMd.GetCustomAttribute(h))),"Physical owner association.");
+    var independentIds=new List<string>();
+    foreach(int r in pairRows)
+    {
+        var physical=duplicateMd.GetCustomAttribute(MetadataTokens.CustomAttributeHandle(r));
+        var blob=duplicateMd.GetBlobReader(physical.Value);
+        Need(blob.ReadUInt16()==1,"Pair blob prolog.");
+        independentIds.Add(blob.ReadSerializedString() ?? throw new InvalidDataException("Null pair ID."));
+        Need(blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Pair blob arguments.");
+    }
+    Need(independentIds.SequenceEqual(new[]{destination.Id,donor.Id}) && (independentIds[0]==independentIds[1])==(pair.Item1=="identical"),"Independent identical/conflicting pair.");
+    foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+    {
+        var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+        var baseline=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Baseline refused.");
+        var result=DotNetAssemblyMetadataReader.ReadApiAccounting(duplicateBytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Duplicate accounting refused.");
+        var facts=result.Inventory.MethodAttributeFacts!;
+        Need(facts.Count==8 && result.Inventory.SourceSha256.Equals(Hash(duplicateBytes),StringComparison.OrdinalIgnoreCase) && !result.Inventory.IsComplete,"Duplicate inventory identity.");
+        Need(result.Inventory.Methods.SequenceEqual(baseline.Inventory.Methods),"Declaration parity.");
+        Need(!facts.Any(f=>f.OwnerToken==donor.Token) && facts.Count(f=>f.OwnerToken==destination.Token)==2,"No stale donor selection.");
+        foreach(int r in pairRows)
+        {
+            var physical=duplicateMd.GetCustomAttribute(MetadataTokens.CustomAttributeHandle(r));
+            var fact=facts.Single(f=>f.Row==r);
+            Need(fact.MetadataToken==MetadataTokens.GetToken(MetadataTokens.CustomAttributeHandle(r)) &&
+                fact.OwnerToken==destination.Token && fact.OwnerCanonicalKey==result.Inventory.Methods.Single(m=>m.MetadataToken==destination.Token).CanonicalKey &&
+                fact.ConstructorToken==MetadataTokens.GetToken(physical.Constructor) && fact.ConstructorSignatureHex=="2002010E0E" &&
+                fact.AttributeAssembly==selector.Assembly && fact.Disposition==DotNetApiRowDisposition.Unsupported &&
+                fact.Reason=="duplicate-method-attribute" && fact.FirstArgument is null && fact.SecondArgument is null,"Both physical rows refused: "+pair.Item1);
+        }
+        foreach(var fact in facts)
+        {
+            var ledger=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+            Need(ledger.MetadataToken==fact.MetadataToken && ledger.OwnerToken==fact.OwnerToken && ledger.Disposition==fact.Disposition && ledger.Reason==fact.Reason,"Duplicate ledger parity.");
+            if(pairRows.Contains(fact.Row))continue;
+            var prior=baseline.Inventory.MethodAttributeFacts!.Single(f=>f.OwnerToken==fact.OwnerToken);
+            int expectedRow=prior.Row>firstRow && prior.Row<lastRow?prior.Row+1:prior.Row;
+            Need(fact.Row==expectedRow && fact.OwnerCanonicalKey==prior.OwnerCanonicalKey && fact.ConstructorToken==prior.ConstructorToken &&
+                fact.Disposition==prior.Disposition && fact.Reason==prior.Reason && fact.FirstArgument==prior.FirstArgument && fact.SecondArgument==prior.SecondArgument,"Unrelated selected fact preserved.");
+        }
+        var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(duplicateBytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Duplicate replay refused.");
+        Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!),"Duplicate deterministic replay.");
+    }
+}
+Console.WriteLine("MATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS");
+
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
