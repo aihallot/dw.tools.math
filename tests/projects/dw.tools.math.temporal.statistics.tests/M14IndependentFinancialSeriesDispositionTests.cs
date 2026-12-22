@@ -56,7 +56,7 @@ public sealed class M14IndependentFinancialSeriesDispositionTests
         var rosters = doc.GetProperty("compiledRosters");
         CollectionAssert.AreEqual(new[] { 44, 10, 4 }, expectedAssemblies.Select(a => rosters.GetProperty(a).GetInt32()).ToArray());
         Assert.AreEqual(44, typeof(TemporalInstant).Assembly.GetExportedTypes().Length);
-        Assert.AreEqual(7, typeof(WindowedSeriesOperations64).Assembly.GetExportedTypes().Length);
+        Assert.AreEqual(8, typeof(WindowedSeriesOperations64).Assembly.GetExportedTypes().Length);
         string sourceCommit = Text(doc, "sourceResultCommit");
         foreach (var e in entries)
         {
@@ -133,7 +133,7 @@ public sealed class M14IndependentFinancialSeriesDispositionTests
     {
         var sample = typeof(WindowedSeriesSample64); var bucket = typeof(WindowedSeriesBucket64);
         var result = typeof(WindowedSeriesResult64); var ops = typeof(WindowedSeriesOperations64);
-        CollectionAssert.AreEquivalent(new[] { sample, bucket, result, ops, typeof(PointResampling64), typeof(ResampledSeriesPoint64), typeof(SeriesPointProvenance) }, ops.Assembly.GetExportedTypes());
+        CollectionAssert.AreEquivalent(new[] { sample, bucket, result, ops, typeof(PointResampling64), typeof(ResampledSeriesPoint64), typeof(SeriesPointProvenance), typeof(AlignedSeriesDistance64) }, ops.Assembly.GetExportedTypes());
         Shape(sample, [[typeof(TemporalInstant), typeof(double)]], [("Instant", typeof(TemporalInstant)), ("Value", typeof(double))],
             [Signature("ToString", false, typeof(string)), Signature("GetHashCode", false, typeof(int)),
              Signature("Equals", false, typeof(bool), typeof(object)), Signature("Equals", false, typeof(bool), sample),
