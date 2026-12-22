@@ -1,15 +1,29 @@
 using Dw.Tools.Math.Temporal;
+using Dw.Tools.Math.Numerics;
+using dw.quantities;
 
 namespace Dw.Tools.Math.Temporal.Statistics;
 
-/// <summary>Bounded exact point matching; no implicit interpolation or cadence.</summary>
+/// <summary>Bounded exact point matching and explicitly requested linear interpolation.</summary>
 public static class PointResampling64
 {
     private const int MaximumCount = 4096;
 
     public static IReadOnlyList<ResampledSeriesPoint64> Exact(
         IReadOnlyList<WindowedSeriesSample64> source, IReadOnlyList<TemporalInstant> targets,
-        int maxSource, int maxTargets)
+        int maxSource, int maxTargets) => Match(source, targets, maxSource, maxTargets, null);
+
+    public static IReadOnlyList<ResampledSeriesPoint64> Linear(
+        IReadOnlyList<WindowedSeriesSample64> source, IReadOnlyList<TemporalInstant> targets,
+        int maxSource, int maxTargets, SignedElapsedDuration maximumBracket)
+    {
+        if (maximumBracket.CompareTo(default) <= 0) throw new ArgumentOutOfRangeException(nameof(maximumBracket));
+        return Match(source, targets, maxSource, maxTargets, maximumBracket);
+    }
+
+    private static IReadOnlyList<ResampledSeriesPoint64> Match(
+        IReadOnlyList<WindowedSeriesSample64> source, IReadOnlyList<TemporalInstant> targets,
+        int maxSource, int maxTargets, SignedElapsedDuration? maximumBracket)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(targets);
@@ -48,6 +62,27 @@ public static class PointResampling64
             {
                 var s = samples[cursor];
                 result[i] = new(t, s.Value, SeriesPointProvenance.Observed, s.Instant, s.Instant);
+            }
+            else if (maximumBracket is { } limit && cursor > 0 && cursor < n)
+            {
+                var a = samples[cursor-1];
+                var b = samples[cursor];
+                var width = b.Instant.DifferenceFrom(a.Instant);
+                if (width.CompareTo(limit) > 0)
+                    result[i] = new(t, null, SeriesPointProvenance.Missing, null, null);
+                else
+                {
+                    var fraction = t.DifferenceFrom(a.Instant).Seconds / width.Seconds;
+                    var complement = ExactRational.One - fraction;
+                    const int bits = RationalBinary64Conversion.MaximumOperandBits;
+                    var left = ExactRationalBudget.Multiply(ExactBinaryNumber.FromDouble(a.Value), complement, bits);
+                    var right = ExactRationalBudget.Multiply(ExactBinaryNumber.FromDouble(b.Value), fraction, bits);
+                    var exact = ExactRationalBudget.Add(left, right, bits);
+                    var converted = RationalBinary64Conversion.TryConvert(exact);
+                    if (!converted.IsFiniteResult)
+                        throw new ArithmeticException("Interpolation exceeds the qualified binary64 conversion domain.");
+                    result[i] = new(t, converted.Value, SeriesPointProvenance.Interpolated, a.Instant, b.Instant);
+                }
             }
             else result[i] = new(t, null, SeriesPointProvenance.Missing, null, null);
         }
