@@ -85,6 +85,16 @@ Need(witnesses.Select(x=>x.Token).Distinct().Count()==8 &&
 Console.WriteLine("MATH-RS621-PHYSICAL-ORACLE|methods=8|attributes=5|unselected=3|overloadIdentity=true|duplicateOptInId=true|constructorScope=true|argumentParity=true|PASS");
 
 var selector=new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("dw.discovery","1.0.0.0","",null,true),"Dw.Discovery","DiscoveryCandidateAttribute");
+var vt=md.TypeDefinitions.Single(h=>md.GetString(md.GetTypeDefinition(h).Name)=="Rs1034Visibility");
+var visibilityWitnesses=new[]{("Read","20010808","math.rs1034.public",false),("Read","20010A0A","math.rs1034.overload",false),("Hidden","20010808","math.rs1034.protected",true)}.Select(entry=>{
+    var mh=md.GetTypeDefinition(vt).GetMethods().Single(h=>md.GetString(md.GetMethodDefinition(h).Name)==entry.Item1 && Convert.ToHexString(md.GetBlobBytes(md.GetMethodDefinition(h).Signature))==entry.Item2);
+    var m=md.GetMethodDefinition(mh);
+    Need((m.Attributes & MethodAttributes.MemberAccessMask)==(entry.Item4?MethodAttributes.Family:MethodAttributes.Public),"Physical visibility.");
+    var ah=m.GetCustomAttributes().Single(h=>IsCommon(md.GetCustomAttribute(h)));
+    var blob=md.GetBlobReader(md.GetCustomAttribute(ah).Value);
+    Need(blob.ReadUInt16()==1 && blob.ReadSerializedString()==entry.Item3 && blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Physical arguments.");
+    return (Token:MetadataTokens.GetToken(mh),Row:MetadataTokens.GetRowNumber(ah),Id:entry.Item3,Protected:entry.Item4);
+}).ToArray();
 string[]? firstKeys = null;
 foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
 {
@@ -106,7 +116,8 @@ foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibil
     var facts=typed.MethodAttributeFacts ?? throw new InvalidDataException("Missing typed facts.");
     Need(facts.Count==8 && typed.SourceSha256==inventory.SourceSha256 && typed.ModuleVersionId==inventory.ModuleVersionId && !typed.IsComplete,"Exact selected inventory.");
     Need(typed.Methods.SequenceEqual(inventory.Methods),"Legacy declaration parity.");
-    var changedRows=witnesses.Where(x=>x.AttributeRow.HasValue).Select(x=>x.AttributeRow!.Value).ToHashSet();
+    var changedRows=witnesses.Where(x=>x.AttributeRow.HasValue).Select(x=>x.AttributeRow!.Value).Concat(visibilityWitnesses.Select(x=>x.Row)).ToHashSet();
+    Need(changedRows.Count==8,"Exact independently identified selected rows.");
     Need(typed.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row)).SequenceEqual(inventory.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row))),"Unrelated ledger parity.");
     var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with { Visibility=visibility },selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Replay refused.");
     Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!),"Deterministic typed replay.");
@@ -153,7 +164,18 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     var wrong=new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("wrong.discovery","1.0.0.0","",null,true),"Dw.Discovery","DiscoveryCandidateAttribute");
     var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,wrong,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Wrong-scope accounting refused.");
     var facts=result.Inventory.MethodAttributeFacts ?? throw new InvalidDataException("Missing wrong-scope facts.");
-    Need(facts.Count==5,"Wrong-scope physical roster.");
+    Need(facts.Count==8,"Wrong-scope physical roster.");
+    foreach(var witness in visibilityWitnesses)
+    {
+        var fact=facts.Single(x=>x.Row==witness.Row);
+        var excluded=witness.Protected && visibility==DotNetApiVisibility.PublicOnly;
+        Need(fact.OwnerToken==witness.Token && fact.MetadataToken==MetadataTokens.GetToken(MetadataTokens.CustomAttributeHandle(witness.Row)) &&
+            fact.Disposition==(excluded?DotNetApiRowDisposition.Excluded:DotNetApiRowDisposition.Unsupported) &&
+            fact.Reason==(excluded?"attribute-owner-excluded":"method-attribute-scope-unsupported") &&
+            fact.FirstArgument is null && fact.SecondArgument is null,"Extended wrong-scope refusal.");
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+        Need(row.OwnerToken==fact.OwnerToken && row.MetadataToken==fact.MetadataToken && row.Disposition==fact.Disposition && row.Reason==fact.Reason,"Extended wrong-scope ledger parity.");
+    }
     foreach(var witness in witnesses.Where(x=>x.AttributeRow.HasValue))
     {
         var fact=facts.Single(x=>x.Row==witness.AttributeRow);
@@ -174,16 +196,7 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(refused,"Valid fixture pre-cancellation.");
 }
 Console.WriteLine("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS");
-var vt=md.TypeDefinitions.Single(h=>md.GetString(md.GetTypeDefinition(h).Name)=="Rs1034Visibility");
-var visibilityWitnesses=new[]{("Read","20010808","math.rs1034.public",false),("Read","20010A0A","math.rs1034.overload",false),("Hidden","20010808","math.rs1034.protected",true)}.Select(entry=>{
-    var mh=md.GetTypeDefinition(vt).GetMethods().Single(h=>md.GetString(md.GetMethodDefinition(h).Name)==entry.Item1 && Convert.ToHexString(md.GetBlobBytes(md.GetMethodDefinition(h).Signature))==entry.Item2);
-    var m=md.GetMethodDefinition(mh);
-    Need((m.Attributes & MethodAttributes.MemberAccessMask)==(entry.Item4?MethodAttributes.Family:MethodAttributes.Public),"Physical visibility.");
-    var ah=m.GetCustomAttributes().Single(h=>IsCommon(md.GetCustomAttribute(h)));
-    var blob=md.GetBlobReader(md.GetCustomAttribute(ah).Value);
-    Need(blob.ReadUInt16()==1 && blob.ReadSerializedString()==entry.Item3 && blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Physical arguments.");
-    return (Token:MetadataTokens.GetToken(mh),Row:MetadataTokens.GetRowNumber(ah),Id:entry.Item3,Protected:entry.Item4);
-}).ToArray();
+Console.WriteLine("MATH-RS1034-EXTENDED-NEGATIVE|unsupported=5|excluded=1|PASS");
 foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
 {
     var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with {Visibility=visibility},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Visibility accounting refused.");
@@ -200,6 +213,39 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(facts.Where(x=>visibilityWitnesses.Any(w=>!w.Protected&&w.Row==x.Row)).Select(x=>x.OwnerCanonicalKey).Distinct().Count()==2,"Distinct overload keys.");
 }
 Console.WriteLine("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS");
+// Isolated physical variants of the validated fixture; never change the baseline bytes.
+var target=witnesses.Single(x=>x.Id=="math.rs620.sum");
+var handle=MetadataTokens.CustomAttributeHandle(target.AttributeRow!.Value);
+var originalBlob=md.GetBlobBytes(md.GetCustomAttribute(handle).Value);
+var matches=new List<int>();
+for(int i=0;i<=bytes.Length-originalBlob.Length;i++)
+    if(bytes.AsSpan(i,originalBlob.Length).SequenceEqual(originalBlob)) matches.Add(i);
+Need(matches.Count==1,"Unique physical blob witness.");
+var offset=matches.Single();
+Need(originalBlob[0]==1 && originalBlob[1]==0 && originalBlob[2]==14 && originalBlob[^2]==0 && originalBlob[^1]==0,"Frozen literal blob shape.");
+foreach(var variant in new[]{("null",2,(byte)255),("invalid-utf8",3,(byte)255),("named",originalBlob.Length-2,(byte)1),("truncated-string",2,(byte)127)})
+{
+    var altered=(byte[])bytes.Clone();
+    altered[offset+variant.Item2]=variant.Item3;
+    using var changedPe=new PEReader(new MemoryStream(altered,writable:false));
+    var changedMd=changedPe.GetMetadataReader();
+    var changedBlob=changedMd.GetBlobBytes(changedMd.GetCustomAttribute(handle).Value);
+    Need(changedBlob.Length==originalBlob.Length && changedBlob[variant.Item2]==variant.Item3 && !changedBlob.SequenceEqual(originalBlob),"Physical mutation witness.");
+    foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+    {
+        var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+        var result=DotNetAssemblyMetadataReader.ReadApiAccounting(altered,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Malformed blob accounting refused.");
+        var facts=result.Inventory.MethodAttributeFacts!;
+        Need(facts.Count==8 && result.Inventory.SourceSha256.Equals(Hash(altered),StringComparison.OrdinalIgnoreCase),"Malformed inventory identity.");
+        var fact=facts.Single(x=>x.Row==target.AttributeRow);
+        Need(fact.OwnerToken==target.Token && fact.MetadataToken==target.AttributeToken && fact.Disposition==DotNetApiRowDisposition.Unsupported && fact.Reason=="method-attribute-blob-unsupported" && fact.FirstArgument is null && fact.SecondArgument is null,"Malformed blob refusal: "+variant.Item1);
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+        Need(row.Disposition==fact.Disposition && row.Reason==fact.Reason && row.OwnerToken==fact.OwnerToken,"Malformed ledger parity.");
+        var baseline=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Baseline refused.");
+        Need(facts.Where(x=>x.Row!=fact.Row).SequenceEqual(baseline.Inventory.MethodAttributeFacts!.Where(x=>x.Row!=fact.Row)),"Unrelated facts unchanged.");
+    }
+}
+Console.WriteLine("MATH-RS1035-MALFORMED|variants=4|policies=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
