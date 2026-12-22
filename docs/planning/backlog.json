@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.685",
+  "plan_version": "0.1.686",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21367,7 +21367,10 @@
         "docs/planning/decisions/m17-seasonal-decomposition-red-rs1018.md",
         "tests/projects/dw.tools.math.temporal.statistics.tests/M17SeasonalRedContractTests.cs",
         ".aura/workflow/reports/RS1017/attempt-002.json",
-        ".workflow/runs/RS1017/preparation-proof.json"
+        ".workflow/runs/RS1017/preparation-proof.json",
+        "docs/planning/decisions/m17-irregular-series-red-closure-rs1019.md",
+        ".aura/workflow/reports/RS1018/attempt-001.json",
+        ".workflow/runs/RS1018/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21392,14 +21395,41 @@
               "id": "M17-W02-C02-T1-R",
               "title": "RED",
               "description": "Inspect existing reusable functionality and establish a bounded independent failing/negative contract or missing qualification.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "src/projects/dw.tools.math.temporal.statistics/WindowedSeriesOperations64.cs",
+                "src/projects/dw.tools.math.temporal.statistics/WindowedSeriesSample64.cs",
+                "src/projects/dw.tools.math.temporal.statistics/WindowedSeriesBucket64.cs",
+                "src/projects/dw.tools.math.temporal.zones/ZonedCalendarWindowOperations.cs",
+                "src/projects/dw.tools.math.temporal/TemporalInstant.cs",
+                "src/projects/dw.tools.math.scientific/FiniteUniformSeries64.cs",
+                "docs/planning/decisions/m17-irregular-series-red-readiness-rs1015.md",
+                ".aura/workflow/reports/RS1014/attempt-001.json",
+                ".workflow/runs/RS1014/preparation-proof.json",
+                "docs/planning/decisions/m17-irregular-series-red-observation-rs1016.md",
+                "tests/projects/dw.tools.math.temporal.statistics.tests/M14IndependentIrregularSeriesTests.cs",
+                "tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs",
+                "tests/projects/dw.tools.math.temporal.zones.tests/M14IndependentCalendarWindowTests.cs",
+                ".aura/workflow/reports/RS1015/attempt-001.json",
+                ".workflow/runs/RS1015/preparation-proof.json",
+                "docs/planning/decisions/m17-irregular-series-resampling-distance-red-rs1017.md",
+                "tests/projects/dw.tools.math.temporal.statistics.tests/M17IrregularSeriesRedContractTests.cs",
+                ".aura/workflow/reports/RS1016/attempt-001.json",
+                ".workflow/runs/RS1016/preparation-proof.json",
+                "docs/planning/decisions/m17-seasonal-decomposition-red-rs1018.md",
+                "tests/projects/dw.tools.math.temporal.statistics.tests/M17SeasonalRedContractTests.cs",
+                ".aura/workflow/reports/RS1017/attempt-002.json",
+                ".workflow/runs/RS1017/preparation-proof.json",
+                "docs/planning/decisions/m17-irregular-series-red-closure-rs1019.md",
+                ".aura/workflow/reports/RS1018/attempt-001.json",
+                ".workflow/runs/RS1018/preparation-proof.json"
+              ]
             },
             {
               "id": "M17-W02-C02-T1-G",
               "title": "GREEN",
               "description": "Implement or qualify the minimum admitted slice with explicit numerical and compatibility boundaries.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -21412,8 +21442,8 @@
           ]
         }
       ],
-      "readiness": "RED active: bounded seasonal decomposition references frozen; RED closure review remains pending.",
-      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API."
+      "readiness": "GREEN ready: exact point resampling first; aligned distance and seasonal decomposition remain open.",
+      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API. RS1018 passed 627 tests first pass. RS1019 closes bounded RED and readies exact point resampling GREEN."
     },
     {
       "id": "M17-W02-C03",
