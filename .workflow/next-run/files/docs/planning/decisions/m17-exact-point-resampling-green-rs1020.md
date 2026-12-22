@@ -1,0 +1,3 @@
+# RS1020 — Exact point resampling GREEN
+
+Activate GREEN from RS1019 (627 tests). Separate exact-only API, immutable result points, observed/missing provenance, exact timestamps and 4096 count ceilings. No interpolation yet; enum reserves its explicit provenance. Preserve all historical signatures and source pins; extend only the live compiled roster from four to seven types, historical disposition remains unchanged. Six production tests cover R01/R04/R05/R06 and snapshot, budget and signed zero. No Discovery or package change. Linear interpolation, distance, seasonal decomposition and independent VERIFY remain open.

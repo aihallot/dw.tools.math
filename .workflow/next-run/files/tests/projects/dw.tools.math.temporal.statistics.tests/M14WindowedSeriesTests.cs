@@ -245,7 +245,7 @@ public sealed class M14WindowedSeriesTests
     {
         var assembly = typeof(WindowedSeriesOperations64).Assembly;
         CollectionAssert.AreEquivalent(new[] { typeof(WindowedSeriesSample64), typeof(WindowedSeriesBucket64),
-            typeof(WindowedSeriesResult64), typeof(WindowedSeriesOperations64) }, assembly.GetExportedTypes());
+            typeof(WindowedSeriesResult64), typeof(WindowedSeriesOperations64), typeof(PointResampling64), typeof(ResampledSeriesPoint64), typeof(SeriesPointProvenance) }, assembly.GetExportedTypes());
         Assert.AreEqual(0, typeof(WindowedSeriesBucket64).GetConstructors().Length);
         Assert.AreEqual(0, typeof(WindowedSeriesResult64).GetConstructors().Length);
         var methods = typeof(WindowedSeriesOperations64).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
@@ -279,11 +279,23 @@ public sealed class M14WindowedSeriesTests
         var production = Entries("src/projects/dw.tools.math.temporal.statistics/packages.lock.json");
         var consumer = Entries("tests/projects/dw.tools.math.temporal.statistics.tests/packages.lock.json");
         var retained = Entries("tests/projects/dw.tools.math.statistics.tests/packages.lock.json");
-        string[] projectNames = ["dw.quantities", "dw.tools.math.statistics", "dw.tools.math.temporal"];
+        // RS972 explicitly admits Numerics and its IR dependency transitively through Statistics.
+        // Retain the exact (not merely minimum) package and project closure.
+        string[] projectNames = ["dw.quantities", "dw.tools.math.ir", "dw.tools.math.numerics", "dw.tools.math.statistics", "dw.tools.math.temporal"];
         CollectionAssert.AreEquivalent(projectNames, production.Select(e => e.Key).ToArray());
         Assert.IsTrue(production.All(e => (string?)e.Value!["type"] == "Project"));
         foreach (var entry in production)
             Assert.IsTrue(JsonNode.DeepEquals(entry.Value, consumer[entry.Key]), entry.Key);
+        var statisticsEdges = production["dw.tools.math.statistics"]!["dependencies"]!.AsObject();
+        CollectionAssert.AreEquivalent(new[] { "dw.quantities", "dw.tools.math.numerics" }, statisticsEdges.Select(e => e.Key).ToArray());
+        Assert.AreEqual("[0.2.0-preview.1, )", (string?)statisticsEdges["dw.quantities"]);
+        Assert.AreEqual("[0.4.0-preview.4, )", (string?)statisticsEdges["dw.tools.math.numerics"]);
+        var numericsEdges = production["dw.tools.math.numerics"]!["dependencies"]!.AsObject();
+        CollectionAssert.AreEquivalent(new[] { "dw.tools.math.ir" }, numericsEdges.Select(e => e.Key).ToArray());
+        Assert.AreEqual("[0.3.0-preview.1, )", (string?)numericsEdges["dw.tools.math.ir"]);
+        var irEdges = production["dw.tools.math.ir"]!["dependencies"]!.AsObject();
+        CollectionAssert.AreEquivalent(new[] { "dw.quantities" }, irEdges.Select(e => e.Key).ToArray());
+        Assert.AreEqual("[0.2.0-preview.1, )", (string?)irEdges["dw.quantities"]);
         var bridge = consumer["dw.tools.math.temporal.statistics"]!;
         Assert.AreEqual("Project", (string?)bridge["type"]);
         var edges = bridge["dependencies"]!.AsObject();
