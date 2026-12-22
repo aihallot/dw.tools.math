@@ -146,6 +146,34 @@ foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibil
     if (firstKeys is null) firstKeys=keys.ToArray();
     else Need(firstKeys.SequenceEqual(keys,StringComparer.Ordinal),"Stable exact keys across visibility policies.");
 }
+// Independent negative controls on the same immutable fixture.
+foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+{
+    var policy=DotNetApiAccountingPolicy.Default with { Visibility=visibility };
+    var wrong=new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("wrong.discovery","1.0.0.0","",null,true),"Dw.Discovery","DiscoveryCandidateAttribute");
+    var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,wrong,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Wrong-scope accounting refused.");
+    var facts=result.Inventory.MethodAttributeFacts ?? throw new InvalidDataException("Missing wrong-scope facts.");
+    Need(facts.Count==5,"Wrong-scope physical roster.");
+    foreach(var witness in witnesses.Where(x=>x.AttributeRow.HasValue))
+    {
+        var fact=facts.Single(x=>x.Row==witness.AttributeRow);
+        Need(fact.OwnerToken==witness.Token && fact.MetadataToken==witness.AttributeToken &&
+            fact.Disposition==DotNetApiRowDisposition.Unsupported && fact.Reason=="method-attribute-scope-unsupported" &&
+            fact.FirstArgument is null && fact.SecondArgument is null,"Wrong-scope refusal.");
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+        Need(row.Disposition==fact.Disposition && row.Reason==fact.Reason,"Wrong-scope ledger parity.");
+    }
+    var absent=new DotNetApiMethodAttributeSelector(selector.Assembly,"Dw.Discovery","AbsentAttribute");
+    var empty=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,absent,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Absent selector refused.");
+    Need(empty.Inventory.MethodAttributeFacts is {Count:0},"Absent attribute distinct from unsupported.");
+    using var cancelled=new CancellationTokenSource();
+    cancelled.Cancel();
+    bool refused=false;
+    try { _=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,cancelled.Token); }
+    catch(OperationCanceledException) { refused=true; }
+    Need(refused,"Valid fixture pre-cancellation.");
+}
+Console.WriteLine("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
