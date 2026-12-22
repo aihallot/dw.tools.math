@@ -49,7 +49,8 @@ static string Run(string directory, string? workspace, string? cache, params str
     if (!string.IsNullOrWhiteSpace(errors)) Console.WriteLine(errors);
     return output;
 }
-Need(args is ["--observe"], "Expected --observe.");
+Need(args is ["--observe"] or ["--semantic"], "Expected --observe or --semantic.");
+var semantic=args is ["--semantic"];
 var repo = Path.GetFullPath(".");
 var sdk = Run(repo,null,null,"--version").Trim();
 Need(Version.TryParse(sdk,out var parsedSdk) && parsedSdk.Major==11 && parsedSdk.Minor==0 && parsedSdk.Build>=100 && parsedSdk.Build<200, "SDK 11.0.1xx latest patch required.");
@@ -143,10 +144,19 @@ new XDocument(new XElement("configuration",
 var project = Path.Combine(consumer,"consumer.csproj");
 File.WriteAllText(project,"""
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable>
-<AssemblyName>consumer</AssemblyName><AssemblyVersion>1.0.0.0</AssemblyVersion></PropertyGroup>
+<AssemblyName>recipient</AssemblyName><AssemblyVersion>1.0.0.0</AssemblyVersion></PropertyGroup>
 <ItemGroup><PackageReference Include="dw.tools.nuget" /></ItemGroup></Project>
 """);
-File.Copy("docs/discovery/qualification/fixtures/M13Xr009CandidateSmokeConsumer.cs",Path.Combine(consumer,"Program.cs"));
+string? fixture=null;
+if(semantic)
+{
+    var before=Directory.EnumerateDirectories(artifacts,"m13-rs620-discovery-*").ToHashSet(StringComparer.OrdinalIgnoreCase);
+    Run(repo,null,null,"run","--file","docs/discovery/qualification/ProbeM13CommonDiscoveryPackage.cs","--","--observe");
+    var fresh=Directory.EnumerateDirectories(artifacts,"m13-rs620-discovery-*").Where(x=>!before.Contains(x)).Single();
+    fixture=Path.Combine(fresh,"out","bin","consumer","Release","net11.0","consumer.dll");
+    Need(File.Exists(fixture),"Fresh RS620 fixture.");
+}
+File.Copy(semantic?"docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs":"docs/discovery/qualification/fixtures/M13Xr009CandidateSmokeConsumer.cs",Path.Combine(consumer,"Program.cs"));
 string[] Restore(string cache) => ["restore",project,"--configfile",config,"--packages",cache,"--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-p:NuGetAuditLevel=low","-warnaserror"];
 Run(consumer,workspace,firstCache,Restore(firstCache));
 var lockPath = Path.Combine(consumer,"packages.lock.json");
@@ -165,12 +175,13 @@ Need(Hash(Path.Combine(restored,name)) == archiveSha && Hash(Path.Combine(restor
     "Fresh locked package bytes.");
 Run(consumer,workspace,lockedCache,"build",project,"-c","Release","--no-restore","-warnaserror");
 var output = Path.Combine(workspace,"out","bin","consumer","Release","net11.0");
-var consumerDll = Path.Combine(output,"consumer.dll");
+var consumerDll = Path.Combine(output,"recipient.dll");
 Need(File.Exists(consumerDll) && Hash(Path.Combine(output,id+".dll")) == dllSha,"Built consumer package copy.");
-var deps = JsonNode.Parse(File.ReadAllText(Path.Combine(output,"consumer.deps.json")))!["libraries"]!.AsObject();
-Need(deps["consumer/1.0.0"] is not null && deps.Where(x=>x.Key!="consumer/1.0.0").All(x=>(string?)x.Value?["type"]=="package") &&
+var deps = JsonNode.Parse(File.ReadAllText(Path.Combine(output,"recipient.deps.json")))!["libraries"]!.AsObject();
+Need(deps["recipient/1.0.0"] is not null && deps.Where(x=>x.Key!="recipient/1.0.0").All(x=>(string?)x.Value?["type"]=="package") &&
     (string?)deps[id+"/"+version]?["type"] == "package", "Actual consumer dependency closure.");
-var result=Run(consumer,workspace,lockedCache,consumerDll);
-Need(result.Contains("MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact typed smoke marker.");
+Need(lockHash=="b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd" && closure.Count==6,"RS1031 recipient lock identity.");
+var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture]);
+Need(result.Contains(semantic?"MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS":"MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact consumer marker.");
 Need(Hash(original)==archiveSha&&Hash(copy)==archiveSha&&Hash(producerLock)==producerLockSha&&Hash(lockPath)==lockHash,"Original archive or lock drift.");
 Console.WriteLine("MATH-RS1031-CUSTODY|id="+id+"|version="+version+"|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|producerLockSha256="+producerLockSha+"|recipientLockSha256="+lockHash+"|sdk="+sdk+"|packages="+closure.Count+"|audit=true|freshLockedCache=true|semanticQualification=false|publication=false|PASS");
