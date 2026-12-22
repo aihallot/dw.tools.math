@@ -2,24 +2,24 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Workflow.RequirePriorSuccess("RS1016",1,"docs: observe retained irregular series RED","0.1.83",0,0,0,true,false,null);
-p.Require.JsonValueEquals(".workflow/runs/RS1016/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1016/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.683"),JsonValue.Create("0.1.684"));
-foreach(var path in new[]{"docs/planning/decisions/m17-irregular-series-resampling-distance-red-rs1017.md","tests/projects/dw.tools.math.temporal.statistics.tests/M17IrregularSeriesRedContractTests.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Workflow.RequirePriorSuccess("RS1017",2,"test: freeze bounded irregular resampling and distance RED references","0.1.83",1,0,1,false,true,1);
+p.Require.JsonValueEquals(".workflow/runs/RS1017/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1017/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.684"),JsonValue.Create("0.1.685"));
+foreach(var path in new[]{"docs/planning/decisions/m17-seasonal-decomposition-red-rs1018.md","tests/projects/dw.tools.math.temporal.statistics.tests/M17SeasonalRedContractTests.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var wp=root["work_packages"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02")!;
  var prior=root["work_packages"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W01")!;
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C02")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
- bool target=(string?)root["plan_version"]=="0.1.684";
+ bool target=(string?)root["plan_version"]=="0.1.685";
  if((string?)prior["status"]!="done"||(string?)wp["status"]!="in_progress"||new[]{chunk,task,red}.Any(x=>(string?)x["status"]!="in_progress"))throw new InvalidOperationException("Irregular series RED baseline mismatch.");
  if(!target){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m17-irregular-series-resampling-distance-red-rs1017.md","tests/projects/dw.tools.math.temporal.statistics.tests/M17IrregularSeriesRedContractTests.cs",".aura/workflow/reports/RS1016/attempt-001.json",".workflow/runs/RS1016/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="RED active: exact point resampling and aligned distance references frozen; seasonal contract remains open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API.";
- root["plan_version"]="0.1.684";
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m17-seasonal-decomposition-red-rs1018.md","tests/projects/dw.tools.math.temporal.statistics.tests/M17SeasonalRedContractTests.cs",".aura/workflow/reports/RS1017/attempt-002.json",".workflow/runs/RS1017/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="RED active: bounded seasonal decomposition references frozen; RED closure review remains pending.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API.";
+ root["plan_version"]="0.1.685";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
