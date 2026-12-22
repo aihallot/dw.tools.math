@@ -85,6 +85,16 @@ Need(witnesses.Select(x=>x.Token).Distinct().Count()==8 &&
 Console.WriteLine("MATH-RS621-PHYSICAL-ORACLE|methods=8|attributes=5|unselected=3|overloadIdentity=true|duplicateOptInId=true|constructorScope=true|argumentParity=true|PASS");
 
 var selector=new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("dw.discovery","1.0.0.0","",null,true),"Dw.Discovery","DiscoveryCandidateAttribute");
+var vt=md.TypeDefinitions.Single(h=>md.GetString(md.GetTypeDefinition(h).Name)=="Rs1034Visibility");
+var visibilityWitnesses=new[]{("Read","20010808","math.rs1034.public",false),("Read","20010A0A","math.rs1034.overload",false),("Hidden","20010808","math.rs1034.protected",true)}.Select(entry=>{
+    var mh=md.GetTypeDefinition(vt).GetMethods().Single(h=>md.GetString(md.GetMethodDefinition(h).Name)==entry.Item1 && Convert.ToHexString(md.GetBlobBytes(md.GetMethodDefinition(h).Signature))==entry.Item2);
+    var m=md.GetMethodDefinition(mh);
+    Need((m.Attributes & MethodAttributes.MemberAccessMask)==(entry.Item4?MethodAttributes.Family:MethodAttributes.Public),"Physical visibility.");
+    var ah=m.GetCustomAttributes().Single(h=>IsCommon(md.GetCustomAttribute(h)));
+    var blob=md.GetBlobReader(md.GetCustomAttribute(ah).Value);
+    Need(blob.ReadUInt16()==1 && blob.ReadSerializedString()==entry.Item3 && blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Physical arguments.");
+    return (Token:MetadataTokens.GetToken(mh),Row:MetadataTokens.GetRowNumber(ah),Id:entry.Item3,Protected:entry.Item4);
+}).ToArray();
 string[]? firstKeys = null;
 foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
 {
@@ -106,7 +116,8 @@ foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibil
     var facts=typed.MethodAttributeFacts ?? throw new InvalidDataException("Missing typed facts.");
     Need(facts.Count==8 && typed.SourceSha256==inventory.SourceSha256 && typed.ModuleVersionId==inventory.ModuleVersionId && !typed.IsComplete,"Exact selected inventory.");
     Need(typed.Methods.SequenceEqual(inventory.Methods),"Legacy declaration parity.");
-    var changedRows=witnesses.Where(x=>x.AttributeRow.HasValue).Select(x=>x.AttributeRow!.Value).ToHashSet();
+    var changedRows=witnesses.Where(x=>x.AttributeRow.HasValue).Select(x=>x.AttributeRow!.Value).Concat(visibilityWitnesses.Select(x=>x.Row)).ToHashSet();
+    Need(changedRows.Count==8,"Exact independently identified selected rows.");
     Need(typed.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row)).SequenceEqual(inventory.Rows.Where(x=>x.Table!="CustomAttribute"||!changedRows.Contains(x.Row))),"Unrelated ledger parity.");
     var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with { Visibility=visibility },selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Replay refused.");
     Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!),"Deterministic typed replay.");
@@ -174,16 +185,6 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(refused,"Valid fixture pre-cancellation.");
 }
 Console.WriteLine("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS");
-var vt=md.TypeDefinitions.Single(h=>md.GetString(md.GetTypeDefinition(h).Name)=="Rs1034Visibility");
-var visibilityWitnesses=new[]{("Read","20010808","math.rs1034.public",false),("Read","20010A0A","math.rs1034.overload",false),("Hidden","20010808","math.rs1034.protected",true)}.Select(entry=>{
-    var mh=md.GetTypeDefinition(vt).GetMethods().Single(h=>md.GetString(md.GetMethodDefinition(h).Name)==entry.Item1 && Convert.ToHexString(md.GetBlobBytes(md.GetMethodDefinition(h).Signature))==entry.Item2);
-    var m=md.GetMethodDefinition(mh);
-    Need((m.Attributes & MethodAttributes.MemberAccessMask)==(entry.Item4?MethodAttributes.Family:MethodAttributes.Public),"Physical visibility.");
-    var ah=m.GetCustomAttributes().Single(h=>IsCommon(md.GetCustomAttribute(h)));
-    var blob=md.GetBlobReader(md.GetCustomAttribute(ah).Value);
-    Need(blob.ReadUInt16()==1 && blob.ReadSerializedString()==entry.Item3 && blob.ReadSerializedString()=="arithmetic" && blob.ReadUInt16()==0 && blob.RemainingBytes==0,"Physical arguments.");
-    return (Token:MetadataTokens.GetToken(mh),Row:MetadataTokens.GetRowNumber(ah),Id:entry.Item3,Protected:entry.Item4);
-}).ToArray();
 foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
 {
     var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with {Visibility=visibility},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Visibility accounting refused.");
