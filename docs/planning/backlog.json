@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.695",
+  "plan_version": "0.1.696",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21788,7 +21788,11 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m17-statistics-signals-gate-readiness-rs1029.md",
+        ".aura/workflow/reports/RS1028/attempt-001.json",
+        ".workflow/runs/RS1028/preparation-proof.json"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -21824,7 +21828,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "Not ready: C02 done; M14-W02-C04 and M13-W02-C05 remain unfulfilled. Retained M13 semantic registry HOLD requires qualified intake and source-delta review.",
+      "refinement": " RS1029 records dependency readiness without admission or HOLD release."
     },
     {
       "id": "M18-W01-C01",
