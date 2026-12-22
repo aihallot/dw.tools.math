@@ -164,7 +164,18 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     var wrong=new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("wrong.discovery","1.0.0.0","",null,true),"Dw.Discovery","DiscoveryCandidateAttribute");
     var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,wrong,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Wrong-scope accounting refused.");
     var facts=result.Inventory.MethodAttributeFacts ?? throw new InvalidDataException("Missing wrong-scope facts.");
-    Need(facts.Count==5,"Wrong-scope physical roster.");
+    Need(facts.Count==8,"Wrong-scope physical roster.");
+    foreach(var witness in visibilityWitnesses)
+    {
+        var fact=facts.Single(x=>x.Row==witness.Row);
+        var excluded=witness.Protected && visibility==DotNetApiVisibility.PublicOnly;
+        Need(fact.OwnerToken==witness.Token && fact.MetadataToken==MetadataTokens.GetToken(MetadataTokens.CustomAttributeHandle(witness.Row)) &&
+            fact.Disposition==(excluded?DotNetApiRowDisposition.Excluded:DotNetApiRowDisposition.Unsupported) &&
+            fact.Reason==(excluded?"attribute-owner-excluded":"method-attribute-scope-unsupported") &&
+            fact.FirstArgument is null && fact.SecondArgument is null,"Extended wrong-scope refusal.");
+        var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+        Need(row.OwnerToken==fact.OwnerToken && row.MetadataToken==fact.MetadataToken && row.Disposition==fact.Disposition && row.Reason==fact.Reason,"Extended wrong-scope ledger parity.");
+    }
     foreach(var witness in witnesses.Where(x=>x.AttributeRow.HasValue))
     {
         var fact=facts.Single(x=>x.Row==witness.AttributeRow);
@@ -185,6 +196,7 @@ foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibili
     Need(refused,"Valid fixture pre-cancellation.");
 }
 Console.WriteLine("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS");
+Console.WriteLine("MATH-RS1034-EXTENDED-NEGATIVE|unsupported=5|excluded=1|PASS");
 foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
 {
     var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with {Visibility=visibility},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Visibility accounting refused.");
