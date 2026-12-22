@@ -2,24 +2,24 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1020/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1020/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1020/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1020/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.687"),JsonValue.Create("0.1.688"));
-foreach(var path in new string[]{"src/projects/dw.tools.math.temporal.statistics/PointResampling64.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M17LinearPointResamplingGreenTests.cs","docs/planning/decisions/m17-linear-point-resampling-green-rs1021.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1021/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1021/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1021/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1021/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.688"),JsonValue.Create("0.1.689"));
+foreach(var path in new string[]{"src/projects/dw.tools.math.temporal.statistics/AlignedSeriesDistance64.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M17AlignedSeriesDistanceGreenTests.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M14IndependentFinancialSeriesDispositionTests.cs","docs/planning/decisions/m17-aligned-distance-green-rs1022.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C02")!;
  var task=chunk["tasks"]!.AsArray()[0]!;
  var red=task["subtasks"]!.AsArray()[0]!;
  var green=task["subtasks"]!.AsArray()[1]!;
- bool target=(string?)root["plan_version"]=="0.1.688";
+ bool target=(string?)root["plan_version"]=="0.1.689";
  if((string?)red["status"]!="done"||(string?)green["status"]!="in_progress")throw new InvalidOperationException("Exact resampling GREEN baseline mismatch.");
  if(!target){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.temporal.statistics/PointResampling64.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M17LinearPointResamplingGreenTests.cs","docs/planning/decisions/m17-linear-point-resampling-green-rs1021.md",".aura/workflow/reports/RS1020/attempt-001.json",".workflow/runs/RS1020/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="GREEN active: explicit linear interpolation staged; distance and seasonal decomposition remain open.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1020 passed 633 tests first pass; RS1021 stages explicit linear interpolation, pending local qualification.";
- root["plan_version"]="0.1.688";
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new string[]{"src/projects/dw.tools.math.temporal.statistics/AlignedSeriesDistance64.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M17AlignedSeriesDistanceGreenTests.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M14WindowedSeriesTests.cs","tests/projects/dw.tools.math.temporal.statistics.tests/M14IndependentFinancialSeriesDispositionTests.cs","docs/planning/decisions/m17-aligned-distance-green-rs1022.md",".aura/workflow/reports/RS1021/attempt-001.json",".workflow/runs/RS1021/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="GREEN active: aligned distance staged; seasonal decomposition remains open.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1021 passed 639 tests first pass; RS1022 stages aligned distances, pending local qualification.";
+ root["plan_version"]="0.1.689";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");

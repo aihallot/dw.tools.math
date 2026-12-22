@@ -245,7 +245,7 @@ public sealed class M14WindowedSeriesTests
     {
         var assembly = typeof(WindowedSeriesOperations64).Assembly;
         CollectionAssert.AreEquivalent(new[] { typeof(WindowedSeriesSample64), typeof(WindowedSeriesBucket64),
-            typeof(WindowedSeriesResult64), typeof(WindowedSeriesOperations64), typeof(PointResampling64), typeof(ResampledSeriesPoint64), typeof(SeriesPointProvenance) }, assembly.GetExportedTypes());
+            typeof(WindowedSeriesResult64), typeof(WindowedSeriesOperations64), typeof(PointResampling64), typeof(ResampledSeriesPoint64), typeof(SeriesPointProvenance), typeof(AlignedSeriesDistance64) }, assembly.GetExportedTypes());
         Assert.AreEqual(0, typeof(WindowedSeriesBucket64).GetConstructors().Length);
         Assert.AreEqual(0, typeof(WindowedSeriesResult64).GetConstructors().Length);
         var methods = typeof(WindowedSeriesOperations64).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
