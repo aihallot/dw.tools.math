@@ -52,7 +52,7 @@ static string Run(string directory, string? workspace, string? cache, params str
 }
 Need(args is ["--observe"], "Expected --observe.");
 var repo = Path.GetFullPath(".");
-Need(Run(repo,null,null,"--version").Trim() == "11.0.100", "SDK pin.");
+Need(Version.TryParse(Run(repo,null,null,"--version").Trim(),out var sdk) && sdk.Major==11 && sdk.Minor==0 && sdk.Build>=100 && sdk.Build<200, "SDK feature band.");
 var authority = JsonNode.Parse(File.ReadAllText("docs/discovery/qualification/m13-common-attribute-authority-rs619.json"))!["releaseRecord"]!;
 Need((string?)authority["package"] == id && (string?)authority["version"] == version &&
     (string?)authority["archiveSha256"] == archiveSha && (string?)authority["dllSha256"] == dllSha, "RS619 package authority.");
