@@ -246,6 +246,42 @@ foreach(var variant in new[]{("null",2,(byte)255),("invalid-utf8",3,(byte)255),(
     }
 }
 Console.WriteLine("MATH-RS1035-MALFORMED|variants=4|policies=2|PASS");
+// Isolated constructor-signature variant. The signature heap may be shared;
+// verify every selected row against its independently observed constructor.
+var ctorHandle=MetadataTokens.MemberReferenceHandle(target.ConstructorToken!.Value & 0x00ffffff);
+var signatureHandle=md.GetMemberReference(ctorHandle).Signature;
+var signatureBytes=md.GetBlobBytes(signatureHandle);
+Need(signatureBytes.SequenceEqual(new byte[]{0x20,2,1,0x0e,0x0e}),"Original constructor signature.");
+var signatureOffsets=new List<int>();
+for(int i=0;i<=bytes.Length-signatureBytes.Length-1;i++)
+    if(bytes[i]==signatureBytes.Length && bytes.AsSpan(i+1,signatureBytes.Length).SequenceEqual(signatureBytes)) signatureOffsets.Add(i+1);
+Need(signatureOffsets.Count==1,"Unique length-prefixed constructor signature.");
+var wrongConstructor=(byte[])bytes.Clone();
+wrongConstructor[signatureOffsets.Single()+4]=0x08;
+using(var ctorPe=new PEReader(new MemoryStream(wrongConstructor,writable:false)))
+{
+    var ctorMd=ctorPe.GetMetadataReader();
+    Need(ctorMd.GetBlobBytes(ctorMd.GetMemberReference(ctorHandle).Signature).SequenceEqual(new byte[]{0x20,2,1,0x0e,0x08}),"Physical wrong constructor signature.");
+    foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+    {
+        var result=DotNetAssemblyMetadataReader.ReadApiAccounting(wrongConstructor,DotNetApiAccountingPolicy.Default with {Visibility=visibility},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Constructor accounting refused.");
+        var facts=result.Inventory.MethodAttributeFacts!;
+        Need(facts.Count==8 && result.Inventory.SourceSha256.Equals(Hash(wrongConstructor),StringComparison.OrdinalIgnoreCase),"Constructor variant identity.");
+        var physicalRows=witnesses.Where(w=>w.AttributeRow.HasValue).Select(w=>(Row:w.AttributeRow!.Value,Token:w.Token,Protected:false)).Concat(visibilityWitnesses.Select(w=>(w.Row,w.Token,w.Protected))).ToArray();
+        foreach(var witness in physicalRows)
+        {
+            var physical=ctorMd.GetCustomAttribute(MetadataTokens.CustomAttributeHandle(witness.Row));
+            var physicalSignature=ctorMd.GetBlobBytes(ctorMd.GetMemberReference((MemberReferenceHandle)physical.Constructor).Signature);
+            Need(physicalSignature.SequenceEqual(new byte[]{0x20,2,1,0x0e,0x08}),"Wrong signature for selected row.");
+            var fact=facts.Single(x=>x.Row==witness.Row);
+            var excluded=witness.Protected && visibility==DotNetApiVisibility.PublicOnly;
+            Need(fact.OwnerToken==witness.Token && fact.ConstructorToken==MetadataTokens.GetToken(physical.Constructor) && fact.ConstructorSignatureHex=="2002010E08" && fact.Disposition==(excluded?DotNetApiRowDisposition.Excluded:DotNetApiRowDisposition.Unsupported) && fact.Reason==(excluded?"attribute-owner-excluded":"method-attribute-constructor-unsupported") && fact.FirstArgument is null && fact.SecondArgument is null,"Wrong constructor refusal.");
+            var row=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==fact.Row);
+            Need(row.Disposition==fact.Disposition && row.Reason==fact.Reason && row.OwnerToken==fact.OwnerToken,"Constructor ledger parity.");
+        }
+    }
+}
+Console.WriteLine("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
