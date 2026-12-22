@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.687",
+  "plan_version": "0.1.688",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21378,7 +21378,11 @@
         "tests/projects/dw.tools.math.temporal.statistics.tests/M14IndependentFinancialSeriesDispositionTests.cs",
         "docs/planning/decisions/m17-exact-point-resampling-green-rs1020.md",
         ".aura/workflow/reports/RS1019/attempt-001.json",
-        ".workflow/runs/RS1019/preparation-proof.json"
+        ".workflow/runs/RS1019/preparation-proof.json",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/M17LinearPointResamplingGreenTests.cs",
+        "docs/planning/decisions/m17-linear-point-resampling-green-rs1021.md",
+        ".aura/workflow/reports/RS1020/attempt-001.json",
+        ".workflow/runs/RS1020/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21450,8 +21454,8 @@
           ]
         }
       ],
-      "readiness": "GREEN active: exact point resampling staged; linear interpolation, distance and seasonal decomposition remain open.",
-      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API. RS1018 passed 627 tests first pass. RS1019 closes bounded RED and readies exact point resampling GREEN. RS1019 passed 627 tests first pass; RS1020 stages exact point resampling, pending local qualification."
+      "readiness": "GREEN active: explicit linear interpolation staged; distance and seasonal decomposition remain open.",
+      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API. RS1018 passed 627 tests first pass. RS1019 closes bounded RED and readies exact point resampling GREEN. RS1019 passed 627 tests first pass; RS1020 stages exact point resampling, pending local qualification. RS1020 passed 633 tests first pass; RS1021 stages explicit linear interpolation, pending local qualification."
     },
     {
       "id": "M17-W02-C03",
