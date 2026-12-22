@@ -2,20 +2,20 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1036/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1036/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1036/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1036/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.703"),JsonValue.Create("0.1.704"));
-foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-duplicate-rows-rs1037.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1037/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1037/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1037/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1037/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.704"),JsonValue.Create("0.1.705"));
+foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-owner-limits-rs1038.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C03")!;
  if((string?)chunk["status"]!="blocked")throw new InvalidOperationException("M13 C03 must remain blocked.");
- if((string?)root["plan_version"]!="0.1.704"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-duplicate-rows-rs1037.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs",".aura/workflow/reports/RS1036/attempt-001.json",".workflow/runs/RS1036/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="Blocked: isolated duplicate and conflicting physical rows; unsupported owners, limits and source-delta review required.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1037 adds isolated duplicate and conflicting physical row controls without admission or HOLD release.";
- root["plan_version"]="0.1.704";
+ if((string?)root["plan_version"]!="0.1.705"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-owner-limits-rs1038.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs",".aura/workflow/reports/RS1037/attempt-001.json",".workflow/runs/RS1037/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="Blocked: isolated unsupported owner and resource limit controls; source-delta review required.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1038 adds isolated unsupported owner and typed resource limit controls without admission or HOLD release.";
+ root["plan_version"]="0.1.705";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
