@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.684",
+  "plan_version": "0.1.685",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21363,7 +21363,11 @@
         "docs/planning/decisions/m17-irregular-series-resampling-distance-red-rs1017.md",
         "tests/projects/dw.tools.math.temporal.statistics.tests/M17IrregularSeriesRedContractTests.cs",
         ".aura/workflow/reports/RS1016/attempt-001.json",
-        ".workflow/runs/RS1016/preparation-proof.json"
+        ".workflow/runs/RS1016/preparation-proof.json",
+        "docs/planning/decisions/m17-seasonal-decomposition-red-rs1018.md",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/M17SeasonalRedContractTests.cs",
+        ".aura/workflow/reports/RS1017/attempt-002.json",
+        ".workflow/runs/RS1017/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21408,8 +21412,8 @@
           ]
         }
       ],
-      "readiness": "RED active: exact point resampling and aligned distance references frozen; seasonal contract remains open.",
-      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API."
+      "readiness": "RED active: bounded seasonal decomposition references frozen; RED closure review remains pending.",
+      "refinement": "RS1014 closed C01 with 600 tests. RS1015 admits C02 RED only; reuse temporal statistics and versioned windows. RS1015 passed 600 focused tests; RS1016 activates RED and reuses independent calendar and irregular window references without production changes. RS1016 passed 613 focused tests; RS1017 freezes bounded prospective resampling and distance references, without a production API. RS1017 passed 621 focused tests after one correction; RS1018 freezes bounded seasonal decomposition references without a production API."
     },
     {
       "id": "M17-W02-C03",
