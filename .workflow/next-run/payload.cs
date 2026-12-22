@@ -2,20 +2,20 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1028/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1028/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1028/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1028/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.695"),JsonValue.Create("0.1.696"));
-foreach(var path in new string[]{"docs/planning/decisions/m17-statistics-signals-gate-readiness-rs1029.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1029/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1029/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(1));
+p.Require.JsonValueEquals(".workflow/runs/RS1029/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1029/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.696"),JsonValue.Create("0.1.697"));
+foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-recipient-intake-rs1030.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
- var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M17-W02-C03")!;
- if((string?)chunk["status"]!="planned")throw new InvalidOperationException("C03 must remain planned.");
- if((string?)root["plan_version"]!="0.1.696"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m17-statistics-signals-gate-readiness-rs1029.md",".aura/workflow/reports/RS1028/attempt-001.json",".workflow/runs/RS1028/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="Not ready: C02 done; M14-W02-C04 and M13-W02-C05 remain unfulfilled. Retained M13 semantic registry HOLD requires qualified intake and source-delta review.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1029 records dependency readiness without admission or HOLD release.";
- root["plan_version"]="0.1.696";
+ var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C03")!;
+ if((string?)chunk["status"]!="blocked")throw new InvalidOperationException("M13 C03 must remain blocked.");
+ if((string?)root["plan_version"]!="0.1.697"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-recipient-intake-rs1030.md",".aura/workflow/reports/RS1029/attempt-001.json",".workflow/runs/RS1029/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="Blocked: producer RS847 retained candidate qualified; independent Math recipient qualification and source-delta review remain required.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1030 reconciles producer candidate evidence without admission or HOLD release.";
+ root["plan_version"]="0.1.697";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
