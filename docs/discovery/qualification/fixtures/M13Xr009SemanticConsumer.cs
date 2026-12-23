@@ -10,7 +10,7 @@ static void Need(bool condition, string message)
     if (!condition) throw new InvalidDataException("MATH-RS621: " + message);
 }
 static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
-Need(args.Length == 1, "Expected fresh fixture binary.");
+Need(args.Length == 3, "Expected fresh RS620 fixture, isolated side-effect target and absent sentinel path.");
 const string providerHash = "7223117f1582a81f87b8cfbca5c1974d125b996ecbaed1a7a5d8b853f8684db5";
 Need(Hash(File.ReadAllBytes(typeof(DotNetAssemblyMetadataReader).Assembly.Location)) == providerHash, "Exact loaded shared reader.");
 var bytes = File.ReadAllBytes(args[0]);
@@ -473,3 +473,91 @@ Console.WriteLine("MATH-RS1038-LIMITS|refusals=6|boundary=1|policies=2|PASS");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
+
+// MA20: a separately compiled external attribute has an observable constructor.
+// Only the independent positive-control child is permitted to instantiate it.
+{
+    var sentinel = args[2];
+    Need(Path.IsPathFullyQualified(sentinel) && !File.Exists(sentinel), "Negative sentinel must be absent.");
+    var observedBytes = File.ReadAllBytes(args[1]);
+    var observedHash = Hash(observedBytes);
+    using var observedPe = new PEReader(new MemoryStream(observedBytes, writable:false));
+    var observedMd = observedPe.GetMetadataReader();
+    Need(observedMd.IsAssembly && observedMd.GetString(observedMd.GetAssemblyDefinition().Name) == "rs1040.target",
+        "Exact synthetic target identity.");
+    var targetType = observedMd.TypeDefinitions.Single(h=>observedMd.GetString(observedMd.GetTypeDefinition(h).Name)=="ObservableTarget");
+    var targetMethod = observedMd.GetTypeDefinition(targetType).GetMethods().Single(h=>observedMd.GetString(observedMd.GetMethodDefinition(h).Name)=="Read");
+    var definition = observedMd.GetMethodDefinition(targetMethod);
+    Need((definition.Attributes & MethodAttributes.MemberAccessMask)==MethodAttributes.Public &&
+        definition.Attributes.HasFlag(MethodAttributes.Static) &&
+        Convert.ToHexString(observedMd.GetBlobBytes(definition.Signature))=="00010808","Exact public method signature.");
+    var attributeHandle = definition.GetCustomAttributes().Single(h=>{
+        var row=observedMd.GetCustomAttribute(h);
+        if(row.Constructor.Kind!=HandleKind.MemberReference) return false;
+        var ctor=observedMd.GetMemberReference((MemberReferenceHandle)row.Constructor);
+        if(ctor.Parent.Kind!=HandleKind.TypeReference) return false;
+        var type=observedMd.GetTypeReference((TypeReferenceHandle)ctor.Parent);
+        return observedMd.GetString(type.Namespace)=="Rs1040" && observedMd.GetString(type.Name)=="ObservableAttribute";
+    });
+    var attribute = observedMd.GetCustomAttribute(attributeHandle);
+    Need(attribute.Parent==targetMethod && attribute.Constructor.Kind==HandleKind.MemberReference,"External attribute row.");
+    var member = observedMd.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
+    Need(member.Parent.Kind==HandleKind.TypeReference && observedMd.GetString(member.Name)==".ctor" &&
+        Convert.ToHexString(observedMd.GetBlobBytes(member.Signature))=="2002010E0E","Exact external constructor.");
+    var attributeType = observedMd.GetTypeReference((TypeReferenceHandle)member.Parent);
+    Need(observedMd.GetString(attributeType.Namespace)=="Rs1040" && observedMd.GetString(attributeType.Name)=="ObservableAttribute" &&
+        attributeType.ResolutionScope.Kind==HandleKind.AssemblyReference,"Exact external attribute identity.");
+    var reference = observedMd.GetAssemblyReference((AssemblyReferenceHandle)attributeType.ResolutionScope);
+    Need(observedMd.GetString(reference.Name)=="rs1040.attribute" && reference.Version==new Version(1,0,0,0) &&
+        reference.PublicKeyOrToken.IsNil && reference.Culture.IsNil,"Exact unsigned external scope.");
+    var arguments = observedMd.GetBlobReader(attribute.Value);
+    Need(arguments.ReadUInt16()==1 && arguments.ReadSerializedString()=="math.rs1040.observable" &&
+        arguments.ReadSerializedString()=="arithmetic" && arguments.ReadUInt16()==0 && arguments.RemainingBytes==0,"Independent physical argument oracle.");
+    var observableSelector = new DotNetApiMethodAttributeSelector(new DotNetApiAssemblyScope("rs1040.attribute","1.0.0.0","",null,true),"Rs1040","ObservableAttribute");
+    bool IsSynthetic(Assembly a) => a.GetName().Name is "rs1040.target" or "rs1040.attribute";
+    Need(!AppDomain.CurrentDomain.GetAssemblies().Any(IsSynthetic),"Synthetic assemblies not loaded before accounting.");
+    int observedLoads=0;
+    void OnLoad(object? sender, AssemblyLoadEventArgs e)
+    {
+        if(IsSynthetic(e.LoadedAssembly)) Interlocked.Increment(ref observedLoads);
+    }
+    var priorSentinel=Environment.GetEnvironmentVariable("MATH_RS1040_SENTINEL");
+    Environment.SetEnvironmentVariable("MATH_RS1040_SENTINEL",sentinel);
+    AppDomain.CurrentDomain.AssemblyLoad += OnLoad;
+    try
+    {
+        foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+        {
+            var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+            var legacy=DotNetAssemblyMetadataReader.ReadApiAccounting(observedBytes,policy,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("MA20 legacy refused.");
+            Need(legacy.Inventory.MethodAttributeFacts is null && !File.Exists(sentinel),"Legacy no constructor invocation.");
+            var selected=DotNetAssemblyMetadataReader.ReadApiAccounting(observedBytes,policy,observableSelector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("MA20 selected refused.");
+            var fact=selected.Inventory.MethodAttributeFacts!.Single();
+            var owner=selected.Inventory.Methods.Single(x=>x.MetadataToken==MetadataTokens.GetToken(targetMethod));
+            var ledger=selected.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==MetadataTokens.GetRowNumber(attributeHandle));
+            Need(selected.Inventory.SourceSha256.Equals(observedHash,StringComparison.OrdinalIgnoreCase) &&
+                selected.Inventory.Methods.SequenceEqual(legacy.Inventory.Methods) &&
+                fact.MetadataToken==MetadataTokens.GetToken(attributeHandle) && fact.OwnerToken==owner.MetadataToken &&
+                fact.OwnerCanonicalKey==owner.CanonicalKey && fact.ConstructorToken==MetadataTokens.GetToken(attribute.Constructor) &&
+                fact.ConstructorSignatureHex=="2002010E0E" && fact.AttributeAssembly==observableSelector.Assembly &&
+                fact.AttributeNamespace==observableSelector.Namespace && fact.AttributeName==observableSelector.Name &&
+                fact.Disposition==DotNetApiRowDisposition.Included && fact.Reason=="declared-method-attribute" &&
+                fact.FirstArgument=="math.rs1040.observable" && fact.SecondArgument=="arithmetic" &&
+                ledger.MetadataToken==fact.MetadataToken && ledger.OwnerToken==fact.OwnerToken && ledger.Disposition==fact.Disposition &&
+                ledger.Reason==fact.Reason,"Exact MA20 selected metadata and physical ledger.");
+            Need(!File.Exists(sentinel) && Volatile.Read(ref observedLoads)==0,"No side effect or load after selection.");
+            var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(observedBytes,policy,observableSelector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("MA20 replay refused.");
+            Need(replay.Inventory.MethodAttributeFacts!.SequenceEqual(selected.Inventory.MethodAttributeFacts!) &&
+                replay.Inventory.Rows.SequenceEqual(selected.Inventory.Rows),"MA20 deterministic replay.");
+            Need(!File.Exists(sentinel) && Volatile.Read(ref observedLoads)==0 &&
+                !AppDomain.CurrentDomain.GetAssemblies().Any(IsSynthetic),"No constructor invocation or assembly load after replay.");
+            Console.WriteLine("MATH-RS1040-MA20|visibility="+visibility+"|facts=1|loads=0|sentinel=false|PASS");
+        }
+        Need(Hash(File.ReadAllBytes(args[1]))==observedHash,"Synthetic target bytes unchanged.");
+    }
+    finally
+    {
+        AppDomain.CurrentDomain.AssemblyLoad -= OnLoad;
+        Environment.SetEnvironmentVariable("MATH_RS1040_SENTINEL",priorSentinel);
+    }
+}
