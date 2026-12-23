@@ -358,6 +358,118 @@ foreach(var pair in new[]{("identical","Rs620Duplicate.A","Rs620Duplicate.B"),("
 }
 Console.WriteLine("MATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS");
 
+// Isolated non-method owners. Re-sort physical rows by the coded parent index,
+// preserving the constructor and value handles and all unrelated row bytes.
+var sourceMethodHandle=MetadataTokens.MethodDefinitionHandle(target.Token&0x00ffffff);
+var parameterHandle=md.GetMethodDefinition(sourceMethodHandle).GetParameters().First(h=>md.GetParameter(h).SequenceNumber>0);
+var owners=new (EntityHandle Handle,int Tag)[]{
+    (MetadataTokens.TypeDefinitionHandle(target.TypeToken&0x00ffffff),3),
+    (parameterHandle,4)
+};
+foreach(var owner in owners)
+{
+    var ownerToken=MetadataTokens.GetToken(owner.Handle);
+    int codedParent=checked(((ownerToken&0x00ffffff)<<5)|owner.Tag);
+    Need(codedParent<=ushort.MaxValue,"Bounded owner index.");
+    var physicalRows=Enumerable.Range(0,md.GetTableRowCount(TableIndex.CustomAttribute))
+        .Select(i=>bytes.AsSpan(attributeTableOffset+i*attributeRowSize,attributeRowSize).ToArray()).ToArray();
+    var donorRow=physicalRows[target.AttributeRow!.Value-1];
+    Need(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(donorRow)==((target.Token&0x00ffffff)<<5),"Original method parent.");
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(donorRow,checked((ushort)codedParent));
+    var reordered=physicalRows.OrderBy(r=>System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(r)).ToArray();
+    var ownerBytes=(byte[])bytes.Clone();
+    for(int i=0;i<reordered.Length;i++)reordered[i].CopyTo(ownerBytes,attributeTableOffset+i*attributeRowSize);
+    using var ownerPe=new PEReader(new MemoryStream(ownerBytes,writable:false));
+    var ownerMd=ownerPe.GetMetadataReader();
+    var selected=ownerMd.CustomAttributes.Where(h=>{
+        var a=ownerMd.GetCustomAttribute(h);
+        return a.Parent==owner.Handle && IsCommon(a);
+    }).Single();
+    var rowNumber=MetadataTokens.GetRowNumber(selected);
+    var physical=ownerMd.GetCustomAttribute(selected);
+    Need(ownerMd.GetTableRowCount(TableIndex.CustomAttribute)==physicalRows.Length &&
+        MetadataTokens.GetToken(physical.Constructor)==target.ConstructorToken &&
+        ownerMd.GetBlobBytes(physical.Value).SequenceEqual(originalBlob) &&
+        !ownerMd.GetMethodDefinition(sourceMethodHandle).GetCustomAttributes().Any(h=>IsCommon(ownerMd.GetCustomAttribute(h))),"Independent unsupported owner witness.");
+    foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+    {
+        var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+        var baseline=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Baseline refused.");
+        var result=DotNetAssemblyMetadataReader.ReadApiAccounting(ownerBytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Owner accounting refused.");
+        var facts=result.Inventory.MethodAttributeFacts!;
+        Need(facts.Count==8 && !result.Inventory.IsComplete && result.Inventory.SourceSha256.Equals(Hash(ownerBytes),StringComparison.OrdinalIgnoreCase) && result.Inventory.Methods.SequenceEqual(baseline.Inventory.Methods),"Owner inventory identity and declaration parity.");
+        var fact=facts.Single(f=>f.Row==rowNumber);
+        Need(fact.MetadataToken==MetadataTokens.GetToken(selected) && fact.OwnerToken==ownerToken && fact.OwnerCanonicalKey is null &&
+            fact.ConstructorToken==MetadataTokens.GetToken(physical.Constructor) && fact.ConstructorSignatureHex=="2002010E0E" &&
+            fact.AttributeAssembly==selector.Assembly && fact.Disposition==DotNetApiRowDisposition.Unsupported &&
+            fact.Reason=="method-attribute-owner-unsupported" && fact.FirstArgument is null && fact.SecondArgument is null,"Unsupported physical owner.");
+        Need(!facts.Any(f=>f.OwnerToken==target.Token),"No stale method fact.");
+        foreach(var f in facts)
+        {
+            var ledger=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==f.Row);
+            Need(ledger.MetadataToken==f.MetadataToken && ledger.OwnerToken==f.OwnerToken,"Owner physical ledger identity.");
+            if(f.Row==rowNumber)
+            {
+                if(owner.Handle.Kind==HandleKind.Parameter)
+                {
+                    // The pinned producer's historical Param projection owns the ledger
+                    // before the method projection. MA15 requires retention and no
+                    // valid selection, not identical reasons across projections.
+                    var legacy=DotNetAssemblyMetadataReader.ReadApiAccounting(ownerBytes,policy,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Owner legacy accounting refused.");
+                    var slot=legacy.Inventory.ParameterSlots.Single(x=>x.MetadataToken==ownerToken);
+                    Need(slot.Disposition==DotNetApiRowDisposition.Included,"Public parameter owner admitted by historical policy.");
+                    var parameterFact=result.Inventory.ParameterAttributeFacts.Single(x=>x.Row==rowNumber);
+                    var historicalFact=legacy.Inventory.ParameterAttributeFacts.Single(x=>x.Row==rowNumber);
+                    var historicalRow=legacy.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==rowNumber);
+                    Need(parameterFact==historicalFact && parameterFact.MetadataToken==f.MetadataToken && parameterFact.OwnerToken==ownerToken &&
+                        parameterFact.OwnerCanonicalKey==slot.CanonicalKey && parameterFact.ConstructorToken==f.ConstructorToken &&
+                        parameterFact.AttributeNamespace==selector.Namespace && parameterFact.AttributeName==selector.Name &&
+                        parameterFact.Disposition==DotNetApiRowDisposition.Excluded && parameterFact.Reason=="attribute-not-in-v1-policy" &&
+                        parameterFact.ValueKind is null && parameterFact.ValueText is null && parameterFact.ValueHex is null,
+                        "Historical parameter fact retained without interpretation.");
+                    Need(ledger==historicalRow && ledger.Disposition==DotNetApiRowDisposition.Excluded && ledger.Reason=="attribute-not-in-v1-policy" &&
+                        f.Disposition==DotNetApiRowDisposition.Unsupported && f.Reason=="method-attribute-owner-unsupported",
+                        "Explicit historical Param ledger precedence; no valid selection in either projection.");
+                    Console.WriteLine("MATH-RS1038-PARAM-LEDGER|visibility="+visibility+"|physicalRow="+rowNumber+"|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS");
+                }
+                else
+                    Need(ledger.Disposition==f.Disposition && ledger.Reason==f.Reason,"TypeDef owner ledger parity.");
+                continue;
+            }
+            Need(ledger.Disposition==f.Disposition && ledger.Reason==f.Reason,"Unrelated method ledger parity.");
+            var prior=baseline.Inventory.MethodAttributeFacts!.Single(p=>p.OwnerToken==f.OwnerToken);
+            Need((f with {Row=prior.Row,MetadataToken=prior.MetadataToken})==prior,"Unrelated fact preserved.");
+        }
+        var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(ownerBytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Owner replay refused.");
+        Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!) && result.Inventory.Rows.SequenceEqual(replay.Inventory.Rows) && result.Inventory.ParameterAttributeFacts.SequenceEqual(replay.Inventory.ParameterAttributeFacts),"Owner deterministic replay.");
+    }
+}
+Console.WriteLine("MATH-RS1038-OWNERS|variants=2|policies=2|PASS");
+// Resource refusals on the unmodified binary; each changes exactly one limit.
+foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+{
+    var policy=DotNetApiAccountingPolicy.Default with {Visibility=visibility};
+    var baseline=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Budget baseline refused.");
+    var boundary=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy with {MaximumSourceBytes=bytes.Length},selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Exact source boundary refused.");
+    Need(boundary.Inventory.SourceBytes==bytes.Length && boundary.Inventory.MethodAttributeFacts!.SequenceEqual(baseline.Inventory.MethodAttributeFacts!),"Exact source admission.");
+    var cases=new (DotNetApiAccountingLimits Limits,DotNetApiAccountingFailureKind Kind)[]{
+        (policy with {MaximumSourceBytes=bytes.Length-1},DotNetApiAccountingFailureKind.SourceLimitExceeded),
+        (policy with {MaximumRows=1},DotNetApiAccountingFailureKind.RowLimitExceeded),
+        (policy with {MaximumWorkUnits=1},DotNetApiAccountingFailureKind.WorkLimitExceeded),
+        (policy with {MaximumSemanticBlobBytes=originalBlob.Length-1},DotNetApiAccountingFailureKind.BlobLimitExceeded),
+        (policy with {MaximumOutputBytes=1},DotNetApiAccountingFailureKind.OutputLimitExceeded),
+        (policy with {MaximumRows=0},DotNetApiAccountingFailureKind.InvalidLimits)
+    };
+    foreach(var item in cases)
+    {
+        var failure=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,item.Limits,selector,CancellationToken.None);
+        Need(failure is DotNetApiAccountingOutcome.Failure rejected && rejected.Kind==item.Kind,"Typed nonpartial resource refusal: "+item.Kind);
+    }
+    var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Budget replay refused.");
+    Need(replay.Inventory.MethodAttributeFacts!.SequenceEqual(baseline.Inventory.MethodAttributeFacts!),"Resource refusals preserve baseline.");
+}
+Console.WriteLine("MATH-RS1038-LIMITS|refusals=6|boundary=1|policies=2|PASS");
+
 Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
     "The accounting process must not load the inspected fixture or its Discovery dependency.");
 Console.WriteLine("MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS");
