@@ -181,9 +181,60 @@ var deps = JsonNode.Parse(File.ReadAllText(Path.Combine(output,"recipient.deps.j
 Need(deps["recipient/1.0.0"] is not null && deps.Where(x=>x.Key!="recipient/1.0.0").All(x=>(string?)x.Value?["type"]=="package") &&
     (string?)deps[id+"/"+version]?["type"] == "package", "Actual consumer dependency closure.");
 Need(lockHash=="b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd" && closure.Count==6,"RS1031 recipient lock identity.");
-var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture]);
+// Separate local synthetic projects: no candidate dependency or production project edge.
+string? sideTarget=null;
+string? negativeSentinel=null;
+string? sideAttribute=null;
+string? sideTargetHash=null;
+string? sideAttributeHash=null;
+if(semantic)
+{
+    var attrDir=Path.Combine(workspace,"sideeffect-attribute");
+    var targetDir=Path.Combine(workspace,"sideeffect-target");
+    var fixtureCache=Path.Combine(workspace,"cache-sideeffect");
+    foreach(var directory in new[]{attrDir,targetDir,fixtureCache}) Directory.CreateDirectory(directory);
+    var attrProject=Path.Combine(attrDir,"sideeffect-attribute.csproj");
+    var targetProject=Path.Combine(targetDir,"sideeffect-target.csproj");
+    File.WriteAllText(attrProject,"""
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><IsPackable>false</IsPackable><AssemblyName>rs1040.attribute</AssemblyName><AssemblyVersion>1.0.0.0</AssemblyVersion></PropertyGroup></Project>
+""");
+    File.WriteAllText(targetProject,"""
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable><AssemblyName>rs1040.target</AssemblyName><AssemblyVersion>1.0.0.0</AssemblyVersion></PropertyGroup>
+<ItemGroup><ProjectReference Include="../sideeffect-attribute/sideeffect-attribute.csproj" /></ItemGroup></Project>
+""");
+    File.Copy("docs/discovery/qualification/fixtures/M13Xr009SideEffectAttribute.cs",Path.Combine(attrDir,"ObservableAttribute.cs"));
+    File.Copy("docs/discovery/qualification/fixtures/M13Xr009SideEffectTarget.cs",Path.Combine(targetDir,"Program.cs"));
+    Run(targetDir,workspace,fixtureCache,"restore",targetProject,"--configfile",config,"--packages",fixtureCache,"--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-p:NuGetAuditLevel=low","-warnaserror");
+    Run(targetDir,workspace,fixtureCache,"restore",targetProject,"--configfile",config,"--packages",fixtureCache,"--locked-mode","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-p:NuGetAuditLevel=low","-warnaserror");
+    Run(targetDir,workspace,fixtureCache,"build",targetProject,"-c","Release","--no-restore","-warnaserror");
+    sideTarget=Path.Combine(workspace,"out","bin","sideeffect-target","Release","net11.0","rs1040.target.dll");
+    sideAttribute=Path.Combine(Path.GetDirectoryName(sideTarget)!,"rs1040.attribute.dll");
+    Need(File.Exists(sideTarget)&&File.Exists(sideAttribute),"Separate synthetic fixture binaries.");
+    sideTargetHash=Hash(sideTarget);
+    sideAttributeHash=Hash(sideAttribute);
+    var positiveSentinel=Path.Combine(workspace,"positive-constructor.marker");
+    negativeSentinel=Path.Combine(workspace,"negative-constructor.marker");
+    Need(!File.Exists(positiveSentinel)&&!File.Exists(negativeSentinel),"Fresh sentinel paths.");
+    // Only the separate synthetic executable deliberately instantiates the attribute;
+    // no inspected production or candidate code is invoked.
+    var positive=Run(targetDir,workspace,fixtureCache,sideTarget,positiveSentinel);
+    Need(positive.Contains("MATH-RS1040-POSITIVE|constructorInvocations=1|sentinel=true|PASS",StringComparison.Ordinal) &&
+        File.ReadAllText(positiveSentinel)=="math.rs1040.observable|arithmetic\n" && !File.Exists(negativeSentinel) &&
+        Hash(sideTarget)==sideTargetHash && Hash(sideAttribute)==sideAttributeHash,"Positive sentinel and exact fixture custody.");
+}
+var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture,sideTarget!,negativeSentinel!]);
+if(semantic)
+{
+    foreach(var visibility in new[]{"PublicOnly","PublicAndProtected"})
+        Need(result.Split('\n').Count(line=>line.TrimEnd()=="MATH-RS1040-MA20|visibility="+visibility+"|facts=1|loads=0|sentinel=false|PASS")==1,"Exact MA20 witness.");
+    Need(!File.Exists(negativeSentinel!) && Hash(sideTarget!)==sideTargetHash && Hash(sideAttribute!)==sideAttributeHash,"No observable constructor side effect or fixture drift in recipient.");
+}
+
 Need(result.Contains(semantic?"MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS":"MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact consumer marker.");
 if(semantic) Need(result.Contains("MATH-RS1038-OWNERS|variants=2|policies=2|PASS",StringComparison.Ordinal),"Unsupported owner marker.");
+if(semantic) foreach(var visibility in new[]{"PublicOnly","PublicAndProtected"})
+    Need(result.Split('\n').Count(line=>line.StartsWith("MATH-RS1038-PARAM-LEDGER|visibility="+visibility+"|physicalRow=",StringComparison.Ordinal) &&
+        line.TrimEnd().EndsWith("|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS",StringComparison.Ordinal))==1,"Exact Param ledger precedence witness.");
 if(semantic) Need(result.Contains("MATH-RS1038-LIMITS|refusals=6|boundary=1|policies=2|PASS",StringComparison.Ordinal),"Resource limits marker.");
 if(semantic) Need(result.Contains("MATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS",StringComparison.Ordinal),"Duplicate physical rows marker.");
 if(semantic) Need(result.Contains("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS",StringComparison.Ordinal),"Constructor marker.");

@@ -2,20 +2,20 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1038/attempt-002.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1038/attempt-002.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1038/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1038/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.705"),JsonValue.Create("0.1.706"));
-foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-source-review-rs1039.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1039/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1039/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1039/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1039/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.706"),JsonValue.Create("0.1.707"));
+foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-side-effect-rs1040.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs","docs/discovery/qualification/fixtures/M13Xr009SideEffectAttribute.cs","docs/discovery/qualification/fixtures/M13Xr009SideEffectTarget.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C03")!;
  if((string?)chunk["status"]!="blocked")throw new InvalidOperationException("M13 C03 must remain blocked.");
- if((string?)root["plan_version"]!="0.1.706"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-source-review-rs1039.md",".aura/workflow/reports/RS1038/attempt-002.json",".workflow/runs/RS1038/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="Blocked: bounded producer source review; independent MA20, historical MA18 parity and Math source-delta review required.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1039 reconciles identical producer source and test trees at three pinned commits and the twenty frozen obligations; independent MA18 historical parity, MA20 observable side-effect and Math source-delta review remain outstanding without admission or HOLD release.";
- root["plan_version"]="0.1.706";
+ if((string?)root["plan_version"]!="0.1.707"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-side-effect-rs1040.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009SemanticConsumer.cs","docs/discovery/qualification/fixtures/M13Xr009SideEffectAttribute.cs","docs/discovery/qualification/fixtures/M13Xr009SideEffectTarget.cs",".aura/workflow/reports/RS1039/attempt-001.json",".workflow/runs/RS1039/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="Blocked: bounded observable constructor control; historical MA18 parity and Math source-delta review required.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1040 independently exercises observable constructor non-execution with a separate synthetic positive control; historical MA18 parity and Math source-delta review remain outstanding without admission or HOLD release.";
+ root["plan_version"]="0.1.707";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
