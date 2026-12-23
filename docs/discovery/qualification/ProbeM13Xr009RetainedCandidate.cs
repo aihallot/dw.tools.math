@@ -241,5 +241,47 @@ if(semantic) Need(result.Contains("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PAS
 if(semantic) Need(result.Contains("MATH-RS1035-MALFORMED|variants=4|policies=2|PASS",StringComparison.Ordinal),"Malformed marker.");
 if(semantic) Need(result.Contains("MATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS",StringComparison.Ordinal),"Visibility marker.");
 if(semantic) Need(result.Contains("MATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS",StringComparison.Ordinal),"Negative reference marker.");
+
+if(semantic)
+{
+    const string oldVersion="20260.20261203.1001";
+    const string oldArchive="fac0b73151e55cbd8fbdbaa72a2fef16fb189bf23fa18d553141b950540b3db7";
+    const string oldDll="4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe";
+    var shared=Environment.GetEnvironmentVariable("NUGET_LOCAL");
+    Need(!string.IsNullOrWhiteSpace(shared)&&Path.IsPathFullyQualified(shared),"Historical feed authority.");
+    var oldName=id+"."+oldVersion+".nupkg";
+    var oldPath=Path.Combine(shared!,id,oldVersion,oldName);
+    Need(File.Exists(oldPath)&&Hash(oldPath)==oldArchive,"Exact historical archive unavailable or drifted.");
+    File.Copy(oldPath,Path.Combine(feed,oldName),false);
+    // Separate projects and caches, same source and exact same fixture bytes.
+    var paritySource=Path.Combine(repo,"docs/discovery/qualification/fixtures/M13Xr009HistoricalParity.cs");
+    string Observe(string label,string v,string dll)
+    {
+        var dir=Path.Combine(workspace,label);
+        var cache=Path.Combine(workspace,label+"-cache");
+        var fresh=Path.Combine(workspace,label+"-locked");
+        Directory.CreateDirectory(dir);Directory.CreateDirectory(cache);Directory.CreateDirectory(fresh);
+        var proj=Path.Combine(dir,label+".csproj");
+        File.WriteAllText(proj,"<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup><ItemGroup><PackageReference Include=\"dw.tools.nuget\" Version=\"["+v+"]\" /></ItemGroup></Project>");
+        File.Copy(paritySource,Path.Combine(dir,"Program.cs"));
+        string[] RestoreParity(string c)=>["restore",proj,"--configfile",config,"--packages",c,"--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror"];
+        Run(dir,workspace,cache,RestoreParity(cache));
+        var lockFile=Path.Combine(dir,"packages.lock.json");var lockDigest=Hash(lockFile);
+        Run(dir,workspace,fresh,[..RestoreParity(fresh),"--locked-mode","--force"]);
+        Need(Hash(lockFile)==lockDigest,"Parity lock drift.");
+        Need(Hash(Path.Combine(fresh,id,v,id+"."+v+".nupkg"))==(v==oldVersion?oldArchive:archiveSha),"Parity package custody.");
+        Run(dir,workspace,fresh,"build",proj,"-c","Release","--no-restore","-warnaserror");
+        var bin=Path.Combine(workspace,"out","bin",label,"Release","net11.0",label+".dll");
+        var observation=Path.Combine(dir,"inventory.json");
+        Run(dir,workspace,fresh,bin,fixture!,dll,observation);
+        return File.ReadAllText(observation);
+    }
+    var historical=Observe("historical",oldVersion,oldDll);
+    var candidate=Observe("candidate-parity",version,dllSha);
+    Need(JsonNode.DeepEquals(JsonNode.Parse(historical),JsonNode.Parse(candidate)),"Historical legacy inventory or canonical key drift.");
+    Need(Hash(oldPath)==oldArchive,"Historical archive drift.");
+    Console.WriteLine("MATH-RS1041-MA18|policies=2|legacyInventoryParity=true|canonicalKeys=true|PASS");
+}
+
 Need(Hash(original)==archiveSha&&Hash(copy)==archiveSha&&Hash(producerLock)==producerLockSha&&Hash(lockPath)==lockHash,"Original archive or lock drift.");
 Console.WriteLine("MATH-RS1031-CUSTODY|id="+id+"|version="+version+"|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|producerLockSha256="+producerLockSha+"|recipientLockSha256="+lockHash+"|sdk="+sdk+"|packages="+closure.Count+"|audit=true|freshLockedCache=true|semanticQualification=false|publication=false|PASS");
