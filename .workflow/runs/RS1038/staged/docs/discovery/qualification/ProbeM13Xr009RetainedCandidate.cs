@@ -184,6 +184,9 @@ Need(lockHash=="b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd
 var result=Run(consumer,workspace,lockedCache,fixture is null?[consumerDll]:[consumerDll,fixture]);
 Need(result.Contains(semantic?"MATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS":"MATH-RS1031-API|legacy=true|selector=true|preCancelled=true|fixtureLoaded=false|PASS",StringComparison.Ordinal),"Exact consumer marker.");
 if(semantic) Need(result.Contains("MATH-RS1038-OWNERS|variants=2|policies=2|PASS",StringComparison.Ordinal),"Unsupported owner marker.");
+if(semantic) foreach(var visibility in new[]{"PublicOnly","PublicAndProtected"})
+    Need(result.Split('\n').Count(line=>line.StartsWith("MATH-RS1038-PARAM-LEDGER|visibility="+visibility+"|physicalRow=",StringComparison.Ordinal) &&
+        line.TrimEnd().EndsWith("|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS",StringComparison.Ordinal))==1,"Exact Param ledger precedence witness.");
 if(semantic) Need(result.Contains("MATH-RS1038-LIMITS|refusals=6|boundary=1|policies=2|PASS",StringComparison.Ordinal),"Resource limits marker.");
 if(semantic) Need(result.Contains("MATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS",StringComparison.Ordinal),"Duplicate physical rows marker.");
 if(semantic) Need(result.Contains("MATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS",StringComparison.Ordinal),"Constructor marker.");

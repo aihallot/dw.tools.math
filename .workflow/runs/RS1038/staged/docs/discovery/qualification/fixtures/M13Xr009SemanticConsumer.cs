@@ -407,13 +407,41 @@ foreach(var owner in owners)
         foreach(var f in facts)
         {
             var ledger=result.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==f.Row);
-            Need(ledger.MetadataToken==f.MetadataToken && ledger.OwnerToken==f.OwnerToken && ledger.Disposition==f.Disposition && ledger.Reason==f.Reason,"Owner ledger parity.");
-            if(f.Row==rowNumber)continue;
+            Need(ledger.MetadataToken==f.MetadataToken && ledger.OwnerToken==f.OwnerToken,"Owner physical ledger identity.");
+            if(f.Row==rowNumber)
+            {
+                if(owner.Handle.Kind==HandleKind.Parameter)
+                {
+                    // The pinned producer's historical Param projection owns the ledger
+                    // before the method projection. MA15 requires retention and no
+                    // valid selection, not identical reasons across projections.
+                    var legacy=DotNetAssemblyMetadataReader.ReadApiAccounting(ownerBytes,policy,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Owner legacy accounting refused.");
+                    var slot=legacy.Inventory.ParameterSlots.Single(x=>x.MetadataToken==ownerToken);
+                    Need(slot.Disposition==DotNetApiRowDisposition.Included,"Public parameter owner admitted by historical policy.");
+                    var parameterFact=result.Inventory.ParameterAttributeFacts.Single(x=>x.Row==rowNumber);
+                    var historicalFact=legacy.Inventory.ParameterAttributeFacts.Single(x=>x.Row==rowNumber);
+                    var historicalRow=legacy.Inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==rowNumber);
+                    Need(parameterFact==historicalFact && parameterFact.MetadataToken==f.MetadataToken && parameterFact.OwnerToken==ownerToken &&
+                        parameterFact.OwnerCanonicalKey==slot.CanonicalKey && parameterFact.ConstructorToken==f.ConstructorToken &&
+                        parameterFact.AttributeNamespace==selector.Namespace && parameterFact.AttributeName==selector.Name &&
+                        parameterFact.Disposition==DotNetApiRowDisposition.Excluded && parameterFact.Reason=="attribute-not-in-v1-policy" &&
+                        parameterFact.ValueKind is null && parameterFact.ValueText is null && parameterFact.ValueHex is null,
+                        "Historical parameter fact retained without interpretation.");
+                    Need(ledger==historicalRow && ledger.Disposition==DotNetApiRowDisposition.Excluded && ledger.Reason=="attribute-not-in-v1-policy" &&
+                        f.Disposition==DotNetApiRowDisposition.Unsupported && f.Reason=="method-attribute-owner-unsupported",
+                        "Explicit historical Param ledger precedence; no valid selection in either projection.");
+                    Console.WriteLine("MATH-RS1038-PARAM-LEDGER|visibility="+visibility+"|physicalRow="+rowNumber+"|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS");
+                }
+                else
+                    Need(ledger.Disposition==f.Disposition && ledger.Reason==f.Reason,"TypeDef owner ledger parity.");
+                continue;
+            }
+            Need(ledger.Disposition==f.Disposition && ledger.Reason==f.Reason,"Unrelated method ledger parity.");
             var prior=baseline.Inventory.MethodAttributeFacts!.Single(p=>p.OwnerToken==f.OwnerToken);
             Need((f with {Row=prior.Row,MetadataToken=prior.MetadataToken})==prior,"Unrelated fact preserved.");
         }
         var replay=DotNetAssemblyMetadataReader.ReadApiAccounting(ownerBytes,policy,selector,CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Owner replay refused.");
-        Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!),"Owner deterministic replay.");
+        Need(facts.SequenceEqual(replay.Inventory.MethodAttributeFacts!) && result.Inventory.Rows.SequenceEqual(replay.Inventory.Rows) && result.Inventory.ParameterAttributeFacts.SequenceEqual(replay.Inventory.ParameterAttributeFacts),"Owner deterministic replay.");
     }
 }
 Console.WriteLine("MATH-RS1038-OWNERS|variants=2|policies=2|PASS");
