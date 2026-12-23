@@ -2,20 +2,20 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1040/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1040/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1040/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1040/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.707"),JsonValue.Create("0.1.708"));
-foreach(var path in new string[]{"docs/planning/decisions/m13-xr009-historical-parity-rs1041.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009HistoricalParity.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1041/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1041/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1041/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1041/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.708"),JsonValue.Create("0.1.709"));
+foreach(var path in new string[]{"docs/planning/decisions/m13-source-delta-rs1042.md","docs/discovery/qualification/m13-source-delta-rs1042.json","docs/discovery/qualification/VerifyM13SourceDelta.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C03")!;
  if((string?)chunk["status"]!="blocked")throw new InvalidOperationException("M13 C03 must remain blocked.");
- if((string?)root["plan_version"]!="0.1.708"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-xr009-historical-parity-rs1041.md","docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs","docs/discovery/qualification/fixtures/M13Xr009HistoricalParity.cs",".aura/workflow/reports/RS1040/attempt-001.json",".workflow/runs/RS1040/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="Blocked: bounded historical parity qualification; Math source-delta review required.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1041 compares the exact historical and retained package legacy inventories on the same fixture under both policies; Math source-delta review remains outstanding without admission or HOLD release.";
- root["plan_version"]="0.1.708";
+ if((string?)root["plan_version"]!="0.1.709"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-source-delta-rs1042.md","docs/discovery/qualification/m13-source-delta-rs1042.json","docs/discovery/qualification/VerifyM13SourceDelta.cs",".aura/workflow/reports/RS1041/attempt-001.json",".workflow/runs/RS1041/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="Blocked: source delta frozen; assembly and public API delta qualification required.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1042 freezes the exact source delta since RS631; assembly and public API delta remain outstanding without admission or HOLD release.";
+ root["plan_version"]="0.1.709";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
