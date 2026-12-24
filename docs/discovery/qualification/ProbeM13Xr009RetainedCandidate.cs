@@ -283,5 +283,23 @@ if(semantic)
     Console.WriteLine("MATH-RS1041-MA18|policies=2|legacyInventoryParity=true|canonicalKeys=true|PASS");
 }
 
+
+if(semantic)
+{
+    // Rebuild current production projects with the existing locked project graph.
+    foreach(var assembly in new[]{"dw.quantities","dw.quantities.expression","dw.quantities.standard","dw.tools.math.analysis","dw.tools.math.codecs","dw.tools.math.composition","dw.tools.math.distribution","dw.tools.math.foundation","dw.tools.math.ir","dw.tools.math.numerics","dw.tools.math.scientific","dw.tools.math.statistics","dw.tools.math.symbolics","dw.tools.math.temporal","dw.tools.math.temporal.statistics","dw.tools.math.temporal.zones"})
+        Run(repo,null,null,"build","src/projects/"+assembly+"/"+assembly+".csproj","-c","Release","-p:RestoreLockedMode=true","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-p:NuGetAuditLevel=low","-warnaserror");
+    var dir=Path.Combine(workspace,"assembly-delta");
+    Directory.CreateDirectory(dir);
+    var proj=Path.Combine(dir,"assembly-delta.csproj");
+    File.WriteAllText(proj,"<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup><ItemGroup><PackageReference Include=\"dw.tools.nuget\" /></ItemGroup></Project>");
+    File.Copy("docs/discovery/qualification/fixtures/M13Xr009AssemblyDelta.cs",Path.Combine(dir,"Program.cs"));
+    Run(dir,workspace,lockedCache,"restore",proj,"--configfile",config,"--packages",lockedCache,"--use-lock-file","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror");
+    Run(dir,workspace,lockedCache,"restore",proj,"--configfile",config,"--packages",lockedCache,"--locked-mode","--no-http-cache","-p:NuGetAudit=true","-p:NuGetAuditMode=all","-warnaserror");
+    Run(dir,workspace,lockedCache,"build",proj,"-c","Release","--no-restore","-warnaserror");
+    var delta=Run(dir,workspace,lockedCache,Path.Combine(workspace,"out","bin","assembly-delta","Release","net11.0","assembly-delta.dll"),repo,dllSha,Path.Combine(workspace,"assembly-observation"));
+    Need(delta.Contains("MATH-RS1043-ASSEMBLY-DELTA|historical=13|current=16|policies=2|observations=32|new=3|complete=false|admission=false|PASS",StringComparison.Ordinal),"Assembly delta marker.");
+}
+
 Need(Hash(original)==archiveSha&&Hash(copy)==archiveSha&&Hash(producerLock)==producerLockSha&&Hash(lockPath)==lockHash,"Original archive or lock drift.");
 Console.WriteLine("MATH-RS1031-CUSTODY|id="+id+"|version="+version+"|archiveSha256="+archiveSha+"|dllSha256="+dllSha+"|producerLockSha256="+producerLockSha+"|recipientLockSha256="+lockHash+"|sdk="+sdk+"|packages="+closure.Count+"|audit=true|freshLockedCache=true|semanticQualification=false|publication=false|PASS");
