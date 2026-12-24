@@ -42,7 +42,9 @@ foreach(var name in names)
     {
         DotNetApiAccountingInventory Read(byte[] bytes)
         {
-            var result=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Default with {Visibility=visibility},CancellationToken.None) as DotNetApiAccountingOutcome.Success ?? throw new InvalidDataException("Accounting refusal: "+name);
+            var outcome=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Ceiling with {Visibility=visibility},CancellationToken.None);
+            if(outcome is not DotNetApiAccountingOutcome.Success result)
+                throw new InvalidDataException("Accounting refusal: "+name+" / "+visibility+" / sha256="+Hash(bytes)+" / "+outcome);
             var inv=result.Inventory;
             Need(inv.SourceSha256==Hash(bytes)&&inv.Assembly.Name==name&&!inv.IsComplete,"Inventory identity.");
             return inv;
