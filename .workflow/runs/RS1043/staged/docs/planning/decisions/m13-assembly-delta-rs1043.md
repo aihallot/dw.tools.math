@@ -1,3 +1,7 @@
 # RS1043 — Assembly and canonical API delta
 
 Reuse exact RS604 historical binary witnesses and the retained MATH-XR-009 reader. Build 16 current production projects locally with locked restore and audit. Observe 13 historical and 16 current assemblies under both policies; retain full bounded inventories in scratch and canonical additions/removals in durable output. Historical binary hashes are pinned to RS604. No inferred compatibility, complete inventory, capability admission or HOLD release. Review retained declarations and explicit opt-in conflicts before VERIFY reconciliation.
+
+## Incident review — attempts 1 and 2
+
+Attempt 1 used Default rather than the historical Ceiling policy. Attempt 2 confirmed progress but the current scientific binary b1007894d212b32ead9f77b13b305d308720bc6d06399ac731dc23aa8920c372 reached OutputLimitExceeded under PublicOnly. Durable evidence: bf7b3bb3349838bb2603f38ce839f37dac72515d and 3a543e363b46ceb100f2353e9f0c6e865b834762. Retry 2 records typed output refusals as unavailable deltas, never empty inventories, and observes all remaining pairs. Other refusals remain hard failures. Full successful inventories and key sets remain in scratch; durable output contains counts and report hashes to avoid truncation. A successful observation run is not successful compatibility qualification; provider capacity and M13 VERIFY remain blocked. No ceiling increase or production changes.

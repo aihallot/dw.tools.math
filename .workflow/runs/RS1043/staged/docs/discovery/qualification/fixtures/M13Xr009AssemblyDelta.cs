@@ -26,7 +26,7 @@ var repo=args[0];var output=args[2];Directory.CreateDirectory(output);
 var projectNames=Directory.GetFiles(Path.Combine(repo,"src","projects"),"*.csproj",SearchOption.AllDirectories).Select(Path.GetFileNameWithoutExtension).Order(StringComparer.Ordinal).ToArray();
 Need(projectNames.SequenceEqual(names,StringComparer.Ordinal),"Current project roster.");
 var loaded=AppDomain.CurrentDomain.GetAssemblies().Select(x=>x.GetName().Name).ToHashSet(StringComparer.Ordinal);
-int compared=0,added=0;
+int compared=0,added=0,refused=0;
 foreach(var name in names)
 {
     string Relative(string n)=>Path.Combine("build","artifacts","bin",n,"Release","net11.0",n+".dll");
@@ -40,25 +40,40 @@ foreach(var name in names)
     else added++;
     foreach(var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
     {
-        DotNetApiAccountingInventory Read(byte[] bytes)
+        DotNetApiAccountingOutcome Read(byte[] bytes)
         {
             var outcome=DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,DotNetApiAccountingPolicy.Ceiling with {Visibility=visibility},CancellationToken.None);
-            if(outcome is not DotNetApiAccountingOutcome.Success result)
-                throw new InvalidDataException("Accounting refusal: "+name+" / "+visibility+" / sha256="+Hash(bytes)+" / "+outcome);
+            if(outcome is DotNetApiAccountingOutcome.Failure failure)
+            {
+                Need(failure.Kind==DotNetApiAccountingFailureKind.OutputLimitExceeded,"Unexpected accounting refusal: "+name+" / "+visibility+" / "+failure);
+                return outcome;
+            }
+            var result=(DotNetApiAccountingOutcome.Success)outcome;
             var inv=result.Inventory;
             Need(inv.SourceSha256==Hash(bytes)&&inv.Assembly.Name==name&&!inv.IsComplete,"Inventory identity.");
-            return inv;
+            return outcome;
         }
         string[] Keys(DotNetApiAccountingInventory inv)=>inv.Types.Select(x=>x.CanonicalKey).Concat(inv.Methods.Select(x=>x.CanonicalKey)).Concat(inv.Fields.Select(x=>x.CanonicalKey)).Concat(inv.Properties.Select(x=>x.CanonicalKey)).Concat(inv.Events.Select(x=>x.CanonicalKey)).Order(StringComparer.Ordinal).ToArray();
-        var now=Read(current);var before=former is null?null:Read(former);
+        var currentOutcome=Read(current);var historicalOutcome=former is null?null:Read(former);
+        var now=(currentOutcome as DotNetApiAccountingOutcome.Success)?.Inventory;
+        var before=(historicalOutcome as DotNetApiAccountingOutcome.Success)?.Inventory;
+        if(now is null || (former is not null && before is null))
+        {
+            var refusal=new {name,visibility=visibility.ToString(),oldSha=former is null?null:Hash(former),currentSha=Hash(current),historicalStatus=former is null?"absent":before is null?"OutputLimitExceeded":"bounded-success",currentStatus=now is null?"OutputLimitExceeded":"bounded-success",deltaAvailable=false,complete=false};
+            File.WriteAllText(Path.Combine(output,name+"."+visibility+".json"),JsonSerializer.Serialize(new{delta=refusal,historical=before,current=now}));
+            Console.WriteLine("MATH-RS1043-REFUSAL|"+JsonSerializer.Serialize(refusal));
+            refused++;compared++;continue;
+        }
         var nowKeys=Keys(now);var oldKeys=before is null?Array.Empty<string>():Keys(before);
         Need(nowKeys.Distinct(StringComparer.Ordinal).Count()==nowKeys.Length&&oldKeys.Distinct(StringComparer.Ordinal).Count()==oldKeys.Length,"Canonical collision.");
         var row=new {name,visibility=visibility.ToString(),oldSha=former is null?null:Hash(former),currentSha=Hash(current),oldMvid=before?.ModuleVersionId,currentMvid=now.ModuleVersionId,added=nowKeys.Except(oldKeys,StringComparer.Ordinal).ToArray(),removed=oldKeys.Except(nowKeys,StringComparer.Ordinal).ToArray(),retained=nowKeys.Intersect(oldKeys,StringComparer.Ordinal).Count(),complete=false};
         File.WriteAllText(Path.Combine(output,name+"."+visibility+".json"),JsonSerializer.Serialize(new{delta=row,historical=before,current=now}));
-        Console.WriteLine("MATH-RS1043-DELTA|"+JsonSerializer.Serialize(row));
+        var reportPath=Path.Combine(output,name+"."+visibility+".json");
+        Console.WriteLine("MATH-RS1043-DELTA|"+JsonSerializer.Serialize(new{name,visibility=visibility.ToString(),row.oldSha,row.currentSha,row.oldMvid,row.currentMvid,added=row.added.Length,removed=row.removed.Length,row.retained,reportSha256=Hash(File.ReadAllBytes(reportPath)),complete=false}));
         compared++;
     }
 }
-Need(compared==32&&added==3,"Observation roster.");
+Need(compared==32&&added==3&&refused>0,"Observation roster and retained refusal witness.");
+Console.WriteLine("MATH-RS1043-DISPOSITION|boundedPairs="+(compared-refused)+"|refusedPairs="+refused+"|compatibility=false|HOLD=true");
 Need(AppDomain.CurrentDomain.GetAssemblies().All(x=>!names.Contains(x.GetName().Name,StringComparer.Ordinal)||loaded.Contains(x.GetName().Name)),"Inspected assembly loaded.");
 Console.WriteLine("MATH-RS1043-ASSEMBLY-DELTA|historical=13|current=16|policies=2|observations=32|new=3|complete=false|admission=false|PASS");
