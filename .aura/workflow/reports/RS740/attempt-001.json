@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS740",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-09T11:01:36.4587863+00:00",
+  "completedAtUtc": "2026-12-09T11:01:37.9889759+00:00",
+  "durationMilliseconds": 1530,
+  "projectNodes": [
+    "M16-W01-C04-T1-V",
+    "M16-W01-C04-T1",
+    "M16-W01-C04",
+    "M16-W01",
+    "M16-W02",
+    "M16-W02-C01",
+    "M16-W02-C01-T1",
+    "M16-W02-C01-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "README.md",
+    "docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M16.md",
+    "docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS740/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-1c5778074f0f47c7b8a199c05954f5b5\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 1298,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS739/attempt-001.json run=RS739 attempt=1 lineage=exact\r\n[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS738/attempt-001.json run=RS738 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS739/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS739/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS739/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS739/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1-G state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md bytes=7441\r\n[files.replace-from-staged] CHANGED path=README.md bytes=18347\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\n[project-plan.converge-node-to-done] CHANGED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1-V in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone\r\n[project-plan.converge-node-to-done] CHANGED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone\r\n[project-plan.converge-node-to-done] CHANGED path=.aura/workflow/plan/project.json node=M16-W01-C04 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone\r\n[project-plan.converge-node-to-done] CHANGED path=.aura/workflow/plan/project.json node=M16-W01 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M16-W02 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M16-W02-C01 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1-R not-ready-\u003Eready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1-V state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04-T1 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C01 state=ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1 state=ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C01-T1-R state=ready\r\nplanning valid: 0.1.419 | 130 chunks | 442e8823338b7c25d0127b2f9d437a5e89e4399a43c3549d53db5e9941cd339e | mode --write\r\n\n\r\n[payload] OK operations=44 changed=11 no-change=0 verified=33 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS740/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS739/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS739 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "167bf04f6ba891e3d7cf7677e2f204686d5fa3e1d30a94df8f3938b18164f073",
+        "Artifacts": null
+      },
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS738/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS738 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b9ea7fd4039b5cd073713714dc5294c7b753629ad26b4b9a7a0d266c1d575e7a",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS739/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS739/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS739/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS739/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04-T1-G state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C01-T1-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C01-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md",
+        "Status": 1,
+        "Summary": "bytes=7441",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "7f31da028cac049128e0649d1c96055d6e9523b5995110a744265121743e1dca",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 1,
+        "Summary": "bytes=18347",
+        "Details": null,
+        "BeforeSha256": "980cefd64bf60fe5c5bd3c2165bf9b1e4c9c53128653f7a0465801367884e57f",
+        "AfterSha256": "a72df9d1601e01719cfa86a16391ddcf289f8e798a89af4598bdc7f080703895",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "cb37d42aa6b94f20f19e17576eba0e87d6a3eec083b9189b5883d2565e6791ce",
+        "AfterSha256": "442e8823338b7c25d0127b2f9d437a5e89e4399a43c3549d53db5e9941cd339e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "converge-node-to-done",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W01-C04-T1-V in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone",
+        "Details": null,
+        "BeforeSha256": "a8587a36a226a933efc68103dd8005586246635406ceb47e507849298f311323",
+        "AfterSha256": "f6d6b91dfaa7809c594e2438a56667647f96f1dbb2858948477e1952ac61b49f",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "converge-node-to-done",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W01-C04-T1 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone",
+        "Details": null,
+        "BeforeSha256": "f6d6b91dfaa7809c594e2438a56667647f96f1dbb2858948477e1952ac61b49f",
+        "AfterSha256": "658536af1ecc10c20207f9794cbf1285f44fb5344604264ab7ef5e3aede6d8bd",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "converge-node-to-done",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W01-C04 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone",
+        "Details": null,
+        "BeforeSha256": "658536af1ecc10c20207f9794cbf1285f44fb5344604264ab7ef5e3aede6d8bd",
+        "AfterSha256": "321c9a1e77f7fe55e16b42d159c2bd8083c774f478f33c0222b49ea5fe6a8521",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "converge-node-to-done",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W01 in-progress-\u003Eimplemented-\u003Evalidated-\u003Edone",
+        "Details": null,
+        "BeforeSha256": "321c9a1e77f7fe55e16b42d159c2bd8083c774f478f33c0222b49ea5fe6a8521",
+        "AfterSha256": "30f201fb9d3a115adddd10389825b393c1e4329dd194477c25dcc31be04001d8",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W02 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "30f201fb9d3a115adddd10389825b393c1e4329dd194477c25dcc31be04001d8",
+        "AfterSha256": "306fd537f2574fdfc3ce9f904fc44f63abb8ac8d373a9d27fe8d683e17136cf9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W02-C01 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "306fd537f2574fdfc3ce9f904fc44f63abb8ac8d373a9d27fe8d683e17136cf9",
+        "AfterSha256": "c42083928efd02c51f76024269e858f9b780b751c7d413c229f65dd073c9ac5f",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W02-C01-T1 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "c42083928efd02c51f76024269e858f9b780b751c7d413c229f65dd073c9ac5f",
+        "AfterSha256": "28a81ac90a7b71a4085d8817fdaff6ddd49e809e36b874295b2abffe4934e236",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M16-W02-C01-T1-R not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "28a81ac90a7b71a4085d8817fdaff6ddd49e809e36b874295b2abffe4934e236",
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04-T1-V state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04-T1 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C01 state=ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C01-T1 state=ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C01-T1-R state=ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52fd436ba45a02643e303c4e496b26776f88d5eb9ed19ec9e4bce0929cf81561",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs740-pinned-electrical-and-historical-authority",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs740-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs740-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 5,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": null
+  },
+  "validations": [],
+  "invocationId": "run-next-20261209T110027Z-9964e18b1adb8394",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "22f841e87c77543300275b82200ba418058d9867",
+  "invocationStartedAtUtc": "2026-12-09T11:00:27.3970464+00:00",
+  "invocationDurationMilliseconds": 70591,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS740",
+      "title": "Close bounded thermal optical acoustic VERIFY and physical foundations; ready chemical quantities RED",
+      "projectNodes": [
+        "M16-W01-C04-T1-V",
+        "M16-W01-C04-T1",
+        "M16-W01-C04",
+        "M16-W01",
+        "M16-W02",
+        "M16-W02-C01",
+        "M16-W02-C01-T1",
+        "M16-W02-C01-T1-R"
+      ]
+    },
+    "declared": {
+      "summary": "Close bounded C04 VERIFY, task, phase and completed W01 physical foundations from actual independent source/API, numerical, Discovery, diagnostic package and retained-byte recovery evidence; ready W02/C01 RED only.",
+      "value": "Preserve qualified physical laws and exact diagnostic identities while progressing into the accepted chemistry roadmap without bypassing publication or Discovery gates.",
+      "debtChanges": [
+        "Full chemistry, stoichiometry, electrochemistry and registry integration remain open; first chemical RED is test-only.",
+        "Diagnostic archives are not release authorizations; M13 and M15 stay blocked and terminal Discovery gates remain intact."
+      ],
+      "nextAction": "After durable delivery, activate M16-W02-C01 RED and stage six bounded existing chemical dimensional/unit and scoped nominal observations with 22 retained cases.",
+      "backlogItems": null,
+      "achievements": [
+        {
+          "projectNode": "M16-W01-C04-T1-V",
+          "achievement": "RS735\u2013RS737 independently qualified 28 compiled public types, 28 documentary law bindings, all 28 law directions, 143/143 focused cases, 105 frozen identities and 79 Git pins, including six read-only Discovery checks. RS738\u2013RS739 qualified two exact diagnostic archives, 125 source inputs, three project/lock pairs, two 94-row replays, NU1101/NU1403 refusals and original-lock recovery on SDK 11.0.101."
+        },
+        {
+          "projectNode": "M16-W01-C04-T1",
+          "achievement": "Reconciled bounded RED, GREEN and independent VERIFY for exact temperature/heat/balance/entropy, periodic wave/medium index, thin lens and normal acoustic intensity/power, plus bounded approximate Snell and explicit-reference sound intensity levels with typed domain and refusal boundaries."
+        },
+        {
+          "projectNode": "M16-W01-C04",
+          "achievement": "Accepted bounded C04 recipe satisfied by independent physical/numerical and compiler oracles, Documented-only API/law identities, historical compatibility, retained Discovery and exact diagnostic archive verification without publication."
+        },
+        {
+          "projectNode": "M16-W01",
+          "achievement": "All four W01 physical and measurement foundation phases are durably qualified: C01 metrology RS687, C02 mechanics and fluids RS700, C03 electrical RS719, and C04 completed by this reconciliation of RS739 retained-byte qualification."
+        }
+      ],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "README.md",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m16-thermal-optical-acoustic-closure-and-chemistry-red-readiness-rs740.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json",
+        "docs/planning/versions/M16.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs740-pinned-electrical-and-historical-authority",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs740-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs740-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M16-W01-C04-T1-V",
+        "objective": "Verify and document",
+        "kind": "subtask",
+        "parentId": "M16-W01-C04-T1",
+        "state": "done",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W01-C04-T1",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "task",
+        "parentId": "M16-W01-C04",
+        "state": "done",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W01-C04",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "phase",
+        "parentId": "M16-W01",
+        "state": "done",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W01",
+        "objective": "Physical and measurement foundations",
+        "kind": "work-package",
+        "parentId": "M16",
+        "state": "done",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W02",
+        "objective": "Chemistry and scientific integration",
+        "kind": "work-package",
+        "parentId": "M16",
+        "state": "ready",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W02-C01",
+        "objective": "Chemical quantities and solution calculations",
+        "kind": "phase",
+        "parentId": "M16-W02",
+        "state": "ready",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W02-C01-T1",
+        "objective": "Chemical quantities and solution calculations",
+        "kind": "task",
+        "parentId": "M16-W02-C01",
+        "state": "ready",
+        "completionCondition": null
+      },
+      {
+        "id": "M16-W02-C01-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M16-W02-C01-T1",
+        "state": "ready",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M16-W01",
+        "objective": "Physical and measurement foundations",
+        "kind": "work-package",
+        "parentId": "M16",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "All four W01 physical and measurement foundation phases are durably qualified: C01 metrology RS687, C02 mechanics and fluids RS700, C03 electrical RS719, and C04 completed by this reconciliation of RS739 retained-byte qualification."
+      },
+      {
+        "id": "M16-W01-C04",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "phase",
+        "parentId": "M16-W01",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Accepted bounded C04 recipe satisfied by independent physical/numerical and compiler oracles, Documented-only API/law identities, historical compatibility, retained Discovery and exact diagnostic archive verification without publication."
+      },
+      {
+        "id": "M16-W01-C04-T1",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "task",
+        "parentId": "M16-W01-C04",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Reconciled bounded RED, GREEN and independent VERIFY for exact temperature/heat/balance/entropy, periodic wave/medium index, thin lens and normal acoustic intensity/power, plus bounded approximate Snell and explicit-reference sound intensity levels with typed domain and refusal boundaries."
+      },
+      {
+        "id": "M16-W01-C04-T1-V",
+        "objective": "Verify and document",
+        "kind": "subtask",
+        "parentId": "M16-W01-C04-T1",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "RS735\u2013RS737 independently qualified 28 compiled public types, 28 documentary law bindings, all 28 law directions, 143/143 focused cases, 105 frozen identities and 79 Git pins, including six read-only Discovery checks. RS738\u2013RS739 qualified two exact diagnostic archives, 125 source inputs, three project/lock pairs, two 94-row replays, NU1101/NU1403 refusals and original-lock recovery on SDK 11.0.101."
+      },
+      {
+        "id": "M16-W02",
+        "objective": "Chemistry and scientific integration",
+        "kind": "work-package",
+        "parentId": "M16",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M16-W02-C01",
+        "objective": "Chemical quantities and solution calculations",
+        "kind": "phase",
+        "parentId": "M16-W02",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M16-W02-C01-T1",
+        "objective": "Chemical quantities and solution calculations",
+        "kind": "task",
+        "parentId": "M16-W02-C01",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M16-W02-C01-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M16-W02-C01-T1",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [
+      {
+        "id": "M16-W01",
+        "objective": "Physical and measurement foundations",
+        "kind": "work-package",
+        "parentId": "M16",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "All four W01 physical and measurement foundation phases are durably qualified: C01 metrology RS687, C02 mechanics and fluids RS700, C03 electrical RS719, and C04 completed by this reconciliation of RS739 retained-byte qualification."
+      },
+      {
+        "id": "M16-W01-C04",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "phase",
+        "parentId": "M16-W01",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Accepted bounded C04 recipe satisfied by independent physical/numerical and compiler oracles, Documented-only API/law identities, historical compatibility, retained Discovery and exact diagnostic archive verification without publication."
+      },
+      {
+        "id": "M16-W01-C04-T1",
+        "objective": "Thermodynamics, optics and acoustics",
+        "kind": "task",
+        "parentId": "M16-W01-C04",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "Reconciled bounded RED, GREEN and independent VERIFY for exact temperature/heat/balance/entropy, periodic wave/medium index, thin lens and normal acoustic intensity/power, plus bounded approximate Snell and explicit-reference sound intensity levels with typed domain and refusal boundaries."
+      },
+      {
+        "id": "M16-W01-C04-T1-V",
+        "objective": "Verify and document",
+        "kind": "subtask",
+        "parentId": "M16-W01-C04-T1",
+        "beforeState": "in-progress",
+        "afterState": "done",
+        "completionCondition": null,
+        "completed": true,
+        "achievement": "RS735\u2013RS737 independently qualified 28 compiled public types, 28 documentary law bindings, all 28 law directions, 143/143 focused cases, 105 frozen identities and 79 Git pins, including six read-only Discovery checks. RS738\u2013RS739 qualified two exact diagnostic archives, 125 source inputs, three project/lock pairs, two 94-row replays, NU1101/NU1403 refusals and original-lock recovery on SDK 11.0.101."
+      }
+    ],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS740",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS740",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "22f841e87c77543300275b82200ba418058d9867",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "074edaffdefaed3445433a18aa4a0d3b7d49fc8cd06b5eaedf1c66bb81779247"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "docs: close bounded physical foundations and ready chemical quantities RED",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

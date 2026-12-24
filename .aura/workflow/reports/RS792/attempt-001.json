@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS792",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-10T14:32:33.9928062+00:00",
+  "completedAtUtc": "2026-12-10T14:32:41.7310021+00:00",
+  "durationMilliseconds": 7738,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+    "docs/engineering/ObserveM14NodaTimeZones.cs",
+    "docs/engineering/fixtures/M14NodaTimeZones.cs"
+  ],
+  "changedPaths": [
+    "docs/engineering/ObserveM14NodaTimeZones.cs",
+    "docs/engineering/fixtures/M14NodaTimeZones.cs",
+    "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS792/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1500,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-257465b04e8e4bdcaaf3382574e1c9da\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1500000,
+      "DurationMilliseconds": 708,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS791/attempt-001.json run=RS791 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS791/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS791/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS791/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS791/preparation-proof.json pointer=/rehearsedValidationCount\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-A state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-B state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01-T1-C state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md bytes=3238\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ObserveM14NodaTimeZones.cs bytes=8225\r\n[files.replace-from-staged] CHANGED path=docs/engineering/fixtures/M14NodaTimeZones.cs bytes=6832\r\n[payload] OK operations=30 changed=3 no-change=0 verified=27 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS792/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS791/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS791 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "9cd86c1d931efc5c9a0ecbe100f252d1efc83fd49e49d20c62d2ff99a6426cb7",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS791/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS791/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS791/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS791/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-A state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-B state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01-T1-C state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497931b380ceb7c05252f5fa6cc558e9ee202226b0686e9d8b322ae555feeb92",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md",
+        "Status": 1,
+        "Summary": "bytes=3238",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "3f6f07e4108c35e79a535202741fd7041b6eeb4e28f3f2dcc9a2a45f37a78ed7",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ObserveM14NodaTimeZones.cs",
+        "Status": 1,
+        "Summary": "bytes=8225",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "52bbb72a0e9e41d1823ef772fdd87201e5b064f1c11060cac24fc6672f731a07",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/fixtures/M14NodaTimeZones.cs",
+        "Status": 1,
+        "Summary": "bytes=6832",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "105dbccaf0a4f2621a9f1593167cc6ad0b0372ca5f610b8793bf7efbf0acbfff",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs792-pinned-temporal-zone-surface",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs792-independent-nodatime-zones",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14NodaTimeZones.cs"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1200000,
+      "DurationMilliseconds": 6710,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=1200000 durationMilliseconds=6710\r\n11.0.101\r\n\r\n\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m14-rs792-nodatime-48da82b5a9eb4169942a3143440e0e5c\\m14-rs792-candidate.csproj (in 152 ms).\r\n\r\n\r\n  m14-rs792-candidate -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m14-rs792-nodatime-48da82b5a9eb4169942a3143440e0e5c\\outputs\\Release\\net11.0\\m14-rs792-candidate.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.36\r\n\r\n\r\nassembly=NodaTime, Version=3.3.7.0, Culture=neutral, PublicKeyToken=4226afe0d9b296d1; loadedDllSha256=65ac20e37ed7c2dcd058588ffa36d50ad26ea22a25eb46c416f7b7a6021867ac; tzdbProvider=TZDB: 2026f (mapping: 49); tzdbRelease=2026f\r\nruntime=.NET 11.0.1; os=Microsoft Windows 10.0.26100; architecture=X64\r\nrow=T06-synthetic-S-before expected=1|2024-03-31T00:59:59Z actual=1|2024-03-31T00:59:59Z outcome=PASS\r\nrow=T06-synthetic-S-start expected=0 actual=0 outcome=PASS\r\nrow=T06-synthetic-S-middle expected=0 actual=0 outcome=PASS\r\nrow=T06-synthetic-S-end expected=0 actual=0 outcome=PASS\r\nrow=T06-synthetic-S-after expected=1|2024-03-31T01:00:00Z actual=1|2024-03-31T01:00:00Z outcome=PASS\r\nrow=T06-synthetic-A-before expected=1|2024-10-26T23:59:59Z actual=1|2024-10-26T23:59:59Z outcome=PASS\r\nrow=T06-synthetic-A-start expected=2|2024-10-27T00:00:00Z|2024-10-27T01:00:00Z actual=2|2024-10-27T00:00:00Z|2024-10-27T01:00:00Z outcome=PASS\r\nrow=T06-synthetic-A-middle expected=2|2024-10-27T00:30:00Z|2024-10-27T01:30:00Z actual=2|2024-10-27T00:30:00Z|2024-10-27T01:30:00Z outcome=PASS\r\nrow=T06-synthetic-A-end expected=2|2024-10-27T00:59:59Z|2024-10-27T01:59:59Z actual=2|2024-10-27T00:59:59Z|2024-10-27T01:59:59Z outcome=PASS\r\nrow=T06-synthetic-A-after expected=1|2024-10-27T02:00:00Z actual=1|2024-10-27T02:00:00Z outcome=PASS\r\nrow=T06-synthetic-strict-gap expected=skipped actual=skipped outcome=PASS\r\nrow=T06-synthetic-strict-fold expected=ambiguous actual=ambiguous outcome=PASS\r\nrow=T06-synthetic-explicit-earlier expected=2024-10-27T00:30:00Z actual=2024-10-27T00:30:00Z outcome=PASS\r\nrow=T06-synthetic-explicit-later expected=2024-10-27T01:30:00Z actual=2024-10-27T01:30:00Z outcome=PASS\r\nrow=T06-synthetic-earlier-gap-refusal expected=skipped actual=skipped outcome=PASS\r\nrow=T06-synthetic-later-gap-refusal expected=skipped actual=skipped outcome=PASS\r\nrow=T06-synthetic-native-lenient-gap expected=2024-03-31T01:30:00Z actual=2024-03-31T01:30:00Z outcome=PASS\r\nrow=T06-synthetic-native-lenient-fold expected=2024-10-27T00:30:00Z actual=2024-10-27T00:30:00Z outcome=PASS\r\nrow=T06-synthetic-S-utc-before expected=3600 actual=3600 outcome=PASS\r\nrow=T06-synthetic-S-utc-at expected=7200 actual=7200 outcome=PASS\r\nrow=T06-synthetic-A-utc-before expected=7200 actual=7200 outcome=PASS\r\nrow=T06-synthetic-A-utc-at expected=3600 actual=3600 outcome=PASS\r\nrow=T06-brussels-2026f-S-before expected=1|2024-03-31T00:59:59Z actual=1|2024-03-31T00:59:59Z outcome=PASS\r\nrow=T06-brussels-2026f-S-start expected=0 actual=0 outcome=PASS\r\nrow=T06-brussels-2026f-S-middle expected=0 actual=0 outcome=PASS\r\nrow=T06-brussels-2026f-S-end expected=0 actual=0 outcome=PASS\r\nrow=T06-brussels-2026f-S-after expected=1|2024-03-31T01:00:00Z actual=1|2024-03-31T01:00:00Z outcome=PASS\r\nrow=T06-brussels-2026f-A-before expected=1|2024-10-26T23:59:59Z actual=1|2024-10-26T23:59:59Z outcome=PASS\r\nrow=T06-brussels-2026f-A-start expected=2|2024-10-27T00:00:00Z|2024-10-27T01:00:00Z actual=2|2024-10-27T00:00:00Z|2024-10-27T01:00:00Z outcome=PASS\r\nrow=T06-brussels-2026f-A-middle expected=2|2024-10-27T00:30:00Z|2024-10-27T01:30:00Z actual=2|2024-10-27T00:30:00Z|2024-10-27T01:30:00Z outcome=PASS\r\nrow=T06-brussels-2026f-A-end expected=2|2024-10-27T00:59:59Z|2024-10-27T01:59:59Z actual=2|2024-10-27T00:59:59Z|2024-10-27T01:59:59Z outcome=PASS\r\nrow=T06-brussels-2026f-A-after expected=1|2024-10-27T02:00:00Z actual=1|2024-10-27T02:00:00Z outcome=PASS\r\nrow=T06-brussels-2026f-strict-gap expected=skipped actual=skipped outcome=PASS\r\nrow=T06-brussels-2026f-strict-fold expected=ambiguous actual=ambiguous outcome=PASS\r\nrow=T06-brussels-2026f-explicit-earlier expected=2024-10-27T00:30:00Z actual=2024-10-27T00:30:00Z outcome=PASS\r\nrow=T06-brussels-2026f-explicit-later expected=2024-10-27T01:30:00Z actual=2024-10-27T01:30:00Z outcome=PASS\r\nrow=T06-brussels-2026f-earlier-gap-refusal expected=skipped actual=skipped outcome=PASS\r\nrow=T06-brussels-2026f-later-gap-refusal expected=skipped actual=skipped outcome=PASS\r\nrow=T06-brussels-2026f-native-lenient-gap expected=2024-03-31T01:30:00Z actual=2024-03-31T01:30:00Z outcome=PASS\r\nrow=T06-brussels-2026f-native-lenient-fold expected=2024-10-27T00:30:00Z actual=2024-10-27T00:30:00Z outcome=PASS\r\nrow=T06-brussels-2026f-S-utc-before expected=3600 actual=3600 outcome=PASS\r\nrow=T06-brussels-2026f-S-utc-at expected=7200 actual=7200 outcome=PASS\r\nrow=T06-brussels-2026f-A-utc-before expected=7200 actual=7200 outcome=PASS\r\nrow=T06-brussels-2026f-A-utc-at expected=3600 actual=3600 outcome=PASS\r\nrow=T06-fixed-offset-gap expected=1|2024-03-31T00:30:00Z actual=1|2024-03-31T00:30:00Z outcome=PASS\r\nrow=T06-fixed-offset-fold expected=1|2024-10-27T00:30:00Z actual=1|2024-10-27T00:30:00Z outcome=PASS\r\nMATH-RS792-NODATIME-ZONES|rows=46|mismatches=0|PASS\r\n\r\n\r\nworkspace=build\\artifacts\\m14-rs792-nodatime-48da82b5a9eb4169942a3143440e0e5c; lockSha256=414be04465c2c633728aa22f2de7e087b853e7d211a7600fe6dc266a48e912b3; fixtureSha256=105dbccaf0a4f2621a9f1593167cc6ad0b0372ca5f610b8793bf7efbf0acbfff; archiveSha256=19a0721939061e86911c01efb044a148d5ad40558fe46fe5fd02bf5baf81d243; dllSha256=65ac20e37ed7c2dcd058588ffa36d50ad26ea22a25eb46c416f7b7a6021867ac; audit=true\r\nMATH-RS792-NODATIME-RUNTIME|locked=true|loadedIdentity=true|zoneOracles=46|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261210T143137Z-c5d41d8cd3e352d9",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "a5e4043f51d7cd102242f99e4eb1e43c0d1d15fd",
+  "invocationStartedAtUtc": "2026-12-10T14:31:37.5183161+00:00",
+  "invocationDurationMilliseconds": 64212,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS792",
+      "title": "Observe independent synthetic and version-pinned named-zone mappings",
+      "projectNodes": [
+        "M14-W01-C01-T1-B"
+      ]
+    },
+    "declared": {
+      "summary": "Observe independent synthetic and TZDB 2026f Brussels gap/fold boundaries, strict refusal and explicit mapping against 46 literal rows.",
+      "value": "Establish finite version-pinned zone mapping evidence and distinguish offsets, skipped local values and ambiguous local values.",
+      "debtChanges": [
+        "Clock/time-scale and broader zone/calendar scope remain unqualified; observation reconciliation and provider decision remain open.",
+        "M13/M15/M16 gates unchanged."
+      ],
+      "nextAction": "After durable delivery, reconcile all temporal observation receipts and explicitly dispose deferred semantics before readying Decision.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/ObserveM14NodaTimeZones.cs",
+        "docs/engineering/fixtures/M14NodaTimeZones.cs",
+        "docs/planning/decisions/m14-nodatime-zone-oracles-rs792.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs792-pinned-temporal-zone-surface",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs792-independent-nodatime-zones",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M14-W01-C01-T1-B",
+        "objective": "Observation",
+        "kind": "subtask",
+        "parentId": "M14-W01-C01-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS792",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS792",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "a5e4043f51d7cd102242f99e4eb1e43c0d1d15fd",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "dfa0fef8c59d831ca5e0fb013adcef0934be71951ed97b48e59021c50df98223"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: observe synthetic and version-pinned NodaTime zone boundaries",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

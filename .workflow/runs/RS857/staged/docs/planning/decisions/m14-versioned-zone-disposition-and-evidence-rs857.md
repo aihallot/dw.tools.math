@@ -1,0 +1,7 @@
+# M14 C04 — Bounded zone disposition and reference reconciliation (RS857)
+
+RS856 delivered at `ed2bbe5670f1922286758bd0bc004b6b68640d19`, attempt 001, first-pass success, executor 0.1.82. The durable receipt records four exact archive readbacks, four retained project/lock identities, two successful consumer replays, NU1101 and NU1403 refusals and exact same-host recovery without rebuilding. No shared publication or boundary violations.
+
+Reconcile the frozen 71+18 reference corpus into the four delivered independent evidence partitions (33, 35, 17, 4); the ledger is an attribution of evidence, not a new execution of 89 distinct provider rows. Verify actual receipt markers, retained compiler evidence, and exact package readback/refusal/replay evidence. Record the eight zone types as Documented-only with declared public member rosters including record synthesis, source blobs and no provider registry admission. Independently compare actual compiled declared member names/cardinalities with this roster; the RS853 actual compiler gate remains the signature/refusal evidence. Preserve the existing four AgentCallable IDs, matching bundle and CLR bindings, zero BrokerReady entries and the historical C02/C03 dispositions.
+
+Keep GREEN active pending local validation. Run the new disposition/receipt tests with the 101 retained zone tests. No product code, package, registry or skill mutation; no promotion or publication. After delivery reconcile GREEN and ready VERIFY through the native plan. Roadmap 0.1.524.

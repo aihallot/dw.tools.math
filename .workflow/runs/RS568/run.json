@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS568",
+  "title": "Independently verify retained explicit AOT trimming and single-file analyzer observation",
+  "state": "prepared",
+  "commitMessage": "test: verify retained AOT trimming analyzer evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS567 and reconstruct four isolated analyzer dispositions from retained evidence.",
+    "value": "Verify exact input and command rosters, lock identities, diagnostic projection and ten negative controls without replay.",
+    "debtChanges": [
+      "Retained evidence review, not independent compiler provenance or evaluated property trace. RS562 final lock hashes remain unrecorded.",
+      "Bounded win-x64 observation only; no blanket compatibility, production annotation or package publication."
+    ],
+    "nextAction": "Decide scoped AOT and trimming support and package implications before further C04 certification.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-aot-analyzer-evidence-rs567.json",
+    "docs/planning/decisions/m12-aot-analyzer-retained-verification-rs568.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs568-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs568-retained-aot-analyzers",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-aot-analyzer-observation"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

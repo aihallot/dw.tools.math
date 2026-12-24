@@ -1,0 +1,1661 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped-developer-facing-stoichiometry-api-disposition",
+  "sourceResultCommit": "d26f335dacb0c2c48008c0eb1379d93e5179e010",
+  "preGreenResultCommit": "0adc343e72c5f493ce9e1f2e2dfc68fcb4451cb2",
+  "scope": "Nine additive public Scientific types in eight added production files (one internal-only file). All named type members Documented-only. Expected member shapes are bounded source/compiled-consumer observations; independent exact binary member accounting remains open.",
+  "typeNotation": "CLR namespace-qualified names; angle-bracket generic and Nullable<T> notation; reference nullability recorded separately from CLR type identity; out modifier separate.",
+  "entries": [
+    {
+      "type": "Dw.Tools.Math.Scientific.StoichiometricSide",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ChemicalSpecies.cs",
+      "sourceGitBlob": "796f9b0432d9b88c65209d3a66c005379d23a623",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "enum-int32",
+        "values": [
+          {
+            "name": "Left",
+            "value": 1
+          },
+          {
+            "name": "Right",
+            "value": 2
+          }
+        ],
+        "publicConstructors": 0,
+        "publicDeclaredMethodsIncludingAccessors": 0,
+        "publicStaticLiteralFields": 2,
+        "enumUnderlyingValueField": "value__"
+      },
+      "reason": "Explicit caller side; zero not admitted.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.ChemicalSpecies",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ChemicalSpecies.cs",
+      "sourceGitBlob": "796f9b0432d9b88c65209d3a66c005379d23a623",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 1,
+        "constructorParameterTypes": [
+          "Dw.Tools.Math.Scientific.ChemicalDataProvenance",
+          "Dw.Tools.Math.Scientific.StoichiometricSide",
+          "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>",
+          "System.Nullable<System.Numerics.BigInteger>"
+        ],
+        "properties": [
+          {
+            "name": "Provenance",
+            "type": "Dw.Tools.Math.Scientific.ChemicalDataProvenance"
+          },
+          {
+            "name": "Side",
+            "type": "Dw.Tools.Math.Scientific.StoichiometricSide"
+          },
+          {
+            "name": "ComponentCounts",
+            "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>"
+          },
+          {
+            "name": "Charge",
+            "type": "System.Nullable<System.Numerics.BigInteger>"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 4,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Immutable unadmitted caller declaration; explicit charge and provenance.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ChemicalEquation.cs",
+      "sourceGitBlob": "cfaa73024fa339bb49a1c23e517287af24f567c1",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [
+          {
+            "name": "ComponentIds",
+            "type": "System.Collections.Immutable.ImmutableArray<System.String>"
+          },
+          {
+            "name": "Species",
+            "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.ChemicalSpecies>"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 3,
+        "publicDeclaredFields": 0,
+        "namedMethods": [
+          {
+            "member": "TryCreate",
+            "resultType": "Dw.Tools.Math.Scientific.StoichiometryStatus",
+            "parameters": [
+              {
+                "name": "componentIds",
+                "type": "System.Collections.Immutable.ImmutableArray<System.String>",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "species",
+                "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.ChemicalSpecies>",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "equation",
+                "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+                "modifier": "out",
+                "optional": false
+              },
+              {
+                "name": "cancellationToken",
+                "type": "System.Threading.CancellationToken",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "Admitted immutable equation only through typed TryCreate; no formula parser.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.StoichiometryStatus",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/StoichiometricConservationResult.cs",
+      "sourceGitBlob": "34487a16daf0bf464f87c79c7815fcaf79972620",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "enum-int32",
+        "values": [
+          {
+            "name": "Success",
+            "value": 1
+          },
+          {
+            "name": "InvalidDeclaration",
+            "value": 2
+          },
+          {
+            "name": "UnsupportedModel",
+            "value": 3
+          },
+          {
+            "name": "ResourceLimit",
+            "value": 4
+          },
+          {
+            "name": "Cancelled",
+            "value": 5
+          },
+          {
+            "name": "InvalidBalance",
+            "value": 6
+          },
+          {
+            "name": "InvalidAmount",
+            "value": 7
+          },
+          {
+            "name": "NoNonzeroBalance",
+            "value": 8
+          },
+          {
+            "name": "Underdetermined",
+            "value": 9
+          },
+          {
+            "name": "NoStrictlyPositiveBalance",
+            "value": 10
+          }
+        ],
+        "publicConstructors": 0,
+        "publicDeclaredMethodsIncludingAccessors": 0,
+        "publicStaticLiteralFields": 10,
+        "enumUnderlyingValueField": "value__"
+      },
+      "reason": "Typed status vocabulary; zero not a named outcome.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.StoichiometricConservationResult",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/StoichiometricConservationResult.cs",
+      "sourceGitBlob": "34487a16daf0bf464f87c79c7815fcaf79972620",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [
+          {
+            "name": "Status",
+            "type": "Dw.Tools.Math.Scientific.StoichiometryStatus"
+          },
+          {
+            "name": "Residuals",
+            "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>"
+          },
+          {
+            "name": "IsBalanced",
+            "type": "System.Nullable<System.Boolean>"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 3,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Completed signed residuals distinct from balanced result; nonpartial refusal.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.ExactStoichiometry",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/ExactStoichiometry.cs",
+      "sourceGitBlob": "a54e152297b0a8057c7be13d5a6dc83e5c3a57b5",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "static-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [],
+        "publicDeclaredMethodsIncludingAccessors": 3,
+        "publicDeclaredFields": 0,
+        "namedMethods": [
+          {
+            "member": "CheckConservation",
+            "resultType": "Dw.Tools.Math.Scientific.StoichiometricConservationResult",
+            "parameters": [
+              {
+                "name": "equation",
+                "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "coefficients",
+                "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "maximumOperations",
+                "type": "System.Int32",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": 65536
+              },
+              {
+                "name": "cancellationToken",
+                "type": "System.Threading.CancellationToken",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": "default"
+              }
+            ]
+          },
+          {
+            "member": "Balance",
+            "resultType": "Dw.Tools.Math.Scientific.StoichiometricBalance",
+            "parameters": [
+              {
+                "name": "equation",
+                "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "maximumOperations",
+                "type": "System.Int32",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": 65536
+              },
+              {
+                "name": "cancellationToken",
+                "type": "System.Threading.CancellationToken",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": "default"
+              }
+            ]
+          },
+          {
+            "member": "CalculateLimitingExtent",
+            "resultType": "Dw.Tools.Math.Scientific.LimitingReagentResult",
+            "parameters": [
+              {
+                "name": "equation",
+                "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "coefficients",
+                "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "availableAmounts",
+                "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.StoichiometricAmount>",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "completeConversion",
+                "type": "System.Boolean",
+                "modifier": "value",
+                "optional": false
+              },
+              {
+                "name": "maximumOperations",
+                "type": "System.Int32",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": 65536
+              },
+              {
+                "name": "cancellationToken",
+                "type": "System.Threading.CancellationToken",
+                "modifier": "value",
+                "optional": true,
+                "defaultValue": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "Three distinct exact named operations; shared bounded arithmetic, no selection or physical prediction.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.StoichiometricBalance",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/StoichiometricBalance.cs",
+      "sourceGitBlob": "43f75c83456d44a67349f4f61e7d03ca22a4c702",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [
+          {
+            "name": "Status",
+            "type": "Dw.Tools.Math.Scientific.StoichiometryStatus"
+          },
+          {
+            "name": "Coefficients",
+            "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>"
+          },
+          {
+            "name": "Rank",
+            "type": "System.Nullable<System.Int32>"
+          },
+          {
+            "name": "Nullity",
+            "type": "System.Nullable<System.Int32>"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 4,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Primitive positive nullity-one success only; nonpartial refusals.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.StoichiometricAmount",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/StoichiometricAmount.cs",
+      "sourceGitBlob": "6d5baa1013c1de03a4edc7e364da6998910eeab4",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 1,
+        "constructorParameterTypes": [
+          "System.String",
+          "dw.quantities.AmountOfSubstance"
+        ],
+        "properties": [
+          {
+            "name": "EntityId",
+            "type": "System.String"
+          },
+          {
+            "name": "Amount",
+            "type": "dw.quantities.AmountOfSubstance"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 2,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Immutable identity-bound amount declaration; nominal nonnegative admission.",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "type": "Dw.Tools.Math.Scientific.LimitingReagentResult",
+      "assembly": "dw.tools.math.scientific",
+      "source": "src/projects/dw.tools.math.scientific/LimitingReagentResult.cs",
+      "sourceGitBlob": "f426a046495db3259347608e61e727a0f5abc106",
+      "exposure": "Documented",
+      "scope": "all declared public members of this named type, including any compiler-synthesized public members",
+      "expectedCompiledShape": {
+        "category": "sealed-class",
+        "publicConstructors": 0,
+        "constructorParameterTypes": [],
+        "properties": [
+          {
+            "name": "Status",
+            "type": "Dw.Tools.Math.Scientific.StoichiometryStatus"
+          },
+          {
+            "name": "ExtentInMoles",
+            "type": "System.Nullable<dw.quantities.ExactRational>"
+          },
+          {
+            "name": "LimitingInputIds",
+            "type": "System.Collections.Immutable.ImmutableArray<System.String>"
+          },
+          {
+            "name": "RemainingInputs",
+            "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.StoichiometricAmount>"
+          },
+          {
+            "name": "ProducedOutputs",
+            "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.StoichiometricAmount>"
+          }
+        ],
+        "publicDeclaredMethodsIncludingAccessors": 5,
+        "publicDeclaredFields": 0,
+        "namedMethods": []
+      },
+      "reason": "Named exact reaction coordinate, all exact ties and identity-ordered amounts only on success.",
+      "agentCallable": false,
+      "brokerReady": false
+    }
+  ],
+  "internalSource": [
+    {
+      "path": "src/projects/dw.tools.math.scientific/StoichiometryArithmeticContext.cs",
+      "sourceGitBlob": "6c60f5422376d336c6a1c6c5f2cd6fa7a28d7193",
+      "disposition": "New internal per-invocation checked context, inaccessible in actual compiler negative case."
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+      "sourceGitBlob": "dbb2f3edab2e6763eeddc13424b72c76fb17a999",
+      "disposition": "Unmodified existing helper reused by context."
+    }
+  ],
+  "modifiedHistoricalSources": [],
+  "sourceGraph": {
+    "change": false,
+    "scientificCoreEdge": "retained",
+    "projectLockCatalogueWireChange": false,
+    "qualification": "pending independent C02 VERIFY and diagnostic package consumer qualification"
+  },
+  "productionSourceDelta": [
+    {
+      "path": "src/projects/dw.tools.math.scientific/ChemicalEquation.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "cfaa73024fa339bb49a1c23e517287af24f567c1"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ChemicalSpecies.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "796f9b0432d9b88c65209d3a66c005379d23a623"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactStoichiometry.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "a54e152297b0a8057c7be13d5a6dc83e5c3a57b5"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/LimitingReagentResult.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "f426a046495db3259347608e61e727a0f5abc106"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/StoichiometricAmount.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "6d5baa1013c1de03a4edc7e364da6998910eeab4"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/StoichiometricBalance.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "43f75c83456d44a67349f4f61e7d03ca22a4c702"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/StoichiometricConservationResult.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "34487a16daf0bf464f87c79c7815fcaf79972620"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/StoichiometryArithmeticContext.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "6c60f5422376d336c6a1c6c5f2cd6fa7a28d7193"
+    }
+  ],
+  "testSourceDelta": {
+    "added": [
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometricBalanceGreenTests.cs",
+        "preGreenGitBlob": null,
+        "sourceGitBlob": "bdb184a73d909bca081dca4f43df3346ea887519"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometricConservationGreenTests.cs",
+        "preGreenGitBlob": null,
+        "sourceGitBlob": "d05259ab3d98fec7b6b6147e5742662ea64efa4f"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometricExtentGreenTests.cs",
+        "preGreenGitBlob": null,
+        "sourceGitBlob": "3ded46528c06f2aaa869256640c96091257e2475"
+      }
+    ],
+    "modified": [
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentChemicalQuantitiesApiTests.cs",
+        "preGreenGitBlob": "f656ce0e65702ddbd5f6ea947707edb551b998d3",
+        "sourceGitBlob": "41b113d3c4f98d96b57d73b4298b68c4006e6a67"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs",
+        "preGreenGitBlob": "11e18dd83e459f3e0a482c9520aa6ff765be198c",
+        "sourceGitBlob": "2b9f7a490b732469503b585b1bd3d29a1d7bd7bb"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs",
+        "preGreenGitBlob": "af21e35d37ee06abce610637b592c8ab9a20e9f0",
+        "sourceGitBlob": "3ad27f301c357f4ca727ca58c24ebd77efdcf5af"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs",
+        "preGreenGitBlob": "9f0618d68cae9b7c0badabc81958f3b7d8531722",
+        "sourceGitBlob": "5a5c0ffc381e92279985b3cc5b4b18dbd0559617"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryRedTests.cs",
+        "preGreenGitBlob": "e851256c17836cc486d9fa2cd7bd55b6d7a91cf9",
+        "sourceGitBlob": "fc73534529af6a34dec2d8eb9f2008e9f62fb266"
+      },
+      {
+        "path": "tests/projects/dw.tools.math.scientific.tests/M16StoichiometryReferenceRedTests.cs",
+        "preGreenGitBlob": "f1ecf4fcf93922b90f1cf2ec981ebc176e2dc7fc",
+        "sourceGitBlob": "2c179f9dd6538ce1ceaf2fc537ca1cadd3cc1357"
+      }
+    ]
+  },
+  "engineeringSourceDelta": [
+    {
+      "path": "docs/engineering/VerifyM16StoichiometryCompilerContracts.cs",
+      "preGreenGitBlob": null,
+      "sourceGitBlob": "193968f534141295457e3a18b787f5153a437fa5"
+    }
+  ],
+  "retainedDiscovery": [
+    {
+      "path": "docs/discovery/qualification/m8-discovery-manifest.json",
+      "gitBlobSha": "065d492925b67b327b28f9a8dc22620351b46bfb",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    },
+    {
+      "path": ".agents/skills/dw-tools-math/references/manifest.json",
+      "gitBlobSha": "c4a1b2b55a7f67c644efd314ff76c1ab24a8d717",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    },
+    {
+      "path": "docs/discovery/qualification/m8-selected-clr-bindings.json",
+      "gitBlobSha": "37d3010858063d3b236f46ca48f5ec84dbe203f7",
+      "baselineCommit": "1f8f549ce1c83174610b843316372cf32b4c7345"
+    }
+  ],
+  "admittedCapabilityIds": [
+    "math.quantity.exact-pipeline.evaluate",
+    "math.replay.try-evaluate",
+    "math.ir.canonical.encode",
+    "math.ir.hash.semantic"
+  ],
+  "lawIdentityPolicy": {
+    "namespace": "math.law.stoichiometry",
+    "status": "stable-documented-law-identities-not-registry-admission",
+    "distinctLawIds": 3,
+    "bindings": 3,
+    "namedSignatures": 3,
+    "exactNamedSignatures": 3,
+    "finiteNamedSignatures": 0,
+    "reason": "One documentary law identity per named exact calculation. TryCreate is admission, not a separate mathematical law. No runtime registry identity or capability grant.",
+    "registryOwnerGate": "M16-W02-C04",
+    "sharedMetadataAuthority": "M13",
+    "qualifiedRegistryAdmission": false
+  },
+  "laws": [
+    {
+      "lawId": "math.law.stoichiometry.check-conservation",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "exact-integer-signed-residuals",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.ExactStoichiometry",
+        "member": "CheckConservation",
+        "resultType": "Dw.Tools.Math.Scientific.StoichiometricConservationResult",
+        "parameters": [
+          {
+            "name": "equation",
+            "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "coefficients",
+            "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "maximumOperations",
+            "type": "System.Int32",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": 65536
+          },
+          {
+            "name": "cancellationToken",
+            "type": "System.Threading.CancellationToken",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": "default"
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/ExactStoichiometry.cs",
+      "sourceGitBlob": "a54e152297b0a8057c7be13d5a6dc83e5c3a57b5",
+      "evidenceRun": "RS759",
+      "compilerEvidence": "RS762"
+    },
+    {
+      "lawId": "math.law.stoichiometry.balance",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "exact-rational-nullity-one-positive-primitive",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.ExactStoichiometry",
+        "member": "Balance",
+        "resultType": "Dw.Tools.Math.Scientific.StoichiometricBalance",
+        "parameters": [
+          {
+            "name": "equation",
+            "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "maximumOperations",
+            "type": "System.Int32",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": 65536
+          },
+          {
+            "name": "cancellationToken",
+            "type": "System.Threading.CancellationToken",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": "default"
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/ExactStoichiometry.cs",
+      "sourceGitBlob": "a54e152297b0a8057c7be13d5a6dc83e5c3a57b5",
+      "evidenceRun": "RS760",
+      "compilerEvidence": "RS762"
+    },
+    {
+      "lawId": "math.law.stoichiometry.limiting-extent",
+      "exposure": "Documented",
+      "registryAdmission": false,
+      "numericModel": "exact-rational-complete-conversion-supplied-balance",
+      "binding": {
+        "assembly": "dw.tools.math.scientific",
+        "type": "Dw.Tools.Math.Scientific.ExactStoichiometry",
+        "member": "CalculateLimitingExtent",
+        "resultType": "Dw.Tools.Math.Scientific.LimitingReagentResult",
+        "parameters": [
+          {
+            "name": "equation",
+            "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "coefficients",
+            "type": "System.Collections.Immutable.ImmutableArray<System.Numerics.BigInteger>",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "availableAmounts",
+            "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.StoichiometricAmount>",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "completeConversion",
+            "type": "System.Boolean",
+            "modifier": "value",
+            "optional": false
+          },
+          {
+            "name": "maximumOperations",
+            "type": "System.Int32",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": 65536
+          },
+          {
+            "name": "cancellationToken",
+            "type": "System.Threading.CancellationToken",
+            "modifier": "value",
+            "optional": true,
+            "defaultValue": "default"
+          }
+        ]
+      },
+      "source": "src/projects/dw.tools.math.scientific/ExactStoichiometry.cs",
+      "sourceGitBlob": "a54e152297b0a8057c7be13d5a6dc83e5c3a57b5",
+      "evidenceRun": "RS761",
+      "compilerEvidence": "RS762"
+    }
+  ],
+  "admissionBinding": {
+    "assembly": "dw.tools.math.scientific",
+    "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+    "member": "TryCreate",
+    "resultType": "Dw.Tools.Math.Scientific.StoichiometryStatus",
+    "parameters": [
+      {
+        "name": "componentIds",
+        "type": "System.Collections.Immutable.ImmutableArray<System.String>",
+        "modifier": "value",
+        "optional": false
+      },
+      {
+        "name": "species",
+        "type": "System.Collections.Immutable.ImmutableArray<Dw.Tools.Math.Scientific.ChemicalSpecies>",
+        "modifier": "value",
+        "optional": false
+      },
+      {
+        "name": "equation",
+        "type": "Dw.Tools.Math.Scientific.ChemicalEquation",
+        "modifier": "out",
+        "optional": false
+      },
+      {
+        "name": "cancellationToken",
+        "type": "System.Threading.CancellationToken",
+        "modifier": "value",
+        "optional": true,
+        "defaultValue": "default"
+      }
+    ],
+    "exposure": "Documented",
+    "registryAdmission": false,
+    "evidenceRun": "RS759",
+    "compilerEvidence": "RS762"
+  },
+  "referenceOracles": [
+    {
+      "path": "docs/planning/evidence/m16-stoichiometry-reference-oracles-rs757.json",
+      "sourceGitBlob": "1fb848c0f6af8128693ac6ce5199e56f238cdc8f",
+      "corpus": "RS757",
+      "sourceResultCommit": "33f743e04e1e473fa752f957786c3bac52c03f92"
+    }
+  ],
+  "referenceCoverage": {
+    "counts": {
+      "declarations": 6,
+      "rankCertificates": 6,
+      "uniquePrimitive": 3,
+      "mathematicalRefusals": 3,
+      "signedResidualRows": 8,
+      "balancedResidualRows": 6,
+      "unbalancedResidualRows": 2,
+      "extentRows": 5,
+      "referenceRecords": 25,
+      "successfulObservations": 22,
+      "expectedOnlyRefusals": 18
+    },
+    "rows": [
+      {
+        "id": "four-column",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "nonuniform",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "charge-resolves",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "ambiguous",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "zero-slot",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "full-rank",
+        "category": "declaration",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AdmitAllSixFrozenDeclarationsInCallerOrder",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "four-column",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "unique-primitive-balance",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-primitive-result"
+      },
+      {
+        "id": "nonuniform",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "unique-primitive-balance",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-primitive-result"
+      },
+      {
+        "id": "charge-resolves",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "unique-primitive-balance",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-primitive-result"
+      },
+      {
+        "id": "ambiguous",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "underdetermined",
+        "observedOutcome": "Underdetermined",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-nonpartial-mathematical-refusal"
+      },
+      {
+        "id": "zero-slot",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "no-strictly-positive-balance",
+        "observedOutcome": "NoStrictlyPositiveBalance",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-nonpartial-mathematical-refusal"
+      },
+      {
+        "id": "full-rank",
+        "category": "rank-certificate",
+        "corpus": "RS757",
+        "expected": "no-nonzero-balance",
+        "observedOutcome": "NoNonzeroBalance",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "AllSixFrozenRankCertificatesExerciseActualBalanceFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-nonpartial-mathematical-refusal"
+      },
+      {
+        "id": "four-column-balanced",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "nonuniform-primitive",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "nonuniform-scaled",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "nonuniform-changed",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": false,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "charge-balanced",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "charge-only-mismatch",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": false,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "ambiguous-positive-first",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "ambiguous-positive-second",
+        "category": "signed-residual",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "isBalanced": true,
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "AllEightFrozenResidualRowsExerciseActualExactFacade",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "first-limits",
+        "category": "limiting-extent",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AllFiveFrozenExtentCasesExerciseActualNamedFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-extent-ties-remaining-produced; intermediate ratios remain reference-only"
+      },
+      {
+        "id": "tie",
+        "category": "limiting-extent",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AllFiveFrozenExtentCasesExerciseActualNamedFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-extent-ties-remaining-produced; intermediate ratios remain reference-only"
+      },
+      {
+        "id": "zero-available",
+        "category": "limiting-extent",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AllFiveFrozenExtentCasesExerciseActualNamedFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-extent-ties-remaining-produced; intermediate ratios remain reference-only"
+      },
+      {
+        "id": "second-limits",
+        "category": "limiting-extent",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AllFiveFrozenExtentCasesExerciseActualNamedFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-extent-ties-remaining-produced; intermediate ratios remain reference-only"
+      },
+      {
+        "id": "two-outputs",
+        "category": "limiting-extent",
+        "corpus": "RS757",
+        "observedOutcome": "Success",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AllFiveFrozenExtentCasesExerciseActualNamedFacade",
+          "retainedInRun": "RS761"
+        },
+        "disposition": "actual-extent-ties-remaining-produced; intermediate ratios remain reference-only"
+      }
+    ],
+    "refusalRows": [
+      {
+        "id": "duplicate-species",
+        "corpus": "RS757",
+        "expected": "invalid-declaration",
+        "witness": "same species identity on two columns including across sides",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-declaration",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "InvalidDeclarationsRefuseWithoutEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "missing-side",
+        "corpus": "RS757",
+        "expected": "invalid-declaration",
+        "witness": "all columns declared left",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-declaration",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "InvalidDeclarationsRefuseWithoutEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "negative-component",
+        "corpus": "RS757",
+        "expected": "invalid-declaration",
+        "witness": "one component count -1",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-declaration",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "BoundedShapeDomainAndMagnitudeAdmissionHaveExplicitPrecedence",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "missing-charge",
+        "corpus": "RS757",
+        "expected": "invalid-declaration",
+        "witness": "charge entry omitted for one species; explicit zero is required",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "actual-declaration",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "InvalidDeclarationsRefuseWithoutEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "empty-component-column",
+        "corpus": "RS757",
+        "expected": "unsupported-model",
+        "witness": "one species has no positive component count",
+        "observedOutcome": "UnsupportedModel",
+        "disposition": "actual-model-refusal",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "BoundedShapeDomainAndMagnitudeAdmissionHaveExplicitPrecedence",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "unbound-provenance",
+        "corpus": "RS757",
+        "expected": "invalid-declaration",
+        "witness": "missing caller source or source version",
+        "observedOutcome": "InvalidDeclaration",
+        "disposition": "equivalent-missing-provenance-object",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "InvalidDeclarationsRefuseWithoutEquation",
+          "retainedInRun": "RS761"
+        },
+        "limitation": "Literal missing/empty source and source version must be independently replayed at ChemicalDataProvenance construction; actual equation refusal uses null provenance."
+      },
+      {
+        "id": "shape-over-limit",
+        "corpus": "RS757",
+        "expected": "resource-limit",
+        "witness": "17 species or 17 component rows before allocating matrix",
+        "observedOutcome": "ResourceLimit",
+        "disposition": "actual-shape-refusal",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "BoundedShapeDomainAndMagnitudeAdmissionHaveExplicitPrecedence",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "oversized-operand",
+        "corpus": "RS757",
+        "expected": "resource-limit",
+        "witness": "positive integer 2^4096, 4097 bits, even multiplied by zero",
+        "observedOutcome": "ResourceLimit",
+        "disposition": "actual-operand-refusal-plus-retained-substrate",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "OperandAndShapeBudgetsPrecedeNumericAndModelShortcuts",
+          "retainedInRun": "RS761"
+        },
+        "limitation": "RS756 observed zero multiplied by 2^4096 in the internal helper; actual extent admission refuses oversized coefficient/amount even with zero/domain shortcuts. Independent VERIFY must preserve the distinction."
+      },
+      {
+        "id": "oversized-intermediate",
+        "corpus": "RS757",
+        "expected": "resource-limit",
+        "witness": "multiply 2^4095 by 2; 4097-bit product",
+        "observedOutcome": "ResourceLimit",
+        "disposition": "actual-intermediate-refusal",
+        "evidence": {
+          "runId": "RS759",
+          "testClass": "M16StoichiometricConservationGreenTests",
+          "method": "CheckedOperationsAndMagnitudeRefuseWithoutPartialRows",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "operation-budget",
+        "corpus": "RS757",
+        "expected": "resource-limit",
+        "witness": "checked arithmetic operation counter would exceed admitted limit",
+        "observedOutcome": "ResourceLimit",
+        "disposition": "actual-shared-budget-refusal",
+        "evidence": {
+          "runId": "RS760",
+          "testClass": "M16StoichiometricBalanceGreenTests",
+          "method": "ExactSharedOperationBudgetIncludesFinalConservationVerification",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "cancelled",
+        "corpus": "RS757",
+        "expected": "cancelled",
+        "witness": "pre-cancelled valid request; no partial answer",
+        "observedOutcome": "Cancelled",
+        "disposition": "actual-cancellation",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "ExplicitModelCancellationInvalidRequestAndImmutableResultAreDistinct",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "unbalanced-supplied",
+        "corpus": "RS757",
+        "expected": "invalid-balance",
+        "witness": "nonuniform [4,3,5], residuals [-2,-1,0]",
+        "observedOutcome": "InvalidBalance",
+        "disposition": "actual-supplied-balance-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "SuppliedBalanceMustBePositivePrimitiveAndConservedForThisEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "nonprimitive-supplied",
+        "corpus": "RS757",
+        "expected": "invalid-balance",
+        "witness": "nonuniform [8,6,12] is conserved but not primitive for canonical extent",
+        "observedOutcome": "InvalidBalance",
+        "disposition": "actual-supplied-balance-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "SuppliedBalanceMustBePositivePrimitiveAndConservedForThisEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "zero-coefficient",
+        "corpus": "RS757",
+        "expected": "invalid-balance",
+        "witness": "one supplied magnitude is zero",
+        "observedOutcome": "InvalidBalance",
+        "disposition": "actual-supplied-balance-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "SuppliedBalanceMustBePositivePrimitiveAndConservedForThisEquation",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "negative-amount",
+        "corpus": "RS757",
+        "expected": "invalid-amount",
+        "witness": "available amount -1",
+        "observedOutcome": "ArgumentOutOfRangeException",
+        "disposition": "actual-nominal-admission",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AvailableAmountsRequireExactlyOneLeftIdentityAndNominalNonnegativeAdmission",
+          "retainedInRun": "RS761"
+        },
+        "limitation": "Negative AmountOfSubstance is rejected before extent; no signed raw amount API or InvalidAmount runtime result for this witness."
+      },
+      {
+        "id": "missing-input",
+        "corpus": "RS757",
+        "expected": "invalid-amount",
+        "witness": "only one amount supplied for two left species",
+        "observedOutcome": "InvalidAmount",
+        "disposition": "actual-identity-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AvailableAmountsRequireExactlyOneLeftIdentityAndNominalNonnegativeAdmission",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "duplicate-input",
+        "corpus": "RS757",
+        "expected": "invalid-amount",
+        "witness": "two available amounts for the same left identity",
+        "observedOutcome": "InvalidAmount",
+        "disposition": "actual-identity-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AvailableAmountsRequireExactlyOneLeftIdentityAndNominalNonnegativeAdmission",
+          "retainedInRun": "RS761"
+        }
+      },
+      {
+        "id": "unknown-input",
+        "corpus": "RS757",
+        "expected": "invalid-amount",
+        "witness": "available amount assigned to a right or unknown species",
+        "observedOutcome": "InvalidAmount",
+        "disposition": "actual-identity-refusal",
+        "evidence": {
+          "runId": "RS761",
+          "testClass": "M16StoichiometricExtentGreenTests",
+          "method": "AvailableAmountsRequireExactlyOneLeftIdentityAndNominalNonnegativeAdmission",
+          "retainedInRun": "RS761"
+        }
+      }
+    ],
+    "scope": "Six declarations, six rank certificates (three mathematical refusals), eight supplied signed residual rows and five complete extent result rows; no claim that every reference intermediate is a public output. Eighteen refusal identities attributed with equivalent missing-provenance and nominal negative-amount caveats; do not claim independent literal replay."
+  },
+  "greenFocusedReceipts": [
+    {
+      "runId": "RS759",
+      "report": ".aura/workflow/reports/RS759/attempt-001.json",
+      "reportGitBlob": "854187d550873e8140b447363b179752c45b0c6e",
+      "preparationProof": ".workflow/runs/RS759/preparation-proof.json",
+      "preparationProofGitBlob": "01a2cde40155b5d1be1a8e5ed6032f19d7f94420",
+      "attempt": 1,
+      "firstPassSucceeded": true,
+      "priorInvocationFailureCount": 0,
+      "structuralChecks": 4,
+      "focused": [
+        {
+          "id": "math-rs759-exact-conservation-and-retained-scientific-contracts",
+          "exitCode": 0,
+          "total": 48,
+          "passed": 48
+        }
+      ]
+    },
+    {
+      "runId": "RS760",
+      "report": ".aura/workflow/reports/RS760/attempt-001.json",
+      "reportGitBlob": "cb41b0e93f5d9f6fbb803b87cf76d2fb677ef080",
+      "preparationProof": ".workflow/runs/RS760/preparation-proof.json",
+      "preparationProofGitBlob": "f14d1acd6ea65e5190d9de4eafe77ed089b9fa0c",
+      "attempt": 1,
+      "firstPassSucceeded": true,
+      "priorInvocationFailureCount": 0,
+      "structuralChecks": 4,
+      "focused": [
+        {
+          "id": "math-rs760-exact-primitive-balance-and-retained-scientific-contracts",
+          "exitCode": 0,
+          "total": 54,
+          "passed": 54
+        }
+      ]
+    },
+    {
+      "runId": "RS761",
+      "report": ".aura/workflow/reports/RS761/attempt-001.json",
+      "reportGitBlob": "6420de12b2cad55600c7ea09e87bbe16bf792e2c",
+      "preparationProof": ".workflow/runs/RS761/preparation-proof.json",
+      "preparationProofGitBlob": "836cff67cc89aa524720738f6dbb71dbe7b67e7e",
+      "attempt": 1,
+      "firstPassSucceeded": true,
+      "priorInvocationFailureCount": 0,
+      "structuralChecks": 4,
+      "focused": [
+        {
+          "id": "math-rs761-exact-limiting-extent-and-retained-scientific-contracts",
+          "exitCode": 0,
+          "total": 62,
+          "passed": 62
+        }
+      ]
+    }
+  ],
+  "compilerReceipt": {
+    "runId": "RS762",
+    "report": ".aura/workflow/reports/RS762/attempt-001.json",
+    "reportGitBlob": "93733a70dc37104d66fad49d2da0b755ff2ba3b5",
+    "preparationProof": ".workflow/runs/RS762/preparation-proof.json",
+    "preparationProofGitBlob": "b391edc11c32662d561f6cd93ff0d5c8671e3060",
+    "attempt": 1,
+    "firstPassSucceeded": true,
+    "priorInvocationFailureCount": 0,
+    "structuralChecks": 4,
+    "focused": [
+      {
+        "id": "math-rs762-actual-stoichiometry-compiler-contracts",
+        "exitCode": 0
+      }
+    ],
+    "validationId": "math-rs762-actual-stoichiometry-compiler-contracts",
+    "exitCode": 0,
+    "positive": 8,
+    "compileNegatives": 33,
+    "caseRecords": 34,
+    "actualAssemblies": 2,
+    "sourceLocks": 2,
+    "consumerLock": 1,
+    "sourceUnchanged": true,
+    "sdkFloor": "11.0.100",
+    "resolvedSdk": "11.0.101",
+    "rollForward": "latestPatch",
+    "assemblyHashes": [
+      {
+        "name": "dw.quantities",
+        "sha256": "ff6a8c4c5f554eb180cc3e53e880261a615216d065a4c4c84e4a1cc9c640502b"
+      },
+      {
+        "name": "dw.tools.math.scientific",
+        "sha256": "984c563d25126446c66e5f2e783f1b61fe1239375682b9c08efd27591ce528d6"
+      }
+    ],
+    "positiveMarkers": [
+      "declaration-admission",
+      "exact-conservation",
+      "primitive-balance",
+      "limiting-extent",
+      "ties-and-zero",
+      "ambiguity-and-supplied-balance",
+      "explicit-refusals",
+      "resource-and-cancellation"
+    ],
+    "cases": [
+      {
+        "id": "positive",
+        "diagnostic": null
+      },
+      {
+        "id": "missing-explicit-charge",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "raw-integer-side",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "wrong-count-array",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "approximate-charge",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "missing-equation-out",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "wrong-component-identity-array",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "integer-coefficient-array",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "balance-unadmitted-species",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "missing-complete-conversion",
+        "diagnostic": "CS7036"
+      },
+      {
+        "id": "wrong-available-amount-array",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "nonboolean-model",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "mass-as-amount",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "raw-rational-as-amount",
+        "diagnostic": "CS1503"
+      },
+      {
+        "id": "implicit-rational-amount",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "extent-as-species-amount",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "conservation-as-balance",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "balance-as-conservation",
+        "diagnostic": "CS0029"
+      },
+      {
+        "id": "equation-components-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "equation-species-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "species-charge-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "species-counts-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "species-provenance-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "residuals-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "balance-conclusion-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "primitive-coefficients-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "rank-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "extent-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "limiting-identities-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "remaining-inputs-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "produced-outputs-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "amount-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "amount-identity-readonly",
+        "diagnostic": "CS0200"
+      },
+      {
+        "id": "internal-arithmetic-context",
+        "diagnostic": "CS0122"
+      }
+    ],
+    "reportSha256": "90355b9063e00605237cbfda99bcb5feee0899e0212631fbab2c059f56eec738",
+    "localReportPath": "build/artifacts/m16-rs762-compiler-19cf9fbf7829/compiler-report.json",
+    "localReportCustody": "ignored local artifact; durable stdout attestation only"
+  },
+  "addedAgentCallable": 0,
+  "addedBrokerReady": 0,
+  "completeApiAccounting": false,
+  "compiledDispositionVerification": "pending independent C02 VERIFY",
+  "publication": false
+}

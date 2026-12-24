@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "baseline": "bc60659b6fbaee9e3d535d54d46651fc71873050",
+  "scope": "C02 RED proposed independent literal and policy controls; no product execution; finite concrete budgets, offset limits and exact API remain to refine.",
+  "authority": "RS795 readiness and RS794 ADR; integer/rational arithmetic, Gregorian and ISO week rules, half-open set semantics.",
+  "rows": [
+    {
+      "id": "D01",
+      "family": "signed elapsed",
+      "input": "literal -1 second",
+      "expected": "-1/1 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D02",
+      "family": "signed elapsed",
+      "input": "literal 1/3 second",
+      "expected": "1/3 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D03",
+      "family": "signed elapsed",
+      "input": "zero",
+      "expected": "0/1 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D04",
+      "family": "signed elapsed",
+      "input": "1/3 + 1/6 seconds",
+      "expected": "1/2 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D05",
+      "family": "signed elapsed",
+      "input": "end 0, start 1/3",
+      "expected": "-1/3 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D06",
+      "family": "signed elapsed",
+      "input": "end 1/3, start 0",
+      "expected": "1/3 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "D07",
+      "family": "physical bridge",
+      "input": "signed -1 second to physical Duration",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I01",
+      "family": "instant",
+      "input": "uniform-seconds epoch origin",
+      "expected": "0/1 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I02",
+      "family": "instant",
+      "input": "one second before epoch",
+      "expected": "-1/1 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I03",
+      "family": "instant",
+      "input": "epoch plus exact 1/3 s",
+      "expected": "1/3 s",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I04",
+      "family": "instant",
+      "input": "compare distinct declared scales without adapter",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I05",
+      "family": "instant",
+      "input": "unknown scale",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I06",
+      "family": "offset representation",
+      "input": "2024-01-01T00:00+02:00 vs 2023-12-31T22:00+00:00",
+      "expected": "same instant; distinct representation",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "I07",
+      "family": "local representation",
+      "input": "2024-01-01T00:00 without offset or zone",
+      "expected": "no implied instant",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C01",
+      "family": "Gregorian",
+      "input": "1900-02-29",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C02",
+      "family": "Gregorian",
+      "input": "2000-02-29",
+      "expected": "valid",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C03",
+      "family": "period",
+      "input": "2024-01-31 +1 month, clamp",
+      "expected": "2024-02-29",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C04",
+      "family": "period",
+      "input": "2023-01-31 +1 month, clamp",
+      "expected": "2023-02-28",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C05",
+      "family": "period",
+      "input": "calendar month converted to seconds without anchor/policy",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C06",
+      "family": "age",
+      "input": "2000-06-15 to 2024-06-14, completed years",
+      "expected": "23",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C07",
+      "family": "age",
+      "input": "2000-06-15 to 2024-06-15, completed years",
+      "expected": "24",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "C08",
+      "family": "age",
+      "input": "2000-02-29 to 2023-02-28 without leap-birthday policy",
+      "expected": "refuse implicit policy",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W01",
+      "family": "ISO week",
+      "input": "2020-12-31",
+      "expected": "2020-W53-4",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W02",
+      "family": "ISO week",
+      "input": "2021-01-01",
+      "expected": "2020-W53-5",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "W03",
+      "family": "ISO week",
+      "input": "2021-01-04",
+      "expected": "2021-W01-1",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R01",
+      "family": "interval",
+      "input": "[0,3) intersection [1,4)",
+      "expected": "[1,3)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R02",
+      "family": "interval",
+      "input": "[0,3) union [1,4)",
+      "expected": "[0,4)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R03",
+      "family": "interval",
+      "input": "[0,3) minus [1,4)",
+      "expected": "[0,1)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R04",
+      "family": "interval",
+      "input": "[0,4) minus [1,3)",
+      "expected": "[0,1);[3,4)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R05",
+      "family": "interval",
+      "input": "[0,1) union [2,3)",
+      "expected": "[0,1);[2,3)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R06",
+      "family": "interval",
+      "input": "[0,1) intersection [1,2)",
+      "expected": "empty",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R07",
+      "family": "interval",
+      "input": "[2,2)",
+      "expected": "empty",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R08",
+      "family": "interval",
+      "input": "[3,2)",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R09",
+      "family": "interval",
+      "input": "[1/3,2/3) intersection [1/2,1)",
+      "expected": "[1/2,2/3)",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R10",
+      "family": "interval",
+      "input": "[0,1) contains 1",
+      "expected": "false",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "R11",
+      "family": "interval",
+      "input": "[0,1) contains 0",
+      "expected": "true",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L01",
+      "family": "civil limits",
+      "input": "0001-01-01 minus one day",
+      "expected": "refuse under proposed civil range",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L02",
+      "family": "civil limits",
+      "input": "9999-12-31 plus one day",
+      "expected": "refuse under proposed civil range",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L03",
+      "family": "civil limits",
+      "input": "2024-02-30",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L04",
+      "family": "civil limits",
+      "input": "2024-13-01",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L05",
+      "family": "budget",
+      "input": "normalized operand beyond declared finite bit limit",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L06",
+      "family": "budget",
+      "input": "intermediate/result beyond declared finite bit limit",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L07",
+      "family": "conversion",
+      "input": "local day treated as 86400 s without elapsed-time authority",
+      "expected": "refuse implicit equivalence",
+      "status": "proposed-contract-oracle-not-executed"
+    },
+    {
+      "id": "L08",
+      "family": "offset",
+      "input": "offset beyond explicitly admitted range",
+      "expected": "refuse",
+      "status": "proposed-contract-oracle-not-executed"
+    }
+  ]
+}

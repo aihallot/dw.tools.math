@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS526",
+  "title": "Independently verify retained combined numerical and statistical kernel qualification",
+  "state": "prepared",
+  "commitMessage": "test: verify retained combined kernel qualification",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-V"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS525 and independently verify retained combined kernel qualification.",
+    "value": "Verify 76 current inputs, seven fresh binary identities, two exact TRX rosters and four corpus identities against pinned historical evidence, with five negative controls without replay.",
+    "debtChanges": [
+      "Scoped API and Discovery disposition remains pending before C02 closure.",
+      "No whole-solution certification or publication is claimed."
+    ],
+    "nextAction": "Qualify scoped Statistics and Numerics public API and Discovery compatibility on the retained combined graph.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-integrated-kernels-evidence-rs525.json",
+    "docs/planning/decisions/m12-integrated-kernels-retained-verification-rs526.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs526-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs526-retained-integrated-kernels",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-integrated-kernels"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

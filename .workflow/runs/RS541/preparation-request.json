@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "RS541",
+  "title": "Compare isolated union scalars against qualified IR records",
+  "commitMessage": "test: compare isolated union scalar representation against qualified IR",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Compare union scalar construction and dispatch with the actual retained IR binaries.",
+    "value": "Ten canonical scalar cases, four refusals, exact binary identities and 126 raw paired measurements.",
+    "debtChanges": [
+      "Independent measurement verification and full graph/API compatibility remain open.",
+      "Encoding timings are diagnostic only; no candidate admission."
+    ],
+    "nextAction": "Independently verify retained scalar observations and diagnostic eligibility.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12UnionComparison.cs",
+    "docs/engineering/fixtures/M12UnionComparisonCorpus.cs",
+    "docs/planning/decisions/m12-union-scalar-comparison-rs541.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "docs/engineering/ProbeM12UnionComparison.cs",
+      "sourcePath": "files/docs/engineering/ProbeM12UnionComparison.cs"
+    },
+    {
+      "path": "docs/engineering/fixtures/M12UnionComparisonCorpus.cs",
+      "sourcePath": "files/docs/engineering/fixtures/M12UnionComparisonCorpus.cs"
+    },
+    {
+      "path": "docs/planning/decisions/m12-union-scalar-comparison-rs541.md",
+      "sourcePath": "files/docs/planning/decisions/m12-union-scalar-comparison-rs541.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": "M12-W02-C03-T1-G"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.280"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/workflow/manifest.json",
+      "jsonPointer": "/guidanceVersion",
+      "expectedValue": "0.32"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/version",
+      "expectedValue": "11.0.100"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/allocatedAttemptFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/preparationFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/correctionMode",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS540/attempt-001.json",
+      "jsonPointer": "/correctionSourceAttempt",
+      "expectedValue": null
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs541-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs541-union-comparison",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12UnionComparison.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

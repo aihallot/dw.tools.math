@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "RS638",
+  "title": "Observe bounded nominal and kind-tagged exact quantity designs",
+  "state": "prepared",
+  "commitMessage": "test: observe typed quantity architecture alternatives",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Compare nominal and generic kind-tagged exact quantity designs in a disposable compile experiment and pin the UnitsNet alternative source revisions.",
+    "value": "Establish exact arithmetic reuse, selected compile-time kind and operator boundaries, and explicit default and numeric-representation policies before the C01 decision and independent C05 wire.",
+    "debtChanges": [
+      "No production typed contract, external provider or wire admission. UnitsNet version-pinned observations are source-only.",
+      "M13 remains blocked on MATH-XR-009; C05 remains independently planned."
+    ],
+    "nextAction": "After durable compile observations, ready the C01 Decision using the measured catalogue, reference, architecture and Data/Food evidence; prioritize C05 RED after C01 closure.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM15TypedQuantityDesign.cs",
+    "docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs638-pinned-core-and-owner-review",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "41c4aa93722a2df61f80740fbe8972a9ddb09177",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/planning/backlog.json",
+        ".aura/workflow/plan/project.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs638-typed-design",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM15TypedQuantityDesign.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

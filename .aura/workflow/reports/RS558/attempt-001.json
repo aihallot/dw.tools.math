@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS558",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-01T23:42:56.7988743+00:00",
+  "completedAtUtc": "2026-12-01T23:43:17.4817505+00:00",
+  "durationMilliseconds": 20682,
+  "projectNodes": [
+    "M12-W02-C03-T1-V"
+  ],
+  "mutationPaths": [
+    "docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md"
+  ],
+  "changedPaths": [
+    "docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS558/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-97890c89d520456586e8899d45e49199\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 474,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS557/attempt-001.json run=RS557 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-V state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md bytes=1367\r\n[payload] OK operations=6 changed=1 no-change=0 verified=5 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS558/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS557/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS557 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "9f962a2eaf6787a59f123d74e9e2fe4840f0ea8bcc3b64bd641423bb89f85eba",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C03-T1-G state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "028e39eebfee26bcb9005fa84676089062c463520034ddf982748d94dd35b1cf",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C03-T1-V state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "028e39eebfee26bcb9005fa84676089062c463520034ddf982748d94dd35b1cf",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md",
+        "Status": 1,
+        "Summary": "bytes=1367",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "bb7e94802a10a77e8d2d068b94a88c30ec9b1106a1e116d15a0c0e7cc76e9772",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs558-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs558-ir-integrated",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 6988,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=6988\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.ir.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir.tests\\Release\\net11.0\\dw.tools.math.ir.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir.tests\\Release\\net11.0\\dw.tools.math.ir.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\n\r\nPassed!  - Failed:     0, Passed:    53, Skipped:     0, Total:    53, Duration: 884 ms - dw.tools.math.ir.tests.dll (net11.0)\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs558-codecs-integrated",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 6832,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=6832\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\src\\projects\\dw.tools.math.codecs\\dw.tools.math.codecs.csproj (in 133 ms).\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\tests\\projects\\dw.tools.math.codecs.tests\\dw.tools.math.codecs.tests.csproj (in 254 ms).\r\n  2 of 4 projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.codecs -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.codecs\\Release\\net11.0\\dw.tools.math.codecs.dll\r\n  dw.tools.math.codecs.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.codecs.tests\\Release\\net11.0\\dw.tools.math.codecs.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.codecs.tests\\Release\\net11.0\\dw.tools.math.codecs.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\n\r\nPassed!  - Failed:     0, Passed:   350, Skipped:     0, Total:   350, Duration: 298 ms - dw.tools.math.codecs.tests.dll (net11.0)\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs558-random-contracts",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "--filter",
+        "FullyQualifiedName~M3W02C03T1Tests.|FullyQualifiedName~M3W02C03T1RedTests.|FullyQualifiedName~M3W02C03T2Tests.|FullyQualifiedName~M3W02C03T2RedTests.|FullyQualifiedName~M9W01C01BoundedSamplingTests."
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 6171,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=6171\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\src\\projects\\dw.tools.math.statistics\\dw.tools.math.statistics.csproj (in 128 ms).\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\tests\\projects\\dw.tools.math.statistics.tests\\dw.tools.math.statistics.tests.csproj (in 255 ms).\r\n  1 of 3 projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n  dw.tools.math.statistics.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics.tests\\Release\\net11.0\\dw.tools.math.statistics.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics.tests\\Release\\net11.0\\dw.tools.math.statistics.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\n\r\nPassed!  - Failed:     0, Passed:    73, Skipped:     0, Total:    73, Duration: 108 ms - dw.tools.math.statistics.tests.dll (net11.0)\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261201T234210Z-dbfef86f00cac50d",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "2480e4cc8095e9d076f543794fc8f40630dc2096",
+  "invocationStartedAtUtc": "2026-12-01T23:42:10.3393712+00:00",
+  "invocationDurationMilliseconds": 67142,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS558",
+      "title": "Qualify current IR, codecs and random contract tests together",
+      "projectNodes": [
+        "M12-W02-C03-T1-V"
+      ]
+    },
+    "declared": {
+      "summary": "Qualify the current integrated IR and codecs graph and bounded random contracts with existing tests.",
+      "value": "Run the admitted IR suite, historical codec suite and exact five-class random scope under stable net11 with locked restore and NuGet Audit.",
+      "debtChanges": [
+        "Retained binary and detailed vector evidence remain immutable; this run qualifies current test outcomes, not fresh timing or universal performance.",
+        "Scoped API and Discovery verification remains pending."
+      ],
+      "nextAction": "Review durable integrated test outcomes and qualify scoped public API and Discovery disposition.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/planning/decisions/m12-integrated-codecs-random-verification-rs558.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs558-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs558-ir-integrated",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        },
+        {
+          "id": "math-rs558-codecs-integrated",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        },
+        {
+          "id": "math-rs558-random-contracts",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C03-T1-V",
+        "objective": "Verify and document",
+        "kind": "subtask",
+        "parentId": "M12-W02-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS558",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS558",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "2480e4cc8095e9d076f543794fc8f40630dc2096",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "966942d8666e5ca91099d738ba96b5b1c3cb3ad3050264ba6bcbdce67e5dd2fa"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: qualify integrated IR codecs and random contracts",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

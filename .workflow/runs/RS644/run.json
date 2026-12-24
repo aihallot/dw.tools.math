@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "RS644",
+  "title": "Activate GREEN and implement independent canonical exact rational and quantity wire",
+  "state": "prepared",
+  "commitMessage": "feat: implement minimal exact rational and quantity wire",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C05-T1-G"
+  ],
+  "contribution": {
+    "summary": "Activate GREEN and implement the bounded rational and quantity v1 codecs in the existing core and Standard projects, with independent pinned vectors and retained compatibility controls.",
+    "value": "Enable exact base-magnitude exchange with explicit unit/catalogue/profile/kind identity, strict canonical refusal and no IR or provider dependency.",
+    "debtChanges": [
+      "GREEN evidence must be reconciled before VERIFY; immutable package-only T2 remains separate and EXT-MATH-WIRE HOLD.",
+      "M13 remains blocked; no package publication, provider or production consumer cutover."
+    ],
+    "nextAction": "After actual local delivery, reconcile focused oracle and compatibility evidence and close GREEN before independent VERIFY; then qualify package availability separately.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-minimal-wire-green-implementation-rs644.md",
+    "src/projects/dw.quantities/ExactRationalWireCodec.cs",
+    "src/projects/dw.quantities.standard/ExactQuantityWireCodec.cs",
+    "tests/projects/dw.quantities.tests/M15WireRedTests.cs",
+    "tests/projects/dw.quantities.tests/M15WireGreenTests.cs",
+    "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj"
+  ],
+  "validations": [
+    {
+      "id": "math-rs644-pinned-wire-and-legacy-boundary",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "1f6cd29010800fd66fd2ded50cca32b0dd1502ec",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS643/attempt-001.json",
+        "docs/planning/decisions/m15-minimal-wire-red-closure-rs643.md",
+        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-minimal-wire-red-observation-rs642.md",
+        ".aura/workflow/reports/RS642/attempt-002.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        ":(exclude)src/projects/dw.quantities/ExactRationalWireCodec.cs",
+        ":(exclude)src/projects/dw.quantities.standard/ExactQuantityWireCodec.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15WireRedTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15WireGreenTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/dw.quantities.tests.csproj"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs644-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs644-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs644-exact-wire-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15WireRedTests|FullyQualifiedName~M15WireGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 900,
+      "packs": [
+        "contract",
+        "exact",
+        "boundary",
+        "interop",
+        "replay"
+      ]
+    }
+  ]
+}

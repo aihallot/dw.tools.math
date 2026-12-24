@@ -1,0 +1,3 @@
+# M12 — Retained direct generated JSON projection (RS546)
+
+Independently authenticate RS545 attempt 001 and its retained report, qualified producer and consumer identities, isolated fixture and corpus. Recompute both domain hashes for 15 canonical fixtures, check 14 historical decoder refusal observations and seven corruption controls. Inspect the direct encode path and generated metadata roster; verify that no existing canonical encoder or JSON DOM is used in that path. The decoder remains the qualified production decoder, not a second implementation. No rebuild or replay, performance claim, production admission or publication. Next decide paired encoding measurement eligibility; retain graph and output-budget boundary coverage before admission.

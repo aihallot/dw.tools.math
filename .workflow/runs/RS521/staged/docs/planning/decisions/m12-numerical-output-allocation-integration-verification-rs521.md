@@ -1,0 +1,7 @@
+# M12 — Retained immutable numerical output allocation integration verification (RS521)
+
+[RS520](https://github.com/aihallot/dw.tools.math/commit/c821dac71d8e8bb8c947bbbc9a9a8afb6a6fdc8a) succeeded first-pass. The integrated numerical source hash equals the retained RS518 candidate. Twenty-five focused tests, the original 168-case ordered corpus (39 arithmetic refusals) and the 36-case ownership/addition corpus (six refusals and eight controls) passed.
+
+Independently authenticate the retained integration report, RS518 comparison, RS499 reference and prior exact-quantile and contiguous-access integration reports. Verify 44 historical graph inputs, ten historical test inputs and two admitted test files (56 current identities), allowing exactly the three admitted production deltas. Authenticate both retained variant assembly rosters and all six fresh assembly identities with their consumer copies, both oracle fixture identities, the existing numerical and quantile markers, and the exact 25-test TRX roster. Four negative controls reject substituted allocation baseline, historical exact-quantile source, substituted prior test identity and altered report digest.
+
+No rebuild, test replay, new measurement, production edit or publication. After verification, reconcile all three admitted source deltas before the separate elementwise SIMD experiment. Historical measurements remain pinned to their original graph.

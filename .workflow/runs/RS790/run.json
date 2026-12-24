@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "RS790",
+  "title": "Verify isolated exact NodaTime net11 dependency graph and locked restore",
+  "state": "prepared",
+  "commitMessage": "test: qualify isolated locked NodaTime restore and audit",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Verify exact isolated NodaTime net11 selection, one-package dependency graph, locked restore replay and audit against the RS789 archive.",
+    "value": "Establish selected package and binary identity without altering production or executing candidate code.",
+    "debtChanges": [
+      "Runtime assembly/TZDB and independent candidate temporal observations remain open; no provider admission.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, execute independent candidate runtime and TZDB observations against the retained exact package/lock.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md",
+    "docs/engineering/RestoreM14NodaTimeCandidate.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs790-pinned-isolated-restore-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "f9f078589c4d190996085e981b6f0c47693540f7",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS789/attempt-001.json",
+        ".workflow/runs/RS789/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-nodatime-isolated-restore-rs790.md",
+        ":(exclude)docs/engineering/RestoreM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs790-isolated-locked-nodatime-restore",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/RestoreM14NodaTimeCandidate.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

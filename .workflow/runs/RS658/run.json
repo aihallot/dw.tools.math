@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "RS658",
+  "title": "Implement the finite exact-linear catalogue and admission policy",
+  "state": "prepared",
+  "commitMessage": "feat: add versioned exact linear unit catalogue",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Activate C02 GREEN with the immutable exact-linear catalogue, strict declaration admission, same-kind exact conversion and eleven explicitly scoped SI definitions.",
+    "value": "Reuse the qualified arithmetic and preserve existing catalogue and wire semantics while providing an additive versioned extension with independent tests.",
+    "debtChanges": [
+      "GREEN remains open for all accepted C02 prefix, imperial, affine, approximate/logarithmic and compatibility requirements; no full qualification.",
+      "C05 exact wire publication and M13 remain blocked; preserve the immutable candidates and final Discovery/M20 gates."
+    ],
+    "nextAction": "After durable evidence, refine the next independently scoped prefix and catalogue extension slice without closing GREEN prematurely.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-exact-linear-catalog-green-implementation-rs658.md",
+    "src/projects/dw.quantities.standard/ExactLinearUnitCatalog.cs",
+    "tests/projects/dw.quantities.tests/M15ExactLinearCatalogGreenTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs658-pinned-historical-catalogue-and-wire-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "1f8f549ce1c83174610b843316372cf32b4c7345",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS657/attempt-001.json",
+        ".workflow/runs/RS657/preparation-proof.json",
+        "docs/planning/decisions/m15-catalog-policy-red-closure-and-exact-green-readiness-rs657.md",
+        "docs/planning/decisions/m15-catalog-policy-red-observation-rs656.md",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/coordination/requests/MATH-XR-007-m15-g1-cohort-addendum-rs655.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        ".aura/workflow/reports/RS656/attempt-001.json",
+        ":(exclude)src/projects/dw.quantities.standard/ExactLinearUnitCatalog.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15ExactLinearCatalogGreenTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs658-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs658-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs658-exact-linear-catalog-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15ExactLinearCatalogGreenTests|FullyQualifiedName~M15CatalogPolicyRedTests|FullyQualifiedName~M15CatalogObservationTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

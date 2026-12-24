@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "RS801",
+  "title": "Qualify actual compiled first exact temporal value kinds",
+  "state": "prepared",
+  "commitMessage": "test: qualify actual compiled exact temporal kind contracts",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Verify actual rebuilt temporal and retained binary kind contracts, immutable shapes and explicit operation boundaries against independent consumer cases.",
+    "value": "Replace the RED missing-namespace observation with evidence of actual implemented temporal type safety without broadening the admitted scope.",
+    "debtChanges": [
+      "Civil/offset, calendar/age/week, intervals and remaining C02 acceptance remain open.",
+      "NodaTime production adapter, publication and other gates unchanged."
+    ],
+    "nextAction": "After durable delivery, implement bounded civil and fixed-offset values with exact uniform-scale projection.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-first-exact-temporal-compiled-contracts-rs801.md",
+    "docs/engineering/VerifyM14ExactTemporalCompilerContracts.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs801-pinned-exact-temporal-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "15e18069dd95e043fe5d955d3e258c7314e8eae8",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS800/attempt-002.json",
+        ".workflow/runs/RS800/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-first-exact-temporal-compiled-contracts-rs801.md",
+        ":(exclude)docs/engineering/VerifyM14ExactTemporalCompilerContracts.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs801-actual-exact-temporal-compiler-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM14ExactTemporalCompilerContracts.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 900,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

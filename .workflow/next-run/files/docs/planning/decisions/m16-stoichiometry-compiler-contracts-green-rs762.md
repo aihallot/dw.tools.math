@@ -1,0 +1,15 @@
+# M16 W02 C02 — Actual stoichiometry binary compiler contracts (RS762)
+
+RS761 delivered at `946b20137b74a255536b268ed0511f74065a9c45`, attempt 001, first-pass success, executor 0.1.82. Actual 62/62 focused Scientific methods, including five frozen extent rows, all exact ties, supplied primitive balance verification, nominal amount admission, explicit complete-conversion model and nonpartial resource/cancellation controls. Four structural rehearsals, no boundary violations; live rosters Core 81/Standard 18/Scientific 114. GREEN remains active.
+
+## Reuse the qualified actual-binary protocol
+
+Adapt the immutable RS748 compiler harness, preserving its source-build/independent-consumer protocol, stable .NET SDK 11.0.1xx latestPatch, net11/C#15, locked audited restores and Release warnings-as-errors. Build actual Core and Scientific project outputs; copy the exact two DLLs into a fresh independent local consumer with no linked source, redeclarations or package references. Require the same actual SDK, hash the two committed source locks, every selected source/policy input, both DLLs and the consumer lock. Verify their preservation at the end. Use one bounded post-attempt compiler validation and four structural rehearsals; no product mutation.
+
+Eight positive runtime groups in one actual compiled consumer: declaration/admission and absence of public admitted-equation/result constructors; exact conservation including charge, scaling and a changed vector; exact primitive balance and rank/nullity; exact extent and identity-ordered amounts; ties and zero extent; mathematical refusals and explicit supplied vector on an underdetermined equation; explicit declaration/model/balance/amount refusals; shared resource/cancellation nonpartial controls. All are synthetic mathematical inputs, no reaction selection or physical prediction.
+
+33 individually compiled negative cases cover explicit side/charge/admission and model arguments, typed integer arrays and amount boundaries, distinction between extent and species amount, incompatible result types, read-only admitted data and result members, and internal arithmetic visibility. Each must fail with exactly its declared compiler diagnostic and one distinct source error location on consumer line 5 (four fixed using directives). Require one successful positive compilation, eight ordered positive runtime markers and 33 diagnostic-specific negative records; 34 total case records. No broad assembly compatibility claim or claim that all compiler refusals have already been observed. Preserve bounded report and exact report hash in the local artifact and durable aggregate stdout.
+
+Run locally: `dotnet run --file docs/engineering/VerifyM16StoichiometryCompilerContracts.cs -- --check`
+
+GREEN stays active pending durable compiler evidence and API/reference disposition. Independent VERIFY, package-only and retained archive qualification remain open. No production/source graph, catalogue, wire, provider, Discovery, registry or publication changes. M13 and M15 stay blocked. Roadmap revision 0.1.441.

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS507",
+  "title": "Independently verify retained exact rational quantile selection",
+  "state": "prepared",
+  "commitMessage": "test: verify retained exact rational quantile selection eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS506 and independently verify the isolated exact rational quantile candidate eligibility.",
+    "value": "Recompute 252 raw observations across six workloads, validate source and binary identities and 672 cases plus eleven controls per build; reject altered measurements and eligibility.",
+    "debtChanges": [
+      "Reconcile the new evidence references in the next controlled scope update.",
+      "Production integration requires a separate run; finite selection and grouped-query dispositions remain unchanged."
+    ],
+    "nextAction": "Consider integrating the exact verified candidate with focused tests, then continue the generic math hypothesis.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-exact-quantile-selection-evidence-rs506.json",
+    "docs/planning/decisions/m12-exact-quantile-selection-verification-rs507.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs507-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs507-retained-exact-quantile-selection",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-exact-quantile-selection-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

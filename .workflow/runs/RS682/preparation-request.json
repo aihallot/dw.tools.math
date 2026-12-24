@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "id": "RS682",
+  "title": "Implement shared exact square-root primitive and bounded standard-uncertainty representation",
+  "commitMessage": "feat: add exact standard uncertainty roots and explicit decimal presentation",
+  "timeoutSeconds": 2400,
+  "projectNodes": [
+    "M16-W01-C01-T1-G"
+  ],
+  "contribution": {
+    "summary": "Reconcile RS681; extract the symbolic perfect-square bisection into one bounded shared exact root primitive, preserve existing symbolic semantics, and add rational/radical standard uncertainty plus explicit decimal presentation.",
+    "value": "Preserve mathematical exactness and model dimensions for non-square variance without a duplicate root engine or implicit binary64 conversion.",
+    "debtChanges": [
+      "Measured GREEN closure, independent scientific/source/API and package verification remain open.",
+      "M13 and M15 remain blocked; no package publication or Discovery enrollment."
+    ],
+    "nextAction": "After durable delivery, reconcile all three scoped suites and their structural evidence, then evaluate closure of the complete bounded C01 GREEN and prepare independent VERIFY.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m16-standard-uncertainty-root-green-rs682.md",
+    "src/projects/dw.quantities/ExactSquareRoot.cs",
+    "src/projects/dw.tools.math.symbolics/SymbolicExactRealSolving.cs",
+    "src/projects/dw.tools.math.scientific/StandardUncertaintyRoot.cs",
+    "tests/projects/dw.quantities.tests/M16ExactSquareRootTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16StandardUncertaintyRootGreenTests.cs"
+  ],
+  "stagedFiles": [
+    {
+      "path": "README.md",
+      "sourcePath": "files/README.md"
+    },
+    {
+      "path": "docs/planning/decisions/m16-standard-uncertainty-root-green-rs682.md",
+      "sourcePath": "files/docs/planning/decisions/m16-standard-uncertainty-root-green-rs682.md"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactSquareRoot.cs",
+      "sourcePath": "files/src/projects/dw.quantities/ExactSquareRoot.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.symbolics/SymbolicExactRealSolving.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.symbolics/SymbolicExactRealSolving.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/StandardUncertaintyRoot.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.scientific/StandardUncertaintyRoot.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16ExactSquareRootTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16ExactSquareRootTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16StandardUncertaintyRootGreenTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16StandardUncertaintyRootGreenTests.cs"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/correctionMode",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/preparationFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/allocatedAttemptFailureCount",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/boundaryViolations",
+      "expectedValue": []
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS681/preparation-proof.json",
+      "jsonPointer": "/payloadCompiled",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS681/preparation-proof.json",
+      "jsonPointer": "/rehearsedValidationCount",
+      "expectedValue": 4
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeMilestone",
+      "expectedValue": "M16"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeWorkPackage",
+      "expectedValue": "M16-W01"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activePhase",
+      "expectedValue": "M16-W01-C01"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeTask",
+      "expectedValue": "M16-W01-C01-T1"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": "M16-W01-C01-T1-G"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.360"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/12/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/13/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/13/workPackages/0/phases/2/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/13/workPackages/1/phases/4/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/2/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/3/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/4/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/4/tasks/1/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/4/tasks/1/subtasks/2/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/tasks/0/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/tasks/0/subtasks/2/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/1/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/3/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/14/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/17/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/18/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/19/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/20/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/tasks/0/subtasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/tasks/0/subtasks/1/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/validations/0/Id",
+      "expectedValue": "math-rs681-linearized-variance-green"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS681/attempt-001.json",
+      "jsonPointer": "/validations/0/ExitCode",
+      "expectedValue": 0
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs682-pinned-metrology-reference-and-unmodified-product-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "e7b8eeb5e69cc4ec68e04e2993c7084fed0c5de3",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        "docs/engineering",
+        ".aura/workflow/reports/RS675/attempt-001.json",
+        ".workflow/runs/RS675/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-core-red-observation-rs675.md",
+        ".aura/workflow/reports/RS676/attempt-001.json",
+        ".workflow/runs/RS676/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-reference-red-rs676.md",
+        "docs/planning/evidence/m16-metrology-reference-oracles-rs676.json",
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ".aura/workflow/reports/RS677/attempt-001.json",
+        ".workflow/runs/RS677/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-red-closure-and-measurement-green-readiness-rs677.md",
+        ".aura/workflow/reports/RS678/attempt-001.json",
+        ".workflow/runs/RS678/preparation-proof.json",
+        "docs/planning/decisions/m16-measurement-green-rs678.md",
+        ".aura/workflow/reports/RS679/attempt-001.json",
+        ".workflow/runs/RS679/preparation-proof.json",
+        "docs/planning/decisions/m16-physical-constants-green-rs679.md",
+        ".aura/workflow/reports/RS680/attempt-001.json",
+        ".workflow/runs/RS680/preparation-proof.json",
+        "docs/planning/decisions/m16-reporting-and-reference-errors-green-rs680.md",
+        ".aura/workflow/reports/RS681/attempt-001.json",
+        ".workflow/runs/RS681/preparation-proof.json",
+        "docs/planning/decisions/m16-linearized-variance-green-rs681.md",
+        ":(exclude)src/projects/dw.quantities/ExactSquareRoot.cs",
+        ":(exclude)src/projects/dw.tools.math.symbolics/SymbolicExactRealSolving.cs",
+        ":(exclude)src/projects/dw.tools.math.scientific/StandardUncertaintyRoot.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16ExactSquareRootTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16StandardUncertaintyRootGreenTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs682-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "math-rs682-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs682-exact-root-core",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16ExactSquareRootTests|FullyQualifiedName~M16MetrologyRedTests|FullyQualifiedName~M1W01C02Tests|FullyQualifiedName~M1W01C04",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    },
+    {
+      "id": "math-rs682-symbolic-root-regression",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M4W02C02T1|FullyQualifiedName~M4W02C02T2",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    },
+    {
+      "id": "math-rs682-standard-uncertainty-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16StandardUncertaintyRootGreenTests|FullyQualifiedName~M16LinearizedVarianceGreenTests|FullyQualifiedName~M16ReportingAndErrorsGreenTests|FullyQualifiedName~M16PhysicalConstantsGreenTests|FullyQualifiedName~M16MeasurementGreenTests|FullyQualifiedName~M6W02C01T1Tests|FullyQualifiedName~M6W02C04T1Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}

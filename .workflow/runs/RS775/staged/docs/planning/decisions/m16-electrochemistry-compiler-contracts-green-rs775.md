@@ -1,0 +1,13 @@
+# M16 W02 C03 — Actual electrochemistry binary compiler contracts (RS775)
+
+RS774 delivered at `a585c4194927d37359016f9be05cc5cda8f2edd7`, attempt 001, first-pass, executor 0.1.82. Actual 38/38 Scientific and 13/13 Core/Standard methods passed, with four structural rehearsals and no mutation-boundary violations. The live rosters are Core 81, Standard 18 and Scientific 120. GREEN remains active.
+
+Reuse the actual-binary protocol qualified by RS762: build actual Core and Scientific project outputs with the stable .NET SDK 11.0.1xx latestPatch, net11/C#15, locked audited restores and Release warnings-as-errors. Copy the two exact DLLs to an independent consumer without linked source, redeclarations or package references. Require the same actual SDK and verify both source locks, every selected source/policy input, both DLL hashes and the independent consumer lock. Record exact diagnostics, locations, runtime markers and report hash; preserve source and reference byte identity. This is a local compiler qualification, not product or public API expansion.
+
+Seven positive runtime groups in one actual compiled consumer: nominal declarations and live roster; exact typed Faraday forward/inverse with dimension and zero controls; exact refusals; finite signed Nernst reference and metadata; separately supplied orientation and unity; nonpartial declaration/model/domain refusals; numerical resource, conversion, range and cancellation refusals.
+
+36 independently compiled negative programs measure precise diagnostics for fractional and untyped electron counts, incompatible nominal inputs and approximate/exact boundaries, required declaration arguments, immutable members, non-admitted arithmetic/bridges and inaccessible internal arithmetic. Each must fail with exactly its declared diagnostic and one distinct source error location on consumer line 5 (four fixed using directives). Require one successful positive compile, 7 ordered runtime markers and 36 diagnostic-specific negative records; 37 total case records. These are expected results, not measured success. The bounded report remains a local build artifact; its hash and aggregate markers are durable stdout.
+
+Run locally: `dotnet run --file docs/engineering/VerifyM16ElectrochemistryCompilerContracts.cs -- --check`
+
+GREEN remains active pending measured compiler delivery, reference/refusal reconciliation and scoped API disposition. Independent numerical/refusal replay, Discovery, diagnostic package-only and retained archive recovery remain open. No production/source graph, catalogue, wire, provider, registry or publication changes; M13/M15 stay blocked. Roadmap target revision 0.1.454.

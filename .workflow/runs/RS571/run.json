@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "RS571",
+  "title": "Qualify full modernized solution baseline after durable fragile regression gate",
+  "state": "prepared",
+  "commitMessage": "test: certify modernized net11 solution regression",
+  "timeoutSeconds": 9000,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "contribution": {
+    "summary": "Certify current net11 solution graph and complete test roster after RS570 focused success.",
+    "value": "Record exact project and assembly identities and full TRX outcomes against historical per-project floors with locked audited restore.",
+    "debtChanges": [
+      "Package archive identity, performance synthesis and public compatibility/Discovery certification remain pending."
+    ],
+    "nextAction": "After full baseline success, reconcile retained performance evidence and qualify exact package/source identity and compatibility.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12ModernizedFullRegression.cs",
+    "docs/planning/decisions/m12-modernized-full-regression-rs571.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs571-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs571-full-regression",
+      "classification": "full",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12ModernizedFullRegression.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 7800
+    }
+  ]
+}

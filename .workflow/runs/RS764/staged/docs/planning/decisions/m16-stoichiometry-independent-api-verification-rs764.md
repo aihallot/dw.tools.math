@@ -1,0 +1,9 @@
+# M16 W02 C02 — Independent compiled stoichiometry API and binding verification (RS764)
+
+RS763 delivered at `9f19ce6e3771840f14ab03c5aa6274c76b92e1f0`, attempt 001, first-pass success, executor 0.1.82. Four structural rehearsals passed, no boundary violations; GREEN done, VERIFY ready. Activate VERIFY only.
+
+Five focused tests independently assert the compiled six sealed declaration/result classes, two enum shapes, one static facade, exact constructors, immutable declared properties, explicit enum values, three exact named facade methods, no exposed arithmetic context and current Core 81/Scientific 114 rosters. Compare the nine compiled types to the frozen RS763 Documented-only disposition, including declared member counts, exact generic type identities, parameter names, out modifier and optional defaults. Compare independently named three documentary law IDs and their exact compiled signatures plus the separate TryCreate admission binding; none is a registry admission. Check the retained RS762 durable stdout against all eight positive markers, 33 diagnostic-specific refusals, two assembly hashes and aggregate hash. This is retained attestation, not a reread of the ignored local artifact.
+
+Run locally: `dotnet test tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj --configuration Release --filter "FullyQualifiedName~M16IndependentStoichiometryApiTests" --logger console;verbosity=detailed -p:RestoreLockedMode=true -p:NuGetAudit=true`
+
+No expected measurement is claimed before durable execution. Independent numerical, literal reference/refusal replay (including provenance and magnitude distinctions), read-only Discovery and separate diagnostic package-only/retained archive verification remain open. No source, graph, catalogue, wire, provider, registry or publication change. M13 and M15 stay blocked. Roadmap revision 0.1.443.

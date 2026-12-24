@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "RS572",
+  "title": "Consolidate independently verified modernized performance comparisons",
+  "state": "prepared",
+  "commitMessage": "docs: consolidate retained modernized performance comparisons",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "contribution": {
+    "summary": "Project selected historical performance comparisons and retain admitted and rejected modernization dispositions.",
+    "value": "Check durable measurement and independent verification receipts, exact paired ratios and allocation projections without remeasurement.",
+    "debtChanges": [
+      "Historical workload-specific observations only; no pooled or universal performance claims. Package identity, public API and Discovery remain pending."
+    ],
+    "nextAction": "Qualify current source and exact local package candidate identities without publication.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/planning/decisions/m12-modernized-performance-comparison-rs572.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs572-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs572-performance-comparison",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-modernized-performance-comparison"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

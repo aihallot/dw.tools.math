@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "RS784",
+  "title": "Activate M14 temporal Question and pin source inventory and observation criteria",
+  "state": "prepared",
+  "commitMessage": "docs: activate temporal question and pin observation criteria",
+  "timeoutSeconds": 900,
+  "projectNodes": [
+    "M14",
+    "M14-W01",
+    "M14-W01-C01",
+    "M14-W01-C01-T1",
+    "M14-W01-C01-T1-A"
+  ],
+  "contribution": {
+    "summary": "Activate only the independent M14 temporal Question; record source inventory, provider comparison candidates and finite independent criteria.",
+    "value": "Reuse physical and financial temporal substrate without conflating signed elapsed, civil, offset and zone semantics; make subsequent observation reproducible.",
+    "debtChanges": [
+      "NodaTime 3.3.7 is only a comparison candidate; exact archive, license, selected assets, audit, provider/zone evidence and admission remain open.",
+      "M13/M15/M16 gates unchanged. No production API or dependency change."
+    ],
+    "nextAction": "After durable delivery, prepare the bounded executable source inventory and independent BCL observation, followed by isolated candidate acquisition and observation before Decision.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json"
+  ],
+  "validations": [
+    {
+      "id": "math-rs784-pinned-source-and-historical-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "c0605d0b02c4a6a24abc251152fab4465ac0d5ac",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        ".agents/skills/dw-tools-math",
+        "docs/planning/evidence",
+        "docs/distribution",
+        "docs/planning/decisions",
+        ".aura/workflow/reports/RS783/attempt-001.json",
+        ".workflow/runs/RS783/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-temporal-provider-contract-question-rs784.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs784-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs784-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}

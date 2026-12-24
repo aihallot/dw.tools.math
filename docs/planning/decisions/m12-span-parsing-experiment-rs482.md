@@ -1,0 +1,11 @@
+# M12 — Isolated span parsing experiment (RS482)
+
+[RS481 result](https://github.com/aihallot/dw.tools.math/commit/5fe5eed25820a11c82869324c2bc9c1f6a83d1b4) independently verified the RS480 rejection after two pre-attempt preparation failures and one successful allocated attempt. The current production multiplication remains unchanged.
+
+Create two isolated builds from the same 31 pinned RS478 inputs and vary only the invariant parser dispatch and the two private fraction/mixed helpers. Preserve Unicode outer trimming, splitting exclusively on ASCII space, sign and negative-zero handling, fraction denominator and proper-fraction rules, BCL integer parsing styles, exact normalized results and refusal type, message and parameter. The public decimal parser is unchanged; an untrimmed decimal is passed directly and an outer-trimmed decimal is converted to a string only if required.
+
+Reuse the existing eight workloads, three alternating process pairs, locked audited Release builds and RS478 raw sample protocol. In both isolated builds compare 1578 deterministic inputs against the historical split grammar (35 explicit cases, 16 whole tokens by 16 fraction tokens by six separators, seven long cases). Check the original eight-workload exact/refusal corpus as well. Retain all 336 raw measurements, oracle dispositions, source delta, host and binary identities. The historical experiment driver remains immutable; this derivative reuses its established laboratory protocol.
+
+## Predeclared decision rule
+
+For each long fraction and mixed-number target require at least 25% lower median allocation, no increased allocation and a median paired latency ratio at most 1.15. Require both measured decimal workloads to have no increased allocation and a paired latency ratio at most 1.15. The four product/comparison workloads are diagnostics. All ratios and allocation medians use the RS480 paired method. A correct but ineligible candidate is a successful rejected experiment; any identity, correctness, measurement roster or resource violation fails. An eligible result still requires independent verification and an explicitly admitted integration. No source integration, API expansion, package publication or broad certification.

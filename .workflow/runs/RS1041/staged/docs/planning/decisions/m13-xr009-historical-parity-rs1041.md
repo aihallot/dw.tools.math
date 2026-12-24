@@ -1,0 +1,3 @@
+# RS1041 — bounded MA18 historical parity
+
+Compare exact RS595 historical package 20260.20261203.1001 (authority: docs/engineering/ProbeM12NuGetMetadataProvider.cs) with retained 20260.20261217.1001. Separate package-only processes and fresh locked caches, same RS620 fixture bytes, both visibility policies. Compare full legacy JSON inventory including canonical keys, removing only the additive null MethodAttributeFacts property. Fail closed on missing archive or drift. Retain all RS1040 controls, 663 regressions and HOLDs. No production mutation, promotion or admission. Math source/assembly/API delta since RS632 remains outstanding.

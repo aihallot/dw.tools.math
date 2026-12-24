@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS543",
+  "title": "Probe guarded source-generated canonical JSON envelope feasibility",
+  "state": "prepared",
+  "commitMessage": "test: probe guarded source-generated canonical IR JSON envelope",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Record union rejection and probe source-generated JSON envelope feasibility with qualified IR binaries.",
+    "value": "14 canonical goldens, 28 domain hashes, 13 typed refusals and three corruption controls.",
+    "debtChanges": [
+      "Existing IR records retained; measured union candidate ineligible.",
+      "Generated envelope feasibility does not establish a faster full codec or AOT certification."
+    ],
+    "nextAction": "Independently verify retained JSON feasibility evidence.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+    "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs543-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs543-source-generated-json",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

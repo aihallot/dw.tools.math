@@ -1,0 +1,482 @@
+#:property PublishAot=false
+#:property NuGetAudit=false
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
+
+const string Baseline = "a9547114a0ff0fc6ef6d0667bcc19f4079188ed8";
+const string Audit = "docs/planning/math-2.0/audit-original.fr.md";
+const string Proposal = "docs/planning/math-2.0/roadmap-admission.json";
+static void Need(bool condition, string message)
+{
+    if (!condition) throw new InvalidDataException("MATH-2.0-ADMISSION: " + message);
+}
+static JsonObject Read(string path) => JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+static JsonObject AtBaseline(string commit, string path)
+{
+    using var process = new Process { StartInfo = new ProcessStartInfo
+    {
+        FileName = "git", UseShellExecute = false, RedirectStandardOutput = true,
+        RedirectStandardError = true, StandardOutputEncoding = System.Text.Encoding.UTF8,
+        WorkingDirectory = Directory.GetCurrentDirectory()
+    }};
+    process.StartInfo.ArgumentList.Add("show");
+    process.StartInfo.ArgumentList.Add(commit + ":" + path);
+    Need(process.Start(), "Could not read pinned historical Git object.");
+    var stdout = process.StandardOutput.ReadToEndAsync();
+    var stderr = process.StandardError.ReadToEndAsync();
+    if (!process.WaitForExit(30000)) { process.Kill(entireProcessTree: true); throw new TimeoutException("Historical Git object read timed out."); }
+    Need(process.ExitCode == 0, "Historical Git object unavailable: " + stderr.GetAwaiter().GetResult());
+    return JsonNode.Parse(stdout.GetAwaiter().GetResult())!.AsObject();
+}
+static string S(JsonNode node, string key) => (string?)node[key] ?? throw new InvalidDataException("Missing " + key);
+static IEnumerable<JsonNode> Objects(JsonNode node, string key) => node[key]!.AsArray().Select(x => x!);
+static void Exact(JsonNode? a, JsonNode? b, string message) => Need(JsonNode.DeepEquals(a,b),message);
+static void CheckAppend(JsonArray original, JsonArray addition, JsonArray actual, string label)
+{
+    Need(actual.Count == original.Count + addition.Count, "Count " + label);
+    for (int i=0;i<original.Count;i++) Exact(original[i],actual[i],"Historical drift "+label+"/"+i);
+    for (int i=0;i<addition.Count;i++) Exact(addition[i],actual[original.Count+i],"Admission drift "+label+"/"+i);
+}
+static IEnumerable<JsonNode> Canonical(JsonNode b)
+{
+    foreach(var key in new[]{"releases","work_packages","chunks"})
+        foreach(var x in Objects(b,key)) yield return x;
+    foreach(var c in Objects(b,"chunks"))
+        foreach(var t in Objects(c,"tasks"))
+        {
+            yield return t;
+            foreach(var s in Objects(t,"subtasks")) yield return s;
+        }
+}
+static IEnumerable<JsonNode> Walk(JsonNode n)
+{
+    yield return n;
+    foreach(var key in new[]{"workPackages","phases","tasks","subtasks"})
+        if(n[key] is JsonArray children)
+            foreach(var x in children)
+                foreach(var d in Walk(x!)) yield return d;
+}
+if (args is ["--m12-retained-metadata"])
+{
+    const string pin = "5231f20c8157615fe306b53910706e810dba6a18";
+    const string receipt = ".aura/workflow/reports/RS440/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.203","RS440 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x=>S(x,"id")=="M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-retained-metadata-observation-rs441.md", "docs/engineering/m12-pinned-assembly-evidence-rs440.json", "docs/engineering/ProbeM12RetainedMetadata.cs", "docs/engineering/fixtures/M12RetainedMetadataConsumer.cs" })
+    {
+        Need(File.Exists(path),"Missing RS441 input " + path);
+        inventory["files"]!.AsArray().Add(JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add(JsonValue.Create("dotnet run --file docs/engineering/ProbeM12RetainedMetadata.cs -- --check"));
+    inventory["refinement"] = "RS440 delivered one locked isolated net11 Release build of all 24 maintained projects and exact identities for 13 production assemblies. RS441 reconciles those witnesses and targets independent retained-byte verification and bounded observation with the exact RS438 shared metadata reader. Explicit gaps and refusals remain incomplete evidence.";
+    inventory["readiness"] = "Question done; Observation in progress. RS440 build and assembly identities reconciled; RS441 retained-artifact and bounded reader results require durable focused evidence. No complete API inventory, native transition, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.204";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS441 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS441 native plan unchanged.");
+    var delivered = Read(receipt);
+    var proof = Read(".workflow/runs/RS440/preparation-proof.json");
+    Need(S(delivered,"runId")=="RS440" && S(delivered,"outcome")=="succeeded" &&
+        (int?)delivered["attempt"]==1 && S(delivered["executor"]!,"toolVersion")=="0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"]==true &&
+        (int?)delivered["priorInvocationFailures"]!["count"]==0 && delivered["boundaryViolations"]!.AsArray().Count==0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count==0 &&
+        (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,"RS440 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x=>S(x!,"Id")=="math-rs440-pinned-assembly-observation")!;
+    Need((int?)focused["ExitCode"]==0 && (bool?)focused["TimedOut"]==false && (bool?)focused["Cancelled"]==false,"RS440 focused outcome.");
+    var lines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>x.TrimEnd('\r')).ToArray();
+    const string prefix = "MATH-RS440-ASSEMBLY|";
+    var rows = lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Select(x=>JsonNode.Parse(x[prefix.Length..])).ToArray();
+    var evidence = Read("docs/engineering/m12-pinned-assembly-evidence-rs440.json");
+    Need(S(evidence,"sourceResultCommit")==pin && S(evidence,"reportPath")==receipt &&
+        S(evidence,"snapshot")==lines.Single(x=>x.StartsWith("MATH-RS440-SOURCE-SNAPSHOT|",StringComparison.Ordinal)) &&
+        S(evidence,"summary")==lines.Single(x=>x.StartsWith("MATH-RS440-ASSEMBLY-OBSERVATION|",StringComparison.Ordinal)) &&
+        S(evidence,"workspace")=="build/artifacts/m12-rs440-f592afe88f61" &&
+        S(evidence,"sourceSnapshotSha256")=="6b12fb91c37494d9185ed2074e85ad0b6cf5ab19343de4870b277284d202f40e" &&
+        S(evidence,"identityReportSha256")=="d1e2328544af37a821d153134126e1283c4abb8805c2dc4e270b20e00002a4ba" &&
+        rows.Length==13 && evidence["assemblies"]!.AsArray().Count==13 &&
+        (bool?)evidence["apiComplete"]==false && (bool?)evidence["publication"]==false,"RS440 projected evidence.");
+    for (var i=0;i<rows.Length;i++) Exact(rows[i],evidence["assemblies"]![i],"Assembly witness differs.");
+    Console.WriteLine("MATH-RS441-M12-ASSEMBLY-RECONCILIATION|assemblies=13|nativeUnchanged=true|metadataObservation=pending-focused|PASS");
+    return;
+}
+if (args is ["--m12-pinned-assemblies"])
+{
+    const string pin = "e43293e1668be44c2a1c89dbb73cce6f68e5fc65";
+    const string receipt = ".aura/workflow/reports/RS439/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.202","RS439 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-pinned-assembly-observation-rs440.md", "docs/engineering/m12-evaluated-project-evidence-rs439.json", "docs/engineering/ProbeM12PinnedAssemblies.cs" })
+    {
+        Need(File.Exists(path),"Missing RS440 input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/ProbeM12PinnedAssemblies.cs -- --check"));
+    inventory["refinement"] = "RS439 evaluates all 24 maintained projects and confirms 239 Compile inputs, 16 production edges, 23 test edges, 33 direct package references and 24 locks. RS440 reconciles that evidence and targets one locked isolated Release build of pinned inputs with exact metadata-only assembly identity witnesses. No complete API inventory or modernization.";
+    inventory["readiness"] = "Question done; Observation in progress. RS439 evaluated project evidence is reconciled; RS440 build and assembly identities require durable focused evidence. No native transition, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.203";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS440 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS440 native plan must remain unchanged.");
+    var delivered = Read(receipt);
+    var evaluatedProof = Read(".workflow/runs/RS439/preparation-proof.json");
+    Need(S(delivered,"runId") == "RS439" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count == 0 &&
+        (bool?)evaluatedProof["payloadCompiled"] == true && (int?)evaluatedProof["rehearsedValidationCount"] == 10,"RS439 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x => S(x!,"Id") == "math-rs439-evaluated-maintained-projects")!;
+    Need((int?)focused["ExitCode"] == 0 && (bool?)focused["TimedOut"] == false && (bool?)focused["Cancelled"] == false,"RS439 focused outcome.");
+    const string prefix = "MATH-RS439-PROJECT|";
+    var lines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x => x.TrimEnd('\r')).ToArray();
+    var rawRows = lines.Where(x => x.StartsWith(prefix,StringComparison.Ordinal)).Select(x => x[prefix.Length..]).ToArray();
+    var projection = Read("docs/engineering/m12-evaluated-project-evidence-rs439.json");
+    var projected = projection["projects"]!.AsArray();
+    Need(S(projection,"sourceResultCommit") == pin && S(projection,"reportPath") == receipt &&
+        S(projection,"sourceCommit") == "155d0d9aa2c3b2237c5a2b30e44a504a710cc366" && rawRows.Length == 24 && projected.Count == 24 &&
+        S(projection,"projectRowsSha256") == "ecfe678307f7cd3a2a10154dce37865dd9165c183fcde4ac7f47f0b00afcb4bc" &&
+        Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join("\n",rawRows)))) == "ecfe678307f7cd3a2a10154dce37865dd9165c183fcde4ac7f47f0b00afcb4bc" &&
+        S(projection,"summary") == lines.Single(x => x.StartsWith("MATH-RS439-EVALUATED|",StringComparison.Ordinal)) &&
+        (bool?)projection["buildObserved"] == false && (bool?)projection["apiComplete"] == false &&
+        (bool?)projection["publication"] == false,"Evaluated evidence identity differs.");
+    for (var i = 0; i < rawRows.Length; i++) Exact(JsonNode.Parse(rawRows[i]),projected[i],"Evaluated project row differs.");
+    Need(projection["buildInputs"]!.AsArray().Count == 294,"Build input roster size differs.");
+    Console.WriteLine("MATH-RS440-M12-EVALUATED-RECONCILIATION|projects=24|compile=239|nativeUnchanged=true|assemblyObservation=pending-focused|PASS");
+    return;
+}
+if (args is ["--m12-evaluated-projects"])
+{
+    const string pin = "b21b3f786b3225a0f87e84a432ac19f269a1ad3b";
+    const string receipt = ".aura/workflow/reports/RS438/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.201","RS438 canonical pin.");
+    var inventory = Canonical(expectedBacklog).Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-provider-disposition-and-evaluated-projects-rs439.md", "docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json", "docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md", "docs/coordination/requests/README.md", "docs/engineering/InspectM12EvaluatedProjects.cs" })
+    {
+        Need(File.Exists(path),"Missing RS439 input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/InspectM12EvaluatedProjects.cs -- --check"));
+    inventory["refinement"] = "RS438 qualifies the exact released shared metadata reader for bounded public declarations in an isolated net11 Windows consumer. RS439 records its measured capabilities and explicit gaps, drafts an owner request for missing generic metadata accounting, and targets evaluated project/compile/package-reference evidence without building Math.";
+    inventory["readiness"] = "Question done; Observation in progress. RS438 provider evidence is reconciled; RS439 evaluated-project results require its durable focused report. No complete API inventory, new production dependency, package publication or Decision activation.";
+    expectedBacklog["plan_version"] = "0.1.202";
+    Exact(expectedBacklog,Read("docs/planning/backlog.json"),"RS439 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"),Read(".aura/workflow/plan/project.json"),"RS439 native plan must remain unchanged.");
+    var delivered = Read(receipt);
+    var proof = Read(".workflow/runs/RS438/preparation-proof.json");
+    Need(S(delivered,"runId") == "RS438" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        delivered["progress"]!["transitions"]!.AsArray().Count == 0 &&
+        (bool?)proof["payloadCompiled"] == true && (int?)proof["rehearsedValidationCount"] == 10,"RS438 durable qualification.");
+    var focused = delivered["validations"]!.AsArray().Single(x => S(x!,"Id") == "math-rs438-exact-nuget-metadata-provider")!;
+    Need((int?)focused["ExitCode"] == 0 && (bool?)focused["TimedOut"] == false && (bool?)focused["Cancelled"] == false,"RS438 focused outcome.");
+    var markerLines = S(focused,"StandardOutput").Split('\n',StringSplitOptions.RemoveEmptyEntries)
+        .Select(x => x.TrimEnd('\r')).Where(x => x.StartsWith("MATH-RS438-PROVIDER",StringComparison.Ordinal)).ToArray();
+    var projection = Read("docs/engineering/m12-nuget-metadata-provider-evidence-rs438.json");
+    Need(S(projection,"sourceResultCommit") == pin && S(projection,"reportPath") == receipt &&
+        S(projection,"validationId") == "math-rs438-exact-nuget-metadata-provider" &&
+        S(projection,"archiveSha256") == "60836cc1feb3b468f8e9c991059458d79f3f575789da5a7a81042327427972bf" &&
+        S(projection,"dllSha256") == "b16d2e96f45862fbb0feb11d85b58d4a3a452555cd06444e3d6d53285de9bb61" &&
+        S(projection,"fixtureSha256") == "b74bd03d13e7e9d22baea4ee39e32bb5763cf81991bebe987aab97c49d666df9" &&
+        S(projection,"lockSha256") == "8946584bdc58718aaea22302dacf953db61928f5469daad76eaba3b3e9699e49" &&
+        markerLines.Length == 11 &&
+        markerLines.SequenceEqual(projection["markers"]!.AsArray().Select(x => (string)x!),StringComparer.Ordinal) &&
+        markerLines.Any(x => x.Contains("eventDeclaration=not-represented|eventAccessors=2|genericConstraints=not-exposed-by-reviewed-contract|protectedMembers=excluded|forwarders=not-tested|completeInventory=false",StringComparison.Ordinal)) &&
+        (bool?)projection["fullMathInventory"] == false && (bool?)projection["publication"] == false,"Provider evidence projection differs.");
+    Need(File.ReadAllText("docs/coordination/requests/MATH-XR-008-nuget-public-api-metadata-accounting.md").Contains("Transmission: none from Math",StringComparison.Ordinal),"Request must remain an untransmitted draft.");
+    Console.WriteLine("MATH-RS439-M12-PROVIDER-DISPOSITION|boundedQualified=true|completeInventory=false|ownerRequest=draft|nativeUnchanged=true|PASS");
+    return;
+}
+if (args is ["--m12-provider-intake"])
+{
+    const string pin = "20750fdee7d61d2432c55b841e91396d43a0a772";
+    const string receipt = ".aura/workflow/reports/RS437/attempt-001.json";
+    var expectedBacklog = AtBaseline(pin,"docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.200", "RS437 canonical pin.");
+    var canonicalNodes = Canonical(expectedBacklog).ToArray();
+    var questionNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A");
+    var observationNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(questionNode,"status") == "done" && S(observationNode,"status") == "ready" &&
+        observationNode["evidence"]!.AsArray().Count == 0, "RS437 canonical frontier.");
+    observationNode["status"] = "in_progress";
+    var inventory = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01");
+    foreach (var path in new[] { "docs/planning/decisions/m12-nuget-metadata-provider-intake-rs438.md", "docs/engineering/ProbeM12NuGetMetadataProvider.cs", "docs/engineering/fixtures/M12MetadataProviderFixture.cs", "docs/engineering/fixtures/M12MetadataProviderConsumer.cs" })
+    {
+        Need(File.Exists(path), "Missing provider intake input " + path);
+        inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(path));
+    }
+    inventory["commands"]!.AsArray().Add((JsonNode?)JsonValue.Create("dotnet run --file docs/engineering/ProbeM12NuGetMetadataProvider.cs -- --check"));
+    inventory["refinement"] = "RS437 Observation activation and tracked-source qualification are reconciled. RS438 targets exact archive and net11 isolated NuGet metadata-provider qualification on bounded independent fixtures, recording represented and unrepresented shapes without claiming a complete Math API inventory.";
+    inventory["readiness"] = "RS437 delivered native Observation activation; RS438 reconciles it into canonical in_progress. Question stays done, Observation stays in progress, Decision stays unstarted; provider results require durable RS438 evidence.";
+    expectedBacklog["plan_version"] = "0.1.201";
+    Exact(expectedBacklog, Read("docs/planning/backlog.json"), "RS438 canonical delta.");
+    Exact(AtBaseline(pin,".aura/workflow/plan/project.json"), Read(".aura/workflow/plan/project.json"), "RS438 must preserve native plan.");
+    var delivered = Read(receipt);
+    var deliveredProof = Read(".workflow/runs/RS437/preparation-proof.json");
+    var moves = delivered["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered,"runId") == "RS437" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.82" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        (bool?)deliveredProof["payloadCompiled"] == true && (int?)deliveredProof["rehearsedValidationCount"] == 12 &&
+        moves.Count == 1 && S(moves[0]!,"id") == "M12-W01-C01-T1-B" && S(moves[0]!,"beforeState") == "ready" &&
+        S(moves[0]!,"afterState") == "in-progress" && (bool?)moves[0]!["completed"] == false, "RS437 durable evidence.");
+    Console.WriteLine("MATH-RS438-M12-PROVIDER-INTAKE|canonicalObservation=in_progress|nativeUnchanged=true|providerQualification=pending-focused|PASS");
+    return;
+}
+if (args is ["--m12-observation-active"])
+{
+    const string resultPin = "ac1066c52d83b86e80c58e0278e800e03eee4021";
+    const string sourcePin = "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+    const string receipt = ".aura/workflow/reports/RS436/attempt-001.json";
+    const string decisionPath = "docs/planning/decisions/m12-source-inventory-and-nuget-reuse-rs437.md";
+    const string rosterPath = "docs/engineering/m12-tracked-source-inventory-rs437.json";
+    var expectedBacklog = AtBaseline(resultPin, "docs/planning/backlog.json");
+    Need(S(expectedBacklog,"plan_version") == "0.1.199", "RS436 canonical pin.");
+    var canonicalNodes = Canonical(expectedBacklog).ToArray();
+    var questionNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A");
+    var observationNode = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(questionNode,"status") == "in_progress" && questionNode["evidence"]!.AsArray().Count == 0 &&
+        S(observationNode,"status") == "planned" && observationNode["evidence"]!.AsArray().Count == 0, "RS436 canonical baseline.");
+    questionNode["status"] = "done";
+    questionNode["evidence"] = new JsonArray(JsonValue.Create(receipt));
+    observationNode["status"] = "ready";
+    var inventory = canonicalNodes.Single(x => S(x,"id") == "M12-W01-C01");
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(decisionPath));
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(rosterPath));
+    inventory["refinement"] = "RS436 Question completion is reconciled. RS437 activates Observation and pins the tracked source/project roster, corroborating declared package and test-reference graphs. The shared NuGet metadata reader is a reuse candidate, not yet admitted as a complete API inventory; evaluated inputs, binary identities and independent metadata controls remain pending.";
+    inventory["readiness"] = "RS436 delivered native Question closure and Observation readiness. RS437 projects that durable completion and readiness and activates native Observation; canonical activation awaits its report. Decision remains unstarted.";
+    expectedBacklog["plan_version"] = "0.1.200";
+    Exact(expectedBacklog, Read("docs/planning/backlog.json"), "RS437 canonical delta.");
+    var expectedPlan = AtBaseline(resultPin, ".aura/workflow/plan/project.json");
+    var nativeNodes = Objects(expectedPlan,"milestones").SelectMany(Walk).ToArray();
+    Need(nativeNodes.Length == 949 && S(nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A"),"state") == "done", "Native Question closure.");
+    var activeObservation = nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(activeObservation,"state") == "ready", "Native Observation baseline.");
+    activeObservation["state"] = "in-progress";
+    Exact(expectedPlan, Read(".aura/workflow/plan/project.json"), "Only Observation activation is admitted.");
+    var delivered = Read(receipt);
+    var deliveredProof = Read(".workflow/runs/RS436/preparation-proof.json");
+    var moves = delivered["progress"]!["transitions"]!.AsArray();
+    Need(S(delivered,"runId") == "RS436" && S(delivered,"outcome") == "succeeded" &&
+        (int?)delivered["attempt"] == 1 && S(delivered["executor"]!,"toolVersion") == "0.1.81" &&
+        (bool?)delivered["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)delivered["priorInvocationFailures"]!["count"] == 0 && delivered["boundaryViolations"]!.AsArray().Count == 0 &&
+        (bool?)deliveredProof["payloadCompiled"] == true && (int?)deliveredProof["rehearsedValidationCount"] == 10 &&
+        moves.Count == 2 && S(moves[0]!,"id") == "M12-W01-C01-T1-A" && S(moves[0]!,"beforeState") == "in-progress" &&
+        S(moves[0]!,"afterState") == "done" && (bool?)moves[0]!["completed"] == true &&
+        S(moves[1]!,"id") == "M12-W01-C01-T1-B" && S(moves[1]!,"beforeState") == "not-ready" &&
+        S(moves[1]!,"afterState") == "ready" && (bool?)moves[1]!["completed"] == false, "RS436 durable evidence.");
+    static string GitOutput(params string[] arguments)
+    {
+        using var git = new Process { StartInfo = new ProcessStartInfo
+        {
+            FileName = "git", UseShellExecute = false, RedirectStandardOutput = true,
+            RedirectStandardError = true, StandardOutputEncoding = System.Text.Encoding.UTF8,
+            WorkingDirectory = Directory.GetCurrentDirectory()
+        }};
+        foreach (var argument in arguments) git.StartInfo.ArgumentList.Add(argument);
+        Need(git.Start(), "Git source observation unavailable.");
+        var output = git.StandardOutput.ReadToEndAsync();
+        var errors = git.StandardError.ReadToEndAsync();
+        if (!git.WaitForExit(30000)) { git.Kill(entireProcessTree: true); throw new TimeoutException("Git source observation timed out."); }
+        Need(git.ExitCode == 0, "Git source observation failed: " + errors.GetAwaiter().GetResult());
+        return output.GetAwaiter().GetResult();
+    }
+    static bool Selected(string path)
+    {
+        if (path.StartsWith(".workflow/",StringComparison.Ordinal) || path.StartsWith(".aura/",StringComparison.Ordinal)) return false;
+        if (path.EndsWith(".csproj",StringComparison.Ordinal)) return true;
+        var maintained = path.StartsWith("src/projects/",StringComparison.Ordinal) || path.StartsWith("tests/projects/",StringComparison.Ordinal);
+        return (maintained && (path.EndsWith(".cs",StringComparison.Ordinal) || path.EndsWith("/packages.lock.json",StringComparison.Ordinal))) ||
+            path is "Directory.Build.props" or "Directory.Packages.props" or "NuGet.config" or "dw.tools.math.slnx" or "global.json";
+    }
+    var sourceRoster = Read(rosterPath);
+    Need(S(sourceRoster,"sourceCommit") == sourcePin && S(sourceRoster,"corroboratingRemoteCommit") == resultPin &&
+        S(sourceRoster,"status") == "pinned-tree-snapshot", "Source snapshot identity.");
+    var actualBlobs = new Dictionary<string,string>(StringComparer.Ordinal);
+    foreach (var row in GitOutput("ls-tree","-rz","--full-tree",sourcePin).Split('\0',StringSplitOptions.RemoveEmptyEntries))
+    {
+        var separator = row.IndexOf('\t');
+        Need(separator > 0, "Malformed tree row.");
+        var path = row[(separator+1)..];
+        if (!Selected(path)) continue;
+        var header = row[..separator].Split(' ');
+        Need(header.Length == 3 && header[1] == "blob" && actualBlobs.TryAdd(path,header[2]), "Duplicate or unsupported selected Git entry.");
+    }
+    var recordedBlobs = Objects(sourceRoster,"entries").ToDictionary(x => S(x,"path"), x => S(x,"blob"),StringComparer.Ordinal);
+    Need(actualBlobs.Count == 391 && recordedBlobs.Count == 391 && actualBlobs.All(x => recordedBlobs.TryGetValue(x.Key,out var hash) && hash == x.Value), "Exact pinned source roster differs.");
+    Need(!GitOutput("diff","--name-only","-z",sourcePin,"--").Split('\0',StringSplitOptions.RemoveEmptyEntries).Any(Selected),
+        "Tracked source drift from Question pin.");
+    Need(!GitOutput("ls-files","--others","--exclude-standard","-z").Split('\0',StringSplitOptions.RemoveEmptyEntries).Any(Selected),
+        "Unexpected untracked selected source.");
+    var sourcePaths = actualBlobs.Keys.ToArray();
+    Need(sourcePaths.Count(x => x.EndsWith(".csproj",StringComparison.Ordinal)) == 123 &&
+        sourcePaths.Count(x => x.StartsWith("src/projects/",StringComparison.Ordinal) && x.EndsWith(".cs",StringComparison.Ordinal)) == 88 &&
+        sourcePaths.Count(x => x.StartsWith("tests/projects/",StringComparison.Ordinal) && x.EndsWith(".cs",StringComparison.Ordinal)) == 151 &&
+        sourcePaths.Count(x => x.StartsWith("tests/consumers/",StringComparison.Ordinal) && x.EndsWith(".csproj",StringComparison.Ordinal)) == 49 &&
+        sourcePaths.Count(x => x.EndsWith("/packages.lock.json",StringComparison.Ordinal)) == 24, "Source roster cardinalities.");
+    var maintainedProjects = System.Xml.Linq.XDocument.Load("dw.tools.math.slnx").Descendants("Project").Select(x => (string)x.Attribute("Path")!).ToArray();
+    Need(maintainedProjects.Length == 24 && maintainedProjects.Distinct(StringComparer.Ordinal).Count() == 24 &&
+        maintainedProjects.All(x => actualBlobs.ContainsKey(x) && actualBlobs.ContainsKey(Path.GetDirectoryName(x)!.Replace('\\','/') + "/packages.lock.json")), "Maintained source/lock roster.");
+    var provider = sourceRoster["providerCandidate"]!;
+    Need(S(provider,"repository") == "aihallot/dw.tools" && S(provider,"sourceRevision") == "96fbad542ec63e275a9712e44ff1bfcb4bab53f2" &&
+        S(provider,"ownerRecordedVersion") == "20260.20261026.1010" &&
+        (bool?)provider["physicalAvailabilityVerified"] == false && (bool?)provider["binaryParityVerified"] == false &&
+        (bool?)provider["net11ConsumerQualified"] == false && File.Exists(decisionPath), "Reuse disposition must not claim provider admission.");
+    Console.WriteLine("MATH-RS437-M12-SOURCE|trackedBlobs=391|projects=123|maintained=24|sourceCs=88|testCs=151|consumerProjects=49|locks=24|nativeObservation=in-progress|apiObserved=false|PASS");
+    return;
+}
+if (args is ["--m12-question-complete"])
+{
+    const string pin = "155d0d9aa2c3b2237c5a2b30e44a504a710cc366";
+    const string decisionPath = "docs/planning/decisions/m12-source-api-evidence-inventory-protocol-rs436.md";
+    const string protocolPath = "docs/engineering/m12-source-api-inventory-protocol-rs436.json";
+    var expectedCanonical = AtBaseline(pin, "docs/planning/backlog.json");
+    Need(S(expectedCanonical, "plan_version") == "0.1.198", "RS435 canonical pin.");
+    string[] activeIds = ["M12", "M12-W01", "M12-W01-C01", "M12-W01-C01-T1", "M12-W01-C01-T1-A"];
+    var ids = activeIds.ToHashSet(StringComparer.Ordinal);
+    var active = Canonical(expectedCanonical).Where(x => ids.Contains(S(x,"id"))).ToArray();
+    Need(active.Length == ids.Count && active.All(x => S(x,"status") == "ready" && x["evidence"]!.AsArray().Count == 0), "RS435 canonical readiness frontier.");
+    foreach (var node in active) node["status"] = "in_progress";
+    var inventory = active.Single(x => S(x,"id") == "M12-W01-C01");
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(decisionPath));
+    inventory["files"]!.AsArray().Add((JsonNode?)JsonValue.Create(protocolPath));
+    inventory["refinement"] = "RS435 durable activation reconciled. RS436 specifies pinned source, project, metadata and evidence observation with an exact roster, independent negative controls and resource limits. Observation must qualify or reuse the missing metadata reader and gather real evidence before modernization.";
+    inventory["readiness"] = "RS435 delivered five native Question activation transitions; RS436 reconciles those statuses as in_progress and targets native Question closure and Observation readiness. Canonical closure and Observation readiness await durable RS436 evidence.";
+    expectedCanonical["plan_version"] = "0.1.199";
+    Exact(expectedCanonical, Read("docs/planning/backlog.json"), "RS436 canonical delta differs from pinned RS435.");
+    var expectedNative = AtBaseline(pin, ".aura/workflow/plan/project.json");
+    var nativeNodes = Objects(expectedNative, "milestones").SelectMany(Walk).ToArray();
+    Need(nativeNodes.Length == 949, "Native roster.");
+    var question = nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-A");
+    var observation = nativeNodes.Single(x => S(x,"id") == "M12-W01-C01-T1-B");
+    Need(S(question,"state") == "in-progress" && S(observation,"state") == "not-ready", "RS435 native baseline.");
+    question["state"] = "done";
+    observation["state"] = "ready";
+    Exact(expectedNative, Read(".aura/workflow/plan/project.json"), "Only Question closure and Observation readiness are admitted.");
+    var prior = Read(".aura/workflow/reports/RS435/attempt-001.json");
+    var priorProof = Read(".workflow/runs/RS435/preparation-proof.json");
+    var transitions = prior["progress"]!["transitions"]!.AsArray();
+    Need(S(prior,"runId") == "RS435" && S(prior,"outcome") == "succeeded" && (int?)prior["attempt"] == 1 &&
+        S(prior["executor"]!,"toolVersion") == "0.1.81" && (bool?)prior["priorInvocationFailures"]!["firstPassSucceeded"] == true &&
+        (int?)prior["priorInvocationFailures"]!["count"] == 0 && prior["boundaryViolations"]!.AsArray().Count == 0 &&
+        transitions.Count == ids.Count && transitions.Select(x => S(x!,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(ids) &&
+        transitions.All(x => S(x!,"beforeState") == "ready" && S(x!,"afterState") == "in-progress" && (bool?)x!["completed"] == false) &&
+        (bool?)priorProof["payloadCompiled"] == true && (int?)priorProof["rehearsedValidationCount"] == 10, "RS435 durable activation evidence differs.");
+    var recipe = Read(protocolPath);
+    Need((int?)recipe["schemaVersion"] == 1 && S(recipe,"status") == "specified-not-observed" &&
+        S(recipe,"sourceCommit") == pin && S(recipe,"sdk") == "11.0.100" &&
+        S(recipe,"targetFramework") == "net11.0" && S(recipe,"languageVersion") == "15.0", "Protocol pin.");
+    var projectRoster = System.Xml.Linq.XDocument.Load("dw.tools.math.slnx").Descendants("Project").Select(x => (string)x.Attribute("Path")!).ToArray();
+    var recordedRoster = recipe["maintainedProjects"]!.AsArray().Select(x => (string)x!).ToArray();
+    Need(projectRoster.Length == 24 && recordedRoster.Length == 24 && projectRoster.Distinct(StringComparer.Ordinal).Count() == 24 &&
+        projectRoster.ToHashSet(StringComparer.Ordinal).SetEquals(recordedRoster) && projectRoster.Count(x => x.StartsWith("src/projects/", StringComparison.Ordinal)) == 13 &&
+        projectRoster.Count(x => x.StartsWith("tests/projects/", StringComparison.Ordinal)) == 11 &&
+        projectRoster.All(x => File.Exists(x) && File.Exists(Path.Combine(Path.GetDirectoryName(x)!, "packages.lock.json"))), "Maintained project roster or locks.");
+    var controlIds = recipe["negativeControls"]!.AsArray().Select(x => (string)x!).ToArray();
+    Need(controlIds.Length == 6 && controlIds.ToHashSet(StringComparer.Ordinal).SetEquals(new[] { "missing-maintained-project", "duplicate-project-or-member-key", "source-or-assembly-digest-drift", "unsupported-or-malformed-metadata", "nonpublic-member-excluded", "overloads-distinct" }), "Independent control specification.");
+    var observationSpec = recipe["observation"]!;
+    var reportFields = recipe["reportContract"]!["requiredRootFields"]!.AsArray().Select(x => (string)x!).ToArray();
+    Need(S(observationSpec,"implementationStatus") == "not-yet-implemented-or-qualified" &&
+        S(observationSpec,"implementation") == "docs/engineering/InspectM12SourceApiInventory.cs" && S(observationSpec,"reportPath") == "docs/engineering/m12-source-api-inventory-observation.json" &&
+        observationSpec["commands"]!.AsArray().Count == 5 &&
+        (int?)recipe["limits"]!["maxObservationSeconds"] == 1200 &&
+        reportFields.Length == 14 && reportFields.ToHashSet(StringComparer.Ordinal).SetEquals(new[] { "schemaVersion", "sourceCommit", "sdk", "targetFramework", "configuration", "trackedRoster", "projects", "assemblies", "apiMembers", "historicalEvidence", "toolDispositions", "negativeControls", "limits", "status" }) &&
+        File.Exists(decisionPath), "Observation recipe or bounds missing.");
+    Console.WriteLine("MATH-RS436-M12-QUESTION|canonicalActive=5|nativeQuestion=done|nativeObservation=ready|maintainedProjects=24|controlsSpecified=6|observed=false|PASS");
+    return;
+}
+if (args.Length > 1 || (args.Length == 1 && args[0] is not ("--m12-ready" or "--m12-question-active")))
+    throw new ArgumentException("Expected historical admission, --m12-ready or --m12-question-active.");
+var readiness = args.Length == 1;
+var questionActive = args.Length == 1 && args[0] == "--m12-question-active";
+var readyIds = new HashSet<string>(StringComparer.Ordinal) { "M12", "M12-W01", "M12-W01-C01", "M12-W01-C01-T1", "M12-W01-C01-T1-A" };
+var old=AtBaseline(Baseline, "docs/planning/backlog.json");
+var oldNative=AtBaseline(Baseline, ".aura/workflow/plan/project.json");
+var current=Read("docs/planning/backlog.json");
+var native=Read(".aura/workflow/plan/project.json");
+var proposal=Read(Proposal);
+Need(S(old,"plan_version")=="0.1.196" && S(old,"status")=="done","Historical version.");
+Need(S(current,"plan_version")==(questionActive ? "0.1.198" : "0.1.197") && S(current,"status")=="in_progress","Target version.");
+Need(S(proposal["baseline"]!,"commit")==Baseline && S(proposal,"target_plan_version")=="0.1.197","Proposal identity.");
+var expectedNewCanonical=proposal.DeepClone().AsObject();
+if (questionActive)
+{
+    var projected=Canonical(expectedNewCanonical).Where(x=>readyIds.Contains(S(x,"id"))).ToArray();
+    Need(projected.Length==readyIds.Count && projected.All(x=>S(x,"status")=="planned" && x["evidence"]!.AsArray().Count==0),"Canonical readiness baseline differs.");
+    foreach(var item in projected) item["status"]="ready";
+    var inventory=projected.Single(x=>S(x,"id")=="M12-W01-C01");
+    inventory["files"]=new JsonArray(JsonValue.Create("dw.tools.math.slnx"), JsonValue.Create("global.json"), JsonValue.Create("Directory.Build.props"), JsonValue.Create("Directory.Packages.props"), JsonValue.Create("NuGet.config"), JsonValue.Create("docs/engineering/m10-cutover-readiness-verification-rs409.json"), JsonValue.Create("docs/engineering/VerifyM10ProductionCutover.cs"), JsonValue.Create("docs/engineering/InspectM10ProjectDispositions.cs"), JsonValue.Create("docs/engineering/InspectM8Net11PackageGraph.cs"), JsonValue.Create("docs/engineering/InspectM8W02TestCoverage.cs"), JsonValue.Create("docs/engineering/InspectM8Net11NumericApiSignals.cs"), JsonValue.Create("tools/dw.tools.math.discovery-bindings/Program.cs"), JsonValue.Create("tools/dw.tools.math.nuget-preflight/Program.cs"), JsonValue.Create("docs/discovery/qualification/GenerateM8MathSkill.cs"), JsonValue.Create("docs/planning/decisions/m12-source-api-evidence-inventory-question-rs435.md"));
+    inventory["commands"]=new JsonArray(JsonValue.Create("dotnet run --file docs/engineering/VerifyM10ProductionCutover.cs -- --target"), JsonValue.Create("dotnet run --file docs/engineering/InspectM8Net11PackageGraph.cs -- --check"), JsonValue.Create("dotnet run --file docs/engineering/InspectM8W02TestCoverage.cs -- --check"), JsonValue.Create("dotnet run --file docs/engineering/InspectM8Net11NumericApiSignals.cs -- --check"), JsonValue.Create("dotnet run --file docs/planning/ValidatePlan.cs -- --check"));
+    inventory["refinement"]="Reconcile the exact RS431 readiness evidence; activate only the Question chain. Reuse historical M10 cutover/roster receipts, current source graph and project-reference inspectors; distinguish lexical signals, declared test references, actual code coverage, selected CLR fingerprints and a complete metadata-only inventory. Specify bounded observation outputs and negative oracles before any new helper or locked build.";
+    inventory["readiness"]="RS431 delivered five native readiness transitions; RS435 projects those five statuses as ready and requests native Question activation. Observation and Decision remain unstarted. No new inventory execution or benchmark claim.";
+}
+foreach(var key in new[]{"releases","work_packages","chunks","requirements","source_coverage"})
+    CheckAppend(old[key]!.AsArray(),expectedNewCanonical[key]!.AsArray(),current[key]!.AsArray(),key);
+foreach(var key in old.Select(x=>x.Key).Except(new[]{"releases","work_packages","chunks","requirements","source_coverage","plan_version","status"}))
+    Exact(old[key],current[key],"Changed historical authority "+key);
+Need(current.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(old.Select(x=>x.Key)),"Canonical root fields.");
+Exact(oldNative["project"],native["project"],"Native identity.");
+Exact(oldNative["schemaVersion"],native["schemaVersion"],"Native schema.");
+Need(native.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal).SetEquals(oldNative.Select(x=>x.Key)),"Native root fields.");
+var expectedNewNative = proposal["native_milestones"]!.AsArray().DeepClone().AsArray();
+if (readiness)
+{
+    var candidates = expectedNewNative.SelectMany(x=>Walk(x!)).Where(x=>readyIds.Contains(S(x,"id"))).ToArray();
+    Need(candidates.Length==readyIds.Count && candidates.All(x=>S(x,"state")=="not-ready"),"Readiness baseline differs.");
+    foreach (var candidate in candidates) candidate["state"]=questionActive ? "in-progress" : "ready";
+}
+CheckAppend(oldNative["milestones"]!.AsArray(),expectedNewNative,native["milestones"]!.AsArray(),"milestones");
+var oldC=Canonical(old).ToArray();
+var oldN=Objects(oldNative,"milestones").SelectMany(Walk).ToArray();
+var c=Canonical(current).ToArray();
+var n=Objects(native,"milestones").SelectMany(Walk).ToArray();
+Need(oldC.Length==636 && oldN.Length==630 && oldC.All(x=>S(x,"status")=="done") && oldN.All(x=>S(x,"state")=="done"),"Historical completion boundary.");
+Need(c.Length==955 && n.Length==949,"Target cardinality.");
+var oldCIds=oldC.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal);
+var oldNIds=oldN.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal);
+var newC=c.Where(x=>!oldCIds.Contains(S(x,"id"))).ToArray();
+var newN=n.Where(x=>!oldNIds.Contains(S(x,"id"))).ToArray();
+Need(newC.Length==319 && newN.Length==319 && newC.All(x=>S(x,"status")== (questionActive && readyIds.Contains(S(x,"id")) ? "ready" : "planned") && x["evidence"]!.AsArray().Count==0) && newN.All(x=>S(x,"state")== (readiness && readyIds.Contains(S(x,"id")) ? (questionActive ? "in-progress" : "ready") : "not-ready")),"New scope must match the exact readiness frontier.");
+Need(newC.Select(x=>S(x,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(newN.Select(x=>S(x,"id"))),"New ID parity.");
+Need(c.Select(x=>S(x,"id")).Distinct(StringComparer.OrdinalIgnoreCase).Count()==c.Length && n.Select(x=>S(x,"id")).Distinct(StringComparer.OrdinalIgnoreCase).Count()==n.Length,"Duplicate node.");
+Need(oldCIds.Except(oldNIds).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(c.Select(x=>S(x,"id")).Except(n.Select(x=>S(x,"id"))).OrderBy(x=>x,StringComparer.Ordinal)),"Historical omissions changed.");
+Need(proposal["releases"]!.AsArray().Count==9 && proposal["work_packages"]!.AsArray().Count==15 && proposal["chunks"]!.AsArray().Count==59 && proposal["requirements"]!.AsArray().Count==59,"Admitted scope roster.");
+Need(Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(System.Text.Encoding.UTF8.GetString(File.ReadAllBytes(Audit)).Replace("\r\n","\n",StringComparison.Ordinal)))).ToLowerInvariant()=="c0968488df8ecf89dc913f03b5c92c58c8bb6a81dfb11cd2ccdb271f07602272","Audit byte identity.");
+Need(File.Exists("docs/planning/math-2.0/discovery-generation.md") && File.Exists("docs/planning/math-2.0/roadmap.md"),"Missing source documents.");
+var rs429=Read(".aura/workflow/reports/RS429/attempt-001.json");
+Need(S(rs429,"outcome")=="succeeded" && (int?)rs429["attempt"]==1 && (bool?)rs429["priorInvocationFailures"]?["firstPassSucceeded"]==true && (int?)rs429["priorInvocationFailures"]?["count"]==0 && S(rs429["executor"]!,"toolVersion")=="0.1.81" && rs429["boundaryViolations"]!.AsArray().Count==0,"RS429 evidence.");
+if (readiness)
+{
+    const string admitted = "3805e8b69416081a9030371917f9586f167b09b6";
+    if (!questionActive)
+        Exact(AtBaseline(admitted,"docs/planning/backlog.json"),current,"Canonical readiness reconciliation must await durable native evidence.");
+    var rs430=Read(".aura/workflow/reports/RS430/attempt-001.json");
+    var proof=Read(".workflow/runs/RS430/preparation-proof.json");
+    Need(S(rs430,"outcome")=="succeeded" && (int?)rs430["attempt"]==1 && (bool?)rs430["priorInvocationFailures"]?["firstPassSucceeded"]==true && (int?)rs430["priorInvocationFailures"]?["count"]==0 && S(rs430["executor"]!,"toolVersion")=="0.1.81" && rs430["boundaryViolations"]!.AsArray().Count==0 && rs430["progress"]!["transitions"]!.AsArray().Count==0 && (bool?)proof["payloadCompiled"]==true && (int?)proof["rehearsedValidationCount"]==10,"RS430 durable admission differs.");
+    Need(File.Exists("docs/planning/decisions/m12-source-api-evidence-inventory-readiness-rs431.md"),"Missing inventory scope decision.");
+    if (questionActive)
+    {
+        var rs431=Read(".aura/workflow/reports/RS431/attempt-001.json");
+        var moves=rs431["progress"]!["transitions"]!.AsArray();
+        Need(S(rs431,"runId")=="RS431" && S(rs431,"outcome")=="succeeded" &&
+            (int?)rs431["attempt"]==1 && (bool?)rs431["priorInvocationFailures"]?["firstPassSucceeded"]==true &&
+            (int?)rs431["priorInvocationFailures"]?["count"]==0 &&
+            S(rs431["executor"]!,"toolVersion")=="0.1.81" &&
+            rs431["boundaryViolations"]!.AsArray().Count==0 && moves.Count==readyIds.Count &&
+            moves.Select(x=>S(x!,"id")).ToHashSet(StringComparer.Ordinal).SetEquals(readyIds) &&
+            moves.All(x=>S(x!,"beforeState")=="not-ready" && S(x!,"afterState")=="ready" && (bool?)x!["completed"]==false),
+            "RS431 durable readiness transition differs.");
+        Need(File.Exists("docs/planning/decisions/m12-source-api-evidence-inventory-question-rs435.md"),"Question scope record missing.");
+        Console.WriteLine("MATH-RS435-M12-QUESTION|canonicalReady=5|nativeActive=5|newNativeNotReady=314|historicalDone=630|canonicalPlan=0.1.198|publication=false|PASS");
+    }
+    else
+        Console.WriteLine("MATH-RS431-M12-READINESS|ready=5|newNativeNotReady=314|historicalDone=630|canonicalPlan=0.1.197|publication=false|PASS");
+}
+else
+    Console.WriteLine("MATH-RS430-ADMISSION|oldCanonicalDone=636|oldNativeDone=630|newPlanned=319|newNativeNotReady=319|phases=59|publication=false|PASS");

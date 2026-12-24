@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "RS635",
+  "title": "Activate quantity Observation and compare existing catalogue boundaries",
+  "state": "prepared",
+  "commitMessage": "test: observe existing quantity catalogues and kind boundaries",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Activate M15 Observation and measure the three unchanged catalogue rosters, conversion-tuple overlaps, explicit profile ambiguity and legacy dimension-only addition.",
+    "value": "Separate declaration identity and conversion equality from scientific quantity kind while preserving the existing exact core and catalogue contracts.",
+    "debtChanges": [
+      "External normative reference and typed architecture comparison remain open; no provider, new kind API or semantic admission.",
+      "M13 remains blocked on MATH-XR-009; final Discovery gates are retained."
+    ],
+    "nextAction": "Review the measured catalogue roster and observed kind/profile limits, then compare the bounded external references and typed design alternatives.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-catalog-observation-rs635.md",
+    "tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs635-pinned-quantity-corpus",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "11fcba21355ddb293ccee3bb74e26f2f3e912dbe",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/distribution/electrochemical-unit-profile-source-qualified.json",
+        "docs/planning/evidence/M1-W02-C01-source-parity-qualified.json",
+        "docs/planning/evidence/M1-W01-C03-boundary-qualified.json",
+        "docs/planning/evidence/M0-W02-C01-owner-rights-attestation.json",
+        "docs/engineering/m12-quantities-compatibility-evidence-rs459.json",
+        ":(exclude)tests/projects/dw.quantities.tests/M15CatalogObservationTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs635-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs635-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs635-catalog-observation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15CatalogObservationTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

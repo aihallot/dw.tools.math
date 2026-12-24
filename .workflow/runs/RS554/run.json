@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "RS554",
+  "title": "Measure integrated generated canonical JSON encoding",
+  "state": "prepared",
+  "commitMessage": "test: measure integrated generated canonical IR JSON encoding",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Measure exact retained historical and integrated public encoder binaries with typed delegates.",
+    "value": "18 paired raw timing and allocation samples on equivalent canonical inputs.",
+    "debtChanges": [
+      "Single-process diagnostic measurement; no universal performance claim."
+    ],
+    "nextAction": "Independently verify measurements and reconcile GREEN planning.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12IntegratedGeneratedJsonMeasurement.cs",
+    "docs/planning/decisions/m12-integrated-generated-json-measurement-rs554.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs554-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs554-integrated-generated-json-measurement",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12IntegratedGeneratedJsonMeasurement.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

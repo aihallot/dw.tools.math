@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "id": "RS744",
+  "title": "Activate GREEN and implement bounded exact molar quantities and source-bound relations",
+  "commitMessage": "feat: implement bounded exact molar quantities and source-bound relations",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M16-W02-C01-T1-G"
+  ],
+  "contribution": {
+    "summary": "Activate C01 GREEN; implement two exact nominal molar kinds and three source-bound Scientific types; qualify frozen mass/amount rows, explicit provenance/entity and domain/budget boundaries; reconcile live compatibility controls.",
+    "value": "Deliver the first typed chemical law slice over the established exact kernel with explicit chemical source identity.",
+    "debtChanges": [
+      "Concentration/dilution and bounded pH, compiler/disposition and independent package/Discovery VERIFY remain open.",
+      "M13 and M15 stay blocked; no registry admission or publication."
+    ],
+    "nextAction": "After durable delivery, reconcile actual tests and implement bounded exact concentration and supplied-volume dilution over the new amount and provenance types.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "README.md",
+    "src/projects/dw.quantities/AmountOfSubstance.cs",
+    "src/projects/dw.quantities/MolarMass.cs",
+    "src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs",
+    "src/projects/dw.tools.math.scientific/MolarMassReference.cs",
+    "src/projects/dw.tools.math.scientific/ExactMolarRelations.cs",
+    "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+    "tests/projects/dw.quantities.tests/M16ElectricalRedTests.cs",
+    "tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs",
+    "tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs",
+    "tests/projects/dw.quantities.tests/M16ChemicalQuantitiesRedTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticReferenceTests.cs",
+    "tests/projects/dw.quantities.tests/M16MolarNominalGreenTests.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16ExactMolarRelationsGreenTests.cs",
+    "docs/planning/decisions/m16-exact-molar-green-rs744.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "src/projects/dw.quantities/AmountOfSubstance.cs",
+      "sourcePath": "files/src/projects/dw.quantities/AmountOfSubstance.cs"
+    },
+    {
+      "path": "src/projects/dw.quantities/MolarMass.cs",
+      "sourcePath": "files/src/projects/dw.quantities/MolarMass.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/MolarMassReference.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.scientific/MolarMassReference.cs"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactMolarRelations.cs",
+      "sourcePath": "files/src/projects/dw.tools.math.scientific/ExactMolarRelations.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16ElectricalRedTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16ElectricalRedTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16ChemicalQuantitiesRedTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16ChemicalQuantitiesRedTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticReferenceTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticReferenceTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.quantities.tests/M16MolarNominalGreenTests.cs",
+      "sourcePath": "files/tests/projects/dw.quantities.tests/M16MolarNominalGreenTests.cs"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16ExactMolarRelationsGreenTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.scientific.tests/M16ExactMolarRelationsGreenTests.cs"
+    },
+    {
+      "path": "docs/planning/decisions/m16-exact-molar-green-rs744.md",
+      "sourcePath": "files/docs/planning/decisions/m16-exact-molar-green-rs744.md"
+    },
+    {
+      "path": "README.md",
+      "sourcePath": "files/README.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/version",
+      "expectedValue": "11.0.100"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/rollForward",
+      "expectedValue": "latestPatch"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "global.json",
+      "jsonPointer": "/sdk/allowPrerelease",
+      "expectedValue": false
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/pendingRun",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeMilestone",
+      "expectedValue": "M16"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeWorkPackage",
+      "expectedValue": "M16-W02"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activePhase",
+      "expectedValue": "M16-W02-C01"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeTask",
+      "expectedValue": "M16-W02-C01-T1"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/state.json",
+      "jsonPointer": "/activeSubtask",
+      "expectedValue": null
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.422"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/12/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/13/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/13/workPackages/0/phases/2/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/15/workPackages/0/phases/4/state",
+      "expectedValue": "blocked"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/1/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/2/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/2/tasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/2/tasks/0/subtasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/2/tasks/0/subtasks/1/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/2/tasks/0/subtasks/2/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/3/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/3/tasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/3/tasks/0/subtasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/3/tasks/0/subtasks/1/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/0/phases/3/tasks/0/subtasks/2/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/20/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/0/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/0/tasks/0/state",
+      "expectedValue": "in-progress"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/0/tasks/0/subtasks/0/state",
+      "expectedValue": "done"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/0/tasks/0/subtasks/1/state",
+      "expectedValue": "ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/0/tasks/0/subtasks/2/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/1/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/2/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/plan/project.json",
+      "jsonPointer": "/milestones/16/workPackages/1/phases/3/state",
+      "expectedValue": "not-ready"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/runId",
+      "expectedValue": "RS743"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/attempt",
+      "expectedValue": 1
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/executor/toolVersion",
+      "expectedValue": "0.1.82"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/count",
+      "expectedValue": 0
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/priorInvocationFailures/firstPassSucceeded",
+      "expectedValue": true
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS743/attempt-001.json",
+      "jsonPointer": "/boundaryViolations",
+      "expectedValue": []
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": ".workflow/runs/RS743/preparation-proof.json",
+      "jsonPointer": "/rehearsedValidationCount",
+      "expectedValue": 4
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs744-pinned-physical-and-historical-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "dc6ff4acdd60bd7b3739dc0259b2c3613a526954",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        ".agents/skills/dw-tools-math",
+        "docs/planning/evidence",
+        "docs/distribution",
+        "docs/planning/decisions",
+        ".aura/workflow/reports/RS720/attempt-001.json",
+        ".workflow/runs/RS720/preparation-proof.json",
+        ".aura/workflow/reports/RS701/attempt-001.json",
+        ".workflow/runs/RS701/preparation-proof.json",
+        ".aura/workflow/reports/RS702/attempt-002.json",
+        ".workflow/runs/RS702/preparation-proof.json",
+        ".aura/workflow/reports/RS704/attempt-001.json",
+        ".workflow/runs/RS704/preparation-proof.json",
+        ".aura/workflow/reports/RS705/attempt-001.json",
+        ".workflow/runs/RS705/preparation-proof.json",
+        ".aura/workflow/reports/RS706/attempt-001.json",
+        ".workflow/runs/RS706/preparation-proof.json",
+        ".aura/workflow/reports/RS707/attempt-001.json",
+        ".workflow/runs/RS707/preparation-proof.json",
+        ".aura/workflow/reports/RS708/attempt-001.json",
+        ".workflow/runs/RS708/preparation-proof.json",
+        ".aura/workflow/reports/RS709/attempt-002.json",
+        ".workflow/runs/RS709/preparation-proof.json",
+        ".aura/workflow/reports/RS710/attempt-001.json",
+        ".workflow/runs/RS710/preparation-proof.json",
+        ".aura/workflow/reports/RS711/attempt-001.json",
+        ".workflow/runs/RS711/preparation-proof.json",
+        ".aura/workflow/reports/RS712/attempt-001.json",
+        ".workflow/runs/RS712/preparation-proof.json",
+        ".aura/workflow/reports/RS714/attempt-001.json",
+        ".workflow/runs/RS714/preparation-proof.json",
+        ".aura/workflow/reports/RS715/attempt-001.json",
+        ".workflow/runs/RS715/preparation-proof.json",
+        ".aura/workflow/reports/RS716/attempt-001.json",
+        ".workflow/runs/RS716/preparation-proof.json",
+        ".aura/workflow/reports/RS717/attempt-001.json",
+        ".workflow/runs/RS717/preparation-proof.json",
+        ".aura/workflow/reports/RS718/attempt-001.json",
+        ".workflow/runs/RS718/preparation-proof.json",
+        ".aura/workflow/reports/RS721/attempt-001.json",
+        ".workflow/runs/RS721/preparation-proof.json",
+        ".aura/workflow/reports/RS722/attempt-001.json",
+        ".workflow/runs/RS722/preparation-proof.json",
+        ".aura/workflow/reports/RS723/attempt-001.json",
+        ".workflow/runs/RS723/preparation-proof.json",
+        ".aura/workflow/reports/RS724/attempt-001.json",
+        ".workflow/runs/RS724/preparation-proof.json",
+        ".aura/workflow/reports/RS725/attempt-001.json",
+        ".workflow/runs/RS725/preparation-proof.json",
+        ".aura/workflow/reports/RS726/attempt-001.json",
+        ".workflow/runs/RS726/preparation-proof.json",
+        ".aura/workflow/reports/RS727/attempt-001.json",
+        ".workflow/runs/RS727/preparation-proof.json",
+        ".aura/workflow/reports/RS728/attempt-001.json",
+        ".workflow/runs/RS728/preparation-proof.json",
+        ".aura/workflow/reports/RS729/attempt-002.json",
+        ".workflow/runs/RS729/preparation-proof.json",
+        ".aura/workflow/reports/RS730/attempt-001.json",
+        ".workflow/runs/RS730/preparation-proof.json",
+        ".aura/workflow/reports/RS731/attempt-001.json",
+        ".workflow/runs/RS731/preparation-proof.json",
+        ".aura/workflow/reports/RS732/attempt-001.json",
+        ".workflow/runs/RS732/preparation-proof.json",
+        ".aura/workflow/reports/RS733/attempt-001.json",
+        ".workflow/runs/RS733/preparation-proof.json",
+        "docs/planning/evidence/m16-thermal-optical-acoustic-reference-oracles-rs721.json",
+        "docs/planning/evidence/m16-snell-numerical-contract-oracles-rs728.json",
+        "docs/planning/evidence/m16-sound-intensity-level-contract-oracles-rs730.json",
+        "docs/planning/evidence/m16-thermal-optical-acoustic-green-coverage-rs732.json",
+        "docs/engineering/VerifyM16ThermalOpticalAcousticCompilerContracts.cs",
+        "docs/planning/decisions/m16-exact-thermal-green-rs723.md",
+        "docs/planning/decisions/m16-reversible-isothermal-entropy-green-rs724.md",
+        "docs/planning/decisions/m16-exact-wave-and-medium-green-rs725.md",
+        "docs/planning/decisions/m16-exact-thin-lens-green-rs726.md",
+        "docs/planning/decisions/m16-exact-acoustic-transfer-green-rs727.md",
+        "docs/planning/decisions/m16-snell-numerical-contract-rs728.md",
+        "docs/planning/decisions/m16-finite-snell-green-rs729.md",
+        "docs/planning/decisions/m16-sound-intensity-level-contract-rs730.md",
+        "docs/planning/decisions/m16-finite-sound-intensity-level-green-rs731.md",
+        "docs/planning/decisions/m16-thermal-optical-acoustic-reference-reconciliation-rs732.md",
+        "docs/planning/decisions/m16-thermal-optical-acoustic-compiler-contracts-green-rs733.md",
+        ".aura/workflow/reports/RS734/attempt-001.json",
+        ".workflow/runs/RS734/preparation-proof.json",
+        ".aura/workflow/reports/RS735/attempt-001.json",
+        ".workflow/runs/RS735/preparation-proof.json",
+        ".aura/workflow/reports/RS736/attempt-001.json",
+        ".workflow/runs/RS736/preparation-proof.json",
+        "tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticNumericalTests.cs",
+        "docs/planning/decisions/m16-thermal-optical-acoustic-independent-numerical-verification-rs736.md",
+        ".aura/workflow/reports/RS737/attempt-001.json",
+        ".workflow/runs/RS737/preparation-proof.json",
+        ".aura/workflow/reports/RS738/attempt-001.json",
+        ".workflow/runs/RS738/preparation-proof.json",
+        ".aura/workflow/reports/RS739/attempt-001.json",
+        ".workflow/runs/RS739/preparation-proof.json",
+        ".aura/workflow/reports/RS687/attempt-001.json",
+        ".aura/workflow/reports/RS700/attempt-001.json",
+        ".aura/workflow/reports/RS719/attempt-001.json",
+        ".aura/workflow/reports/RS740/attempt-001.json",
+        ".workflow/runs/RS740/preparation-proof.json",
+        ".aura/workflow/reports/RS741/attempt-002.json",
+        ".workflow/runs/RS741/preparation-proof.json",
+        ".aura/workflow/reports/RS742/attempt-001.json",
+        ".workflow/runs/RS742/preparation-proof.json",
+        ".aura/workflow/reports/RS743/attempt-001.json",
+        ".workflow/runs/RS743/preparation-proof.json",
+        ":(exclude)src/projects/dw.quantities/AmountOfSubstance.cs",
+        ":(exclude)src/projects/dw.quantities/MolarMass.cs",
+        ":(exclude)src/projects/dw.tools.math.scientific/ChemicalDataProvenance.cs",
+        ":(exclude)src/projects/dw.tools.math.scientific/MolarMassReference.cs",
+        ":(exclude)src/projects/dw.tools.math.scientific/ExactMolarRelations.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15NominalVerificationTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16ElectricalRedTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16MechanicsRedTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16ThermalOpticalAcousticRedTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16ChemicalQuantitiesRedTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16IndependentMetrologyTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16IndependentElectricalApiTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticApiTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16IndependentThermalOpticalAcousticReferenceTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M16MolarNominalGreenTests.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16ExactMolarRelationsGreenTests.cs",
+        ":(exclude)docs/planning/decisions/m16-exact-molar-green-rs744.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs744-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "math-rs744-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": []
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120,
+      "packs": []
+    },
+    {
+      "id": "math-rs744-molar-nominals-and-retained-rosters",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16ChemicalQuantitiesRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15NominalVerificationTests|FullyQualifiedName~M16ThermalOpticalAcousticKindCoverageTests|FullyQualifiedName~M16ChemicalQuantitiesReferenceRedTests|FullyQualifiedName~M16MechanicsRedTests|FullyQualifiedName~M16ElectricalRedTests|FullyQualifiedName~M16ThermalOpticalAcousticRedTests|FullyQualifiedName~M16MolarNominalGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric",
+        "exact"
+      ]
+    },
+    {
+      "id": "math-rs744-source-bound-molar-relations-and-retained-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16SoundIntensityLevelContractTests|FullyQualifiedName~M16ChemicalPhSubstrateRedTests|FullyQualifiedName~M16IndependentMetrologyTests|FullyQualifiedName~M16IndependentElectricalApiTests|FullyQualifiedName~M16IndependentThermalOpticalAcousticApiTests|FullyQualifiedName~M16IndependentThermalOpticalAcousticReferenceTests|FullyQualifiedName~M16ExactMolarRelationsGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric",
+        "exact"
+      ]
+    }
+  ]
+}

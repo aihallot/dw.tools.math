@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "RS642",
+  "title": "Activate independent minimal wire RED and observe missing API and exact controls",
+  "state": "prepared",
+  "commitMessage": "test: observe minimal exact quantity wire RED",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C05",
+    "M15-W01-C05-T1",
+    "M15-W01-C05-T1-R"
+  ],
+  "contribution": {
+    "summary": "Activate C05 T1 RED and observe the proposed missing wire types and existing exact, catalogue, affine and IR contracts with six focused tests.",
+    "value": "Establish the actual preimplementation baseline without introducing a codec, widening a package graph or changing historical arithmetic and IR behavior.",
+    "debtChanges": [
+      "New-wire expected cases remain unexecuted; GREEN and VERIFY require delivered RED evidence.",
+      "EXT-MATH-WIRE remains HOLD pending source and separate immutable package qualification. M13 remains blocked."
+    ],
+    "nextAction": "After durable RS642 observation, reconcile and close RED and ready GREEN; replace the RED absence check with positive contract checks when implementing the bounded wire.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-minimal-wire-red-observation-rs642.md",
+    "tests/projects/dw.quantities.tests/M15WireRedTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs642-pinned-wire-and-production-baseline",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "608ba48ece2e58eab7fd1219a74c66e6618e1008",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+        "docs/planning/decisions/m15-architecture-closure-and-wire-readiness-rs641.md",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.json",
+        ".aura/workflow/reports/RS641/attempt-001.json",
+        ":(exclude)tests/projects/dw.quantities.tests/M15WireRedTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs642-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs642-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs642-wire-red-observation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15WireRedTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "exact",
+        "boundary",
+        "interop",
+        "replay"
+      ]
+    }
+  ]
+}

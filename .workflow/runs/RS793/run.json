@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "RS793",
+  "title": "Close bounded temporal Observation and ready provider Decision",
+  "state": "prepared",
+  "commitMessage": "docs: close bounded temporal observation and ready provider decision",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C01-T1-B",
+    "M14-W01-C01-T1-C"
+  ],
+  "contribution": {
+    "summary": "Close bounded temporal Observation from seven delivered runs, reconcile canonical planning and ready provider Decision only.",
+    "value": "Separate measured provider capabilities from admission and preserve unqualified scope, exact physical and financial contracts, and existing gates.",
+    "debtChanges": [
+      "Provider choice, provider-neutral public semantics, clock/time-scale scope and subsequent implementation remain open.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "Activate Decision and record the evidence-based provider disposition and next bounded contract work.",
+    "achievements": [
+      {
+        "projectNode": "M14-W01-C01-T1-B",
+        "achievement": "RS786\u2013RS792 deliver the bounded temporal source inventory, 108 independent BCL/NodaTime rows, 108 separate retained tests, exact signed candidate custody, locked audited restore, and version-pinned zone mapping; RS793 reconciles the evidence and explicitly preserves unqualified scopes without provider admission."
+      }
+    ]
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m14-temporal-observation-closure-rs793.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs793-pinned-temporal-observation-evidence",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "ec7d2bf9c90a40fcf2bd06c12d786b4b6062bc79",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        ".agents/skills/dw-tools-math",
+        "docs/planning/evidence",
+        "docs/distribution",
+        "docs/planning/decisions",
+        ".aura/workflow/reports/RS786/attempt-002.json",
+        ".workflow/runs/RS786/preparation-proof.json",
+        ".aura/workflow/reports/RS787/attempt-001.json",
+        ".workflow/runs/RS787/preparation-proof.json",
+        ".aura/workflow/reports/RS788/attempt-001.json",
+        ".workflow/runs/RS788/preparation-proof.json",
+        ".aura/workflow/reports/RS789/attempt-001.json",
+        ".workflow/runs/RS789/preparation-proof.json",
+        ".aura/workflow/reports/RS790/attempt-002.json",
+        ".workflow/runs/RS790/preparation-proof.json",
+        ".aura/workflow/reports/RS791/attempt-001.json",
+        ".workflow/runs/RS791/preparation-proof.json",
+        ".aura/workflow/reports/RS792/attempt-001.json",
+        ".workflow/runs/RS792/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-temporal-observation-closure-rs793.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs793-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs793-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}

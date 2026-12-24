@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS511",
+  "title": "Independently verify retained ordered Generic Math kernel experiment",
+  "state": "prepared",
+  "commitMessage": "test: verify retained ordered generic math kernel eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS510 retained Generic Math experiment and independently verify the absence of material target gain.",
+    "value": "Recompute six workload comparisons from 252 raw samples, authenticate 44 reconciled source inputs, ten binary identities and 168 bit/refusal cases per build, with two negative controls.",
+    "debtChanges": [
+      "Reconcile evidence references in the next controlled scope update.",
+      "No candidate integration; moments merging, contiguous access and SIMD remain separate hypotheses."
+    ],
+    "nextAction": "Record the independently verified Generic Math candidate disposition and prepare the separate streaming moments merge experiment.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-generic-math-kernel-evidence-rs510.json",
+    "docs/planning/decisions/m12-generic-math-kernel-verification-rs511.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs511-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs511-retained-generic-math-kernel",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-generic-math-kernel-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

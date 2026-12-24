@@ -1,0 +1,7 @@
+# M12 — Independent direct JSON measurement verification (RS548)
+
+Authenticate RS547 first-pass receipt, retained report, producer/consumer identities, corpus and exact qualified encode/projection source. Independently recompute 30 canonical domain hashes and check all 14 historical decoder refusals and two observed encode refusals. Validate 18 raw paired observations including operation counts, order, positive timing and allocation bounds. Recompute median paired candidate/baseline timing and allocation ratios and median per-operation values. Eleven negative controls. Single-process diagnostic data only; no universal gain or production admission. Next decide disposition, considering graph depth, output budgets, escaping and cost of maintaining duplicated wire schemas. No rebuild or replay.
+
+## Attempt 001 correction — preserve numeric type in corruption control
+
+[Durable failure evidence](https://github.com/aihallot/dw.tools.math/commit/11cba504d64ab0941a2be060bb3aa3bb90f3d61e) confirms the retained verifier reached the candidate-ticks corruption control, but the injected Int32 zero could not be read as Int64 by the existing typed JSON accessor. Inject Int64 zero instead so that the intended positive-timing invariant is falsified through InvalidDataException. The other numeric controls target Int32 fields (operations and encodeRefusals), and the order control targets a Boolean. Keep all eleven controls, raw evidence, measurement methodology, run identity and mutation boundary unchanged.

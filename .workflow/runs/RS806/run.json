@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "RS806",
+  "title": "Qualify actual compiled civil calendar interval and bridge contracts",
+  "state": "prepared",
+  "commitMessage": "test: qualify actual compiled civil calendar interval and bridge contracts",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M14-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Qualify complete bounded temporal kinds against actual rebuilt assemblies with retained and new compiler refusals and positive runtime witnesses.",
+    "value": "Verify exact kind boundaries and explicit policies at the consumer compiler, not by source stubs or runtime-only inference.",
+    "debtChanges": [
+      "Full C02 acceptance reconciliation and independent VERIFY remain open.",
+      "Provider, publication and other milestone gates unchanged."
+    ],
+    "nextAction": "After durable delivery reconcile all frozen C02 oracle rows and ready bounded independent verification when evidence supports it.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM14CompleteTemporalCompilerContracts.cs",
+    "docs/planning/decisions/m14-complete-temporal-compiled-contracts-rs806.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs806-pinned-retained-temporal-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "053421e6f31e1f29690064933158a94501405dfe",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS805/attempt-001.json",
+        ".workflow/runs/RS805/preparation-proof.json",
+        ":(exclude)docs/engineering/VerifyM14CompleteTemporalCompilerContracts.cs",
+        ":(exclude)docs/planning/decisions/m14-complete-temporal-compiled-contracts-rs806.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs806-actual-complete-temporal-compiler-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM14CompleteTemporalCompilerContracts.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

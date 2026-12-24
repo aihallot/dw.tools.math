@@ -1,0 +1,14 @@
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS637",1,"docs: ratify scoped Math package cohort and plan minimal wire","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12","done");
+p.ProjectPlan.RequireNodeState("M13","blocked");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","blocked");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-A","done");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-B","in-progress");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-C","not-ready");
+p.ProjectPlan.RequireNodeState("M15-W01-C04","not-ready");
+p.ProjectPlan.RequireNodeState("M15-W01-C05","not-ready");
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM15TypedQuantityDesign.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md"));
+return p.Complete();

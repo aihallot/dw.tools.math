@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS544",
+  "title": "Independently verify retained source-generated JSON feasibility",
+  "state": "prepared",
+  "commitMessage": "test: verify retained source-generated canonical JSON evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate corrected RS543 and independently verify retained JSON feasibility.",
+    "value": "15 canonical fixtures, 30 independently recomputed hashes, 14 recorded refusals and six corruption controls.",
+    "debtChanges": [
+      "Envelope feasibility only; no equivalent full codec performance or AOT claim.",
+      "No production admission."
+    ],
+    "nextAction": "Decide bounded generated projection feasibility and reconcile GREEN evidence.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-source-generated-json-evidence-rs543.json",
+    "docs/planning/decisions/m12-source-generated-json-retained-verification-rs544.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs544-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs544-retained-source-generated-json",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-source-generated-json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "RS834",
+  "title": "Reconcile representation verification receipts and verify retained regressions and Discovery",
+  "state": "prepared",
+  "commitMessage": "test: verify retained temporal representation regressions and Discovery parity",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M14-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Reconcile all 76 independent reference identities and 29 compiled type rosters, preserve read-only historical/current Discovery disposition, and run bounded retained temporal, numeric and scientific regressions.",
+    "value": "Preserve historical contracts, receipt identity, exact numerical semantics and capability admission before bounded VERIFY closure.",
+    "debtChanges": [
+      "Bounded C03 VERIFY closure and C04 RED readiness remain separate.",
+      "No provider, registry, named-zone or publication admission."
+    ],
+    "nextAction": "After durable delivery, reconcile all VERIFY evidence and close C03 VERIFY, task and phase only if the bounded acceptance is satisfied; ready C04 RED.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/state.json",
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "tests/projects/dw.tools.math.temporal.tests/M14IndependentTemporalRetainedTests.cs",
+    "docs/planning/decisions/m14-representation-retained-regression-and-discovery-verification-rs834.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs834-pinned-representation-verify-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "3d1b6052d4c03af3b5a005729fcc0f7a087fa4e9",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        ".agents/skills/dw-tools-math",
+        "docs/planning/evidence",
+        "docs/distribution",
+        "docs/planning/decisions",
+        ".aura/workflow/reports/RS833/attempt-001.json",
+        ".workflow/runs/RS833/preparation-proof.json",
+        ".aura/workflow/reports/RS832/attempt-001.json",
+        ".workflow/runs/RS832/preparation-proof.json",
+        ":(exclude)tests/projects/dw.tools.math.temporal.tests/M14IndependentTemporalRetainedTests.cs",
+        ":(exclude)docs/planning/decisions/m14-representation-retained-regression-and-discovery-verification-rs834.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs834-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs834-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs834-retained-temporal-and-receipts-discovery",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "math-rs834-retained-rational-rounding-physical-nominal",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14ExactRoundingBudgetTests|FullyQualifiedName~M1W01C02Tests|FullyQualifiedName~M11ExactInt64ScalingTests|FullyQualifiedName~M11ExactInt64ScalingVerificationTests|FullyQualifiedName~M14TemporalRationalSubstrateRedTests|FullyQualifiedName~M14TemporalPhysicalDurationTests|FullyQualifiedName~M16KinematicsNominalGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "math-rs834-retained-reporting-kinematics-dated-finance",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16ReportingAndErrorsGreenTests|FullyQualifiedName~M16IndependentMetrologyTests|FullyQualifiedName~M16KinematicsGreenTests|FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "kind": "math-semantic-registry-red-legacy-observation",
+  "sourceCommit": "f6b11acf5dd83438b3580356d3c766fceedab5c7",
+  "scope": "isolated historical generator behavior, not normalized registry admission",
+  "missingPaths": [
+    "docs/discovery/qualification/__rs611_missing_evidence__.json",
+    "docs/discovery/qualification/__rs611_missing_resource__.json"
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "edits": [],
+      "legacyAccept": true,
+      "registryExpected": "retain-historical-only",
+      "gap": false,
+      "projection": {
+        "kind": "frozen"
+      }
+    },
+    {
+      "id": "duplicate-binding-id",
+      "edits": [
+        {
+          "target": "bindings",
+          "op": "set",
+          "path": "/bindings/1/capabilityId",
+          "value": "math.quantity.exact-pipeline.evaluate"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "RS186: Selected capability identifier or owner changed."
+    },
+    {
+      "id": "duplicate-candidate-id",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/1/capabilityId",
+          "value": "math.quantity.exact-pipeline.evaluate"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "System.InvalidOperationException",
+      "detail": "Single"
+    },
+    {
+      "id": "binding-member-drift",
+      "edits": [
+        {
+          "target": "bindings",
+          "op": "set",
+          "path": "/bindings/0/member",
+          "value": "UnrelatedMethod"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "RS186: Source/CLR metadata drift: member"
+    },
+    {
+      "id": "fingerprint-tamper",
+      "edits": [
+        {
+          "target": "bindings",
+          "op": "set",
+          "path": "/bindings/0/fingerprint",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "RS186: CLR binding fingerprint mismatch."
+    },
+    {
+      "id": "missing-limits",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/limits",
+          "value": null
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "Missing text limits"
+    },
+    {
+      "id": "documented-exposure",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/exposure",
+          "value": "Documented"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "RS186: Unqualified exposure."
+    },
+    {
+      "id": "premature-broker",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/brokerReady",
+          "value": true
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "RS186: Unqualified exposure."
+    },
+    {
+      "id": "unknown-selected-id",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/capabilityId",
+          "value": "math.rs611.unknown"
+        },
+        {
+          "target": "bindings",
+          "op": "set",
+          "path": "/bindings/0/capabilityId",
+          "value": "math.rs611.unknown"
+        }
+      ],
+      "legacyAccept": false,
+      "registryExpected": "refuse",
+      "gap": false,
+      "diagnostic": "Unexpected selected capability math.rs611.unknown"
+    },
+    {
+      "id": "contradictory-parameter-type",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/parameterTypes/0",
+          "value": "System.String"
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "value",
+        "path": "/capabilities/0/parameters/0/type",
+        "value": "System.String"
+      }
+    },
+    {
+      "id": "empty-numeric-model",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/precision",
+          "value": ""
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "value",
+        "path": "/capabilities/0/semantics/numericModel",
+        "value": ""
+      }
+    },
+    {
+      "id": "empty-limits",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/limits",
+          "value": ""
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "value",
+        "path": "/capabilities/0/semantics/limits",
+        "value": ""
+      }
+    },
+    {
+      "id": "dangling-evidence",
+      "edits": [
+        {
+          "target": "bindings",
+          "op": "set",
+          "path": "/bindings/0/candidateEvidence",
+          "value": "docs/discovery/qualification/__rs611_missing_evidence__.json"
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "value",
+        "path": "/capabilities/0/provenance/evidence/0",
+        "value": "docs/discovery/qualification/__rs611_missing_evidence__.json"
+      }
+    },
+    {
+      "id": "deferred-id-conflict",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "append",
+          "path": "/deferred_agent_operations",
+          "value": {
+            "capabilityId": "math.quantity.exact-pipeline.evaluate",
+            "reason": "Synthetic pending selection conflict."
+          }
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "frozen"
+      }
+    },
+    {
+      "id": "excluded-member-conflict",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "append",
+          "path": "/not_selected",
+          "value": {
+            "member": "Dw.Tools.Math.Composition.ExactQuantityPipeline.Evaluate",
+            "reason": "Synthetic excluded member conflict."
+          }
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "frozen"
+      }
+    },
+    {
+      "id": "permission-claim-ignored",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/authorization",
+          "value": "granted"
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "frozen"
+      }
+    },
+    {
+      "id": "typed-semantic-facts-not-projected",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/unit",
+          "value": "km/h"
+        },
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/domain",
+          "value": "positive-time"
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "unresolved",
+      "gap": true,
+      "projection": {
+        "kind": "frozen"
+      }
+    },
+    {
+      "id": "dangling-resource-ignored",
+      "edits": [
+        {
+          "target": "candidates",
+          "op": "set",
+          "path": "/proposed_agent_callable_seed/0/resources",
+          "value": [
+            "docs/discovery/qualification/__rs611_missing_resource__.json"
+          ]
+        }
+      ],
+      "legacyAccept": true,
+      "registryExpected": "refuse",
+      "gap": true,
+      "projection": {
+        "kind": "frozen"
+      }
+    }
+  ]
+}

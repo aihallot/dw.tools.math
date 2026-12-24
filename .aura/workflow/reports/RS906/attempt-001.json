@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS906",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-14T18:09:20.5423739+00:00",
+  "completedAtUtc": "2026-12-14T18:09:39.0737533+00:00",
+  "durationMilliseconds": 18531,
+  "projectNodes": [
+    "M14-W02-C03-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/state.json",
+    ".aura/workflow/plan/project.json",
+    "docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md",
+    "docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs",
+    "README.md"
+  ],
+  "changedPaths": [
+    "README.md",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs",
+    "docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS906/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-7ce22aa7741c4da9bbc294a3a211c69c\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 1011,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS905/attempt-001.json run=RS905 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS905/preparation-proof.json pointer=/payloadCompiled\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS905/preparation-proof.json pointer=/rehearsedValidationCount\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS905/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS905/attempt-001.json pointer=/validations/0/ExitCode\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md bytes=2590\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs bytes=11191\r\n[files.replace-from-staged] CHANGED path=README.md bytes=43611\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03-T1-R state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W01-C04 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C02-T1 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C02-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C02-T1-G state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C02-T1-V state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03-T1-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\nplanning valid: 0.1.573 | 130 chunks | 32b8f193c62737ddf88afa59a0c3ead0e75d0a087ebf37b953545210be607fa5 | mode --write\r\n\n\r\n[payload] OK operations=41 changed=4 no-change=0 verified=37 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS906/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS905/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS905 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "0f8b1f587d13532e25234179ded19ff7dd3b14a7de8c2ab06b7684e32346a332",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS905/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/payloadCompiled",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS905/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS905/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS905/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md",
+        "Status": 1,
+        "Summary": "bytes=2590",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "00a1ab82784aab52583f29555af698a06a6f5e2493349f0e23b3c139856ff6af",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs",
+        "Status": 1,
+        "Summary": "bytes=11191",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "6900f460ccd7b992fe846060168e52ce955e25cc06187f39844f506163533597",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 1,
+        "Summary": "bytes=43611",
+        "Details": null,
+        "BeforeSha256": "9d70f8aedb203ccdcef8ac09fbf4e3395dd7d712bbc82e437c520c0a26b69bd2",
+        "AfterSha256": "df1d29d6519b5478308c475d5d9458e906ee46bb1ee5ee5dd29ace952813897c",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "54e6efd70b60aa0c60f831f92be5e39614f18af727cb149cbc8f5df70c001b8e",
+        "AfterSha256": "32b8f193c62737ddf88afa59a0c3ead0e75d0a087ebf37b953545210be607fa5",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03-T1-R state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W01-C04 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C02-T1 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C02-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C02-T1-G state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C02-T1-V state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03-T1-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2763a5729ed3d790ceb87894f8c194e17a1f8b7c32ab5b5fb7377df0f9da9f40",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs906-pinned-temporal-authority",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs906-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs906-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 5,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs906-compiled-financial-series-red",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1200000,
+      "DurationMilliseconds": 17249,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=1200000 durationMilliseconds=17249\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022docs/discovery/qualification/RS133-neutral-consumers/legacy.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022docs/discovery/qualification/RS133-neutral-consumers/neutral.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022samples/m5-exact-vertical/m5-exact-vertical.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.quantities.expression/dw.quantities.expression.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.quantities.standard/dw.quantities.standard.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities.expression/dw.quantities.expression.csproj\u0022,\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.distribution/dw.tools.math.distribution.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj\u0022,\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022,\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022,\u0022src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.foundation/dw.tools.math.foundation.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/electrochemical-published-readback/electrochemical-published-readback.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/exact-math-smoke/exact-math-smoke.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/foundation-smoke/foundation-smoke.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m13-semantic-registry/m13-semantic-registry.csproj\u0022,\u0022references\u0022:[\u0022tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m13-source-backed-registry/m13-source-backed-registry.csproj\u0022,\u0022references\u0022:[\u0022tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m2-gate/M2GateConsumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m3-gate/m3-gate-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m3-w02-c04/c04-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-gate/m4-gate-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w01-c02-t1/m4-bridge-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w01-c02-t2/m4-provider-admission-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w01-c03-t1/m4-exact-transform-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w01-c03-t2/m4-symbolic-budget-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c01-t1/m4-exact-derivative-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c01-t2/m4-pointwise-derivative-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c02-t1/m4-exact-real-solving-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c02-t2/m4-original-root-audit-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c03-t1/m4-exact-polynomial-calculus-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m4-w02-c03-t2/m4-calculus-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c01-t1/m5-canonical-text-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c01-t2/m5-display-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c02-t1/m5-latex-import-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c02-t2/m5-latex-loss-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c03-t1/m5-mathml-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c03-t2/m5-mathml-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c04-t1/m5-markdown-omml-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w01-c04-t2/m5-math-display-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w02-c01-t2/m5-exact-vertical-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w02-c02-t1/m5-clean-package-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m5-w02-c02-t2/m5-managed-api-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c01-t1/m6-curve-analysis-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c01-t2/m6-curve-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c02-t1/m6-univariate-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c02-t2/m6-univariate-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c03-t1/m6-differential-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w01-c03-t2/m6-differential-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c01-t1/m6-exact-science-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c01-t2/m6-exact-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c02-t1/m6-special-functions-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c02-t2/m6-special-function-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s01-t1/m6-finite-geometry-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s01-t2/m6-finite-geometry-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s02-t1/m6-direct-signal-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s02-t2/m6-direct-signal-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s03-t1/m6-uniform-series-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-s03-t2/m6-uniform-series-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-t1/m6-scientific-families-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c03-t2/m6-scientific-boundary-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c04-t1/m6-effective-finance-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m6-w02-c04-t2/m6-dated-finance-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/consumers/m8-discovery-clr-seed/m8-discovery-clr-seed.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.quantities.tests/dw.quantities.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities.expression/dw.quantities.expression.csproj\u0022,\u0022src/projects/dw.quantities.standard/dw.quantities.standard.csproj\u0022,\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.analysis/dw.tools.math.analysis.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.codecs.tests/dw.tools.math.codecs.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.codecs/dw.tools.math.codecs.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.composition.tests/dw.tools.math.composition.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.distribution.tests/dw.tools.math.distribution.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.distribution/dw.tools.math.distribution.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.foundation.tests/dw.tools.math.foundation.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.foundation/dw.tools.math.foundation.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.ir.tests/dw.tools.math.ir.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022,\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.scientific/dw.tools.math.scientific.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.symbolics.tests/dw.tools.math.symbolics.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022,\u0022src/projects/dw.tools.math.symbolics/dw.tools.math.symbolics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.temporal.zones.tests/dw.tools.math.temporal.zones.tests.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.temporal.zones/dw.tools.math.temporal.zones.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m3-w01-c01/MathNetSmoke.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m3-w01-c02/MathNetInteropSmoke.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m3-w01-c03/ManagedLinearAlgebraSmoke.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m3-w02-c01/ManagedStatisticsSmoke.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m4-w01-c01-angouri/m4-angouri-smoke.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m4-w01-c01-boundaries/m4-provider-boundaries.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tests/providers/m4-w01-c01-mathnet/m4-mathnet-smoke.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022,\u0022src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj\u0022,\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.discovery-bindings/dw.tools.math.discovery-bindings.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.tools.math.composition/dw.tools.math.composition.csproj\u0022,\u0022src/projects/dw.tools.math.ir/dw.tools.math.ir.csproj\u0022]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-analysis-candidate/dw.tools.math.nuget-analysis-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-analysis-feed-verify/dw.tools.math.nuget-analysis-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-analysis-release/dw.tools.math.nuget-analysis-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-bounded-statistics-release/dw.tools.math.nuget-bounded-statistics-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-candidate/dw.tools.math.nuget-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-codecs-candidate/dw.tools.math.nuget-codecs-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-codecs-feed-verify/dw.tools.math.nuget-codecs-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-codecs-release/dw.tools.math.nuget-codecs-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-composition-candidate/dw.tools.math.nuget-composition-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-composition-feed-verify/dw.tools.math.nuget-composition-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-composition-release/dw.tools.math.nuget-composition-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-electrochemical-candidate/dw.tools.math.nuget-electrochemical-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-electrochemical-release/dw.tools.math.nuget-electrochemical-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-electrochemical-release/publication/dw.tools.math.nuget-electrochemical-publication.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-expression-candidate/dw.tools.math.nuget-expression-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-expression-feed-verify/dw.tools.math.nuget-expression-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-expression-release/dw.tools.math.nuget-expression-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-feed-verify/dw.tools.math.nuget-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-foundation-candidate/dw.tools.math.nuget-foundation-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-foundation-feed-verify/dw.tools.math.nuget-foundation-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-foundation-release/dw.tools.math.nuget-foundation-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-ir-candidate/dw.tools.math.nuget-ir-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-ir-feed-verify/dw.tools.math.nuget-ir-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-ir-release/dw.tools.math.nuget-ir-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-numerics-candidate/dw.tools.math.nuget-numerics-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-numerics-original-consumer/dw.tools.math.nuget-numerics-original-consumer.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-numerics-rehearsal/dw.tools.math.nuget-numerics-rehearsal.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-numerics-release/dw.tools.math.nuget-numerics-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-preflight/dw.tools.math.nuget-preflight.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-release/dw.tools.math.nuget-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-scientific-candidate/dw.tools.math.nuget-scientific-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-scientific-feed-verify/dw.tools.math.nuget-scientific-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-scientific-release/dw.tools.math.nuget-scientific-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-standard-candidate/dw.tools.math.nuget-standard-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-standard-feed-verify/dw.tools.math.nuget-standard-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-standard-release/dw.tools.math.nuget-standard-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-statistics-candidate/dw.tools.math.nuget-statistics-candidate.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-statistics-feed-verify/dw.tools.math.nuget-statistics-feed-verify.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.nuget-statistics-release/dw.tools.math.nuget-statistics-release.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-DECLARED-EDGE|{\u0022project\u0022:\u0022tools/dw.tools.math.semantic-registry/dw.tools.math.semantic-registry.csproj\u0022,\u0022references\u0022:[]}\r\nMATH-RS906-EVALUATED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-EVALUATED-EDGE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.temporal/dw.tools.math.temporal.csproj\u0022,\u0022references\u0022:[\u0022src/projects/dw.quantities/dw.quantities.csproj\u0022]}\r\nMATH-RS906-REVERSE-CANDIDATE|{\u0022project\u0022:\u0022src/projects/dw.tools.math.statistics/dw.tools.math.statistics.csproj\u0022,\u0022direct\u0022:false,\u0022existingTemporal\u0022:false}\r\nMATH-RS906-REVERSE-CANDIDATE|{\u0022project\u0022:\u0022tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj\u0022,\u0022direct\u0022:true,\u0022existingTemporal\u0022:false}\r\nMATH-RS906-REVERSE-CANDIDATE|{\u0022project\u0022:\u0022tests/providers/m3-w02-c01/ManagedStatisticsSmoke.csproj\u0022,\u0022direct\u0022:true,\u0022existingTemporal\u0022:false}\r\nMATH-RS906-REVERSE-CANDIDATE|{\u0022project\u0022:\u0022tools/dw.tools.math.benchmarks/dw.tools.math.benchmarks.csproj\u0022,\u0022direct\u0022:true,\u0022existingTemporal\u0022:false}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022src/projects/dw.tools.math.statistics/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b23a6aefc2afb063effe6318ac6e380f79e6110d1594c24438d0632f42fb56dc\u0022,\u0022reverseGraphCandidate\u0022:true,\u0022hits\u0022:[]}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022src/projects/dw.tools.math.temporal.zones/packages.lock.json\u0022,\u0022sha256\u0022:\u002278b00651f21caf16f8dc4c4e9b1495661d6391331d0db163ef11047274071a88\u0022,\u0022reverseGraphCandidate\u0022:false,\u0022hits\u0022:[\u0022net11.0|dw.tools.math.temporal|Project\u0022]}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022tests/projects/dw.tools.math.statistics.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022b0e2b6a09034512c521433d01f72dd09baafe5648e8977192965f3bbef7ded95\u0022,\u0022reverseGraphCandidate\u0022:true,\u0022hits\u0022:[\u0022net11.0|dw.tools.math.statistics|Project\u0022]}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022tests/projects/dw.tools.math.temporal.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u00224b7003442ccbd2b2e71400bef5fbdb30234bc80ef6f19718d5432670a6eae845\u0022,\u0022reverseGraphCandidate\u0022:false,\u0022hits\u0022:[\u0022net11.0|dw.tools.math.temporal|Project\u0022]}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022tests/projects/dw.tools.math.temporal.zones.tests/packages.lock.json\u0022,\u0022sha256\u0022:\u0022c70fad535b9e0aa9a2b5b4a79fef07a67a7e5ace9d7560454022c4be876af344\u0022,\u0022reverseGraphCandidate\u0022:false,\u0022hits\u0022:[\u0022net11.0|dw.tools.math.temporal|Project\u0022]}\r\nMATH-RS906-LOCK|{\u0022path\u0022:\u0022tools/dw.tools.math.benchmarks/packages.lock.json\u0022,\u0022sha256\u0022:\u00226b9a5872af3313a7d4d952914feabf8f93595b4ba58b8704d4561b70256c75d3\u0022,\u0022reverseGraphCandidate\u0022:true,\u0022hits\u0022:[\u0022net11.0|dw.tools.math.statistics|Project\u0022]}\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.68\r\n\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.temporal.zones -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones\\Release\\net11.0\\dw.tools.math.temporal.zones.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.73\r\n\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.58\r\n\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.scientific -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific\\Release\\net11.0\\dw.tools.math.scientific.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.68\r\n\r\nMATH-RS906-ASSEMBLY|{\u0022name\u0022:\u0022dw.tools.math.temporal\u0022,\u0022path\u0022:\u0022build/artifacts/bin/dw.tools.math.temporal/Release/net11.0/dw.tools.math.temporal.dll\u0022,\u0022sha256\u0022:\u0022d38511c9568a45c672384dacb3d82e5a1b9e060d358d53eed1d467dd63fe889a\u0022,\u0022publicTypes\u0022:42,\u0022references\u0022:[\u0022System.Collections\u0022,\u0022System.Linq\u0022,\u0022System.Runtime\u0022,\u0022System.Runtime.Numerics\u0022,\u0022dw.quantities\u0022]}\r\nMATH-RS906-ASSEMBLY|{\u0022name\u0022:\u0022dw.tools.math.temporal.zones\u0022,\u0022path\u0022:\u0022build/artifacts/bin/dw.tools.math.temporal.zones/Release/net11.0/dw.tools.math.temporal.zones.dll\u0022,\u0022sha256\u0022:\u0022b0bfd6e8c2e9f1de6bb70b1b16617580c818d8d89be77c6917e786bcaa59ffea\u0022,\u0022publicTypes\u0022:8,\u0022references\u0022:[\u0022NodaTime\u0022,\u0022System.Collections\u0022,\u0022System.Linq\u0022,\u0022System.Runtime\u0022,\u0022System.Runtime.Numerics\u0022,\u0022System.Security.Cryptography\u0022,\u0022System.Text.Json\u0022,\u0022dw.quantities\u0022,\u0022dw.tools.math.temporal\u0022]}\r\nMATH-RS906-ASSEMBLY|{\u0022name\u0022:\u0022dw.tools.math.statistics\u0022,\u0022path\u0022:\u0022build/artifacts/bin/dw.tools.math.statistics/Release/net11.0/dw.tools.math.statistics.dll\u0022,\u0022sha256\u0022:\u00220f61e8cb41c2eeeb3aee4894458b56d63f40edeaacb74336c3b939948c32dc96\u0022,\u0022publicTypes\u0022:23,\u0022references\u0022:[\u0022System.Collections\u0022,\u0022System.Linq\u0022,\u0022System.Runtime\u0022,\u0022System.Runtime.Numerics\u0022,\u0022dw.quantities\u0022]}\r\nMATH-RS906-ASSEMBLY|{\u0022name\u0022:\u0022dw.tools.math.scientific\u0022,\u0022path\u0022:\u0022build/artifacts/bin/dw.tools.math.scientific/Release/net11.0/dw.tools.math.scientific.dll\u0022,\u0022sha256\u0022:\u0022bb4d1541060e0b48e57736cbe83567618a004a5a7cbb4e9ff45f1d56cc5f72ef\u0022,\u0022publicTypes\u0022:120,\u0022references\u0022:[\u0022System.Collections\u0022,\u0022System.Collections.Immutable\u0022,\u0022System.Linq\u0022,\u0022System.Runtime\u0022,\u0022System.Runtime.Numerics\u0022,\u0022dw.quantities\u0022]}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.CivilDate\u0022,\u0022method\u0022:null}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.TemporalInstant\u0022,\u0022method\u0022:null}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.InstantInterval\u0022,\u0022method\u0022:\u0022Contains\u0022}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.Zones.VersionedZoneSource\u0022,\u0022method\u0022:\u0022MapLocal\u0022}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.Zones.ZoneLocalMapping\u0022,\u0022method\u0022:\u0022Resolve\u0022}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Temporal.Zones.ZonedTemporalValue\u0022,\u0022method\u0022:null}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Statistics.DescriptiveStatistics64\u0022,\u0022method\u0022:\u0022Analyze\u0022}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Statistics.FiniteDescriptiveStatistics64\u0022,\u0022method\u0022:null}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Scientific.BoundedDatedFinancialMath64\u0022,\u0022method\u0022:null}\r\nMATH-RS906-RETAINED|{\u0022type\u0022:\u0022Dw.Tools.Math.Scientific.FiniteUniformSeries64\u0022,\u0022method\u0022:null}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022FinancialDayCountConvention\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022FinancialDayCountOperations\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022ZonedCalendarWindow\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022ZonedCalendarWindowOperations\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022WindowedSeriesSample64\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022WindowedSeriesBucket64\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022WindowedSeriesResult64\u0022}\r\nMATH-RS906-ABSENT-PROPOSED-NAME|{\u0022name\u0022:\u0022WindowedSeriesOperations64\u0022}\r\nMATH-RS906-SUMMARY|{\u0022baseline\u0022:\u002238dcf48a5a8dfd8ea97d8d07f9ab2936745734ed\u0022,\u0022sdk\u0022:\u002211.0.101\u0022,\u0022projectCount\u0022:131,\u0022lockCount\u0022:29,\u0022unresolvedDeclarations\u0022:0,\u0022reverseCandidates\u0022:4,\u0022lockCandidates\u0022:3,\u0022assemblies\u0022:4,\u0022retained\u0022:10,\u0022absentProposedNames\u0022:8,\u0022sourceUnchanged\u0022:true,\u0022scope\u0022:\u0022declared project edges and tracked lock identities; evaluated direct endpoints only; public top-level binary names only; not a universal semantic absence or future restore result\u0022,\u0022outcome\u0022:\u0022PASS\u0022}\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261214T180818Z-6af068be16ced7e0",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "f106c54219859dbc4c5bc2a324c009e0d017d54f",
+  "invocationStartedAtUtc": "2026-12-14T18:08:18.1216078+00:00",
+  "invocationDurationMilliseconds": 80952,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS906",
+      "title": "Observe compiled financial series gaps and dependency topology",
+      "projectNodes": [
+        "M14-W02-C03-T1-R"
+      ]
+    },
+    "declared": {
+      "summary": "Observe bounded actual compiled reuse witnesses, proposed name gaps and source dependency/lock topology.",
+      "value": "Establish binary evidence and reverse-consumer candidates before deciding an adapter edge; preserve historical package custody.",
+      "debtChanges": [
+        "Actual prospective lock/consumer impact and final RED closure remain open.",
+        "No provider, registry or distribution admission."
+      ],
+      "nextAction": "After durable delivery, review observed graph and distribution boundary and refine or close RED before GREEN.",
+      "backlogItems": null,
+      "achievements": null,
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "README.md",
+        "docs/engineering/ObserveM14FinancialSeriesCompiledSurface.cs",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m14-financial-series-compiled-red-observation-rs906.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json"
+      ],
+      "validations": [
+        {
+          "id": "math-rs906-pinned-temporal-authority",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs906-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs906-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs906-compiled-financial-series-red",
+          "classification": "focused",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M14-W02-C03-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M14-W02-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS906",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS906",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "f106c54219859dbc4c5bc2a324c009e0d017d54f",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "6a79f597c0ab2ff4c6778272f480d598aec2c5bdf1970e643432fe8fe13dbf65"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: observe compiled financial series gaps and dependency topology",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

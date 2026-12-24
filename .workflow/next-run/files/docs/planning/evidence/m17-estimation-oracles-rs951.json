@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "42c2225e783e1d6dae1b5b06a8fd7baf283797a6",
+  "stage": "RED-candidate-references-not-product-qualification",
+  "sourcePins": [
+    {
+      "path": "src/projects/dw.tools.math.statistics/DescriptiveStatistics64.cs",
+      "gitBlobSha": "dfbde752ee5fe816677da86d30ee0cb41b637d6c"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/QuantileStatistics64.cs",
+      "gitBlobSha": "d7ce827f3eaa8d9fb584ecd7e73d597412e8f13a"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/CorrelationStatistics64.cs",
+      "gitBlobSha": "205adff85f46985d36114c6012e2ee126d450963"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/FrequencyWeightedStatistics64.cs",
+      "gitBlobSha": "4e565867dd583301700c5ac26900640e22bc72dc"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/StreamingMoments64.cs",
+      "gitBlobSha": "aff1871e4bb641b338720b1cf44bdd14775ef060"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/BernoulliDistribution64.cs",
+      "gitBlobSha": "8b0f3a7579970a5c7e61a47f41e9420d5d949204"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/NormalDistribution64.cs",
+      "gitBlobSha": "6f5c7afb3f79df5fa43c375091d548c81bea4ffa"
+    },
+    {
+      "path": "src/projects/dw.tools.math.statistics/GammaDistribution64.cs",
+      "gitBlobSha": "426f1793030f21d59e905e900b90b81141fd1423"
+    }
+  ],
+  "references": [
+    {
+      "id": "median-odd",
+      "input": [
+        1,
+        2,
+        9
+      ],
+      "expected": 2,
+      "derivation": "middle sorted value"
+    },
+    {
+      "id": "median-even-type7",
+      "input": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "expected": 5,
+      "derivation": "average of 3 and 7"
+    },
+    {
+      "id": "median-even-nearest-rank",
+      "input": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "expected": 3,
+      "derivation": "ceiling(4/2) = 2"
+    },
+    {
+      "id": "mad-odd-raw",
+      "input": [
+        1,
+        2,
+        9
+      ],
+      "expected": 1,
+      "derivation": "median of absolute deviations [1,0,7]"
+    },
+    {
+      "id": "mad-even-raw",
+      "input": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "expected": 3,
+      "derivation": "median of [4,2,2,4]"
+    },
+    {
+      "id": "mad-constant",
+      "input": [
+        4,
+        4,
+        4
+      ],
+      "expected": 0,
+      "derivation": "all deviations zero"
+    },
+    {
+      "id": "mad-singleton",
+      "input": [
+        7
+      ],
+      "expected": 0,
+      "derivation": "only deviation zero"
+    },
+    {
+      "id": "bernoulli-log-likelihood",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "p": 0.5,
+      "expected": -2.0794415416798357,
+      "derivation": "-3 ln(2)"
+    },
+    {
+      "id": "known-sigma-mean-interval",
+      "mean": 10,
+      "sigma": 2,
+      "count": 4,
+      "confidence": 0.95,
+      "expected": [
+        8.040036015459947,
+        11.959963984540053
+      ],
+      "derivation": "mean +/- z(0.975)*sigma/sqrt(n), z=1.959963984540054"
+    },
+    {
+      "id": "pearson-goodness-of-fit",
+      "observed": [
+        12,
+        8
+      ],
+      "expectedCounts": [
+        10,
+        10
+      ],
+      "statistic": 0.8,
+      "degreesOfFreedom": 1,
+      "derivation": "4/10 + 4/10; fixed probabilities, no fitted parameter"
+    },
+    {
+      "id": "pearson-independence",
+      "observed": [
+        [
+          12,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "expectedCounts": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "statistic": 1.6,
+      "degreesOfFreedom": 1,
+      "derivation": "four contributions of 4/10"
+    },
+    {
+      "id": "normal-known-sigma-comparison",
+      "mean1": 10,
+      "mean2": 8,
+      "sigma1": 2,
+      "sigma2": 2,
+      "count1": 4,
+      "count2": 4,
+      "statistic": 1.4142135623730951,
+      "derivation": "2/sqrt(4/4+4/4)"
+    }
+  ],
+  "refusalCandidates": [
+    "empty or all-missing input",
+    "NaN and infinities are invalid, not missing",
+    "invalid support or parameters; distinguish zero likelihood from invalid observation",
+    "no implicit tail or variance assumption",
+    "nonpositive expected counts, invalid totals and unsupported asymptotic conditions",
+    "unrepresentable intermediates or exhausted work budgets"
+  ],
+  "publication": false,
+  "discoveryAdmission": false
+}

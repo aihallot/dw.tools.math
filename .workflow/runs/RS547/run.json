@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "RS547",
+  "title": "Measure paired direct generated canonical JSON encoding",
+  "state": "prepared",
+  "commitMessage": "test: measure paired direct generated canonical JSON encoding",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Measure complete equivalent canonical string encoding on preconstructed models.",
+    "value": "Retain paired raw timing and allocation samples for scalar and historical corpus, with canonical and encode refusal checks.",
+    "debtChanges": [
+      "Diagnostic single-process evidence only; no production admission."
+    ],
+    "nextAction": "Independently verify measurements and assess boundary coverage.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12DirectGeneratedJsonMeasurement.cs",
+    "docs/engineering/fixtures/M12DirectGeneratedJsonMeasurement.cs",
+    "docs/planning/decisions/m12-direct-generated-json-measurement-rs547.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs547-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs547-direct-generated-json-measurement",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12DirectGeneratedJsonMeasurement.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

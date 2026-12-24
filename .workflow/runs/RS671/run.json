@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "RS671",
+  "title": "Qualify independent actual nominal compiler contracts",
+  "state": "prepared",
+  "commitMessage": "test: qualify actual nominal compiler contracts and refusals",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Reconcile actual RS670 and qualify a package-free consumer against three actual rebuilt Math assemblies with eight ordered positive runtime controls and ten isolated expected compiler refusals.",
+    "value": "Establish type safety from real compiled public APIs, preserving exact numerical and semantic boundaries rather than relying on prototype declarations.",
+    "debtChanges": [
+      "Consolidated scoped compiled API/Discovery disposition and independent verification remain open; no package-consumer or complete ABI qualification.",
+      "C05 exact wire publication and M13 remain blocked; C04 and M20 remain separate."
+    ],
+    "nextAction": "After durable delivery, verify actual compiler outcomes and prepare consolidated nominal API/Discovery disposition and GREEN closure readiness.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-nominal-compiler-contracts-green-rs671.md",
+    "docs/engineering/VerifyM15NominalCompilerContracts.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs671-pinned-core-catalogue-and-compiler-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "bbd0ec9783146a12337c5a323149dff47c5e3f04",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        "docs/engineering",
+        ".aura/workflow/reports/RS670/attempt-001.json",
+        ".workflow/runs/RS670/preparation-proof.json",
+        "docs/planning/decisions/m15-nominal-standard-conversions-green-rs670.md",
+        "docs/planning/decisions/m15-typed-quantity-red-closure-and-nominal-green-readiness-rs666.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md",
+        ".aura/workflow/reports/RS669/attempt-001.json",
+        ".workflow/runs/RS669/preparation-proof.json",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ":(exclude)docs/engineering/VerifyM15NominalCompilerContracts.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs671-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs671-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs671-actual-nominal-compiler-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM15NominalCompilerContracts.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}

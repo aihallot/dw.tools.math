@@ -1,0 +1,3 @@
+# RS1013 — Bounded signal API disposition
+
+RS1012 b47d376672e32335ceb699708a28d2731b5db441: 598 focused tests passed first pass, no boundary violations. Classify twelve additive public types (four kernels, four outcomes, four status enums) Documented only. Pin source blobs and retained Discovery authority; verify compiled type identity and four operation signatures. No AgentCallable or BrokerReady additions, no global roster completeness claim, no publication. Existing generated Discovery remains unchanged. No expansion of lengths, numerical guarantees or HOLDs. Final VERIFY closure remains open.

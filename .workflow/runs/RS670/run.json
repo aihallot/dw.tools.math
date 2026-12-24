@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "RS670",
+  "title": "Implement explicit exact nominal Standard conversions over admitted snapshots",
+  "state": "prepared",
+  "commitMessage": "feat: add explicit exact nominal Standard unit conversions",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Reconcile actual RS669 and add one explicit Standard converter for seven exact nominal kinds, with eight focused tests and precisely extended Standard roster.",
+    "value": "Reuse qualified catalogue arithmetic and nominal admission to preserve exactness, unit identity and semantic kind without reverse dependencies or fallback.",
+    "debtChanges": [
+      "Independent actual compile positives/refusals and final API/Discovery verification remain open; torque/scalar have no admitted catalogue route.",
+      "C05 exact wire publication and M13 remain blocked; C04 and M20 remain separate."
+    ],
+    "nextAction": "After durable delivery, verify actual focused results and continue GREEN with independent actual nominal compiler-positive and compiler-negative fixtures.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-nominal-standard-conversions-green-rs670.md",
+    "src/projects/dw.quantities.standard/ExactNominalUnitConverter.cs",
+    "tests/projects/dw.quantities.tests/M15CatalogVerificationTests.cs",
+    "tests/projects/dw.quantities.tests/M15NominalStandardConversionTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs670-pinned-core-catalogue-and-nominal-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "469552b3c447dc7715cda69f52eb056eb48612a0",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        ".aura/workflow/reports/RS669/attempt-001.json",
+        ".workflow/runs/RS669/preparation-proof.json",
+        "docs/planning/decisions/m15-angle-nominal-green-rs669.md",
+        "docs/planning/decisions/m15-typed-quantity-red-closure-and-nominal-green-readiness-rs666.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-catalog-closure-and-typed-quantity-red-readiness-rs664.md",
+        ".aura/workflow/reports/RS668/attempt-001.json",
+        ".workflow/runs/RS668/preparation-proof.json",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ":(exclude)src/projects/dw.quantities.standard/ExactNominalUnitConverter.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15CatalogVerificationTests.cs",
+        ":(exclude)tests/projects/dw.quantities.tests/M15NominalStandardConversionTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs670-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs670-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs670-nominal-standard-conversions-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15NominalStandardConversionTests|FullyQualifiedName~M15AngleNominalGreenTests|FullyQualifiedName~M15EqualDimensionNominalGreenTests|FullyQualifiedName~M15ElectricalNominalGreenTests|FullyQualifiedName~M15TypedQuantityRedTests|FullyQualifiedName~ElectrochemicalUnitProfileTests|FullyQualifiedName~M15CatalogVerificationTests|FullyQualifiedName~M15CatalogObservationTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}

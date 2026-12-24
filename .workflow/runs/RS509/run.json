@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS509",
+  "title": "Independently verify retained exact rational quantile integration",
+  "state": "prepared",
+  "commitMessage": "test: verify retained exact rational quantile integration",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS508 integration and independently verify the exact admitted source delta and retained test evidence.",
+    "value": "Verify 64 current inputs, ten historical variant and six fresh assembly identities, twelve focused tests, corpus identity and two negative controls without replay.",
+    "debtChanges": [
+      "Reconcile the new evidence references and admitted exact source delta in the next controlled scope update.",
+      "No new API or publication; remaining Generic Math, moments and numerical hypotheses stay open."
+    ],
+    "nextAction": "Reconcile independently verified exact integration and evaluate the separate Generic Math hypothesis against the updated graph.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-integrated-exact-quantile-evidence-rs508.json",
+    "docs/planning/decisions/m12-exact-quantile-selection-integration-verification-rs509.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs509-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs509-retained-exact-quantile-integration",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-integrated-exact-quantiles"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "baseline": "425b455296ab7d997a2de881d3b94ed57d37e348",
+  "extends": "docs/planning/evidence/m14-temporal-core-oracles-rs796.json",
+  "scope": "Proposed C02 core acceptance; only explicitly identified existing exact-rational witnesses are executable in RS797; no product temporal implementation.",
+  "resourcePolicy": {
+    "id": "temporal-exact-v1",
+    "normalizedNumeratorAndDenominatorBits": 2048,
+    "arithmeticIntermediateBits": 4096,
+    "comparisonCrossProductBits": 4096,
+    "overflowPolicy": "refuse; no implicit reduction of supported precision or cancellation bypass"
+  },
+  "scale": {
+    "id": "uniform-unix-seconds-v1",
+    "epoch": "1970-01-01T00:00:00",
+    "elapsedUnit": "second",
+    "leapSeconds": "unsupported",
+    "civilCalendar": "proleptic Gregorian ISO"
+  },
+  "civil": {
+    "minimum": "0001-01-01",
+    "maximum": "9999-12-31",
+    "timeOfDaySeconds": "[0,86400)",
+    "offsetSeconds": {
+      "minimum": -64800,
+      "maximum": 64800,
+      "granularity": 1
+    },
+    "periodOrder": "months then days",
+    "monthEndPolicies": [
+      "clamp",
+      "reject"
+    ],
+    "leapBirthdayPolicies": [
+      "february-28",
+      "march-1"
+    ]
+  },
+  "interval": {
+    "boundary": "half-open",
+    "empty": "equal endpoints allowed; empty set semantics",
+    "reversed": "refuse",
+    "maxSegmentsFromTwoIntervals": 2,
+    "touchingUnion": "merge"
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "input": "1/3 + 1/6",
+      "expected": "1/2",
+      "witness": "RS797 existing ExactRationalBudget.Add"
+    },
+    {
+      "id": "B02",
+      "input": "1/3 * -1",
+      "expected": "-1/3",
+      "witness": "RS797 existing ExactRationalBudget.Multiply"
+    },
+    {
+      "id": "B03",
+      "input": "2^4096 + 0 at existing Add budget 4096",
+      "expected": "ArithmeticException",
+      "witness": "RS797 existing ExactRationalBudget.Add"
+    },
+    {
+      "id": "B04",
+      "input": "(2^2048-1)/(2^2048-3) + (2^2048-1)/(2^2048-5) at existing Add budget 4096",
+      "expected": "ArithmeticException before sum",
+      "witness": "RS797 existing ExactRationalBudget.Add"
+    },
+    {
+      "id": "B05",
+      "input": "(2^2048-1)+1 at existing Add budget 4096",
+      "expected": "2^2048; existing arithmetic accepts, future temporal result limit refuses",
+      "witness": "RS797 existing ExactRationalBudget.Add; temporal refusal not executed"
+    },
+    {
+      "id": "B06",
+      "input": "1/3 vs 1/2",
+      "expected": "less than",
+      "witness": "RS797 existing ExactRational.CompareTo"
+    },
+    {
+      "id": "L05a",
+      "input": "temporal operand 2^2048",
+      "expected": "resource refusal",
+      "witness": "future product"
+    },
+    {
+      "id": "L05b",
+      "input": "temporal operand 1/(2^2048)",
+      "expected": "resource refusal",
+      "witness": "future product"
+    },
+    {
+      "id": "L05c",
+      "input": "temporal operand 2^2048-1",
+      "expected": "admitted",
+      "witness": "future product"
+    },
+    {
+      "id": "L06a",
+      "input": "temporal sum (2^2048-1)+1",
+      "expected": "resource refusal",
+      "witness": "future product"
+    },
+    {
+      "id": "L06b",
+      "input": "temporal sum (2^2048-1)/(2^2048-3) + (2^2048-1)/(2^2048-5)",
+      "expected": "resource refusal",
+      "witness": "future product"
+    },
+    {
+      "id": "L08a",
+      "input": "+64800 and -64800 offset seconds",
+      "expected": "admitted",
+      "witness": "future product"
+    },
+    {
+      "id": "L08b",
+      "input": "+64801 and -64801 offset seconds",
+      "expected": "refuse",
+      "witness": "future product"
+    },
+    {
+      "id": "L08c",
+      "input": "+1 offset second",
+      "expected": "admitted",
+      "witness": "future product"
+    },
+    {
+      "id": "C08a",
+      "input": "2000-02-29 to 2023-02-28; february-28 anniversary",
+      "expected": "23",
+      "witness": "future product"
+    },
+    {
+      "id": "C08b",
+      "input": "2000-02-29 to 2023-02-28; march-1 anniversary",
+      "expected": "22",
+      "witness": "future product"
+    },
+    {
+      "id": "C08c",
+      "input": "2000-02-29 to 2023-03-01; march-1 anniversary",
+      "expected": "23",
+      "witness": "future product"
+    },
+    {
+      "id": "C09",
+      "input": "2024-01-31 +1 month +1 day; months-first clamp",
+      "expected": "2024-03-01",
+      "witness": "future product"
+    },
+    {
+      "id": "C10",
+      "input": "2024-01-31 +1 month; reject policy",
+      "expected": "refuse",
+      "witness": "future product"
+    },
+    {
+      "id": "C11",
+      "input": "completed age as-of date before birth",
+      "expected": "refuse",
+      "witness": "future product"
+    },
+    {
+      "id": "I08",
+      "input": "uniform epoch seconds -1/3 at offset 0",
+      "expected": "1969-12-31 and seconds-of-day 259199/3",
+      "witness": "future product"
+    },
+    {
+      "id": "I09",
+      "input": "1970-01-01 local seconds-of-day 1/3 at offset +1 second",
+      "expected": "instant -2/3 seconds",
+      "witness": "future product"
+    },
+    {
+      "id": "I10",
+      "input": "0001-01-01 local midnight at +1 second then convert to offset 0",
+      "expected": "instant preserved; civil projection refuses year 0",
+      "witness": "future product"
+    },
+    {
+      "id": "R12",
+      "input": "[0,1) union [1,2)",
+      "expected": "[0,2)",
+      "witness": "future product"
+    },
+    {
+      "id": "R13",
+      "input": "[0,0) union [2,3)",
+      "expected": "[2,3)",
+      "witness": "future product"
+    },
+    {
+      "id": "R14",
+      "input": "[0,4) minus [0,4)",
+      "expected": "empty",
+      "witness": "future product"
+    },
+    {
+      "id": "R15",
+      "input": "[0,4) minus [5,6)",
+      "expected": "[0,4)",
+      "witness": "future product"
+    }
+  ]
+}

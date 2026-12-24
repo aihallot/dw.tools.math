@@ -1,0 +1,129 @@
+using System.Reflection;
+using System.Reflection.Metadata;
+using System.Reflection.Metadata.Ecma335;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
+using Dw.Tools.NuGet;
+
+static void Need(bool condition, string message)
+{
+    if (!condition) throw new InvalidDataException("MATH-RS621: " + message);
+}
+static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
+Need(args.Length == 1, "Expected fresh fixture binary.");
+const string providerHash = "4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe";
+Need(Hash(File.ReadAllBytes(typeof(DotNetAssemblyMetadataReader).Assembly.Location)) == providerHash, "Exact loaded shared reader.");
+var bytes = File.ReadAllBytes(args[0]);
+using var pe = new PEReader(new MemoryStream(bytes, writable:false));
+var md = pe.GetMetadataReader();
+Need(md.IsAssembly && md.GetString(md.GetAssemblyDefinition().Name) == "consumer", "RS620 fixture assembly.");
+var expected = new (string Type, string Method, string Signature, string? Id)[]
+{
+    ("Rs620Annotated","Sum","0002080808","math.rs620.sum"),
+    ("Rs620Annotated","Sum","00020A0A0A",null),
+    ("Rs620Annotated","Square","00010808","math.rs620.square"),
+    ("Rs620Annotated","Helper","00010808",null),
+    ("Rs620Duplicate","A","00010808","math.rs620.duplicate"),
+    ("Rs620Duplicate","B","00010808","math.rs620.duplicate"),
+    ("Rs620Optional","Read","00010808","math.rs620.optional"),
+    ("Rs620Unselected","Helper","00010808",null)
+};
+bool IsCommon(CustomAttribute attribute)
+{
+    if (attribute.Constructor.Kind != HandleKind.MemberReference) return false;
+    var member = md.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
+    if (member.Parent.Kind != HandleKind.TypeReference) return false;
+    var type = md.GetTypeReference((TypeReferenceHandle)member.Parent);
+    return md.GetString(type.Namespace) == "Dw.Discovery" && md.GetString(type.Name) == "DiscoveryCandidateAttribute";
+}
+var witnesses = new List<(int Token,int TypeToken,string Method,string Signature,string? Id,int? AttributeRow,int? AttributeToken,int? ConstructorToken)>();
+foreach (var entry in expected)
+{
+    var th = md.TypeDefinitions.Single(h =>
+    {
+        var t = md.GetTypeDefinition(h);
+        return md.GetString(t.Namespace) == "" && md.GetString(t.Name) == entry.Type;
+    });
+    var mh = md.GetTypeDefinition(th).GetMethods().Single(h =>
+    {
+        var m = md.GetMethodDefinition(h);
+        return md.GetString(m.Name) == entry.Method && Convert.ToHexString(md.GetBlobBytes(m.Signature)) == entry.Signature;
+    });
+    var method = md.GetMethodDefinition(mh);
+    Need((method.Attributes & MethodAttributes.MemberAccessMask) == MethodAttributes.Public &&
+        method.Attributes.HasFlag(MethodAttributes.Static), "Expected public static fixture member.");
+    var attrs = method.GetCustomAttributes().Where(h => IsCommon(md.GetCustomAttribute(h))).ToArray();
+    Need(attrs.Length == (entry.Id is null ? 0 : 1), "Independent opt-in count " + entry.Type + "." + entry.Method);
+    int? row = null, attributeToken = null, constructorToken = null;
+    if (attrs.Length == 1)
+    {
+        var attr = md.GetCustomAttribute(attrs[0]);
+        var member = md.GetMemberReference((MemberReferenceHandle)attr.Constructor);
+        var type = md.GetTypeReference((TypeReferenceHandle)member.Parent);
+        Need(attr.Parent == mh && type.ResolutionScope.Kind == HandleKind.AssemblyReference &&
+            md.GetString(member.Name) == ".ctor" &&
+            Convert.ToHexString(md.GetBlobBytes(member.Signature)) == "2002010E0E", "Exact common attribute constructor.");
+        var scope = md.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope);
+        Need(md.GetString(scope.Name) == "dw.discovery" && scope.Version == new Version(1,0,0,0), "Exact declared attribute assembly scope.");
+        // Independent, fixture-specific oracle for the known (string,string) constructor.
+        // This is not a general attribute decoder or a production extraction route.
+        var blob = md.GetBlobReader(attr.Value);
+        Need(blob.ReadUInt16() == 1 && blob.ReadSerializedString() == entry.Id &&
+            blob.ReadSerializedString() == "arithmetic" && blob.ReadUInt16() == 0 &&
+            blob.RemainingBytes == 0, "Exact two string arguments and no named arguments.");
+        row = MetadataTokens.GetRowNumber(attrs[0]);
+        attributeToken = MetadataTokens.GetToken(attrs[0]);
+        constructorToken = MetadataTokens.GetToken(attr.Constructor);
+    }
+    witnesses.Add((MetadataTokens.GetToken(mh),MetadataTokens.GetToken(th),entry.Type+"."+entry.Method,
+        entry.Signature,entry.Id,row,attributeToken,constructorToken));
+}
+Need(witnesses.Select(x=>x.Token).Distinct().Count()==8 &&
+    witnesses.Count(x=>x.AttributeRow.HasValue)==5 &&
+    md.CustomAttributes.Count(h=>IsCommon(md.GetCustomAttribute(h)))==5,
+    "Exact fixture roster: five annotations, three unselected methods.");
+Console.WriteLine("MATH-RS621-PHYSICAL-ORACLE|methods=8|attributes=5|unselected=3|overloadIdentity=true|duplicateOptInId=true|constructorScope=true|argumentParity=true|PASS");
+
+string[]? firstKeys = null;
+foreach (var visibility in new[]{DotNetApiVisibility.PublicOnly,DotNetApiVisibility.PublicAndProtected})
+{
+    var outcome = DotNetAssemblyMetadataReader.ReadApiAccounting(bytes,
+        DotNetApiAccountingPolicy.Default with { Visibility = visibility }, CancellationToken.None);
+    var inventory = outcome switch
+    {
+        DotNetApiAccountingOutcome.Success success => success.Inventory,
+        DotNetApiAccountingOutcome.Failure failure => throw new InvalidDataException("Shared reader refused: "+failure.Kind),
+        _ => throw new InvalidDataException("Unknown accounting outcome.")
+    };
+    Need(inventory.Visibility == visibility && !inventory.IsComplete &&
+        inventory.SourceSha256.Equals(Hash(bytes),StringComparison.OrdinalIgnoreCase) &&
+        inventory.SourceBytes == bytes.Length && inventory.ModuleVersionId == md.GetGuid(md.GetModuleDefinition().Mvid),
+        "Current shared accounting identity/limits.");
+    var keys = new List<string>();
+    foreach (var witness in witnesses)
+    {
+        var method = inventory.Methods.Single(x=>x.MetadataToken==witness.Token);
+        Need(method.OwnerToken==witness.TypeToken && method.SignatureHex==witness.Signature &&
+            method.Name==witness.Method[(witness.Method.LastIndexOf('.')+1)..] &&
+            method.CanonicalKey.Length==64, "Exact shared declaration identity "+witness.Method);
+        keys.Add(method.CanonicalKey);
+        if (witness.AttributeRow is not int row) continue;
+        var ledger = inventory.Rows.Single(x=>x.Table=="CustomAttribute"&&x.Row==row);
+        Need(ledger.MetadataToken==witness.AttributeToken && ledger.OwnerToken==witness.Token &&
+            ledger.Disposition==DotNetApiRowDisposition.Excluded && ledger.Reason=="attribute-not-in-v1-policy",
+            "Expected physical-but-unprojected attribute witness.");
+        Need(!inventory.ParameterAttributeFacts.Any(x=>x.Row==row) &&
+            !inventory.NullableAttributeFacts.Any(x=>x.Row==row), "No typed attribute fact projected for this method.");
+        Console.WriteLine("MATH-RS621-ATTRIBUTE-GAP|visibility="+visibility+"|method="+witness.Method+
+            "|id="+witness.Id+"|ownerToken="+witness.Token.ToString("X8",System.Globalization.CultureInfo.InvariantCulture)+
+            "|canonicalKey="+method.CanonicalKey+"|attributeRow="+row+"|constructorToken="+
+            witness.ConstructorToken!.Value.ToString("X8",System.Globalization.CultureInfo.InvariantCulture)+
+            "|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS");
+    }
+    Need(keys.Distinct(StringComparer.Ordinal).Count()==8,"Distinct canonical keys including overloads.");
+    if (firstKeys is null) firstKeys=keys.ToArray();
+    else Need(firstKeys.SequenceEqual(keys,StringComparer.Ordinal),"Stable exact keys across visibility policies.");
+}
+Need(AppDomain.CurrentDomain.GetAssemblies().All(a=>a.GetName().Name is not ("consumer" or "dw.discovery")),
+    "The accounting process must not load the inspected fixture or its Discovery dependency.");
+Console.WriteLine("MATH-RS621-COMMON-ATTRIBUTE-ACCOUNTING|methods=8|attributes=5|unselected=3|policies=2|physicalGapWitnesses=10|ownerTokenParity=true|canonicalKeysStable=true|typedMethodAttributes=absent|fixtureLoaded=false|completeInventory=false|metadataOnlyExtractionQualified=false|runtimeAdmission=false|PASS");

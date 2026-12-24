@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "RS490",
+  "title": "Independently verify the retained integrated binary64 decoder",
+  "state": "prepared",
+  "commitMessage": "test: verify retained integrated binary64 decoder",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C01-T1-G"
+  ],
+  "contribution": {
+    "summary": "Independently authenticate the retained RS489 integration evidence without rebuilding or changing production.",
+    "value": "Verify the exact source roster and delta, candidate identity, fresh build and consumer DLL hashes, TRX test roster and historical forward-oracle digest against immutable receipts.",
+    "debtChanges": [
+      "GREEN closure remains separate; reconcile the two evidence-file references in that closure.",
+      "Historical qualification remains scoped to retained workspaces; no broader performance or publication claim."
+    ],
+    "nextAction": "Close the bounded rational hot-path GREEN scope only after the retained integration verification succeeds.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs",
+    "docs/planning/decisions/m12-binary64-decode-verification-rs490.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs490-integrated-source-admission",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateMath20Admission.cs",
+        "--",
+        "--m12-binary64-decode-integration"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs490-historical-forward-receipt",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "--",
+        "--check-binary64-decode-forward-receipt"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs490-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs490-retained-integrated-decoder",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12IntegratedBinary64Decoder.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

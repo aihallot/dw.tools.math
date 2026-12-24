@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS542",
+  "title": "Independently verify retained union scalar comparison",
+  "state": "prepared",
+  "commitMessage": "test: verify retained union scalar measurements and diagnostic eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS541 and independently recompute paired union scalar measurements.",
+    "value": "Verify 126 observations, exact binary identity, scalar hashes, independent checksums, medians and six corruption controls.",
+    "debtChanges": [
+      "Encoding is diagnostic only; no full graph or API compatibility claim.",
+      "No production admission."
+    ],
+    "nextAction": "Record union disposition and proceed with separate source-generated JSON experiment.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-union-comparison-evidence-rs541.json",
+    "docs/planning/decisions/m12-union-comparison-retained-verification-rs542.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs542-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs542-retained-union-comparison",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-union-comparison"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

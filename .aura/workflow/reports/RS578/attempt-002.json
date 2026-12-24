@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS578",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-02T18:38:24.7568861+00:00",
+  "completedAtUtc": "2026-12-02T18:38:34.1396868+00:00",
+  "durationMilliseconds": 9382,
+  "projectNodes": [
+    "M12-W02-C04-T1-V"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+    "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+    "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261202T183325Z-d9ec5e90ab709269"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261202T183325Z-d9ec5e90ab709269",
+        "runId": "RS578",
+        "scope": "rs578",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs578-retained-regression",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs578/run-next-20261202T183325Z-d9ec5e90ab709269"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS578/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-7c5585fe3ab645758827046d590bb810\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 810,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS577/attempt-001.json run=RS577 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-G state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-V state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=467447\r\n[files.replace-from-staged] NOCHANGE path=docs/engineering/m12-modernized-regression-evidence-rs571.json staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md bytes=1930\r\n[payload] OK operations=9 changed=2 no-change=1 verified=6 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS578/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS577/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS577 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "1dc00a972066e8f460098cf9284aa561e3feb0ca5968c8956e1076505bc29d54",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "577729be56a894d986082764f89a2599bb4231b940ecd5ac1208c2dde62b428d",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-G state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "577729be56a894d986082764f89a2599bb4231b940ecd5ac1208c2dde62b428d",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-V state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "577729be56a894d986082764f89a2599bb4231b940ecd5ac1208c2dde62b428d",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "Status": 1,
+        "Summary": "bytes=467447",
+        "Details": null,
+        "BeforeSha256": "7ce76982fa16ea07bcbe1c44430ca7bafa44a2572d3c3c819638a67b9552730e",
+        "AfterSha256": "26f65c4d0114118c3c5420106a1ac817877fa1b3040cc88fa95f2474c1ad1656",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "9760faa8762d7cfe2c30163990c3c24297aa803c65dd85dc2987cd82af49c69a",
+        "AfterSha256": "9760faa8762d7cfe2c30163990c3c24297aa803c65dd85dc2987cd82af49c69a",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md",
+        "Status": 1,
+        "Summary": "bytes=1930",
+        "Details": null,
+        "BeforeSha256": "e1c3997006dce9127a315dce169ec7174ab0ea7ba6695b8a237603587fb6c992",
+        "AfterSha256": "cc8653e406a72d42ce9654588be7bdfd78ba57011ba8514ae4662c6cb1bf059e",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 28755,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/VerifyM12RetainedBenchmark.cs",
+      "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md"
+    ],
+    "validations": [
+      {
+        "id": "math-rs578-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs578-retained-regression",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-modernized-final-regression"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 8216,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=8216\r\nMATH-RS578-NEGATIVE|altered-assembly-digest|PASS\r\nMATH-RS578-NEGATIVE|missing-project|PASS\r\nMATH-RS578-NEGATIVE|altered-trx-digest|PASS\r\nMATH-RS578-NEGATIVE|altered-test-outcome|PASS\r\nMATH-RS578-NEGATIVE|missing-test-project|PASS\r\nMATH-RS578-RETAINED-REGRESSION|projects=24|testProjects=11|focusedProjects=4|focusedClasses=18|focusedPassed=140|fullPassed=2755|historicalPassed=2722|trxFiles=15|negativeControls=5|rebuild=false|replay=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261202T183732Z-1a9696dfb210b5e1",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "0596a361d523546e6c081414907412865960c16c",
+  "invocationStartedAtUtc": "2026-12-02T18:37:32.9880681+00:00",
+  "invocationDurationMilliseconds": 61151,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS578",
+      "title": "Independently verify retained modernized full and fragile regression evidence",
+      "projectNodes": [
+        "M12-W02-C04-T1-V"
+      ]
+    },
+    "declared": {
+      "summary": "Authenticate retained full and fragile regression evidence against durable receipts.",
+      "value": "Verify 24 assembly identities, 15 TRX files, historical floors and five negative controls without replay.",
+      "debtChanges": [
+        "RS571 logs and protected-input hashes were not individually serialized; retain that limitation.",
+        "Final bounded acceptance synthesis remains pending."
+      ],
+      "nextAction": "Consolidate final C04 acceptance and close VERIFY.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-modernized-regression-evidence-rs571.json",
+        "docs/planning/decisions/m12-modernized-regression-retained-verification-rs578.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs578-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs578-retained-regression",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C04-T1-V",
+        "objective": "Verify and document",
+        "kind": "subtask",
+        "parentId": "M12-W02-C04-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS578",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS578",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "0596a361d523546e6c081414907412865960c16c",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "e09d52c81ad6804d59de253594faf7f3c1ea6be20274713f1cef751ad58105bb"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: verify retained modernized regression evidence",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

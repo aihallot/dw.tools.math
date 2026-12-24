@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "RS598",
+  "title": "Verify retained Math accounting evidence and classify unsupported semantic facts",
+  "state": "prepared",
+  "commitMessage": "test: classify retained Math metadata accounting gaps",
+  "timeoutSeconds": 3600,
+  "projectNodes": [
+    "M13-W01-C02-T1"
+  ],
+  "contribution": {
+    "summary": "Verify exact RS597 retained reports against receipts and retained RS596 source/binary witnesses; classify actual unsupported and no-source reasons by policy and owner.",
+    "value": "Distinguish bounded declaration accounting from unresolved semantic facts and measure which future Discovery decisions need further qualification.",
+    "debtChanges": [
+      "Full source-to-binary semantic disposition and native GREEN admission remain pending."
+    ],
+    "nextAction": "Review the exact reason/owner groups, determine impact on Discovery, and reconcile the bounded acceptance or further owner work.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
+    "docs/planning/decisions/m13-retained-accounting-gap-disposition-rs598.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs598-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs598-retained-accounting-gap-review",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
+        "--",
+        "--m13-accounting-gaps"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

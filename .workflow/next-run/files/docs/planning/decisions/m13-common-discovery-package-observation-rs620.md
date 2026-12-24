@@ -1,0 +1,9 @@
+# M13 C03 — Isolated common Discovery package observation (RS620)
+
+RS619 was durably delivered at `46104de976cc5201fc577a72af06c2b05452105c`: attempt 001, first-pass success, executor 0.1.82, four structural validations, zero boundary violations, no lifecycle change. Reuse its source authority and the exact RS133 package identities.
+
+This run targets the physical private archive dw.discovery 20260.20261027.1001, matching the retained owner SHA-256 and net10 DLL hash. Use the existing package-only probe pattern (NUGET_LOCAL exact flat or version directory, one unambiguous archive, isolated copied feed, exact CPM version, Audit enabled, generated lock and separate initially empty locked cache, net11/C#15). Refuse missing, duplicate-layout or drifting archives, unexpected dependency closure or changed lock; never rebuild, republish or select a different package. The isolated test consumer has no Math or other production project reference.
+
+The twelve independent controls cover loaded assembly identity, explicit annotations, exact selected overload, deterministic results, equivalent sidecar, ambiguous sidecar, conflicting ID and family, duplicate ID, unsupported optional signature, no opt-in and non-escalation. The inspector may observe only test-owned already loaded Types; no inspected provider method or attribute constructor is executed. Expected results are hypotheses until the durable local report. This does not qualify metadata-only extraction, the neutral semantic association for Math, or migration of the four historical candidates.
+
+Next inspect the existing shared metadata accounting route for exact physical attribute identity, owner association and arguments; use a test-owned compiled fixture rather than another generic parser. Keep C03 VERIFY active until remaining obligations are addressed. No new public API, package publication, production dependency, sibling mutation or authorization.

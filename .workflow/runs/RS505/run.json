@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS505",
+  "title": "Independently verify retained grouped finite quantile measurements",
+  "state": "prepared",
+  "commitMessage": "test: verify retained grouped finite quantile eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate the corrected RS504 grouped quantile experiment and independently verify group-specific design interest.",
+    "value": "Reuse the paired verifier to recompute six workloads and 252 raw observations; verify 44 input and five shared binary identities, oracle scope and two negative controls.",
+    "debtChanges": [
+      "Reconcile the new evidence references in the next controlled scope update.",
+      "No new public API, production delta or publication; grouped-query design remains a separate decision."
+    ],
+    "nextAction": "Record the verified grouped-query disposition and continue bounded exact quantile and generic math experiments.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-grouped-quantile-evidence-rs504.json",
+    "docs/planning/decisions/m12-grouped-quantile-verification-rs505.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs505-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs505-retained-grouped-quantiles",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-grouped-quantile-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

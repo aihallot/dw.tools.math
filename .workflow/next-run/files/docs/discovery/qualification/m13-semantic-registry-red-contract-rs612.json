@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "kind": "math-semantic-registry-red-contract",
+  "sourceCommit": "0edaf1217130daefc2ee3635ab25f57bdf3a4efa",
+  "status": "independent-red-expectations-not-implementation",
+  "ownership": {
+    "identity": "Reuse qualified neutral identity and shared metadata evidence; Math consumes exact identities without a second CLR parser.",
+    "technicalBinding": "C02 canonical key and signature evidence remain distinct from historical fingerprint; C04 owns typed binding and schema qualification.",
+    "scientificSemantics": "Math owns explicit selection, types, unit/domain facts, assumptions, precision, effects, budget, cancellation, failure, provenance and resource consistency.",
+    "authorization": "Host owns authorization and invocation; metadata never grants permission."
+  },
+  "representation": {
+    "scope": "Internal additive Math-owned descriptor contract, not a second neutral protocol or a public API commitment.",
+    "factStates": [
+      "known",
+      "not-applicable",
+      "unresolved"
+    ],
+    "dispositions": [
+      "historical-only",
+      "explicit-candidate",
+      "documented-only",
+      "excluded",
+      "pending"
+    ],
+    "rules": [
+      "No inferred selection from visibility, inventory, attributes or name.",
+      "Exact declaration identity required for callable candidate; name-only overload resolution refused.",
+      "Historical fingerprint and current canonical key are separate evidence domains.",
+      "No implicit unit, domain, tolerance or permission. Explicit unresolved facts block normalized admission.",
+      "No fixed km/h or positive-time assumption for generic quantity evaluation.",
+      "Use existing Math value, quantity and IR contracts where they apply; do not force structural digests into numeric precision categories.",
+      "Evidence and resources are explicit contained repository references; missing, dangling, traversal, absolute and conflicting references refused. Future implementation must qualify path and link containment.",
+      "Historical manifest remains frozen; new internal explicit candidates are not exposed or callable."
+    ]
+  },
+  "historical": [
+    {
+      "id": "math.quantity.exact-pipeline.evaluate",
+      "disposition": "historical-only",
+      "legacyFingerprint": "2d0a6e50c25ec8a6fe0fd66c57480c62af20ebeb8552a7c8f52579de2e228fff",
+      "canonicalKey": "301cb5d6b5c565ea218a4f3461afeb207f284acad9666c31ad88306273a15ee2",
+      "signatureHex": "0001121415126D01120C",
+      "assembly": "dw.tools.math.composition",
+      "type": "Dw.Tools.Math.Composition.ExactQuantityPipeline",
+      "member": "Evaluate",
+      "canonicalSignature": "dw.tools.math.composition|0.3.0.0|Dw.Tools.Math.Composition.ExactQuantityPipeline|Evaluate|Dw.Tools.Math.Composition.ExactPipelineResult(System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>)",
+      "parameterTypes": [
+        "System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>"
+      ],
+      "resultType": "Dw.Tools.Math.Composition.ExactPipelineResult",
+      "contractVersion": "0.1.0",
+      "source": "src/projects/dw.tools.math.composition/ExactQuantityPipeline.cs",
+      "evidence": [
+        "docs/planning/evidence/M2-W02-C02-boundary-qualified.json",
+        "docs/discovery/qualification/RS131-portable-protocol-qualified.json",
+        ".aura/workflow/reports/RS185/attempt-001.json"
+      ],
+      "example": "tests/consumers/m8-discovery-clr-seed/Program.cs",
+      "parameterNames": [
+        {
+          "descriptor": "steps",
+          "declared": "steps",
+          "drift": false,
+          "optional": false,
+          "descriptorDefault": null
+        }
+      ],
+      "semanticFacts": {
+        "model": "exact-rational",
+        "unit": "input-derived",
+        "domain": "bounded-ordered-quantity-pipeline",
+        "assertions": [
+          {
+            "name": "numeric-representation",
+            "state": "known",
+            "value": "ExactRational and Quantity, not binary64",
+            "markers": [
+              "public ExactRational Amount { get; }",
+              "public Quantity BaseQuantity { get; }"
+            ]
+          },
+          {
+            "name": "unit-domain",
+            "state": "known",
+            "value": "Per-step UnitDefinition, linear and zero offset; conversion/addition require equal dimensions, division rejects zero",
+            "markers": [
+              "public UnitDefinition Unit { get; }",
+              "unit.TransformKind != UnitTransformKind.Linear",
+              "unit.OffsetToBase != ExactRational.Zero",
+              "Convert requires the current dimension.",
+              "Addition requires equal dimensions.",
+              "Pipeline divisors cannot be zero."
+            ]
+          },
+          {
+            "name": "budget",
+            "state": "known",
+            "value": "1..16 ordered steps, numerator and denominator at most 256 digits",
+            "markers": [
+              "public const int MaximumSteps = 16;",
+              "public const int MaximumNumeralDigits = 256;",
+              "A bounded pipeline must begin with Start."
+            ]
+          },
+          {
+            "name": "cancellation",
+            "state": "known",
+            "value": "Selected overload has no token parameter and delegates with CancellationToken.None",
+            "markers": [
+              "public static ExactPipelineResult Evaluate(IEnumerable<ExactPipelineStep> steps) =>",
+              "Evaluate(steps, CancellationToken.None);"
+            ]
+          },
+          {
+            "name": "fixed-unit",
+            "state": "not-applicable",
+            "value": null,
+            "markers": []
+          }
+        ]
+      },
+      "normalizedAdmission": false,
+      "runtimeAdmission": false
+    },
+    {
+      "id": "math.replay.try-evaluate",
+      "disposition": "historical-only",
+      "legacyFingerprint": "8aa8781f285cb4b36bdd7eda6bedada37ee9bba5095de72f564e95b99e50e5ce",
+      "canonicalKey": "f0ada658e2c2f19d6d97e307620781ec46e5ecb421001896e5d6a43500b049e7",
+      "signatureHex": "0004123015126D01120C121C12241169",
+      "assembly": "dw.tools.math.composition",
+      "type": "Dw.Tools.Math.Composition.ExactReplayRunner",
+      "member": "TryRun",
+      "canonicalSignature": "dw.tools.math.composition|0.3.0.0|Dw.Tools.Math.Composition.ExactReplayRunner|TryRun|Dw.Tools.Math.Composition.ExactReplayAttempt(System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>,Dw.Tools.Math.Composition.ExactReplayContext,Dw.Tools.Math.Composition.ExactReplayCache,System.Threading.CancellationToken)",
+      "parameterTypes": [
+        "System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>",
+        "Dw.Tools.Math.Composition.ExactReplayContext",
+        "Dw.Tools.Math.Composition.ExactReplayCache",
+        "System.Threading.CancellationToken"
+      ],
+      "resultType": "Dw.Tools.Math.Composition.ExactReplayAttempt",
+      "contractVersion": "0.1.0",
+      "source": "src/projects/dw.tools.math.composition/ExactReplayContracts.cs",
+      "evidence": [
+        "docs/planning/evidence/M2-W02-C03-boundary-qualified.json",
+        "docs/discovery/qualification/RS131-portable-protocol-qualified.json",
+        ".aura/workflow/reports/RS185/attempt-001.json"
+      ],
+      "example": "tests/consumers/m8-discovery-clr-seed/Program.cs",
+      "parameterNames": [
+        {
+          "descriptor": "steps",
+          "declared": "steps",
+          "drift": false,
+          "optional": false,
+          "descriptorDefault": null
+        },
+        {
+          "descriptor": "context",
+          "declared": "context",
+          "drift": false,
+          "optional": false,
+          "descriptorDefault": null
+        },
+        {
+          "descriptor": "cache",
+          "declared": "cache",
+          "drift": false,
+          "optional": true,
+          "descriptorDefault": null
+        },
+        {
+          "descriptor": "cancellationToken",
+          "declared": "cancellationToken",
+          "drift": false,
+          "optional": true,
+          "descriptorDefault": "default"
+        }
+      ],
+      "semanticFacts": {
+        "model": "exact-rational-replay",
+        "unit": "input-derived",
+        "domain": "bounded-ordered-quantity-replay",
+        "assertions": [
+          {
+            "name": "assumptions",
+            "state": "known",
+            "value": "Explicit context labels are provenance, not interpreted mathematical predicates",
+            "markers": [
+              "public string Assumptions { get; }",
+              "public string Policy { get; }",
+              "public string Tolerance { get; }"
+            ]
+          },
+          {
+            "name": "budget",
+            "state": "known",
+            "value": "Replay cache 1..32 entries, delegates to bounded quantity pipeline",
+            "markers": [
+              "public const int MaximumEntries = 32;",
+              "ExactQuantityPipeline.MaximumSteps",
+              "ExactQuantityPipeline.Evaluate(finite, cancellationToken)"
+            ]
+          },
+          {
+            "name": "effects",
+            "state": "known",
+            "value": "Optional caller-supplied cache can receive the computed result",
+            "markers": [
+              "cache?.Store(key, computed);"
+            ]
+          },
+          {
+            "name": "failure-cancellation",
+            "state": "known",
+            "value": "Explicit Exact, Unsupported, BudgetExceeded and Cancelled statuses",
+            "markers": [
+              "public enum ExactReplayStatus { Exact, Unsupported, BudgetExceeded, Cancelled }",
+              "catch (OperationCanceledException)",
+              "ExactReplayStatus.Cancelled"
+            ]
+          },
+          {
+            "name": "fixed-unit",
+            "state": "not-applicable",
+            "value": null,
+            "markers": []
+          }
+        ]
+      },
+      "normalizedAdmission": false,
+      "runtimeAdmission": false
+    },
+    {
+      "id": "math.ir.canonical.encode",
+      "disposition": "historical-only",
+      "legacyFingerprint": "ec4026982c019292a25cf8a683210890ce30d6cd3da8bc0c58c069a324345676",
+      "canonicalKey": "687ebec58fff7ed4a2271f551053f58a32d6e19769ad15ac2ff07ebe50b9e903",
+      "signatureHex": "00010E124C",
+      "assembly": "dw.tools.math.ir",
+      "type": "Dw.Tools.Math.Ir.IrCanonicalJsonCodec",
+      "member": "Encode",
+      "canonicalSignature": "dw.tools.math.ir|0.3.0.0|Dw.Tools.Math.Ir.IrCanonicalJsonCodec|Encode|System.String(Dw.Tools.Math.Ir.IrNode)",
+      "parameterTypes": [
+        "Dw.Tools.Math.Ir.IrNode"
+      ],
+      "resultType": "System.String",
+      "contractVersion": "0.1.0",
+      "source": "src/projects/dw.tools.math.ir/IrCanonicalJsonCodec.cs",
+      "evidence": [
+        "docs/planning/evidence/M2-W01-C03-boundary-qualified.json",
+        "docs/discovery/qualification/RS131-portable-protocol-qualified.json",
+        ".aura/workflow/reports/RS185/attempt-001.json"
+      ],
+      "example": "tests/consumers/m8-discovery-clr-seed/Program.cs",
+      "parameterNames": [
+        {
+          "descriptor": "node",
+          "declared": "root",
+          "drift": true,
+          "optional": false,
+          "descriptorDefault": null
+        }
+      ],
+      "semanticFacts": {
+        "model": "structural-ir-codec",
+        "unit": "embedded-ir-not-output-unit",
+        "domain": "closed-bounded-ir-v1",
+        "assertions": [
+          {
+            "name": "representation",
+            "state": "known",
+            "value": "Canonical structural math-ir/1 JSON, not algebraic equivalence",
+            "markers": [
+              "public const string Version = \"math-ir/1\";",
+              "not a symbolic equivalence proof."
+            ]
+          },
+          {
+            "name": "budget",
+            "state": "known",
+            "value": "Graph validation and 262144 output characters",
+            "markers": [
+              "public const int MaximumJsonCharacters = 262144;",
+              "IrGraphLimits.Validate(root);",
+              "result.Length > MaximumJsonCharacters"
+            ]
+          },
+          {
+            "name": "cancellation",
+            "state": "known",
+            "value": "Selected Encode overload has no token parameter",
+            "markers": [
+              "public static string Encode(IrNode root)"
+            ]
+          },
+          {
+            "name": "fixed-unit",
+            "state": "not-applicable",
+            "value": null,
+            "markers": []
+          },
+          {
+            "name": "transitive-dto-semantics",
+            "state": "unresolved",
+            "value": null,
+            "markers": []
+          }
+        ]
+      },
+      "normalizedAdmission": false,
+      "runtimeAdmission": false
+    },
+    {
+      "id": "math.ir.hash.semantic",
+      "disposition": "historical-only",
+      "legacyFingerprint": "bee43baf778153e5d26959e8c803de9fc25df0026c65aa40f55f16dd189a621c",
+      "canonicalKey": "db4e375e8c7340828281478f7d6aa0835a956c8007ae3efcdcf788abd590c166",
+      "signatureHex": "00010E124C",
+      "assembly": "dw.tools.math.ir",
+      "type": "Dw.Tools.Math.Ir.IrCanonicalHashes",
+      "member": "SemanticStructuralSha256",
+      "canonicalSignature": "dw.tools.math.ir|0.3.0.0|Dw.Tools.Math.Ir.IrCanonicalHashes|SemanticStructuralSha256|System.String(Dw.Tools.Math.Ir.IrNode)",
+      "parameterTypes": [
+        "Dw.Tools.Math.Ir.IrNode"
+      ],
+      "resultType": "System.String",
+      "contractVersion": "0.1.0",
+      "source": "src/projects/dw.tools.math.ir/IrCanonicalHashes.cs",
+      "evidence": [
+        "docs/planning/evidence/M2-W01-C03-boundary-qualified.json",
+        "docs/discovery/qualification/RS131-portable-protocol-qualified.json",
+        ".aura/workflow/reports/RS185/attempt-001.json"
+      ],
+      "example": "tests/consumers/m8-discovery-clr-seed/Program.cs",
+      "parameterNames": [
+        {
+          "descriptor": "node",
+          "declared": "node",
+          "drift": false,
+          "optional": false,
+          "descriptorDefault": null
+        }
+      ],
+      "semanticFacts": {
+        "model": "structural-ir-digest",
+        "unit": "embedded-ir-not-output-unit",
+        "domain": "closed-bounded-ir-v1-via-codec",
+        "assertions": [
+          {
+            "name": "representation",
+            "state": "known",
+            "value": "Versioned semantic-structural SHA256, not algebraic-equivalence proof",
+            "markers": [
+              "public const string Scheme = \"math-ir/1-sha256\";",
+              "not algebraic-equivalence proofs.",
+              "return Hex(\"semantic-structural\", json.ToJsonString());"
+            ]
+          },
+          {
+            "name": "budget",
+            "state": "known",
+            "value": "Uses bounded canonical codec",
+            "markers": [
+              "IrCanonicalJsonCodec.Encode(node)"
+            ]
+          },
+          {
+            "name": "presentation",
+            "state": "known",
+            "value": "Removes passive symbol labels",
+            "markers": [
+              "RemoveLabels(json);",
+              "obj.Remove(\"label\");"
+            ]
+          },
+          {
+            "name": "fixed-unit",
+            "state": "not-applicable",
+            "value": null,
+            "markers": []
+          },
+          {
+            "name": "transitive-dto-semantics",
+            "state": "unresolved",
+            "value": null,
+            "markers": []
+          }
+        ]
+      },
+      "normalizedAdmission": false,
+      "runtimeAdmission": false
+    }
+  ],
+  "notSelected": [
+    {
+      "member": "Dw.Tools.Math.Composition.MathCapabilityCatalog.Discover",
+      "seedReason": "API catalogue helper; reflection inventory only, not a mathematical capability intended for agent execution",
+      "fixtureDisposition": "documented-only",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Composition.MathCapabilityCatalog.Find",
+      "seedReason": "Lookup helper, not a user-facing mathematical operation",
+      "fixtureDisposition": "documented-only",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Numerics.NumericalMatrixTransport.ToApproximateIr",
+      "seedReason": "Interop helper; not a mathematical operation itself",
+      "fixtureDisposition": "excluded",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Numerics.NumericalMatrixTransport.FromApproximateIr",
+      "seedReason": "Interop helper; not a mathematical operation itself",
+      "fixtureDisposition": "excluded",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Composition.ExactPipelineStep.Start/Convert/Divide/Add",
+      "seedReason": "Step constructors/builders for an admitted operation; documented within evaluate parameters, not independently published capabilities",
+      "fixtureDisposition": "documented-only",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Numerics.FiniteMatrix64.Create",
+      "seedReason": "Construction helper; do not publish merely because static and public",
+      "fixtureDisposition": "excluded",
+      "capabilityId": null,
+      "exposed": false
+    },
+    {
+      "member": "Dw.Tools.Math.Numerics.SparseMatrix64.Create",
+      "seedReason": "Construction helper; not an independent externally selected computation",
+      "fixtureDisposition": "excluded",
+      "capabilityId": null,
+      "exposed": false
+    }
+  ],
+  "pending": [
+    {
+      "id": "math.numerics.matrix.multiply",
+      "seedReason": "Existing FiniteMatrix64.Multiply(FiniteMatrix64) is an instance method; Decision's initial static-only binder cannot resolve it. Provide an explicitly selected static typed façade or separately qualified instance binder.",
+      "fixtureDisposition": "pending",
+      "exposed": false
+    },
+    {
+      "id": "math.numerics.vector.dot",
+      "seedReason": "Existing FiniteVector64.Dot(FiniteVector64) is an instance method; require a stable explicit binding or façade with appropriate precision semantics.",
+      "fixtureDisposition": "pending",
+      "exposed": false
+    },
+    {
+      "id": "math.numerics.matrix.solve",
+      "seedReason": "Not implemented by Math product; RS039 only qualified a managed third-party package in a test-only executable. Do not advertise as a Math capability.",
+      "fixtureDisposition": "pending",
+      "exposed": false
+    }
+  ],
+  "legacyCases": [
+    {
+      "id": "baseline",
+      "expectedLegacyAccept": true,
+      "observedGap": false,
+      "expectedRegistryDisposition": "retain-historical-only",
+      "reason": "historical-only",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=baseline|legacy=accepted|registryExpected=retain-historical-only|gap=false|projection=unchanged|PASS"
+    },
+    {
+      "id": "duplicate-binding-id",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "duplicate-id",
+      "owner": "shared-identity",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=duplicate-binding-id|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=RS186: Selected capability identifier or owner changed.|PASS"
+    },
+    {
+      "id": "duplicate-candidate-id",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "duplicate-id",
+      "owner": "shared-identity",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=duplicate-candidate-id|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=System.InvalidOperationException|PASS"
+    },
+    {
+      "id": "binding-member-drift",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "binding-identity-mismatch",
+      "owner": "shared-metadata",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=binding-member-drift|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=RS186: Source/CLR metadata drift: member|PASS"
+    },
+    {
+      "id": "fingerprint-tamper",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "fingerprint-mismatch",
+      "owner": "shared-metadata",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=fingerprint-tamper|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=RS186: CLR binding fingerprint mismatch.|PASS"
+    },
+    {
+      "id": "missing-limits",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "missing-required-fact",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=missing-limits|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=Missing text limits|PASS"
+    },
+    {
+      "id": "documented-exposure",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "disposition-conflict",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=documented-exposure|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=RS186: Unqualified exposure.|PASS"
+    },
+    {
+      "id": "premature-broker",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "permission-escalation",
+      "owner": "host",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=premature-broker|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=RS186: Unqualified exposure.|PASS"
+    },
+    {
+      "id": "unknown-selected-id",
+      "expectedLegacyAccept": false,
+      "observedGap": false,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "selection-not-declared",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=unknown-selected-id|legacy=rejected|registryExpected=refuse|gap=false|diagnostic=Unexpected selected capability math.rs611.unknown|PASS"
+    },
+    {
+      "id": "contradictory-parameter-type",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "binding-shape-mismatch",
+      "owner": "shared-metadata",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=contradictory-parameter-type|legacy=accepted|registryExpected=refuse|gap=true|projection=\"System.String\"|PASS"
+    },
+    {
+      "id": "empty-numeric-model",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "missing-required-fact",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=empty-numeric-model|legacy=accepted|registryExpected=refuse|gap=true|projection=\"\"|PASS"
+    },
+    {
+      "id": "empty-limits",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "missing-required-fact",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=empty-limits|legacy=accepted|registryExpected=refuse|gap=true|projection=\"\"|PASS"
+    },
+    {
+      "id": "dangling-evidence",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "unresolved-evidence-reference",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=dangling-evidence|legacy=accepted|registryExpected=refuse|gap=true|projection=\"docs/discovery/qualification/__rs611_missing_evidence__.json\"|PASS"
+    },
+    {
+      "id": "deferred-id-conflict",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "disposition-conflict",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=deferred-id-conflict|legacy=accepted|registryExpected=refuse|gap=true|projection=unchanged|PASS"
+    },
+    {
+      "id": "excluded-member-conflict",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "disposition-conflict",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=excluded-member-conflict|legacy=accepted|registryExpected=refuse|gap=true|projection=unchanged|PASS"
+    },
+    {
+      "id": "permission-claim-ignored",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "permission-escalation",
+      "owner": "host",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=permission-claim-ignored|legacy=accepted|registryExpected=refuse|gap=true|projection=unchanged|PASS"
+    },
+    {
+      "id": "typed-semantic-facts-not-projected",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "unresolved",
+      "reason": "typed-facts-unresolved",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=typed-semantic-facts-not-projected|legacy=accepted|registryExpected=unresolved|gap=true|projection=unchanged|PASS"
+    },
+    {
+      "id": "dangling-resource-ignored",
+      "expectedLegacyAccept": true,
+      "observedGap": true,
+      "expectedRegistryDisposition": "refuse",
+      "reason": "unresolved-resource-reference",
+      "owner": "math",
+      "receiptLine": "MATH-RS611-DESCRIPTOR-CASE|id=dangling-resource-ignored|legacy=accepted|registryExpected=refuse|gap=true|projection=unchanged|PASS"
+    }
+  ],
+  "additionalCases": [
+    {
+      "id": "exact-overload-selection",
+      "input": {
+        "selection": "exact-declaration",
+        "member": "Evaluate",
+        "canonicalKey": "301cb5d6b5c565ea218a4f3461afeb207f284acad9666c31ad88306273a15ee2",
+        "parameterTypes": [
+          "System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>"
+        ]
+      },
+      "expected": "historical-only",
+      "reason": "exact-historical-declaration",
+      "evidence": "RS608-selected-binding"
+    },
+    {
+      "id": "ambiguous-overload-name-only",
+      "input": {
+        "selection": "name-only",
+        "member": "Evaluate"
+      },
+      "expected": "refuse",
+      "reason": "ambiguous-overload",
+      "evidence": "RS133-neutral-refusal-and-current-source"
+    },
+    {
+      "id": "wrong-overload-parameter-list",
+      "input": {
+        "selection": "exact-declaration",
+        "member": "Evaluate",
+        "parameterTypes": [
+          "System.Collections.Generic.IEnumerable<Dw.Tools.Math.Composition.ExactPipelineStep>",
+          "System.Threading.CancellationToken"
+        ],
+        "canonicalKey": "301cb5d6b5c565ea218a4f3461afeb207f284acad9666c31ad88306273a15ee2"
+      },
+      "expected": "refuse",
+      "reason": "binding-shape-mismatch",
+      "evidence": "RS608-wrong-shape-refusal"
+    },
+    {
+      "id": "documented-only-helper",
+      "input": {
+        "member": "Dw.Tools.Math.Composition.MathCapabilityCatalog.Discover",
+        "disposition": "documented-only"
+      },
+      "expected": "retain-unexposed",
+      "reason": "documented-only",
+      "evidence": "historical-seed"
+    },
+    {
+      "id": "excluded-helper",
+      "input": {
+        "member": "Dw.Tools.Math.Numerics.NumericalMatrixTransport.ToApproximateIr",
+        "disposition": "excluded"
+      },
+      "expected": "retain-unexposed",
+      "reason": "excluded",
+      "evidence": "historical-seed"
+    },
+    {
+      "id": "pending-operation",
+      "input": {
+        "id": "math.numerics.matrix.multiply",
+        "disposition": "pending"
+      },
+      "expected": "retain-unexposed",
+      "reason": "pending",
+      "evidence": "historical-seed"
+    },
+    {
+      "id": "public-unselected-declaration",
+      "input": {
+        "member": "Dw.Tools.Math.Ir.IrCanonicalHashes.PresentationSha256",
+        "selection": "none"
+      },
+      "expected": "retain-unexposed",
+      "reason": "no-opt-in",
+      "evidence": "current-source"
+    },
+    {
+      "id": "resource-traversal",
+      "input": {
+        "resource": "../outside.json"
+      },
+      "expected": "refuse",
+      "reason": "resource-outside-repository",
+      "evidence": "independent-negative-expectation"
+    },
+    {
+      "id": "unresolved-unit-domain",
+      "input": {
+        "unit": {
+          "state": "unresolved",
+          "value": null
+        },
+        "domain": {
+          "state": "unresolved",
+          "value": null
+        }
+      },
+      "expected": "unresolved",
+      "reason": "typed-facts-unresolved",
+      "evidence": "independent-negative-expectation"
+    }
+  ],
+  "limits": {
+    "registryImplemented": false,
+    "normalizedAdmission": false,
+    "semanticUseAuthorized": false,
+    "runtimeAdmission": false,
+    "brokerReady": 0,
+    "publication": false
+  }
+}

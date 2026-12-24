@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS503",
+  "title": "Independently verify retained finite quantile selection experiment",
+  "state": "prepared",
+  "commitMessage": "test: verify retained finite quantile selection eligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Independently verify RS502 retained paired quantile selection experiment and candidate disposition.",
+    "value": "Authenticate 44 inputs and 10 variant binaries, exact source deltas and both corpus digests; recompute 378 raw observations with existing paired verifier and falsify altered timing and eligibility.",
+    "debtChanges": [
+      "Reconcile evidence references in the next controlled scope update.",
+      "No integration, replay, threshold change or publication. Repeated-query design remains separate."
+    ],
+    "nextAction": "After successful independent verification, record the finite candidate rejection and evaluate the repeated-query hypothesis separately.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-quantile-selection-evidence-rs502.json",
+    "docs/planning/decisions/m12-quantile-selection-verification-rs503.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs503-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs503-retained-quantile-selection",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-quantile-selection-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

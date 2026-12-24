@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "RS681",
+  "title": "Implement bounded exact first-order covariance validation and variance propagation",
+  "state": "prepared",
+  "commitMessage": "feat: add exact linearized covariance variance propagation",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M16-W01-C01-T1-G"
+  ],
+  "contribution": {
+    "summary": "Reconcile actual RS680 and implement bounded explicit dimensioned covariance/sensitivity admission, full exact positive-semidefinite validation and first-order variance propagation with immutable snapshots.",
+    "value": "Preserve complete covariance and dimensional semantics, including singular matrices and indefinite full-matrix refusals, without inferred independence or hidden approximation.",
+    "debtChanges": [
+      "Standard-uncertainty root representation and numerical presentation policy, independent verification remain open.",
+      "M13 and M15 remain blocked; no package publication or Discovery enrollment."
+    ],
+    "nextAction": "After durable delivery, reconcile actual tests and implement bounded exact rational-square or radical standard uncertainty representation over the variance result, with explicit numerical presentation policy.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m16-linearized-variance-green-rs681.md",
+    "src/projects/dw.tools.math.scientific/LinearizedVariancePropagation.cs",
+    "src/projects/dw.tools.math.scientific/QuantityWithStandardUncertainty.cs",
+    "tests/projects/dw.tools.math.scientific.tests/M16LinearizedVarianceGreenTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs681-pinned-metrology-reference-and-unmodified-product-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "4ad9aabb1fb1f71f810290c6d5c5231548ebc8bc",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        ".agents/skills/dw-tools-math",
+        "docs/engineering",
+        ".aura/workflow/reports/RS675/attempt-001.json",
+        ".workflow/runs/RS675/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-core-red-observation-rs675.md",
+        ".aura/workflow/reports/RS676/attempt-001.json",
+        ".workflow/runs/RS676/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-reference-red-rs676.md",
+        "docs/planning/evidence/m16-metrology-reference-oracles-rs676.json",
+        "docs/planning/decisions/m15-nominal-closure-and-m16-metrology-red-readiness-rs674.md",
+        "docs/planning/decisions/math-2.0-independent-domain-replan-rs632.md",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        ".aura/workflow/reports/RS677/attempt-001.json",
+        ".workflow/runs/RS677/preparation-proof.json",
+        "docs/planning/decisions/m16-metrology-red-closure-and-measurement-green-readiness-rs677.md",
+        ".aura/workflow/reports/RS678/attempt-001.json",
+        ".workflow/runs/RS678/preparation-proof.json",
+        "docs/planning/decisions/m16-measurement-green-rs678.md",
+        ".aura/workflow/reports/RS679/attempt-001.json",
+        ".workflow/runs/RS679/preparation-proof.json",
+        "docs/planning/decisions/m16-physical-constants-green-rs679.md",
+        ".aura/workflow/reports/RS680/attempt-001.json",
+        ".workflow/runs/RS680/preparation-proof.json",
+        "docs/planning/decisions/m16-reporting-and-reference-errors-green-rs680.md",
+        ":(exclude)src/projects/dw.tools.math.scientific/LinearizedVariancePropagation.cs",
+        ":(exclude)src/projects/dw.tools.math.scientific/QuantityWithStandardUncertainty.cs",
+        ":(exclude)tests/projects/dw.tools.math.scientific.tests/M16LinearizedVarianceGreenTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs681-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs681-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs681-linearized-variance-green",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16LinearizedVarianceGreenTests|FullyQualifiedName~M16ReportingAndErrorsGreenTests|FullyQualifiedName~M16PhysicalConstantsGreenTests|FullyQualifiedName~M16MeasurementGreenTests|FullyQualifiedName~M6W02C01T1Tests|FullyQualifiedName~M6W02C04T1Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS575",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-02T13:12:34.9037435+00:00",
+  "completedAtUtc": "2026-12-02T13:12:39.7490536+00:00",
+  "durationMilliseconds": 4845,
+  "projectNodes": [
+    "M12-W02-C04-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+    "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+    "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 2,
+    "preparationFailureCount": 1,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": true,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261202T130448Z-18a7cf8f5edc6e28",
+      "run-next-20261202T130725Z-6ba4ed796f4ec0c0"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261202T130448Z-18a7cf8f5edc6e28",
+        "runId": "RS575",
+        "scope": "preselection-rs575",
+        "outcome": "failed",
+        "publicationOutcome": "preparation-failed",
+        "failureStage": "pre-attempt",
+        "failureClassification": "workflow-refusal",
+        "attemptAllocated": false,
+        "attempt": null,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/preselection-rs575/run-next-20261202T130448Z-18a7cf8f5edc6e28"
+      },
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261202T130725Z-6ba4ed796f4ec0c0",
+        "runId": "RS575",
+        "scope": "rs575",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs575-modernized-candidate-compatibility",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs575/run-next-20261202T130725Z-6ba4ed796f4ec0c0"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS575/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-be9238206aba40ee987a7e19db4cf254\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 463,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS574/attempt-002.json run=RS574 attempt=2 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-G state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C04-T1-V state=not-ready\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ProbeM12QuantitiesCompatibility.cs bytes=117835\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md bytes=3022\r\n[payload] OK operations=8 changed=2 no-change=0 verified=6 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS575/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS574/attempt-002.json",
+        "Status": 0,
+        "Summary": "run=RS574 attempt=2 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "59b646bb11fbecb6adbb16777dce0d175565472b32cce379fbf9f9e330374938",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "bb4388abdffd54fe50aeafa3f1c094e5fad79e523357a776d13410470690b3f2",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-G state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "bb4388abdffd54fe50aeafa3f1c094e5fad79e523357a776d13410470690b3f2",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C04-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "bb4388abdffd54fe50aeafa3f1c094e5fad79e523357a776d13410470690b3f2",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "Status": 1,
+        "Summary": "bytes=117835",
+        "Details": null,
+        "BeforeSha256": "8a53cd9f386331df627396304223a29b01ce5bcea5ac40cf975bed27018d60b9",
+        "AfterSha256": "f66a67ff8b21b99d2d7be78cc0ee4fb1c41e554ebe66fb7872af3ce1db78d023",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md",
+        "Status": 1,
+        "Summary": "bytes=3022",
+        "Details": null,
+        "BeforeSha256": "edbdde92b12b986fcf70d356f651d42b627b0852227db10dce7c1c622119f373",
+        "AfterSha256": "97ec70c522465b97e18a39c3aa0928b77ee8035a5cf2bdeb8870b7a2d6eb1fb4",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 47748,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+      "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md"
+    ],
+    "validations": [
+      {
+        "id": "math-rs575-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs575-manifest-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs575-bundled-manifest",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs575-strict-binding",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs575-bundle-consistency",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs575-navigation",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 8,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs575-modernized-candidate-compatibility",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "--",
+        "--check-modernized-candidate-compatibility"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 4154,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=4154\r\nMATH-RS575-SURFACE|assembly=dw.quantities|types=19|entries=225|sha256=45f237b95101a51db076224d8c75daecada0774165e74a2e8cfac9efc120a778|historical=true|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.quantities.expression|types=16|entries=164|sha256=0fde68c24f10e6bee3f209efeda6963bbd1ad8975a7cd75a77dffb9780ee1cb9|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.quantities.standard|types=6|entries=50|sha256=2df62f6fbd601e7750f6da12d6d67f69d27c08c63b49c073f8fd6d93686a3121|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.analysis|types=35|entries=668|sha256=b60571b8ca793fc7636e59849b3362694ecfd65fd1fc87cd3b376f9be09b6377|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.ir|types=19|entries=235|sha256=8f08070488cba206dc1c241de71b15e625c77d645a4a805311062262401c1cf3|historical=true|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.codecs|types=31|entries=509|sha256=63e08e114d32203dee1df842e9debea7c7dc8f616916674e88549558e705085d|historical=true|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.composition|types=20|entries=236|sha256=afdd2d8a6c8b96e9fc7f8812bfa09a5cc4d0bf34421525f2ee7919a7ddaeeae2|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.numerics|types=18|entries=244|sha256=645a1eed87f279a22e5c1321061d7786b6085fb58a90b24777ae9ee3f6eea03e|historical=true|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.symbolics|types=37|entries=514|sha256=4f89934694038ba6f39123f5a49997df2714c72b5da0f5b103e3b71ca4e6bde9|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.distribution|types=14|entries=307|sha256=b516e533d5ceb2937070e28b511d3503b06552e4f1949632c4b03a7d6aebe7e1|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.foundation|types=1|entries=5|sha256=f1c12d2a439333884c063a68a50fe11d0258b20c38623f7e39689d4a9ac33b33|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.scientific|types=63|entries=916|sha256=bdc40c37a3c10686e15523a434c4c6f29bc014ca9a3b0bd7ad17d031b71f4488|historical=false|differences=0|PASS\r\nMATH-RS575-SURFACE|assembly=dw.tools.math.statistics|types=23|entries=333|sha256=dd0692b03eef7298940529d41a05fea784b1443c7d3670296e28e8202f54c02e|historical=true|differences=0|PASS\r\nMATH-RS575-NEGATIVE|altered-surface|PASS\r\nMATH-RS575-NEGATIVE|substituted-binary|PASS\r\nMATH-RS575-NEGATIVE|substituted-discovery-id|PASS\r\nMATH-RS575-CANDIDATE-COMPATIBILITY|contexts=2|assemblies=13|historicalAssemblies=5|differences=0|admittedCapabilities=4|addedAgentCallable=0|brokerReady=0|deferredNumerics=3|negativeControls=3|completeApi=false|abi=false|rebuild=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261202T131129Z-bee655654d8429c8",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "92274ca5a169abbabae2506c544bafb4f7c7dc14",
+  "invocationStartedAtUtc": "2026-12-02T13:11:29.0090338+00:00",
+  "invocationDurationMilliseconds": 70740,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS575",
+      "title": "Qualify retained modernized solution and candidate surface and Discovery parity",
+      "projectNodes": [
+        "M12-W02-C04-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Compare exact retained solution and candidate surfaces, historical scoped fingerprints and existing Discovery bindings.",
+      "value": "Verify thirteen assembly pairs, five historical fingerprints and unchanged admitted Discovery without rebuilding.",
+      "debtChanges": [
+        "Reflection-convention comparison only; historical surface scope is five assemblies, not complete API or ABI accounting. Package-consumer AOT remains unqualified."
+      ],
+      "nextAction": "Consolidate GREEN evidence and ready independent C04 verification.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/ProbeM12QuantitiesCompatibility.cs",
+        "docs/planning/decisions/m12-modernized-candidate-compatibility-rs575.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs575-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-manifest-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-bundled-manifest",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-strict-binding",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-bundle-consistency",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-navigation",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs575-modernized-candidate-compatibility",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C04-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M12-W02-C04-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS575",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS575",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "92274ca5a169abbabae2506c544bafb4f7c7dc14",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "7e6f862900f6406e5a6230071dd0296743da414441335b61f8868c4b8297e2a7"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: qualify modernized package API and Discovery parity",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

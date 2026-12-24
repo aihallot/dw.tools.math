@@ -1,0 +1,12 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS572",1,"docs: consolidate retained modernized performance comparisons","0.1.82",priorInvocationFailureCount:0,preparationFailureCount:0,allocatedAttemptFailureCount:0,firstPassSucceeded:true,expectedCorrectionMode:false);
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-R","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-G","in-progress");
+p.ProjectPlan.RequireNodeState("M12-W02-C04-T1-V","not-ready");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.287"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/ProbeM12ModernizedPackageCandidates.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-modernized-package-candidates-rs573.md"));
+return p.Complete();

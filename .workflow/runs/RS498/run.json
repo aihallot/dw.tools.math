@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS498",
+  "title": "Independently verify retained streaming moments RED baseline",
+  "state": "prepared",
+  "commitMessage": "test: verify retained streaming moments RED baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS497 retained moments baseline and independently recompute all six workload summaries.",
+    "value": "Reuse the retained statistical verifier with separate pinned identities; preserve 126 raw observations, three startup observations, input and binary identities, and falsify altered sample and digest controls without replay.",
+    "debtChanges": [
+      "Reconcile the new evidence references in the next controlled scope update.",
+      "Other numerical kernels and candidate disposition remain open; no performance or publication claim."
+    ],
+    "nextAction": "Use verified moments and quantile baselines to refine remaining kernel RED scope before lifecycle closure.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-streaming-moments-evidence-rs497.json",
+    "docs/planning/decisions/m12-streaming-moments-baseline-verification-rs498.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs498-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs498-retained-moments-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-moments-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

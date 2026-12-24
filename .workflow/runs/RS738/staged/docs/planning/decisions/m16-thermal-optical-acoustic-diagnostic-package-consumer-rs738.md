@@ -1,0 +1,13 @@
+# M16 C04 — Isolated thermal, optical and acoustic diagnostic package consumer (RS738)
+
+RS737 is durably delivered at `7d0090588717884b3b5cd7fdce23a8e8c7af494f`, attempt 001, first-pass success, executor 0.1.82. Actual 65/65 Core and 78/78 Scientific tests, ten rehearsed structural checks including six read-only Discovery checks, 105 frozen reference attributions, 23 kinds, ten GREEN receipts and 79 committed Git pins. No mutation-boundary violations; no pending run.
+
+Adapt the qualified RS717 two-package protocol without changing the existing source graph: Quantities has no package dependency, Scientific has a single exact Quantities dependency; the isolated consumer references Scientific directly. Copy the protected sources into a fresh ignored diagnostic workspace under build/artifacts/m16-rs738-*, with stable actually selected SDK in 11.0.1xx, net11/C#15. Allocate collision-checked creation-date versions with -rs738 suffix, not release reservations. NUGET_LOCAL is read only for collision and before/after archive SHA-256 checks; nuget.org is audit-only. Verify exact nuspec dependency, isolated locked audited restores with two fresh caches per producer/consumer, NuGet content hash, producer/packed/cached/loaded DLL SHA-256 and original consumer lock. Record all three immutable corpus Git and file hashes in candidate-identities.json, with actual archive identities.
+
+The package-only consumer reads RS721, RS728 and RS730 copied frozen corpora. Exercise 28 exact law rows, ten initial finite rows, 27 frozen refusals, ten Snell conditioning rows, ten supplemental forward and nine inverse sound-level rows (94 unique corpus identities); all 28 law directions, 22 nominal bridges, tagged base-Kelvin semantics, semantic contrast/refusal, exact and finite resource/conversion/cancellation controls, and three historical mechanics/electrical controls. The six catalogue conversion rows require Standard and the five isolated inverse rows are substrate-only; both remain qualified in RS737 and are deliberately excluded from the two-package binary scope. No claim that a row is an independent unit test.
+
+Expected aggregate marker:
+
+`M16-C04-BINARY|assemblies=2|exact=28|finite=10|refusals=27|conditioning=10|levelForward=10|levelInverse=9|rows=94|nominalBridges=22|historical=3|budget=true|PASS`
+
+Actual local archive and consumer evidence remain pending. Separate independent retained-byte readback, acquisition refusals and recovery without producer rebuild remain necessary before VERIFY closure. M13/M15 blocks and stable latestPatch remain. No production change, capability enrollment, package promotion or publication, broader platform/AOT claim or sibling mutation. Canonical roadmap revision 0.1.417.

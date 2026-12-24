@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS519",
+  "title": "Independently verify retained immutable numerical output allocation experiment",
+  "state": "prepared",
+  "commitMessage": "test: verify retained numerical output allocation experiment",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS518 and independently verify retained allocation experiment eligibility.",
+    "value": "Verify 44 reconciled graph inputs, seven exact source patches, ten variant assembly identities, both corpus markers and all 252 raw paired observations; four negative controls without replay.",
+    "debtChanges": [
+      "Candidate integration requires this independent retained verification.",
+      "Elementwise SIMD remains a separate measured hypothesis."
+    ],
+    "nextAction": "Integrate only the independently qualified immutable output allocation candidate and qualify focused production tests.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-output-allocation-evidence-rs518.json",
+    "docs/planning/decisions/m12-numerical-output-allocation-experiment-verification-rs519.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs519-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs519-retained-output-allocation",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-output-allocation-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

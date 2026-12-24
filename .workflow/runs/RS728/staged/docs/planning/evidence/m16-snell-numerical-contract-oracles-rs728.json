@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "sourceResultCommit": "75a78b83b744e6b421e3ed87c1d637d562e0f80f",
+  "referenceFixture": "docs/planning/evidence/m16-thermal-optical-acoustic-reference-oracles-rs721.json",
+  "scope": "Expected-only numerical contract and substrate observations; no finite Snell production API is asserted.",
+  "referenceMethod": "Independent mpmath evaluation at 80 decimal digits of exact rational operands; values rounded to binary64 literals. Existing RS721 rows remain unchanged.",
+  "sourceInventory": [
+    {
+      "path": "src/projects/dw.quantities/PlaneAngle.cs",
+      "blobSha": "b514a8edeb3a81a1c35ae1b6d42b05a86355e0a4"
+    },
+    {
+      "path": "src/projects/dw.quantities/RefractiveIndex.cs",
+      "blobSha": "556637f7789aca84c2b98c01d80f03db12078dca"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactRational.cs",
+      "blobSha": "fc9161f534bef09e8796c6fb1ae49e1a8c3b4b7c"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactRationalBudget.cs",
+      "blobSha": "85511c239d0b42f3071b91810bb7a68033598e59"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+      "blobSha": "dbb2f3edab2e6763eeddc13424b72c76fb17a999"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+      "blobSha": "639bac31ec338b210f612acf9ec9931b4a8c1e90"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+      "blobSha": "d6abbdb8bcb8f6f0feb27bd0bc8befbf21ffdea7"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/FiniteElectricalTransient64.cs",
+      "blobSha": "125c7c8d90c190ef416cd52c76c11c0e17ecc0b5"
+    },
+    {
+      "path": "docs/planning/evidence/m16-thermal-optical-acoustic-reference-oracles-rs721.json",
+      "blobSha": "87ef6edfd281fc62f4efa9d6dabfbe6505513ae3"
+    }
+  ],
+  "policy": {
+    "ruleId": "dw-math-finite-snell-forward-1",
+    "sineProviderId": "dw-math-managed-bcl-special-1",
+    "inverseProviderId": "dw-math-managed-bcl-asin-real-1",
+    "minimumIndex": "1/16",
+    "maximumIndex": "16",
+    "maximumIncidentRadians": "3/2",
+    "definitelyBeyondForwardRadians": "1570796326794897/1000000000000000",
+    "exactBudgetBits": 4096,
+    "conversionBits": 53,
+    "minimumRatio": "1/256",
+    "maximumRatio": "256",
+    "criticalGuard": 1e-10,
+    "sineAbsoluteTolerance": 2e-14,
+    "maximumTransmittedRadians": 1.5707963267948966,
+    "errorBoundGuaranteed": false,
+    "expectedStatuses": [
+      "Success",
+      "InvalidInput",
+      "ResourceLimit",
+      "OutsideQualifiedRange",
+      "ConversionRefused",
+      "NearCritical",
+      "TotalInternalReflection",
+      "NonFiniteResult",
+      "BackendRefused",
+      "Cancelled"
+    ]
+  },
+  "conditioningRows": [
+    {
+      "id": "critical-below-guard",
+      "n1": "20858296423077/10000000000000",
+      "n2": "1",
+      "incidentRadians": "1/2",
+      "transmittedSine": 0.9999999996999812,
+      "transmittedRadians": 1.5707718311284216,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 2e-10
+    },
+    {
+      "id": "critical-inside-below",
+      "n1": "5214574107073/2500000000000",
+      "n2": "1",
+      "incidentRadians": "1/2",
+      "transmittedSine": 0.9999999999500016,
+      "transmittedRadians": null,
+      "expectedStatus": "NearCritical",
+      "angleAbsoluteTolerance": null
+    },
+    {
+      "id": "critical-inside-above",
+      "n1": "10429148215189/5000000000000",
+      "n2": "1",
+      "incidentRadians": "1/2",
+      "transmittedSine": 1.0000000000500098,
+      "transmittedRadians": null,
+      "expectedStatus": "NearCritical",
+      "angleAbsoluteTolerance": null
+    },
+    {
+      "id": "critical-above-guard",
+      "n1": "2607287054449/1250000000000",
+      "n2": "1",
+      "incidentRadians": "1/2",
+      "transmittedSine": 1.0000000002999823,
+      "transmittedRadians": null,
+      "expectedStatus": "TotalInternalReflection",
+      "angleAbsoluteTolerance": null
+    },
+    {
+      "id": "small-angle-min-ratio",
+      "n1": "1/16",
+      "n2": "16",
+      "incidentRadians": "1/100000000",
+      "transmittedSine": 3.90625e-11,
+      "transmittedRadians": 3.90625e-11,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 1e-12
+    },
+    {
+      "id": "small-angle-max-ratio",
+      "n1": "16",
+      "n2": "1/16",
+      "incidentRadians": "1/1000",
+      "transmittedSine": 0.25599995733333547,
+      "transmittedRadians": 0.2588819895282675,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 1e-12
+    },
+    {
+      "id": "incident-upper-bound",
+      "n1": "1",
+      "n2": "1",
+      "incidentRadians": "3/2",
+      "transmittedSine": 0.9974949866040544,
+      "transmittedRadians": 1.5,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 1e-12
+    },
+    {
+      "id": "subunity-positive-index",
+      "n1": "3/4",
+      "n2": "1",
+      "incidentRadians": "1/2",
+      "transmittedSine": 0.35956915395315225,
+      "transmittedRadians": 0.3678061252633688,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 1e-12
+    },
+    {
+      "id": "normal-incidence",
+      "n1": "1",
+      "n2": "1",
+      "incidentRadians": "0",
+      "transmittedSine": 0,
+      "transmittedRadians": 0,
+      "expectedStatus": "Success",
+      "angleAbsoluteTolerance": 1e-12
+    },
+    {
+      "id": "clear-total-internal-reflection",
+      "n1": "3/2",
+      "n2": "1",
+      "incidentRadians": "1",
+      "transmittedSine": 1.2622064772118449,
+      "transmittedRadians": null,
+      "expectedStatus": "TotalInternalReflection",
+      "angleAbsoluteTolerance": null
+    }
+  ],
+  "inverseRows": [
+    {
+      "id": "zero",
+      "sine": "0",
+      "expectedRadians": 0,
+      "absoluteTolerance": 1e-12
+    },
+    {
+      "id": "half",
+      "sine": "1/2",
+      "expectedRadians": 0.5235987755982989,
+      "absoluteTolerance": 1e-12
+    },
+    {
+      "id": "small",
+      "sine": "1/1000000000",
+      "expectedRadians": 1e-9,
+      "absoluteTolerance": 1e-12
+    },
+    {
+      "id": "near-one-but-admitted",
+      "sine": "4999999999/5000000000",
+      "expectedRadians": 1.5707763267948962,
+      "absoluteTolerance": 2e-10
+    },
+    {
+      "id": "three-quarters",
+      "sine": "3/4",
+      "expectedRadians": 0.848062078981481,
+      "absoluteTolerance": 1e-12
+    }
+  ]
+}

@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS702",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-08T12:34:28.0813467+00:00",
+  "completedAtUtc": "2026-12-08T12:34:36.4984653+00:00",
+  "durationMilliseconds": 8417,
+  "projectNodes": [
+    "M16-W01-C03-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "README.md",
+    "tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs",
+    "docs/planning/evidence/m16-electrical-reference-oracles-rs702.json",
+    "docs/planning/decisions/m16-electrical-reference-red-rs702.md"
+  ],
+  "changedPaths": [
+    "README.md",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/decisions/m16-electrical-reference-red-rs702.md",
+    "docs/planning/evidence/m16-electrical-reference-oracles-rs702.json",
+    "tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261208T122849Z-a0e080578ac6d4e0"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261208T122849Z-a0e080578ac6d4e0",
+        "runId": "RS702",
+        "scope": "rs702",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs702-electrical-reference-red-integrity",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs702/run-next-20261208T122849Z-a0e080578ac6d4e0"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS702/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-087e7c9ecd34496caf2e0b7f2e656a42\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 937,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS701/attempt-001.json run=RS701 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS701/attempt-001.json pointer=/boundaryViolations\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS701/preparation-proof.json pointer=/rehearsedValidationCount\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS701/attempt-001.json pointer=/validations/0/Id\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS701/attempt-001.json pointer=/validations/0/ExitCode\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15-W01-C05 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C02-T1 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C02-T1-V state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03-T1-R state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03-T1-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C03-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16-W02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M20 state=not-ready\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=target\r\n[files.replace-from-staged] CHANGED path=tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs bytes=15213\r\n[files.replace-from-staged] NOCHANGE path=docs/planning/evidence/m16-electrical-reference-oracles-rs702.json staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m16-electrical-reference-red-rs702.md bytes=7600\r\n[files.replace-from-staged] NOCHANGE path=README.md staged content already installed\r\n[json.edit-object] NOCHANGE path=docs/planning/backlog.json semantic content already matches\r\nplanning valid: 0.1.381 | 130 chunks | 57787614ab2d3c42ce3dab02df021aa1755fbc8f3b952127c6808eacde268d9b | mode --write\r\n\n\r\n[payload] OK operations=30 changed=2 no-change=3 verified=25 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS702/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS701/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS701 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "e1e6c832a6d62c752537692389ed1d12a8f2e7e0061389bfe6eeeb21b09163c6",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS701/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/boundaryViolations",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS701/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS701/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/Id",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS701/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/validations/0/ExitCode",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15-W01-C05 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C02-T1 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C02-T1-V state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03-T1-R state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03-T1-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C03-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16-W02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M20 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c69657483f63f0632f6a34b30106dfc03e2d91130df8bf875a49cfe5c994a06e",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=target",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs",
+        "Status": 1,
+        "Summary": "bytes=15213",
+        "Details": null,
+        "BeforeSha256": "01f939c6a621a2cee8973dd325960d807fc02bb42b58a8fc6d0510e09a979506",
+        "AfterSha256": "099442836409f5294cee0725ed1099fb1575b1f28500a9e37b3d3a21dc033ac0",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/evidence/m16-electrical-reference-oracles-rs702.json",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "2b5766d84c508ce25da89df6cddb1cd366a97506d884c8dda5925ae83284bc07",
+        "AfterSha256": "2b5766d84c508ce25da89df6cddb1cd366a97506d884c8dda5925ae83284bc07",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m16-electrical-reference-red-rs702.md",
+        "Status": 1,
+        "Summary": "bytes=7600",
+        "Details": null,
+        "BeforeSha256": "c080df52cf49adff9013c71d35bc7b47d4faea54bdae90756434962799fdfe8c",
+        "AfterSha256": "d46db22ef28332a5bf168d5c2112e39528234451b68fe658fb4de3363e0c4846",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "30bf350ccfd21830b423a1d553db79be52a738b53971c876adbe4fe6e5d05748",
+        "AfterSha256": "30bf350ccfd21830b423a1d553db79be52a738b53971c876adbe4fe6e5d05748",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 2,
+        "Summary": "semantic content already matches",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 33460,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/planning/decisions/m16-electrical-reference-red-rs702.md",
+      "tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs"
+    ],
+    "validations": [
+      {
+        "id": "math-rs702-pinned-metrology-and-discovery-authority",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs702-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs702-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 5,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs702-electrical-reference-red-integrity",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary",
+        "numeric"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16ElectricalReferenceRedTests|FullyQualifiedName~M16ElectricalRedTests|FullyQualifiedName~M15NominalVerificationTests|FullyQualifiedName~M15ElectricalNominalGreenTests|FullyQualifiedName~ElectrochemicalUnitProfileTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 7240,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=7240\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.quantities.expression -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.expression\\Release\\net11.0\\dw.quantities.expression.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.quantities.standard -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.standard\\Release\\net11.0\\dw.quantities.standard.dll\r\n  dw.quantities.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.tests\\Release\\net11.0\\dw.quantities.tests.dll\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.ampere\u0022,\u0022A\u0022,\u0022ampere\u0022,0,0,0,1,0,0,0,0) [14 ms]\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.volt\u0022,\u0022V\u0022,\u0022volt\u0022,2,1,-3,-1,0,0,0,0) [\u003C 1 ms]\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.ohm\u0022,\u0022\u256C\u2310\u0022,\u0022ohm\u0022,2,1,-3,-2,0,0,0,0) [\u003C 1 ms]\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.watt\u0022,\u0022W\u0022,\u0022watt\u0022,2,1,-3,0,0,0,0,0) [\u003C 1 ms]\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.mole\u0022,\u0022mol\u0022,\u0022mole\u0022,0,0,0,0,0,1,0,0) [\u003C 1 ms]\r\n  Passed DefinitionHasExactIdentityAndEightDimensions (\u0022si.mole-per-cubic-metre\u0022,\u0022mol/m\u252C\u2502\u0022,\u0022mole per cubic metre\u0022,-3,0,0,0,0,1,0,0) [\u003C 1 ms]\r\n  Passed OptInProfilePreservesBothHistoricalCatalogues [15 ms]\r\n  Passed TwoAmperesTimesThreeOhmsProduceSixVolts [\u003C 1 ms]\r\n  Passed SixVoltsTimesTwoAmperesProduceTwelveWatts [\u003C 1 ms]\r\n  Passed HalfMolePerLitreEqualsFiveHundredMolesPerCubicMetreAndInverts [1 ms]\r\n  Passed KilogramToMoleRefusesBecauseActualPresentDimensionsDiffer [\u003C 1 ms]\r\n  Passed IncompatibleElectricalDimensionsAndTransformationAreRejected [\u003C 1 ms]\r\n  Passed OhmLawHasExplicitTypedResultsAndExactInverses [3 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-OHM|voltage=2|typedProducts=2|typedInverses=2|PASS\r\n\r\n\r\n  Passed SameKindOperationsUseExactSignedOrNonnegativeDomains [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-DOMAIN|sameKindOperations=6|signedControls=2|PASS\r\n\r\n\r\n  Passed DefaultsAreTypedZerosAndZeroProductsRemainExact [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-DEFAULT|typedZeros=3|zeroLawControls=4|PASS\r\n\r\n\r\n  Passed RejectNegativePassiveResistanceAndZeroDivision [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-REFUSAL|negativePassive=4|zeroDivisors=2|PASS\r\n\r\n\r\n  Passed ExplicitDynamicBridgesPreserveValueDimensionAndKindAdmission [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-BRIDGE|roundTrips=3|PASS\r\n\r\n\r\n  Passed BridgesRejectIndependentWrongDimensionsAndOrdinalKinds [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-BRIDGE-REFUSAL|dimensions=3|kinds=4|PASS\r\n\r\n\r\n  Passed BridgesRejectMissingKindAndProvenanceIndependently [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS667-PROVENANCE|missingKind=2|missingProvenance=3|PASS\r\n\r\n\r\n  Passed CompiledCoreAndStandardRostersPreserveHistoricalTypes [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS694-RETAINED-ROSTERS|historicalCore=44|addedShear=3|core=47|standard=18|helperInternal=true|PASS\r\n\r\n\r\n  Passed ExactNominalRecordsHaveOnlyTheAdmittedCompiledSignatures [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-EXACT-API|records=9|synthesizedMethods=54|lawOverloads=4|declaredShape=true|PASS\r\n\r\n\r\n  Passed StandardNominalTypesHaveOnlyTheAdmittedCompiledSignatures [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-STANDARD-API|approximateProperties=5|approximateMethods=13|converterMethods=14|publicApproximateConstructors=0|PASS\r\n\r\n\r\n  Passed IndependentElectricalLawAndPresentationGoldensAreExact [11 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-OHM|ohm=1400|ampere=-9/7000|volt=-9/5|millivolt=-1800|PASS\r\n\r\n\r\n  Passed IndependentSignedAndRateConversionsPreserveKindAndDomain [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-KINDS|joule=-875|hertz=875|becquerel=1125|radian=-3/8|PASS\r\n\r\n\r\n  Passed HistoricalUnknownKindWireCannotAuthorizeNominalAdmission [7 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-WIRE|canonicalHistorical=true|unknownKindRefused=true|newSelectorRefused=true|PASS\r\n\r\n\r\n  Passed IndependentApproximateAngleGoldensAndAdjacentRefusals [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-APPROX|degrees=-60|turn=-1/6-approximate|identityEndpoints=4|refusals=6|certifiedErrorBound=false|PASS\r\n\r\n\r\n  Passed DurableDispositionAndActualCompilerReceiptReconcile [8 ms]\r\n  Standard Output Messages:\r\n MATH-RS673-EVIDENCE|documented=11|compilerPositive=8|compilerNegative=10|assemblies=3|addedAgentCallable=0|addedBrokerReady=0|PASS\r\n\r\n\r\n  Passed ObserveExistingSignedTypedOhmLawAndBothInverses [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-OHM|signedVoltage=-3|typedProducts=2|typedInverses=2|PASS\r\n\r\n\r\n  Passed ObserveExistingZeroAndPassiveResistanceBoundaries [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-OHM-BOUNDARY|zeroProducts=2|zeroDivisors=2|negativeResistanceRefusals=2|PASS\r\n\r\n\r\n  Passed ObserveTypedResistanceSumAndLegacyParallelArithmetic [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-RESISTANCE|typedSum=9|legacyParallel=2|circuitFacadeAdmitted=false|PASS\r\n\r\n\r\n  Passed ObserveExistingDynamicPowerChargeCapacitanceAndInductanceDimensions [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-DYNAMIC|power=12|charge=6|capacitanceDimension=2|inductanceDimension=9|typedLawAdmission=false|PASS\r\n\r\n\r\n  Passed ObserveExistingElectricalPrefixConversionsInOneExplicitSnapshot [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-UNITS|kOhm=2000|mA=3/1000|mV=1/250|kW=2000|explicitSnapshot=true|PASS\r\n\r\n\r\n  Passed ObserveExistingCoreRosterAndSelectedElectricalNominalGaps [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS701-CORE-ROSTER|core=47|retainedElectricalAndReuseTypes=6|selectedMissingNominalNames=10|scope=dw.quantities|PASS\r\n\r\n\r\n  Passed ObserveIndependentDimensionAndKindBoundaries [6 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-DIMENSIONS|kindRows=23|relationDimensions=12|contrastKinds=true|PASS\r\n\r\n\r\n  Passed ObserveExactMultiplicativeReferenceTupleConsistency [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-RELATIONS|tuples=26|families=12|arithmeticOnly=true|PASS\r\n\r\n\r\n  Passed ObserveResistorEnergyAndInductionAnalyticControls [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-DC-ANALYTIC|resistorPairs=4|dissipation=3|storedEnergy=4|induction=2|arithmeticOnly=true|PASS\r\n\r\n\r\n  Passed ObserveExactAcComponentsAndRationalMagnitudeBoundary [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-AC|rows=4|rationalMagnitudes=3|nonrationalMagnitudes=1|arithmeticOnly=true|PASS\r\n\r\n\r\n  Passed ObserveBoundedRcAndFreeUnderdampedRlcResponseReferenceControls [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-TRANSIENTS|rc=3|freeUnderdampedRlc=2|finiteComparisonOnly=true|errorBoundGuaranteed=false|PASS\r\n\r\n\r\n  Passed ObserveExpectedOnlyRefusalAndReferenceInventoryIntegrity [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS702-REFUSALS|expectedOnly=25|references=10|sourcePins=26|runtimeLawRefusals=false|PASS\r\n\r\n\r\n\r\nTest Run Successful.\r\nTotal tests: 39\r\n     Passed: 39\r\n Total time: 1,2757 Seconds\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261208T123335Z-ffe5bf952731538a",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "a8f25bc2983341b941328c63be8256e6104ad6ee",
+  "invocationStartedAtUtc": "2026-12-08T12:33:35.4941838+00:00",
+  "invocationDurationMilliseconds": 61004,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS702",
+      "title": "Freeze bounded electrical and circuit reference RED oracles",
+      "projectNodes": [
+        "M16-W01-C03-T1-R"
+      ]
+    },
+    "declared": {
+      "summary": "Reconcile measured RS701 and freeze independent electrical dimensions, exact DC/field/AC reference identities, finite RC/RLC comparison rows and prospective refusal expectations; qualify fixture integrity without admitting new laws.",
+      "value": "Separate mathematical exactness, model orientation/domain and approximate circuit response before selecting bounded implementation architecture.",
+      "debtChanges": [
+        "Reference results and finite C03 type/law, domain, exact/approximate and package/Discovery decisions remain open.",
+        "No production change or new capability enrollment; M13 and M15 remain blocked."
+      ],
+      "nextAction": "After durable delivery, reconcile measured reference integrity and select a finite staged electrical architecture preserving all accepted C03 deliverables.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "README.md",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m16-electrical-reference-red-rs702.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/evidence/m16-electrical-reference-oracles-rs702.json",
+        "docs/planning/planning-validation.json",
+        "tests/projects/dw.quantities.tests/M16ElectricalReferenceRedTests.cs"
+      ],
+      "validations": [
+        {
+          "id": "math-rs702-pinned-metrology-and-discovery-authority",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs702-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs702-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs702-electrical-reference-red-integrity",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary",
+            "numeric"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M16-W01-C03-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M16-W01-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS702",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS702",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "a8f25bc2983341b941328c63be8256e6104ad6ee",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "169af40ccbd2ab74cae2e6e266e89697eae762ddd5e31191690eae60bd77e48e"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: freeze independent electrical and circuit reference oracles",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

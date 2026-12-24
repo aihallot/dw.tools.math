@@ -1,0 +1,3 @@
+# Bounded robust statistics GREEN (RS957)
+
+RS956 succeeded after one pre-attempt correction at 29e1f2d56ec53a60425fc75039e5e5f1765bbe95. Implement RS952 contract using existing Type7 quantiles and finite checks. Add RobustStatistics64 and RobustDescriptiveResult64; explicitly reconcile current compiled roster 29 to 31, retaining historical ledger and exact distribution member checks. Seven literal positive references and refusal tests; single enumeration. No Discovery admission, no publication, no normalized MAD or weighting. GREEN remains active for later likelihood, interval and comparison slices. All HOLDs remain.

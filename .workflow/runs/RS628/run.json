@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "RS628",
+  "title": "Observe bounded declaration coverage and residual review",
+  "state": "prepared",
+  "commitMessage": "test: account bounded declaration coverage and residual review",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M13-W01-C03-T1-V"
+  ],
+  "contribution": {
+    "summary": "Extend exact bounded declaration coverage to the nonmethod inventory and partition all residual pending methods into technical review groups.",
+    "value": "Account for all included declaration kinds without mistaking technical structure for semantic admission or changing the previously qualified method frontier.",
+    "debtChanges": [
+      "Pending semantic review and common attribute extraction remain open; the full selected surface is still not an exhaustive semantic registry."
+    ],
+    "nextAction": "Review the measured residual groups and prioritize source-backed mathematical capability families; reconcile qualified common attribute facts when available.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/discovery/qualification/ObserveM13BoundedDeclarationCoverage.cs",
+    "docs/planning/decisions/m13-bounded-declaration-coverage-rs628.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs628-retained-owner-handoff",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13CommonAttributeGapHandoff.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs628-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs628-bounded-declaration-coverage",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ObserveM13BoundedDeclarationCoverage.cs",
+        "--",
+        "--observe"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

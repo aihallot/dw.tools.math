@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "sourceResultCommit": "690fcb378873d7ad90238af7e7285cda293febd2",
+  "referenceFixture": "docs/planning/evidence/m16-thermal-optical-acoustic-reference-oracles-rs721.json",
+  "scope": "Expected-only numerical contract and substrate observations; no finite referenced-level production API is asserted.",
+  "referenceMethod": "Independent exact rational decomposition and mpmath evaluation at 80 decimal digits; binary64 literals for log results and inverse results evaluated from the received binary64 level.",
+  "sourceInventory": [
+    {
+      "path": "src/projects/dw.quantities/AcousticIntensity.cs",
+      "blobSha": "39d9887fa82d5703621cf49c3f2feb8218513441"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactRational.cs",
+      "blobSha": "fc9161f534bef09e8796c6fb1ae49e1a8c3b4b7c"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactRationalBudget.cs",
+      "blobSha": "85511c239d0b42f3071b91810bb7a68033598e59"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+      "blobSha": "dbb2f3edab2e6763eeddc13424b72c76fb17a999"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+      "blobSha": "639bac31ec338b210f612acf9ec9931b4a8c1e90"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+      "blobSha": "d6abbdb8bcb8f6f0feb27bd0bc8befbf21ffdea7"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/FiniteSnellRefraction64.cs",
+      "blobSha": "308cbe7c8d0014a15ec08d4842e1d841932272f4"
+    },
+    {
+      "path": "docs/planning/evidence/m16-thermal-optical-acoustic-reference-oracles-rs721.json",
+      "blobSha": "87ef6edfd281fc62f4efa9d6dabfbe6505513ae3"
+    }
+  ],
+  "policy": {
+    "forwardRuleId": "dw-math-finite-sound-intensity-level-forward-1",
+    "inverseRuleId": "dw-math-finite-sound-intensity-level-inverse-1",
+    "providerId": "dw-math-managed-bcl-special-1",
+    "minimumRatio": "1/1000000000000",
+    "maximumRatio": "1000000000000",
+    "minimumDb": -120,
+    "maximumDb": 120,
+    "minimumDecade": -12,
+    "maximumDecade": 12,
+    "minimumMantissa": "1",
+    "exclusiveMaximumMantissa": "10",
+    "exactBudgetBits": 4096,
+    "conversionBits": 53,
+    "maximumReferenceIdLength": 128,
+    "dbAbsoluteTolerance": 1e-12,
+    "inverseRelativeTolerance": 2e-13,
+    "errorBoundGuaranteed": false,
+    "expectedStatuses": [
+      "Success",
+      "InvalidInput",
+      "ResourceLimit",
+      "OutsideQualifiedRange",
+      "ConversionRefused",
+      "NonFiniteResult",
+      "BackendRefused",
+      "Cancelled"
+    ]
+  },
+  "retainedRows": [
+    {
+      "id": "sound-reference",
+      "decade": 0,
+      "mantissa": "1",
+      "inverseDecade": 0
+    },
+    {
+      "id": "sound-decade",
+      "decade": 1,
+      "mantissa": "1",
+      "inverseDecade": 1
+    },
+    {
+      "id": "sound-below-reference",
+      "decade": -1,
+      "mantissa": "1",
+      "inverseDecade": -1
+    },
+    {
+      "id": "sound-double",
+      "decade": 0,
+      "mantissa": "2",
+      "inverseDecade": 0
+    },
+    {
+      "id": "sound-alternate-reference",
+      "decade": -1,
+      "mantissa": "5/2",
+      "inverseDecade": 0
+    },
+    {
+      "id": "sound-three-decades",
+      "decade": 3,
+      "mantissa": "1",
+      "inverseDecade": 3
+    }
+  ],
+  "forwardRows": [
+    {
+      "id": "lower-bound",
+      "intensity": "1/1000000000000",
+      "referenceIntensity": "1",
+      "ratio": "1/1000000000000",
+      "decade": -12,
+      "mantissa": "1",
+      "levelDb": -120
+    },
+    {
+      "id": "upper-bound",
+      "intensity": "1000000000000",
+      "referenceIntensity": "1",
+      "ratio": "1000000000000",
+      "decade": 12,
+      "mantissa": "1",
+      "levelDb": 120
+    },
+    {
+      "id": "unity-below",
+      "intensity": "999999/1000000",
+      "referenceIntensity": "1",
+      "ratio": "999999/1000000",
+      "decade": -1,
+      "mantissa": "999999/100000",
+      "levelDb": -0.000004342946990506376
+    },
+    {
+      "id": "unity-above",
+      "intensity": "1000001/1000000",
+      "referenceIntensity": "1",
+      "ratio": "1000001/1000000",
+      "decade": 0,
+      "mantissa": "1000001/1000000",
+      "levelDb": 0.000004342942647561556
+    },
+    {
+      "id": "decade-below",
+      "intensity": "9999999/1000000",
+      "referenceIntensity": "1",
+      "ratio": "9999999/1000000",
+      "decade": 0,
+      "mantissa": "9999999/1000000",
+      "levelDb": 9.999999565705496
+    },
+    {
+      "id": "decade-above",
+      "intensity": "10000001/1000000",
+      "referenceIntensity": "1",
+      "ratio": "10000001/1000000",
+      "decade": 1,
+      "mantissa": "10000001/10000000",
+      "levelDb": 10.00000043429446
+    },
+    {
+      "id": "nondecimal-above",
+      "intensity": "7/5",
+      "referenceIntensity": "3/5",
+      "ratio": "7/3",
+      "decade": 0,
+      "mantissa": "7/3",
+      "levelDb": 3.679767852945944
+    },
+    {
+      "id": "nondecimal-below",
+      "intensity": "3/5",
+      "referenceIntensity": "7/5",
+      "ratio": "3/7",
+      "decade": -1,
+      "mantissa": "30/7",
+      "levelDb": -3.679767852945944
+    },
+    {
+      "id": "many-decades-above",
+      "intensity": "5/6",
+      "referenceIntensity": "1/1000",
+      "ratio": "2500/3",
+      "decade": 2,
+      "mantissa": "25/3",
+      "levelDb": 29.208187539523752
+    },
+    {
+      "id": "many-decades-below",
+      "intensity": "1/1000",
+      "referenceIntensity": "5/6",
+      "ratio": "3/2500",
+      "decade": -3,
+      "mantissa": "6/5",
+      "levelDb": -29.208187539523752
+    }
+  ],
+  "inverseRows": [
+    {
+      "id": "lower-bound",
+      "levelDb": -120,
+      "decade": -12,
+      "remainderDb": 0,
+      "referenceIntensity": "3/7",
+      "ratio": 1e-12,
+      "intensity": 4.2857142857142856e-13
+    },
+    {
+      "id": "upper-bound",
+      "levelDb": 120,
+      "decade": 12,
+      "remainderDb": 0,
+      "referenceIntensity": "3/7",
+      "ratio": 1000000000000,
+      "intensity": 428571428571.4286
+    },
+    {
+      "id": "lower-interior",
+      "levelDb": -119.75,
+      "decade": -11,
+      "remainderDb": -9.75,
+      "referenceIntensity": "3/7",
+      "ratio": 1.059253725177289e-12,
+      "intensity": 4.539658822188381e-13
+    },
+    {
+      "id": "upper-interior",
+      "levelDb": 119.75,
+      "decade": 11,
+      "remainderDb": 9.75,
+      "referenceIntensity": "3/7",
+      "ratio": 944060876285.9233,
+      "intensity": 404597518408.25287
+    },
+    {
+      "id": "negative-fraction",
+      "levelDb": -0.25,
+      "decade": 0,
+      "remainderDb": -0.25,
+      "referenceIntensity": "3/7",
+      "ratio": 0.9440608762859234,
+      "intensity": 0.40459751840825287
+    },
+    {
+      "id": "positive-fraction",
+      "levelDb": 0.25,
+      "decade": 0,
+      "remainderDb": 0.25,
+      "referenceIntensity": "3/7",
+      "ratio": 1.0592537251772889,
+      "intensity": 0.4539658822188381
+    },
+    {
+      "id": "below-negative-decade",
+      "levelDb": -10.000001,
+      "decade": -1,
+      "remainderDb": -9.999999992515995e-7,
+      "referenceIntensity": "3/7",
+      "ratio": 0.09999997697415174,
+      "intensity": 0.04285713298892217
+    },
+    {
+      "id": "above-positive-decade",
+      "levelDb": 10.000001,
+      "decade": 1,
+      "remainderDb": 9.999999992515995e-7,
+      "referenceIntensity": "3/7",
+      "ratio": 10.000002302585356,
+      "intensity": 4.2857152725365815
+    },
+    {
+      "id": "zero",
+      "levelDb": 0,
+      "decade": 0,
+      "remainderDb": 0,
+      "referenceIntensity": "3/7",
+      "ratio": 1,
+      "intensity": 0.42857142857142855
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS541",
+  "title": "Compare isolated union scalars against qualified IR records",
+  "state": "prepared",
+  "commitMessage": "test: compare isolated union scalar representation against qualified IR",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "contribution": {
+    "summary": "Compare union scalar construction and dispatch with the actual retained IR binaries.",
+    "value": "Ten canonical scalar cases, four refusals, exact binary identities and 126 raw paired measurements.",
+    "debtChanges": [
+      "Independent measurement verification and full graph/API compatibility remain open.",
+      "Encoding timings are diagnostic only; no candidate admission."
+    ],
+    "nextAction": "Independently verify retained scalar observations and diagnostic eligibility.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/ProbeM12UnionComparison.cs",
+    "docs/engineering/fixtures/M12UnionComparisonCorpus.cs",
+    "docs/planning/decisions/m12-union-scalar-comparison-rs541.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs541-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs541-union-comparison",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12UnionComparison.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS500",
+  "title": "Independently verify retained finite numerical kernels RED baseline",
+  "state": "prepared",
+  "commitMessage": "test: verify retained finite numerical kernels RED baseline",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS499 retained numerical kernel baseline and independently recompute all six workload summaries.",
+    "value": "Reuse the retained baseline verifier with the expanded pinned project graph, 126 raw observations, three startup observations, 44 input identities and five binary identities; falsify altered sample and digest controls without replay.",
+    "debtChanges": [
+      "Reconcile the new evidence references in the next controlled scope update.",
+      "Candidate selection and explicit remaining kernel dispositions precede RED closure. No performance or publication claim."
+    ],
+    "nextAction": "Consolidate verified quantile, moments and numerical kernel RED evidence and refine bounded candidate dispositions.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-numerical-kernels-evidence-rs499.json",
+    "docs/planning/decisions/m12-numerical-kernels-baseline-verification-rs500.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs500-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs500-retained-numerical-baseline",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-numerical-baseline"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

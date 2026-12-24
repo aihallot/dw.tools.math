@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "RS653",
+  "title": "Activate independent exact-byte wire package VERIFY and recovery",
+  "state": "prepared",
+  "commitMessage": "test: independently verify exact wire candidate archives and recovery",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C05-T2-V"
+  ],
+  "contribution": {
+    "summary": "Independently reopen the exact RS651 manifest, archive/DLL identities, graph and original lock; replay the frozen consumer in fresh caches and observe candidate-specific acquisition refusals and recovery.",
+    "value": "Establish exact-byte package-only evidence independently of construction, preserving candidate and historical identities without rebuilding or shared-feed mutation.",
+    "debtChanges": [
+      "VERIFY remains in progress pending delivered evidence reconciliation; publisher authority, explicit owner approval, private promotion and actual-feed readback remain outstanding.",
+      "EXT-MATH-WIRE HOLD; M13 blocked; no publication, provider or consumer cutover."
+    ],
+    "nextAction": "After actual local delivery reconcile independent candidate qualification, then review the remaining private promotion authority and exact candidate authorization boundary before publication."
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-wire-package-independent-verification-rs653.md",
+    "docs/engineering/VerifyM15WirePackageCandidates.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs653-pinned-source-and-candidate-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "86d8c0590fdfa4998d9eb138412b8dde4e8919cd",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS652/attempt-001.json",
+        ".workflow/runs/RS652/preparation-proof.json",
+        "docs/planning/decisions/m15-wire-package-green-closure-rs652.md",
+        ".aura/workflow/reports/RS651/attempt-001.json",
+        "docs/engineering/ProbeM15WirePackageCandidates.cs",
+        "docs/engineering/ObserveM15WirePackageAcquisition.cs",
+        "docs/engineering/fixtures/M15WireBinaryConsumer.cs",
+        "docs/planning/evidence/m15-minimal-wire-oracles-rs640.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.json",
+        "docs/planning/evidence/M0-W02-C01-owner-rights-attestation.json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs653-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs653-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs653-independent-wire-candidate-readback",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM15WirePackageCandidates.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 1200,
+      "packs": [
+        "contract",
+        "exact",
+        "boundary",
+        "interop",
+        "replay"
+      ]
+    }
+  ]
+}

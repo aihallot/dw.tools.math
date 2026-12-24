@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS543",
+  "attempt": 3,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 2,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-01T11:17:04.6068347+00:00",
+  "completedAtUtc": "2026-12-01T11:17:09.0601317+00:00",
+  "durationMilliseconds": 4453,
+  "projectNodes": [
+    "M12-W02-C03-T1-G"
+  ],
+  "mutationPaths": [
+    "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+    "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+    "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+    "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 2,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 2,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261201T111015Z-e088c7000274c357",
+      "run-next-20261201T111336Z-d46d74e22dc9f3b6"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261201T111015Z-e088c7000274c357",
+        "runId": "RS543",
+        "scope": "rs543",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs543-source-generated-json",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs543/run-next-20261201T111015Z-e088c7000274c357"
+      },
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261201T111336Z-d46d74e22dc9f3b6",
+        "runId": "RS543",
+        "scope": "rs543",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs543-source-generated-json",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 2,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs543/run-next-20261201T111336Z-d46d74e22dc9f3b6"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS543/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-792e9857a9154c2b90066372fde39c7c\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 407,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS542/attempt-002.json run=RS542 attempt=2 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-G state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] NOCHANGE path=docs/engineering/ProbeM12SourceGeneratedJson.cs staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs bytes=5947\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-source-generated-json-experiment-rs543.md bytes=3175\r\n[payload] OK operations=7 changed=2 no-change=1 verified=4 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS543/attempt-003.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS542/attempt-002.json",
+        "Status": 0,
+        "Summary": "run=RS542 attempt=2 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "a4735c2f6fa3864c345e45213800c8d85562c7110fc605c192431535fc244d6e",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C03-T1-G state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "0b6c73e93350b149d6fb294eb3b09dea357a630c801abfe095a4ad8c71eeeb6f",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "1d668700848c1e7d8ff336265a3dd09754d37bc1804b5e89fdf603ee8087b568",
+        "AfterSha256": "1d668700848c1e7d8ff336265a3dd09754d37bc1804b5e89fdf603ee8087b568",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+        "Status": 1,
+        "Summary": "bytes=5947",
+        "Details": null,
+        "BeforeSha256": "cc982fe7b5885742d943893c2bcfd5431f1c6450db8ff9cfc3c5b44369effc5a",
+        "AfterSha256": "154c83867596cf1cc56a0775709fc99ec7fe3a6331241a8d4679c90d2cefe660",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md",
+        "Status": 1,
+        "Summary": "bytes=3175",
+        "Details": null,
+        "BeforeSha256": "73056b856c88c151ccb6fed5a37fe32806f93b075b3cd762064a65ddc5ab6f81",
+        "AfterSha256": "010971142fbc16bd8afba99ef1d39643ff3c9fa1ab5e48aace3e73b34ec554a1",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 21835,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+      "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+    ],
+    "validations": [
+      {
+        "id": "math-rs543-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs543-source-generated-json",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1200000,
+      "DurationMilliseconds": 3829,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=1200000 durationMilliseconds=3829\r\nMATH-RS543-JSON-EXPERIMENT|workspace=build/artifacts/m12-source-generated-json-4ae68e1b59e0|reportSha256=c68c8d809739a9a71c1a905dcf80416eebe969f8f1eadd6325ec7933efe76e5e|reportBytes=10571|goldens=15|refusals=14|negativeControls=3|candidateUsesGeneratedMetadata=true|measurements=false|productionChanged=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261201T111624Z-cef5dbec82beec06",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "e1b0c705c3cf5584f8a7d9121661edd6970535a4",
+  "invocationStartedAtUtc": "2026-12-01T11:16:24.137331+00:00",
+  "invocationDurationMilliseconds": 44922,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS543",
+      "title": "Probe guarded source-generated canonical JSON envelope feasibility",
+      "projectNodes": [
+        "M12-W02-C03-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Record union rejection and probe source-generated JSON envelope feasibility with qualified IR binaries.",
+      "value": "14 canonical goldens, 28 domain hashes, 13 typed refusals and three corruption controls.",
+      "debtChanges": [
+        "Existing IR records retained; measured union candidate ineligible.",
+        "Generated envelope feasibility does not establish a faster full codec or AOT certification."
+      ],
+      "nextAction": "Independently verify retained JSON feasibility evidence.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/ProbeM12SourceGeneratedJson.cs",
+        "docs/engineering/fixtures/M12SourceGeneratedJsonCorpus.cs",
+        "docs/planning/decisions/m12-source-generated-json-experiment-rs543.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs543-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs543-source-generated-json",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 3,
+      "failedAttempts": 2,
+      "successfulAttempt": 3,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C03-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M12-W02-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS543",
+    "attempt": 3,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS543",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "e1b0c705c3cf5584f8a7d9121661edd6970535a4",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "4a4a22c6669e550c7b008445bed9e50fa5852a83e15e589a73f8dd776afe683f"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: probe guarded source-generated canonical IR JSON envelope",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

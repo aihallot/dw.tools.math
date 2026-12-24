@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS523",
+  "title": "Independently verify retained elementwise SIMD experiment and ineligibility",
+  "state": "prepared",
+  "commitMessage": "test: verify retained elementwise SIMD candidate ineligibility",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS522 and independently verify retained SIMD candidate ineligibility.",
+    "value": "Verify 44 reconciled graph inputs, one exact source patch, ten variant assembly identities, three corpora, forced scalar parity and all 336 observations with six negative controls without replay.",
+    "debtChanges": [
+      "Retain the scalar production addition; SIMD candidate did not meet target materiality.",
+      "Reconcile the verified rejection before measured kernel GREEN closure."
+    ],
+    "nextAction": "Reconcile final measured kernel dispositions and assess GREEN closure against the accepted roadmap.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-elementwise-simd-evidence-rs522.json",
+    "docs/planning/decisions/m12-elementwise-simd-experiment-verification-rs523.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs523-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs523-retained-elementwise-simd",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-elementwise-simd-experiment"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

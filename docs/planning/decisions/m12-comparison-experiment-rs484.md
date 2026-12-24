@@ -1,0 +1,11 @@
+# M12 — Isolated exact comparison experiment (RS484)
+
+[RS483 result](https://github.com/aihallot/dw.tools.math/commit/2449fb4edda1fdb032ca99690c93700065160359) independently verified the span parsing rejection on its second allocated attempt. Neither rejected candidate has been integrated.
+
+Evaluate one isolated change to unbudgeted ExactRational.CompareTo: for two positive, at least 512-bit numerators whose respective denominators have equal bit lengths, compare (n1-d1)*d2 and (n2-d2)*d1, exactly equivalent to comparing the original cross products. All other inputs use the original arithmetic. The 512-bit threshold is an experimental choice, not a production policy. No change to budgeted operations, parsing, multiplication, public API or normalization.
+
+Reuse the 31 pinned RS478 inputs, locked audited Release builds, eight historical workloads, and three alternating process pairs. In both isolated benchmark copies add small same-sign ordinary comparison (2/5 vs 3/7, 2000 operations per batch) and large ordinary comparison (roughly 3/2 vs 5/4, 256 operations per batch); retain all 420 raw samples, the explicit workload roster, source and binary identities. Verify 1089 ordered comparison pairs per build against exact BigInteger cross products, including default, signed, zero, equal, near-unit and threshold-boundary cases, all four relational operators, equality and antisymmetry. The original benchmark and earlier experiment drivers remain immutable.
+
+## Predeclared decision rule
+
+The original long near-unit comparison target must improve pooled median allocation by at least 25% or paired median latency by at least 20%; it must not increase allocations or exceed latency ratio 1.15. Both added ordinary comparisons must have no increased allocation and latency ratio at most 1.15; small comparison must retain zero median allocation. The seven non-comparison workloads remain diagnostic. All medians follow the RS480 paired protocol. A correct but ineligible candidate is a successful rejected experiment; correctness, identity, roster or resource violations fail. Even an eligible result requires independent retained verification and separate qualified integration. No broad certification or publication.

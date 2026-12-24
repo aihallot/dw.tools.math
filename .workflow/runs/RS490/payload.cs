@@ -1,0 +1,11 @@
+using System.Text.Json.Nodes;
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS489",1,"perf: integrate qualified exact binary64 decoder","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12-W02-C01-T1-R","done");
+p.ProjectPlan.RequireNodeState("M12-W02-C01-T1-G","in-progress");
+p.Require.JsonValueEquals("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.252"));
+p.Require.JsonValueEquals("docs/workflow/manifest.json","/guidanceVersion",JsonValue.Create("0.32"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM12IntegratedBinary64Decoder.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m12-binary64-decode-verification-rs490.md"));
+return p.Complete();

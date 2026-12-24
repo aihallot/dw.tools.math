@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "RS636",
+  "title": "Compare retained quantity catalogue observations with bounded SI and UCUM references",
+  "state": "prepared",
+  "commitMessage": "docs: qualify bounded SI and UCUM reference comparison",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Compare the qualified 78-row Math catalogue receipt against finite SI and UCUM reference facts, selecting 22 exact Math-base tuples and seven literal symbol gaps.",
+    "value": "Separate quantity kind, unit identity, display, external exchange code and transform policy, preserving exact arithmetic and reference rights boundaries.",
+    "debtChanges": [
+      "Typed architecture experiment and exact provider assessment remain open; no external catalogue or code mapping admitted.",
+      "M13 remains blocked on MATH-XR-009; all final Discovery gates are retained."
+    ],
+    "nextAction": "Compare nominal and generic kind-tagged exact designs using a bounded compile experiment and a version-pinned provider assessment before the M15 C01 decision.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM15ReferenceComparison.cs",
+    "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs636-pinned-catalogue-observation",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "b8d0d03bfdb511d73daf723181fe56362a0816c1",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS635/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs636-si-ucum-reference-comparison",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM15ReferenceComparison.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

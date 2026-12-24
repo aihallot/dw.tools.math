@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "RS804",
+  "title": "Implement bounded exact half-open instant interval operations",
+  "state": "prepared",
+  "commitMessage": "feat: add bounded exact half-open instant interval operations",
+  "timeoutSeconds": 1500,
+  "projectNodes": [
+    "M14-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Introduce immutable half-open instant intervals with exact membership and canonical bounded intersection, union and difference results.",
+    "value": "Reuse admitted instant comparisons without conflating intervals with elapsed arithmetic or returning disjoint hulls.",
+    "debtChanges": [
+      "Explicit physical bridge and actual civil/calendar/interval compiled refusals remain open.",
+      "Provider, publication and other milestone gates unchanged."
+    ],
+    "nextAction": "After durable delivery, implement the explicit physical-duration bridge and qualify actual compiled temporal kinds.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "src/projects/dw.tools.math.temporal/InstantInterval.cs",
+    "tests/projects/dw.tools.math.temporal.tests/M14InstantIntervalTests.cs",
+    "docs/planning/decisions/m14-exact-instant-interval-green-rs804.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs804-pinned-retained-temporal-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "fb9b1a79be4633fc4039e8701894708ddcdf3d4f",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "dw.tools.math.slnx",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS803/attempt-002.json",
+        ".workflow/runs/RS803/preparation-proof.json",
+        ":(exclude)src/projects/dw.tools.math.temporal/InstantInterval.cs",
+        ":(exclude)tests/projects/dw.tools.math.temporal.tests/M14InstantIntervalTests.cs",
+        ":(exclude)docs/planning/decisions/m14-exact-instant-interval-green-rs804.md"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs804-instant-interval-and-retained-temporal-contracts",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.tests/dw.tools.math.temporal.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14InstantIntervalTests|FullyQualifiedName~M14GregorianCalendarTests|FullyQualifiedName~M14ExactCivilOffsetTests|FullyQualifiedName~M14ExactElapsedInstantTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary",
+        "exact"
+      ]
+    }
+  ]
+}

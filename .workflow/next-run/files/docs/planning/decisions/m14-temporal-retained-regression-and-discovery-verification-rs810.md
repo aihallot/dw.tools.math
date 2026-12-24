@@ -1,0 +1,7 @@
+# M14 C02 — Retained regressions and read-only Discovery verification (RS810)
+
+RS809 delivered at `2f387176c7b3c4234602197f23e9128662a4d236`, attempt 001, first-pass success, executor 0.1.82. The durable receipt establishes 14 public type rosters, three independent reflection tests and unchanged actual-binary compiler replay (12 positive, 37 refusals); no mutation-boundary violations.
+
+This run adds independent exact substrate reference checks B01–B06, including the distinction between B05 substrate admission at 2049 bits and temporal refusal. It reconciles the 61 runtime markers of RS808, four compiler-only rows I07/C05/C08/L07 of RS809 and six substrate identities without double counting. The new fixture verifies exact receipt lineage, source pins, immutable historical Discovery artifacts and current manifest/bundle/selected-binding parity. Four existing AgentCallable capabilities and zero BrokerReady entries are preserved; the fourteen temporal types stay Documented-only. Receipt checks are attestation, not a second execution of the recorded tests.
+
+Replay the unchanged retained physical/nominal and kinematics/dated-finance profiles defined by RS788, plus the retained substrate tests. All focused profiles use Release, locked restore and NuGet audit. No production source, registry, provider, package, publication or other milestone movement. Actual PASS evidence belongs to the durable run report. Independent VERIFY closure is a subsequent bounded run, not asserted here.

@@ -1,0 +1,13 @@
+using Dw.Tools.Workflow.Payloads;
+var p=PayloadContext.Create();
+p.Workflow.RequirePriorSuccess("RS635",1,"test: observe existing quantity catalogues and kind boundaries","0.1.82",0,0,0,true);
+p.ProjectPlan.RequireNodeState("M12","done");
+p.ProjectPlan.RequireNodeState("M13","blocked");
+p.ProjectPlan.RequireNodeState("M13-W01-C03-T1-V","blocked");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-A","done");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-B","in-progress");
+p.ProjectPlan.RequireNodeState("M15-W01-C01-T1-C","not-ready");
+p.ProjectPlan.RequireNodeState("M15-W01-C04","not-ready");
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/engineering/VerifyM15ReferenceComparison.cs"));
+p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md"));
+return p.Complete();

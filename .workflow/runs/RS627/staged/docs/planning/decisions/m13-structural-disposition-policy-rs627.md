@@ -1,0 +1,21 @@
+# M13 C03 — Bounded structural declaration disposition policy (RS627)
+
+RS626 was delivered at `5ff6c66956d4fe93b399a53329c4e860099fbc72`, attempt 001, first-pass success, executor 0.1.82. The existing registry accepted three effective Pending records and three isolated unresolved descriptor trials (21 known facts, three unresolved unit facts, three tokenless cancellation dispositions); eleven negative controls passed. These trials do not select or admit a capability.
+
+## Explicit policy
+
+Apply a narrow, versioned Math-owned documentation policy to the already qualified RS605 method declaration inventory and RS624 frontier. The policy records whether a declaration is treated as an independent mathematical capability, not whether its CLR API may exist or be called by ordinary application code. It does not interpret the scientific meaning of names.
+
+| Rule | Required evidence | Disposition in this snapshot |
+| --- | --- | --- |
+| Declared instance constructor | Actual MethodDef named .ctor, SpecialName and RTSpecialName flags, nonstatic, nonvirtual, nongeneric, no accessor relation, exact retained owner and declaration key | Documented-only as construction infrastructure, not an independently selected computation |
+| Qualified property accessor | Included MethodSemantics getter/setter relation, compatible declared signature status, unique method relation, exact included property and owner, matching selected accessor/token/key/flags and physical ledger provenance, nongeneric special-name declaration | Documented-only as access to a declared property, not an independently selected computation |
+| Everything else | No such positively qualified rule or conflicting/unsupported evidence | Preserve the previous explicit disposition, otherwise pending |
+
+Apply only to previously pending, unprotected declarations, and only when both available visibility observations agree. A public-and-protected-only declaration can be classified using its sole retained policy observation. Preserve the four historical IDs, ten source-curated declarations, all three deferred operation IDs and their exact six observations, and the two matrix-vector alternative observations. No constructor or accessor is selected as a capability by this rule. This is a conservative classification policy for the observed snapshot, not an assertion that common opt-in attributes are absent. An explicit attribute or other conflicting authority subsequently qualified through MATH-XR-009 requires a review, not automatic overriding of either fact. Schema reconstruction and actual invocation are C04 responsibilities; unsupported accessor compatibility is not inferred.
+
+## Observation and limits
+
+Consume exact digest-pinned retained artifacts, including the RS626 normalization trial and RS625 deferred identity witnesses. Reuse shared metadata facts and existing independent C02 qualification; no new CLR parser or inspected assembly execution. Check every included method against the previous frontier and the physical method ledger. Corroborate qualifying accessor relations against the shared property accessor and physical MethodSemantics ledger. Verify stable policy agreement, exact preservation of unrelated rows, total accounting and deterministic replay. Six local controls reject name-only constructor, static constructor, unqualified accessor, ambiguous relation, protected operation and existing disposition overrides. The counts of newly documented constructors/accessors are deliberately left to local measurement, not guessed.
+
+Produce one bounded classification overlay under ignored build artifacts, with per-assembly/policy observations and the complete digest-bearing roster. Preserve the RS624 artifact. The policy changes no public API, scientific result, historical manifest, canonical backlog acceptance, package, shared owner repository, or host permission. C03 VERIFY remains in progress; C04 remains not-ready. MATH-XR-009 remains outstanding; no full semantic registry or inventory completeness is claimed. After durable delivery, review remaining pending declaration families, refine the policy using explicit source-backed decisions and re-evaluate attribute conflicts when a qualified shared route is delivered.

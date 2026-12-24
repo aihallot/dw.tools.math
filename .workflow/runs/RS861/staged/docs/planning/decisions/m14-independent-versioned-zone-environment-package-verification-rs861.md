@@ -1,0 +1,9 @@
+# M14 C04 — Independent versioned zone environment and package verification (RS861)
+
+RS860 delivered at `e9719693a80e51499425fff14bf309d62bc0e1f9`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS860/attempt-001.json) records seven successful metadata/Discovery tests, twenty positive and thirty-four isolated negative actual compiler cases and no mutation-boundary violations. Eight public zone types remain Documented-only, with four retained AgentCallable capabilities and zero BrokerReady entries.
+
+Replay the unchanged RS854 environmental runner in fresh isolated Windows and WSL Linux workspaces. Require the four frozen E01–E04 semantic identities across the actual Windows en-US, Linux en-US/Etc/UTC and Linux tr-TR/Pacific/Auckland contexts, the actual compiler refusal, exact provider archive/DLL identity, locked audit and unchanged source. This is a bounded cross-context replay, not general platform support or an additional set of unique frozen references.
+
+Independently replay the unchanged RS856 retained package verification using the exact RS855 diagnostic archives, retained manifest and original consumer lock. Require four archive/DLL readbacks, four retained project and lock identities, two package-only binary replays with the four semantic markers, missing-provider and changed-content-hash refusals, fresh caches and exact recovery. Preserve originals and shared-feed snapshot; do not rebuild or publish the diagnostic packages. A missing retained archive is a real failure, not grounds to substitute a newly built package.
+
+The two runners are existing qualified implementation, not newly authored duplicates. Their fresh execution remains required locally. Retained core/quantity regression and final bounded VERIFY evidence reconciliation follow durable delivery. No product, provider, registry, release reservation, or publication change. Roadmap 0.1.528.

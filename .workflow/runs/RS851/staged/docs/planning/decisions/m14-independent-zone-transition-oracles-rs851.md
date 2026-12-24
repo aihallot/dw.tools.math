@@ -1,0 +1,7 @@
+# M14 C04 — Independent real zone transition references (RS851)
+
+RS850 delivered at `d2ecbb1279299d9608fa7fad1953198787fb4760`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS850/attempt-001.json) records twenty positive and thirty-four isolated compiler-negative controls against the three rebuilt Math assemblies and the pinned provider binary. No boundary violations or source/lock changes. GREEN remains in progress.
+
+Execute thirty-three individually named data-driven references from the immutable [RS836 corpus](../evidence/m14-versioned-zone-oracles.json): B01–B14, D01–D04, H01–H08 and P01–P07. Literal UTC coordinates are transcribed to uniform epoch seconds before execution, never derived from provider output. Check exact ordered local candidates, both interval transition endpoints, historical second offsets, explicit policy refusals and resolved civil-day endpoints/durations; D04 is a retained fixed-offset core contrast, not named-zone execution. No new product API, provider dependency or lock mutation. Retain all sixteen existing zone tests in the same audited locked profile.
+
+The synthetic S/V references, authority/mapping and precision dispositions, partial-fold refusal, package consumer, environment and Discovery still require their own bounded evidence. Do not equate this slice or earlier compiler checks with full 89-row product qualification. No provider registry or publication admission. Roadmap 0.1.518.

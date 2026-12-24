@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS600",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-04T09:59:06.7626378+00:00",
+  "completedAtUtc": "2026-12-04T09:59:13.0353634+00:00",
+  "durationMilliseconds": 6272,
+  "projectNodes": [
+    "M13-W01-C02-T1-G"
+  ],
+  "mutationPaths": [
+    "README.md",
+    "docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs",
+    "docs/engineering/ValidateM9AssessaPublishedHandoff.cs",
+    "docs/engineering/ValidateM9RequestDeliveryReconciliation.cs",
+    "docs/planning/ValidateAssessaM9Admission.cs",
+    "docs/planning/ValidateM10MigrationAdmission.cs",
+    "docs/planning/ValidateM11NumericSubsidiarityAdmission.cs",
+    "docs/coordination/requests/README.md",
+    "docs/engineering/m13-metadata-green-frontier-rs600.json",
+    "docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md",
+    "docs/planning/ValidateMath20Admission.cs",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "README.md",
+    "docs/coordination/requests/README.md",
+    "docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs",
+    "docs/engineering/ValidateM9AssessaPublishedHandoff.cs",
+    "docs/engineering/ValidateM9RequestDeliveryReconciliation.cs",
+    "docs/planning/README.md",
+    "docs/planning/ValidateAssessaM9Admission.cs",
+    "docs/planning/ValidateM10MigrationAdmission.cs",
+    "docs/planning/ValidateM11NumericSubsidiarityAdmission.cs",
+    "docs/planning/ValidateMath20Admission.cs",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/engineering/m13-metadata-green-frontier-rs600.json",
+    "docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS600/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 3600,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-0c11152d19c9479d8066b026ee8db83c\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 3600000,
+      "DurationMilliseconds": 6025,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS599/attempt-001.json run=RS599 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C02 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C02-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C02-T1-R state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C02-T1-V state=not-ready\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=README.md bytes=16211\r\n[files.replace-from-staged] CHANGED path=docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs bytes=67823\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ValidateM9AssessaPublishedHandoff.cs bytes=5241\r\n[files.replace-from-staged] CHANGED path=docs/engineering/ValidateM9RequestDeliveryReconciliation.cs bytes=3343\r\n[files.replace-from-staged] CHANGED path=docs/planning/ValidateAssessaM9Admission.cs bytes=43404\r\n[files.replace-from-staged] CHANGED path=docs/planning/ValidateM10MigrationAdmission.cs bytes=97584\r\n[files.replace-from-staged] CHANGED path=docs/planning/ValidateM11NumericSubsidiarityAdmission.cs bytes=61444\r\n[files.replace-from-staged] CHANGED path=docs/coordination/requests/README.md bytes=2149\r\n[files.replace-from-staged] CHANGED path=docs/engineering/m13-metadata-green-frontier-rs600.json bytes=18806\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md bytes=3457\r\n[files.replace-from-staged] CHANGED path=docs/planning/ValidateMath20Admission.cs bytes=620875\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\nplanning valid: 0.1.303 | 129 chunks | 6db318c41b25a94e3d3122d82a50fb9fa1172139b2b949090f8065f1a1f05ef9 | mode --write\r\n\n\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M13-W01-C02-T1-G not-ready-\u003Eready\r\n[payload] OK operations=21 changed=13 no-change=0 verified=8 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS600/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS599/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS599 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "20f9213eb5b85018866e990c5c4d07e55a2861a7cd5f78c96cf10c364cfd019c",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C02 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C02-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C02-T1-R state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C02-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "README.md",
+        "Status": 1,
+        "Summary": "bytes=16211",
+        "Details": null,
+        "BeforeSha256": "dd44aab22af5c65c82d1538d65f58520823ab3fd33a89170146d13cbfa6f9375",
+        "AfterSha256": "6c0f07cc7abbce080a23173ca665afbb817fc2ebb85e41de1d469a9a12dcd292",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs",
+        "Status": 1,
+        "Summary": "bytes=67823",
+        "Details": null,
+        "BeforeSha256": "51a9f66acd7120eefc494df3a130d75c157bd47c3e91883fa647e9cfcff48a3c",
+        "AfterSha256": "224e80becb60b80f9c0b6b5e4dafa8cf79b8f92ae1cdaf90e84c5ddf608845ef",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ValidateM9AssessaPublishedHandoff.cs",
+        "Status": 1,
+        "Summary": "bytes=5241",
+        "Details": null,
+        "BeforeSha256": "80eff87f17137efe8d0aa830955d93992147d53105dee5144f8dfe0ce063d69f",
+        "AfterSha256": "f20998dad9426c24745f0af46b82517990faa714b7733b91698726dd28d1f8a4",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/ValidateM9RequestDeliveryReconciliation.cs",
+        "Status": 1,
+        "Summary": "bytes=3343",
+        "Details": null,
+        "BeforeSha256": "2bb5f01b10645ed9859d6112e867e33fd9406e08bde6275dca50d2c99ac29145",
+        "AfterSha256": "8c7576dd8987e4f623e4cea44eea136dfdf01e905a3644b9e623f213a162e7ff",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/ValidateAssessaM9Admission.cs",
+        "Status": 1,
+        "Summary": "bytes=43404",
+        "Details": null,
+        "BeforeSha256": "a530d2418ce4d81ce37f9b24e02314f873f7a9f7fcc23f0f81d2202833860d96",
+        "AfterSha256": "945ea8b95abe75c310ad81cc8a7047d2adc6898ae78b7db5124e2258049f340b",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/ValidateM10MigrationAdmission.cs",
+        "Status": 1,
+        "Summary": "bytes=97584",
+        "Details": null,
+        "BeforeSha256": "9f05362f1a2ec983dce631f7c185a601afe95fe9b98be9add073738fc4f3a237",
+        "AfterSha256": "92f3a28b71d5b83527a2224b0be87574ff3d5b4d47d8d57986979619a1b4c09e",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/ValidateM11NumericSubsidiarityAdmission.cs",
+        "Status": 1,
+        "Summary": "bytes=61444",
+        "Details": null,
+        "BeforeSha256": "e769707c77508f1b632cf01262041b7077ed011b19c44b53a0e35fdc26cdda39",
+        "AfterSha256": "7211b5e800c59c105ae60e1faf7996b62475e97628879caddba22001e144039b",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/coordination/requests/README.md",
+        "Status": 1,
+        "Summary": "bytes=2149",
+        "Details": null,
+        "BeforeSha256": "3aee602935811bc10292614f417d3d689751cafe553e74a6fe8645936b610f98",
+        "AfterSha256": "c2487b9170370f36f292355b4b04f14a1eb8abf40e16db6212b6ad3f77ce2291",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/m13-metadata-green-frontier-rs600.json",
+        "Status": 1,
+        "Summary": "bytes=18806",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "1908025306f59c0e13923bca9c15371dace4a96b544a7893cc5e0965ca77063c",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md",
+        "Status": 1,
+        "Summary": "bytes=3457",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "2250afbbc93a87ae991b835d64838392d0537df80b10473480442ed9b8666501",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/ValidateMath20Admission.cs",
+        "Status": 1,
+        "Summary": "bytes=620875",
+        "Details": null,
+        "BeforeSha256": "87b67f77a3ce49483df1d5a3d25dd9151612f133654485e38068825676e29645",
+        "AfterSha256": "500a6c8fd85d3d99aec845ff7d6467506ac70510a73ebb911107157b9e1ebfc5",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "ddb30b1174377867dc91ee6d8e9857ca46f15aaad1c0f5adb7e13b89ffb79057",
+        "AfterSha256": "6db318c41b25a94e3d3122d82a50fb9fa1172139b2b949090f8065f1a1f05ef9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M13-W01-C02-T1-G not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "b07849c18dce5ce313f8f951994c300b04a2755f0c2b66ce15d42b9753ad2f89",
+        "AfterSha256": "375173943a972abf5dbcfaa9db574e84ee79b0c4e9d32ef4b150e0e065cbe9f8",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs600-m13-api-introspection-green-readiness",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-m10-historical-reconciliation",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-m11-historical-reconciliation",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-m9-historical-admission",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-published-handoff",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-request-reconciliation",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-m8-historical-evidence-frontier",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs600-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 11,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": null
+  },
+  "validations": [],
+  "invocationId": "run-next-20261204T095608Z-2a3364d23da7c780",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "aac6d699988d9a3faae29c042accddc8ecd3b979",
+  "invocationStartedAtUtc": "2026-12-04T09:56:08.7326008+00:00",
+  "invocationDurationMilliseconds": 184302,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS600",
+      "title": "Consolidate exact bounded shared provider evidence and ready API introspection GREEN",
+      "projectNodes": [
+        "M13-W01-C02-T1-G"
+      ]
+    },
+    "declared": {
+      "summary": "Consolidate delivered fixture, actual Math roster, row accounting, gap classification and selected direct binding receipts; ready bounded GREEN integration.",
+      "value": "Remove the resolved shared-provider prerequisite without equating bounded declaration accounting with full semantic completeness or automatic exposure.",
+      "debtChanges": [
+        "Canonical GREEN activation follows delivered native readiness.",
+        "Unsupported setter and nullable/attribute semantics remain explicit; full C02 verification and DTO/schema/runtime admission remain pending."
+      ],
+      "nextAction": "Reconcile delivered GREEN readiness and implement the reusable conservative Math build-time inventory projection; preserve IsComplete=false and fail-closed semantics.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "README.md",
+        "docs/coordination/requests/README.md",
+        "docs/discovery/qualification/ValidateM8W01EvidenceFrontier.cs",
+        "docs/engineering/ValidateM9AssessaPublishedHandoff.cs",
+        "docs/engineering/ValidateM9RequestDeliveryReconciliation.cs",
+        "docs/engineering/m13-metadata-green-frontier-rs600.json",
+        "docs/planning/README.md",
+        "docs/planning/ValidateAssessaM9Admission.cs",
+        "docs/planning/ValidateM10MigrationAdmission.cs",
+        "docs/planning/ValidateM11NumericSubsidiarityAdmission.cs",
+        "docs/planning/ValidateMath20Admission.cs",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m13-api-introspection-green-readiness-rs600.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json"
+      ],
+      "validations": [
+        {
+          "id": "math-rs600-m13-api-introspection-green-readiness",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-m10-historical-reconciliation",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-m11-historical-reconciliation",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-m9-historical-admission",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-published-handoff",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-request-reconciliation",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-m8-historical-evidence-frontier",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs600-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M13-W01-C02-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M13-W01-C02-T1",
+        "state": "ready",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M13-W01-C02-T1-G",
+        "objective": "GREEN",
+        "kind": "subtask",
+        "parentId": "M13-W01-C02-T1",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS600",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS600",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "aac6d699988d9a3faae29c042accddc8ecd3b979",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "bd6787a3a2668177c9bd9458eb1dd13144052fc78e226318c628085b9ad68c47"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "docs: consolidate metadata qualification and ready GREEN",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

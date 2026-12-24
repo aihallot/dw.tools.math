@@ -1,0 +1,7 @@
+# M12 — Retained display and interoperability codecs RED verification (RS533)
+
+[RS532](https://github.com/aihallot/dw.tools.math/commit/1f7b743ea477a05395ec7c67d783fac74ee3c2c7) succeeded first-pass: 350 existing M5 tests across 16 classes, eight independent literal representation cases, five typed refusals and three corruption controls.
+
+Authenticate the exact durable receipt, protocol, and retained report. Reconcile 23 verified current IR/Quantities/build inputs with 11 historical codec source/build inputs and 18 historical codec test inputs (52 total). Check current and isolated copies, all four producer identities and required consumer copies. Verify the exact passing TRX roster from the pinned test declarations. Compare text representations exactly, compare bounded XML trees to independent literals, and recompute all eight SHA-256 digests of the raw observed serializations against the delivered markers. Raw XML serialization is pinned by the retained digest; tree comparison does not imply a general lexical or typography inverse. Authenticate recorded refusal statuses and prior corruption controls without executing product methods.
+
+Seven negative controls reject substituted source, binary, test roster, text representation, XML tree, refusal status and report digest. No rebuild, test replay, product invocation, measurement, production edit or publication. SplitMix64 and stable SDK feature probes remain separate.

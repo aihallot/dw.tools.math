@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-finite-ph-numerical-contract",
+  "status": "expected-only",
+  "sourceResultCommit": "c552c071cfe54d7ada125e24b230d7c8aad615f7",
+  "referenceMethod": "Independent Decimal log10 with 80 significant digits on exact rational inputs, rounded to binary64 literals. No universal error bound.",
+  "policy": {
+    "exactBits": 4096,
+    "conversionBits": 53,
+    "minimumActivity": "1/100000000000000",
+    "maximumActivity": "10",
+    "minimumIdealRatio": "1/100000000000000",
+    "maximumIdealRatio": "1/100",
+    "referenceConcentration": "1000",
+    "absoluteTolerancePh": 1e-12,
+    "providerId": "dw-math-managed-bcl-special-1",
+    "providerRuleId": "dw-math-bounded-special-functions-real-complex-1",
+    "errorBoundGuaranteed": false
+  },
+  "activityRows": [
+    {
+      "id": "activity-min",
+      "activity": "1/100000000000000",
+      "ph": 14
+    },
+    {
+      "id": "activity-min-inside",
+      "activity": "1/99999999999999",
+      "ph": 13.999999999999996
+    },
+    {
+      "id": "activity-max",
+      "activity": "10",
+      "ph": -1
+    },
+    {
+      "id": "activity-max-inside",
+      "activity": "9999999/1000000",
+      "ph": -0.9999999565705496
+    },
+    {
+      "id": "activity-unity-below",
+      "activity": "999999999999999/1000000000000000",
+      "ph": 4.3429448190325205e-16
+    },
+    {
+      "id": "activity-unity-above",
+      "activity": "1000000000000001/1000000000000000",
+      "ph": -4.342944819032516e-16
+    },
+    {
+      "id": "activity-nondecimal",
+      "activity": "7/13",
+      "ph": 0.26884531229257996
+    }
+  ],
+  "idealRows": [
+    {
+      "id": "proxy-min",
+      "concentration": "1/100000000000",
+      "reference": "1000",
+      "ratio": "1/100000000000000",
+      "ph": 14
+    },
+    {
+      "id": "proxy-min-inside",
+      "concentration": "1/99999999999",
+      "reference": "1000",
+      "ratio": "1/99999999999000",
+      "ph": 13.999999999995657
+    },
+    {
+      "id": "proxy-max",
+      "concentration": "10",
+      "reference": "1000",
+      "ratio": "1/100",
+      "ph": 2
+    },
+    {
+      "id": "proxy-max-inside",
+      "concentration": "9999999/1000000",
+      "reference": "1000",
+      "ratio": "9999999/1000000000",
+      "ph": 2.0000000434294503
+    },
+    {
+      "id": "proxy-nondecimal",
+      "concentration": "7/13",
+      "reference": "1000",
+      "ratio": "7/13000",
+      "ph": 3.26884531229258
+    }
+  ],
+  "rangeRefusals": [
+    {
+      "id": "activity-just-below",
+      "model": "activity",
+      "input": "1/100000000000001",
+      "side": "below"
+    },
+    {
+      "id": "activity-just-above",
+      "model": "activity",
+      "input": "10000001/1000000",
+      "side": "above"
+    },
+    {
+      "id": "proxy-just-below",
+      "model": "ideal",
+      "input": "1/100000000001",
+      "side": "below"
+    },
+    {
+      "id": "proxy-just-above",
+      "model": "ideal",
+      "input": "10000001/1000000",
+      "side": "above"
+    }
+  ],
+  "conversionWitnesses": {
+    "primitiveAt53": "9007199254740991/9007199254740990",
+    "primitiveAbove53": "9007199254740992/9007199254740991",
+    "idealConcentration": "100003/9007199254740991",
+    "derivedRatio": "100003/9007199254740991000",
+    "derivedDenominatorBits": 63
+  },
+  "sourcePins": [
+    {
+      "path": "docs/planning/evidence/m16-chemical-quantities-reference-oracles-rs742.json",
+      "blobSha": "a2e2f12e85395dda5dafb9e603471ed364226a4a"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ManagedSpecialFunctions64.cs",
+      "blobSha": "639bac31ec338b210f612acf9ec9931b4a8c1e90"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/SpecialFunctionContracts64.cs",
+      "blobSha": "d6abbdb8bcb8f6f0feb27bd0bc8befbf21ffdea7"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/ExactPhysicalLawArithmetic.cs",
+      "blobSha": "dbb2f3edab2e6763eeddc13424b72c76fb17a999"
+    },
+    {
+      "path": "src/projects/dw.quantities/ExactRationalBudget.cs",
+      "blobSha": "85511c239d0b42f3071b91810bb7a68033598e59"
+    },
+    {
+      "path": "src/projects/dw.tools.math.scientific/FiniteSoundIntensityLevel64.cs",
+      "blobSha": "bcf4e33c33bc91066390887676225a24e97f1048"
+    },
+    {
+      "path": "tests/projects/dw.tools.math.scientific.tests/M16ChemicalPhSubstrateRedTests.cs",
+      "blobSha": "134cc07dc4ab05e3b1d105d6974b3aa109ee16ad"
+    }
+  ],
+  "limits": [
+    "No production pH facade, hydrogen-ion activity nominal kind or actual pH-model refusal is measured by this fixture.",
+    "Source pins describe the exact prior result tree; later production qualification must separately prove actual model and API behavior."
+  ]
+}

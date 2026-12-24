@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "RS656",
+  "title": "Observe existing catalogue conversion policies and legacy gaps",
+  "state": "prepared",
+  "commitMessage": "test: observe bounded catalogue conversion policy gaps",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C02",
+    "M15-W01-C02-T1",
+    "M15-W01-C02-T1-R"
+  ],
+  "contribution": {
+    "summary": "Activate C02 RED and measure six finite exact linear, tagged affine, refusal and legacy definition policy observations alongside the retained five catalogue tests.",
+    "value": "Establish a measured boundary for versioned catalogue extension without changing historical identities, wire selectors or the legacy arithmetic contract.",
+    "debtChanges": [
+      "C02 GREEN and VERIFY remain planned pending the actual RED observations; no new policy or catalogue extension admitted.",
+      "C05 exact wire publication and M13 remain blocked; preserve the immutable candidates and final Discovery/M20 gates."
+    ],
+    "nextAction": "After durable RED evidence, reconcile observations and refine the smallest admitted versioned catalogue and conversion policy slice.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json",
+    "docs/planning/decisions/m15-catalog-policy-red-observation-rs656.md",
+    "tests/projects/dw.quantities.tests/M15CatalogPolicyRedTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs656-pinned-catalog-and-promotion-authority",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "24a492c4b20ee45d29dc34df5fb0b97b46a475de",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS655/attempt-001.json",
+        ".workflow/runs/RS655/preparation-proof.json",
+        "docs/planning/decisions/m15-wire-promotion-disposition-and-catalog-red-readiness-rs655.md",
+        "docs/distribution/m15-wire-exact-promotion-candidate-rs654.json",
+        "docs/coordination/requests/MATH-XR-007-m15-g1-cohort-addendum-rs655.md",
+        "docs/planning/decisions/m15-quantity-architecture-adr-rs640.md",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md",
+        ".aura/workflow/reports/RS635/attempt-001.json",
+        ".aura/workflow/reports/RS636/attempt-001.json",
+        ":(exclude)tests/projects/dw.quantities.tests/M15CatalogPolicyRedTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs656-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs656-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs656-catalog-policy-red-observations",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M15CatalogPolicyRedTests|FullyQualifiedName~M15CatalogObservationTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

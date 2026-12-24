@@ -1,0 +1,3 @@
+# M12 — Independent direct JSON boundary verification (RS550)
+
+Authenticate RS549 first-pass receipt, retained report, qualified producer/consumer identities, corpus and exact measured candidate source. Recompute the historical 30 domain hashes and reconcile all 14 decoder refusal observations. Independently validate the 15 retained boundary observations, including paired digest and length equality, exact character-limit acceptance, typed refusal parity, and explicit aggregate equivalence. Eleven corruption controls. Boundary digests are authenticated and compared, not regenerated from full boundary strings which were not retained. No rebuild or replay, production mutation or publication. Next decide bounded production admission and reconcile GREEN planning.

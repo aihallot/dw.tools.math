@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "RS788",
+  "title": "Replay retained physical duration, kinematics and dated financial contracts",
+  "state": "prepared",
+  "commitMessage": "test: preserve physical duration and dated financial temporal boundaries",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M14-W01-C01-T1-B"
+  ],
+  "contribution": {
+    "summary": "Replay existing physical Duration, kinematics and dated financial regression contracts and exercise the exact T09 literals.",
+    "value": "Protect nonnegative exact physical seconds and explicit civil-date financial conventions from accidental temporal-provider conflation.",
+    "debtChanges": [
+      "Exact candidate custody, candidate runtime comparison and named-zone evidence remain open; no provider admission.",
+      "M13/M15/M16 gates unchanged."
+    ],
+    "nextAction": "After durable delivery, establish isolated exact NodaTime 3.3.7 archive custody and metadata before candidate runtime observation.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+    "tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs"
+  ],
+  "validations": [
+    {
+      "id": "math-rs788-pinned-temporal-regression-surface",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "5e8d7bcf03b7dbe9dd3f37d6b74ca220db2f6ac7",
+        "--",
+        "src",
+        "tests",
+        "tools",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        "docs/discovery",
+        "docs/engineering",
+        "docs/planning",
+        "docs/distribution",
+        "README.md",
+        ".aura/workflow/plan/project.json",
+        ".aura/workflow/reports/RS787/attempt-001.json",
+        ".workflow/runs/RS787/preparation-proof.json",
+        ":(exclude)docs/planning/decisions/m14-temporal-retained-regressions-rs788.md",
+        ":(exclude)tests/projects/dw.quantities.tests/M14TemporalPhysicalDurationTests.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs788-physical-duration-and-nominal",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.quantities.tests/dw.quantities.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14TemporalPhysicalDurationTests|FullyQualifiedName~M16KinematicsNominalGreenTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    },
+    {
+      "id": "math-rs788-retained-kinematics-and-dated-finance",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M16KinematicsGreenTests|FullyQualifiedName~BoundedFinancialMath64AliasTests|FullyQualifiedName~M6W02C04T2Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-finite-numerical-kernels-red-baseline",
+  "sourceCommit": "f75812220598c9ec98377414c0e6926ef59bcc44",
+  "sdk": "11.0.100",
+  "targetFramework": "net11.0",
+  "configuration": "Release",
+  "workloads": [
+    {
+      "id": "numerical-dot-small",
+      "operationsPerBatch": 256,
+      "dataset": "8 signed integer pairs"
+    },
+    {
+      "id": "numerical-dot-long",
+      "operationsPerBatch": 32,
+      "dataset": "4096 signed integer pairs"
+    },
+    {
+      "id": "numerical-matrix-add",
+      "operationsPerBatch": 16,
+      "dataset": "64x64 elementwise addition"
+    },
+    {
+      "id": "numerical-matrix-vector",
+      "operationsPerBatch": 16,
+      "dataset": "64x64 matrix by length 64 vector"
+    },
+    {
+      "id": "numerical-matrix-product-small",
+      "operationsPerBatch": 32,
+      "dataset": "8x8 by 8x8"
+    },
+    {
+      "id": "numerical-matrix-product-budget",
+      "operationsPerBatch": 2,
+      "dataset": "32x64 by 64x32, exactly 65536 scalar products"
+    }
+  ],
+  "measurement": {
+    "warmupBatches": 3,
+    "measuredBatches": 7,
+    "processLaunches": 3,
+    "maxMeasurementSeconds": 180,
+    "maxSingleProcessSeconds": 90,
+    "maxReportBytes": 1048576
+  },
+  "oracle": "Integer dot and matrix products within exact binary64 range; bit-identical signed zero and fixed scalar-order cancellation fixtures, exact typed intermediate overflow, dimension, shape and work-budget refusals. No tolerance widening.",
+  "nonClaims": [
+    "No SIMD or storage candidate admitted",
+    "No new cancellation-token API",
+    "No global performance or publication claim"
+  ]
+}

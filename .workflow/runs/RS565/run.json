@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "RS565",
+  "title": "Independently verify retained Native AOT and trimming codecs random observation",
+  "state": "prepared",
+  "commitMessage": "test: verify retained Native AOT and trimming codecs random evidence",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M12-W02-C04-T1-R"
+  ],
+  "contribution": {
+    "summary": "Authenticate RS564 and reconstruct the three deployment dispositions from retained evidence.",
+    "value": "Verify report and command-log identities, complete source roster, typed fixture and published output hashes, per-mode lockfile identities, and seven negative controls.",
+    "debtChanges": [
+      "Retained evidence review, not independent compiler provenance or fresh execution. RS562 final lock hashes remain unrecorded.",
+      "Bounded host and consumer scope only; no blanket AOT support claim."
+    ],
+    "nextAction": "Classify all verified deployment observations and consolidate C04 RED scope.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-aot-codecs-random-evidence-rs564.json",
+    "docs/planning/decisions/m12-aot-codecs-random-retained-verification-rs565.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs565-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs565-retained-aot-codecs-random",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-aot-codecs-random-observation"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

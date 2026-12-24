@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "RS606",
+  "title": "Independently verify current Math projection and conservative semantic restrictions",
+  "state": "prepared",
+  "commitMessage": "test: verify current Math inventory and semantic restrictions",
+  "timeoutSeconds": 3600,
+  "projectNodes": [
+    "M13-W01-C02-T1-G"
+  ],
+  "contribution": {
+    "summary": "Bind exact current RS604 and RS605 artifacts to the retained independent verifier and reconcile the five semantic restrictions with current physical/declaration accounting.",
+    "value": "Verify the new aggregate and cross-build bounded parity independently without allowing missing semantic facts to authorize schema or runtime use.",
+    "debtChanges": [
+      "Bounded GREEN closure and separate C02 verification remain pending; IsComplete=false and downstream admission remain false."
+    ],
+    "nextAction": "Review the durable independent verification and consolidate bounded GREEN closure with VERIFY readiness, retaining explicit semantic restrictions.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
+    "docs/planning/decisions/m13-api-inventory-current-verification-rs606.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs606-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs606-frozen-discovery-authority",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13DiscoveryAuthority.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "math-rs606-independent-current-projection",
+      "classification": "focused",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedDeclarationEvidence.cs",
+        "--",
+        "--m13-current-projection-verification"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 600,
+      "packs": [
+        "contract",
+        "boundary"
+      ]
+    }
+  ]
+}

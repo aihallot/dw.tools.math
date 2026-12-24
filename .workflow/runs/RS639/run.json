@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "RS639",
+  "title": "Close bounded quantity design Observation and ready Decision",
+  "state": "prepared",
+  "commitMessage": "docs: close typed quantity observation and ready decision",
+  "timeoutSeconds": 1800,
+  "projectNodes": [
+    "M15-W01-C01-T1-B",
+    "M15-W01-C01-T1-C"
+  ],
+  "contribution": {
+    "summary": "Close the bounded M15 Observation from the delivered RS635-RS638 evidence and ready its Decision.",
+    "value": "Preserve the measured catalogue, reference, exact arithmetic and type-system boundaries, including seven positive runtime checks and five intended compiler refusals, before choosing architecture and refining independent wire work.",
+    "debtChanges": [
+      "C01 ADR and C05 source/package qualification remain open; no production typed contract, generator, external provider or wire admitted.",
+      "M13 remains blocked on MATH-XR-009; C05 depends only on C01."
+    ],
+    "nextAction": "Activate C01 Decision, record the bounded architecture ADR and exact C05 RED refinement, then close C01 and ready the independent minimal wire.",
+    "achievements": [
+      {
+        "projectNode": "M15-W01-C01-T1-B",
+        "achievement": "Retained the finite 78-ID/22-reference-tuple observations, explicit affine and kind boundaries, owner wire requirements and the delivered seven positive/five compile-negative architecture experiment; external provider observations remain source-only."
+      }
+    ]
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 420
+  },
+  "mutationPaths": [
+    "README.md",
+    "docs/planning/decisions/m15-quantity-observation-closure-rs639.md",
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/plan/project.json",
+    ".aura/workflow/state.json"
+  ],
+  "validations": [
+    {
+      "id": "math-rs639-pinned-observation-evidence",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "diff",
+        "--exit-code",
+        "4682fc33f3f6b4da7dea38c8d98023517fb54e6d",
+        "--",
+        "src",
+        "tests",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "NuGet.config",
+        ".aura/workflow/reports/RS635/attempt-001.json",
+        "docs/planning/decisions/m15-catalog-observation-rs635.md",
+        ".aura/workflow/reports/RS636/attempt-001.json",
+        "docs/planning/decisions/m15-si-ucum-reference-comparison-rs636.md",
+        ".aura/workflow/reports/RS637/attempt-001.json",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.md",
+        ".aura/workflow/reports/RS638/attempt-001.json",
+        "docs/planning/decisions/m15-typed-quantity-design-observation-rs638.md",
+        "docs/engineering/ProbeM15TypedQuantityDesign.cs",
+        "docs/coordination/handovers/dt-math-pkg-id-001-rs637.json"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "math-rs639-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs639-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}

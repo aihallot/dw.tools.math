@@ -1,0 +1,9 @@
+# M12 C04 VERIFY — retained modernized regression verification (RS578)
+
+Independently verify RS570 and RS571 durable markers and receipt lineage, their ordering, all 24 solution assembly hashes, 15 TRX identities and exact passing result counts. Reconstruct the 18 focused class roster and the 11 full-project roster, check historical per-project floors from RS419, and verify 140 focused and 2755 full passing outcomes without rebuilding, restoring or replaying tests. Five negative controls challenge assembly identity, missing project, TRX identity, altered outcome and missing test project.
+
+RS571 retained command logs but did not record individual log hashes or serialize its protected source hash roster. The log roster is checked, not independently authenticated; audited restore and build flags remain receipt observations. RS573/RS574 separately authenticated 123 source identities and the diagnostic package graph; do not infer identical package/solution binary bytes. No performance, AOT or package experiment is replayed. The remaining final acceptance synthesis must preserve bounded support and Discovery dispositions and all failure lineage. No production modification or publication.
+
+## Attempt 001 correction — historical executor identity
+
+[Durable failure evidence](https://github.com/aihallot/dw.tools.math/commit/e8c1fc0bd0d26015bb53f10dd6ead16aca45f018) records the historical regression receipt assertion after the modernized receipt and assembly checks. RS419 attempt 001 succeeded under executor 0.1.81, not 0.1.82. Pin that exact historical executor, run, attempt, result subject and successful validation identity. All 11 historical project floor markers match the existing 2722 total; no floor, retained hash, TRX check, negative control, mutation boundary or modernized executor requirement changes. No solution rebuild or test replay. The remaining retained artifact checks are operator-local.

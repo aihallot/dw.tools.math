@@ -1,0 +1,967 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS1047",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-24T12:32:01.0157435+00:00",
+  "completedAtUtc": "2026-12-24T12:34:18.4140665+00:00",
+  "durationMilliseconds": 137398,
+  "projectNodes": [
+    "M17-W02"
+  ],
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/state.json",
+    ".aura/workflow/plan/project.json",
+    "docs/planning/decisions/m18-independent-hierarchy-rs1047.md"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/decisions/m18-independent-hierarchy-rs1047.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.83",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "adbb94c5dcc7a560d46d685dd9bca96e325f6a6173f9a204f976504401d60cff"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 1,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": true,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261224T111307Z-fc7b6d6c70cf341b"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261224T111307Z-fc7b6d6c70cf341b",
+        "runId": "RS1047",
+        "scope": "preselection-rs1047",
+        "outcome": "failed",
+        "publicationOutcome": "preparation-failed",
+        "failureStage": "pre-attempt",
+        "failureClassification": "workflow-refusal",
+        "attemptAllocated": false,
+        "attempt": null,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/preselection-rs1047/run-next-20261224T111307Z-fc7b6d6c70cf341b"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS1047/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 3600,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-e6fc6e424cc04d68ba077891cda78c72\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 3600000,
+      "DurationMilliseconds": 1914,
+      "StandardOutput": "[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS1046/attempt-001.json pointer=/outcome\r\n[require.json-value-equals] VERIFIED path=.aura/workflow/reports/RS1046/attempt-001.json pointer=/priorInvocationFailures/preparationFailureCount\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS1046/preparation-proof.json pointer=/payloadCompiled\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS1046/preparation-proof.json pointer=/rehearsedValidationCount\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m18-independent-hierarchy-rs1047.md bytes=500\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W01 state=done\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M17-W02 in-progress-\u003Eblocked\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M17 in-progress-\u003Eblocked\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C01 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C01-T1 not-ready-\u003Eready\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C01-T1-A not-ready-\u003Eready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C02-T1 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C02-T1-V state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C03 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W01-C03 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\nplanning valid: 0.1.714 | 130 chunks | c1ce97625e599365120104020709e969f584aec40af560af445255cebfcc808b | mode --write\r\n\n\r\n[payload] OK operations=29 changed=9 no-change=0 verified=20 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS1047/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS1046/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/outcome",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".aura/workflow/reports/RS1046/attempt-001.json",
+        "Status": 0,
+        "Summary": "pointer=/priorInvocationFailures/preparationFailureCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS1046/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/payloadCompiled",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS1046/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m18-independent-hierarchy-rs1047.md",
+        "Status": 1,
+        "Summary": "bytes=500",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "db8ab2e43179744f7bc9e67b0fca7f93d18ac009e99554f2ee11c4a341da70ec",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "45d064670b314ac0f9025ec4cd56e35124651adc8662ccb062ccc1e7d79f92a9",
+        "AfterSha256": "c1ce97625e599365120104020709e969f584aec40af560af445255cebfcc808b",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "497b22e4e5b76c41871f0bd340a2dc61e8e77d36c08f8acbd6b2a815e4eb28fd",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M17-W02 in-progress-\u003Eblocked",
+        "Details": null,
+        "BeforeSha256": "497b22e4e5b76c41871f0bd340a2dc61e8e77d36c08f8acbd6b2a815e4eb28fd",
+        "AfterSha256": "f61ffda1b1028200dd9ea40b38d8d6b312886cb132ea3175a5918124885fc932",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M17 in-progress-\u003Eblocked",
+        "Details": null,
+        "BeforeSha256": "f61ffda1b1028200dd9ea40b38d8d6b312886cb132ea3175a5918124885fc932",
+        "AfterSha256": "74e668ef1d38b615cc516407e1dbe578d1ea6e90a6a18ce30e23976904ca40a0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "74e668ef1d38b615cc516407e1dbe578d1ea6e90a6a18ce30e23976904ca40a0",
+        "AfterSha256": "1d19c6bba64fdedfd1cb28d8bd17ec1bb8aa11027171234f30d3fe922ea44e56",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "1d19c6bba64fdedfd1cb28d8bd17ec1bb8aa11027171234f30d3fe922ea44e56",
+        "AfterSha256": "cf6ad5bbff10e6f2c20c02c44caf3567da1d8eae1bcca1c7206884f706a47fdf",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C01 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "cf6ad5bbff10e6f2c20c02c44caf3567da1d8eae1bcca1c7206884f706a47fdf",
+        "AfterSha256": "a93b17dd836b8a2dfed42783554d3f72f4b19dffd9ca014eab665ec0cf582aea",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C01-T1 not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "a93b17dd836b8a2dfed42783554d3f72f4b19dffd9ca014eab665ec0cf582aea",
+        "AfterSha256": "0d5b905004457bd46c495e093395531d03ef5bdde8eb538f1eabcc065d4a5234",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C01-T1-A not-ready-\u003Eready",
+        "Details": null,
+        "BeforeSha256": "0d5b905004457bd46c495e093395531d03ef5bdde8eb538f1eabcc065d4a5234",
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C02-T1 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C02-T1-V state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C03 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W01-C03 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "c67e604e2360877fb95aff2aaa9fa5c03e07071d48763dbe51963faccc7d60e9",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs1047-pinned-temporal-statistics-authority",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1047-tracked-source-graph",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1047-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1047-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 6,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 8,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs1047-semantic-reference",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/ProbeM13Xr009RetainedCandidate.cs",
+        "--",
+        "--semantic"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 2700000,
+      "DurationMilliseconds": 51458,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=2700000 durationMilliseconds=51458\r\n11.0.101\r\n11.0.101\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs620-discovery-ae25e709d18a4966b09ae267f44d41bc\\consumer\\consumer.csproj (in 838 ms).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs620-discovery-ae25e709d18a4966b09ae267f44d41bc\\consumer\\consumer.csproj (in 110 ms).\r\n  consumer -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs620-discovery-ae25e709d18a4966b09ae267f44d41bc\\out\\bin\\consumer\\Release\\net11.0\\consumer.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.79\r\nMATH-RS620-CASE|id=exact-loaded-binary|PASS\r\nMATH-RS620-CASE|id=annotation-selection|PASS\r\nMATH-RS620-CASE|id=annotated-overload-identity|PASS\r\nMATH-RS620-CASE|id=repeat-order|PASS\r\nMATH-RS620-CASE|id=equivalent-sidecar|PASS\r\nMATH-RS620-CASE|id=ambiguous-sidecar|PASS\r\nMATH-RS620-CASE|id=conflicting-sidecar-id|PASS\r\nMATH-RS620-CASE|id=conflicting-sidecar-family|PASS\r\nMATH-RS620-CASE|id=duplicate-id|PASS\r\nMATH-RS620-CASE|id=optional-unsupported|PASS\r\nMATH-RS620-CASE|id=no-opt-in|PASS\r\nMATH-RS620-CASE|id=non-escalation|PASS\r\nMATH-RS620-SYNTHETIC|controls=12|annotated=2|providerInvocations=0|agentCallable=false|brokerReady=false|runtimeAdmission=false|metadataOnlyExtractionQualified=false|PASS\r\nMATH-RS620-PACKAGE|id=dw.discovery|version=20260.20261027.1001|archiveSha256=fff0cd1aa9cf81528030f52de012e1aac1fa7a1b98da11b764096bf926f433ec|dllSha256=70d38e80963378d8df5ea76fcb59a14e79d0c169c8f5926f4018628370b15064|lockSha256=36e9f96a632f0b075c20348c2f1872511b6e415d12ca96b9859c49118aaa1030|sdk=11.0.100|tfm=net11.0|packages=1|audit=true|freshLockedCache=true|controls=12|providerInvocations=0|metadataOnlyExtractionQualified=false|mathMigration=false|runtimeAdmission=false|publication=false|PASS\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\consumer\\consumer.csproj (in 1,1 sec).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\consumer\\consumer.csproj (in 549 ms).\r\n  consumer -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\consumer\\Release\\net11.0\\recipient.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.65\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\sideeffect-attribute\\sideeffect-attribute.csproj (in 4 ms).\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\sideeffect-target\\sideeffect-target.csproj (in 9 ms).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\sideeffect-attribute\\sideeffect-attribute.csproj (in 43 ms).\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\sideeffect-target\\sideeffect-target.csproj (in 41 ms).\r\n  sideeffect-attribute -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\sideeffect-attribute\\Release\\net11.0\\rs1040.attribute.dll\r\n  sideeffect-target -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\sideeffect-target\\Release\\net11.0\\rs1040.target.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.75\r\nMATH-RS1040-POSITIVE|constructorInvocations=1|sentinel=true|PASS\r\nMATH-RS621-PHYSICAL-ORACLE|methods=8|attributes=5|unselected=3|overloadIdentity=true|duplicateOptInId=true|constructorScope=true|argumentParity=true|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicOnly|method=Rs620Annotated.Sum|id=math.rs620.sum|ownerToken=06000026|canonicalKey=712ee355feeaa6aa14d1c39e2c72a6f45fe2596ea856bf01843432679be4134b|attributeRow=42|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicOnly|method=Rs620Annotated.Square|id=math.rs620.square|ownerToken=06000028|canonicalKey=fe9fb56fdcf57cef927c7fe4da57fcbdb5315b4beaa050693b3acbe5889cadce|attributeRow=43|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicOnly|method=Rs620Duplicate.A|id=math.rs620.duplicate|ownerToken=0600002A|canonicalKey=b9b863d3d19e3274c4f6ebea02fcd4f65e13d00e9f079a72c4c040123f3746b5|attributeRow=44|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicOnly|method=Rs620Duplicate.B|id=math.rs620.duplicate|ownerToken=0600002B|canonicalKey=c6ae80c655490c8bb130527d376daa067d3e31af1ab37216f17775983e1c591f|attributeRow=45|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicOnly|method=Rs620Optional.Read|id=math.rs620.optional|ownerToken=0600002C|canonicalKey=9fbd7173278f7edc841597ed31ff91b1b0322a6814c00f0090cb2a020ffe79c4|attributeRow=46|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicAndProtected|method=Rs620Annotated.Sum|id=math.rs620.sum|ownerToken=06000026|canonicalKey=712ee355feeaa6aa14d1c39e2c72a6f45fe2596ea856bf01843432679be4134b|attributeRow=42|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicAndProtected|method=Rs620Annotated.Square|id=math.rs620.square|ownerToken=06000028|canonicalKey=fe9fb56fdcf57cef927c7fe4da57fcbdb5315b4beaa050693b3acbe5889cadce|attributeRow=43|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicAndProtected|method=Rs620Duplicate.A|id=math.rs620.duplicate|ownerToken=0600002A|canonicalKey=b9b863d3d19e3274c4f6ebea02fcd4f65e13d00e9f079a72c4c040123f3746b5|attributeRow=44|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicAndProtected|method=Rs620Duplicate.B|id=math.rs620.duplicate|ownerToken=0600002B|canonicalKey=c6ae80c655490c8bb130527d376daa067d3e31af1ab37216f17775983e1c591f|attributeRow=45|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS621-ATTRIBUTE-GAP|visibility=PublicAndProtected|method=Rs620Optional.Read|id=math.rs620.optional|ownerToken=0600002C|canonicalKey=9fbd7173278f7edc841597ed31ff91b1b0322a6814c00f0090cb2a020ffe79c4|attributeRow=46|constructorToken=0A000036|ledger=Excluded|reason=attribute-not-in-v1-policy|PASS\r\nMATH-RS1033-NEGATIVE|wrongScope=10|absent=2|preCancelled=2|PASS\r\nMATH-RS1034-EXTENDED-NEGATIVE|unsupported=5|excluded=1|PASS\r\nMATH-RS1034-VISIBILITY|overloads=2|protected=1|policies=2|PASS\r\nMATH-RS1035-MALFORMED|variants=4|policies=2|PASS\r\nMATH-RS1036-CONSTRUCTOR|rows=8|policies=2|PASS\r\nMATH-RS1037-DUPLICATES|variants=2|rows=2|policies=2|PASS\r\nMATH-RS1038-PARAM-LEDGER|visibility=PublicOnly|physicalRow=42|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS\r\nMATH-RS1038-PARAM-LEDGER|visibility=PublicAndProtected|physicalRow=42|typed=Unsupported|ledger=Excluded|legacyParity=true|selection=false|PASS\r\nMATH-RS1038-OWNERS|variants=2|policies=2|PASS\r\nMATH-RS1038-LIMITS|refusals=6|boundary=1|policies=2|PASS\r\nMATH-RS1032-SEMANTIC|methods=8|attributes=5|policies=2|legacyParity=true|fixtureLoaded=false|PASS\r\nMATH-RS1040-MA20|visibility=PublicOnly|facts=1|loads=0|sentinel=false|PASS\r\nMATH-RS1040-MA20|visibility=PublicAndProtected|facts=1|loads=0|sentinel=false|PASS\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\historical\\historical.csproj (in 460 ms).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\historical\\historical.csproj (in 505 ms).\r\n  historical -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\historical\\Release\\net11.0\\historical.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.23\r\nMATH-RS1041-LEGACY|fixture=cbe612dca9caee6bef1c381a3b4318893d3a24ecb3f3f9c0700e1ea5ec5ca89c|provider=4050d684a8f3691af76c11da544bfbae7e83dfe54ac3e4a6dd72d61187b9fffe|PASS\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\candidate-parity\\candidate-parity.csproj (in 472 ms).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\candidate-parity\\candidate-parity.csproj (in 521 ms).\r\n  candidate-parity -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\candidate-parity\\Release\\net11.0\\candidate-parity.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.06\r\nMATH-RS1041-LEGACY|fixture=cbe612dca9caee6bef1c381a3b4318893d3a24ecb3f3f9c0700e1ea5ec5ca89c|provider=7223117f1582a81f87b8cfbca5c1974d125b996ecbaed1a7a5d8b853f8684db5|PASS\r\nMATH-RS1041-MA18|policies=2|legacyInventoryParity=true|canonicalKeys=true|PASS\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.41\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.quantities.expression -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.expression\\Release\\net11.0\\dw.quantities.expression.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.62\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.quantities.expression -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.expression\\Release\\net11.0\\dw.quantities.expression.dll\r\n  dw.quantities.standard -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities.standard\\Release\\net11.0\\dw.quantities.standard.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.84\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.tools.math.analysis -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.analysis\\Release\\net11.0\\dw.tools.math.analysis.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.33\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.codecs -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.codecs\\Release\\net11.0\\dw.tools.math.codecs.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.41\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.composition -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.composition\\Release\\net11.0\\dw.tools.math.composition.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.96\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.composition -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.composition\\Release\\net11.0\\dw.tools.math.composition.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.codecs -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.codecs\\Release\\net11.0\\dw.tools.math.codecs.dll\r\n  dw.tools.math.symbolics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.symbolics\\Release\\net11.0\\dw.tools.math.symbolics.dll\r\n  dw.tools.math.distribution -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.distribution\\Release\\net11.0\\dw.tools.math.distribution.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:03.63\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.tools.math.foundation -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.foundation\\Release\\net11.0\\dw.tools.math.foundation.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.47\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.37\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.71\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.scientific -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific\\Release\\net11.0\\dw.tools.math.scientific.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.82\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:01.11\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.symbolics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.symbolics\\Release\\net11.0\\dw.tools.math.symbolics.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.51\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.60\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n  dw.tools.math.temporal.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.statistics\\Release\\net11.0\\dw.tools.math.temporal.statistics.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:03.81\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.temporal.zones -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones\\Release\\net11.0\\dw.tools.math.temporal.zones.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.77\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\assembly-delta\\assembly-delta.csproj (in 63 ms).\r\n  Determining projects to restore...\r\n  Restored D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\assembly-delta\\assembly-delta.csproj (in 73 ms).\r\n  assembly-delta -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\m13-rs1031-candidate-d5d6b1b2d3184a40a871645ff9746ffd\\out\\bin\\assembly-delta\\Release\\net11.0\\assembly-delta.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:00.47\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u002231ddb2fcc8dc8b77111db139485e344631bab8513cf094b6b77d422759859e9d\u0022,\u0022currentSha\u0022:\u0022a78486b99dfea33059ac03846366c9eba04c4b505c08d195fa4092244234b6d2\u0022,\u0022oldMvid\u0022:\u0022f2b82168-3851-4f79-bef1-f5909b2d8333\u0022,\u0022currentMvid\u0022:\u0022407f5961-d678-4388-84a3-07e295844750\u0022,\u0022added\u0022:753,\u0022removed\u0022:0,\u0022retained\u0022:225,\u0022reportSha256\u0022:\u00225cf9f223fe9931a1e3ae6239e0b9414833c8de86e396d25e78307c5c23ca04e6\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u002231ddb2fcc8dc8b77111db139485e344631bab8513cf094b6b77d422759859e9d\u0022,\u0022currentSha\u0022:\u0022a78486b99dfea33059ac03846366c9eba04c4b505c08d195fa4092244234b6d2\u0022,\u0022oldMvid\u0022:\u0022f2b82168-3851-4f79-bef1-f5909b2d8333\u0022,\u0022currentMvid\u0022:\u0022407f5961-d678-4388-84a3-07e295844750\u0022,\u0022added\u0022:753,\u0022removed\u0022:0,\u0022retained\u0022:225,\u0022reportSha256\u0022:\u00224ef5bbd4661c1b1910c08df0eb78f0c44098f0cb1c1f8ef043f5a70f9e49518a\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities.expression\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u002219fffef8ca8dc3bad0c4b332c75e4c09e15b7fe62636ab1e61793ba84a4a6587\u0022,\u0022currentSha\u0022:\u00226f6ab69d610e857b04ab6df47adba917a36c585b32cac529034355532e57e9e7\u0022,\u0022oldMvid\u0022:\u002288abf371-db8d-47c6-abe8-c6c4f87c85f6\u0022,\u0022currentMvid\u0022:\u00226000ca29-8eb8-433b-aefd-f37519636dbc\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:154,\u0022reportSha256\u0022:\u002215b68dab2763c4225495852cd942b28b69a7dbb3e1f69c65b0beb063ba53bbe1\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities.expression\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u002219fffef8ca8dc3bad0c4b332c75e4c09e15b7fe62636ab1e61793ba84a4a6587\u0022,\u0022currentSha\u0022:\u00226f6ab69d610e857b04ab6df47adba917a36c585b32cac529034355532e57e9e7\u0022,\u0022oldMvid\u0022:\u002288abf371-db8d-47c6-abe8-c6c4f87c85f6\u0022,\u0022currentMvid\u0022:\u00226000ca29-8eb8-433b-aefd-f37519636dbc\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:164,\u0022reportSha256\u0022:\u002228dace56d351387dacc829a38254af4780f8d4b349d0017ca8d60f29425e8ce2\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities.standard\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022295d13c4cb129e01468fbd311d1117ec16f3c039131a335ae92b145a3edc9c02\u0022,\u0022currentSha\u0022:\u0022c3a0d79ec1af14356ca7098f81655893400dbbc0e68e65fe7db94df620e1d74e\u0022,\u0022oldMvid\u0022:\u00227ae22479-563b-4d4f-8d79-4cb91eb43e39\u0022,\u0022currentMvid\u0022:\u002257b88b19-083c-4b1d-b504-3c4d07e36bca\u0022,\u0022added\u0022:193,\u0022removed\u0022:0,\u0022retained\u0022:50,\u0022reportSha256\u0022:\u002261d4d7e617f499b562e1474ec1930c01450698a73457a7aed398cbdcfef9fb50\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.quantities.standard\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022295d13c4cb129e01468fbd311d1117ec16f3c039131a335ae92b145a3edc9c02\u0022,\u0022currentSha\u0022:\u0022c3a0d79ec1af14356ca7098f81655893400dbbc0e68e65fe7db94df620e1d74e\u0022,\u0022oldMvid\u0022:\u00227ae22479-563b-4d4f-8d79-4cb91eb43e39\u0022,\u0022currentMvid\u0022:\u002257b88b19-083c-4b1d-b504-3c4d07e36bca\u0022,\u0022added\u0022:193,\u0022removed\u0022:0,\u0022retained\u0022:50,\u0022reportSha256\u0022:\u00228da6626059a926d563234f1c6ecf77ceed2d62a8d4e2903e7baf108fb7e421a3\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.analysis\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022e054edd536edff32bc724932703a6f35cffbcb5f95fbcf3d2cab84efa0ee03c3\u0022,\u0022currentSha\u0022:\u0022fd528c18f85bf5f4ad47ba9aae50adb29465c9e40e77c5d7a42722220ed25f8c\u0022,\u0022oldMvid\u0022:\u0022b15ef9ff-1207-416c-a2a7-b375ddb3e9ac\u0022,\u0022currentMvid\u0022:\u0022316b967f-9f27-4cab-833f-e6238c5509c2\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:668,\u0022reportSha256\u0022:\u0022edf0c092ad6e017c9459f608d53abce5d1ecad7339dd46b87cadf6025ba03032\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.analysis\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022e054edd536edff32bc724932703a6f35cffbcb5f95fbcf3d2cab84efa0ee03c3\u0022,\u0022currentSha\u0022:\u0022fd528c18f85bf5f4ad47ba9aae50adb29465c9e40e77c5d7a42722220ed25f8c\u0022,\u0022oldMvid\u0022:\u0022b15ef9ff-1207-416c-a2a7-b375ddb3e9ac\u0022,\u0022currentMvid\u0022:\u0022316b967f-9f27-4cab-833f-e6238c5509c2\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:668,\u0022reportSha256\u0022:\u00223d963a9a9943d21ca1a715cc9cdbd80f98ba24d51150be735db405c90330e878\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.codecs\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022998872737f022c4f4ac43f3a3658b38fdbc1ce310fa3df02a4404d2c930516a0\u0022,\u0022currentSha\u0022:\u002291105b2094dcd350ee1d9d5b072a2a2945c9edaed2dbd038adfdc6f88b5e2ff2\u0022,\u0022oldMvid\u0022:\u0022386258a9-9dca-4102-a1b1-3e6fc60b63ad\u0022,\u0022currentMvid\u0022:\u0022dc58e8b6-672c-4f16-a849-213d60ac6b05\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:509,\u0022reportSha256\u0022:\u002236ed2bd4cd6347574ad38a57cc6ef7c1ed308dcaa4f6e39e6924a8457607753a\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.codecs\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022998872737f022c4f4ac43f3a3658b38fdbc1ce310fa3df02a4404d2c930516a0\u0022,\u0022currentSha\u0022:\u002291105b2094dcd350ee1d9d5b072a2a2945c9edaed2dbd038adfdc6f88b5e2ff2\u0022,\u0022oldMvid\u0022:\u0022386258a9-9dca-4102-a1b1-3e6fc60b63ad\u0022,\u0022currentMvid\u0022:\u0022dc58e8b6-672c-4f16-a849-213d60ac6b05\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:509,\u0022reportSha256\u0022:\u002238680252ca8d8f88b0d2221d7f771c9a30173d9a2dd45d8b4512321e90ce26f3\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.composition\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022df063685af4543ddfda8ae4aec44f719988c79b21782cfa651db13b5e89d1742\u0022,\u0022currentSha\u0022:\u0022e82525cbb7a7c6355d7f2acbd78b5d6baa23d075af882fad0ae2a83034b8d226\u0022,\u0022oldMvid\u0022:\u0022d54fd8c7-7a94-481f-b30c-e3605cba6d2e\u0022,\u0022currentMvid\u0022:\u0022408672eb-9b1d-4a2e-9dd1-82e684cd9724\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:236,\u0022reportSha256\u0022:\u0022acefb526501f3c7ee3a7b23de8553c19a328ea4daeb7b5cd3ee1099adccd0ca5\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.composition\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022df063685af4543ddfda8ae4aec44f719988c79b21782cfa651db13b5e89d1742\u0022,\u0022currentSha\u0022:\u0022e82525cbb7a7c6355d7f2acbd78b5d6baa23d075af882fad0ae2a83034b8d226\u0022,\u0022oldMvid\u0022:\u0022d54fd8c7-7a94-481f-b30c-e3605cba6d2e\u0022,\u0022currentMvid\u0022:\u0022408672eb-9b1d-4a2e-9dd1-82e684cd9724\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:236,\u0022reportSha256\u0022:\u002217cf6d83a376dc08752404f0383d48718f4ceeb0d778fef324b60abf40e92b21\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.distribution\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u00227cb0e14a78541e0efa84dae297a0897adefef954cb1a8d8147ca148850aceb49\u0022,\u0022currentSha\u0022:\u00227ba9890df2b1fdf7fbea266f10a252f48bd8fac5bb0b7ad4c7155e1c3b1c9fa9\u0022,\u0022oldMvid\u0022:\u00224d5f6eb6-0406-4b1f-ac2b-15819dedbcc5\u0022,\u0022currentMvid\u0022:\u0022d1140109-ab0e-41a4-a850-236771725081\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:307,\u0022reportSha256\u0022:\u0022840df65c2164658aedc526c041193f65d32c5a0b6362a9382bbe8f51155e655c\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.distribution\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u00227cb0e14a78541e0efa84dae297a0897adefef954cb1a8d8147ca148850aceb49\u0022,\u0022currentSha\u0022:\u00227ba9890df2b1fdf7fbea266f10a252f48bd8fac5bb0b7ad4c7155e1c3b1c9fa9\u0022,\u0022oldMvid\u0022:\u00224d5f6eb6-0406-4b1f-ac2b-15819dedbcc5\u0022,\u0022currentMvid\u0022:\u0022d1140109-ab0e-41a4-a850-236771725081\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:307,\u0022reportSha256\u0022:\u0022b0610e3a517f36791fccd3bf32a27ea45c1af89e36947cde0d5182bcaa8fe463\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.foundation\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022c2dd54c216f920741e29798e879c8967d061a884e32be90fb4c058be07619c58\u0022,\u0022currentSha\u0022:\u00223257de8ce72adf0317f181212369b560bf133b518a8af84355717e79824b1475\u0022,\u0022oldMvid\u0022:\u002242006d45-5609-4c10-8cbc-cda37be4d46d\u0022,\u0022currentMvid\u0022:\u00221d27d002-2577-4e46-8ecb-cf3d2985415d\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:5,\u0022reportSha256\u0022:\u002275d0fa22f8e1de3a17b8c8a3b86a8030abae70d1de3afe426f84ca6cb3e0cd62\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.foundation\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022c2dd54c216f920741e29798e879c8967d061a884e32be90fb4c058be07619c58\u0022,\u0022currentSha\u0022:\u00223257de8ce72adf0317f181212369b560bf133b518a8af84355717e79824b1475\u0022,\u0022oldMvid\u0022:\u002242006d45-5609-4c10-8cbc-cda37be4d46d\u0022,\u0022currentMvid\u0022:\u00221d27d002-2577-4e46-8ecb-cf3d2985415d\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:5,\u0022reportSha256\u0022:\u0022621b53a6d6216dd9678651ec1a1b28bdf8c63f5c7a237bafe1e4bcb8bddd1137\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.ir\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022a2d94490e51004c78e66f371b14caad09801548e1c8d14d96bfd3f047ad48739\u0022,\u0022currentSha\u0022:\u00223c996cc75c88a907927935d48004cb6be97a730f128c2e9803cc300cce6310f9\u0022,\u0022oldMvid\u0022:\u00226ce4ed33-2551-4e5d-a465-1347b013e8b8\u0022,\u0022currentMvid\u0022:\u00222f8e4640-fce8-46e2-a98f-470ddba29c00\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:204,\u0022reportSha256\u0022:\u0022e6e01fc5dfdd8b3e198cc55fa7eae8f94b113a882a9db2fae9e492a33a29e1b8\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.ir\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022a2d94490e51004c78e66f371b14caad09801548e1c8d14d96bfd3f047ad48739\u0022,\u0022currentSha\u0022:\u00223c996cc75c88a907927935d48004cb6be97a730f128c2e9803cc300cce6310f9\u0022,\u0022oldMvid\u0022:\u00226ce4ed33-2551-4e5d-a465-1347b013e8b8\u0022,\u0022currentMvid\u0022:\u00222f8e4640-fce8-46e2-a98f-470ddba29c00\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:235,\u0022reportSha256\u0022:\u0022c21f9c0e712b27811c14c0a2e7d265a5c27e53affaf5e806d220083a43753874\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.numerics\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u00221939ec851b40da5d61ffc3ff72adaa630c95e9a1f5762f21343cbd5c24af21c5\u0022,\u0022currentSha\u0022:\u0022f1b6ca499787ae5f0e71230cd62f1b3af1b14141291083e97a4e97bdf80c51e7\u0022,\u0022oldMvid\u0022:\u0022bc639d3b-ea64-4f9e-b7c7-86b159fb4a46\u0022,\u0022currentMvid\u0022:\u0022425ed28f-6e02-4c33-b67e-9bd8ea4705d7\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:244,\u0022reportSha256\u0022:\u00222d744b8aeb2a154962785b43bd40ea8ddc33d3b7ab7601f09708de48ebb716a8\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.numerics\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u00221939ec851b40da5d61ffc3ff72adaa630c95e9a1f5762f21343cbd5c24af21c5\u0022,\u0022currentSha\u0022:\u0022f1b6ca499787ae5f0e71230cd62f1b3af1b14141291083e97a4e97bdf80c51e7\u0022,\u0022oldMvid\u0022:\u0022bc639d3b-ea64-4f9e-b7c7-86b159fb4a46\u0022,\u0022currentMvid\u0022:\u0022425ed28f-6e02-4c33-b67e-9bd8ea4705d7\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:244,\u0022reportSha256\u0022:\u0022d3e8c4cce70e7173f133df44753a3c644019bff1d890eee6a203b64fcf55d29d\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-REFUSAL|{\u0022name\u0022:\u0022dw.tools.math.scientific\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022d34a39f5c62b20e24ad908dd73673c4e269d35a0e1391500d63e2de3f152fcfe\u0022,\u0022currentSha\u0022:\u0022dc767445156f7c6df3cf74698c84d11e71e781f46b7001479465a6946c6b37f2\u0022,\u0022historicalStatus\u0022:\u0022bounded-success\u0022,\u0022currentStatus\u0022:\u0022OutputLimitExceeded\u0022,\u0022deltaAvailable\u0022:false,\u0022complete\u0022:false}\r\nMATH-RS1043-REFUSAL|{\u0022name\u0022:\u0022dw.tools.math.scientific\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022d34a39f5c62b20e24ad908dd73673c4e269d35a0e1391500d63e2de3f152fcfe\u0022,\u0022currentSha\u0022:\u0022dc767445156f7c6df3cf74698c84d11e71e781f46b7001479465a6946c6b37f2\u0022,\u0022historicalStatus\u0022:\u0022bounded-success\u0022,\u0022currentStatus\u0022:\u0022OutputLimitExceeded\u0022,\u0022deltaAvailable\u0022:false,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.statistics\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u00225315faf3455a0d0a416e6f3170663f4db6eb1939f782a8a2930565cff8063639\u0022,\u0022currentSha\u0022:\u002201e63e32b8483335e89c97ac65290f94f3815c8e425db856d01460ff30cce7d7\u0022,\u0022oldMvid\u0022:\u0022c163c68c-e70a-478c-a270-ef6c1056f80b\u0022,\u0022currentMvid\u0022:\u00220bed9011-0db2-4196-9470-ac97a61f292e\u0022,\u0022added\u0022:343,\u0022removed\u0022:0,\u0022retained\u0022:333,\u0022reportSha256\u0022:\u002253efc4af6c4af9e5309922c2a6498de3ee211fe945a43ce7c54ff593566b9cb1\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.statistics\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u00225315faf3455a0d0a416e6f3170663f4db6eb1939f782a8a2930565cff8063639\u0022,\u0022currentSha\u0022:\u002201e63e32b8483335e89c97ac65290f94f3815c8e425db856d01460ff30cce7d7\u0022,\u0022oldMvid\u0022:\u0022c163c68c-e70a-478c-a270-ef6c1056f80b\u0022,\u0022currentMvid\u0022:\u00220bed9011-0db2-4196-9470-ac97a61f292e\u0022,\u0022added\u0022:343,\u0022removed\u0022:0,\u0022retained\u0022:333,\u0022reportSha256\u0022:\u00229cb9044de49b0414066d0b33b1a88fec2eb807f7e9ce15e8e15666acc0c99fe5\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.symbolics\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:\u0022effe03dfa5a0422afacb35f56a5ce3ebb94c0c28bce31d225956eb9f194b170d\u0022,\u0022currentSha\u0022:\u002286ebd45ab142148cb04798f093575b050496d6d20561bb6bfd21b977ded4acb1\u0022,\u0022oldMvid\u0022:\u002239e1b121-70b5-48c1-86b9-b75d45cdaec1\u0022,\u0022currentMvid\u0022:\u002224e38e92-ab8b-4e57-bf9b-23558933dbd2\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:514,\u0022reportSha256\u0022:\u0022740279fcd25cd04f77b6a76b1301068fc7595e34681a2ab0c000db040fbfa538\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.symbolics\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:\u0022effe03dfa5a0422afacb35f56a5ce3ebb94c0c28bce31d225956eb9f194b170d\u0022,\u0022currentSha\u0022:\u002286ebd45ab142148cb04798f093575b050496d6d20561bb6bfd21b977ded4acb1\u0022,\u0022oldMvid\u0022:\u002239e1b121-70b5-48c1-86b9-b75d45cdaec1\u0022,\u0022currentMvid\u0022:\u002224e38e92-ab8b-4e57-bf9b-23558933dbd2\u0022,\u0022added\u0022:0,\u0022removed\u0022:0,\u0022retained\u0022:514,\u0022reportSha256\u0022:\u002223a9ba98fc2cad8ccae5deb9b62580a1c638fcd84564febb5c52ace1c7aaa48c\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u0022c4eb6ebd7be916595e24e47d2ba5f88aa600b8bb435916060c7e68ec78932881\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u002263bc59ec-f9e8-4507-9a86-f2655decdaa0\u0022,\u0022added\u0022:391,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u00224298a8cfaa15f0d94c32a6cfaac07286657bb6bff209ba306ba752c13230afc0\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u0022c4eb6ebd7be916595e24e47d2ba5f88aa600b8bb435916060c7e68ec78932881\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u002263bc59ec-f9e8-4507-9a86-f2655decdaa0\u0022,\u0022added\u0022:391,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u0022b4a615df3ce21e1bac82ba9eb0fd48bb9a71afe30c53b881dcd4413386b69b55\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal.statistics\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u002278756b3d80291a8a421a1333a8e5000278815d29e4b6bda31c4666012037f23b\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u0022cb513bcc-f134-4e50-92b6-aff232246bde\u0022,\u0022added\u0022:62,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u00228ae5d9e1d9e4a1e8025fb2db4d9b5cb87d4f9bbd99181aa9e6b4088cdd6da816\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal.statistics\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u002278756b3d80291a8a421a1333a8e5000278815d29e4b6bda31c4666012037f23b\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u0022cb513bcc-f134-4e50-92b6-aff232246bde\u0022,\u0022added\u0022:62,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u0022cce7631a5ee3c5a77e06c0626b09204492f36a8e59ceb39d76ea3298b25cb08a\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal.zones\u0022,\u0022visibility\u0022:\u0022PublicOnly\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u002286b449cd96fc326d697a978a9b47f592542b93488c60ce8e4c1d97d29f105e68\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u00223e0d3aed-86ba-45e9-9f69-b180974baae8\u0022,\u0022added\u0022:104,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u00222f7582455dd0ff171f7879f0bdb2714d62e2e0d2756a92924c8c69dc3cf19cb4\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DELTA|{\u0022name\u0022:\u0022dw.tools.math.temporal.zones\u0022,\u0022visibility\u0022:\u0022PublicAndProtected\u0022,\u0022oldSha\u0022:null,\u0022currentSha\u0022:\u002286b449cd96fc326d697a978a9b47f592542b93488c60ce8e4c1d97d29f105e68\u0022,\u0022oldMvid\u0022:null,\u0022currentMvid\u0022:\u00223e0d3aed-86ba-45e9-9f69-b180974baae8\u0022,\u0022added\u0022:104,\u0022removed\u0022:0,\u0022retained\u0022:0,\u0022reportSha256\u0022:\u0022339c0bb92fa7cd8aca5743e11069d74993cedfedb8b6ee061fd6aaa6c1b1f0bd\u0022,\u0022complete\u0022:false}\r\nMATH-RS1043-DISPOSITION|boundedPairs=30|refusedPairs=2|compatibility=false|HOLD=true\r\nMATH-RS1043-ASSEMBLY-DELTA|historical=13|current=16|policies=2|observations=32|new=3|complete=false|admission=false|PASS\r\nMATH-RS1031-CUSTODY|id=dw.tools.nuget|version=20260.20261217.1001|archiveSha256=153425b20e95fc5456e002c02daf617b4a1a3d7f1d6f0d87d259eb198d9367fc|dllSha256=7223117f1582a81f87b8cfbca5c1974d125b996ecbaed1a7a5d8b853f8684db5|producerLockSha256=9f5a6af0f225c87c93cdacdc5a693bbfb62be8a5f2c7169a2616484d3fcd05fa|recipientLockSha256=b6f6054bde48c0f25b2e2cc98a28495e7e50077e51e6b8ec824e53d087dba6dd|sdk=11.0.101|packages=6|audit=true|freshLockedCache=true|semanticQualification=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-temporal-statistics-consumer",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 16508,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=16508\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n  dw.tools.math.temporal.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.statistics\\Release\\net11.0\\dw.tools.math.temporal.statistics.dll\r\n  dw.tools.math.temporal.statistics.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.statistics.tests\\Release\\net11.0\\dw.tools.math.temporal.statistics.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.statistics.tests\\Release\\net11.0\\dw.tools.math.temporal.statistics.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.statistics.tests\\Release\\net11.0\\dw.tools.math.temporal.statistics.tests.dll\r\n  Passed EightSourcePinnedDocumentedTypesAndUnchangedDiscovery [5 s]\r\n  Standard Output Messages:\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.FinancialDayCountConvention|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.FinancialDayCountOperations|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Zones.ZonedCalendarWindow|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Zones.ZonedCalendarWindowOperations|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesSample64|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesBucket64|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesResult64|exposure=Documented|PASS\r\n MATH-RS916-SOURCE|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesOperations64|exposure=Documented|PASS\r\n MATH-RS916-DISCOVERY|documented=8|agentCallable=4|brokerReady=0|retainedPins=15|PASS\r\n\r\n\r\n  Passed CompiledFourTypeBridgeExactDeclaredSignatureRoster [6 ms]\r\n  Standard Output Messages:\r\n MATH-RS916-BRIDGE-API|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesSample64|constructors=1|properties=2|methods=7|PASS\r\n MATH-RS916-BRIDGE-API|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesBucket64|constructors=0|properties=3|methods=0|PASS\r\n MATH-RS916-BRIDGE-API|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesResult64|constructors=0|properties=3|methods=0|PASS\r\n MATH-RS916-BRIDGE-API|type=Dw.Tools.Math.Temporal.Statistics.WindowedSeriesOperations64|constructors=0|properties=0|methods=1|PASS\r\n\r\n\r\n  Passed ReconcileAll84FrozenIdentitiesAndIndependentComparisonReceipts [14 ms]\r\n  Standard Output Messages:\r\n MATH-RS916-RECONCILIATION|frozen=84|direct=81|selection=3|financialPairs=475|calendarWindows=366|irregularBuckets=432|PASS\r\n\r\n\r\n  Passed S01_S02_S03_OriginalMeansSumsAndEmptyBucket [12 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=S01|PASS\r\n MATH-RS915-REFERENCE|id=S02|PASS\r\n MATH-RS915-REFERENCE|id=S03|PASS\r\n\r\n\r\n  Passed S04_S05_S06_OriginalRefusals [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=S04|PASS\r\n MATH-RS915-REFERENCE|id=S05|PASS\r\n MATH-RS915-REFERENCE|id=S06|PASS\r\n\r\n\r\n  Passed S07_S08_NoInferredCadenceAndReplay [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=S07|PASS\r\n MATH-RS915-REFERENCE|id=S08|PASS\r\n\r\n\r\n  Passed IS01_IS02_ExactAssignmentAndGapAccounting [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS01|PASS\r\n MATH-RS915-REFERENCE|id=IS02|PASS\r\n\r\n\r\n  Passed IS03_IS04_IS05_IS06_EmptyZeroUnweightedSingleton [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS03|PASS\r\n MATH-RS915-REFERENCE|id=IS04|PASS\r\n MATH-RS915-REFERENCE|id=IS05|PASS\r\n MATH-RS915-REFERENCE|id=IS06|PASS\r\n\r\n\r\n  Passed IS07_IS08_RationalSeparators [\u003C 1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS07|PASS\r\n MATH-RS915-REFERENCE|id=IS08|PASS\r\n\r\n\r\n  Passed IS09_IS10_IS11_WholeSnapshotRefusal [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS09|PASS\r\n MATH-RS915-REFERENCE|id=IS10|PASS\r\n MATH-RS915-REFERENCE|id=IS11|PASS\r\n\r\n\r\n  Passed IS12_IS13_IS14_WindowAndBudgetRefusal [1 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS12|PASS\r\n MATH-RS915-REFERENCE|id=IS13|PASS\r\n MATH-RS915-REFERENCE|id=IS14|PASS\r\n\r\n\r\n  Passed IS15_IS16_MaximumAndNonfiniteIntermediate [10 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS15|PASS\r\n MATH-RS915-REFERENCE|id=IS16|PASS\r\n\r\n\r\n  Passed IS17_IS18_NullAndImmutableResult [2 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS17|PASS\r\n MATH-RS915-REFERENCE|id=IS18|PASS\r\n\r\n\r\n  Passed IS19_IS20_DstDurationsAndMaximumEmptyBuckets [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-REFERENCE|id=IS19|PASS\r\n MATH-RS915-REFERENCE|id=IS20|PASS\r\n\r\n\r\n  Passed IndependentRationalCoordinateGrid [16 ms]\r\n  Standard Output Messages:\r\n MATH-RS915-INDEPENDENT-GRID|scenarios=108|buckets=432|PASS\r\n\r\n\r\n  Passed IS01_S01_S02_HalfOpenMembership [2 ms]\r\n  Passed IS02_ExplicitGapsAndOuterExclusions [\u003C 1 ms]\r\n  Passed IS03_S03_EmptyBucketsDoNotInventStatistics [\u003C 1 ms]\r\n  Passed IS04_ObservedZeroDiffersFromMissing [\u003C 1 ms]\r\n  Passed IS05_S07_UnweightedIrregularSamples [\u003C 1 ms]\r\n  Passed IS06_SingletonHasNoSampleVariance [\u003C 1 ms]\r\n  Passed IS07_ExactRationalTimestamps [\u003C 1 ms]\r\n  Passed IS08_ExactBoundarySeparation [\u003C 1 ms]\r\n  Passed IS09_S04_DuplicateTimestampRefused (-1,-1) [\u003C 1 ms]\r\n  Passed IS09_S04_DuplicateTimestampRefused (2,2) [\u003C 1 ms]\r\n  Passed IS10_S05_DescendingTimestampRefused (-1,-2) [\u003C 1 ms]\r\n  Passed IS10_S05_DescendingTimestampRefused (2,1) [\u003C 1 ms]\r\n  Passed IS11_S06_NonfiniteOutsideWindowRefused [\u003C 1 ms]\r\n  Passed IS12_InvalidWindowsRefused [\u003C 1 ms]\r\n  Passed IS13_EmptyWindowListRefused [\u003C 1 ms]\r\n  Passed IS14_InvalidBudgetsRefused (0,1) [\u003C 1 ms]\r\n  Passed IS14_InvalidBudgetsRefused (4097,1) [\u003C 1 ms]\r\n  Passed IS14_InvalidBudgetsRefused (1,0) [\u003C 1 ms]\r\n  Passed IS14_InvalidBudgetsRefused (1,4097) [\u003C 1 ms]\r\n  Passed IS14_RawCountsBeforeAssignment [4 ms]\r\n  Passed IS15_MaximumSamples [3 ms]\r\n  Passed IS16_NonfiniteIntermediateRefused [\u003C 1 ms]\r\n  Passed IS17_NullInputsAndEntries [\u003C 1 ms]\r\n  Passed IS18_S08_SnapshotAndReplay [\u003C 1 ms]\r\n  Passed IS19_ZoneDerivedDurationsDoNotWeightSamples [\u003C 1 ms]\r\n  Passed IS20_MaximumEmptyWindows [3 ms]\r\n  Passed CompiledApiAndDependencyBoundary [\u003C 1 ms]\r\n  Passed ExactProjectAndTestLockClosure [5 ms]\r\n  Passed ThreeFourFiveAndSymmetry [7 ms]\r\n  Passed RationalAlignmentAndMismatch [\u003C 1 ms]\r\n  Passed MissingAndUnitMismatchRefuse [\u003C 1 ms]\r\n  Passed EmptyOrderAndBudgetRefuse [\u003C 1 ms]\r\n  Passed ExtremeAndTinyNorms [\u003C 1 ms]\r\n  Passed ExplicitInterpolatedValuesAdmitted [1 ms]\r\n  Passed ExactMatchesAndMissingProvenance [4 ms]\r\n  Passed ExactRationalAndNearBoundary [\u003C 1 ms]\r\n  Passed EmptyAndSingleton [\u003C 1 ms]\r\n  Passed InvalidOrderAndNonfiniteOutsideSupportRefuse [\u003C 1 ms]\r\n  Passed CountLimitsAndEmptyTargets [2 ms]\r\n  Passed SnapshotAndReadOnlyOutput [\u003C 1 ms]\r\n  Passed SixDocumentedTypesAndRetainedPins [2 s]\r\n  Passed CompiledOperationsHaveExplicitBoundedSignatures [1 ms]\r\n  Passed ResultPropertiesAreImmutableAndExplicit [1 ms]\r\n  Passed R01_ExactMatchesPreserveZeroAndMissing [1 ms]\r\n  Passed R02_RationalLinearBracketReferences [1 ms]\r\n  Passed R03_PiecewiseLinearBracketReferences [2 ms]\r\n  Passed R04_ExactRationalAlignmentDoesNotQuantize [\u003C 1 ms]\r\n  Passed R07_ExactEpochTranslationPreservesFraction [\u003C 1 ms]\r\n  Passed D01_IndependentThreeFourFiveDistanceReference [2 ms]\r\n  Passed D02_UnnormalizedDistanceReference [\u003C 1 ms]\r\n  Passed D03_EqualValuesCannotProveTimestampAlignment [\u003C 1 ms]\r\n  Passed ExhaustiveSmallSubsetsAgainstIntegerCoordinateOracle [19 ms]\r\n  Passed NonDyadicInterpolationAndNearEndpoint [2 ms]\r\n  Passed ExactOnlyAndLinearRejectNullElements [\u003C 1 ms]\r\n  Passed ExhaustiveSmallIntegerDistanceOracle [4 ms]\r\n  Passed DistanceOverflowAcrossMultipleFiniteDifferences [\u003C 1 ms]\r\n  Passed RationalBracketAndLimitEquality [\u003C 1 ms]\r\n  Passed PiecewiseObservedAndOutsideSupport [\u003C 1 ms]\r\n  Passed ExtremeOppositeEndpointsDoNotOverflow [\u003C 1 ms]\r\n  Passed NonzeroUnderflowRefusesWholeResult [\u003C 1 ms]\r\n  Passed InvalidGapAndSourceRefuse [\u003C 1 ms]\r\n  Passed EmptyAndSingletonDoNotExtrapolate [\u003C 1 ms]\r\n  Passed OddPeriodConstantTrend [4 ms]\r\n  Passed EvenPeriodCenteredTrend [\u003C 1 ms]\r\n  Passed OddAndEvenLinearTrend [1 ms]\r\n  Passed ExactFractionalGridAndTranslation [\u003C 1 ms]\r\n  Passed InvalidAdmissionRefuses [1 ms]\r\n  Passed ConstantMaximumCountAndImmutableOutput [24 ms]\r\n  Passed OddPeriodAnalyticTrend [1 ms]\r\n  Passed EvenPeriodAnalyticTrend [\u003C 1 ms]\r\n  Passed LinearTrendWithOddSeason [1 ms]\r\n  Passed LinearTrendWithEvenFourSeason [\u003C 1 ms]\r\n  Passed ExactGridTranslationAndUnequalStep [\u003C 1 ms]\r\n  Passed PhaseCenteringAndConstantReference [1 ms]\r\n  Passed LiteralUnequalPhaseSupportAndNonzeroResidual [1 ms]\r\n  Passed AllPeriodsAgainstIndependentDecimalTwoStageOracle [63 ms]\r\n  Passed CivilDaySpringAndAutumnElapsedGridRefusal [\u003C 1 ms]\r\n  Passed UniformElapsedDaysAndExplicitInterpolatedInput [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 93\r\n     Passed: 93\r\n Total time: 9,6482 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-independent-calendar-windows",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.zones.tests/dw.tools.math.temporal.zones.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M14IndependentCalendarWindowTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 6272,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=6272\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.temporal -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal\\Release\\net11.0\\dw.tools.math.temporal.dll\r\n  dw.tools.math.temporal.zones -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones\\Release\\net11.0\\dw.tools.math.temporal.zones.dll\r\n  dw.tools.math.temporal.zones.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones.tests\\Release\\net11.0\\dw.tools.math.temporal.zones.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones.tests\\Release\\net11.0\\dw.tools.math.temporal.zones.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.temporal.zones.tests\\Release\\net11.0\\dw.tools.math.temporal.zones.tests.dll\r\n  Passed LiteralCivilDay (\u0022W01\u0022,3,31,4,1,3600,7200,82800) [91 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=W01|PASS\r\n\r\n\r\n  Passed LiteralCivilDay (\u0022W02\u0022,10,27,10,28,7200,3600,90000) [3 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=W02|PASS\r\n\r\n\r\n  Passed W03_W04_StrictGapAndFoldCandidates [8 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=W03|PASS\r\n MATH-RS914-REFERENCE|id=W04|PASS\r\n\r\n\r\n  Passed W05_W06_W07_W08_ExplicitBoundaries [7 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=W05|PASS\r\n MATH-RS914-REFERENCE|id=W06|PASS\r\n MATH-RS914-REFERENCE|id=W07|PASS\r\n MATH-RS914-REFERENCE|id=W08|PASS\r\n\r\n\r\n  Passed AdjacentFrozenDays (\u0022CW01\u0022,3,30,4,1,3600,7200,82800) [6 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW01|PASS\r\n\r\n\r\n  Passed AdjacentFrozenDays (\u0022CW02\u0022,10,26,10,28,7200,3600,90000) [6 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW02|PASS\r\n\r\n\r\n  Passed FrozenFold (\u0022CW03\u0022,2,7200,7200) [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW03|PASS\r\n\r\n\r\n  Passed FrozenFold (\u0022CW04\u0022,3,3600,3600) [4 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW04|PASS\r\n\r\n\r\n  Passed CW05_CW06_AtomicRefusals [10 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW05|PASS\r\n MATH-RS914-REFERENCE|id=CW06|PASS\r\n\r\n\r\n  Passed CW07_CW08_ExactSubsecond [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW07|PASS\r\n MATH-RS914-REFERENCE|id=CW08|PASS\r\n\r\n\r\n  Passed CW09_Through_CW17_RefusalsAndSnapshots [5 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW09|PASS\r\n MATH-RS914-REFERENCE|id=CW10|PASS\r\n MATH-RS914-REFERENCE|id=CW11|PASS\r\n MATH-RS914-REFERENCE|id=CW12|PASS\r\n MATH-RS914-REFERENCE|id=CW13|PASS\r\n MATH-RS914-REFERENCE|id=CW14|PASS\r\n MATH-RS914-REFERENCE|id=CW15|PASS\r\n MATH-RS914-REFERENCE|id=CW16|PASS\r\n MATH-RS914-REFERENCE|id=CW17|PASS\r\n\r\n\r\n  Passed CW18_RealBrusselsExclusiveEnd [3 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-REFERENCE|id=CW18|PASS\r\n\r\n\r\n  Passed IndependentFullYearMidnightScan [72 ms]\r\n  Standard Output Messages:\r\n MATH-RS914-INDEPENDENT-SCAN|windows=366|PASS\r\n\r\n\r\n\r\nTest Run Successful.\r\nTotal tests: 13\r\n     Passed: 13\r\n Total time: 1,5435 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-retained-distribution-and-observation",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.statistics.tests/dw.tools.math.statistics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M17DistributionObservationTests|FullyQualifiedName~M3W02C03T1Tests|FullyQualifiedName~M3W02C03T2Tests|FullyQualifiedName~M9W01C01BoundedSamplingTests|FullyQualifiedName~M17ExponentialRedTests|FullyQualifiedName~M17ExponentialSamplingTests|FullyQualifiedName~M17BinomialEvaluationTests|FullyQualifiedName~M17BinomialQuantileTests|FullyQualifiedName~M17BinomialSamplingTests|FullyQualifiedName~M17PoissonEvaluationTests|FullyQualifiedName~M17PoissonQuantileTests|FullyQualifiedName~M17PoissonSamplingTests|FullyQualifiedName~M17NormalEvaluationTests|FullyQualifiedName~M17NormalQuantileTests|FullyQualifiedName~M17NormalSamplingTests|FullyQualifiedName~M17GammaEvaluationTests|FullyQualifiedName~M17GammaQuantileTests|FullyQualifiedName~M17GammaSamplingTests|FullyQualifiedName~M17BetaEvaluationTests|FullyQualifiedName~M17BetaQuantileTests|FullyQualifiedName~M17BetaSamplingTests|FullyQualifiedName~M17DistributionReferenceVerifyTests|FullyQualifiedName~M17DistributionReplayVerifyTests|FullyQualifiedName~M17DistributionNormalizationVerifyTests|FullyQualifiedName~M17DistributionApiDispositionTests|FullyQualifiedName~M17EstimationObservationTests|FullyQualifiedName~M17RobustStatisticsRedTests|FullyQualifiedName~M17LikelihoodRedTests|FullyQualifiedName~M17ConfidenceIntervalRedTests|FullyQualifiedName~M17ComparisonPearsonRedTests|FullyQualifiedName~M17RobustStatisticsGreenTests|FullyQualifiedName~M17LikelihoodGreenTests|FullyQualifiedName~M17ConfidenceIntervalGreenTests|FullyQualifiedName~M17ComparisonPearsonGreenTests|FullyQualifiedName~M17EstimationReferenceVerifyTests|FullyQualifiedName~M17EstimationInvariantVerifyTests|FullyQualifiedName~M17EstimationApiDispositionTests|FullyQualifiedName~M17RegressionResamplingObservationTests|FullyQualifiedName~M17RegressionLinearPolynomialGreenTests|FullyQualifiedName~M17LogisticRegressionGreenTests|FullyQualifiedName~M17ResamplingGreenTests|FullyQualifiedName~M17RegressionResamplingReferenceVerifyTests|FullyQualifiedName~M17RegressionResamplingInvariantVerifyTests|FullyQualifiedName~M17RegressionResamplingApiDispositionTests|FullyQualifiedName~M11StreamingMomentsTests|FullyQualifiedName~M11StreamingMomentsVerificationTests|FullyQualifiedName~M11LargerSampleQuantilesTests|FullyQualifiedName~M11LargerSampleQuantilesVerificationTests|FullyQualifiedName~M12ExactQuantileSelectionIntegrationTests|FullyQualifiedName~M17StreamingStochasticObservationTests|FullyQualifiedName~M17StreamingRankHistogramRedTests|FullyQualifiedName~M17StreamingWindowMergeRedTests|FullyQualifiedName~M17FiniteMarkovRedTests|FullyQualifiedName~M17StreamingHistogramGreenTests|FullyQualifiedName~M17StreamingCountWindowGreenTests|FullyQualifiedName~M17StreamingMomentCombinationGreenTests|FullyQualifiedName~M17FiniteMarkovGreenTests|FullyQualifiedName~M17StreamingStochasticReferenceVerifyTests|FullyQualifiedName~M17StreamingStochasticInvariantVerifyTests|FullyQualifiedName~M17StreamingStochasticApiDispositionTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 27334,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=27334\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.statistics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics\\Release\\net11.0\\dw.tools.math.statistics.dll\r\n  dw.tools.math.statistics.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics.tests\\Release\\net11.0\\dw.tools.math.statistics.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics.tests\\Release\\net11.0\\dw.tools.math.statistics.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.statistics.tests\\Release\\net11.0\\dw.tools.math.statistics.tests.dll\r\n  Passed FiniteLargeSampleAndLegacyBoundaryUseTheSameConventions [175 ms]\r\n  Passed ExactSeparateCeilingAndRationalInterpolationRemainExact [22 ms]\r\n  Passed InvalidBudgetsDoNotEnumerateAndExcessConsumesOnlyOneExtra [3 ms]\r\n  Passed TiesEndpointsAndExtremeRefusalsPreserveHistoricalSemantics [1 ms]\r\n  Passed RepeatedNonuniformSampleAgreesWithHandDerivedQuartiles [12 ms]\r\n  Passed ExactNonDyadicProbabilitiesRetainRationalResults [3 ms]\r\n  Passed ExactInterpolationRefusesOversizedDeltaButEndpointsAndRankRemainUsable [\u003C 1 ms]\r\n  Passed EnumerationDisposesAfterSuccessAndBudgetRefusal [\u003C 1 ms]\r\n  Passed EmptySingletonAndConstantStreamHaveExplicitVarianceSemantics [2 ms]\r\n  Passed MalformedCheckpointsAreRejectedWithoutNormalization [1 ms]\r\n  Passed RefusalsAreAtomicAndNonfiniteInputPrecedesExhaustion [\u003C 1 ms]\r\n  Passed CheckpointReplayPreservesOrderedStateAndBudget [1 ms]\r\n  Passed VariedDyadicOffsetsAgreeWithIndependentIntegerMomentOracle [\u003C 1 ms]\r\n  Passed MultipleCheckpointBoundariesPreserveAllBinary64StateBits [3 ms]\r\n  Passed SecondMomentOverflowIsAtomicAndContinuationRemainsUsable [\u003C 1 ms]\r\n  Passed NegativeZeroSingletonSurvivesCheckpointRoundTrip [\u003C 1 ms]\r\n  Passed ThresholdAndAdjacentRanksMatchExactClosedForm [5 ms]\r\n  Passed WideOperandsAndRepeatedRanksRemainCanonical [4 ms]\r\n  Passed LargeSelectionKeepsEndpointAndIntermediateRefusalSemantics [7 ms]\r\n  Passed SelectionConsumesAndDisposesOnlyTheDeclaredSample [4 ms]\r\n  Passed UniformAndSupport [2 ms]\r\n  Passed PolynomialReference [\u003C 1 ms]\r\n  Passed DirectSmallTails [\u003C 1 ms]\r\n  Passed FractionalAndMaximumShapes [\u003C 1 ms]\r\n  Passed Refusals [1 ms]\r\n  Passed UniformAndEndpoints [\u003C 1 ms]\r\n  Passed IndependentPowerReferences [\u003C 1 ms]\r\n  Passed PolynomialAndSymmetry [\u003C 1 ms]\r\n  Passed Refusals [\u003C 1 ms]\r\n  Passed OneWordPowerReductionAndZeroEndpoint [1 ms]\r\n  Passed IndependentPolynomialCrossing [\u003C 1 ms]\r\n  Passed CheckpointReplayHasNoHiddenState [3 ms]\r\n  Passed InvalidRequestsAndCounterExhaustionDoNotDraw [1 ms]\r\n  Passed NumericalRefusalConsumesOneWordWithoutRollbackOrRetry [\u003C 1 ms]\r\n  Passed FrozenMassAndTailReferencesMatch [1 ms]\r\n  Passed ExactSmallWeightedSequenceEnumerationQualifiesBothTails [7 ms]\r\n  Passed DegenerateLawsAndMathematicalSupportAreExact [\u003C 1 ms]\r\n  Passed DirectTailStaysPositiveAfterLowerCdfRoundsToOne [\u003C 1 ms]\r\n  Passed MaximumTrialCentralMassMatchesExactIntegerReference [7 ms]\r\n  Passed InvalidParametersAndFixedTableBudgetRefuse [\u003C 1 ms]\r\n  Passed PositiveUnderflowAndSubnormalResultsDoNotBecomeSupportZero [\u003C 1 ms]\r\n  Passed FrozenMedianAndExactThresholdNeighborsMatch [1 ms]\r\n  Passed ExactSmallSequenceThresholdsAndAdjacentBinary64Values [3 ms]\r\n  Passed EndpointAndDegenerateQuantilesUsePositiveSupport [\u003C 1 ms]\r\n  Passed ExactCrossingDoesNotMistakeRoundedNearOneCdfForOne [\u003C 1 ms]\r\n  Passed ExactCrossingCanResolveSubnormalTargetWithoutRoundedCdf [\u003C 1 ms]\r\n  Passed MaximumTrialFairMedianUsesExactBoundedWork [6 ms]\r\n  Passed InvalidRequestsAndUnsupportedExactComparisonsRefuse [1 ms]\r\n  Passed SeedZeroFrozenRawWordsGiveThreeSuccessesInFiveTrials [\u003C 1 ms]\r\n  Passed DegenerateAndEmptyLawsRetainFixedDrawPolicy [\u003C 1 ms]\r\n  Passed ReplayFromNonzeroCheckpointMatchesRawWordComparison [\u003C 1 ms]\r\n  Passed InvalidRequestsDoNotDraw [\u003C 1 ms]\r\n  Passed ExhaustionRetainsConsumedWordAndNeverWraps [\u003C 1 ms]\r\n  Passed SignedComparisonReferences [1 ms]\r\n  Passed ComparisonRefusals [1 ms]\r\n  Passed PearsonLiteralReferences [3 ms]\r\n  Passed PearsonGoodnessOfFitRefusals [1 ms]\r\n  Passed PearsonIndependenceRefusals [\u003C 1 ms]\r\n  Passed NormalTailSupportsComparisonAndOneDegreePearsonReferences [\u003C 1 ms]\r\n  Passed GammaTailSupportsTwoDegreePearsonReference [\u003C 1 ms]\r\n  Passed LiteralReferences [12 ms]\r\n  Passed InvalidInputsRefuse [1 ms]\r\n  Passed NumericalRefusals [10 ms]\r\n  Passed ExistingNormalInverseSupportsLiteralCriticalValues [6 ms]\r\n  Passed ExistingInverseRefusesEndpointsAndInsufficientBudget [\u003C 1 ms]\r\n  Passed SixSourcePinnedDocumentedTypesAndUnchangedDiscovery [3 s]\r\n  Standard Output Messages:\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.ExponentialDistribution64|exposure=Documented|PASS\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.BinomialDistribution64|exposure=Documented|PASS\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.PoissonDistribution64|exposure=Documented|PASS\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.NormalDistribution64|exposure=Documented|PASS\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.GammaDistribution64|exposure=Documented|PASS\r\n MATH-RS948-SOURCE|type=Dw.Tools.Math.Statistics.BetaDistribution64|exposure=Documented|PASS\r\n MATH-RS948-DISCOVERY|documented=6|agentCallable=4|brokerReady=0|retainedPins=8|PASS\r\n\r\n\r\n  Passed CompiledRosterAndExactDeclaredDistributionMembers [14 ms]\r\n  Standard Output Messages:\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.ExponentialDistribution64|constructors=1|properties=1|methods=5|PASS\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.BinomialDistribution64|constructors=1|properties=2|methods=5|PASS\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.PoissonDistribution64|constructors=1|properties=1|methods=5|PASS\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.NormalDistribution64|constructors=1|properties=2|methods=5|PASS\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.GammaDistribution64|constructors=1|properties=2|methods=5|PASS\r\n MATH-RS948-DISTRIBUTION-API|type=Dw.Tools.Math.Statistics.BetaDistribution64|constructors=1|properties=2|methods=5|PASS\r\n MATH-RS948-ROSTER|publicTypes=51|historicalDocumented=6|internalHelper=1|PASS\r\n\r\n\r\n  Passed IntegerShapeNormalization [5 ms]\r\n  Passed FractionalNormalizationAndBudget [\u003C 1 ms]\r\n  Passed ObserveCompiledDistributionSurface [1 ms]\r\n  Standard Output Messages:\r\n Dw.Tools.Math.Statistics.BernoulliDistribution64\r\n Dw.Tools.Math.Statistics.BetaDistribution64\r\n Dw.Tools.Math.Statistics.BinomialDistribution64\r\n Dw.Tools.Math.Statistics.ComparisonStatistics64\r\n Dw.Tools.Math.Statistics.ConfidenceIntervalStatistics64\r\n Dw.Tools.Math.Statistics.ContinuousUniformDistribution64\r\n Dw.Tools.Math.Statistics.CorrelationDefinitionStatus64\r\n Dw.Tools.Math.Statistics.CorrelationOutcome64\r\n Dw.Tools.Math.Statistics.CorrelationStatistics64\r\n Dw.Tools.Math.Statistics.DescriptivePrecisionKind\r\n Dw.Tools.Math.Statistics.DescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.ExactDescriptiveStatistics\r\n Dw.Tools.Math.Statistics.ExponentialDistribution64\r\n Dw.Tools.Math.Statistics.FiniteBivariateStatistics64\r\n Dw.Tools.Math.Statistics.FiniteDescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.FiniteMarkovChain64\r\n Dw.Tools.Math.Statistics.FiniteMarkovPath64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedDescriptiveResult64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedObservation64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedStatistics64\r\n Dw.Tools.Math.Statistics.GammaDistribution64\r\n Dw.Tools.Math.Statistics.LikelihoodResult64\r\n Dw.Tools.Math.Statistics.LikelihoodStatistics64\r\n Dw.Tools.Math.Statistics.LogisticRegressionFitResult64\r\n Dw.Tools.Math.Statistics.MissingObservationPolicy64\r\n Dw.Tools.Math.Statistics.MissingPairPolicy64\r\n Dw.Tools.Math.Statistics.NormalDistribution64\r\n Dw.Tools.Math.Statistics.NormalMeanComparisonResult64\r\n Dw.Tools.Math.Statistics.NormalMeanConfidenceInterval64\r\n Dw.Tools.Math.Statistics.PearsonStatistics64\r\n Dw.Tools.Math.Statistics.PearsonTestResult64\r\n Dw.Tools.Math.Statistics.PoissonDistribution64\r\n Dw.Tools.Math.Statistics.QuantileConvention64\r\n Dw.Tools.Math.Statistics.QuantileStatistics64\r\n Dw.Tools.Math.Statistics.RegressionFitResult64\r\n Dw.Tools.Math.Statistics.RegressionStatistics64\r\n Dw.Tools.Math.Statistics.ResamplingIndexBatch64\r\n Dw.Tools.Math.Statistics.ResamplingStatistics64\r\n Dw.Tools.Math.Statistics.RobustDescriptiveResult64\r\n Dw.Tools.Math.Statistics.RobustStatistics64\r\n Dw.Tools.Math.Statistics.SplitMix64Position\r\n Dw.Tools.Math.Statistics.SplitMix64PositionCodec\r\n Dw.Tools.Math.Statistics.SplitMix64Random\r\n Dw.Tools.Math.Statistics.StreamingCountWindow64\r\n Dw.Tools.Math.Statistics.StreamingHistogram64\r\n Dw.Tools.Math.Statistics.StreamingHistogramResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentCombination64\r\n Dw.Tools.Math.Statistics.StreamingMoments64\r\n Dw.Tools.Math.Statistics.StreamingMomentsResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentsSnapshot64\r\n Dw.Tools.Math.Statistics.StreamingRankCertificate64\r\n\r\n\r\n  Passed NormalReferences [1 ms]\r\n  Passed BinomialReferences [\u003C 1 ms]\r\n  Passed PoissonReferences [1 ms]\r\n  Passed ExponentialReferences [1 ms]\r\n  Passed GammaReferences [1 ms]\r\n  Passed BetaReferences [\u003C 1 ms]\r\n  Passed ExponentialReplay [1 ms]\r\n  Passed BinomialReplay [\u003C 1 ms]\r\n  Passed PoissonReplay [\u003C 1 ms]\r\n  Passed NormalReplay [\u003C 1 ms]\r\n  Passed GammaReplay [2 ms]\r\n  Passed BetaReplay [2 ms]\r\n  Passed FixedCostAndDegenerateBinomial [\u003C 1 ms]\r\n  Passed DirectTailAndSupportAreDistinct [\u003C 1 ms]\r\n  Passed TenDocumentedTypesAndRetainedDiscoveryPins [6 s]\r\n  Standard Output Messages:\r\n MATH-RS964-API|documented=10|historicalPublicTypes=39|currentPublicTypes=44|newAgentCallable=0|newBrokerReady=0|PASS\r\n\r\n\r\n  Passed ExactStaticEstimationOperationSignatures [3 ms]\r\n  Passed PositionalResultRecordShapes [3 ms]\r\n  Passed RobustScalePermutationAndMissingness [4 ms]\r\n  Passed BernoulliFactorizationAndZeroMass [2 ms]\r\n  Passed NormalDensityScaleIdentity [\u003C 1 ms]\r\n  Passed IntervalWidthAndBudget [3 ms]\r\n  Passed UnequalIndependentSampleStandardErrors [\u003C 1 ms]\r\n  Passed PearsonIndependenceTransposeAndTail [\u003C 1 ms]\r\n  Passed PearsonRefusesSparseExpectedCellsAndInsufficientBudget [\u003C 1 ms]\r\n  Passed ObserveCompiledStatisticsRoster [1 ms]\r\n  Standard Output Messages:\r\n Dw.Tools.Math.Statistics.BernoulliDistribution64\r\n Dw.Tools.Math.Statistics.BetaDistribution64\r\n Dw.Tools.Math.Statistics.BinomialDistribution64\r\n Dw.Tools.Math.Statistics.ComparisonStatistics64\r\n Dw.Tools.Math.Statistics.ConfidenceIntervalStatistics64\r\n Dw.Tools.Math.Statistics.ContinuousUniformDistribution64\r\n Dw.Tools.Math.Statistics.CorrelationDefinitionStatus64\r\n Dw.Tools.Math.Statistics.CorrelationOutcome64\r\n Dw.Tools.Math.Statistics.CorrelationStatistics64\r\n Dw.Tools.Math.Statistics.DescriptivePrecisionKind\r\n Dw.Tools.Math.Statistics.DescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.ExactDescriptiveStatistics\r\n Dw.Tools.Math.Statistics.ExponentialDistribution64\r\n Dw.Tools.Math.Statistics.FiniteBivariateStatistics64\r\n Dw.Tools.Math.Statistics.FiniteDescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.FiniteMarkovChain64\r\n Dw.Tools.Math.Statistics.FiniteMarkovPath64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedDescriptiveResult64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedObservation64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedStatistics64\r\n Dw.Tools.Math.Statistics.GammaDistribution64\r\n Dw.Tools.Math.Statistics.LikelihoodResult64\r\n Dw.Tools.Math.Statistics.LikelihoodStatistics64\r\n Dw.Tools.Math.Statistics.LogisticRegressionFitResult64\r\n Dw.Tools.Math.Statistics.MissingObservationPolicy64\r\n Dw.Tools.Math.Statistics.MissingPairPolicy64\r\n Dw.Tools.Math.Statistics.NormalDistribution64\r\n Dw.Tools.Math.Statistics.NormalMeanComparisonResult64\r\n Dw.Tools.Math.Statistics.NormalMeanConfidenceInterval64\r\n Dw.Tools.Math.Statistics.PearsonStatistics64\r\n Dw.Tools.Math.Statistics.PearsonTestResult64\r\n Dw.Tools.Math.Statistics.PoissonDistribution64\r\n Dw.Tools.Math.Statistics.QuantileConvention64\r\n Dw.Tools.Math.Statistics.QuantileStatistics64\r\n Dw.Tools.Math.Statistics.RegressionFitResult64\r\n Dw.Tools.Math.Statistics.RegressionStatistics64\r\n Dw.Tools.Math.Statistics.ResamplingIndexBatch64\r\n Dw.Tools.Math.Statistics.ResamplingStatistics64\r\n Dw.Tools.Math.Statistics.RobustDescriptiveResult64\r\n Dw.Tools.Math.Statistics.RobustStatistics64\r\n Dw.Tools.Math.Statistics.SplitMix64Position\r\n Dw.Tools.Math.Statistics.SplitMix64PositionCodec\r\n Dw.Tools.Math.Statistics.SplitMix64Random\r\n Dw.Tools.Math.Statistics.StreamingCountWindow64\r\n Dw.Tools.Math.Statistics.StreamingHistogram64\r\n Dw.Tools.Math.Statistics.StreamingHistogramResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentCombination64\r\n Dw.Tools.Math.Statistics.StreamingMoments64\r\n Dw.Tools.Math.Statistics.StreamingMomentsResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentsSnapshot64\r\n Dw.Tools.Math.Statistics.StreamingRankCertificate64\r\n\r\n\r\n  Passed ExistingMedianConventionIsExplicit [\u003C 1 ms]\r\n  Passed ExistingQuantileRefusesEmptyAndNonfinite [\u003C 1 ms]\r\n  Passed ExistingDescriptiveSingletonAndConstant [\u003C 1 ms]\r\n  Passed ExistingMissingPolicyDistinguishesNullAndNaN [5 ms]\r\n  Passed ExistingBernoulliMassSupportsReferenceButIsNotLikelihood [\u003C 1 ms]\r\n  Passed RobustTranslationAndReflection [\u003C 1 ms]\r\n  Passed BernoulliOrderedJointMass [\u003C 1 ms]\r\n  Passed NormalJointDensityAtMean [\u003C 1 ms]\r\n  Passed ConfidenceIntervalTranslation [2 ms]\r\n  Passed IndependentMeansAndPearsonTwoDegrees [\u003C 1 ms]\r\n  Passed ExponentialProductMatchesIndependentMedian [1 ms]\r\n  Passed ExponentialProductPreservesSmallCdfAndDirectTail [\u003C 1 ms]\r\n  Passed ExponentialProductSupportAndRefusals [1 ms]\r\n  Passed MedianReferenceMatchesIndependentLogSeries [\u003C 1 ms]\r\n  Passed SmallCdfReferenceRetainsCancellationSensitiveValue [\u003C 1 ms]\r\n  Passed DirectTailReferenceRemainsPositive [\u003C 1 ms]\r\n  Passed EndpointAndReplayReferencesAreExplicit [\u003C 1 ms]\r\n  Passed TransformAndEndpointWordsHaveExactIndependentWitnesses [\u003C 1 ms]\r\n  Passed CheckpointReplayUsesIdenticalSamplesAndNextWords [\u003C 1 ms]\r\n  Passed LegacyRawStreamConsumesExactlyOneWordWithoutCache [\u003C 1 ms]\r\n  Passed InvalidIdentityOrBudgetsDoNotDraw [\u003C 1 ms]\r\n  Passed CounterExhaustionDoesNotWrap [\u003C 1 ms]\r\n  Passed NumericalRefusalAfterDrawDoesNotRollbackOrRedraw [\u003C 1 ms]\r\n  Passed ExactPropagationAndDefensiveMatrix [4 ms]\r\n  Passed ReplayAndZeroSteps [1 ms]\r\n  Passed InvalidMassAndBudgetRefuse [\u003C 1 ms]\r\n  Passed ExactPointMassEvolutionMatchesFrozenNumerators [\u003C 1 ms]\r\n  Passed AbsorbingStateAndZeroWeightsPreserveMass [\u003C 1 ms]\r\n  Passed FrozenBoundedWordsSelectHalfOpenIntervalsAndReplay [\u003C 1 ms]\r\n  Passed CounterExhaustionDoesNotChangeOriginalCheckpoint [\u003C 1 ms]\r\n  Passed FrozenIntegerShapeReferences [\u003C 1 ms]\r\n  Passed NonintegerShapeAndRateScaling [\u003C 1 ms]\r\n  Passed DirectSmallTailsAndUpperBoundary [\u003C 1 ms]\r\n  Passed MaximumShapeIndependentFiniteErlangSum [\u003C 1 ms]\r\n  Passed SupportBudgetsAndRefusals [\u003C 1 ms]\r\n  Passed ExponentialReductionAndSmallProbability [\u003C 1 ms]\r\n  Passed IndependentErlangAndHalfIntegerCrossings [\u003C 1 ms]\r\n  Passed MaximumShapeIndependentTailAndMonotoneCrossings [\u003C 1 ms]\r\n  Passed EndpointsBudgetsAndUnrepresentableProjection [\u003C 1 ms]\r\n  Passed OneWordExponentialReductionAndZeroEndpoint [\u003C 1 ms]\r\n  Passed IndependentErlangCrossing [\u003C 1 ms]\r\n  Passed CheckpointReplayHasNoHiddenState [\u003C 1 ms]\r\n  Passed InvalidRequestsAndCounterExhaustionDoNotDraw [\u003C 1 ms]\r\n  Passed NumericalRefusalConsumesOneWordWithoutRollbackOrRetry [\u003C 1 ms]\r\n  Passed BernoulliLiteralReferences [\u003C 1 ms]\r\n  Passed ZeroMassAndUnderflowAreDistinct [1 ms]\r\n  Passed NormalLiteralReferencesAndOverflow [\u003C 1 ms]\r\n  Passed InputBoundAndSingleEnumeration [1 ms]\r\n  Passed BernoulliMassSupportsLiteralLikelihoodReferences [\u003C 1 ms]\r\n  Passed NormalDensitySupportsLiteralLogReference [\u003C 1 ms]\r\n  Passed GroupedAnalyticOptimumAndObservedStationarity [12 ms]\r\n  Passed InterceptFreeGroupedOptimumAndImmutableOutput [\u003C 1 ms]\r\n  Passed BalancedInitialSolutionUsesZeroAcceptedIterations [\u003C 1 ms]\r\n  Passed IterationBudgetExhaustionReturnsNoModel [\u003C 1 ms]\r\n  Passed CompleteAndQuasiSeparationOutsideAdmission [\u003C 1 ms]\r\n  Passed FullRankMixedButNonspanningAndNonreplicatedRefuse [\u003C 1 ms]\r\n  Passed MixedWitnessRankDeficiencyAndNumericalRefusal [\u003C 1 ms]\r\n  Passed InvalidInputAndShapeRefuseBeforeIteration [\u003C 1 ms]\r\n  Passed InvalidPoliciesRefuseBeforeIteration [\u003C 1 ms]\r\n  Passed MaximumRowsAndConservativeSpanningAdmission [1 ms]\r\n  Passed FrozenStandardNormalReferences [\u003C 1 ms]\r\n  Passed DirectExtremeTailMatchesIndependentReference [\u003C 1 ms]\r\n  Passed LocationScaleAndSymmetry [\u003C 1 ms]\r\n  Passed InvalidDomainAndWorkRefuse [\u003C 1 ms]\r\n  Passed IndependentStandardNormalQuantiles [7 ms]\r\n  Passed LocationScaleProjection [3 ms]\r\n  Passed InvalidEndpointsAndWorkRefuse [\u003C 1 ms]\r\n  Passed UnrepresentableProjectionRefuses [3 ms]\r\n  Passed FrozenRawWordsAndLocationScale [\u003C 1 ms]\r\n  Passed CheckpointReplayHasNoCachedSpare [\u003C 1 ms]\r\n  Passed InvalidRequestsDoNotDraw [\u003C 1 ms]\r\n  Passed ExhaustionAndProjectionRefusalRetainConsumedWords [\u003C 1 ms]\r\n  Passed FrozenAnalyticReferences [\u003C 1 ms]\r\n  Passed DirectTailSurvivesRoundedLowerTail [\u003C 1 ms]\r\n  Passed ZeroAndNegativeSupportAreAnalytic [\u003C 1 ms]\r\n  Passed UpperBoundaryDoesNotTruncateLaw [\u003C 1 ms]\r\n  Passed InvalidAndExhaustedWorkRefuse [\u003C 1 ms]\r\n  Passed FrozenMedianAndIndependentCrossings [\u003C 1 ms]\r\n  Passed AmbiguousThresholdRefuses [\u003C 1 ms]\r\n  Passed EndpointsAndInvalidInputs [\u003C 1 ms]\r\n  Passed SharedWorkBudgetRefuses [\u003C 1 ms]\r\n  Passed FrozenSeedZeroCrossingsAndReplay [\u003C 1 ms]\r\n  Passed ZeroLawConsumesOneWord [\u003C 1 ms]\r\n  Passed InvalidRequestsDoNotDraw [\u003C 1 ms]\r\n  Passed InverseBudgetRefusalConsumesWordWithoutRetry [\u003C 1 ms]\r\n  Passed ExhaustedCounterDoesNotWrap [\u003C 1 ms]\r\n  Passed OrthogonalMultipleReference [1 ms]\r\n  Passed ExactQuadraticReference [\u003C 1 ms]\r\n  Passed NoisyReferenceSseMeasuredOnOriginalDesign [\u003C 1 ms]\r\n  Passed NoInterceptAndIndependentImmutableCoefficients [\u003C 1 ms]\r\n  Passed CubicAndMaximumSquareDesign [1 ms]\r\n  Passed DuplicatePredictorsAndRepeatedPolynomialPredictorsRefuse [\u003C 1 ms]\r\n  Passed CallerRankThresholdCanRefuseNearDependentColumns [\u003C 1 ms]\r\n  Passed NullAndInvalidShapeRefuse [2 ms]\r\n  Passed NonfiniteDegreeAndThresholdRefuseBeforeFit [1 ms]\r\n  Passed NonfiniteBasisProjectionAndResidualRefuse [\u003C 1 ms]\r\n  Passed FiveDocumentedTypesAndRetainedDiscoveryPins [4 s]\r\n  Standard Output Messages:\r\n MATH-RS981-API|documented=5|publicTypes=51|newAgentCallable=0|newBrokerReady=0|PASS\r\n\r\n\r\n  Passed ExactRegressionServiceSignatures [3 ms]\r\n  Passed ExactResamplingServiceSignaturesAndConstants [\u003C 1 ms]\r\n  Passed ExactImmutableRegressionResultShapes [1 ms]\r\n  Passed ExactImmutableResamplingResultShape [\u003C 1 ms]\r\n  Passed RowReversalAndPredictorReorderingPreserveFit [\u003C 1 ms]\r\n  Passed AffineResponseTransformScalesResidualEnergy [1 ms]\r\n  Passed CubicTranslationUsesBinomialChangeOfBasis [\u003C 1 ms]\r\n  Passed LogisticComplementAndRowReversalPreserveLikelihood [3 ms]\r\n  Passed HomogeneousOutcomesAndExhaustedIterationLeaveInputsUntouched [1 ms]\r\n  Passed LastCounterRejectionCannotWrapAndCheckpointRemainsReusable [2 ms]\r\n  Passed PortableCrossOperationReplayMatchesFrozenBinaryChoices [\u003C 1 ms]\r\n  Passed ObservePinnedReuseAndCompiledRandomSurface [771 ms]\r\n  Standard Output Messages:\r\n Dw.Tools.Math.Statistics.BernoulliDistribution64\r\n Dw.Tools.Math.Statistics.BetaDistribution64\r\n Dw.Tools.Math.Statistics.BinomialDistribution64\r\n Dw.Tools.Math.Statistics.ComparisonStatistics64\r\n Dw.Tools.Math.Statistics.ConfidenceIntervalStatistics64\r\n Dw.Tools.Math.Statistics.ContinuousUniformDistribution64\r\n Dw.Tools.Math.Statistics.CorrelationDefinitionStatus64\r\n Dw.Tools.Math.Statistics.CorrelationOutcome64\r\n Dw.Tools.Math.Statistics.CorrelationStatistics64\r\n Dw.Tools.Math.Statistics.DescriptivePrecisionKind\r\n Dw.Tools.Math.Statistics.DescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.ExactDescriptiveStatistics\r\n Dw.Tools.Math.Statistics.ExponentialDistribution64\r\n Dw.Tools.Math.Statistics.FiniteBivariateStatistics64\r\n Dw.Tools.Math.Statistics.FiniteDescriptiveStatistics64\r\n Dw.Tools.Math.Statistics.FiniteMarkovChain64\r\n Dw.Tools.Math.Statistics.FiniteMarkovPath64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedDescriptiveResult64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedObservation64\r\n Dw.Tools.Math.Statistics.FrequencyWeightedStatistics64\r\n Dw.Tools.Math.Statistics.GammaDistribution64\r\n Dw.Tools.Math.Statistics.LikelihoodResult64\r\n Dw.Tools.Math.Statistics.LikelihoodStatistics64\r\n Dw.Tools.Math.Statistics.LogisticRegressionFitResult64\r\n Dw.Tools.Math.Statistics.MissingObservationPolicy64\r\n Dw.Tools.Math.Statistics.MissingPairPolicy64\r\n Dw.Tools.Math.Statistics.NormalDistribution64\r\n Dw.Tools.Math.Statistics.NormalMeanComparisonResult64\r\n Dw.Tools.Math.Statistics.NormalMeanConfidenceInterval64\r\n Dw.Tools.Math.Statistics.PearsonStatistics64\r\n Dw.Tools.Math.Statistics.PearsonTestResult64\r\n Dw.Tools.Math.Statistics.PoissonDistribution64\r\n Dw.Tools.Math.Statistics.QuantileConvention64\r\n Dw.Tools.Math.Statistics.QuantileStatistics64\r\n Dw.Tools.Math.Statistics.RegressionFitResult64\r\n Dw.Tools.Math.Statistics.RegressionStatistics64\r\n Dw.Tools.Math.Statistics.ResamplingIndexBatch64\r\n Dw.Tools.Math.Statistics.ResamplingStatistics64\r\n Dw.Tools.Math.Statistics.RobustDescriptiveResult64\r\n Dw.Tools.Math.Statistics.RobustStatistics64\r\n Dw.Tools.Math.Statistics.SplitMix64Position\r\n Dw.Tools.Math.Statistics.SplitMix64PositionCodec\r\n Dw.Tools.Math.Statistics.SplitMix64Random\r\n Dw.Tools.Math.Statistics.StreamingCountWindow64\r\n Dw.Tools.Math.Statistics.StreamingHistogram64\r\n Dw.Tools.Math.Statistics.StreamingHistogramResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentCombination64\r\n Dw.Tools.Math.Statistics.StreamingMoments64\r\n Dw.Tools.Math.Statistics.StreamingMomentsResult64\r\n Dw.Tools.Math.Statistics.StreamingMomentsSnapshot64\r\n Dw.Tools.Math.Statistics.StreamingRankCertificate64\r\n\r\n\r\n  Passed IndependentMultipleAndPolynomialReferences [11 ms]\r\n  Passed IndependentGroupedLogisticScoreReference [4 ms]\r\n  Passed ExhaustiveSmallBootstrapAndPermutationReferences [10 ms]\r\n  Passed ExistingBoundedDrawMatchesFrozenTwoPositionReplay [3 ms]\r\n  Passed ExistingBoundedDrawsSupportFrozenDescendingPermutationChoices [\u003C 1 ms]\r\n  Passed ExhaustiveDescendingSwapChoicesMapBijectivelyToThreePositionPermutations [1 ms]\r\n  Passed SmallBoundRejectedWordCountsAgainstPrivateReplayBudget [\u003C 1 ms]\r\n  Passed NonorthogonalMultipleWithExactNonzeroResidual [1 ms]\r\n  Passed InterceptFreeNonorthogonalReference [\u003C 1 ms]\r\n  Passed CubicFourthDifferenceResidualReference [\u003C 1 ms]\r\n  Passed DistinctThreeGroupSymmetricLogisticReference [4 ms]\r\n  Passed TwoPredictorLogisticSixteenRowSaturatedOddsReference [3 ms]\r\n  Passed ScaledInterceptFreeLogisticReference [\u003C 1 ms]\r\n  Passed PublishedFiveResiduesAndPairedIndexMapping [1 ms]\r\n  Passed NonzeroCheckpointWithPublishedFourthRawWord [\u003C 1 ms]\r\n  Passed TwoSingletonChoicePermutationsHaveFrozenReplicateOrder [\u003C 1 ms]\r\n  Passed BootstrapSeedZeroMatchesIndependentRawWordReference [\u003C 1 ms]\r\n  Passed PermutationSeedZeroMatchesIndependentDescendingSwapReference [\u003C 1 ms]\r\n  Passed BootstrapContinuationAndImmutableReplicateMajorStorage [2 ms]\r\n  Passed PermutationContinuationAndEveryReplicateIsBijection [1 ms]\r\n  Passed RejectedRawWordCountsAgainstGlobalBatchBudget [\u003C 1 ms]\r\n  Passed PermutationGlobalBudgetCountsRejectionBeforeLaterSwap [\u003C 1 ms]\r\n  Passed SingletonBootstrapConsumesWordsButSingletonPermutationDoesNot [\u003C 1 ms]\r\n  Passed CounterRoomAndMinimumBudgetArePreflighted [\u003C 1 ms]\r\n  Passed MaximumBatchAndPermutationSizes [2 ms]\r\n  Passed InvalidSizesBudgetCheckpointAndAccessRefuse [1 ms]\r\n  Passed LiteralReferences [3 ms]\r\n  Passed MissingAndInvalidInputsRefuse [2 ms]\r\n  Passed BudgetAndOverflowRefuse [\u003C 1 ms]\r\n  Passed CallerEnumeratedOnce [3 ms]\r\n  Passed LiteralMedianAndDeviationVectorsUseExistingType7Kernel [\u003C 1 ms]\r\n  Passed LiteralDegenerateDeviationVectorsHaveZeroQuantile [\u003C 1 ms]\r\n  Passed ExistingDefaultQuantileBudgetAndOverflowBoundary [2 ms]\r\n  Passed ExistingExplicitMissingPolicyRefusesAllMissingAndInvalidPolicy [\u003C 1 ms]\r\n  Passed ExistingMissingSourceBudgetIncludesSkippedRows [8 ms]\r\n  Passed FullWindowsMatchIndependentReferences [1 ms]\r\n  Passed ArithmeticRefusalPreservesWindowAndBudget [1 ms]\r\n  Passed SingletonAndInvalidInput [\u003C 1 ms]\r\n  Passed CountsAndEdgesAreDefensive [3 ms]\r\n  Passed EveryRankCertificateMatchesIndependentCounts [2 ms]\r\n  Passed RefusalsAndEmptyShape [\u003C 1 ms]\r\n  Passed UnequalPartitionsMatchIndependentMoments [\u003C 1 ms]\r\n  Passed EmptyIdentityAndBudget [\u003C 1 ms]\r\n  Passed MalformedAndOverflowRefusals [\u003C 1 ms]\r\n  Passed TiedRepresentativeHasExactRankIntervalAndBudgetBoundary [1 ms]\r\n  Passed TailBinsAndExactEdgesConserveMass [1 ms]\r\n  Passed RankAccuracyDoesNotImplyValueAccuracy [\u003C 1 ms]\r\n  Passed BucketMinimumCertificateMatchesIndependentCountsForEveryRank [1 ms]\r\n  Passed SevenDocumentedTypesAndRetainedPins [4 s]\r\n  Passed CompiledOperationsHaveExplicitBoundedSignatures [1 ms]\r\n  Passed HistogramAccuracyRefusalAndExtremeValuesPreserveState [1 ms]\r\n  Passed WindowRefusalDuringInitialFillAndAfterWrap [\u003C 1 ms]\r\n  Passed MomentCombinationRejectsInconsistentAndNonfiniteRecords [\u003C 1 ms]\r\n  Passed MarkovSegmentedReplayMatchesSinglePath [\u003C 1 ms]\r\n  Passed MarkovBudgetAndCounterRefusalDoNotReturnPartialPath [\u003C 1 ms]\r\n  Passed RetainedSourcePinsResolveAtObservationCommit [264 ms]\r\n  Passed ExactRankBracketsAndExistingBatchQuantileConventions [3 ms]\r\n  Passed CandidateHalfOpenHistogramReferenceConservesMass [1 ms]\r\n  Passed CandidateFullSlidingWindowReferencesUseIndependentRecomputation [3 ms]\r\n  Passed PartitionReferenceDoesNotAssumeMergeApiAndOrderedCheckpointReplays [1 ms]\r\n  Passed FiniteMarkovReferenceEnumeratesPathsAndExistingRandomReplays [1 ms]\r\n  Passed ExhaustiveSmallHistogramRanksMatchSortedOracle [3 ms]\r\n  Passed CountWindowsMatchIntegerSufficientStatisticsAcrossWraps [1 ms]\r\n  Passed EveryPartitionMatchesExactIntegerMomentOracle [\u003C 1 ms]\r\n  Passed MarkovPropagationMatchesIndependentPathEnumeration [\u003C 1 ms]\r\n  Passed FullCountWindowsMatchIndependentLiteralAggregates [\u003C 1 ms]\r\n  Passed SingletonAndRepeatedValuesRetainExistingShape [\u003C 1 ms]\r\n  Passed UnequalPartitionsHaveIndependentCombinedMoments [\u003C 1 ms]\r\n  Passed OrderedCheckpointReplayRemainsSeparateFromPartitionCombination [\u003C 1 ms]\r\n  Passed SeedZeroMatchesIndependentFiveWordReferenceVector [\u003C 1 ms]\r\n  Passed SeedOneMatchesIndependentFiveWordReferenceVector [\u003C 1 ms]\r\n  Passed SeedFortyTwoMatchesPublishedFiveWordReferenceVector [\u003C 1 ms]\r\n  Passed SameSeedProducesIdenticalByteIndependentStreams [\u003C 1 ms]\r\n  Passed DifferentSeedsStartAtDistinctPublishedValues [\u003C 1 ms]\r\n  Passed SeedAndCounterConstructorReproducesExactStreamSuffix [\u003C 1 ms]\r\n  Passed SnapshotRestoresNextDrawRatherThanLastDraw [\u003C 1 ms]\r\n  Passed UnsupportedSnapshotAlgorithmFailsClosed [\u003C 1 ms]\r\n  Passed MaximumCounterRefusesWithoutWrapping [\u003C 1 ms]\r\n  Passed MaximumSeedIsSupportedUnderModularArithmetic [\u003C 1 ms]\r\n  Passed UnitIntervalOutputIsAlwaysBelowOne [\u003C 1 ms]\r\n  Passed UnitIntervalUsesHigh53BitsOfReferenceWord [\u003C 1 ms]\r\n  Passed UnitIntervalAndWordDrawsShareOneCounterAndStream [\u003C 1 ms]\r\n  Passed PublicAlgorithmIdentifierIsVersioned [\u003C 1 ms]\r\n  Passed BernoulliZeroAndOneHaveExactProbabilityMass [\u003C 1 ms]\r\n  Passed BernoulliOutsideSupportHasZeroProbabilityMass [\u003C 1 ms]\r\n  Passed IntegerCdfMatchesIndependentBernoulliStepFunction [\u003C 1 ms]\r\n  Passed BernoulliBoundaryCdfsAreExact [\u003C 1 ms]\r\n  Passed InteriorBernoulliQuantileUsesInclusiveCdfThreshold [\u003C 1 ms]\r\n  Passed DegenerateBernoulliQuantilesSelectPositiveMassSupport [\u003C 1 ms]\r\n  Passed BernoulliCdfIsMonotoneAndBounded [\u003C 1 ms]\r\n  Passed SamplingAtZeroProbabilityIsAlwaysZeroButConsumesDraws [\u003C 1 ms]\r\n  Passed SamplingAtUnitProbabilityIsAlwaysOneButConsumesDraws [\u003C 1 ms]\r\n  Passed HalfProbabilitySamplingMatchesIndependentSeedZeroGoldenBits [\u003C 1 ms]\r\n  Passed SameSeedAndDistributionReproduceSampleSequence [\u003C 1 ms]\r\n  Passed BoundarySamplesAdvanceTheSameStreamAsRawWordDraws [\u003C 1 ms]\r\n  Passed NullGeneratorIsRefused [\u003C 1 ms]\r\n  Passed NonfiniteAndOutOfRangeBernoulliParametersAreRefused [\u003C 1 ms]\r\n  Passed NonfiniteAndOutOfRangeQuantileArgumentsAreRefused [\u003C 1 ms]\r\n  Passed BernoulliParameterIsImmutableAcrossSampling [\u003C 1 ms]\r\n  Passed DistributionAssemblyRemainsProviderAndAgentNeutral [\u003C 1 ms]\r\n  Passed FiniteUniformDensityHasExplicitHalfOpenConvention [\u003C 1 ms]\r\n  Passed UniformCdfMatchesIndependentQuarterAndMidpointHandOracles [\u003C 1 ms]\r\n  Passed UniformCdfSaturatesExactlyOutsideSupport [\u003C 1 ms]\r\n  Passed ContinuousQuantileAcceptsBothMathematicalEndpoints [\u003C 1 ms]\r\n  Passed UniformQuantileMatchesIndependentAffineQuartiles [\u003C 1 ms]\r\n  Passed UniformDensityIsOrderIndependent [\u003C 1 ms]\r\n  Passed UniformRejectsEqualReversedAndNonfiniteEndpoints [\u003C 1 ms]\r\n  Passed WidthBeyondBinary64CannotBeAdmitted [\u003C 1 ms]\r\n  Passed SubnormalWidthWithOverflowingDensityIsRefused [\u003C 1 ms]\r\n  Passed UniformQuantileRequiresFiniteUnitProbability [\u003C 1 ms]\r\n  Passed UniformCdfAndDensityRefuseNonfiniteArguments [\u003C 1 ms]\r\n  Passed UniformSampleMatchesIndependentHigh53BitSeedZeroOracle [\u003C 1 ms]\r\n  Passed UniformSampleIsReproducibleAcrossIndependentGenerators [\u003C 1 ms]\r\n  Passed UniformSamplingAlwaysRemainsFiniteHalfOpen [\u003C 1 ms]\r\n  Passed RoundedSampleUpperEndpointIsClampedBelowMaximum [\u003C 1 ms]\r\n  Passed UniformSampleRefusesMissingGenerator [\u003C 1 ms]\r\n  Passed UniformAndBernoulliMixedDrawsPreserveOneSharedCounter [\u003C 1 ms]\r\n  Passed ExhaustedCounterCannotBeBypassedByUniformSample [\u003C 1 ms]\r\n  Passed PositionCodecFormatsExactlyTwoLowercaseUnsignedHexWords [\u003C 1 ms]\r\n  Passed PositionCodecParsesIndependentExternalLiteral [\u003C 1 ms]\r\n  Passed CodecRoundTripReproducesTheNextGoldenWord [\u003C 1 ms]\r\n  Passed CodecRoundTripRetainsMaximumUnsignedPosition [\u003C 1 ms]\r\n  Passed CodecRejectsUnsupportedAlgorithmOnEitherBoundary [\u003C 1 ms]\r\n  Passed CodecRejectsNoncanonicalUppercaseHex [\u003C 1 ms]\r\n  Passed CodecRejectsWhitespaceInvalidDigitsAndTruncation [\u003C 1 ms]\r\n  Passed CodecRejectsMissingAndExtraSegments [\u003C 1 ms]\r\n  Passed CodecRejectsNullInput [\u003C 1 ms]\r\n  Passed BernoulliDegenerateQuantilesRemainAtPositiveMassSupport [\u003C 1 ms]\r\n  Passed BernoulliDegenerateSamplingStillConsumesOneWord [\u003C 1 ms]\r\n  Passed DistributionAssemblyHasNoProviderAgentOrDecisionDependency [\u003C 1 ms]\r\n  Passed VersionedTransformAndLegacyRawVectorRemainStable [\u003C 1 ms]\r\n  Passed PublishedSeedZeroGoldenWordsMapToIndependentResidues [\u003C 1 ms]\r\n  Passed SmallBoundsAndUnitBoundConsumeExactlyOneRawWord [\u003C 1 ms]\r\n  Passed ReducedDomainRejectionHasExactlyEqualResiduePreimages [13 ms]\r\n  Passed RejectedWordsAdvanceCounterAndExhaustBoundedBudget [\u003C 1 ms]\r\n  Passed FailedValidationDoesNotAdvanceGenerator [\u003C 1 ms]\r\n  Passed InclusiveRangesHandleSmallAndExtremeValuesWithoutOverflow [\u003C 1 ms]\r\n  Passed CheckpointReplayRestoresAcceptedAndRejectedRawSequence [\u003C 1 ms]\r\n  Passed CounterExhaustionAndIncompatibleCheckpointRefuse [\u003C 1 ms]\r\n  Passed InclusiveSelectionPreservesOneRawCounterStream [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 344\r\n     Passed: 344\r\n Total time: 21,8891 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-retained-scientific-kernel-boundaries",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.scientific.tests/dw.tools.math.scientific.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M6W02C01T1Tests.FiveChooseTwoIsTen|FullyQualifiedName~M6W02C01T1Tests.FiftyTwoChooseFiveIndependentOracle|FullyQualifiedName~M6W02C01T1Tests.BinomialArgumentOverHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.FactorialBeyondHardBoundRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialOutputBudgetRefuses|FullyQualifiedName~M6W02C01T1Tests.BinomialStepBudgetRefuses|FullyQualifiedName~M6W02C02T1Tests.GammaAtTwentyMatchesIndependentFactorialReference|FullyQualifiedName~M6W02C02T1Tests.GammaBelowHalfOutsideQualifiedSubsetRefuses|FullyQualifiedName~M6W02C02T1Tests.AboveHardRealPolicyLimitRefuses|FullyQualifiedName~M6W02C02T1Tests.NoRealApproximationClaimsProvenErrorBound|FullyQualifiedName~M6W02C02T1Tests.ExponentialAboveRealHardBoundRefuses|FullyQualifiedName~M6W02C02T2Tests.GammaAboveTwentyOutsideRange|FullyQualifiedName~M6W02C02T2Tests.GammaResultUncertified|FullyQualifiedName~M6W02C02T2Tests.ExpOutsideLimit|FullyQualifiedName~M6W02C03S02T1Tests|FullyQualifiedName~M6W02C03S02T2Tests|FullyQualifiedName~M17SignalObservationTests|FullyQualifiedName~M17FftRedContractTests|FullyQualifiedName~M17FilterSpectrumCorrelationRedTests|FullyQualifiedName~M17FftGreenTests|FullyQualifiedName~M17FirGreenTests|FullyQualifiedName~M17SpectrumGreenTests|FullyQualifiedName~M17AutocorrelationGreenTests|FullyQualifiedName~M17SignalReferenceVerifyTests|FullyQualifiedName~M17SignalInvariantVerifyTests|FullyQualifiedName~M17SignalApiDispositionTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 16407,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=16407\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.scientific -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific\\Release\\net11.0\\dw.tools.math.scientific.dll\r\n  dw.tools.math.scientific.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.scientific.tests\\Release\\net11.0\\dw.tools.math.scientific.tests.dll\r\n  Passed IndependentSignedReferences [11 ms]\r\n  Passed ZeroAndImpulseRemainUnnormalized [\u003C 1 ms]\r\n  Passed AllLengthsMatchRetainedReversedConvolution [4 ms]\r\n  Passed MaximumWorkAndMagnitude [2 ms]\r\n  Passed RefusalsAreNonpartial [\u003C 1 ms]\r\n  Passed ShiftedImpulseHasIndependentUnshiftedForwardBins [2 ms]\r\n  Passed IndependentInverseBinsHavePositiveExponentAndOneNormalization [\u003C 1 ms]\r\n  Passed ComplexToneSelectsPositiveFrequency [\u003C 1 ms]\r\n  Passed EveryAdmittedLengthMatchesDirectAndExactButterflyReference [3 ms]\r\n  Passed LengthRefusalsNeverPadOrFallback [\u003C 1 ms]\r\n  Passed InputAndBudgetRefusalsAreNonpartial [\u003C 1 ms]\r\n  Passed PreCancellationPrecedesLengthAndBudgetValidation [\u003C 1 ms]\r\n  Passed ForwardOutputMayExceedInverseAdmission [1 ms]\r\n  Passed RetainedOddLengthAndPowerOfTwoImpulseReferences [\u003C 1 ms]\r\n  Passed RetainedNonfiniteAndComponentRefusalsAreNonpartial [1 ms]\r\n  Passed CandidateRadixTwoWorkReference [\u003C 1 ms]\r\n  Passed CausalFirPrefixDiscardsTailAndSupportsLongerTaps [\u003C 1 ms]\r\n  Passed RawSpectrumPreservesOddLengthAndSignedComplexTone [\u003C 1 ms]\r\n  Passed RawAutocorrelationSupportsSignedValuesAndZero [\u003C 1 ms]\r\n  Passed CandidateProductAndProjectionBudgetReferences [1 ms]\r\n  Passed LongerTapsDiscardTail [1 ms]\r\n  Passed ImpulseAndSignedSequence [\u003C 1 ms]\r\n  Passed MaximumWorkAndMagnitude [1 ms]\r\n  Passed AllLengthPairsMatchRetainedConvolutionPrefix [18 ms]\r\n  Passed RefusalsAreNonpartial [\u003C 1 ms]\r\n  Passed TwelveDocumentedTypesAndRetainedPins [8 s]\r\n  Passed CompiledOperationsHaveExplicitBoundedSignatures [4 ms]\r\n  Passed FftRoundTripAndParsevalHoldWithinBothAdmissionDomains [7 ms]\r\n  Passed SpectrumParsevalAndRealInputSymmetryHoldAcrossOddAndEvenLengths [20 ms]\r\n  Passed FirIsLinearForEveryAdmittedLengthPair [58 ms]\r\n  Passed AutocorrelationPreservesReversalAndEnergySumIdentity [5 ms]\r\n  Passed RepeatedCallsPreserveInputsAndReplayValues [2 ms]\r\n  Passed RetainedSourcePinsResolveAtObservationCommit [698 ms]\r\n  Passed IndependentAnalyticBinsAndInverseObserveDirectContract [6 ms]\r\n  Passed RetainedBoundAndNonpartialCancellationAreNotExtended [\u003C 1 ms]\r\n  Passed ZeroExtendedConvolutionReferenceObservesRetainedKernel [2 ms]\r\n  Passed CandidateCausalFirUsesZeroInitialStateAndInputLength [3 ms]\r\n  Passed CandidateUnshiftedSquaredMagnitudeIsNotPowerSpectralDensity [1 ms]\r\n  Passed CandidateRawAutocorrelationDoesNotImplyNormalization [3 ms]\r\n  Passed AlternatingComplexSequenceHasOnlyNyquistBin [1 ms]\r\n  Passed ConstantSpectrumHasOnlyDcForEveryLength [2 ms]\r\n  Passed ConstantInputFirUsesExactIntegerPrefixSums [22 ms]\r\n  Passed AlternatingAutocorrelationHasExactSignedTriangularReference [2 ms]\r\n  Passed IndependentOddAndSingletonReferences [\u003C 1 ms]\r\n  Passed NegativeToneRemainsInUnshiftedNegativeFrequencyBin [\u003C 1 ms]\r\n  Passed AllLengthsImpulseAndExactBudget [2 ms]\r\n  Passed SquaredMagnitudeUsesItsOwnCeiling [1 ms]\r\n  Passed RefusalsAreNonpartial [\u003C 1 ms]\r\n  Passed FactorialBeyondHardBoundRefuses [4 ms]\r\n  Passed FiveChooseTwoIsTen [5 ms]\r\n  Passed FiftyTwoChooseFiveIndependentOracle [\u003C 1 ms]\r\n  Passed BinomialArgumentOverHardBoundRefuses [\u003C 1 ms]\r\n  Passed BinomialOutputBudgetRefuses [\u003C 1 ms]\r\n  Passed BinomialStepBudgetRefuses [\u003C 1 ms]\r\n  Passed GammaAtTwentyMatchesIndependentFactorialReference [4 ms]\r\n  Passed GammaBelowHalfOutsideQualifiedSubsetRefuses [1 ms]\r\n  Passed ExponentialAboveRealHardBoundRefuses [\u003C 1 ms]\r\n  Passed AboveHardRealPolicyLimitRefuses [2 ms]\r\n  Passed NoRealApproximationClaimsProvenErrorBound [\u003C 1 ms]\r\n  Passed GammaAboveTwentyOutsideRange [4 ms]\r\n  Passed GammaResultUncertified [\u003C 1 ms]\r\n  Passed ExpOutsideLimit [\u003C 1 ms]\r\n  Passed ForwardImpulseFour [1 ms]\r\n  Passed ForwardImpulseThree [\u003C 1 ms]\r\n  Passed ForwardImpulseOne [\u003C 1 ms]\r\n  Passed ForwardImpulseThirtyTwo [\u003C 1 ms]\r\n  Passed ForwardTwoSamples [\u003C 1 ms]\r\n  Passed ForwardShiftedImpulseFour [\u003C 1 ms]\r\n  Passed ForwardOnesFour [\u003C 1 ms]\r\n  Passed ForwardZeroFour [\u003C 1 ms]\r\n  Passed ForwardAlternatingFour [\u003C 1 ms]\r\n  Passed ForwardRampFourSign [\u003C 1 ms]\r\n  Passed ForwardImaginaryImpulse [\u003C 1 ms]\r\n  Passed ForwardMixedComplexImpulse [\u003C 1 ms]\r\n  Passed InverseUnitSpectrum [\u003C 1 ms]\r\n  Passed InverseDcSpectrum [\u003C 1 ms]\r\n  Passed InverseTwoPoints [\u003C 1 ms]\r\n  Passed InverseZeroFour [\u003C 1 ms]\r\n  Passed InverseImaginarySpectrum [\u003C 1 ms]\r\n  Passed DirectInverseComplexRoundTrip [\u003C 1 ms]\r\n  Passed DftForwardSignMetadata [\u003C 1 ms]\r\n  Passed DftInverseSignMetadata [\u003C 1 ms]\r\n  Passed DftRuleFromRuntime [\u003C 1 ms]\r\n  Passed DftApproximationNotTheorem [\u003C 1 ms]\r\n  Passed DftAdmitsLimitComponent [\u003C 1 ms]\r\n  Passed DftNullRefused [\u003C 1 ms]\r\n  Passed DftEmptyRefused [\u003C 1 ms]\r\n  Passed DftOverMaxLengthRefused [\u003C 1 ms]\r\n  Passed DftNaNRealRefused [\u003C 1 ms]\r\n  Passed DftNaNImaginaryRefused [\u003C 1 ms]\r\n  Passed DftInfinityRealRefused [\u003C 1 ms]\r\n  Passed DftInfinityImaginaryRefused [\u003C 1 ms]\r\n  Passed DftRealBudgetRefused [\u003C 1 ms]\r\n  Passed DftImagBudgetRefused [\u003C 1 ms]\r\n  Passed DftPreCancelledRefused [\u003C 1 ms]\r\n  Passed DftPreCancelledPriority [\u003C 1 ms]\r\n  Passed ConvolutionOneTwoByOneOne [\u003C 1 ms]\r\n  Passed ConvolutionReversedCommutative [\u003C 1 ms]\r\n  Passed ConvolutionSingleValues [\u003C 1 ms]\r\n  Passed ConvolutionZeros [\u003C 1 ms]\r\n  Passed ConvolutionImpulseIdentity [\u003C 1 ms]\r\n  Passed ConvolutionShiftedImpulse [\u003C 1 ms]\r\n  Passed ConvolutionNegativeValues [\u003C 1 ms]\r\n  Passed ConvolutionThreeByThree [\u003C 1 ms]\r\n  Passed ConvolutionNonCircularLength [\u003C 1 ms]\r\n  Passed ConvolutionHalfValues [\u003C 1 ms]\r\n  Passed ConvolutionFullThirtyTwoInputs [\u003C 1 ms]\r\n  Passed ConvolutionLimitMagnitude [\u003C 1 ms]\r\n  Passed ConvolutionRuleFromRuntime [\u003C 1 ms]\r\n  Passed ConvolutionApproximationNotTheorem [\u003C 1 ms]\r\n  Passed ConvolutionNullFirstRefused [\u003C 1 ms]\r\n  Passed ConvolutionNullSecondRefused [\u003C 1 ms]\r\n  Passed ConvolutionEmptyFirstRefused [\u003C 1 ms]\r\n  Passed ConvolutionEmptySecondRefused [\u003C 1 ms]\r\n  Passed ConvolutionOversizedFirstRefused [\u003C 1 ms]\r\n  Passed ConvolutionOversizedSecondRefused [\u003C 1 ms]\r\n  Passed ConvolutionNaNRefused [\u003C 1 ms]\r\n  Passed ConvolutionInfinityRefused [\u003C 1 ms]\r\n  Passed ConvolutionBudgetRefused [\u003C 1 ms]\r\n  Passed ConvolutionPreCancelledRefused [\u003C 1 ms]\r\n  Passed ConvolutionPreCancelledPriority [\u003C 1 ms]\r\n  Passed DftRequiresExplicitSamplingPolicy [2 ms]\r\n  Passed DftRejectsUnknownSamplingPolicy [\u003C 1 ms]\r\n  Passed DftPreCancelledOverridesMissingPolicy [\u003C 1 ms]\r\n  Passed DftAcceptedSingleImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedTwoImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedFourImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedThreeImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedThirtyTwoImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedShiftedImpulseSign [\u003C 1 ms]\r\n  Passed DftAcceptedImaginaryImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedComplexImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedInverseDc [\u003C 1 ms]\r\n  Passed DftAcceptedInverseSingle [\u003C 1 ms]\r\n  Passed DftAcceptedInverseShiftedSpectrum [\u003C 1 ms]\r\n  Passed DftAcceptedAllZeroSamples [\u003C 1 ms]\r\n  Passed DftAcceptedTinyImpulse [\u003C 1 ms]\r\n  Passed DftAcceptedMaximumInputMagnitude [\u003C 1 ms]\r\n  Passed DftResultHasRuntimeRuleId [\u003C 1 ms]\r\n  Passed DftRetainsT1RuleId [1 ms]\r\n  Passed DftNoCertifiedRoundingError [\u003C 1 ms]\r\n  Passed DftRelativeRatioObservedAtImpulse [\u003C 1 ms]\r\n  Passed DftAllZeroHasNoRelativeRatio [\u003C 1 ms]\r\n  Passed DftRefusesSpectralCancellationOnConstantSamples [\u003C 1 ms]\r\n  Passed DftRefusesSpectralCancellationOnAlternatingSamples [\u003C 1 ms]\r\n  Passed DftRefusesInverseCancellationOnFlatSpectrum [\u003C 1 ms]\r\n  Passed DftDirectFacadeRemainsCallable [\u003C 1 ms]\r\n  Passed DftRefusesNullInputWithPolicy [\u003C 1 ms]\r\n  Passed DftRefusesEmptyInputWithPolicy [\u003C 1 ms]\r\n  Passed DftRefusesOversizeInputWithPolicy [\u003C 1 ms]\r\n  Passed DftRefusesNonfiniteReal [\u003C 1 ms]\r\n  Passed DftRefusesNonfiniteImaginary [\u003C 1 ms]\r\n  Passed DftRefusesOversizeReal [\u003C 1 ms]\r\n  Passed DftRefusesOversizeImaginary [\u003C 1 ms]\r\n  Passed DftRefusesPreCancelledWithPolicy [\u003C 1 ms]\r\n  Passed ConvolutionRequiresExplicitTopology [\u003C 1 ms]\r\n  Passed ConvolutionRejectsUnknownTopology [\u003C 1 ms]\r\n  Passed ConvolutionRefusesCircularTopology [\u003C 1 ms]\r\n  Passed ConvolutionPreCancelledOverridesMissingTopology [\u003C 1 ms]\r\n  Passed ConvolutionPrimaryOracle [1 ms]\r\n  Passed ConvolutionCommutativeOracle [\u003C 1 ms]\r\n  Passed ConvolutionSingleValueOracle [\u003C 1 ms]\r\n  Passed ConvolutionSignedNoCancellation [\u003C 1 ms]\r\n  Passed ConvolutionImpulseIdentity [\u003C 1 ms]\r\n  Passed ConvolutionShiftedImpulse [\u003C 1 ms]\r\n  Passed ConvolutionAllZeroSamples [\u003C 1 ms]\r\n  Passed ConvolutionThreeByThree [\u003C 1 ms]\r\n  Passed ConvolutionRequiresZeroExtendedLength [\u003C 1 ms]\r\n  Passed ConvolutionAdmitsThirtyTwoSamples [\u003C 1 ms]\r\n  Passed ConvolutionAdmitsMaximumMagnitude [\u003C 1 ms]\r\n  Passed ConvolutionRuleIdFromRuntime [\u003C 1 ms]\r\n  Passed ConvolutionRetainsT1RuleId [\u003C 1 ms]\r\n  Passed ConvolutionNoCertifiedRoundingError [\u003C 1 ms]\r\n  Passed ConvolutionRelativeRatioObserved [\u003C 1 ms]\r\n  Passed ConvolutionRefusesSignedCancellation [\u003C 1 ms]\r\n  Passed ConvolutionRefusesNearCancellation [\u003C 1 ms]\r\n  Passed ConvolutionAdmitsResolvableCompensation [\u003C 1 ms]\r\n  Passed ConvolutionDirectFacadeRemainsCallable [\u003C 1 ms]\r\n  Passed ConvolutionRefusesNullFirst [\u003C 1 ms]\r\n  Passed ConvolutionRefusesNullSecond [\u003C 1 ms]\r\n  Passed ConvolutionRefusesEmptyFirst [\u003C 1 ms]\r\n  Passed ConvolutionRefusesEmptySecond [\u003C 1 ms]\r\n  Passed ConvolutionRefusesOversizeFirst [\u003C 1 ms]\r\n  Passed ConvolutionRefusesOversizeSecond [\u003C 1 ms]\r\n  Passed ConvolutionRefusesNaN [\u003C 1 ms]\r\n  Passed ConvolutionRefusesInfinity [\u003C 1 ms]\r\n  Passed ConvolutionRefusesBudget [\u003C 1 ms]\r\n  Passed ConvolutionPreCancelledWithTopology [\u003C 1 ms]\r\n  Passed ConvolutionTopologyCannotInventCircularOutput [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 189\r\n     Passed: 189\r\n Total time: 10,4632 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-retained-analysis-kernel-boundaries",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.analysis.tests/dw.tools.math.analysis.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M6W01C02T1Tests.RootReportsActualIterationAndFunctionBudgets|FullyQualifiedName~M6W01C02T1Tests.RootNeverCertifiesUnprovedErrorBound|FullyQualifiedName~M6W01C02T1Tests.MissingBracketProducesTypedNonpartialRefusal|FullyQualifiedName~M6W01C02T1Tests.IterationLimitIsNonconvergenceNotPartialRoot|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsObservedEstimationNotRigorousBound|FullyQualifiedName~M6W01C02T1Tests.SimpsonReportsBoundedEvaluationCount|FullyQualifiedName~M6W01C02T1Tests.SimpsonRejectsBudgetExhaustionWithoutPartialIntegral|FullyQualifiedName~M6W01C02T2Tests.NarrowBracketIsNotSufficientIfResidualIsLarge|FullyQualifiedName~M6W01C02T2Tests.LegacyBisectionRetainsItsUncertifiedWidthSuccess|FullyQualifiedName~M6W01C02T2Tests.QuadratureWithoutRegularityAssumptionRefuses|FullyQualifiedName~M6W01C02T2Tests.StrongToleranceWithTinyBudgetRefuses|FullyQualifiedName~M6W01C01T2Tests.FitZeroResidualStraightThreePointOracle|FullyQualifiedName~M6W01C01T2Tests.FitSymmetricNoisySseIsTwoThirds|FullyQualifiedName~M6W01C01T2Tests.FitDoesNotClaimCausalInference",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 5294,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=5294\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.tools.math.analysis -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.analysis\\Release\\net11.0\\dw.tools.math.analysis.dll\r\n  dw.tools.math.analysis.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.analysis.tests\\Release\\net11.0\\dw.tools.math.analysis.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.analysis.tests\\Release\\net11.0\\dw.tools.math.analysis.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.analysis.tests\\Release\\net11.0\\dw.tools.math.analysis.tests.dll\r\n  Passed FitDoesNotClaimCausalInference [19 ms]\r\n  Passed FitZeroResidualStraightThreePointOracle [\u003C 1 ms]\r\n  Passed FitSymmetricNoisySseIsTwoThirds [2 ms]\r\n  Passed RootReportsActualIterationAndFunctionBudgets [2 ms]\r\n  Passed RootNeverCertifiesUnprovedErrorBound [\u003C 1 ms]\r\n  Passed MissingBracketProducesTypedNonpartialRefusal [1 ms]\r\n  Passed IterationLimitIsNonconvergenceNotPartialRoot [\u003C 1 ms]\r\n  Passed SimpsonReportsObservedEstimationNotRigorousBound [1 ms]\r\n  Passed SimpsonReportsBoundedEvaluationCount [\u003C 1 ms]\r\n  Passed SimpsonRejectsBudgetExhaustionWithoutPartialIntegral [\u003C 1 ms]\r\n  Passed NarrowBracketIsNotSufficientIfResidualIsLarge [5 ms]\r\n  Passed LegacyBisectionRetainsItsUncertifiedWidthSuccess [\u003C 1 ms]\r\n  Passed QuadratureWithoutRegularityAssumptionRefuses [1 ms]\r\n  Passed StrongToleranceWithTinyBudgetRefuses [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 14\r\n     Passed: 14\r\n Total time: 0,9695 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-retained-qr-boundaries",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M3W01C03T2Tests.NearDependentQrIsControlledByDeclaredRankTolerance|FullyQualifiedName~M3W01C03T2Tests.HouseholderQrChecksReconstructionNotArbitraryColumnSigns|FullyQualifiedName~M3W01C03T2Tests.SixteenBySixteenDeclaredDimensionCapIsExecutable|FullyQualifiedName~M3W01C03T2Tests.ConsumerAssemblyHasNoImplicitMathNetOrAuraBinding|FullyQualifiedName~M17RegressionQrRedTests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 11105,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=11105\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.numerics.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll\r\n  Passed ExistingQrAndSolveSupportOrthogonalMultipleReference [27 ms]\r\n  Passed ExistingQrAndSolveSupportExactQuadraticReference [\u003C 1 ms]\r\n  Passed OverdeterminedNoisyReferenceHasNonzeroResidual [6 ms]\r\n  Passed DuplicatePredictorColumnsDoNotProduceFactors [1 ms]\r\n  Passed ExistingWeightedQrAndSolveSupportFirstGroupedLogisticNewtonStep [\u003C 1 ms]\r\n  Passed ExistingQrRejectsNonspanningMixedOutcomeDesign [\u003C 1 ms]\r\n  Passed NearDependentQrIsControlledByDeclaredRankTolerance [2 ms]\r\n  Passed HouseholderQrChecksReconstructionNotArbitraryColumnSigns [\u003C 1 ms]\r\n  Passed SixteenBySixteenDeclaredDimensionCapIsExecutable [1 ms]\r\n  Passed ConsumerAssemblyHasNoImplicitMathNetOrAuraBinding [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 10\r\n     Passed: 10\r\n Total time: 1,1872 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1047-source-delta",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13SourceDelta.cs",
+        "--",
+        "--verify"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 120000,
+      "DurationMilliseconds": 512,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=120000 durationMilliseconds=512\r\nMATH-RS1042-SOURCE-DELTA|before=430|after=874|added=444|modified=14|removed=0|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261224T123012Z-01727e732ccfb354",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "1a97a6a0bd054e5e46877c75003b873abb8a908f",
+  "invocationStartedAtUtc": "2026-12-24T12:30:12.0473607+00:00",
+  "invocationDurationMilliseconds": 246366,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS1047",
+      "title": "Suspend dependent M17 frontier and ready M18 question",
+      "projectNodes": [
+        "M17-W02"
+      ]
+    },
+    "declared": {
+      "summary": "Suspend dependent M17 frontier and ready M18 question",
+      "value": "Single independent hierarchy under RS632, no provider admission.",
+      "debtChanges": [
+        "M17 suspended at unmet terminal dependencies."
+      ],
+      "nextAction": "Activate and qualify bounded M18 Question; retain all HOLDs.",
+      "backlogItems": null,
+      "achievements": null,
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "docs/planning/README.md",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m18-independent-hierarchy-rs1047.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json",
+        "docs/planning/versions/M17.md",
+        "docs/planning/versions/M18.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs1047-pinned-temporal-statistics-authority",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-tracked-source-graph",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-semantic-reference",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-temporal-statistics-consumer",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-independent-calendar-windows",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-retained-distribution-and-observation",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-retained-scientific-kernel-boundaries",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-retained-analysis-kernel-boundaries",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-retained-qr-boundaries",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1047-source-delta",
+          "classification": "focused",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M17-W02",
+        "objective": "Signals and irregular temporal data",
+        "kind": "work-package",
+        "parentId": "M17",
+        "state": "blocked",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M17",
+        "objective": "Advanced statistics, probabilities and time series",
+        "kind": "milestone",
+        "parentId": null,
+        "beforeState": "in-progress",
+        "afterState": "blocked",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M17-W02",
+        "objective": "Signals and irregular temporal data",
+        "kind": "work-package",
+        "parentId": "M17",
+        "beforeState": "in-progress",
+        "afterState": "blocked",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18",
+        "objective": "Advanced numerics, tensors and precision",
+        "kind": "milestone",
+        "parentId": null,
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01",
+        "objective": "Advanced numerical representation",
+        "kind": "work-package",
+        "parentId": "M18",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01-C01",
+        "objective": "Precision and provider admission",
+        "kind": "phase",
+        "parentId": "M18-W01",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01-C01-T1",
+        "objective": "Precision and provider admission",
+        "kind": "task",
+        "parentId": "M18-W01-C01",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01-C01-T1-A",
+        "objective": "Question",
+        "kind": "subtask",
+        "parentId": "M18-W01-C01-T1",
+        "beforeState": "not-ready",
+        "afterState": "ready",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS1047",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS1047",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "1a97a6a0bd054e5e46877c75003b873abb8a908f",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "043c32fcca31a61c68078813c624f48c3c7c521991ae476a6a7ff92e1f5175d6"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "plan: suspend dependent M17 frontier and ready M18 question",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}

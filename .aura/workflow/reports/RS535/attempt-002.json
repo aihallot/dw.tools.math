@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS535",
+  "attempt": 2,
+  "outcome": "succeeded",
+  "correctionMode": true,
+  "correctionSourceAttempt": 1,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-01T09:02:57.9749558+00:00",
+  "completedAtUtc": "2026-12-01T09:03:09.3516764+00:00",
+  "durationMilliseconds": 11376,
+  "projectNodes": [
+    "M12-W02-C03-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-splitmix64-evidence-rs534.json",
+    "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+  ],
+  "changedPaths": [
+    "docs/engineering/VerifyM12RetainedBenchmark.cs",
+    "docs/engineering/m12-splitmix64-evidence-rs534.json",
+    "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.82",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "817daef7554e50a6e9f08844d8992174f8a165eae1141c27f195ed7f6e5b93f4"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 1,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 1,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": false,
+    "invocationIds": [
+      "run-next-20261201T085851Z-674c646c00c5c6c7"
+    ],
+    "failures": [
+      {
+        "schemaVersion": 1,
+        "invocationId": "run-next-20261201T085851Z-674c646c00c5c6c7",
+        "runId": "RS535",
+        "scope": "rs535",
+        "outcome": "failed",
+        "publicationOutcome": "attempt-failed",
+        "failureStage": "validation math-rs535-retained-splitmix64-baseline",
+        "failureClassification": "attempt-failed",
+        "attemptAllocated": true,
+        "attempt": 1,
+        "boundaryViolations": [],
+        "evidencePublicationReference": "refs/heads/workflow/evidence/rs535/run-next-20261201T085851Z-674c646c00c5c6c7"
+      }
+    ]
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS535/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 1800,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-56bd08612c8b4931ab767f1cf7f46609\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 1800000,
+      "DurationMilliseconds": 481,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS534/attempt-001.json run=RS534 attempt=1 lineage=exact\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M12-W02-C03-T1-R state=in-progress\r\n[require.json-value-equals] VERIFIED path=docs/planning/backlog.json pointer=/plan_version\r\n[require.json-value-equals] VERIFIED path=docs/workflow/manifest.json pointer=/guidanceVersion\r\n[files.replace-from-staged] CHANGED path=docs/engineering/VerifyM12RetainedBenchmark.cs bytes=299676\r\n[files.replace-from-staged] NOCHANGE path=docs/engineering/m12-splitmix64-evidence-rs534.json staged content already installed\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md bytes=1366\r\n[payload] OK operations=7 changed=2 no-change=1 verified=4 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS535/attempt-002.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS534/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS534 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "18f19ebb543edf62fa64dd08e4be86f1a505e4b04583ca33c16b6e4de7157da6",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M12-W02-C03-T1-R state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "e968abb057c20bd5138690c64d1d5c2d2cbddd45e6b3c94d766cfc755ca57e86",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": "docs/workflow/manifest.json",
+        "Status": 0,
+        "Summary": "pointer=/guidanceVersion",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "Status": 1,
+        "Summary": "bytes=299676",
+        "Details": null,
+        "BeforeSha256": "62d5874cd8a95026305441c95691ea6e8bdbbdded5422dead3dbb0a7ce81f661",
+        "AfterSha256": "62b6ed9dc0fafdbcf7c308da25449b72e33d8b88c5c5123003ef4ffc3dc5e973",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/engineering/m12-splitmix64-evidence-rs534.json",
+        "Status": 2,
+        "Summary": "staged content already installed",
+        "Details": null,
+        "BeforeSha256": "dc54b073208d6ddc2619f83b0dedb6a058af100dc8d3f95c7ba3961bdffc0e6c",
+        "AfterSha256": "dc54b073208d6ddc2619f83b0dedb6a058af100dc8d3f95c7ba3961bdffc0e6c",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md",
+        "Status": 1,
+        "Summary": "bytes=1366",
+        "Details": null,
+        "BeforeSha256": "66a2b97aa551d1b8341e2604c71a34ae2dc8a26eb35250961e153b7947991799",
+        "AfterSha256": "ae41b6e63dcca1e1ba9a79a73ca2a561d95130da00b4a62b284ce97a8b445323",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "run-preparation-gate",
+    "mode": "executed",
+    "durationMilliseconds": 31390,
+    "parsedPowerShellFiles": 0,
+    "payloadCompiled": true,
+    "predictedChangedPaths": [
+      "docs/engineering/VerifyM12RetainedBenchmark.cs",
+      "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+    ],
+    "validations": [
+      {
+        "id": "math-rs535-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 3,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs535-retained-splitmix64-baseline",
+      "classification": "focused",
+      "packs": [
+        "contract",
+        "boundary"
+      ],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "--",
+        "--check-splitmix64-baseline"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 240000,
+      "DurationMilliseconds": 10647,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=240000 durationMilliseconds=10647\r\nMATH-RS535-RETAINED-SPLITMIX64-BASELINE|inputs=46|binaryIdentities=3|focusedPassed=73|classes=5|vectors=16|rawWords=80|unitWords=80|boundedCases=32|signedCases=16|typedRefusals=10|historicalNegativeControls=4|negativeControls=8|rebuild=false|replay=false|productionChanged=false|publication=false|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261201T090209Z-2ad429e7ca73867b",
+  "commandMode": "run-next-auto-correction",
+  "authorityBaselineCommit": "f4a2d743cfe4598a64722b112964bc7c3bbab53e",
+  "invocationStartedAtUtc": "2026-12-01T09:02:09.024491+00:00",
+  "invocationDurationMilliseconds": 60327,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS535",
+      "title": "Independently verify retained SplitMix64 RED baseline",
+      "projectNodes": [
+        "M12-W02-C03-T1-R"
+      ]
+    },
+    "declared": {
+      "summary": "Authenticate RS534 and independently verify retained SplitMix64 evidence.",
+      "value": "Verify 46 inputs, three binary identities, 73 passing tests, 16 streams, 48 range cases, ten refusal receipts and eight corruption controls without replay.",
+      "debtChanges": [
+        "Stable SDK feature probes remain required.",
+        "No new API, product mutation or publication."
+      ],
+      "nextAction": "Reconcile verified SplitMix64 evidence before stable SDK feature probes.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        "docs/engineering/VerifyM12RetainedBenchmark.cs",
+        "docs/engineering/m12-splitmix64-evidence-rs534.json",
+        "docs/planning/decisions/m12-splitmix64-retained-verification-rs535.md"
+      ],
+      "validations": [
+        {
+          "id": "math-rs535-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs535-retained-splitmix64-baseline",
+          "classification": "focused",
+          "packs": [
+            "contract",
+            "boundary"
+          ]
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 2,
+      "failedAttempts": 1,
+      "successfulAttempt": 2,
+      "classificationCompleteness": "partial"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M12-W02-C03-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M12-W02-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS535",
+    "attempt": 2,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS535",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "f4a2d743cfe4598a64722b112964bc7c3bbab53e",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "d58a2bada794aadf5d179769682fd1a91fe8e11af85386ced6c0e331069440e4"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: verify retained SplitMix64 stream and checkpoint baseline",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
