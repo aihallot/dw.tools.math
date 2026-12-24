@@ -1,3 +1,0 @@
-# RS1026 — Independent seasonal and elapsed-grid VERIFY
-
-Baseline RS1025: 656 tests, first-pass success. Four new tests: literal nonzero residual and unequal phase support; independent decimal two-stage moving-average oracle for every period 2–64 (63 cases), reconstruction and centered phases; frozen explicit-offset Brussels spring/autumn elapsed-day refusal; uniform elapsed-day acceptance with explicitly supplied interpolated points. Existing pinned TZDB calendar tests remain mandatory. No zone dependency added to temporal statistics. Decimal oracle and absolute test tolerances are independent references, not certified binary64 error bounds. API and Discovery disposition remain open. No production changes or HOLD release.

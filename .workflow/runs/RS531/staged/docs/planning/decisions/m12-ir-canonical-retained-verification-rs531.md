@@ -1,7 +1,0 @@
-# M12 — Retained canonical IR RED verification (RS531)
-
-[RS530](https://github.com/aihallot/dw.tools.math/commit/d6e9977115e2f00b25b34ff89421a965a7a36724) succeeded first-pass. It qualified the existing math-ir/1 codec and domain-separated hashes on the current isolated graph: 26 focused tests, 13 independent literal cases (five historical RS460 fixtures and eight additional exact/binary64 cases), 13 typed refusals and three corruption controls.
-
-Authenticate the exact durable receipt, RED activation transitions, protocol and retained report. Reconcile 23 current product/build inputs from RS525 and nine historical test inputs from RS440 (32 total); check current and isolated copies, three producer identities and required consumer copies. Verify the exact passing TRX roster. Recompute 26 semantic/presentation SHA-256 digests independently from the pinned literal canonical bytes, including historical RS460 digest parity. Reconstruct the refusal input hashes and authenticate recorded exception types/parameters against the exact delivered markers. Refusal outcomes and previous corruption controls are authenticated, not replayed.
-
-Six negative controls reject substituted source, binary, test roster, canonical digest, refusal type and report digest. No rebuild, product invocation, measurement, production edit or publication. Codec golden/boundary qualification and SplitMix64 and stable SDK feature probes remain separate.

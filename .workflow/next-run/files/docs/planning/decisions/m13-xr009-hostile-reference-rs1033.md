@@ -1,3 +1,0 @@
-# RS1033 — Negative selector controls
-
-Baseline b5f20b9086572aa382601e430c648700fec1db8a: RS1032 first-pass 663 tests and independent semantic marker. Reuse the exact candidate and fixture; compare wrong declared assembly scope (five physical unsupported facts under each visibility policy) with absent attribute name (empty facts under both policies). Check ledger parity and cancellation on valid fixture under both policies. MA07 bounded selector mismatch, MA17 valid-input cancellation. This does not substitute for hostile physical metadata fixtures, protected owner controls or MA01–MA20 complete qualification. Preserve all HOLDs, no production dependency or publication. Next extend fixture independently for visibility and malformed attribute shapes.

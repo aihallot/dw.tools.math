@@ -1,7 +1,0 @@
-# M12 — Current-source quantile RED baseline (RS495)
-
-Activate C02 RED from the delivered RS494 readiness. Reuse the existing benchmark tool, measurement driver and fixed three-launch protocol in a distinct quantile mode. The nine workloads in [protocol](../../engineering/m12-quantile-protocol-rs495.json) distinguish single and grouped queries (one grouped operation includes five evaluations), two conventions, representative sizes, ordering, repeated values and exact rational samples. Seed 495 drives a fixed arithmetic permutation.
-
-Require bit-identical finite results against an independent sorted-copy reference and hand-derived controls, independently cross-multiplied exact results, four signed-zero fixtures, eleven typed refusal controls, three enumeration/disposal controls and two negative oracle controls. Preserve the caller arrays. Reuse the established locked audited isolated net11 build and measurement report, incorporating the previously admitted budget and decoder source deltas. Collect 189 measured samples (9 workloads × 7 batches × 3 launches) and three startup observations, raw timings, allocated bytes, host identity, copied-input hashes and DLL hashes. No absolute timing gate.
-
-Only benchmark and engineering material changes; the production implementation and existing M11 tests remain unchanged. Historical measurement modes retain their pinned checkout scope. Independent verification and candidate disposition follow in later runs; moments and other kernels remain open. No performance gain, new API or publication is claimed.

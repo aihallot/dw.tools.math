@@ -1,7 +1,0 @@
-# RS1015 — Irregular series RED readiness
-
-RS1014 b85bbbba6bcfd8ab8d486f4e828a5f9db77813ac: 600 focused tests passed first pass; C01 closed. M14-W02-C03 is done. Admit RED only for C02.
-
-Reuse WindowedSeriesSample64 exact timestamp/value and WindowedSeriesOperations64.AggregateUnweighted: strictly increasing timestamps, disjoint positive half-open windows, empty buckets absent statistics, outside samples counted, no sorting, deduplication, weighting or imputation. Reuse versioned calendar windows and TemporalInstant rather than introducing a second clock or zone authority. FiniteUniformSeries64 remains uniform-only, not a resampler. Inspect actual contracts and independent existing tests before any production change.
-
-Split RED into observation of timestamp/window/DST semantics, explicit resampling and distance contract, then seasonal decomposition admission assessment. First independent fixtures: irregular timestamps at half-open boundaries, empty and excluded observations, duplicate/reversed order refusal; DST gap/fold with explicit versioned rules; no hidden interpolation or imputation. Distance alignment and missing-value policy must be explicit; seasonal decomposition requires an explicit regular grid and period or a separately justified irregular algorithm. No automatic admission of either algorithm. Freeze numeric bounds, work budgets and failure behavior before GREEN. Retain all 600 focused regression tests and five structural checks. No production changes, package or Discovery admission. C03 and all HOLDs remain unchanged.

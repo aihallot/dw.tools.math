@@ -1,9 +1,0 @@
-# M14 W02 C03 — Independent financial day-count VERIFY (RS913)
-
-RS912 delivered GREEN closure and VERIFY readiness at `6ee53ce69f3282fd09303b80a586a5c955f740c0`, attempt 001, first-pass success, executor 0.1.82. All eight additive public types remain implemented; the 84 frozen reference identities are preserved.
-
-Activate C03 VERIFY and implement the first bounded independent witness family: D01–D12 and DC01–DC18. The 30 distinct identities have 27 direct reference witnesses and three explicitly labeled selection-boundary witnesses (D08, D09, DC18). D11 and D12 are independently observed against both legacy financial entry points, preserving InvalidDates and DayCountRequired rather than treating those cases as new temporal API behavior. The selection-boundary witnesses do not claim an implemented schedule-dependent financial convention.
-
-Use literal integer ratios and cross multiplication against the returned numerator and denominator, with positive canonical denominator and gcd checks. Separate a bounded independent DateOnly day-by-day scan for actual conventions, including common/leap year weights on denominator 365*366, from a synthetic month-coordinate oracle for the two 30/360 conventions. Six year grids (including 1900, 2000, and 9999) with five ordered dates each and five extra cross-year/maximum-span pairs produce 475 convention/interval comparisons. The proposed tests are not yet executed. Preserve exact versus approximate legacy semantics, all existing tests (including the 34 temporal/API and 94 legacy finance controls), provider and lock topology, and immutable historical evidence. No product source mutation. No provider, registry or distribution admission.
-
-Next: independently verify 26 versioned calendar-window identities, then 28 irregular-series identities; independent compiled API/Discovery disposition and retained compatibility remain open. C04 and other HOLDs unchanged. Roadmap 0.1.580.

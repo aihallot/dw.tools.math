@@ -1,3 +1,0 @@
-# Distribution normalization ownership (RS947)
-
-RS946 delivered 197 tests first pass, including 144 paired replay comparisons. Gamma and beta contain the same recurrence and Stirling correction; extract one internal Statistics-owned helper for [1,64], retaining arithmetic order and step accounting. This is not a public special-function provider, and does not expand Scientific or Analysis contracts. Test all 32 integer Gamma shapes and 1024 integer beta shape pairs against independent factorial/product identities, plus fractional and budget witnesses. Retain all replay and reference tests. No public API change, new dependency, admission or release. All HOLDs preserved. Compiled API and Discovery disposition remain open.

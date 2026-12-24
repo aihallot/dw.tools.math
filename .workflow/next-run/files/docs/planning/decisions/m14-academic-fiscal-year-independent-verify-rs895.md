@@ -1,5 +1,0 @@
-# M14 W02 C02 — Independent year-policy VERIFY (RS895)
-
-RS894 delivered at `6c0b361550cddb533e3f8655992fbca83b543993`, first-pass success, executor 0.1.82. GREEN is closed. Activate VERIFY with independent literal checks of 21 direct year witnesses (A01, A02, A03, A06, A07, F01, F02, F03, F04, F08, F10, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10), and two explicit caller-selection boundary witnesses (A08, F09). The RS886 refinement assigns version selection to the caller; there is no registry or version-resolution operation to exercise. These two witnesses demonstrate explicit snapshot identity and lack of an implicit constructor selection, not an implemented resolver refusal. A separate DateOnly scan checks lookup and literal day counts without product calendar arithmetic.
-
-Preserve all frozen reference files, product source and historical reports. The other 45 witnesses, retained compatibility and API/Discovery disposition remain open. No provider, registry or distribution admission. Local checks pending. Roadmap 0.1.562.

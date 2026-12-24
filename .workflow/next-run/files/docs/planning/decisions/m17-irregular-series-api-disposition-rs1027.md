@@ -1,3 +1,0 @@
-# RS1027 — Bounded irregular series API disposition
-
-RS1026 first-pass 660 tests. Six additive types are Documented only; five explicit operations, immutable result properties, provenance enum and ten-type live roster. Historical four-type bridge remains protected by retained tests. Source pins at aed4f2de56be58ad24d25ba586b35941776a663f and retained Discovery authority are verified locally by read-only Git inspection. No AgentCallable/BrokerReady additions, no generated manifest changes, no publication or complete API accounting claim. Final VERIFY closure remains separate. All HOLDs retained.

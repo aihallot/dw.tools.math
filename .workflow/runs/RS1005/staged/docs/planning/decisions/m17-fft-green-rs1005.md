@@ -1,7 +1,0 @@
-# RS1005 — Bounded radix-2 FFT GREEN
-
-RS1004 delivered 566 focused tests at 00b92d5d9749a725a7fe705cee77935329a55c28, with no boundary violations, on the first allocated attempt after one pre-attempt correction. RED is done; GREEN is ready.
-
-This first GREEN slice stages a separate BCL-only iterative bit-reversed radix-2 FFT. The historical direct DFT and convolution are unchanged. Only lengths 1, 2, 4, 8, 16, 32 are admitted; forward negative exponent, inverse positive exponent with one division by N, no shift, padding or fallback. Both directions retain the finite 1e6 input and 4e13 result component limits. Forward results may exceed inverse admission. The work counter counts butterflies only (0, 1, 4, 12, 32, 80); negative budgets and insufficient budgets are typed refusals before work-array allocation. Pre-cancellation precedes validation; cancellation is checked during work; refusals return no bins. No error bound is certified.
-
-Product checks cover independent shifted impulse, inverse frequency impulse, complex tone, all admitted lengths against retained direct DFT, exact work, input preservation, refusal boundaries and non-universal round trip. Absolute component tolerance 1e-10 applies only to the small fixtures, not a general error guarantee. Local compilation and qualification are pending. No timing threshold or speedup claim. FIR, spectrum and autocorrelation remain open GREEN slices; independent VERIFY, measurement protocol, packaging and API disposition remain pending. No HOLD release or Discovery admission.

@@ -1,7 +1,0 @@
-# M14 W02 C01 — Compiled recurrence and business-day RED observation (RS871)
-
-RS870 delivered at `7fb0ec618ead0f9f9bff5ede9e420fb5318ad4e4`, attempt 001, first-pass success, executor 0.1.82. The retained ten Gregorian/ISO and three calendar candidate tests passed. The original 38 and three sets of ten supplemental proposed references remain unchanged.
-
-This RED run stages three focused tests in the existing temporal test project. The first inspects the actual compiled temporal assembly for the seven proposed recurrence/business-day type identities with three retained positive controls. It is not a proof of semantic absence in other assemblies. The second verifies retained anchor-relative CalendarPeriod arithmetic against literal month-end and leap controls, distinguishing iterative clamp drift and rejection. The third checks retained civil-day and Gregorian/ISO weekday primitives against literal weekly and range controls.
-
-These are primitive and compiled-gap observations, not execution of future recurrence or business-day contracts. Budget, exclusion, invalid-date ordering and result semantics remain proposed product obligations. No source, dependency, provider, registry, Discovery or distribution admission. After durable success review the exact evidence and close RED with a bounded GREEN readiness decision. Historical absence assertions must be replaced with positive product tests when their corresponding APIs are introduced, retaining the durable RED evidence. Roadmap 0.1.538.

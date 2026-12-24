@@ -1,9 +1,0 @@
-# M14 C04 — Independent synthetic zone bridge references (RS853)
-
-RS852 delivered at `e37879899ee3bdf5aeca383bec7ec369eb9c7402`, attempt 001, first-pass success, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS852/attempt-001.json) records 35 new reference identities and 49 retained tests, all passing without boundary violations. GREEN remains in progress.
-
-Extract the existing resolved-zone conversion and complete-candidate mapping bodies into internal static methods on VersionedZoneSource. The public facade still requires the exact admitted authority, canonical lookup and private verified source; no public provider injection or synthetic source registration. The existing friend-test assembly invokes these same product bridge paths with explicit test-only provider intervals. Preserve the eight-type public API, fixed core and locked dependencies.
-
-Execute S01–S14 from the frozen RS836 literal corpus using the exact RS842 version-A descriptor and provider interval fixture; V04/V05 use exact A/B descriptor hashes and a test-only identity catalogue, with the actual Math bridge and explicit public rejection of both synthetic sources. No real historical IANA release update or production synthetic source admission is claimed. L06 uses a synthetic year-1 backward transition with two independently asserted native coordinates, one outside the selected UTC profile. Require refusal of the entire actual Math mapping, never a partial unique result. Retain all 84 existing tests and rerun the actual compiled extended API qualification because the internal bridge has been refactored.
-
-After this bounded slice, the four E references, actual package-only consumption, platform and Discovery dispositions and final closure remain open. No provider registry or publication admission. Roadmap 0.1.520.

@@ -1,5 +1,0 @@
-# M12 — Retained exact rational quantile selection verification (RS507)
-
-[RS506](https://github.com/aihallot/dw.tools.math/commit/629afd31b887acc23bc4110c53c1074ed0e1133d) succeeded first-pass. Both builds passed 672 reference cases and 11 boundary controls with identical corpus digests. The 252 retained observations report target paired median latency ratio 0.26969864528614873, with 12250864 baseline and 1993440 candidate bytes per operation. All five ordinary workloads satisfy the declared median gates. These observations remain pending independent verification.
-
-RS507 reuses the paired verifier to authenticate the retained report, 44 input identities, 10 variant assembly identities and their producer/consumer copies, exact isolated method replacement, benchmark mode and corpus additions. Recompute six workload comparisons and all eligibility flags; reject altered timings and eligibility. No replay, rebuild, production mutation or publication. A successful verification permits consideration of a separate integration run with targeted production tests, not admission by this run. The rejected finite candidate and separate grouped-query design remain unchanged.

@@ -1,3 +1,0 @@
-# M17 distribution RED observation (RS919)
-
-Activate RED only. RS918 succeeded at af375e616478e0f7e28bdc6563eeeaf52ef5bc4e. Existing Bernoulli and continuous uniform contracts use explicit SplitMix64 and exactly one word per sample. Observe actual compiled statistics exports and retain historical distribution and bounded sampling tests. The eighteen analytic references are proposed, not executed product oracles. Gamma uses rate, not scale, in these reference definitions. Tail, domain, tolerance, budget and replay contracts require further RED refinement before GREEN. No product mutation or new admission. All HOLDs remain.

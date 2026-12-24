@@ -1,7 +1,0 @@
-# M12 — Retained contiguous numerical access integration verification (RS517)
-
-[RS516](https://github.com/aihallot/dw.tools.math/commit/c77eb257224a3afab633f01668e1fc8862c5fb6a) succeeded first-pass. The integrated numerical source hash equals the retained RS514 candidate; 21 focused tests and the original 168-case numerical corpus (39 arithmetic refusals) passed. The previous independently qualified exact-quantile delta remains in the graph.
-
-RS517 independently authenticates the retained integration report, RS514 comparison, RS499 reference and RS508 prior integration, all 44 reconciled graph inputs, ten historical Numerics test inputs and one new test file. The 55-input roster permits only the two admitted production source deltas and the new test file. Check both historical variant assembly rosters and all six fresh assembly identities, their consumer copies, isolated benchmark mode and fixture, numerical and quantile oracle markers and the exact 21-test TRX roster. Three negative controls refuse the substituted contiguous baseline source, substituted historical exact-quantile source and altered report digest.
-
-No rebuild, test replay, new measurement, production edit or publication. After verification, reconcile both admitted source deltas before isolated output-allocation and elementwise SIMD experiments. Preserve ordered arithmetic and immutable storage; the historical experiments remain pinned to their original graph.

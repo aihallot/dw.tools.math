@@ -1,3 +1,0 @@
-# RS1036 — Isolated incompatible constructor
-
-Baseline ea53ca7cd923a7592ff0ec3e18d391949bbe091f: RS1035 first-pass 663 tests and eight malformed controls. Preserve the fixture and all previous assertions. Change the final parameter of the shared constructor signature from string to int32 in an isolated binary copy, independently verify physical signature and every selected row, expect seven unsupported rows plus one excluded under public-only and eight unsupported under public-and-protected. MA08 bounded; no full qualification claim. Duplicate/conflicting rows, unsupported owners, resource limits and source-delta review remain. No production changes, publication or HOLD release.

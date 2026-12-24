@@ -1,9 +1,0 @@
-# RS1031 — MATH-XR-009 retained candidate acquisition and package-only probe
-
-Baseline: RS1030 succeeded, first-pass, 663 focused tests, no boundary violation; commit bfc591719b1e719957ed3232def8563a0601ae0f. See m13-xr009-recipient-intake-rs1030.md for candidate pins and owner provenance.
-
-Bounded first recipient step: use the exact retained archive and producer lock, reject missing/linked inputs, check external custody, archive length, SHA-256, nuspec identity and embedded net11 DLL. Copy only the pinned archive to a unique ignored scratch feed, map only its ID to that feed and public transitive dependencies to nuget.org, restore a new Math-owned lock with audit at low/all and repeat against an empty separate cache in locked mode. Confirm exact restored archive and DLL, package-only dependency closure and loaded provider DLL. Compile and exercise both historical and new typed selector overloads on invalid input and pre-cancellation; no inspected fixture or Discovery dependency loaded. No rebuild or promotion. SDK 11.0.1xx latest patch remains allowed. The generated recipient lock is independent of the producer's consumer lock.
-
-This is acquisition and typed API smoke only: no scientific or metadata semantic qualification, release or change of HOLD. The next run must reuse the RS620 fixture and RS621 physical oracle to verify selected facts at exact method tokens and canonical keys, five annotations / three unselected methods under two visibility policies, duplicate ID across distinct declarations and legacy gap parity. Compare MA01–MA20, extend independent hostile fixtures and retain remaining gaps explicitly. No generic reader duplication, production package reference, registry expansion or publication.
-
-Local execution required; the actual custody and smoke evidence can only be obtained on the operator host. All native roadmap states retained.

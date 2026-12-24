@@ -1,7 +1,0 @@
-# M14 C04 — Independent versioned zone compiler and Discovery verification (RS860)
-
-RS859 delivered at `3f2d0fb6fe4e887adb0a07e12c324b1bf9021116`, corrected attempt 002, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS859/attempt-002.json) records 93 successful focused tests, including 85 frozen executable references and eight composition witnesses. The first attempt failed at MSTEST0017 during test compilation; the correction preserves the independent literal expectations. No mutation-boundary violations.
-
-Reuse the unchanged actual-binary compiler runner from RS850/RS853: twenty positive and thirty-four isolated negative cases with three Math assemblies, exact provider binary, locked restores and audit. Independently extend the historical eight-type name/cardinality roster with the exact seven synthesized public method signatures on each of four records and nullable candidate/non-null resolved result metadata, including the raw mapping list element. Replay both RS857 disposition and evidence reconciliation tests; require read-only Discovery parity, four existing AgentCallable IDs, zero BrokerReady and no new admissions. Expected seven focused test executions (five new and two retained); compiler case counts are separate.
-
-No production, lock, registry, historical ledger or publication mutation. VERIFY remains active; separately evaluate environmental references and retained exact package evidence before closure. Roadmap 0.1.527.

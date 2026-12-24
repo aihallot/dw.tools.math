@@ -1,7 +1,0 @@
-# M14 C04 — Exact versioned zone instant and local mapping bridge (RS849)
-
-RS848 delivered at `b11639fd407641927026ea955fe78332b43d0fab`, attempt 001, after two preselection failures, executor 0.1.82. The [durable receipt](../../../.aura/workflow/reports/RS848/attempt-001.json) records five source/mapping tests, six retained value tests, exact audited locks and no boundary violations. GREEN remains in progress.
-
-Implement AtInstant and MapLocal on the existing verified source only, following RS837/RS840/RS841. Reuse existing exact core admission, fixed-offset projection, nanosecond denominator profile and rational substrate; mathematical floor for negative fractions; narrow only bounded seconds/nanoseconds. Compare provider candidate coordinates with the exact core, preserve requested alias identity, check civil and instant profiles, and require complete ordered 0/1/2 mapping. No default resolution, host zone, alternate source, or public provider types.
-
-Five focused tests exercise real Brussels gap/fold/unique, 23/25/24-hour civil days, historical second offsets and alias identity, exact negative and boundary nanoseconds, and range/precision/identity refusals. The existing eleven zone tests remain retained regression controls. No lock, project, core or provider version change. Full independent 89-row product verification, partial-fold synthetic coverage, actual extended compiler contract, package consumer, Discovery and platform qualification remain open. No registry or publication admission. Roadmap 0.1.516.
