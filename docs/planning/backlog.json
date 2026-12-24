@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.712",
+  "plan_version": "0.1.713",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21928,7 +21928,11 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m18-precision-refinement-rs1046.md",
+        ".aura/workflow/reports/RS1045/attempt-001.json",
+        ".workflow/runs/RS1045/preparation-proof.json"
+      ],
       "commands": [],
       "evidence": [],
       "tasks": [
@@ -21964,7 +21968,8 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "Planned: bounded precision/provider question refined; native hierarchy and owner admission remain separate.",
+      "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission."
     },
     {
       "id": "M18-W01-C02",
