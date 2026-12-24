@@ -2,20 +2,20 @@ using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Dw.Tools.Workflow.Payloads;
 var p=PayloadContext.Create();
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1043/attempt-003.json","/outcome",JsonValue.Create("succeeded"));
-p.Require.JsonValueEquals(".aura/workflow/reports/RS1043/attempt-003.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
-p.Require.JsonValueEquals(".workflow/runs/RS1043/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
-p.Require.JsonValueEquals(".workflow/runs/RS1043/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.710"),JsonValue.Create("0.1.711"));
-foreach(var path in new string[]{"docs/planning/decisions/m13-assembly-delta-disposition-rs1044.md","docs/coordination/requests/MATH-XR-010-nuget-accounting-output-capacity.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1044/attempt-001.json","/outcome",JsonValue.Create("succeeded"));
+p.Require.JsonValueEquals(".aura/workflow/reports/RS1044/attempt-001.json","/priorInvocationFailures/preparationFailureCount",JsonValue.Create(0));
+p.Require.JsonValueEquals(".workflow/runs/RS1044/preparation-proof.json","/payloadCompiled",JsonValue.Create(true));
+p.Require.JsonValueEquals(".workflow/runs/RS1044/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(5));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.711"),JsonValue.Create("0.1.712"));
+foreach(var path in new string[]{"docs/coordination/requests/README.md","docs/planning/decisions/m13-capacity-owner-relay-rs1045.md"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M13-W01-C03")!;
  if((string?)chunk["status"]!="blocked")throw new InvalidOperationException("M13 C03 must remain blocked.");
- if((string?)root["plan_version"]!="0.1.711"){
- chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m13-assembly-delta-disposition-rs1044.md","docs/coordination/requests/MATH-XR-010-nuget-accounting-output-capacity.md",".aura/workflow/reports/RS1043/attempt-003.json",".workflow/runs/RS1043/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
- chunk["readiness"]="Blocked: scientific output ceiling refusal; provider capacity disposition and VERIFY reconciliation required.";
- chunk["refinement"]=(string?)chunk["refinement"]+" RS1044 records 30 bounded pairs and two scientific output refusals, drafts MATH-XR-010 and preserves all admission gates.";
- root["plan_version"]="0.1.711";
+ if((string?)root["plan_version"]!="0.1.712"){
+ chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/coordination/requests/README.md","docs/planning/decisions/m13-capacity-owner-relay-rs1045.md",".aura/workflow/reports/RS1044/attempt-001.json",".workflow/runs/RS1044/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["readiness"]="Blocked: MATH-XR-010 ready for owner relay; scientific output ceiling and VERIFY reconciliation outstanding.";
+ chunk["refinement"]=(string?)chunk["refinement"]+" RS1045 indexes MATH-XR-010 for owner relay and preserves the independent domain eligibility review without admission.";
+ root["plan_version"]="0.1.712";
  }
 });
 p.ProjectPlan.RequireNodeState("M17-W01","done");
