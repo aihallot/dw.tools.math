@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.713",
+  "plan_version": "0.1.714",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -424,7 +424,7 @@
       "version": "1.12.0-preview",
       "title": "Advanced statistics, probabilities and time series",
       "outcome": "Extend reproducible statistics, finite stochastic primitives and calendar-aware signal/time-series operations without importing decision policy.",
-      "status": "in_progress",
+      "status": "blocked",
       "gate": "G-M17",
       "required_chunks": [
         "M17-W01-C01",
@@ -438,14 +438,15 @@
       "depends_on": [
         "M12"
       ],
-      "evidence": []
+      "evidence": [],
+      "blocker": "M17-W02-C03 requires M14-W02-C04 and M13-W02-C05."
     },
     {
       "id": "M18",
       "version": "1.13.0-preview",
       "title": "Advanced numerics, tensors and precision",
       "outcome": "Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines.",
-      "status": "planned",
+      "status": "ready",
       "gate": "G-M18",
       "required_chunks": [
         "M18-W01-C01",
@@ -1132,7 +1133,7 @@
       "id": "M17-W02",
       "release": "M17",
       "title": "Signals and irregular temporal data",
-      "status": "in_progress",
+      "status": "blocked",
       "paths": [
         "src/projects/dw.tools.math.scientific",
         "src/projects",
@@ -1140,13 +1141,14 @@
         "docs/distribution"
       ],
       "path_policy": "Math-owned generic calculations only; no AURA/Decision policy, sibling writes, silent semantic change, package publication or unsupported claims. Classify APIs and preserve or regenerate admitted Discovery contracts and evidence where applicable.",
-      "evidence": []
+      "evidence": [],
+      "blocker": "M17-W02-C03 requires M14-W02-C04 and M13-W02-C05."
     },
     {
       "id": "M18-W01",
       "release": "M18",
       "title": "Advanced numerical representation",
-      "status": "planned",
+      "status": "ready",
       "paths": [
         "src/projects/dw.tools.math.numerics",
         "src/projects",
@@ -21900,7 +21902,7 @@
       "title": "Precision and provider admission",
       "kind": "spike",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M15-W01-C03",
         "M17-W02-C02"
@@ -21931,9 +21933,14 @@
       "files": [
         "docs/planning/decisions/m18-precision-refinement-rs1046.md",
         ".aura/workflow/reports/RS1045/attempt-001.json",
-        ".workflow/runs/RS1045/preparation-proof.json"
+        ".workflow/runs/RS1045/preparation-proof.json",
+        "docs/planning/decisions/m18-independent-hierarchy-rs1047.md",
+        ".aura/workflow/reports/RS1046/attempt-001.json",
+        ".workflow/runs/RS1046/preparation-proof.json"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
+      ],
       "evidence": [],
       "tasks": [
         {
@@ -21941,14 +21948,14 @@
           "title": "Precision and provider admission",
           "behavior": "Revisit M7 deferred advanced precision/tensors/intervals; qualify relevant .NET 11 decimal/complex/generic math/provider APIs, exact vs approximate and error semantics.",
           "test_case": "Record actual availability, rights, version/ABI and independent reference cases; finite scope and explicit deferrals, no broad provider adoption.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M18-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -21968,8 +21975,8 @@
           ]
         }
       ],
-      "readiness": "Planned: bounded precision/provider question refined; native hierarchy and owner admission remain separate.",
-      "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission."
+      "readiness": "Ready: Question leaf only; bounded BCL-first observation remains separate.",
+      "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission. RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only."
     },
     {
       "id": "M18-W01-C02",
