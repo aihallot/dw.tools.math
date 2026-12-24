@@ -13,6 +13,7 @@ p.Json.EditObject("docs/planning/backlog.json",root=>{
  if((string?)chunk["status"] is not ("planned" or "ready"))throw new InvalidOperationException("M18 refinement must remain planned.");
  if((string?)root["plan_version"]!="0.1.714"){
  chunk["files"]=p.Json.StringArray(chunk["files"]!.AsArray().Select(x=>x!.GetValue<string>()).Concat(new[]{"docs/planning/decisions/m18-independent-hierarchy-rs1047.md",".aura/workflow/reports/RS1046/attempt-001.json",".workflow/runs/RS1046/preparation-proof.json"}).Distinct(StringComparer.Ordinal).ToArray());
+ chunk["commands"]=p.Json.StringArray(new[]{"dotnet run --file docs/planning/ValidatePlan.cs -- --check"});
  chunk["readiness"]="Ready: Question leaf only; bounded BCL-first observation remains separate.";
  chunk["refinement"]=(string?)chunk["refinement"]+" RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only.";
  foreach(var node in root["releases"]!.AsArray().Concat(root["work_packages"]!.AsArray()))
