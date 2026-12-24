@@ -1,0 +1,7 @@
+# MATH-XR-010 — Bounded metadata accounting output capacity
+
+Status: draft. Recipient: dw.tools.nuget owner, aihallot/dw.tools. Transmission: none.
+
+Exact retained package 20260.20261217.1001 archive SHA256 153425b20e95fc5456e002c02daf617b4a1a3d7f1d6f0d87d259eb198d9367fc, DLL 7223117f1582a81f87b8cfbca5c1974d125b996ecbaed1a7a5d8b853f8684db5. RS1043 attempt 003 at c9f2b9a3222a99cd1e3e2fe6a6ad6a36301e88d8, report .aura/workflow/reports/RS1043/attempt-003.json. Current scientific binary SHA256 66c265e2c5363f1a621f9c7e058a967a5e82f147fa48548897cd78901beab905 refuses OutputLimitExceeded under both Ceiling visibility policies; historical d34a39f5c62b20e24ad908dd73673c4e269d35a0e1391500d63e2de3f152fcfe succeeds. 30 other pairs succeed. No partial inventory accepted.
+
+Request owner review of existing output accounting and bounded alternatives (e.g. explicit partitioned or streamed projection with complete physical ledger and stable canonical identity). Do not arbitrarily increase limits or duplicate parser. Preserve legacy overload, MA01–MA20, cancellation, deterministic replay, malformed/refusal controls, no loading or invocation, exact package custody and independent consumer qualification. Return documented disposition, capacity and cost evidence, exact candidate identity if applicable. No production admission or publication requested. Math retains M13 HOLD pending independent qualification and retained declaration review.
