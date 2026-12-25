@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.716",
+  "plan_version": "0.1.717",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21943,7 +21943,10 @@
         "docs/planning/decisions/m18-observation-readiness-rs1049.md",
         "docs/planning/ObserveM18BoundedPrecision.cs",
         ".aura/workflow/reports/RS1048/attempt-001.json",
-        ".workflow/runs/RS1048/preparation-proof.json"
+        ".workflow/runs/RS1048/preparation-proof.json",
+        "docs/planning/decisions/m18-observation-rs1050.md",
+        ".aura/workflow/reports/RS1049/attempt-001.json",
+        ".workflow/runs/RS1049/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21973,8 +21976,11 @@
               "id": "M18-W01-C01-T1-B",
               "title": "Observation",
               "description": "Gather finite, reproducible evidence against the stated acceptance; record negative cases and uncertainty.",
-              "status": "ready",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/ObserveM18BoundedPrecision.cs",
+                "docs/planning/decisions/m18-observation-rs1050.md"
+              ]
             },
             {
               "id": "M18-W01-C01-T1-C",
@@ -21986,7 +21992,7 @@
           ]
         }
       ],
-      "readiness": "Observation ready: six frozen BCL cases; Decision remains planned; no execution or provider admission in RS1049.",
+      "readiness": "Observation completion conditional on six focused BCL witnesses; Decision remains planned; no provider admission.",
       "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission. RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only."
     },
     {
