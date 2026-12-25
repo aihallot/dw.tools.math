@@ -6,35 +6,39 @@ var p = PayloadContext.Create();
 p.Require.JsonValueEquals(".aura/workflow/reports/RS1047/attempt-001.json", "/outcome", JsonValue.Create("succeeded"));
 p.Require.JsonValueEquals(".aura/workflow/reports/RS1047/attempt-001.json", "/boundaryViolations", new JsonArray());
 p.Require.JsonValueEquals(".workflow/runs/RS1047/preparation-proof.json", "/payloadCompiled", JsonValue.Create(true));
-p.Require.JsonValueEquals("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.714"));
+p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.714"), JsonValue.Create("0.1.715"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m18-question-rs1048.md"));
 p.Json.EditObject("docs/planning/backlog.json", root =>
 {
     var chunk = root["chunks"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01-C01")!;
-    if ((string?)chunk["status"] != "ready") throw new InvalidOperationException("M18-W01-C01 must remain ready before Question activation.");
     var task = chunk["tasks"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01-C01-T1")!;
-    if ((string?)task["status"] != "ready") throw new InvalidOperationException("M18 Question task must be ready.");
     var question = task["subtasks"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01-C01-T1-A")!;
-    if ((string?)question["status"] != "ready") throw new InvalidOperationException("M18 Question leaf must be ready.");
-    if ((string?)root["plan_version"] != "0.1.714") throw new InvalidOperationException("Unexpected backlog version.");
+    var release = root["releases"]!.AsArray().Single(x => (string?)x?["id"] == "M18")!;
+    var package = root["work_packages"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01")!;
+    var target = (string?)root["plan_version"] == "0.1.715";
+    var expected = target ? "in_progress" : "ready";
+    foreach (var node in new[] { release, package, chunk, task })
+        if ((string?)node["status"] != expected) throw new InvalidOperationException("Unexpected status for " + (string?)node["id"]);
+    if ((string?)question["status"] != (target ? "done" : "ready")) throw new InvalidOperationException("Unexpected Question state.");
+    release["status"] = "in_progress";
+    package["status"] = "in_progress";
     chunk["files"] = p.Json.StringArray(chunk["files"]!.AsArray().Select(x => x!.GetValue<string>())
         .Concat(new[] { "docs/planning/decisions/m18-question-rs1048.md", ".aura/workflow/reports/RS1047/attempt-001.json", ".workflow/runs/RS1047/preparation-proof.json" })
         .Distinct(StringComparer.Ordinal).ToArray());
-    chunk["status"] = "in-progress";
-    task["status"] = "in-progress";
+    chunk["status"] = "in_progress";
+    task["status"] = "in_progress";
     question["status"] = "done";
+    chunk["readiness"] = "In progress: Question recorded; bounded Observation readiness remains separate.";
     question["evidence"] = p.Json.StringArray(new[] { "docs/planning/decisions/m18-question-rs1048.md" });
     root["plan_version"] = "0.1.715";
 });
 foreach (var id in new[] { "M17", "M17-W02", "M13", "M14", "M15", "M16" }) p.ProjectPlan.RequireNodeState(id, "blocked");
 foreach (var id in new[] { "M17-W02-C01", "M17-W02-C02", "M14-W02-C03" }) p.ProjectPlan.RequireNodeState(id, "done");
 foreach (var id in new[] { "M17-W02-C03", "M14-W02-C04", "M13-W02-C05" }) p.ProjectPlan.RequireNodeState(id, "not-ready");
-p.ProjectPlan.RequireNodeState("M18", "ready");
-p.ProjectPlan.RequireNodeState("M18-W01", "ready");
-p.ProjectPlan.RequireNodeState("M18-W01-C01", "ready");
-p.ProjectPlan.RequireNodeState("M18-W01-C01-T1", "ready");
-p.ProjectPlan.RequireNodeState("M18-W01-C01-T1-A", "ready");
 p.ProjectPlan.RequireNodeState("M18-W01-C01-T1-B", "not-ready");
+p.ProjectPlan.RequireNodeState("M18-W01-C01-T1-C", "not-ready");
+p.ProjectPlan.TransitionNode("M18", "ready", "in-progress");
+p.ProjectPlan.TransitionNode("M18-W01", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01-C01", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01-C01-T1", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01-C01-T1-A", "ready", "done");
