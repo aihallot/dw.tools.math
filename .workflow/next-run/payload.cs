@@ -8,6 +8,7 @@ p.Require.JsonValueEquals(".aura/workflow/reports/RS1047/attempt-001.json", "/bo
 p.Require.JsonValueEquals(".workflow/runs/RS1047/preparation-proof.json", "/payloadCompiled", JsonValue.Create(true));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json", "/plan_version", JsonValue.Create("0.1.714"), JsonValue.Create("0.1.715"));
 p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile("docs/planning/decisions/m18-question-rs1048.md"));
+var activateQuestion = false;
 p.Json.EditObject("docs/planning/backlog.json", root =>
 {
     var chunk = root["chunks"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01-C01")!;
@@ -16,6 +17,7 @@ p.Json.EditObject("docs/planning/backlog.json", root =>
     var release = root["releases"]!.AsArray().Single(x => (string?)x?["id"] == "M18")!;
     var package = root["work_packages"]!.AsArray().Single(x => (string?)x?["id"] == "M18-W01")!;
     var target = (string?)root["plan_version"] == "0.1.715";
+    activateQuestion = !target;
     var expected = target ? "in_progress" : "ready";
     foreach (var node in new[] { release, package, chunk, task })
         if ((string?)node["status"] != expected) throw new InvalidOperationException("Unexpected status for " + (string?)node["id"]);
@@ -41,7 +43,13 @@ p.ProjectPlan.TransitionNode("M18", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01-C01", "ready", "in-progress");
 p.ProjectPlan.TransitionNode("M18-W01-C01-T1", "ready", "in-progress");
-p.ProjectPlan.TransitionNode("M18-W01-C01-T1-A", "ready", "done");
+// The lifecycle prohibits ready -> done; only the baseline activates the leaf.
+// On target re-entry, the canonical backlog and native leaf must already agree.
+if (activateQuestion)
+    p.ProjectPlan.TransitionNode("M18-W01-C01-T1-A", "ready", "in-progress");
+else
+    p.ProjectPlan.RequireNodeState("M18-W01-C01-T1-A", "done");
+p.ProjectPlan.ConvergeNodeToDone("M18-W01-C01-T1-A");
 using (var renderer = new Process { StartInfo = new ProcessStartInfo { FileName = "dotnet", WorkingDirectory = p.RepositoryRoot, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true } })
 {
     foreach (var arg in new[] { "run", "--file", "docs/planning/ValidatePlan.cs", "--", "--write" }) renderer.StartInfo.ArgumentList.Add(arg);
