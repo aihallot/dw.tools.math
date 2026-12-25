@@ -1,0 +1,3 @@
+# RS1050 — bounded M18 precision observation
+
+Execute the six frozen BCL cases from RS1049 using the pinned SDK. The durable RS1050 validation report, not this prospective protocol, is the authority for observed outcomes, runtime and elapsed cost. Require successful exit of the SDK and witness validations. The witness prints six distinct PASS markers, runtime identity and elapsed ticks. No benchmark or certified error claim follows. Interval and tensor providers remain deferred; no external provider is admitted. Decision remains not-ready pending separate reconciliation of the durable report. All HOLDs remain unchanged.
