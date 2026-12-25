@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.714",
+  "plan_version": "0.1.715",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -446,7 +446,7 @@
       "version": "1.13.0-preview",
       "title": "Advanced numerics, tensors and precision",
       "outcome": "Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines.",
-      "status": "ready",
+      "status": "in_progress",
       "gate": "G-M18",
       "required_chunks": [
         "M18-W01-C01",
@@ -1148,7 +1148,7 @@
       "id": "M18-W01",
       "release": "M18",
       "title": "Advanced numerical representation",
-      "status": "ready",
+      "status": "in_progress",
       "paths": [
         "src/projects/dw.tools.math.numerics",
         "src/projects",
@@ -21902,7 +21902,7 @@
       "title": "Precision and provider admission",
       "kind": "spike",
       "size": "M",
-      "status": "ready",
+      "status": "in_progress",
       "depends_on": [
         "M15-W01-C03",
         "M17-W02-C02"
@@ -21936,7 +21936,10 @@
         ".workflow/runs/RS1045/preparation-proof.json",
         "docs/planning/decisions/m18-independent-hierarchy-rs1047.md",
         ".aura/workflow/reports/RS1046/attempt-001.json",
-        ".workflow/runs/RS1046/preparation-proof.json"
+        ".workflow/runs/RS1046/preparation-proof.json",
+        "docs/planning/decisions/m18-question-rs1048.md",
+        ".aura/workflow/reports/RS1047/attempt-001.json",
+        ".workflow/runs/RS1047/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check"
@@ -21948,15 +21951,17 @@
           "title": "Precision and provider admission",
           "behavior": "Revisit M7 deferred advanced precision/tensors/intervals; qualify relevant .NET 11 decimal/complex/generic math/provider APIs, exact vs approximate and error semantics.",
           "test_case": "Record actual availability, rights, version/ABI and independent reference cases; finite scope and explicit deferrals, no broad provider adoption.",
-          "status": "ready",
+          "status": "in_progress",
           "evidence": [],
           "subtasks": [
             {
               "id": "M18-W01-C01-T1-A",
               "title": "Question",
               "description": "Pin scope, authorities, alternatives, reusable components and independent decision criteria.",
-              "status": "ready",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m18-question-rs1048.md"
+              ]
             },
             {
               "id": "M18-W01-C01-T1-B",
@@ -21975,7 +21980,7 @@
           ]
         }
       ],
-      "readiness": "Ready: Question leaf only; bounded BCL-first observation remains separate.",
+      "readiness": "In progress: Question recorded; bounded Observation readiness remains separate.",
       "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission. RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only."
     },
     {

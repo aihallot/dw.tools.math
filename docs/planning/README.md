@@ -2,7 +2,7 @@
 
 **Objective:** extract the AURA mathematical core, then build an independent, typed, qualified platform.
 
-Product plan 0.1.714. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
+Product plan 0.1.715. States come from the [canonical backlog](backlog.json). No documentation status proves a product capability.
 
 Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps these levels to milestone/workPackage/phase/task/subtask.
 
@@ -26,7 +26,7 @@ Hierarchy: **release -> work package -> chunk -> task -> subtask**. DWF maps the
 | [M15](versions/M15.md) | 1.10.0-preview | Add semantic quantity kinds and compiler-checked physical quantities over the existing exact/dynamic core. | blocked |
 | [M16](versions/M16.md) | 1.11.0-preview | Deliver bounded, discoverable typed scientific laws with assumptions, units, domains, measurement policies and independent scientific oracles. | blocked |
 | [M17](versions/M17.md) | 1.12.0-preview | Extend reproducible statistics, finite stochastic primitives and calendar-aware signal/time-series operations without importing decision policy. | blocked |
-| [M18](versions/M18.md) | 1.13.0-preview | Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines. | ready |
+| [M18](versions/M18.md) | 1.13.0-preview | Qualify scalable numeric representations and bounded advanced linear algebra, tensors and interval/precision engines. | in_progress |
 | [M19](versions/M19.md) | 1.14.0-preview | Deliver bounded pure compute graphs, differentiable operations, mathematical explanation and visualization models, keeping orchestration and education policy external. | planned |
 | [M20](versions/M20.md) | 2.0.0 | Qualify the exact supported 2.0 product graph, reproducible packages and skill, compatibility and rollback; separate any publication or downstream adoption. | planned |
 
