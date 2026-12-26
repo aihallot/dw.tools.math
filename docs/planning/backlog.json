@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.717",
+  "plan_version": "0.1.718",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21946,7 +21946,10 @@
         ".workflow/runs/RS1048/preparation-proof.json",
         "docs/planning/decisions/m18-observation-rs1050.md",
         ".aura/workflow/reports/RS1049/attempt-001.json",
-        ".workflow/runs/RS1049/preparation-proof.json"
+        ".workflow/runs/RS1049/preparation-proof.json",
+        "docs/planning/decisions/m18-decision-readiness-rs1051.md",
+        ".aura/workflow/reports/RS1050/attempt-001.json",
+        ".workflow/runs/RS1050/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21979,20 +21982,23 @@
               "status": "done",
               "evidence": [
                 "docs/planning/ObserveM18BoundedPrecision.cs",
-                "docs/planning/decisions/m18-observation-rs1050.md"
+                "docs/planning/decisions/m18-observation-rs1050.md",
+                ".aura/workflow/reports/RS1050/attempt-001.json",
+                ".workflow/runs/RS1050/preparation-proof.json",
+                "docs/planning/decisions/m18-decision-readiness-rs1051.md"
               ]
             },
             {
               "id": "M18-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             }
           ]
         }
       ],
-      "readiness": "Observation completion conditional on six focused BCL witnesses; Decision remains planned; no provider admission.",
+      "readiness": "Six RS1050 BCL witnesses observed and reconciled; Decision ready; no provider admission or HOLD release.",
       "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission. RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only."
     },
     {
