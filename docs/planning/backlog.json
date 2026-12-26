@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.718",
+  "plan_version": "0.1.719",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -21949,7 +21949,10 @@
         ".workflow/runs/RS1049/preparation-proof.json",
         "docs/planning/decisions/m18-decision-readiness-rs1051.md",
         ".aura/workflow/reports/RS1050/attempt-001.json",
-        ".workflow/runs/RS1050/preparation-proof.json"
+        ".workflow/runs/RS1050/preparation-proof.json",
+        "docs/planning/decisions/m18-precision-decision-rs1052.md",
+        ".aura/workflow/reports/RS1051/attempt-001.json",
+        ".workflow/runs/RS1051/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -21992,13 +21995,17 @@
               "id": "M18-W01-C01-T1-C",
               "title": "Decision",
               "description": "Record the evidence-based decision, deferrals, limits and executable successor refinement.",
-              "status": "ready",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "docs/planning/decisions/m18-precision-decision-rs1052.md",
+                ".aura/workflow/reports/RS1051/attempt-001.json",
+                ".workflow/runs/RS1051/preparation-proof.json"
+              ]
             }
           ]
         }
       ],
-      "readiness": "Six RS1050 BCL witnesses observed and reconciled; Decision ready; no provider admission or HOLD release.",
+      "readiness": "Decision recorded: retain current exact and binary64 contracts, defer new provider and precision API; C01 task and phase completion review separate; C02 remains planned.",
       "refinement": " RS1046 records bounded BCL-first precision research scope, retained M7 deferrals and explicit independent reference cases; no provider admission. RS1047 suspends M17 at its blocked dependency frontier and opens M18 Question only."
     },
     {
