@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.722",
+  "plan_version": "0.1.723",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -22158,7 +22158,9 @@
       "size": "M",
       "status": "planned",
       "depends_on": [
-        "M18-W01-C02"
+        "M18-W01-C01",
+        "M3-W01-C02",
+        "M3-W01-C03"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -22190,14 +22192,22 @@
         "docs/planning/decisions/m18-linear-algebra-dependency-review-rs1055.md",
         "docs/planning/decisions/m18-interval-frontier-rs1054.md",
         ".aura/workflow/reports/RS1054/attempt-001.json",
-        ".workflow/runs/RS1054/preparation-proof.json"
+        ".workflow/runs/RS1054/preparation-proof.json",
+        "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
+        "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
+        ".aura/workflow/reports/RS1055/attempt-001.json",
+        ".workflow/runs/RS1055/preparation-proof.json"
       ],
       "commands": [],
       "evidence": [
         "docs/planning/decisions/m18-linear-algebra-dependency-review-rs1055.md",
         "docs/planning/decisions/m18-interval-frontier-rs1054.md",
         ".aura/workflow/reports/RS1054/attempt-001.json",
-        ".workflow/runs/RS1054/preparation-proof.json"
+        ".workflow/runs/RS1054/preparation-proof.json",
+        "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
+        "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
+        ".aura/workflow/reports/RS1055/attempt-001.json",
+        ".workflow/runs/RS1055/preparation-proof.json"
       ],
       "tasks": [
         {
@@ -22232,8 +22242,8 @@
           ]
         }
       ],
-      "readiness": "RS1055 dependency review: C03 remains planned and not-ready. Bounded finite-binary64 linear algebra does not require C02 interval arithmetic; a separate controlled native/product dependency reconciliation and exact slice readiness review are required.",
-      "refinement": "Owner-approved option A: retain C02 deferral; propose C03 prerequisites C01 and qualified M3 matrix/factorization contracts, keeping C02 explicit at the integrated C05 gate and for any enclosure-specific operation. Preserve all accepted deliverables and M13-M17 HOLDs."
+      "readiness": "RS1056 reconciles C03 prerequisites to completed C01 and M3 matrix/factorization contracts. C03 and its leaves remain planned/not-ready until a named bounded slice and independent acceptance are established.",
+      "refinement": "Owner-approved option A, RS1055 scientific disposition implemented as two dependency-list changes. C02 stays deferred; any enclosure-specific work requires C02 acceptance, and the integrated C05 gate explicitly requires C02. No new API/provider, readiness or acceptance reduction."
     },
     {
       "id": "M18-W01-C04",
@@ -22324,7 +22334,8 @@
         "M18-W01-C04",
         "M15-W01-C04",
         "M17-W02-C03",
-        "M13-W02-C05"
+        "M13-W02-C05",
+        "M18-W01-C02"
       ],
       "external_dependencies": [],
       "requirements": [
@@ -22353,9 +22364,19 @@
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
         "Targeted C# qualification command to refine against actual source and runner before ready."
       ],
-      "files": [],
+      "files": [
+        "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
+        "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
+        ".aura/workflow/reports/RS1055/attempt-001.json",
+        ".workflow/runs/RS1055/preparation-proof.json"
+      ],
       "commands": [],
-      "evidence": [],
+      "evidence": [
+        "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
+        "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
+        ".aura/workflow/reports/RS1055/attempt-001.json",
+        ".workflow/runs/RS1055/preparation-proof.json"
+      ],
       "tasks": [
         {
           "id": "M18-W01-C05-T1",
@@ -22389,7 +22410,7 @@
           ]
         }
       ],
-      "readiness": "Planned only. Refine the exact existing API, source/test mutation paths, independent oracle, actual command, cost, failure behavior and any large-block split before readiness."
+      "readiness": "RS1056 adds C02 explicitly to the integrated gate, retaining C04 and all existing cross-milestone prerequisites. C05 and its leaves remain planned/not-ready; interval containment and precision/refusal acceptance are unchanged."
     },
     {
       "id": "M19-W01-C01",
