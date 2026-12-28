@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.723",
+  "plan_version": "0.1.724",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -22196,7 +22196,10 @@
         "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
         "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
         ".aura/workflow/reports/RS1055/attempt-001.json",
-        ".workflow/runs/RS1055/preparation-proof.json"
+        ".workflow/runs/RS1055/preparation-proof.json",
+        "docs/planning/decisions/m18-sparse-storage-frontier-rs1057.md",
+        ".aura/workflow/reports/RS1056/attempt-001.json",
+        ".workflow/runs/RS1056/preparation-proof.json"
       ],
       "commands": [],
       "evidence": [
@@ -22207,7 +22210,10 @@
         "docs/planning/decisions/m18-linear-algebra-dependency-reconciliation-rs1056.md",
         "docs/planning/ValidateM18LinearAlgebraDependencyReconciliation.cs",
         ".aura/workflow/reports/RS1055/attempt-001.json",
-        ".workflow/runs/RS1055/preparation-proof.json"
+        ".workflow/runs/RS1055/preparation-proof.json",
+        "docs/planning/decisions/m18-sparse-storage-frontier-rs1057.md",
+        ".aura/workflow/reports/RS1056/attempt-001.json",
+        ".workflow/runs/RS1056/preparation-proof.json"
       ],
       "tasks": [
         {
@@ -22242,8 +22248,8 @@
           ]
         }
       ],
-      "readiness": "RS1056 reconciles C03 prerequisites to completed C01 and M3 matrix/factorization contracts. C03 and its leaves remain planned/not-ready until a named bounded slice and independent acceptance are established.",
-      "refinement": "Owner-approved option A, RS1055 scientific disposition implemented as two dependency-list changes. C02 stays deferred; any enclosure-specific work requires C02 acceptance, and the integrated C05 gate explicitly requires C02. No new API/provider, readiness or acceptance reduction."
+      "readiness": "RS1057 selects the already accepted bounded CSR/CSC storage interchange candidate over existing SparseMatrix64; no separate downstream demand has been verified. C03 remains planned/not-ready pending bounded task decomposition and exact RED admission.",
+      "refinement": "Preserve RS1056 dependency reconciliation and M3 scope. First candidate: canonical zero-based CSR/CSC import/export using retained SparseMatrix64 coordinates and 4096-cell/entry caps, independent literal/negative/replay oracles, explicit copy and work bounds. Wider matrices, sparse solves, norms, spectral algorithms and all enclosure/provider work remain outside this slice; retain remaining C03 acceptance."
     },
     {
       "id": "M18-W01-C04",
