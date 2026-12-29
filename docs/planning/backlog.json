@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.725",
+  "plan_version": "0.1.726",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -22156,7 +22156,7 @@
       "title": "Dense/sparse linear algebra",
       "kind": "code",
       "size": "M",
-      "status": "planned",
+      "status": "ready",
       "depends_on": [
         "M18-W01-C01",
         "M3-W01-C02",
@@ -22203,9 +22203,27 @@
         "docs/planning/decisions/m18-linear-algebra-decomposition-rs1058.md",
         "docs/planning/ValidateM18LinearAlgebraDecomposition.cs",
         ".aura/workflow/reports/RS1057/attempt-001.json",
-        ".workflow/runs/RS1057/preparation-proof.json"
+        ".workflow/runs/RS1057/preparation-proof.json",
+        "src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+        "src/projects/dw.tools.math.numerics/BoundedLinearAlgebra64.cs",
+        "src/projects/dw.tools.math.numerics/dw.tools.math.numerics.csproj",
+        "src/projects/dw.tools.math.numerics/packages.lock.json",
+        "tests/projects/dw.tools.math.numerics.tests/M3W01C02Tests.cs",
+        "tests/projects/dw.tools.math.numerics.tests/M3W01C03T2Tests.cs",
+        "tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj",
+        "tests/projects/dw.tools.math.numerics.tests/packages.lock.json",
+        "docs/planning/decisions/m3-w01-c03-svd-scope.md",
+        "global.json",
+        "Directory.Packages.props",
+        "docs/planning/decisions/m18-sparse-storage-red-readiness-rs1059.md",
+        "docs/planning/ValidateM18SparseStorageRedReadiness.cs",
+        ".aura/workflow/reports/RS1058/attempt-001.json",
+        ".workflow/runs/RS1058/preparation-proof.json"
       ],
-      "commands": [],
+      "commands": [
+        "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
+        "dotnet test tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj --configuration Release --filter FullyQualifiedName~M3W01C02Tests --logger \u0022console;verbosity=detailed\u0022 -p:RestoreLockedMode=true -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror"
+      ],
       "evidence": [
         "docs/planning/decisions/m18-linear-algebra-dependency-review-rs1055.md",
         "docs/planning/decisions/m18-interval-frontier-rs1054.md",
@@ -22221,7 +22239,11 @@
         "docs/planning/decisions/m18-linear-algebra-decomposition-rs1058.md",
         "docs/planning/ValidateM18LinearAlgebraDecomposition.cs",
         ".aura/workflow/reports/RS1057/attempt-001.json",
-        ".workflow/runs/RS1057/preparation-proof.json"
+        ".workflow/runs/RS1057/preparation-proof.json",
+        "docs/planning/decisions/m18-sparse-storage-red-readiness-rs1059.md",
+        "docs/planning/ValidateM18SparseStorageRedReadiness.cs",
+        ".aura/workflow/reports/RS1058/attempt-001.json",
+        ".workflow/runs/RS1058/preparation-proof.json"
       ],
       "tasks": [
         {
@@ -22229,14 +22251,14 @@
           "title": "Canonical CSR/CSC storage interchange",
           "behavior": "Bounded lossless canonical CSR/CSC import and export over retained SparseMatrix64; 4096 cells/entries, 4097 offsets, defensive immutable ownership, no implicit densification or provider.",
           "test_case": "Freeze literal CSR/CSC and ordered coordinate/dense oracles, exact bit preservation, empty segments, bounds, malformed and ownership refusals; measure work and allocated bytes before GREEN.",
-          "status": "planned",
+          "status": "ready",
           "evidence": [],
           "subtasks": [
             {
               "id": "M18-W01-C03-T1-R",
               "title": "RED",
               "description": "Freeze the exact RS1058 CSR/CSC contract and independent literal, negative, ownership and replay witnesses; observe missing compiled operations before GREEN.",
-              "status": "planned",
+              "status": "ready",
               "evidence": []
             },
             {
@@ -22380,8 +22402,8 @@
           ]
         }
       ],
-      "readiness": "RS1058 decomposes the accepted C03 responsibility into five bounded tasks and binds T1 CSR/CSC RED acceptance; all tasks and leaves remain planned/not-ready until separate durable admission.",
-      "refinement": "Preserve RS1056 prerequisites, explicit C02 integrated gate and all HOLDs. Retain the original C03 deliverables and acceptance unchanged. T1 is the only selected candidate; T2-T5 need separate named justified slices and retained M3 gates. No downstream demand, interval API, provider or wider capacity admission."
+      "readiness": "RS1059 admits only C03/T1/R for bounded canonical CSR/CSC RED; C03 and T1 are ready ancestors, GREEN, VERIFY, T2-T5, C02, C04 and C05 remain not-ready.",
+      "refinement": "Preserve RS1056 prerequisites, explicit C02 integrated gate and all HOLDs. Retain the original C03 deliverables and acceptance unchanged. T1 is the only selected candidate; T2-T5 need separate named justified slices and retained M3 gates. No downstream demand, interval API, provider or wider capacity admission. RS1059 binds the exact future M18SparseStorageRedTests fixture, independent RS1058 witnesses and retained M3W01C02Tests command; no implementation or compiled new capability asserted."
     },
     {
       "id": "M18-W01-C04",
