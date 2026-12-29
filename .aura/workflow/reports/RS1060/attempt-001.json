@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "runId": "RS1060",
+  "attempt": 1,
+  "outcome": "succeeded",
+  "correctionMode": false,
+  "correctionSourceAttempt": null,
+  "correctionReceiptPath": null,
+  "startedAtUtc": "2026-12-29T21:59:42.0494017+00:00",
+  "completedAtUtc": "2026-12-29T22:00:03.4322328+00:00",
+  "durationMilliseconds": 21382,
+  "projectNodes": [
+    "M18-W01",
+    "M18-W01-C03",
+    "M18-W01-C03-T1",
+    "M18-W01-C03-T1-R"
+  ],
+  "mutationPaths": [
+    "docs/planning/backlog.json",
+    "docs/planning/README.md",
+    "docs/planning/dwf-map.json",
+    "docs/planning/coverage.md",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M0.md",
+    "docs/planning/versions/M1.md",
+    "docs/planning/versions/M2.md",
+    "docs/planning/versions/M3.md",
+    "docs/planning/versions/M4.md",
+    "docs/planning/versions/M5.md",
+    "docs/planning/versions/M6.md",
+    "docs/planning/versions/M7.md",
+    "docs/planning/versions/M8.md",
+    "docs/planning/versions/M9.md",
+    "docs/planning/versions/M10.md",
+    "docs/planning/versions/M11.md",
+    "docs/planning/versions/M12.md",
+    "docs/planning/versions/M13.md",
+    "docs/planning/versions/M14.md",
+    "docs/planning/versions/M15.md",
+    "docs/planning/versions/M16.md",
+    "docs/planning/versions/M17.md",
+    "docs/planning/versions/M18.md",
+    "docs/planning/versions/M19.md",
+    "docs/planning/versions/M20.md",
+    ".aura/workflow/state.json",
+    ".aura/workflow/plan/project.json",
+    "docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md",
+    "docs/planning/ValidateM18SparseStorageRedActivation.cs",
+    "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs"
+  ],
+  "changedPaths": [
+    ".aura/workflow/plan/project.json",
+    "docs/planning/README.md",
+    "docs/planning/backlog.json",
+    "docs/planning/dwf-map.json",
+    "docs/planning/planning-validation.json",
+    "docs/planning/versions/M18.md",
+    "docs/planning/ValidateM18SparseStorageRedActivation.cs",
+    "docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md",
+    "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs"
+  ],
+  "boundaryViolations": [],
+  "executor": {
+    "toolVersion": "0.1.85",
+    "assemblyName": "dw.tools.workflow",
+    "assemblySha256": "51ada3a522dcdf29e31ba4be85a63f6066e3dde2837a7610c964b9ea038ab777"
+  },
+  "priorInvocationFailures": {
+    "source": "delivered-local-evidence-receipts",
+    "correlation": "durable-report-run-id-with-scope-prefilter",
+    "count": 0,
+    "preparationFailureCount": 0,
+    "allocatedAttemptFailureCount": 0,
+    "mutationBoundaryFailureCount": 0,
+    "internalErrorCount": 0,
+    "preparationCorrectionRequired": false,
+    "firstPassSucceeded": true,
+    "invocationIds": [],
+    "failures": []
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": ".workflow/runs/RS1060/payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 3600,
+    "process": {
+      "FileName": "dotnet",
+      "Arguments": [
+        "E:\\data.temp\\fhallot.temp\\dw-tools-workflow-payload-preflight-76ecb77aef8947cfab2674f0efcb6954\\payload.dll"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 3600000,
+      "DurationMilliseconds": 7902,
+      "StandardOutput": "[workflow.require-prior-success] VERIFIED path=.aura/workflow/reports/RS1059/attempt-001.json run=RS1059 attempt=1 lineage=exact\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS1059/preparation-proof.json pointer=/payloadCompiled\r\n[require.json-value-equals] VERIFIED path=.workflow/runs/RS1059/preparation-proof.json pointer=/rehearsedValidationCount\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/plan_version state=baseline\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/chunks/115/files state=baseline\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/chunks/115/evidence state=baseline\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/chunks/115/commands state=baseline\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/chunks/115/readiness state=baseline\r\n[require.json-value-baseline-or-target] VERIFIED path=docs/planning/backlog.json pointer=/chunks/115/refinement state=baseline\r\n[files.replace-from-staged] CHANGED path=docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md bytes=2253\r\n[files.replace-from-staged] CHANGED path=docs/planning/ValidateM18SparseStorageRedActivation.cs bytes=5185\r\n[files.replace-from-staged] CHANGED path=tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs bytes=16031\r\n[json.edit-object] CHANGED path=docs/planning/backlog.json semantic object updated\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M15 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M16 state=blocked\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C01 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M3-W01-C02 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M3-W01-C03 state=done\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01 state=in-progress\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C03 ready-\u003Ein-progress\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1 ready-\u003Ein-progress\r\n[project-plan.transition-node] CHANGED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1-R ready-\u003Ein-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1 state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1-R state=in-progress\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M17-W02-C03 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M14-W02-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M13-W02-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C02 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C02-T1 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C02-T1-R state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C02-T1-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C02-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T1-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C04 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C05 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T2 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T2-R state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T2-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T2-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T3 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T3-R state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T3-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T3-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T4 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T4-R state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T4-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T4-V state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T5 state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T5-R state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T5-G state=not-ready\r\n[project-plan.require-node-state] VERIFIED path=.aura/workflow/plan/project.json node=M18-W01-C03-T5-V state=not-ready\r\nplanning valid: 0.1.727 | 130 chunks | bf19d2a41d76b034c1a79811d320cd454bb1f04c7bd3a07e40beb931d7fa421a | mode --write\r\n\n\r\n[payload] OK operations=61 changed=7 no-change=0 verified=54 artifacts=0\r\n",
+      "StandardError": ""
+    }
+  },
+  "payloadObservation": {
+    "MarkdownReportPath": ".aura/workflow/reports/RS1060/attempt-001.md",
+    "ArtifactRootPath": null,
+    "Operations": [
+      {
+        "Area": "workflow",
+        "Operation": "require-prior-success",
+        "Path": ".aura/workflow/reports/RS1059/attempt-001.json",
+        "Status": 0,
+        "Summary": "run=RS1059 attempt=1 lineage=exact",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "5170fe341c382f05bdceb6bca317ac3f6494805e185ef736648617237c949b4d",
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS1059/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/payloadCompiled",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-equals",
+        "Path": ".workflow/runs/RS1059/preparation-proof.json",
+        "Status": 0,
+        "Summary": "pointer=/rehearsedValidationCount",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/plan_version state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/chunks/115/files state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/chunks/115/evidence state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/chunks/115/commands state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/chunks/115/readiness state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "require",
+        "Operation": "json-value-baseline-or-target",
+        "Path": "docs/planning/backlog.json",
+        "Status": 0,
+        "Summary": "pointer=/chunks/115/refinement state=baseline",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": null,
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md",
+        "Status": 1,
+        "Summary": "bytes=2253",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "13b651d9601e939e770b10894ab0204db2dfb40dbad64d4e74b5a0281227e74c",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "docs/planning/ValidateM18SparseStorageRedActivation.cs",
+        "Status": 1,
+        "Summary": "bytes=5185",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "459e4a40809b3366c3beddb257aaebf48f566abf8183899ee1aae7922e45b4ff",
+        "Artifacts": null
+      },
+      {
+        "Area": "files",
+        "Operation": "replace-from-staged",
+        "Path": "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs",
+        "Status": 1,
+        "Summary": "bytes=16031",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "ad16d595f5d17f36471edb340ccece4211ecb77ee7d2e5daba11de2d7d3ec641",
+        "Artifacts": null
+      },
+      {
+        "Area": "json",
+        "Operation": "edit-object",
+        "Path": "docs/planning/backlog.json",
+        "Status": 1,
+        "Summary": "semantic object updated",
+        "Details": null,
+        "BeforeSha256": "fba124b0dcb4277ba769d2f407e8f6b043f180d5dbc74c9a0d70d75f81b53554",
+        "AfterSha256": "bf19d2a41d76b034c1a79811d320cd454bb1f04c7bd3a07e40beb931d7fa421a",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M15 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M16 state=blocked",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C01 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M3-W01-C02 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M3-W01-C03 state=done",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C03 ready-\u003Ein-progress",
+        "Details": null,
+        "BeforeSha256": "f4770212d5398e3bd4ba63efa47892592a0285c44db8c82aef422496f16f82b0",
+        "AfterSha256": "0c08fa9137fa49ee0d50d5473d587a0e7026ed293e1eea66819673d6ab4c1dc2",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C03-T1 ready-\u003Ein-progress",
+        "Details": null,
+        "BeforeSha256": "0c08fa9137fa49ee0d50d5473d587a0e7026ed293e1eea66819673d6ab4c1dc2",
+        "AfterSha256": "9502d2e2ca674a01c1967b72eaf2bded1289a9fafa252785f11708ae0db4bdf0",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "transition-node",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 1,
+        "Summary": "node=M18-W01-C03-T1-R ready-\u003Ein-progress",
+        "Details": null,
+        "BeforeSha256": "9502d2e2ca674a01c1967b72eaf2bded1289a9fafa252785f11708ae0db4bdf0",
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T1 state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T1-R state=in-progress",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M17-W02-C03 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M14-W02-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M13-W02-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C02 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C02-T1 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C02-T1-R state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C02-T1-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C02-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T1-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T1-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C04 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C05 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T2 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T2-R state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T2-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T2-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T3 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T3-R state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T3-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T3-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T4 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T4-R state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T4-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T4-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T5 state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T5-R state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T5-G state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      },
+      {
+        "Area": "project-plan",
+        "Operation": "require-node-state",
+        "Path": ".aura/workflow/plan/project.json",
+        "Status": 0,
+        "Summary": "node=M18-W01-C03-T5-V state=not-ready",
+        "Details": null,
+        "BeforeSha256": null,
+        "AfterSha256": "98e3afdda17347947b8f38299e45560477832628f787b9ca28b614ff8906b278",
+        "Artifacts": null
+      }
+    ]
+  },
+  "preparationValidationEvidence": {
+    "source": "final-topology-proof-and-selection-lock",
+    "mode": "reused",
+    "durationMilliseconds": null,
+    "parsedPowerShellFiles": null,
+    "payloadCompiled": null,
+    "predictedChangedPaths": [],
+    "validations": [
+      {
+        "id": "math-rs1060-pinned-temporal-statistics-authority",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1060-tracked-source-graph",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1060-exact-red-activation",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1060-native-roadmap-parity",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "math-rs1060-planning-render-check",
+        "classification": "structural",
+        "packs": []
+      },
+      {
+        "id": "diff-check",
+        "classification": "structural",
+        "packs": []
+      }
+    ]
+  },
+  "warningEvidence": {
+    "preparation": {
+      "observedProcessCount": 7,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "liveCompilation": {
+      "observedProcessCount": 1,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    },
+    "allocatedValidation": {
+      "observedProcessCount": 2,
+      "distinctCount": 0,
+      "coverage": "complete-supported-patterns",
+      "omittedPreviewCount": 0,
+      "preview": []
+    }
+  },
+  "validations": [
+    {
+      "Id": "math-rs1060-sparse-storage-red-and-retained-m3",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "test",
+        "tests/projects/dw.tools.math.numerics.tests/dw.tools.math.numerics.tests.csproj",
+        "--configuration",
+        "Release",
+        "--filter",
+        "FullyQualifiedName~M18SparseStorageRedTests|FullyQualifiedName~M3W01C02Tests",
+        "--logger",
+        "console;verbosity=detailed",
+        "-p:RestoreLockedMode=true",
+        "-p:NuGetAudit=true",
+        "-p:NuGetAuditMode=all",
+        "-p:NuGetAuditLevel=low",
+        "-warnaserror"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 600000,
+      "DurationMilliseconds": 12085,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=600000 durationMilliseconds=12085\r\n  Determining projects to restore...\r\n  All projects are up-to-date for restore.\r\n  dw.quantities -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.quantities\\Release\\net11.0\\dw.quantities.dll\r\n  dw.tools.math.ir -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.ir\\Release\\net11.0\\dw.tools.math.ir.dll\r\n  dw.tools.math.numerics -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics\\Release\\net11.0\\dw.tools.math.numerics.dll\r\n  dw.tools.math.numerics.tests -\u003E D:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll\r\nTest run for D:\\data.dev\\github\\ai%40hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll (.NETCoreApp,Version=v11.0)\r\nA total of 1 test files matched the specified pattern.\r\nD:\\data.dev\\github\\ai@hallot.net\\dw.tools.math\\build\\artifacts\\bin\\dw.tools.math.numerics.tests\\Release\\net11.0\\dw.tools.math.numerics.tests.dll\r\n  Passed CompiledSparseMatrixLacksAllFourCandidateOperations [13 ms]\r\n  Passed LiteralRectangularCsrAndCscWitnessesMatchIndependentDenseAndRetainedCoordinates [21 ms]\r\n  Passed EmptyAndLeadingTrailingSegmentsHaveFrozenOffsets [\u003C 1 ms]\r\n  Passed SingletonAndMaximumSkinnyShapesHaveIndependentIndexFormula [40 ms]\r\n  Passed FiniteExtremeBitsAndNegativeSubnormalAreExact [1 ms]\r\n  Passed ExhaustiveSmallOccupanciesMatchIndependentOffsetsAndRetainedCoordinateOracle [32 ms]\r\n  Passed BothDirectionsHaveFrozenRefusalClassesForMalformedAndOverBudgetInputs [12 ms]\r\n  Passed OwnershipAndReplayWitnessesKeepReferenceAndRetainedCoordinatesSeparate [\u003C 1 ms]\r\n  Passed TwoByTwoDenseAdditionMatchesIndependentHandOracle [2 ms]\r\n  Passed TwoByTwoDenseProductMatchesIndependentHandOracle [1 ms]\r\n  Passed MatrixVectorProductMatchesHandOracle [1 ms]\r\n  Passed VectorDotProductKeepsApproximatePrecisionExplicit [\u003C 1 ms]\r\n  Passed AdditionRejectsIncompatibleShapesBeforeArithmetic [\u003C 1 ms]\r\n  Passed MultiplicationRejectsIncompatibleInnerDimensions [\u003C 1 ms]\r\n  Passed MatrixShapeBudgetIsCheckedBeforeMaterialization [1 ms]\r\n  Passed MultiplicationWorkBudgetIsIndependentOfCellQuota [2 ms]\r\n  Passed NonfiniteBinary64InputsAreRejected [\u003C 1 ms]\r\n  Passed NonfiniteArithmeticDoesNotBecomeAValidResult [\u003C 1 ms]\r\n  Passed SparseCoordinatesAreSortedAndConvertExplicitlyToDense [\u003C 1 ms]\r\n  Passed SparseDuplicateAndZeroCoordinatesAreRefused [\u003C 1 ms]\r\n  Passed ApproximateIrRoundTripPreservesValuesAndSignedZero [9 ms]\r\n  Passed ExactRationalIrIsNeverSilentlyConvertedToDouble [3 ms]\r\n  Passed ProviderArrayConversionsCopyRatherThanAlias [\u003C 1 ms]\r\n  Passed MissingAndExtraMatrixEntriesAreRefused [\u003C 1 ms]\r\n  Passed SparseEmptyMatrixHasOnlyZeroValues [\u003C 1 ms]\r\n\r\nTest Run Successful.\r\nTotal tests: 25\r\n     Passed: 25\r\n Total time: 4,0515 Seconds\r\n",
+      "StandardError": ""
+    },
+    {
+      "Id": "math-rs1060-source-delta",
+      "classification": "focused",
+      "packs": [],
+      "FileName": "dotnet",
+      "Arguments": [
+        "run",
+        "--file",
+        "docs/discovery/qualification/VerifyM13SourceDelta.cs",
+        "--",
+        "--verify"
+      ],
+      "workingDirectory": ".",
+      "ExitCode": 0,
+      "TimedOut": false,
+      "Cancelled": false,
+      "ProcessTreeTerminationAttempted": false,
+      "TerminationError": null,
+      "TimeoutMilliseconds": 120000,
+      "DurationMilliseconds": 771,
+      "StandardOutput": "[dwf-validation] strategy=declared-authority stdoutPresent=true stderrPresent=false nugetDiagnosticObserved=false compilerOrMsbuildDiagnosticObserved=false Process status: timedOut=false cancelled=false exitCode=0 workflowExitCode=0 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=120000 durationMilliseconds=771\r\nMATH-RS1042-SOURCE-DELTA|before=430|after=874|added=444|modified=14|removed=0|PASS\r\n",
+      "StandardError": ""
+    }
+  ],
+  "invocationId": "run-next-20261229T215800Z-9545723b5961fd39",
+  "commandMode": "run-next",
+  "authorityBaselineCommit": "e2ce175fb39a177dd4f901b31b1c14e440bdb1ad",
+  "invocationStartedAtUtc": "2026-12-29T21:58:00.141812+00:00",
+  "invocationDurationMilliseconds": 123290,
+  "contribution": {
+    "schemaVersion": 1,
+    "declarationStatus": "declared",
+    "objective": {
+      "runId": "RS1060",
+      "title": "Freeze bounded M18 sparse storage RED references",
+      "projectNodes": [
+        "M18-W01",
+        "M18-W01-C03",
+        "M18-W01-C03-T1",
+        "M18-W01-C03-T1-R"
+      ]
+    },
+    "declared": {
+      "summary": "Activate bounded CSR/CSC RED and freeze executable independent witnesses",
+      "value": "Observe four missing compiled signatures and qualify independent literal, exhaustive, boundary, refusal and ownership references alongside retained M3; no production implementation.",
+      "debtChanges": [
+        "T1 GREEN and VERIFY, T2-T5, C02, C04 and C05 remain not-ready; separate RED closure and measured allocation/work disposition are required before GREEN readiness."
+      ],
+      "nextAction": "After durable RS1060, inspect the exact RED fixture results, close only T1 RED in a separate run and bind explicit bounded traversal and measured allocation/work disposition before GREEN readiness.",
+      "backlogItems": null,
+      "achievements": [],
+      "strategicReview": null
+    },
+    "observed": {
+      "changedPaths": [
+        ".aura/workflow/plan/project.json",
+        "docs/planning/README.md",
+        "docs/planning/ValidateM18SparseStorageRedActivation.cs",
+        "docs/planning/backlog.json",
+        "docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md",
+        "docs/planning/dwf-map.json",
+        "docs/planning/planning-validation.json",
+        "docs/planning/versions/M18.md",
+        "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs"
+      ],
+      "validations": [
+        {
+          "id": "math-rs1060-pinned-temporal-statistics-authority",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-tracked-source-graph",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-exact-red-activation",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-native-roadmap-parity",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-planning-render-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "diff-check",
+          "classification": "structural",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-sparse-storage-red-and-retained-m3",
+          "classification": "focused",
+          "packs": []
+        },
+        {
+          "id": "math-rs1060-source-delta",
+          "classification": "focused",
+          "packs": []
+        }
+      ],
+      "mutationBoundaryClean": true
+    },
+    "correction": {
+      "totalAttempts": 1,
+      "failedAttempts": 0,
+      "successfulAttempt": 1,
+      "classificationCompleteness": "not-applicable"
+    }
+  },
+  "progress": {
+    "scope": [
+      {
+        "id": "M18-W01",
+        "objective": "Advanced numerical representation",
+        "kind": "work-package",
+        "parentId": "M18",
+        "state": "in-progress",
+        "completionCondition": null
+      },
+      {
+        "id": "M18-W01-C03",
+        "objective": "Dense/sparse linear algebra",
+        "kind": "phase",
+        "parentId": "M18-W01",
+        "state": "in-progress",
+        "completionCondition": null
+      },
+      {
+        "id": "M18-W01-C03-T1",
+        "objective": "Canonical CSR/CSC storage interchange",
+        "kind": "task",
+        "parentId": "M18-W01-C03",
+        "state": "in-progress",
+        "completionCondition": null
+      },
+      {
+        "id": "M18-W01-C03-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M18-W01-C03-T1",
+        "state": "in-progress",
+        "completionCondition": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "M18-W01-C03",
+        "objective": "Dense/sparse linear algebra",
+        "kind": "phase",
+        "parentId": "M18-W01",
+        "beforeState": "ready",
+        "afterState": "in-progress",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01-C03-T1",
+        "objective": "Canonical CSR/CSC storage interchange",
+        "kind": "task",
+        "parentId": "M18-W01-C03",
+        "beforeState": "ready",
+        "afterState": "in-progress",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      },
+      {
+        "id": "M18-W01-C03-T1-R",
+        "objective": "RED",
+        "kind": "subtask",
+        "parentId": "M18-W01-C03-T1",
+        "beforeState": "ready",
+        "afterState": "in-progress",
+        "completionCondition": null,
+        "completed": false,
+        "achievement": null
+      }
+    ],
+    "completions": [],
+    "strategic": {
+      "scope": [],
+      "movements": [],
+      "hasMovement": false
+    },
+    "strategicReview": {
+      "assessments": [],
+      "anyReviewRequired": false
+    }
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "runId": "RS1060",
+    "attempt": 1,
+    "plan": {
+      "schemaVersion": 1,
+      "runId": "RS1060",
+      "mode": "direct",
+      "targetBranch": "main",
+      "baseCommit": "e2ce175fb39a177dd4f901b31b1c14e440bdb1ad",
+      "executionBranch": "main",
+      "publicationRemote": "origin",
+      "publicationReference": "refs/heads/main",
+      "identity": "bd36e12fe8c23bad9d93e3cc16ea81abd4143575586fee2b60f96f93cddce4ba"
+    },
+    "technicalOutcome": "succeeded",
+    "deliveryStateAtReportWrite": "pending-post-report-commit-and-external-observation"
+  },
+  "git": {
+    "commitMessage": "test: freeze bounded M18 sparse storage RED references",
+    "commitEligible": true,
+    "deliveryIntent": "push-current-branch-to-configured-upstream",
+    "deliveryStateAtReportWrite": "pending-external-observation"
+  }
+}
