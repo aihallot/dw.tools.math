@@ -37,7 +37,7 @@ foreach (var id in new[] { "M17", "M17-W02", "M13", "M14", "M15", "M16" }) p.Pro
 foreach (var id in new[] { "M17-W02-C01", "M17-W02-C02", "M14-W02-C03", "M18-W01-C01", "M3-W01-C02", "M3-W01-C03" }) p.ProjectPlan.RequireNodeState(id, "done");
 foreach (var id in new[] { "M18", "M18-W01" }) p.ProjectPlan.RequireNodeState(id, "in-progress");
 foreach (var id in new[] { "M18-W01-C03", "M18-W01-C03-T1" }) p.ProjectPlan.RequireNodeState(id, "in-progress");
-p.ProjectPlan.TransitionNode("M18-W01-C03-T1-R", "in-progress", "done");
+p.ProjectPlan.ConvergeNodeToDone("M18-W01-C03-T1-R");
 p.ProjectPlan.RequireNodeState("M18-W01-C03-T1-R", "done");
 foreach (var id in new[] { "M17-W02-C03", "M14-W02-C04", "M13-W02-C05", "M18-W01-C02", "M18-W01-C02-T1", "M18-W01-C02-T1-R", "M18-W01-C02-T1-G", "M18-W01-C02-T1-V", "M18-W01-C03-T1-G", "M18-W01-C03-T1-V", "M18-W01-C04", "M18-W01-C05" }) p.ProjectPlan.RequireNodeState(id, "not-ready");
 foreach (var taskId in new[] { "M18-W01-C03-T2", "M18-W01-C03-T3", "M18-W01-C03-T4", "M18-W01-C03-T5" })
