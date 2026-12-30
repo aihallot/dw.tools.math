@@ -22,4 +22,10 @@ Prepare a bounded test-only candidate observation, not a production implementati
 
 ## Local closure checks
 
-Require RS1060 durable success, exact one-leaf transition, full native/product semantic parity, regenerated planning, historical stationarity including all source and tests, retained focused fixture and unchanged M13 source delta. No full-suite or external work.
+Require RS1060 durable success, exact one-leaf transition, full native/product semantic parity, regenerated planning, historical stationarity including all source and tests, retained focused fixture and unchanged historical M13 source delta with the single exact RS1060 fixture extension. No full-suite or external work.
+
+## Retry 2 incident review
+
+RS1061 retry 0 was refused before allocation because direct in-progress to done is not a valid native transition. Retry 1 used the typed ConvergeNodeToDone operation and passed compilation, target re-entry, all six structural checks and 25/25 focused tests. Attempt 1 then failed at the final source-delta validation, with no mutation boundary violation or result commit (durable evidence 632c8205bf84dddc5e368c5f6596f725ae8d1018).
+
+The original M13 verifier's line 38 compares the live scoped tree to historical pin d89b8109235812316b81bb8417754d612d7a73c7. The historical 430-to-874 tree oracle remains binding; RS1060 legitimately added the now-tracked M18SparseStorageRedTests.cs fixture (blob 71f4682e83b099b1ac37e21394803008d7b8700b). The earlier check could not see that untracked addition before delivery. Complete segmented Git comparisons to the selected RS1061 tip found no other scoped source changes. The corrected focused validation retains all 458 exact historical delta rows, checks all 874 historical files against the RS1060 pin and admits exactly the one named immutable extension (875 total), then checks the live scoped diff against RS1060. The historical verifier and its evidence remain untouched. No changes to the payload, mutation paths, lifecycle scope, or other validations; the correction remains receipt-owned and re-entrant. Local execution is still required.

@@ -24,7 +24,63 @@ static JsonObject Pinned(string commit, string path)
     Need(process.ExitCode == 0, "pinned source unavailable: " + stderr.GetAwaiter().GetResult());
     return JsonNode.Parse(stdout.GetAwaiter().GetResult())!.AsObject();
 }
-Need(args is ["--check"], "expected --check");
+
+// Retain the exact historical M13 tree oracle; extend only the current
+// stationarity boundary by the independently delivered RS1060 fixture.
+static void VerifySourceDelta(string currentPin)
+{
+    string Git(params string[] args)
+    {
+        using var p=new Process{StartInfo=new ProcessStartInfo("git"){UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true}};
+        foreach(var a in args)p.StartInfo.ArgumentList.Add(a);
+        if(!p.Start())throw new InvalidOperationException("Git unavailable.");
+        var o=p.StandardOutput.ReadToEndAsync();var e=p.StandardError.ReadToEndAsync();
+        if(!p.WaitForExit(30000)){p.Kill(true);throw new TimeoutException("Git timeout.");}
+        var output=o.GetAwaiter().GetResult();var error=e.GetAwaiter().GetResult();
+        if(p.ExitCode!=0)throw new InvalidDataException("Git "+string.Join(" ",args)+" exited "+p.ExitCode+": "+output+" "+error);
+        return output;
+    }
+    string[] scopes=["src","tests/projects","tools","samples","global.json","Directory.Build.props","Directory.Build.targets","Directory.Packages.props","NuGet.config","dw.tools.math.slnx"];
+    Dictionary<string,string> Tree(string pin)
+    {
+        var result=new Dictionary<string,string>(StringComparer.Ordinal);
+        foreach(var line in Git(["ls-tree","-r",pin,"--",..scopes]).Split('\n',StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts=line.TrimEnd('\r').Split('\t',2);
+            var meta=parts[0].Split(' ');
+            if(meta[1]!="blob")throw new InvalidDataException("Unexpected tree entry.");
+            result.Add(parts[1],meta[2]);
+        }
+        return result;
+    }
+    var before=Tree("92a1cd3f6ad56449b1d55db4b2eb4e20c8cada3c");var after=Tree("d89b8109235812316b81bb8417754d612d7a73c7");
+    var rows=new JsonArray();
+    foreach(var path in before.Keys.Union(after.Keys,StringComparer.Ordinal).Order(StringComparer.Ordinal))
+    {
+        before.TryGetValue(path,out var a);after.TryGetValue(path,out var b);
+        if(a!=b)rows.Add(new JsonObject{["path"]=path,["before"]=a,["after"]=b});
+    }
+    var expected=JsonNode.Parse(File.ReadAllText("docs/discovery/qualification/m13-source-delta-rs1042.json"))!;
+    if(before.Count!=430||after.Count!=874||rows.Count!=458||!JsonNode.DeepEquals(rows,expected["rows"]))throw new InvalidDataException("Pinned source delta differs.");
+    const string extension = "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs";
+    const string extensionBlob = "71f4682e83b099b1ac37e21394803008d7b8700b";
+    var current = Tree(currentPin);
+    Need(current.Count == 875, "current source count");
+    foreach (var item in after)
+        Need(current.TryGetValue(item.Key, out var actual) && actual == item.Value,
+            "historical source changed or removed: " + item.Key);
+    Need(!after.ContainsKey(extension) && current.TryGetValue(extension, out var blob) &&
+        blob == extensionBlob, "exact RS1060 source extension");
+    Git(["diff","--exit-code",currentPin,"--",..scopes]);
+    Console.WriteLine("MATH-RS1042-SOURCE-DELTA|before=430|after=874|added=444|modified=14|removed=0|PASS");
+    Console.WriteLine("MATH-RS1061-SOURCE-CONTINUITY|historical=874|authorizedAdded=1|current=875|otherDelta=0|PASS");
+}
+if (args is ["--verify-source"])
+{
+    VerifySourceDelta(baseline);
+    return;
+}
+Need(args is ["--check"], "expected --check or --verify-source");
 const string backlogPath = "docs/planning/backlog.json";
 const string planPath = ".aura/workflow/plan/project.json";
 var expectedBacklog = Pinned(baseline, backlogPath);
