@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "0.1.727",
+  "plan_version": "0.1.728",
   "product": "dw.tools.math",
   "status": "in_progress",
   "baseline": {
@@ -22223,7 +22223,11 @@
         "docs/planning/ValidateM18SparseStorageRedActivation.cs",
         "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs",
         ".aura/workflow/reports/RS1059/attempt-001.json",
-        ".workflow/runs/RS1059/preparation-proof.json"
+        ".workflow/runs/RS1059/preparation-proof.json",
+        "docs/planning/decisions/m18-sparse-storage-red-closure-rs1061.md",
+        "docs/planning/ValidateM18SparseStorageRedClosure.cs",
+        ".aura/workflow/reports/RS1060/attempt-001.json",
+        ".workflow/runs/RS1060/preparation-proof.json"
       ],
       "commands": [
         "dotnet run --file docs/planning/ValidatePlan.cs -- --check",
@@ -22254,7 +22258,11 @@
         "docs/planning/ValidateM18SparseStorageRedActivation.cs",
         "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs",
         ".aura/workflow/reports/RS1059/attempt-001.json",
-        ".workflow/runs/RS1059/preparation-proof.json"
+        ".workflow/runs/RS1059/preparation-proof.json",
+        "docs/planning/decisions/m18-sparse-storage-red-closure-rs1061.md",
+        "docs/planning/ValidateM18SparseStorageRedClosure.cs",
+        ".aura/workflow/reports/RS1060/attempt-001.json",
+        ".workflow/runs/RS1060/preparation-proof.json"
       ],
       "tasks": [
         {
@@ -22269,8 +22277,15 @@
               "id": "M18-W01-C03-T1-R",
               "title": "RED",
               "description": "Freeze the exact RS1058 CSR/CSC contract and independent literal, negative, ownership and replay witnesses; observe missing compiled operations before GREEN.",
-              "status": "in_progress",
-              "evidence": []
+              "status": "done",
+              "evidence": [
+                "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageRedTests.cs",
+                "docs/planning/decisions/m18-sparse-storage-red-references-rs1060.md",
+                ".aura/workflow/reports/RS1060/attempt-001.json",
+                ".workflow/runs/RS1060/preparation-proof.json",
+                "docs/planning/decisions/m18-sparse-storage-red-closure-rs1061.md",
+                "docs/planning/ValidateM18SparseStorageRedClosure.cs"
+              ]
             },
             {
               "id": "M18-W01-C03-T1-G",
@@ -22413,8 +22428,8 @@
           ]
         }
       ],
-      "readiness": "RS1060 activates C03/T1/R only; compiled absence and independent frozen witnesses staged for local qualification. GREEN and VERIFY remain not-ready.",
-      "refinement": "Preserve RS1056 prerequisites, explicit C02 integrated gate and all HOLDs. Retain the original C03 deliverables and acceptance unchanged. T1 is the only selected candidate; T2-T5 need separate named justified slices and retained M3 gates. No downstream demand, interval API, provider or wider capacity admission. RS1059 binds the exact future M18SparseStorageRedTests fixture, independent RS1058 witnesses and retained M3W01C02Tests command; no implementation or compiled new capability asserted. RS1060 stages independent literal, exhaustive, boundary, refusal and ownership RED witnesses and a compiled-signature absence observation; no implementation or GREEN admission."
+      "readiness": "RS1061 closes only C03/T1/R against durable RS1060 evidence; GREEN stays not-ready pending bounded traversal and measured candidate allocation/work disposition. VERIFY and all other deferred scope remain not-ready.",
+      "refinement": "Preserve RS1056 prerequisites, explicit C02 integrated gate and all HOLDs. Retain the original C03 deliverables and acceptance unchanged. T1 is the only selected candidate; T2-T5 need separate named justified slices and retained M3 gates. No downstream demand, interval API, provider or wider capacity admission. RS1059 binds the exact future M18SparseStorageRedTests fixture, independent RS1058 witnesses and retained M3W01C02Tests command; no implementation or compiled new capability asserted. RS1060 stages independent literal, exhaustive, boundary, refusal and ownership RED witnesses and a compiled-signature absence observation; no implementation or GREEN admission. RS1061 closes RED on the observed 25/25 focused tests, including eight RED witnesses and four absent candidate signatures. Proposed bounded row/column traversal and the separate local measurement protocol are binding before GREEN readiness; no measured candidate costs or production implementation asserted."
     },
     {
       "id": "M18-W01-C04",
