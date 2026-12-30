@@ -233,6 +233,130 @@ public sealed class SparseMatrix64
         return new(rows, columns, copied.OrderBy(e=>e.Row).ThenBy(e=>e.Column).ToImmutableArray());
     }
 
+    /// <summary>Import canonical compressed sparse rows without sorting or aliasing caller arrays.</summary>
+    public static SparseMatrix64 FromCsr(int rows, int columns, int[] rowOffsets, int[] columnIndices, double[] values) =>
+        ImportCompressed(rows, columns, false, rowOffsets, columnIndices, values, null);
+
+    /// <summary>Import canonical compressed sparse columns as immutable row-major coordinates.</summary>
+    public static SparseMatrix64 FromCsc(int rows, int columns, int[] columnOffsets, int[] rowIndices, double[] values) =>
+        ImportCompressed(rows, columns, true, columnOffsets, rowIndices, values, null);
+
+    /// <summary>Return an immutable canonical compressed-row snapshot.</summary>
+    public (ImmutableArray<int> RowOffsets, ImmutableArray<int> ColumnIndices, ImmutableArray<double> Values) ToCsr() =>
+        ExportCompressed(false, null);
+
+    /// <summary>Return an immutable canonical compressed-column snapshot.</summary>
+    public (ImmutableArray<int> ColumnOffsets, ImmutableArray<int> RowIndices, ImmutableArray<double> Values) ToCsc() =>
+        ExportCompressed(true, null);
+
+    // Non-public, per-call observation of the same production loops. Public
+    // calls pass null: no observation allocation or shared mutable state.
+    private sealed class CompressedTraversal
+    {
+        public int Offsets, Segments, CheckedEntries, Counts, Prefix, Cursors, Writes;
+    }
+
+    private static SparseMatrix64 ImportCompressed(int rows, int columns, bool csc, int[]? offsets, int[]? indices, double[]? values, CompressedTraversal? work)
+    {
+        ArgumentNullException.ThrowIfNull(offsets);
+        ArgumentNullException.ThrowIfNull(indices);
+        ArgumentNullException.ThrowIfNull(values);
+        FiniteMatrix64.ValidateShape(rows, columns);
+        if (offsets.Length > FiniteMatrix64.MaximumElements + 1)
+            throw new ArgumentOutOfRangeException(nameof(offsets));
+        if (indices.Length > FiniteMatrix64.MaximumElements)
+            throw new ArgumentOutOfRangeException(nameof(indices));
+        if (values.Length > FiniteMatrix64.MaximumElements)
+            throw new ArgumentOutOfRangeException(nameof(values));
+        int major = csc ? columns : rows, minor = csc ? rows : columns, n = values.Length;
+        if (offsets.Length != major + 1 || indices.Length != n || n > rows * columns)
+            throw new ArgumentException("Compressed length mismatch.");
+        for (int a = 0; a <= major; a++)
+        {
+            if (work is not null) work.Offsets++;
+            int offset = offsets[a];
+            if (offset < 0 || offset > n || (a == 0 && offset != 0) ||
+                (a > 0 && offset < offsets[a - 1]) || (a == major && offset != n))
+                throw new ArgumentException("Invalid offset.");
+        }
+        for (int a = 0; a < major; a++)
+        {
+            if (work is not null) work.Segments++;
+            int previous = -1;
+            for (int k = offsets[a]; k < offsets[a + 1]; k++)
+            {
+                if (work is not null) work.CheckedEntries++;
+                int b = indices[k];
+                if (b < 0 || b >= minor || b <= previous || values[k] == 0d)
+                    throw new ArgumentException("Invalid index or zero.");
+                FiniteMatrix64.RequireFinite(values[k]);
+                previous = b;
+            }
+        }
+        // All input validation completed before constructing any result.
+        var entries = ImmutableArray.CreateBuilder<SparseEntry64>(n);
+        if (!csc)
+        {
+            for (int a = 0; a < major; a++)
+            {
+                if (work is not null) work.Segments++;
+                for (int k = offsets[a]; k < offsets[a + 1]; k++)
+                {
+                    entries.Add(new SparseEntry64(a, indices[k], values[k]));
+                    if (work is not null) work.Writes++;
+                }
+            }
+        }
+        else
+        {
+            // Count by row, turn counts into starting cursors, scatter by increasing column.
+            var cursor = new int[rows];
+            for (int k = 0; k < n; k++) { cursor[indices[k]]++; if (work is not null) work.Counts++; }
+            int sum = 0;
+            for (int row = 0; row < rows; row++)
+            {
+                int count = cursor[row]; cursor[row] = sum; sum += count;
+                if (work is not null) work.Prefix++;
+            }
+            entries.Count = n;
+            for (int a = 0; a < major; a++)
+            {
+                if (work is not null) work.Segments++;
+                for (int k = offsets[a]; k < offsets[a + 1]; k++)
+                {
+                    int row = indices[k];
+                    entries[cursor[row]++] = new SparseEntry64(row, a, values[k]);
+                    if (work is not null) work.Cursors++; if (work is not null) work.Writes++;
+                }
+            }
+        }
+        return new(rows, columns, entries.MoveToImmutable());
+    }
+
+    private (ImmutableArray<int> Offsets, ImmutableArray<int> Indices, ImmutableArray<double> Values) ExportCompressed(bool csc, CompressedTraversal? work)
+    {
+        int major = csc ? Columns : Rows, n = NonZeroCount;
+        var offsets = ImmutableArray.CreateBuilder<int>(major + 1);
+        offsets.Count = major + 1;
+        var indices = ImmutableArray.CreateBuilder<int>(n); indices.Count = n;
+        var values = ImmutableArray.CreateBuilder<double>(n); values.Count = n;
+        foreach (var e in Entries) { offsets[(csc ? e.Column : e.Row) + 1]++; if (work is not null) work.Counts++; }
+        for (int a = 1; a <= major; a++) { offsets[a] += offsets[a - 1]; if (work is not null) work.Prefix++; }
+        int[]? cursor = csc ? new int[major] : null;
+        if (cursor is not null)
+            for (int a = 0; a < major; a++) { cursor[a] = offsets[a]; if (work is not null) work.Cursors++; }
+        int k = 0;
+        foreach (var e in Entries)
+        {
+            int destination = cursor is null ? k : cursor[e.Column]++;
+            if (cursor is not null && work is not null) work.Cursors++;
+            indices[destination] = csc ? e.Row : e.Column;
+            values[destination] = e.Value;
+            k++; if (work is not null) work.Writes++;
+        }
+        return (offsets.MoveToImmutable(), indices.MoveToImmutable(), values.MoveToImmutable());
+    }
+
     public FiniteMatrix64 ToDense()
     {
         var values = new double[checked(Rows * Columns)];
