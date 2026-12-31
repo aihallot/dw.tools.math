@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-member-disposition",
+  "sourceResultCommit": "24903f6ba7c4ea249f122a178e4e7e6282830c66",
+  "assembly": "dw.tools.math.numerics",
+  "type": "Dw.Tools.Math.Numerics.SparseMatrix64",
+  "source": "src/projects/dw.tools.math.numerics/NumericalMatrices.cs",
+  "sourceGitBlob": "cb9c1a6a2cb8ecabb18e885f67ce7f7d2daa2096",
+  "evidence": [
+    ".aura/workflow/reports/RS1067/attempt-001.json",
+    "docs/planning/decisions/m18-sparse-storage-verify-readiness-rs1067.md",
+    "tests/projects/dw.tools.math.numerics.tests/M18SparseStorageVerifyTests.cs"
+  ],
+  "entries": [
+    {
+      "member": "FromCsr",
+      "isStatic": true,
+      "parameterNames": [
+        "rows",
+        "columns",
+        "rowOffsets",
+        "columnIndices",
+        "values"
+      ],
+      "parameterTypes": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32[]",
+        "System.Int32[]",
+        "System.Double[]"
+      ],
+      "returnType": "Dw.Tools.Math.Numerics.SparseMatrix64",
+      "tupleElementNames": [],
+      "status": "Documented",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "member": "FromCsc",
+      "isStatic": true,
+      "parameterNames": [
+        "rows",
+        "columns",
+        "columnOffsets",
+        "rowIndices",
+        "values"
+      ],
+      "parameterTypes": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32[]",
+        "System.Int32[]",
+        "System.Double[]"
+      ],
+      "returnType": "Dw.Tools.Math.Numerics.SparseMatrix64",
+      "tupleElementNames": [],
+      "status": "Documented",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "member": "ToCsr",
+      "isStatic": false,
+      "parameterNames": [],
+      "parameterTypes": [],
+      "returnType": "System.ValueTuple<System.Collections.Immutable.ImmutableArray<System.Int32>,System.Collections.Immutable.ImmutableArray<System.Int32>,System.Collections.Immutable.ImmutableArray<System.Double>>",
+      "tupleElementNames": [
+        "RowOffsets",
+        "ColumnIndices",
+        "Values"
+      ],
+      "status": "Documented",
+      "agentCallable": false,
+      "brokerReady": false
+    },
+    {
+      "member": "ToCsc",
+      "isStatic": false,
+      "parameterNames": [],
+      "parameterTypes": [],
+      "returnType": "System.ValueTuple<System.Collections.Immutable.ImmutableArray<System.Int32>,System.Collections.Immutable.ImmutableArray<System.Int32>,System.Collections.Immutable.ImmutableArray<System.Double>>",
+      "tupleElementNames": [
+        "ColumnOffsets",
+        "RowIndices",
+        "Values"
+      ],
+      "status": "Documented",
+      "agentCallable": false,
+      "brokerReady": false
+    }
+  ]
+}
