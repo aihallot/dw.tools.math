@@ -1,0 +1,7 @@
+# RS1073 — Activate bounded M18 Frobenius norm RED
+
+Baseline 248a7aab2413c6a0b4d3f39270efd2b969644676: durable RS1072 attempt 1, 52/52 retained tests, seven rehearsed structural checks, no boundary violation; T2 and T2-R ready. Activate only those two nodes; all other states remain unchanged. The RS1072 exact prospective signatures, witnesses, retained capacity and separate candidate observation protocol remain binding.
+
+Stage only tests/projects/dw.tools.math.numerics.tests/M18FrobeniusNormRedTests.cs as source change. Reflection observes the actual compiled absence of both prospective FrobeniusNorm methods. The independent test-only reference operates in exact BigInteger units of 2^-1074 and rounds the square root by squared midpoint comparison, not the proposed floating-point scaled accumulator. It checks literal CSR/CSC, independent dense and sparse values, signs, scaling, transpose, extreme bits, zero, 128 small configurations, retained shapes and refusal classes, including reference-only overflow and ownership/replay. It does not claim production norm behavior, cost or qualification.
+
+Replay the 52 retained tests plus seven RED tests. Require exact retained source authority (878 baseline plus one new test fixture) and no production change. RED closure follows only durable success and exact witness review. Candidate-only scaled recipe measurements require separate admission; no GREEN/VERIFY, new Discovery, provider or wider capacity admission. T2's larger-shape obligation stays open.
