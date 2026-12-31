@@ -73,6 +73,19 @@ public sealed class FiniteMatrix64
         return _values[checked(row * Columns + column)];
     }
 
+    /// <summary>Approximate Frobenius norm; refuses a nonfinite final result.</summary>
+    public double FrobeniusNorm() => FrobeniusNormCore().Norm;
+
+    private (double Norm, int Scale, int Sum, int Ratios, int Sqrt, int Product, int Auxiliary) FrobeniusNormCore()
+    {
+        var values = _values.AsSpan();
+        var accumulator = new FrobeniusAccumulator64();
+        foreach (var value in values) accumulator.ObserveScale(value);
+        if (accumulator.HasPositiveScale)
+            foreach (var value in values) accumulator.Accumulate(value);
+        return accumulator.Finish();
+    }
+
     public FiniteMatrix64 Add(FiniteMatrix64 other)
     {
         ArgumentNullException.ThrowIfNull(other);
@@ -143,6 +156,40 @@ public sealed class FiniteMatrix64
         if (!double.IsFinite(value))
             throw new ArithmeticException("Nonfinite binary64 input or intermediate result is not admitted.");
         return value;
+    }
+}
+
+// One scalar responsibility shared by both immutable representations. The
+// per-call value counters describe the actual phases, not estimated work.
+internal struct FrobeniusAccumulator64
+{
+    private double _scale, _sum;
+    private int _scaleVisits, _sumVisits, _ratios, _sqrt, _product;
+    internal readonly bool HasPositiveScale => _scale > 0d;
+
+    internal void ObserveScale(double value)
+    {
+        var magnitude = global::System.Math.Abs(value);
+        _scaleVisits++;
+        if (magnitude > _scale) _scale = magnitude;
+    }
+
+    internal void Accumulate(double value)
+    {
+        var ratio = value / _scale;
+        _sumVisits++;
+        _sum += ratio * ratio;
+        _ratios++;
+    }
+
+    internal (double Norm, int Scale, int Sum, int Ratios, int Sqrt, int Product, int Auxiliary) Finish()
+    {
+        if (!HasPositiveScale) return (0d, _scaleVisits, 0, 0, 0, 0, 0);
+        var root = global::System.Math.Sqrt(_sum);
+        _sqrt++;
+        var result = _scale * root;
+        _product++;
+        return (FiniteMatrix64.RequireFinite(result), _scaleVisits, _sumVisits, _ratios, _sqrt, _product, 0);
     }
 }
 
@@ -355,6 +402,19 @@ public sealed class SparseMatrix64
             k++; if (work is not null) work.Writes++;
         }
         return (offsets.MoveToImmutable(), indices.MoveToImmutable(), values.MoveToImmutable());
+    }
+
+    /// <summary>Approximate Frobenius norm over stored nonzero entries; refuses a nonfinite final result.</summary>
+    public double FrobeniusNorm() => FrobeniusNormCore().Norm;
+
+    private (double Norm, int Scale, int Sum, int Ratios, int Sqrt, int Product, int Auxiliary) FrobeniusNormCore()
+    {
+        var entries = Entries.AsSpan();
+        var accumulator = new FrobeniusAccumulator64();
+        foreach (var entry in entries) accumulator.ObserveScale(entry.Value);
+        if (accumulator.HasPositiveScale)
+            foreach (var entry in entries) accumulator.Accumulate(entry.Value);
+        return accumulator.Finish();
     }
 
     public FiniteMatrix64 ToDense()
