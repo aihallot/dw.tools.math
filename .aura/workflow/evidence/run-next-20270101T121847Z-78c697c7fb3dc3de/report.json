@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "invocationId": "run-next-20270101T121847Z-78c697c7fb3dc3de",
+  "runId": "RS1084",
+  "commandMode": "run-next",
+  "outcome": "failed",
+  "failureStage": "pre-attempt",
+  "failureClassification": "workflow-refusal",
+  "attemptAllocated": false,
+  "authorityBaselineCommit": "4f2652e7664d316c03dd6efd2a79b34db624064d",
+  "startedAtUtc": "2027-01-01T12:18:47.5223901\u002B00:00",
+  "completedAtUtc": "2027-01-01T12:19:30.7957693\u002B00:00",
+  "durationMilliseconds": 43273,
+  "workingTreeChanged": false,
+  "changedPaths": [],
+  "error": "Run preparation gate RS1084 failed before attempt allocation. classification=payload-compilation. The pending C# payload failed compilation preflight before attempt allocation. No attempt was started, no payload was executed, and no repository mutation was authorized.\r\nProcess status: timedOut=false cancelled=false exitCode=1 workflowExitCode=1 terminationAttempted=false terminationErrorPresent=false timeoutMilliseconds=300000 durationMilliseconds=3782\r\nStandard output:\r\n  Determining projects to restore...\r\n  Restored E:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-7e082a6ff2c948838fdace3ef068776c\\repository\\.workflow\\runs\\RS1084\\payload.cs.csproj (in 384 ms).\r\nE:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-7e082a6ff2c948838fdace3ef068776c\\repository\\.workflow\\runs\\RS1084\\payload.cs(21,404): error IL2026: Using member \u0027System.Text.Json.Nodes.JsonArray.Add\u003CT\u003E(T)\u0027 which has \u0027RequiresUnreferencedCodeAttribute\u0027 can break functionality when trimming application code. Creating JsonValue instances with non-primitive types is not compatible with trimming. It can result in non-primitive types being serialized, which may have their members trimmed.\r\nE:\\data.temp\\fhallot.temp\\dw-tools-workflow-disposable-run-7e082a6ff2c948838fdace3ef068776c\\repository\\.workflow\\runs\\RS1084\\payload.cs(21,404): error IL3050: Using member \u0027System.Text.Json.Nodes.JsonArray.Add\u003CT\u003E(T)\u0027 which has \u0027RequiresDynamicCodeAttribute\u0027 can break functionality when AOT compiling. Creating JsonValue instances with non-primitive types requires generating code at runtime.\r\nStandard error:\r\n\u003Cempty\u003E\r\nPayload SDK AOT-safe JSON array hint:\r\n  Avoid JsonArray.Add\u003CT\u003E(T) for payload-authored arrays; it can trigger IL2026/IL3050 under the strict compilation gate.\r\n  JsonArray Json.StringArray(String[] values)\r\n  JsonArray Json.Array(JsonNode[] nodes) The source repository remains unchanged and no durable attempt was created.",
+  "errorOriginalBytes": 1926,
+  "errorSha256": "d504ff45d18ed8ce58184562b3460f9baae5e63fcfa3dbbadc9c2da94db6bb74",
+  "errorTruncated": false,
+  "safeNextAction": "dwf run next",
+  "evidencePublicationReference": "refs/heads/workflow/evidence/preselection-rs1084/run-next-20270101T121847Z-78c697c7fb3dc3de",
+  "preselectionProducerEventAnchor": {
+    "schemaVersion": 1,
+    "kind": "local-prospective-producer-event-anchor",
+    "captureStatus": "captured",
+    "runId": "RS1084",
+    "invocationId": "run-next-20270101T121847Z-78c697c7fb3dc3de",
+    "sourceHead": "4f2652e7664d316c03dd6efd2a79b34db624064d",
+    "committedRequestSha256": "2119ba3208a595f2f1f3d13e8fd890d7893d4808d965d17a1c6b30984fc6678d",
+    "events": [
+      {
+        "file": "0001.json",
+        "sha256": "d55bb452896e148ca88e98ef1566ed415c02868d2273b2cd643033c643ab2f3a",
+        "directory": "."
+      },
+      {
+        "file": "0002.json",
+        "sha256": "5d3e5a139a121409dc2ac9d0a166ccfe9dbabe5d18b5da9b341f489b1640ae96",
+        "directory": "staged"
+      },
+      {
+        "file": "0003.json",
+        "sha256": "7b9a1bde3c731cfa7edf5fdbb540998524b9edb9482bcdc80b9b9f58a5292918",
+        "directory": "staged/docs"
+      },
+      {
+        "file": "0004.json",
+        "sha256": "481909983467eef422d37ea64fb81d3b74e5bef1224c4e2ff43ee75c5d5b3748",
+        "directory": "staged/docs/planning"
+      },
+      {
+        "file": "0005.json",
+        "sha256": "f5f5e6be713a10daa9b231957df0ea61140d9def7364a3678b5c327336231f70",
+        "directory": "staged/docs/planning/decisions"
+      }
+    ],
+    "producerOriginIndependentlyAuthenticated": false,
+    "quarantineAuthorized": false
+  }
+}
