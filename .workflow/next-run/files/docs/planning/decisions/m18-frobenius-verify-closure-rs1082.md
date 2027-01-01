@@ -1,0 +1,9 @@
+# RS1082 — Close bounded M18 Frobenius norm VERIFY
+
+## Durable evidence
+
+RS1081 (52461577cd9581182f75b1ebd03accdd9fa6231a) succeeded first pass, executor 0.1.85, no mutation boundary violation. Retain the exact 65 preceding test identities plus the five admitted VERIFY tests (ActualNormMetadataMatchesDocumentedOnlyDisposition, IndependentNormAllMasksAndTransposes, IndependentNormBoundsAndExtremeBits, IndependentNormLiteralAndCrossFormat, IndependentNormRefusalsOwnershipAndReplay). All 70 passed. The independent all-mask witness covers 8192 configurations and 16384 direct norm calls; 25 typed refusals and two ownership replay cases passed. The exact two compiled FrobeniusNorm() signatures match the two per-type Documented-only records; AgentCallable and BrokerReady remain false. The 81 production, 80 candidate, one RED and 166 sparse observation rows reproduce RS1080; 38 directions, 190 zero-byte production samples and exact phase work remain bounded observations, not universal cost claims. The scoped source count is 882, with exactly one fixture added by RS1081 and no production mutation.
+
+## Boundary and transition
+
+Close only M18-W01-C03-T2-V (in-progress -> done) on the durable independent result; RED and GREEN remain done. T2, C03 and W01 remain in progress. Norm qualification preserves the existing 4096-cell/entry budget, finite binary64 contract and tolerances; no larger shape or solver admission, package promotion, cross-owner extraction, AURA/Discovery runtime or other HOLD change. Preserve both disposition documents and all source/test bytes; replay 70 tests and exact source continuity, native/product parity and cost gates. Next, separately reassess the larger-shape obligation in T2 against named consumer demand and per-operation work/storage budgets before deciding task disposition; no implicit closure.
