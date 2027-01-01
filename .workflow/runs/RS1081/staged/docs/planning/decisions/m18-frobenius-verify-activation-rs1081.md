@@ -1,0 +1,3 @@
+# RS1081 — Independently verify bounded M18 Frobenius norm
+
+Durable RS1080 (a1f2e783e1a1d0e2de48034983ac184a98c2bc60) admits only T2 VERIFY. Activate ready -> in-progress; RED and GREEN remain done. Stage exactly the five admitted independent tests and two per-type Documented-only records; do not modify production or prior tests. Retain the 65 previous tests, 19-case production cost gate, 38 directions and 190 zero-byte observations. Expected 70 tests, 8192 configurations and 16384 direct calls, 25 refusal witnesses, two exact compiled signatures. Source scope 881 -> 882, one new fixture only. No closure until durable result review. Larger-shape obligation, other HOLDs, provider, package, AgentCallable and BrokerReady remain unchanged.
