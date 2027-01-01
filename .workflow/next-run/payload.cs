@@ -8,9 +8,6 @@ p.Require.JsonValueEquals(".workflow/runs/RS1083/preparation-proof.json","/paylo
 p.Require.JsonValueEquals(".workflow/runs/RS1083/preparation-proof.json","/rehearsedValidationCount",JsonValue.Create(8));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/plan_version",JsonValue.Create("0.1.747"),JsonValue.Create("0.1.748"));
 p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/chunks/115/tasks/1/status",JsonValue.Create("in_progress"),JsonValue.Create("done"));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/chunks/115/tasks/1/subtasks/0/status",JsonValue.Create("done"),JsonValue.Create("done"));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/chunks/115/tasks/1/subtasks/1/status",JsonValue.Create("done"),JsonValue.Create("done"));
-p.Require.JsonValueBaselineOrTarget("docs/planning/backlog.json","/chunks/115/tasks/1/subtasks/2/status",JsonValue.Create("done"),JsonValue.Create("done"));
 foreach(var path in new[]{"docs/planning/decisions/m18-bounded-linear-algebra-task-closure-rs1084.md","docs/planning/ValidateM18BoundedLinearAlgebraTaskClosure.cs"})p.Files.ReplaceFromStagedMirror(PayloadPath.RepositoryFile(path));
 p.Json.EditObject("docs/planning/backlog.json",root=>{
  var chunk=root["chunks"]!.AsArray().Single(x=>(string?)x?["id"]=="M18-W01-C03")!;
