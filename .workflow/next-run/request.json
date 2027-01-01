@@ -15,9 +15,11 @@
     "debtChanges": [
       "Close only M18-W01-C03-T2; preserve its three completed leaves and the explicit larger-capacity DEFER gate.",
       "Keep M18-W01-C03, M18-W01 and M18 in progress; T3-T5 and all unrelated HOLDs remain not-ready or blocked.",
-      "RS1084 retry 0 was refused before attempt allocation because payload-authored JsonArray.Add<T> triggered IL2026/IL3050; same-run correction replaces it with the AOT-safe Json.StringArray and uses ConvergeNodeToDone for the authorized task transition. No attempt or product mutation was created by the failed preselection.",
-      "RS1084 retry 1 was refused before attempt allocation because three unchanged done-to-done baseline guards violated JsonValueBaselineOrTarget; same-run correction removed only those redundant guards. Retry 2 was refused before attempt allocation because task evidence listed the not-yet-created RS1084 result report and preparation proof; same-run correction removes those two anticipatory paths while retaining all historical evidence. No attempt or product mutation was created by either refusal.",
-      "RS1084 retry 2 was refused before attempt allocation because the staged exact-closure validator independently reintroduced the same two not-yet-created RS1084 evidence paths, making its expected evidence array differ from the payload's corrected array. Same-run correction removes those two paths from both the validator's expected evidence and its supplemental path list; the task evidence remains exactly the 61 existing historical/staged paths. No attempt or product mutation was created by this refusal."
+      "RS1084 retry 0: pre-attempt IL2026/IL3050 from JsonArray.Add<T>; corrected with AOT-safe Json.StringArray. No attempt or product mutation.",
+      "RS1084 retry 1: pre-attempt refusal from redundant done-to-done baseline guards; removed only those guards. No attempt or product mutation.",
+      "RS1084 retry 2: pre-attempt refusal because task evidence referenced future RS1084 report/proof files; removed both references while retaining historical evidence.",
+      "RS1084 retry 3: pre-attempt refusal because the staged closure validator still expected the two future RS1084 files. Removed them from validator evidence and supplemental paths; payload and validator now agree on 61 existing paths.",
+      "RS1084 retry 4: pre-attempt refusal because a debtChanges entry exceeded the 500-character limit. All entries are now concise and individually within the limit; no attempt or product mutation occurred."
     ],
     "nextAction": "After durable RS1084, reassess the next eligible M18 work only through its existing readiness gates; preserve C02 and every HOLD.",
     "achievements": [
