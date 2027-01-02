@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "RS1092",
+  "title": "Record bounded linear solve composition disposition",
+  "commitMessage": "docs: record bounded linear solve composition disposition",
+  "timeoutSeconds": 600,
+  "projectNodes": [
+    "M18-W01"
+  ],
+  "contribution": {
+    "summary": "Reconcile existing solve and explicit sparse conversion with historical tests",
+    "value": "Avoid redundant solver implementation and bound a possible independent observation.",
+    "debtChanges": [
+      "Preserve all HOLDs and DEFER; no lifecycle movement."
+    ],
+    "nextAction": "Assess whether bounded observation is justified or retain no-change.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/m18-linear-solve-composition-disposition-rs1092.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "docs/planning/decisions/m18-linear-solve-composition-disposition-rs1092.md",
+      "sourcePath": "files/docs/planning/decisions/m18-linear-solve-composition-disposition-rs1092.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS1091/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.748"
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs1092-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1092-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}
