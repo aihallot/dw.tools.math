@@ -1,0 +1,11 @@
+# RS1094 — Bounded envelope 160/3 exact reference fit
+
+Baseline 9fffdb899a8ca62d1a81702ec0623d37f66d4fed. New generic synthetic workload supersedes the missing-workload prerequisite of RS1087 for documentary review only. No observation or implementation authority.
+
+PointResampling64.Linear (blob 233f9e58fe58e469485785decfe206916d1b3fe6) admits ordered temporal points, exact rational weighting followed by binary64 conversion, maximum 4096 source and target points each, and a positive maximum bracket. Represent frame n as exact elapsed n/24000 seconds, subject to temporal construction contract verification. Knots at 0,96,159 with gains 0,1,0; maximum bracket at least 96/24000 seconds. The candidate fits count bounds (3 source,160 targets). Exact endpoints are observed; intermediate points interpolated. No missing endpoints or extrapolation allowed by the proposed caller contract. Existing API alone does not enforce normalized gain, required endpoints, cancellation or the proposed 256-knot cap.
+
+For constant input 1/2, rational reference y[n]=n/192 for 0<=n<=96, and (159-n)/126 for 96<=n<=159. At indices 0,1,24,48,72,95,96,97,158,159: 0,1/192,1/8,1/4,3/8,95/192,1/2,31/63,1/126,0. Crossfade +1 to -1 uses 1-2g; at 0,48,96,159: 1,0,-1,1. Compare whole [0,160) with [0,96),[96,159),[159,160); keep global knots and absolute frame coordinates in each call. Splitting knots locally would change interpolation semantics. Exact rational witnesses are independent of binary64 evaluation; no bitwise equality or tolerance claim for non-dyadic results.
+
+Proposed maximum: 4096 frames and 256 knots at 16j for j=0..254 plus 4095. Existing count cap fits, but 256 is caller policy, not existing global cap. 4097 targets exceed retained cap; 257 knots can fit existing API and must be refused by candidate caller. Missing endpoints, invalid gain and cancellation require explicit caller policy. Repeated source copying per block and exact rational conversion cost remain unmeasured.
+
+Disposition: conceptual reference fit, not streaming renderer or package delivery. No supported acquisition route established. Verify exact temporal construction and conversion semantics before any independently authorized observation. No code, tests, provider, dependency, package, plan or HOLD/DEFER change. T3 remains not-ready; audio priority retained.
