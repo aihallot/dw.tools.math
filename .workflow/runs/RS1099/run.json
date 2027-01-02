@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "RS1099",
+  "title": "Record bounded envelope observation disposition",
+  "state": "prepared",
+  "commitMessage": "docs: record bounded envelope observation disposition",
+  "timeoutSeconds": 600,
+  "projectNodes": [
+    "M18-W01"
+  ],
+  "contribution": {
+    "summary": "Consolidate bounded envelope numerical and resource evidence",
+    "value": "Retain reference reuse with explicit measurement and acquisition limitations.",
+    "debtChanges": [
+      "Preserve all HOLDs and DEFER; no lifecycle movement."
+    ],
+    "nextAction": "Return bounded observation evidence through coordination.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/bounded-envelope-observation-disposition-rs1099.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs1099-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1099-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}
