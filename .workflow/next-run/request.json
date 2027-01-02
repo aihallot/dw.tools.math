@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "RS1098",
+  "title": "Observe bounded envelope reference reuse",
+  "commitMessage": "test: observe bounded envelope reference reuse",
+  "timeoutSeconds": 600,
+  "projectNodes": [
+    "M18-W01"
+  ],
+  "contribution": {
+    "summary": "Observe admitted envelope reference corpus and resource costs",
+    "value": "Compare independent rational gain references, split equivalence and existing refusal behavior.",
+    "debtChanges": [
+      "Preserve all HOLDs and DEFER; no lifecycle movement."
+    ],
+    "nextAction": "Review durable numerical and resource evidence before consumer disposition.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "tests/projects/dw.tools.math.temporal.statistics.tests/M18EnvelopeObservationTests.cs"
+  ],
+  "stagedFiles": [
+    {
+      "path": "tests/projects/dw.tools.math.temporal.statistics.tests/M18EnvelopeObservationTests.cs",
+      "sourcePath": "files/tests/projects/dw.tools.math.temporal.statistics.tests/M18EnvelopeObservationTests.cs"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS1097/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.748"
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs1098-envelope-observation",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "test",
+        "tests/projects/dw.tools.math.temporal.statistics.tests/dw.tools.math.temporal.statistics.tests.csproj",
+        "--filter",
+        "FullyQualifiedName~M18EnvelopeObservationTests",
+        "--logger",
+        "console;verbosity=detailed"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1098-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1098-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}
