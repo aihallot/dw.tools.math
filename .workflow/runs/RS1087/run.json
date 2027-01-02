@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "RS1087",
+  "title": "Reconcile bounded envelope consumer fit",
+  "state": "prepared",
+  "commitMessage": "docs: reconcile bounded envelope consumer fit",
+  "timeoutSeconds": 600,
+  "projectNodes": [
+    "M18-W01"
+  ],
+  "contribution": {
+    "summary": "Reconcile generic envelope reuse with consumer operation boundaries",
+    "value": "Distinguish conceptual fit from numerical delivery and record missing acquisition evidence.",
+    "debtChanges": [
+      "Retain all HOLDs and DEFER; no lifecycle movement."
+    ],
+    "nextAction": "Return documentary disposition through coordination and assess bounded observation authority.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "kind": "csharp-file",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/bounded-envelope-consumer-fit-rs1087.md"
+  ],
+  "validations": [
+    {
+      "id": "math-rs1087-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1087-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}
