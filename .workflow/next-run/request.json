@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "RS1103",
+  "title": "Audit bounded economic count ceiling fit",
+  "commitMessage": "docs: audit bounded economic count ceiling fit",
+  "timeoutSeconds": 600,
+  "projectNodes": [
+    "M18-W01"
+  ],
+  "contribution": {
+    "summary": "Compare exact decimal capacity ceiling with existing rational primitives",
+    "value": "Identify reuse boundaries and independent threshold witnesses without acquisition.",
+    "debtChanges": [
+      "Preserve all HOLDs and DEFER; no lifecycle movement."
+    ],
+    "nextAction": "Reconcile rounding, dated financial contracts and package evidence.",
+    "achievements": []
+  },
+  "delivery": {
+    "mode": "direct"
+  },
+  "payload": {
+    "sourcePath": "payload.cs",
+    "path": "payload.cs",
+    "workingDirectory": ".",
+    "timeoutSeconds": 120
+  },
+  "mutationPaths": [
+    "docs/planning/decisions/bounded-economic-count-ceiling-fit-rs1103.md"
+  ],
+  "stagedFiles": [
+    {
+      "path": "docs/planning/decisions/bounded-economic-count-ceiling-fit-rs1103.md",
+      "sourcePath": "files/docs/planning/decisions/bounded-economic-count-ceiling-fit-rs1103.md"
+    }
+  ],
+  "preconditions": [
+    {
+      "kind": "json-value",
+      "repositoryPath": ".aura/workflow/reports/RS1102/attempt-001.json",
+      "jsonPointer": "/outcome",
+      "expectedValue": "succeeded"
+    },
+    {
+      "kind": "json-value",
+      "repositoryPath": "docs/planning/backlog.json",
+      "jsonPointer": "/plan_version",
+      "expectedValue": "0.1.748"
+    }
+  ],
+  "validations": [
+    {
+      "id": "math-rs1103-native-roadmap-parity",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidateNativeDwfAdoption.cs"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "math-rs1103-planning-render-check",
+      "classification": "structural",
+      "fileName": "dotnet",
+      "arguments": [
+        "run",
+        "--file",
+        "docs/planning/ValidatePlan.cs",
+        "--",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "diff-check",
+      "classification": "structural",
+      "fileName": "git",
+      "arguments": [
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 120
+    }
+  ]
+}
